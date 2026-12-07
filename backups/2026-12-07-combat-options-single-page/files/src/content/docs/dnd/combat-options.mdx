@@ -1,0 +1,254 @@
+---
+title: Combat Options
+description: The Torre de Akkadia's combat rules. Changes to standard actions, and techniques anyone can use to feint, charge, grapple, and parry.
+---
+
+import OptionCost from '~/components/dnd/OptionCost.astro';
+
+Your turn holds more than a move and an attack. This page gathers the server's combat rules: first the changes to standard actions every creature can take, then the combat options, techniques anyone can use to feint, charge, grapple, and parry. Where a rule here differs from the books, the version here is the one that applies.
+
+## Standard Actions
+
+These rules change actions and options from the *Player's Handbook* and the *Dungeon Master's Guide*. Grappling is included as written in the *Player's Handbook*, since several combat options build on it. Anything else these rules don't mention works as written in the books.
+
+### Grappling
+
+When you want to grab a creature or wrestle with it, you can use the Attack action to make a special melee attack, a grapple. If you're able to make multiple attacks with the Attack action, this attack replaces one of them.
+
+The target of your grapple must be no more than one size larger than you and must be within your reach. Using at least one free hand, you try to seize the target by making a grapple check instead of an attack roll: a Strength (Athletics) check contested by the target's Strength (Athletics) or Dexterity (Acrobatics) check (the target chooses the ability to use). If you succeed, you subject the target to the grappled condition. The condition specifies the things that end it, and you can release the target whenever you like (no action required).
+
+### Escaping a Grapple
+
+If you're grappled, you can use one of your attacks, instead of your action, to try to escape. Make a Strength (Athletics) or Dexterity (Acrobatics) check contested by the grappler's Strength (Athletics) check. If you succeed, you are no longer grappled. If you roll a 1 on the d20, you fail and can't try to escape again until your next turn.
+
+***Multiescape.*** A grappled creature with the Multiattack action can use it to try to escape instead, making one escape attempt for each attack in its Multiattack. If the Multiattack offers more than one set of attacks, use the set with the most attacks.
+
+### Flanking
+
+The *Dungeon Master's Guide* (p. 251) offers flanking as an optional rule: two allies on opposite sides of an enemy have advantage on melee attack rolls against it. Here it works with one change.
+
+At the start of your turn, if you're flanked, you can choose one of the creatures flanking you. That creature doesn't benefit from flanking you until the start of your next turn. You can choose a different creature each turn.
+
+### Disarming
+
+When you try to disarm a creature (*Dungeon Master's Guide*, p. 271), your attack roll is no longer contested by the target's Strength (Athletics) or Dexterity (Acrobatics) check. Instead, it's made against a DC equal to 10 + the target's Strength or Dexterity saving throw modifier (the target chooses).
+
+You have advantage on the attack roll if you're larger than the target, or if you grappled it using [Opportunity Grapple](#opportunity-grapple) or a weapon with the [Grappling](/dnd/weapons/properties/#grappling) property. You have disadvantage if you're smaller than the target, or if it's holding the item with two or more hands.
+
+If you succeed, the target is no longer holding the weapon, shield, or other item. You can use your object interaction to kick it into an adjacent space of your choice, or to take it if you have a free hand. Otherwise, the target can use its object interaction on its turn to take it back.
+
+### Marking
+
+The *Dungeon Master's Guide* (p. 271) lets you mark a creature you attack in melee, giving your opportunity attacks against it advantage. This rule replaces that effect.
+
+When you mark a creature, you gain a second reaction that you can use only for an opportunity attack provoked by your marked target, and only that opportunity attack has advantage. However, until the end of your next turn, you can't take reactions against hostile creatures other than your marked target.
+
+### Overrun and Tumble
+
+The *Dungeon Master's Guide* (p. 272) offers Overrun and Tumble as ways to move through a hostile creature's space. Here they work as follows.
+
+As an action or a bonus action, you can try to move through hostile creatures' spaces as part of your movement, making the Overrun or Tumble check against each creature. If you succeed, you can move through that creature's space, and you don't provoke an opportunity attack from it when you leave its reach.
+
+If you fail, you can still choose to move through the creature's space. If you do, its space is difficult terrain for you, and you provoke an opportunity attack or a grapple check from that creature (its choice). If you fail by 5 or more, you can't move through its space.
+
+If you try to move through more than one hostile creature's space in a turn, every check after the first is made with disadvantage.
+
+## Combat Options
+
+Combat options are martial techniques anyone can use, whatever their class. You can use combat options only if you're proficient with the weapon you're wielding.
+
+***Reading an Option.*** Under each option's name is what it costs, then what it requires, if anything. Options marked *superiority* can take a superiority die.
+
+- **Action.** The option takes your action.
+- **Attack.** The option replaces one of your attacks. When you take the Attack action, only one of its attacks can be a combat option.
+- **Movement.** The option uses your movement.
+- **Reaction.** The option uses your reaction.
+- **Opportunity attack.** You can use the option in place of an opportunity attack.
+- **Superiority.** If you have superiority dice, you can expend one when you use the option and add the roll to both the attack roll and the damage roll. On an option that reduces damage instead, such as [Deflect](#deflect) or [Give Ground](#give-ground), add the roll to the damage you reduce.
+
+<div class="ab-note ab-note--box">
+
+### The Upper Hand
+Some combat options require you to have the Upper Hand against your target. You have the Upper Hand against a creature while any of the following is true:
+
+- You have advantage on attack rolls against it, and it doesn't have advantage on attack rolls against you.
+- It has disadvantage on attack rolls against you, and you don't have disadvantage on attack rolls against it.
+- It's standing in difficult terrain and you aren't.
+- You hold the higher ground on steep terrain.
+
+If you and a creature would both have the Upper Hand against each other, neither of you does. Some options and features, such as [Feint](#feint), give you the Upper Hand even when none of these is true.
+
+</div>
+
+## Melee Strikes
+
+### Power Attack
+<OptionCost line="Attack · Not Finesse · Superiority" />
+
+Before you make an attack with a melee weapon, you can take a −5 penalty to the attack roll to put more of your raw strength behind the blow. If the attack hits, add 2 + your Strength modifier (minimum of 1) to the attack's damage.
+
+### Feint
+<OptionCost line="Attack, bonus action · Finesse · Superiority" />
+
+Before you make an attack with a finesse melee weapon you're proficient with, you can use your bonus action to feint, trying to deceive your target. Make an attack roll against the target's passive Wisdom (Insight) score. If you succeed, you have advantage on your next attack roll, and you have the Upper Hand against the target until the start of your next turn. If you fail, you have disadvantage on your next attack roll, and you can't succeed on a Feint against this target for the rest of the encounter.
+
+### Shove/Trip
+<OptionCost line="Attack or opportunity attack · Reach or polearm · Superiority" />
+
+While wielding a melee weapon with the [Reach](/dnd/weapons/properties/#reach) property, or any [polearm](/dnd/weapons/polearms/), you can use one of your attacks to shove a creature (*Player's Handbook*, p. 195) without needing a free hand. Make an attack roll instead of a Strength (Athletics) check.
+
+### Stagger
+<OptionCost line="Attack · Bludgeoning · Superiority" />
+
+Before you make a melee attack with a bludgeoning weapon, you can take a −5 penalty to the attack roll to try to disrupt the target's movement. If the target takes damage from the attack, its speed is reduced by 10 feet until the end of its next turn. If this reduces its speed to 0, it immediately falls prone. Until its speed returns to normal, it can't take the Dash, Disengage, or Dodge action.
+
+### Lunge
+<OptionCost line="Attack · Piercing, not Heavy or Light" />
+
+If you have [the Upper Hand](#the-upper-hand) against your target, you can make a special melee weapon attack that extends your weapon's reach by 5 feet. When you do, you provoke opportunity attacks from enemies within 5 feet of you.
+
+## Ranged Actions
+
+### Aim
+<OptionCost line="Movement · Ranged weapon" />
+
+If your target didn't move during its last turn, you can use your movement to stand still, hold your breath, and aim at it with a ranged weapon. Until the end of this turn, your next ranged attack against that target has advantage.
+
+Aiming requires concentration. If you're concentrating on a spell when you aim, the spell ends.
+
+## Special Actions
+
+### Dirty Fighting
+<OptionCost line="Attack · Free hand" />
+
+Dirty fighting is a catch-all name for the frowned-upon grappling techniques that exploit an opponent.
+
+If you have [the Upper Hand](#the-upper-hand) against your target, you can replace one of your attacks with a dirty move from the list below. Make a contested grapple check against the target. If you fail, you provoke an opportunity attack from it. If you succeed, the dirty move takes effect.
+
+***Restrain.*** The target is grappled and restrained by you.
+
+***Headlock.*** The target is grappled by you and is suffocating (*Player's Handbook*, p. 183) until the grapple ends.
+
+***Eye Jab.*** The target is blinded until the end of its next turn. You can also shove the target as part of the dirty move, but with disadvantage.
+
+***Groin Shot.*** The target is stunned until the end of its next turn. You can also shove the target as part of the dirty move, but with disadvantage.
+
+Once you use a dirty move against a target, you can't succeed with the same move against it again until the combat ends.
+
+### Sunder
+<OptionCost line="Action · Heavy or Sundering · Superiority" />
+
+You can use your action to deliver a series of blows aimed at the chinks in a creature's armor or shield. Instead of damaging the target, you try to sunder its heavy armor (or a piece of armor with the Hard property) or its shield. Flexible armor, such as chain mail, and soft materials, such as leather, can't be sundered.
+
+Make a single melee attack against the target, with advantage. If it hits, roll damage, but you can't add extra damage dice from class features or spells, such as Divine Smite or Sneak Attack. Then add the following:
+
+- +2 for each extra attack you can make in a round
+- +2 if the target is grappled, and +2 if it's prone
+- +5 if your weapon has the [Sundering](/dnd/weapons/properties/#sundering) property
+
+If the total equals or exceeds the armor's or shield's Hardness (its AC as an object: 19 for iron and steel; see the Object Armor Class table, *Dungeon Master's Guide*, p. 246), you sunder the armor or the shield (your choice). Sundered armor or a sundered shield grants 2 less AC until it's repaired, and it can't be sundered again.
+
+You can also try to sunder a smaller item held in a hand, if the DM allows it, but you make the attack roll with disadvantage.
+
+### Body-Shield
+<OptionCost line="Movement · Restrained target" />
+
+While a creature is restrained by you, you can use half your movement to make a grapple check against it, positioning it to shield you from one or more hostile creatures you're aware of. If the creature is your size, it gives you half cover (+2 AC). If it's one size larger than you, it gives you three-quarters cover (+5 AC).
+
+If the creature you're shielding yourself with becomes stunned, paralyzed, or unconscious, you must make a Strength (Athletics) check each time you're attacked: DC 15, plus 5 for each size category it's larger than you. On a failure, you don't benefit from the cover.
+
+## Movement Actions
+
+### Charge
+<OptionCost line="Movement and action · Superiority" />
+
+When you, or a mount you're riding, move at least 20 feet toward a target, you can declare a charge. You need a clear path to the target, and nothing can hinder your way (such as difficult terrain). If you end the move within reach of the target, you can use your action to follow it up with one of these options:
+
+***Strike.*** You make one melee attack with advantage. It deals 1 extra damage for every 5 feet you charged, up to your Strength or Constitution modifier (your choice, minimum of 1). If your mount provided the movement, you can use its Strength or Constitution modifier instead of your own.
+
+***Slam.*** You shove the target (*Player's Handbook*, p. 195) with advantage. If you succeed, the target is pushed twice the normal distance, or pushed the normal distance and knocked prone. You can move up to 5 feet in the direction you shove it. If you fail, you provoke an opportunity attack from the target.
+
+***Tackle.*** You try to grapple the target, with advantage. If you fail, you provoke an opportunity attack from the target and fall prone. If you succeed, you and the target both fall prone, and the target is grappled.
+
+### Drive Back
+<OptionCost line="Attack" />
+
+You can use one of your attacks to try to force back a standing creature no larger than you. Make a Charisma (Intimidation) check against a DC equal to 10 + the target's Wisdom (Insight) modifier. If you have [the Upper Hand](#the-upper-hand) against the target, you have advantage on the check.
+
+If you succeed, the target backs away from you 5 feet, and you can move 5 feet toward it as part of this attack. If you fail, you provoke an opportunity attack from the target, or it can use its reaction to use Drive Back against you.
+
+### Brace
+<OptionCost line="Movement" />
+
+You can use your movement to move up to half your speed to a solid object and brace yourself against it, using both hands. While you keep your grip, checks made to move you or knock you prone have disadvantage, and you have advantage on saving throws against being moved or knocked prone.
+
+The effect lasts as long as you keep your grip and don't use your hands for anything else. It ends if you're moved more than 5 feet away from the object or knocked prone.
+
+## Stealth Actions
+
+### Distraction
+<OptionCost line="Action" />
+
+While you're hidden, you can throw a pebble or make a sound to confuse and distract nearby creatures. You must know each creature's approximate location or the direction it's moving. Make a Dexterity (Sleight of Hand) or Charisma (Performance) check, depending on how you distract them, contested by each creature's Wisdom (Insight) or Intelligence (Investigation) check (its choice). A creature that's alert uses its passive score instead.
+
+If you succeed against a creature, it's distracted until the end of its next turn. A distracted creature has disadvantage on Wisdom (Perception) checks and can't use its passive Perception. You have advantage on attack rolls and grapple checks against a distracted creature, and if you grapple it while it's distracted, it's surprised until the end of its next turn.
+
+If you fail, each creature makes a Wisdom (Perception) check with advantage, contested by your Dexterity (Stealth) check. Your passive Stealth doesn't apply.
+
+### Stealth Grapple
+<OptionCost line="Attack" />
+
+While you're hidden from your target, if your Stealth check total or passive Stealth is higher than the passive Perception of every nearby creature, you can come out of hiding and make a grapple check against the target with advantage. If you succeed, you can use your reaction to follow up with one of the effects below. If you fail, you provoke an opportunity attack or an [Opportunity Grapple](#opportunity-grapple) from the target.
+
+The chosen effect lasts as long as you maintain the grapple. While you maintain it, creatures other than your target have advantage on attack rolls against you, and you have disadvantage on Dexterity saving throws.
+
+***Gag.*** You try to cover the target's mouth so it can't make a sound. Make another grapple check against it. On a success, the target is gagged until the grapple ends. A gagged creature can't cast spells with verbal components, and its speech is muffled and hard to understand.
+
+***Choke Hold.*** You grab the target by the throat to stop it from breathing. Make another grapple check against it, with disadvantage. On a success, the target is also gagged and is suffocating (*Player's Handbook*, p. 183) until the grapple ends.
+
+***Silent Takedown.*** If the target is already grappled and gagged by you, you can try to strike it with a weapon that has the [Finesse](/dnd/weapons/properties/#finesse-heavy-and-light) or [Concealed](/dnd/weapons/properties/#concealed) property. Make a grapple check to keep your hold on it. If you succeed, you can make one special melee attack against it, and it has vulnerability to that attack's damage.
+
+### Stealth Drag
+<OptionCost line="Movement" />
+
+While you're grappling a creature that can't speak, you can try to hide again, making the Dexterity (Stealth) check with disadvantage. On a success, your speed isn't halved for dragging the grappled creature.
+
+### Coup de Grace
+<OptionCost line="Attack" />
+
+When you make an attack that would be an automatic critical hit against a defenseless target, make an attack roll as normal. If the result equals or exceeds the target's AC minus its Dexterity modifier, the target takes damage equal to its current hit points and is dying. If you miss, the target instead takes damage equal to half its current hit points.
+
+## Melee Reactions
+
+### Deflect
+<OptionCost line="Reaction · Not Finesse · Superiority" />
+
+When a creature you can see makes a melee attack against you and you have [the Upper Hand](#the-upper-hand) against it, you can use your reaction to try to deflect the attack, as long as its damage hasn't been rolled yet. Attacks with [Flexible weapons](/dnd/weapons/flexible/), such as flails, can't be deflected.
+
+If you're proficient with the weapon you're wielding, roll its damage dice without any modifiers and reduce the attack's damage by the result.
+
+***Parry and Riposte.*** A weapon with the [Parry](/dnd/weapons/properties/#parry) or [Riposte](/dnd/weapons/properties/#riposte) property changes how Deflect works with it. See those properties.
+
+### Counter
+<OptionCost line="Reaction · Finesse or Parry · Superiority" />
+
+When a creature misses you with a melee attack by 10 or more and you have [the Upper Hand](#the-upper-hand) against it, you can use your reaction to make one melee attack against it. You can't Counter while you're benefiting from the Dodge action.
+
+### Raise Shield
+<OptionCost line="Reaction" />
+
+If you're wielding a shield and a creature hits you with a melee attack, you can use your reaction to put your shield between you and the blow, increasing your AC by 2 against that attack and possibly causing it to miss. The shield is damaged in the process and takes a cumulative −1 penalty to its AC each time you block this way. If the shield's AC bonus reaches +0, it's destroyed.
+
+Only a magic shield can block a critical hit. A magic shield also repairs a number of points of this penalty equal to its enchantment bonus each long rest.
+
+### Opportunity Grapple
+<OptionCost line="Reaction or opportunity attack · Free hand" />
+
+You reach out with a free hand and try to grapple a creature. Make a grapple check (see [Grappling](#grappling)). If the opportunity grapple was provoked by the target's movement and you succeed, you and the target both move 5 feet in the direction it was trying to go, and its speed becomes 0.
+
+### Give Ground
+<OptionCost line="Reaction · Superiority" />
+
+When you're hit by a melee attack and you didn't move during your last turn, you can use your reaction to move 5 feet away from the attacker, reducing the damage you take by 1d6 (to a minimum of 1 damage), as long as your speed is greater than 0. This movement doesn't provoke an opportunity attack from the attacker, and the attacker can immediately follow you into the space you left as a free action.
+
+You can't Give Ground while you're grappled or prone, if you're already in difficult terrain, or if you'd move into difficult terrain.

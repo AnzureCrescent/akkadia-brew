@@ -68,6 +68,31 @@ export const collections = {
 		schema: z.strictObject({ name: text, cost: cell, damage: cell, save: cell }),
 	}),
 
+	/** src/content/dnd/combat-options/*.md: one file per combat option, shown on /dnd/combat-options/. */
+	dndCombatOptions: defineCollection({
+		loader: glob({ pattern: '*.md', base: './src/content/dnd/combat-options' }),
+		schema: z.strictObject({
+			name: text,
+			/** Which group it's listed under on the page. */
+			category: z.enum([
+				'Melee Strikes',
+				'Ranged Actions',
+				'Special Actions',
+				'Movement Actions',
+				'Stealth Actions',
+				'Melee Reactions',
+			]),
+			/** Its place inside the group: 1 is first. */
+			order: z.number(),
+			/** The line under the name, as in the brew: "Attack · Not Finesse · Superiority". */
+			uses: text,
+			/** One line for the finder table and weapon pages. */
+			summary: text,
+			/** Properties that let a weapon use the option even if it doesn't meet the requirement. */
+			unlocked_by: z.array(text).optional(),
+		}),
+	}),
+
 	/** src/content/dnd/classes.yaml: the class list on /dnd/classes/. */
 	dndClasses: defineCollection({
 		loader: file('./src/content/dnd/classes.yaml', {

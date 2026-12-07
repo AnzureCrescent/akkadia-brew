@@ -491,6 +491,32 @@ h1#_top,
 	border: 1px solid var(--ab-acc);
 	color: var(--ab-acc);
 }
+.sl-markdown-content .ab-option {
+	margin-top: 2rem;
+}
+.ab-ofinder td .ab-badge {
+	margin-inline-start: 0.35rem;
+}
+.sl-markdown-content .ab-optlist {
+	padding: 0;
+	list-style: none;
+}
+.sl-markdown-content .ab-optlist li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25rem 0.4rem;
+	padding-block: 0.5rem;
+	border-top: 1px solid var(--ab-line);
+}
+.sl-markdown-content .ab-optlist li:first-child {
+	border-top: 0;
+}
+.ab-optlist__does {
+	flex-basis: 100%;
+	color: var(--ab-muted);
+	font-size: 0.95rem;
+}
 .sl-markdown-content .ab-note--box {
 	padding: 0.25rem 1.25rem 0.75rem;
 	border-radius: 0 12px 12px 0;

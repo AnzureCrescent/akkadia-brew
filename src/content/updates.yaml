@@ -8,7 +8,13 @@
   system: dnd
   title: Combat Options
   link: /dnd/combat-options/
-  note: Changes to standard actions, the Upper Hand, and 21 techniques anyone can use in a fight.
+  note: 21 techniques anyone can use in a fight, with a finder by what you're spending and the weapon in your hand.
+
+- date: 2026-12-07
+  system: dnd
+  title: Standard Actions
+  link: /dnd/standard-actions/
+  note: Grappling, flanking, disarming, marking, and overrun and tumble, as they work on the server.
 
 - date: 2026-12-07
   system: dnd

@@ -1,0 +1,51 @@
+---
+title: D&D 5e
+description: The Torre de Akkadia compendium, our D&D 5e server's house rules and homebrew.
+---
+
+import SectionCards from '~/components/SectionCards.astro';
+
+Welcome, traveler, to the Torre de Akkadia compendium. Every option, item and house rule used on the server lives here, gathered in one place so nothing gets lost between channels. The house rules come first, since they apply to everyone at the table. The new options follow: what you can play, what you can carry, and what you can bolt onto either. Anything not covered here works as written in the core rules.
+
+## House Rules
+
+<SectionCards
+	cards={[
+		{
+			title: 'Combat Options',
+			text: 'Changes to standard actions, and techniques anyone can use to feint, charge, grapple, and parry.',
+			href: '/dnd/combat-options/',
+		},
+	]}
+/>
+
+## Character Options
+
+<SectionCards
+	cards={[
+		{ title: 'Races' },
+		{ title: 'Classes', text: 'Every class on the server, with its role and how it plays.', href: '/dnd/classes/' },
+		{ title: 'Backgrounds' },
+		{ title: 'Feats' },
+		{ title: 'Spells' },
+	]}
+/>
+
+## Equipment
+
+<SectionCards
+	cards={[
+		{
+			title: 'Weapons',
+			text: 'Every weapon in 13 groups, a searchable table of all of them, properties, ammunition and bombs.',
+			href: '/dnd/weapons/',
+		},
+		{ title: 'Armor' },
+		{ title: 'Mundane Items' },
+		{ title: 'Magic Items' },
+	]}
+/>
+
+## Upgrades
+
+<SectionCards cards={[{ title: 'Echoes of Battle' }, { title: 'Grafts' }]} />

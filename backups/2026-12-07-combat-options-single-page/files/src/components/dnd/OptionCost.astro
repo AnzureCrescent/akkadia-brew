@@ -1,0 +1,23 @@
+---
+/**
+ * The line under a combat option's name, written like the brew with " · " between the parts:
+ *   <OptionCost line="Attack · Not Finesse · Superiority" />
+ * The first part is what it costs, the middle ones what it requires, and a last "Superiority"
+ * means it can take a superiority die.
+ */
+interface Props {
+	line: string;
+}
+const parts = Astro.props.line
+	.split('·')
+	.map((s) => s.trim())
+	.filter(Boolean);
+const superiority = parts.at(-1)?.toLowerCase() === 'superiority';
+const [cost, ...needs] = superiority ? parts.slice(0, -1) : parts;
+---
+
+<p class="ab-option-line">
+	<span class="ab-badge" title="Cost">{cost}</span>
+	{needs.map((n) => <span class="ab-badge ab-badge--quiet" title="Requires">{n}</span>)}
+	{superiority && <span class="ab-badge ab-badge--superiority" title="Can take a superiority die">Superiority</span>}
+</p>

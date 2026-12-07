@@ -1,4 +1,5 @@
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
+import { getCombatOptions } from './lib/dnd/combat';
 import { getDnd } from './lib/dnd/data';
 import { slugify } from './lib/slug';
 import { sectionFromPath } from './lib/systems';
@@ -16,7 +17,7 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  * Runs for every page before it is drawn:
  * 1. Shows only the sidebar of the game the page belongs to.
  * 2. Turns each weapon group link (Axes, Blades...) into a folder listing its weapons.
- * 3. Adds the weapon tables, bombs and properties to "On this page".
+ * 3. Adds the weapon tables, bombs, properties and combat options to "On this page".
  * The Previous/Next links at the bottom of pages are turned off in astro.config.mjs (pagination: false).
  */
 export const onRequest = defineRouteMiddleware(async (context) => {
@@ -78,6 +79,16 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 			const parent = toc.items.find((i) => i.slug === 'bomb-variants') ?? toc.items.at(-1)!;
 			for (const b of dnd.bombs) {
 				parent.children.push({ depth: 3, slug: `${slugify(b.data.name)}-bomb`, text: `${b.data.name} Bomb`, children: [] });
+			}
+		}
+		if (toc && rel === 'dnd/combat-options') {
+			const options = await getCombatOptions();
+			for (const item of toc.items) {
+				for (const o of options) {
+					if (slugify(o.category) === item.slug) {
+						item.children.push({ depth: 3, slug: o.anchor, text: o.name, children: [] });
+					}
+				}
 			}
 		}
 		if (toc && rel === 'dnd/weapons/properties') {

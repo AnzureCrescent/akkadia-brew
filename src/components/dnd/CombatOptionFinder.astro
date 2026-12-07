@@ -1,0 +1,138 @@
+---
+/**
+ * The quick-reference table at the top of Combat Options: filter by what you're spending,
+ * the weapon in your hand, and whether the option takes a superiority die.
+ */
+import { getDnd } from '../../lib/dnd/data';
+import { getCombatOptions, optionsFor, SPENDS } from '../../lib/dnd/combat';
+
+const dnd = await getDnd();
+const options = await getCombatOptions();
+const groups = dnd.groups.filter((g) => g.type !== 'Switch');
+
+// For each weapon, the weapon-based options it can use: { "axes/greataxe": ["power-attack", ...] }.
+const fits: Record<string, string[]> = {};
+for (const w of dnd.weapons) {
+	if (w.group.type === 'Switch') continue;
+	fits[`${w.group.id}/${w.slug}`] = optionsFor(w, options).map((f) => f.option.id);
+}
+const spendKey = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
+---
+
+<div class="ab-ofinder" data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<label class="ab-select">
+			<span>Your weapon</span>
+			<select data-weapon aria-label="The weapon in your hand">
+				<option value="">Any weapon</option>
+				{
+					groups.map((g) => (
+						<optgroup label={g.name}>
+							{g.weapons.map((w) => (
+								<option value={`${g.id}/${w.slug}`}>{w.title}</option>
+							))}
+						</optgroup>
+					))
+				}
+			</select>
+		</label>
+		<button type="button" class="ab-chip" data-sup aria-pressed="false">Superiority only</button>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<div class="ab-chips" role="group" aria-label="What you're spending">
+		{
+			['All', ...SPENDS].map((s) => (
+				<button type="button" class="ab-chip" data-spend={s === 'All' ? '' : spendKey(s)} aria-pressed={String(s === 'All')}>
+					{s === 'All' ? 'Anything' : s}
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-scroll">
+		<table class="ab-table ab-stack">
+			<thead>
+				<tr>
+					<th>Option</th>
+					<th>Cost</th>
+					<th>Requires</th>
+					<th>What it does</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					options.map((o) => (
+						<tr
+							data-id={o.id}
+							data-spends={o.spends.map(spendKey).join(' ')}
+							data-sup={o.superiority ? '1' : ''}
+							data-any={o.weaponBased ? '' : '1'}
+						>
+							<td data-l="Option">
+								<a class="ab-weapon-link" href={`#${o.anchor}`}>
+									{o.name}
+								</a>
+								<small>{o.category}</small>
+							</td>
+							<td data-l="Cost">
+								{o.cost}
+								{o.superiority && <span class="ab-badge ab-badge--superiority">Superiority</span>}
+							</td>
+							<td data-l="Requires">
+								{o.requires.length ? o.requires.join(', ') : '—'}
+								{o.unlockedBy.length > 0 && <small>or {o.unlockedBy.map((p) => p.name).join(' or ')}</small>}
+							</td>
+							<td data-l="Does">{o.summary}</td>
+						</tr>
+					))
+				}
+				<tr class="ab-empty" hidden>
+					<td colspan="4">No option fits all of that. Try fewer filters.</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<script is:inline type="application/json" data-fits set:html={JSON.stringify(fits)} />
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-ofinder')) {
+		const fits: Record<string, string[]> = JSON.parse(root.querySelector('[data-fits]')!.textContent || '{}');
+		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr:not(.ab-empty)')];
+		const empty = root.querySelector<HTMLTableRowElement>('.ab-empty')!;
+		const weapon = root.querySelector<HTMLSelectElement>('[data-weapon]')!;
+		const sup = root.querySelector<HTMLButtonElement>('[data-sup]')!;
+		const count = root.querySelector<HTMLElement>('[data-count]')!;
+		let spend = '';
+
+		function draw() {
+			const usable = weapon.value ? new Set(fits[weapon.value] ?? []) : null;
+			const supOnly = sup.getAttribute('aria-pressed') === 'true';
+			let shown = 0;
+			for (const row of rows) {
+				const ok =
+					(!spend || (row.dataset.spends ?? '').split(' ').includes(spend)) &&
+					(!supOnly || row.dataset.sup === '1') &&
+					(!usable || row.dataset.any === '1' || usable.has(row.dataset.id!));
+				row.hidden = !ok;
+				if (ok) shown++;
+			}
+			empty.hidden = shown > 0;
+			count.textContent = `${shown} of ${rows.length}`;
+		}
+
+		root.addEventListener('click', (e) => {
+			const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-spend]');
+			if (chip) {
+				spend = chip.dataset.spend ?? '';
+				for (const b of root.querySelectorAll('[data-spend]')) b.setAttribute('aria-pressed', String(b === chip));
+				draw();
+			}
+		});
+		sup.addEventListener('click', () => {
+			sup.setAttribute('aria-pressed', String(sup.getAttribute('aria-pressed') !== 'true'));
+			draw();
+		});
+		weapon.addEventListener('change', draw);
+		draw();
+	}
+</script>

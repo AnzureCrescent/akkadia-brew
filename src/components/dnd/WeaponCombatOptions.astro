@@ -1,0 +1,42 @@
+---
+/** The "Combat options" section of a weapon page: the options this weapon's properties and damage allow. */
+import { getCombatOptions, optionsFor } from '../../lib/dnd/combat';
+import type { Weapon } from '../../lib/dnd/data';
+import { withBase } from '../../lib/url';
+
+interface Props {
+	weapon: Weapon;
+}
+const fits = optionsFor(Astro.props.weapon, await getCombatOptions());
+---
+
+<h2 id="combat-options">Combat options</h2>
+{
+	fits.length > 0 && (
+		<>
+			<p>If you're proficient with it, this weapon meets the requirements of these combat options:</p>
+			<ul class="ab-optlist">
+				{fits.map(({ option: o, via }) => (
+					<li>
+						<a class="ab-weapon-link" href={o.href}>
+							{o.name}
+						</a>
+						<span class="ab-badge">{o.cost}</span>
+						{o.superiority && <span class="ab-badge ab-badge--superiority">Superiority</span>}
+						{via.length > 0 && (
+							<span class="ab-badge ab-badge--quiet">
+								{via.length === 1 ? `${via[0].name} property` : `${via.map((p) => p.name).join(' and ')} properties`}
+							</span>
+						)}
+						<span class="ab-optlist__does">{o.summary}</span>
+					</li>
+				))}
+			</ul>
+		</>
+	)
+}
+<p class="ab-meta">
+	Options that don't depend on the weapon, such as Charge and Give Ground, work with this one too. See <a
+		href={withBase('dnd/combat-options/')}>Combat Options</a
+	>.
+</p>

@@ -1,0 +1,25 @@
+---
+/**
+ * The full text of every combat option in one group, from src/content/dnd/combat-options/*.md.
+ *   <CombatOptionList category="Melee Strikes" />
+ */
+import { render } from 'astro:content';
+import { getCombatOptions, type Category } from '../../lib/dnd/combat';
+import OptionCost from './OptionCost.astro';
+
+interface Props {
+	category: Category;
+}
+const options = (await getCombatOptions()).filter((o) => o.category === Astro.props.category);
+const items = await Promise.all(options.map(async (o) => ({ o, Content: (await render(o.entry)).Content })));
+---
+
+{
+	items.map(({ o, Content }) => (
+		<section class="ab-option">
+			<h3 id={o.anchor}>{o.name}</h3>
+			<OptionCost line={o.uses} />
+			<Content />
+		</section>
+	))
+}
