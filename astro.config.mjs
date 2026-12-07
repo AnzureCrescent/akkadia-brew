@@ -61,7 +61,7 @@ export default defineConfig({
 						{ label: 'Overview', slug: 'dnd' },
 						{
 							label: 'House Rules',
-							items: [soon('Combat Options', '/dnd/#house-rules')],
+							items: [{ label: 'Combat Options', slug: 'dnd/combat-options' }],
 						},
 						{
 							label: 'Character Options',

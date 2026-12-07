@@ -2,4 +2,4 @@
 name: Riposte
 ---
 
-The weapon has a catching or deflecting feature that lets you parry incoming attacks with it. When a melee attack hits you, you can use your reaction before its damage is rolled to parry it with the weapon. Roll the weapon's damage die (without modifiers) and reduce the damage you take by the result. If this reaction reduces the attack's damage to 0, you can make one attack with the weapon as part of the same reaction.
+The weapon is balanced to strike back the moment a blow is turned aside. You can use [Deflect](/dnd/combat-options/#deflect) with it without having the [Upper Hand](/dnd/combat-options/#the-upper-hand), even if it has the Finesse property. If your Deflect reduces the attack's damage to 0, you can make one melee attack with the weapon against the attacker as part of the same reaction.

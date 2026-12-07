@@ -2,4 +2,4 @@
 name: Parry
 ---
 
-When you're hit by an attack while you're wielding a weapon with this property and no shield, you can use your reaction to try to reduce the damage. Roll the weapon's damage dice twice and reduce the damage you take by the total. If the weapon also has the [Riposte](/dnd/weapons/properties/#riposte) property, this roll replaces Riposte's roll.
+The weapon has a catching or deflecting feature built for defense. While you wield it and no shield, you can use [Deflect](/dnd/combat-options/#deflect) with it without having the [Upper Hand](/dnd/combat-options/#the-upper-hand), even if it has the Finesse property, and you roll its damage dice twice instead of once.

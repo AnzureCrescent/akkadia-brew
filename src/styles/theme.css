@@ -478,6 +478,23 @@ h1#_top,
 	background: transparent;
 	border: 1px solid var(--ab-line);
 }
+
+/* Combat options: the cost line under each option's name, and the Upper Hand box. */
+.sl-markdown-content .ab-option-line {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin-top: 0.4rem;
+}
+.ab-badge--superiority {
+	background: transparent;
+	border: 1px solid var(--ab-acc);
+	color: var(--ab-acc);
+}
+.sl-markdown-content .ab-note--box {
+	padding: 0.25rem 1.25rem 0.75rem;
+	border-radius: 0 12px 12px 0;
+}
 .ab-meta {
 	color: var(--ab-muted);
 	font-size: 0.95em;
