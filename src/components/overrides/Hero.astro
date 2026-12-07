@@ -1,0 +1,10 @@
+---
+// The landing page title: a modest heading instead of Starlight's big centred hero.
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline } = data.hero || {};
+---
+
+<div class="ab-hero">
+	<h1 id="_top" data-page-title>{title}</h1>
+	{tagline && <p class="ab-hero__tagline" set:html={tagline} />}
+</div>

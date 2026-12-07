@@ -1,0 +1,156 @@
+# Polearms: one entry per weapon, grouped into the same tables as the brew.
+# Every weapon here gets its own page. The README explains each field.
+name: Polearms
+type: Melee
+order: 5
+tables:
+  - heading: Simple Polearms
+    tier: Simple
+    weapons:
+      - name: Crook
+        cost: 1 gp
+        damage: 2d4 bludgeoning
+        weight: 5 lb.
+        properties: Finesse, nonlethal, tripping, two-handed
+
+      - name: Javelin
+        cost: 5 sp
+        damage: 1d6 piercing
+        weight: 2 lb.
+        properties: Fragile (5), sharp (1), thrown (30/120)
+
+      - name: Longspear
+        cost: 5 gp
+        damage: 1d8 piercing
+        weight: 9 lb.
+        properties: Heavy, long, momentum, reach, sharp (1), threatening, two-handed
+
+      - name: Quarterstaff
+        cost: 2 sp
+        damage: 1d6 bludgeoning
+        weight: 4 lb.
+        properties: Finesse, nonlethal, riposte, versatile (2d4)
+
+      - name: Spear
+        cost: 1 gp
+        damage: 1d6 piercing
+        weight: 3 lb.
+        properties: Finesse, momentum, sharp (1), threatening, thrown (20/60), versatile (1d8)
+
+      - name: Spear, boar
+        cost: 5 gp
+        damage: 1d6 piercing
+        weight: 8 lb.
+        properties: Grappling, preventing, versatile (1d8)
+  - heading: Martial Polearms
+    tier: Martial
+    weapons:
+      - name: Boarding gaff
+        cost: 8 gp
+        damage: 2d4 piercing
+        weight: 8 lb.
+        properties: Double-sided, grappling, hooked, tripping, two-handed
+
+      - name: Glaive
+        cost: 20 gp
+        damage: 1d10 slashing
+        weight: 6 lb.
+        properties: Heavy, reach, sweeping, two-handed
+
+      - name: Guisarme
+        cost: 12 gp
+        damage: 1d10 piercing
+        weight: 10 lb.
+        properties: Heavy, long, reach, slow, threatening, tripping, two-handed
+
+      - name: Halberd
+        cost: 20 gp
+        damage: 1d12 piercing or slashing
+        weight: 6 lb.
+        properties: Heavy, long, reach, slow, threatening, two-handed, wounding
+
+      - name: Harpoon
+        cost: 5 gp
+        damage: 1d8 piercing
+        weight: 4 lb.
+        properties: Grappling, hooked, sharp (1), thrown (20/60)
+
+      - name: Lance, combat
+        cost: 10 gp
+        damage: 1d10 piercing
+        weight: 6 lb.
+        properties: Limit (mounted), long, momentum, reach
+
+      - name: Lance, great
+        cost: 20 gp
+        damage: 2d6 piercing
+        weight: 10 lb.
+        properties: Heavy, limit (mounted), long, momentum, reach, slow, wounding
+
+      - name: Lance, light
+        cost: 7 gp
+        damage: 2d4 piercing
+        weight: 4 lb.
+        properties: Finesse, limit (mounted), long, momentum, reach
+
+      - name: Lucerne
+        cost: 15 gp
+        damage: 1d10 bludgeoning or piercing
+        weight: 12 lb.
+        properties: Heavy, long, reach, slow, sundering (2), threatening, two-handed
+
+      - name: Pike
+        cost: 5 gp
+        damage: 1d10 piercing
+        weight: 18 lb.
+        properties: Heavy, long, reach, sharp (1), slow, threatening, two-handed
+
+      - name: Pincer staff
+        cost: 15 gp
+        damage: 1d4 piercing
+        weight: 10 lb.
+        properties: Grappling, long, preventing, reach, two-handed
+
+      - name: Ranseur
+        cost: 25 gp
+        damage: 2d4 piercing
+        weight: 12 lb.
+        properties: Disarming, heavy, long, reach, sharp (1), slow, threatening, two-handed
+
+      - name: Spear, hooked
+        cost: 2 gp
+        damage: 1d6 piercing
+        weight: 3 lb.
+        properties: Finesse, grappling, hooked, light, sharp (1), tripping, versatile (1d8)
+
+      - name: Spear, talon
+        cost: 5 gp
+        damage: 1d6 piercing
+        weight: 4 lb.
+        properties: Disarming, finesse, sharp (1), versatile (1d8)
+
+      - name: Spear, weighted
+        cost: 7 sp
+        damage: 2d4 bludgeoning or piercing
+        weight: 8 lb.
+        properties: Finesse, riposte, sharp (1), two-handed
+
+      - name: Trident
+        cost: 5 gp
+        damage: 1d8 piercing
+        weight: 4 lb.
+        properties: Disarming, finesse, sharp (1), threatening, thrown (20/60), versatile (1d10)
+
+      - name: Trident, great
+        cost: 12 gp
+        damage: 1d12 piercing
+        weight: 8 lb.
+        properties: Disarming, sharp (1), slow, threatening, two-handed
+  - heading: Exotic Polearms
+    tier: Exotic
+    weapons:
+      - name: Greatspear
+        cost: 55 gp
+        damage: 1d12 piercing
+        weight: 25 lb.
+        properties: Heavy, massive, reach, two-handed

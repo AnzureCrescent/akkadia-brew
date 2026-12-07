@@ -1,0 +1,69 @@
+# Thrown Weapons: one entry per weapon, grouped into the same tables as the brew.
+# Every weapon here gets its own page. The README explains each field.
+name: Thrown Weapons
+type: Ranged
+order: 11
+grants: Thrown
+tables:
+  - heading: Simple Thrown Weapons
+    tier: Simple
+    weapons:
+      - name: Dagger, throwing
+        cost: 8 gp
+        damage: 1d4 piercing
+        weight: ¼ lb.
+        range: 30/120
+        properties: Light, limit (only thrown)
+
+      - name: Dart/shuriken
+        cost: 5 cp
+        damage: 1d4 piercing
+        weight: ¼ lb.
+        range: 20/60
+        properties: Light
+
+      - name: Sling
+        cost: 1 sp
+        damage: 1d4 bludgeoning
+        weight: —
+        range: 30/120
+        properties: Light, pellets
+  - heading: Martial Thrown Weapons
+    tier: Martial
+    weapons:
+      - name: Boomerang
+        cost: 2 gp
+        damage: 1d4 bludgeoning
+        weight: ¼ lb.
+        range: 60/180
+        properties: Concealed, finesse, light, returning
+
+      - name: Chakram
+        cost: 2 gp
+        damage: 1d4 slashing
+        weight: 1 lb.
+        range: 20/60
+        properties: Light, returning
+  - heading: Exotic Thrown Weapons
+    tier: Exotic
+    weapons:
+      - name: Bomb
+        cost: 25 gp
+        damage: 1d10 fire
+        weight: 1 lb.
+        range: 60/180
+        properties: Bomb, finesse, light
+
+      - name: Edged card
+        cost: 5 gp
+        damage: 1d6 slashing
+        weight: —
+        range: 20/60
+        properties: Concealed, light, nonlethal
+
+      - name: Goliath sling
+        cost: 155 gp
+        damage: 1d10 bludgeoning
+        weight: 1 lb.
+        range: 100/400
+        properties: Brutal, heavy, limit (not mounted), pellets, slow, strength (13), tension, two-handed, volley, wounding

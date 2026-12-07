@@ -1,0 +1,308 @@
+# Firearms: one entry per weapon, grouped into the same tables as the brew.
+# Every weapon here gets its own page. The README explains each field.
+name: Firearms
+type: Ranged
+order: 10
+tables:
+  - heading: Medieval Firearms
+    grants: Misfire (2), Sundering (3)
+    weapons:
+      - name: Handgonne
+        cost: 240 gp
+        damage: 2d12 piercing
+        weight: 7 lb.
+        range: 150/600
+        properties: Loading (4), two-handed
+
+      - name: Ten-eyed gonne
+        cost: 920 gp
+        damage: 2d12 piercing
+        weight: 27 lb.
+        range: 15/45
+        properties: Buckshot (5), heavy, loading (40), mag (2), two-handed
+
+      - name: Two-faced gonne
+        cost: 370 gp
+        damage: 2d12 piercing
+        weight: 11 lb.
+        range: 150/600
+        properties: Heavy, loading (8), mag (2), two-handed
+  - heading: Renaissance Firearms
+    grants: Misfire (1), Velocity
+    weapons:
+      - name: Arquebus
+        cost: 300 gp
+        damage: 2d10 piercing
+        weight: 10 lb.
+        range: 200/800
+        properties: Loading (9), two-handed
+
+      - name: Blunderbuss
+        cost: 330 gp
+        damage: 2d8 piercing
+        weight: 11 lb.
+        range: 30/90
+        properties: Buckshot (3), loading (2), two-handed
+
+      - name: Breechloading carbine
+        cost: 540 gp
+        damage: 2d10 piercing
+        weight: 9 lb.
+        range: 150/1500
+        properties: Loading (1), two-handed
+
+      - name: Caliver
+        cost: 270 gp
+        damage: 2d10 piercing
+        weight: 7 lb.
+        range: 250/1000
+        properties: Caliber (1), loading (9), two-handed
+
+      - name: Carbine
+        cost: 580 gp
+        damage: 2d12 piercing
+        weight: 7 lb.
+        range: 250/1000
+        properties: Caliber (1), loading (6), two-handed
+
+      - name: Duck's foot pistol
+        cost: 550 gp
+        damage: 1d8 piercing
+        weight: 2 lb.
+        range: 30/90
+        properties: Buckshot (4), light, loading (12)
+
+      - name: Flintlock carbine
+        cost: 490 gp
+        damage: 2d12 piercing
+        weight: 4 lb.
+        range: 200/800
+        properties: Loading (6), two-handed
+
+      - name: Flintlock musket
+        cost: 400 gp
+        damage: 2d12 piercing
+        weight: 13 lb.
+        range: 300/1000
+        properties: Caliber (2), loading (3), two-handed
+
+      - name: Flintlock pistol
+        cost: 400 gp
+        damage: 2d10 piercing
+        weight: 3 lb.
+        range: 200/800
+        properties: Light, loading (2), point blank
+
+      - name: Fowling piece, double
+        cost: 340 gp
+        damage: 1d6 piercing
+        weight: 17 lb.
+        range: 30/90
+        properties: Buckshot (5), loading (12), mag (2), two-handed
+
+      - name: Fowling piece, single
+        cost: 270 gp
+        damage: 1d6 piercing
+        weight: 10 lb.
+        range: 30/90
+        properties: Buckshot (5), loading (6), two-handed
+
+      - name: Fusil ordinaire
+        cost: 300 gp
+        damage: 2d12 piercing
+        weight: 7 lb.
+        range: 200/800
+        properties: Caliber (1), loading (6), two-handed
+
+      - name: Jäger rifle
+        cost: 600 gp
+        damage: 2d10 piercing
+        weight: 11 lb.
+        range: 200/2000
+        properties: Caliber (1), loading (9), two-handed
+
+      - name: Jäger rifle, double
+        cost: 1,000 gp
+        damage: 2d10 piercing
+        weight: 20 lb.
+        range: 200/2000
+        properties: Caliber (1), loading (18), mag (2), two-handed
+
+      - name: Matchlock musket
+        cost: 350 gp
+        damage: 2d12 piercing
+        weight: 21 lb.
+        range: 300/1000
+        properties: Caliber (2), loading (9), two-handed
+
+      - name: Pocket pistol
+        cost: 380 gp
+        damage: 1d8 piercing
+        weight: ½ lb.
+        range: 80/320
+        properties: Concealed, light, loading (3), point blank
+
+      - name: Puckle gun
+        cost: 3,600 gp
+        damage: 2d12 piercing
+        weight: 90 lb.
+        range: 150/600
+        properties: Limit (tripod), loading (14), mag (9), two-handed
+
+      - name: Snaphaunce pistol
+        cost: 250 gp
+        damage: 1d8 piercing
+        weight: 1 lb.
+        range: 125/500
+        properties: Light, loading (3), point blank
+
+      - name: Tantsutsu
+        cost: 350 gp
+        damage: 1d12 piercing
+        weight: 5 lb.
+        range: 125/500
+        properties: Light, loading (7), point blank
+
+      - name: Teppo
+        cost: 340 gp
+        damage: 1d10 piercing
+        weight: 9 lb.
+        range: 150/600
+        properties: Loading (9), two-handed
+
+      - name: Wall gun
+        cost: 850 gp
+        damage: 2d12 piercing
+        weight: 28 lb.
+        range: 300/1000
+        properties: Caliber (3), limit (tripod), loading (6), two-handed
+
+      - name: Wheellock pistol
+        cost: 400 gp
+        damage: 1d10 piercing
+        weight: 3 lb.
+        range: 200/800
+        properties: Light, loading (3), point blank
+
+      - name: Winged tiger gun
+        cost: 440 gp
+        damage: 2d10 piercing
+        weight: 7 lb.
+        range: 150/600
+        properties: Loading (27), mag (3), two-handed
+  - heading: Industrial Firearms
+    grants: Velocity
+    weapons:
+      - name: Cartridge rifle
+        cost: 800 gp
+        damage: 2d10 piercing
+        weight: 6 lb.
+        range: 2000/6000
+        properties: Caliber (3), loading, two-handed
+
+      - name: Derringer
+        cost: 400 gp
+        damage: 1d10 piercing
+        weight: ½ lb.
+        range: 200/2000
+        properties: Concealed, light, loading (1), mag (2), point blank
+
+      - name: Double-barreled shotgun
+        cost: 1,800 gp
+        damage: 2d8 piercing
+        weight: 10 lb.
+        range: 30/90
+        properties: Buckshot (5), heavy, loading (1), mag (2), two-handed
+
+      - name: Lever-action carbine
+        cost: 2,400 gp
+        damage: 2d8 piercing
+        weight: 7 lb.
+        range: 1500/9000
+        properties: Caliber (3), loading (3), mag (7), two-handed
+
+      - name: Revolver
+        cost: 600 gp
+        damage: 2d8 piercing
+        weight: 2½ lb.
+        range: 400/4000
+        properties: Light, loading (2), mag (6), point blank
+
+      - name: Rifle-musket
+        cost: 600 gp
+        damage: 2d10 piercing
+        weight: 9 lb.
+        range: 2000/6000
+        properties: Caliber (2), loading (2), two-handed
+  - heading: Modern Firearms
+    grants: Velocity
+    weapons:
+      - name: Anti-material rifle
+        cost: 4,500 gp
+        damage: 3d12 piercing
+        weight: 35 lb.
+        range: 600/2400
+        properties: Brutal, caliber (4), critical, heavy, loading (1), two-handed, volley
+
+      - name: Assault rifle
+        cost: 2,500 gp
+        damage: 2d8 piercing
+        weight: 7 lb.
+        range: 150/600
+        properties: Automatic (10), caliber (5), loading, mag (30), two-handed
+
+      - name: Assault shotgun
+        cost: 4,000 gp
+        damage: 2d8 piercing
+        weight: 12 lb.
+        range: 30/90
+        properties: Automatic (10), buckshot (6), caliber (3), loading (2), mag (10), point blank, two-handed
+
+      - name: Briefcase gun
+        cost: 2,500 gp
+        damage: 2d6 piercing
+        weight: 8 lb.
+        range: 60/240
+        properties: Concealed, light, loading (2), mag (10), point blank
+
+      - name: Grenade launcher
+        cost: 4,200 gp
+        damage: 2d6 bludgeoning
+        weight: 15 lb.
+        range: 200/800
+        properties: Bypass, heavy, loading (2), two-handed
+
+      - name: Magnum
+        cost: 1,800 gp
+        damage: 2d10 piercing
+        weight: 5 lb.
+        range: 100/400
+        properties: Caliber (2), light, loading (2), mag (6), point blank
+
+      - name: Pump shotgun
+        cost: 2,100 gp
+        damage: 2d8 piercing
+        weight: 10 lb.
+        range: 40/160
+        properties: Buckshot (5), caliber (3), loading (8), mag (8), point blank, two-handed
+
+      - name: Revolving grenade launcher
+        cost: 5,400 gp
+        damage: 2d8 bludgeoning
+        weight: 18 lb.
+        range: 200/800
+        properties: Bypass, heavy, loading (2), mag (6), two-handed
+
+      - name: Rocket launcher
+        cost: 7,000 gp
+        damage: 4d6 bludgeoning
+        weight: 30 lb.
+        range: 300/1200
+        properties: Bypass, caliber (5), heavy, limit (tripod), loading (3), two-handed, volley
+
+      - name: Sniper rifle
+        cost: 3,500 gp
+        damage: 2d12 piercing
+        weight: 12 lb.
+        range: 800/3200
+        properties: Caliber (4), loading (1), mag (5), two-handed, volley

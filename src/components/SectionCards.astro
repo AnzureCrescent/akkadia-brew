@@ -1,0 +1,34 @@
+---
+/**
+ * A row of cards. Cards with an href are links; cards without one show as "not written yet".
+ *   <SectionCards cards={[{ title: 'Weapons', text: '189 weapons', href: '/dnd/weapons/' }, { title: 'Spells' }]} />
+ */
+import { withBase } from '../lib/url';
+
+interface Card {
+	title: string;
+	text?: string;
+	href?: string;
+}
+interface Props {
+	cards: Card[];
+}
+---
+
+<div class="ab-cards">
+	{
+		Astro.props.cards.map((c) =>
+			c.href ? (
+				<a class="ab-card" href={withBase(c.href)}>
+					<b>{c.title}</b>
+					{c.text && <span>{c.text}</span>}
+				</a>
+			) : (
+				<div class="ab-card ab-card--soon">
+					<b>{c.title}</b>
+					<span>{c.text ?? 'Not written yet'}</span>
+				</div>
+			),
+		)
+	}
+</div>

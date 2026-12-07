@@ -1,0 +1,39 @@
+# Switch Weapons: one entry per weapon, grouped into the same tables as the brew.
+# Every weapon here gets its own page. The README explains each field.
+name: Switch Weapons
+type: Switch
+order: 13
+grants: Switch
+tables:
+  - heading: Switch Weapons
+    tier: Exotic
+    weapons:
+      - name: Deckhammer
+        cost: 80 gp
+        weight: 20 lb.
+        form_1: Battleaxe
+        form_2: Hammer, great
+
+      - name: Gunsword
+        cost: 1,200 gp
+        weight: 4 lb.
+        form_1: Sword, bastard
+        form_2: Rifle-musket
+
+      - name: Rifle spear
+        cost: 1,300 gp
+        weight: 15 lb.
+        form_1: Spear, weighted
+        form_2: Cartridge rifle
+
+      - name: Shotgun axe
+        cost: 2,800 gp
+        weight: 15 lb.
+        form_1: Battleaxe
+        form_2: Blunderbuss
+
+      - name: Whip sword
+        cost: 70 gp
+        weight: 6 lb.
+        form_1: Sword, bastard
+        form_2: Chain, spiked

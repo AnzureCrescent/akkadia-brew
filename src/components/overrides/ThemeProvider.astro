@@ -1,0 +1,15 @@
+---
+/**
+ * Replaces Starlight's light/dark switch: every game has its own fixed look.
+ * Sets data-sys="dnd" (or cyberpunk, ffrpg, hub) on <html>, which src/styles/theme.css uses.
+ */
+import { sectionFromPath, themeFor } from '../../lib/systems';
+
+const section = sectionFromPath(Astro.url.pathname);
+const theme = themeFor(section);
+---
+
+<script is:inline define:vars={{ section, theme }}>
+	document.documentElement.dataset.sys = section;
+	document.documentElement.dataset.theme = theme;
+</script>

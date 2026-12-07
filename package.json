@@ -1,0 +1,32 @@
+{
+  "name": "akkadia-brew",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Akkadia Brew: house rules for our D&D 5e, Cyberpunk and Final Fantasy RPG tables.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/starlight": "^0.43.2",
+    "@fontsource-variable/cinzel": "^5.3.1",
+    "@fontsource-variable/crimson-pro": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/marcellus": "^5.3.1",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6",
+    "yaml": "^2.9.1"
+  }
+}

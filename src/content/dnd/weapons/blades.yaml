@@ -1,0 +1,186 @@
+# Blades: one entry per weapon, grouped into the same tables as the brew.
+# Every weapon here gets its own page. The README explains each field.
+name: Blades
+type: Melee
+order: 2
+tables:
+  - heading: Simple Blades
+    tier: Simple
+    weapons:
+      - name: Dagger
+        cost: 2 gp
+        damage: 1d4 piercing
+        weight: 1 lb.
+        properties: Finesse, light, thrown (20/60)
+
+      - name: Dagger, punch
+        cost: 2 gp
+        damage: 1d4 piercing
+        weight: 1 lb.
+        properties: Concealed, finesse, light, vicious
+
+      - name: Kama
+        cost: 1 gp
+        damage: 1d4 slashing
+        weight: 2 lb.
+        properties: Disarming, finesse, hooked, light, tripping
+
+      - name: Sai
+        cost: 2 gp
+        damage: 1d4 piercing
+        weight: 2 lb.
+        properties: Disarming, finesse, light, parry
+
+      - name: Stiletto
+        cost: 5 gp
+        damage: 1d4 piercing
+        weight: 1 lb.
+        properties: Brutal, concealed, finesse, light
+  - heading: Martial Blades
+    tier: Martial
+    weapons:
+      - name: Dagger, dueling
+        cost: 12 gp
+        damage: 1d4 piercing
+        weight: 1 lb.
+        properties: Finesse, light, riposte
+
+      - name: Dueling sword
+        cost: 10 gp
+        damage: 1d6 piercing
+        weight: 1 lb.
+        properties: Finesse, parry, riposte
+
+      - name: Estoc
+        cost: 15 gp
+        damage: 1d8 piercing
+        weight: 3 lb.
+        properties: Brutal, sundering (2), versatile (1d10)
+
+      - name: Falchion
+        cost: 15 gp
+        damage: 2d4 slashing
+        weight: 8 lb.
+        properties: Brutal, riposte
+
+      - name: Flamberge
+        cost: 50 gp
+        damage: 1d10 slashing
+        weight: 6 lb.
+        properties: Heavy, riposte, slow, two-handed, vicious
+
+      - name: Greatsword
+        cost: 50 gp
+        damage: 3d4 piercing or slashing
+        weight: 6 lb.
+        properties: Heavy, riposte, slow, two-handed, wounding
+
+      - name: Katana
+        cost: 50 gp
+        damage: 1d8 slashing
+        weight: 3 lb.
+        properties: Finesse, sharp (1), versatile (1d10)
+
+      - name: Khopesh
+        cost: 25 gp
+        damage: 1d6 slashing
+        weight: 4 lb.
+        properties: Finesse, light, tripping
+
+      - name: Longsword
+        cost: 10 gp
+        damage: 1d10 piercing or slashing
+        weight: 3 lb.
+        properties: Riposte, two-handed
+
+      - name: Rapier
+        cost: 25 gp
+        damage: 1d8 piercing
+        weight: 2 lb.
+        properties: Critical, finesse, riposte
+
+      - name: Sabre
+        cost: 25 gp
+        damage: 2d4 slashing
+        weight: 4 lb.
+        properties: Finesse, momentum, riposte
+
+      - name: Scimitar
+        cost: 25 gp
+        damage: 1d6 slashing
+        weight: 3 lb.
+        properties: Finesse, light, momentum, riposte
+
+      - name: Shortsword
+        cost: 10 gp
+        damage: 1d6 piercing
+        weight: 2 lb.
+        properties: Finesse, light, opportunistic, riposte
+
+      - name: Sword, bastard
+        cost: 15 gp
+        damage: 2d4 slashing
+        weight: 6 lb.
+        properties: Riposte, versatile (1d10)
+
+      - name: Sword, broad
+        cost: 5 gp
+        damage: 2d4 slashing
+        weight: 4 lb.
+        properties: Riposte
+
+      - name: Sword, double-bladed
+        cost: 50 gp
+        damage: 2d4 slashing
+        weight: 10 lb.
+        properties: Double-sided, heavy, riposte, two-handed
+  - heading: Exotic Blades
+    tier: Exotic
+    weapons:
+      - name: Colossal sword
+        cost: 600 gp
+        damage: 3d8 slashing
+        weight: 25 lb.
+        properties: Colossal, critical, heavy, massive, reach, slow, sundering (2), superheavy, sweeping, two-handed
+
+      - name: Curveblade, elven
+        cost: 50 gp
+        damage: 1d10 slashing
+        weight: 7 lb.
+        properties: Critical, finesse, riposte, two-handed
+
+      - name: Dagger, parrying
+        cost: 55 gp
+        damage: 1d6 piercing
+        weight: 2 lb.
+        properties: Finesse, light, parry, riposte
+
+      - name: Foil, elven
+        cost: 75 gp
+        damage: 1d8 piercing
+        weight: 4 lb.
+        properties: Disarming, finesse, parry, riposte
+
+      - name: Mountain cleaver
+        cost: 200 gp
+        damage: 2d8 slashing
+        weight: 15 lb.
+        properties: Heavy, massive, slow, sundering (1), superheavy, two-handed
+
+      - name: Orc knuckle dagger
+        cost: 50 gp
+        damage: 1d6 piercing or bludgeoning
+        weight: 3 lb.
+        properties: Beatdown (1d4), brutal, fragile (2), light
+
+      - name: Sword, hook
+        cost: 60 gp
+        damage: 1d6 slashing
+        weight: 3 lb.
+        properties: Elegant, finesse, light, parry, riposte, tripping
+
+      - name: Zweihander
+        cost: 80 gp
+        damage: 2d8 slashing
+        weight: 16 lb.
+        properties: Heavy, massive, slow, superheavy, sweeping, two-handed

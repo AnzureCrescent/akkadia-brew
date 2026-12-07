@@ -1,0 +1,73 @@
+# Bows: one entry per weapon, grouped into the same tables as the brew.
+# Every weapon here gets its own page. The README explains each field.
+name: Bows
+type: Ranged
+order: 8
+tables:
+  - heading: Simple Bows
+    tier: Simple
+    weapons:
+      - name: Bow, hunter's
+        cost: 20 gp
+        damage: 1d6 piercing
+        weight: 2 lb.
+        range: 80/320
+        properties: Two-handed
+
+      - name: Bow, pellet
+        cost: 15 gp
+        damage: 1d4 bludgeoning
+        weight: 2 lb.
+        range: 40/160
+        properties: Pellets, two-handed
+  - heading: Martial Bows
+    tier: Martial
+    weapons:
+      - name: Greatbow
+        cost: 150 gp
+        damage: 1d12 piercing
+        weight: 4 lb.
+        range: 250/1000
+        properties: Brutal, heavy, limit (not mounted), slow, strength (13), tension, two-handed, volley, wounding
+
+      - name: Longbow
+        cost: 50 gp
+        damage: 1d8 piercing
+        weight: 2 lb.
+        range: 150/600
+        properties: Brutal, limit (not mounted), strength (11), two-handed
+
+      - name: Longbow, composite
+        cost: 125 gp
+        damage: 1d10 piercing
+        weight: 2 lb.
+        range: 200/800
+        properties: Brutal, limit (not mounted), strength (13), two-handed
+
+      - name: Longbow, recurve
+        cost: 75 gp
+        damage: 1d8 piercing
+        weight: 2 lb.
+        range: 150/600
+        properties: Brutal, limit (not mounted), strength (9), two-handed
+
+      - name: Shortbow
+        cost: 25 gp
+        damage: 1d6 piercing
+        weight: 2 lb.
+        range: 80/320
+        properties: Brutal, strength (9), two-handed
+
+      - name: Shortbow, composite
+        cost: 75 gp
+        damage: 1d8 piercing
+        weight: 2 lb.
+        range: 100/400
+        properties: Brutal, strength (11), two-handed
+
+      - name: Shortbow, recurve
+        cost: 50 gp
+        damage: 1d6 piercing
+        weight: 2 lb.
+        range: 80/320
+        properties: Brutal, two-handed

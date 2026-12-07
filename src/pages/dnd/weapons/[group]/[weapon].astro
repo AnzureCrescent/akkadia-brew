@@ -1,0 +1,177 @@
+---
+/**
+ * One page per weapon, built from the YAML files in src/content/dnd/weapons/.
+ * Address: /dnd/weapons/<group>/<weapon>/, e.g. /dnd/weapons/axes/greataxe/
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { render } from 'astro:content';
+import PropertyTags from '../../../../components/dnd/PropertyTags.astro';
+import { firesAmmunition, getDnd, propertyUses, tierLabel } from '../../../../lib/dnd/data';
+import { capitalize } from '../../../../lib/dnd/parse';
+import { slugify } from '../../../../lib/slug';
+import { withBase } from '../../../../lib/url';
+
+export async function getStaticPaths() {
+	const dnd = await getDnd();
+	return dnd.weapons.map((w) => ({ params: { group: w.group.id, weapon: w.slug } }));
+}
+
+const dnd = await getDnd();
+const weapon = dnd.weapons.find((w) => w.group.id === Astro.params.group && w.slug === Astro.params.weapon)!;
+const isSwitch = weapon.group.type === 'Switch';
+
+const uses = await Promise.all(
+	propertyUses(weapon, dnd).map(async (u) => ({ ...u, Content: (await render(u.property.entry)).Content })),
+);
+const headingFor = (u: (typeof uses)[number]) =>
+	u.tags.length ? u.tags.map((t, i) => (i === 0 ? capitalize(t.raw) : t.raw)).join(', ') : u.property.name;
+
+const forms = [weapon.form1, weapon.form2]
+	.filter((f): f is string => Boolean(f))
+	.map((f) => dnd.weaponByName.get(slugify(f))!);
+const partOf = dnd.weapons.filter((w) =>
+	[w.form1, w.form2].some((f) => f && dnd.weaponByName.get(slugify(f)) === weapon),
+);
+const ammo = firesAmmunition(weapon);
+
+const headings = [
+	...(forms.length ? [{ depth: 2, slug: 'forms', text: 'Forms' }] : []),
+	...(uses.length ? [{ depth: 2, slug: 'properties', text: 'Properties' }] : []),
+	...uses.map((u) => ({ depth: 3, slug: u.property.anchor, text: headingFor(u) })),
+	...(ammo ? [{ depth: 2, slug: 'ammunition', text: 'Ammunition' }] : []),
+	...(partOf.length ? [{ depth: 2, slug: 'switch-weapons', text: 'Switch weapons' }] : []),
+];
+
+const stats: [string, string][] = isSwitch
+	? [
+			['Cost', weapon.cost],
+			['Weight', weapon.weight],
+			['Form 1', weapon.form1 ?? '—'],
+			['Form 2', weapon.form2 ?? '—'],
+		]
+	: [
+			['Cost', weapon.cost],
+			['Damage', weapon.damage ?? '—'],
+			['Weight', weapon.weight],
+			...(weapon.range ? ([['Range', weapon.range]] as [string, string][]) : []),
+		];
+
+const description = isSwitch
+	? `${weapon.title}, a switch weapon that changes between ${weapon.form1} and ${weapon.form2}.`
+	: `${weapon.title}: ${tierLabel(weapon).toLowerCase()}. ${weapon.damage ?? 'No damage'}, ${weapon.cost}, ${weapon.weight}.`;
+---
+
+<StarlightPage frontmatter={{ title: weapon.title, description }} headings={headings}>
+	<p class="ab-eyebrow">
+		{tierLabel(weapon)} · <a href={weapon.group.href}>{weapon.group.name}</a>
+		{weapon.name !== weapon.title && <span> · listed as “{weapon.name}”</span>}
+	</p>
+
+	<div class="ab-stats">
+		{
+			stats.map(([label, value]) => (
+				<div class="ab-stat">
+					<b>{label}</b>
+					<span>{value}</span>
+				</div>
+			))
+		}
+	</div>
+
+	{
+		!isSwitch && (
+			<p class="ab-props-line">
+				<strong>Properties:</strong> <PropertyTags tags={weapon.properties} />
+			</p>
+		)
+	}
+
+	{
+		weapon.tier === 'Exotic' && !isSwitch && (
+			<p class="ab-note">
+				<strong>Exotic weapon.</strong> No class is proficient with it. It has to be learned on its own, or gained
+				through a feat. See <a href={withBase('dnd/weapons/#weapon-proficiencies')}>Weapon Proficiencies</a>.
+			</p>
+		)
+	}
+	{
+		isSwitch && (
+			<p class="ab-note">
+				<strong>Exotic switch weapon.</strong> If you're proficient with both of its forms, you can spend 7 days of
+				downtime to gain proficiency with it. See <a href={withBase('dnd/weapons/switch/')}>Switch Weapons</a>.
+			</p>
+		)
+	}
+
+	{
+		forms.length > 0 && (
+			<>
+				<h2 id="forms">Forms</h2>
+				<p>Each form uses the statistics of the weapon it's named after.</p>
+				<div class="ab-cards">
+					{forms.map((f, i) => (
+						<a class="ab-card" href={f.href}>
+							<b>
+								Form {i + 1}: {f.title}
+							</b>
+							<span>
+								{[f.damage, f.range && `range ${f.range}`].filter(Boolean).join(' · ')}
+								<br />
+								{f.properties.map((t, j) => (j === 0 ? capitalize(t.raw) : t.raw)).join(', ')}
+							</span>
+						</a>
+					))}
+				</div>
+			</>
+		)
+	}
+
+	{
+		uses.length > 0 && (
+			<>
+				<h2 id="properties">Properties</h2>
+				{uses.map((u) => (
+					<section class="ab-property">
+						<h3 id={u.property.anchor}>
+							{headingFor(u)}
+							{u.property.special && <span class="ab-badge">Special · {u.property.special}</span>}
+						</h3>
+						{u.from && <p class="ab-meta">Every weapon in {u.from} has this property.</p>}
+						{u.via && <p class="ab-meta">The option that {u.via} refers to.</p>}
+						<u.Content />
+					</section>
+				))}
+			</>
+		)
+	}
+
+	{
+		ammo && (
+			<>
+				<h2 id="ammunition">Ammunition</h2>
+				<p>
+					This weapon fires the ammunition listed under{' '}
+					<a href={withBase('dnd/weapons/ammunition/')}>Ammunition</a>.
+				</p>
+			</>
+		)
+	}
+
+	{
+		partOf.length > 0 && (
+			<>
+				<h2 id="switch-weapons">Switch weapons</h2>
+				<p>
+					This weapon is one of the forms of{' '}
+					{partOf.map((w, i) => (
+						<>
+							<a href={w.href}>{w.title}</a>
+							{i < partOf.length - 2 ? ', ' : i === partOf.length - 2 ? ' and ' : ''}
+						</>
+					))}
+					.
+				</p>
+			</>
+		)
+	}
+</StarlightPage>

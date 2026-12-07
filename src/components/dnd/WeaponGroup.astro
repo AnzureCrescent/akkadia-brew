@@ -1,0 +1,87 @@
+---
+/** All the tables of one weapon group, e.g. <WeaponGroup id="axes" />. Data: src/content/dnd/weapons/<id>.yaml */
+import { getDnd } from '../../lib/dnd/data';
+import { slugify } from '../../lib/slug';
+import PropertyTags from './PropertyTags.astro';
+
+interface Props {
+	id: string;
+}
+const dnd = await getDnd();
+const group = dnd.groups.find((g) => g.id === Astro.props.id);
+if (!group) throw new Error(`<WeaponGroup id="${Astro.props.id}" />: there is no src/content/dnd/weapons/${Astro.props.id}.yaml`);
+const isSwitch = group.type === 'Switch';
+const formLink = (name?: string) => (name ? dnd.weaponByName.get(slugify(name)) : undefined);
+---
+
+{
+	group.grants.length > 0 && (
+		<p class="ab-grants">
+			Every weapon in this group also has <PropertyTags tags={group.grants} sentence={false} />.
+		</p>
+	)
+}
+{
+	group.tables.map((t) => (
+		<section class="ab-weapon-table">
+			{t.heading !== group.name && <h2 id={t.anchor}>{t.heading}</h2>}
+			{t.grants.length > 0 && (
+				<p class="ab-grants">
+					Every weapon in this table also has <PropertyTags tags={t.grants} sentence={false} />.
+				</p>
+			)}
+			<div class="ab-scroll">
+				<table class="ab-table ab-stack">
+					<thead>
+						<tr>
+							<th>Name</th>
+							<th class="ab-c">Cost</th>
+							{isSwitch ? (
+								<>
+									<th>Form 1</th>
+									<th>Form 2</th>
+								</>
+							) : (
+								<th>Damage</th>
+							)}
+							<th class="ab-c">Weight</th>
+							{group.hasRange && <th class="ab-c">Range</th>}
+							{!isSwitch && <th>Properties</th>}
+						</tr>
+					</thead>
+					<tbody>
+						{t.weapons.map((w) => (
+							<tr>
+								<td data-l="Name">
+									<a class="ab-weapon-link" href={w.href}>
+										{w.name}
+									</a>
+								</td>
+								<td data-l="Cost" class="ab-c">{w.cost}</td>
+								{isSwitch ? (
+									<>
+										<td data-l="Form 1">
+											{formLink(w.form1) ? <a href={formLink(w.form1)!.href}>{w.form1}</a> : w.form1}
+										</td>
+										<td data-l="Form 2">
+											{formLink(w.form2) ? <a href={formLink(w.form2)!.href}>{w.form2}</a> : w.form2}
+										</td>
+									</>
+								) : (
+									<td data-l="Damage">{w.damage ?? '—'}</td>
+								)}
+								<td data-l="Weight" class="ab-c">{w.weight}</td>
+								{group.hasRange && <td data-l="Range" class="ab-c">{w.range ?? '—'}</td>}
+								{!isSwitch && (
+									<td data-l="Properties">
+										<PropertyTags tags={w.properties} />
+									</td>
+								)}
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</section>
+	))
+}

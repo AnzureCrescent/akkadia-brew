@@ -1,0 +1,66 @@
+---
+title: Weapons
+description: Advanced weapons for the Torre de Akkadia, with proficiencies, weapon groups, ammunition, bombs and properties.
+---
+
+import SectionCards from '~/components/SectionCards.astro';
+import WeaponGroupCards from '~/components/dnd/WeaponGroupCards.astro';
+
+Every weapon used on the Torre de Akkadia is gathered here: advanced melee and ranged weapons, switch weapons, ammunition, and bombs, followed by the properties that make them work. These weapons exist alongside the ones in the *Player's Handbook*.
+
+Looking for one weapon? [All weapons](/dnd/weapons/all/) lists every one of them in a table you can filter and sort, and the search bar at the top finds any weapon by name.
+
+## Advanced Weapons
+
+This brew presents a variety of additional weapons for your characters. They don't replace the weapons in the *Player's Handbook*; they exist alongside them. When you acquire a weapon, you can choose either its standard version or the advanced version described here.
+
+Keep in mind that these weapons tend to do more than the basic ones. Players are expected to learn what their weapons can do, rather than have the Dungeon Master explain it every time.
+
+Each weapon comes with properties that describe its special uses, all explained under [Weapon Properties](/dnd/weapons/properties/). Every weapon also has its own page that explains each of its properties in full.
+
+### Reading the Tables
+
+Weapons are grouped by type, such as axes, blades, or polearms, and each type is split into simple, martial, and exotic weapons, each with a table of its own. Firearms are grouped by era instead. Within each table, weapons are listed in alphabetical order, and variants are written as "Sword, bastard" so that they sit next to each other.
+
+## Weapon Proficiencies
+
+In addition to their usual weapons, some classes have learned to wield others. The Additional Weapon Proficiencies table shows the weapons these classes add to their proficiencies. A word in parentheses narrows the group: *blades (light)* means blades with the light property.
+
+Exotic weapons are a tier of their own. No class is proficient with them, and the lines on this table never include them. Each exotic weapon has to be learned on its own, one at a time, or gained through a feat.
+
+| Class | Additional weapons |
+|:------|:--------|
+| Artificer | All crossbows |
+| Bard | Martial weapons (finesse) |
+| Cleric | Flexible weapons (flails), martial bludgeoning weapons |
+| Monk | Blades (light), flexible weapons (chains), polearms (all spears), other martial ranged weapons (blowguns) |
+| Rogue | Martial weapons (finesse) |
+| Sorcerer | Simple blades, simple thrown weapons, light crossbows (standard, double, and repeating), simple polearms (nonlethal) |
+| Warlock | Martial flexible weapons (chains) |
+| Wizard | Simple blades, simple thrown weapons, light crossbows (standard, double, and repeating), simple polearms (nonlethal) |
+
+## Melee Weapons
+
+<WeaponGroupCards type="Melee" />
+
+## Ranged Weapons
+
+Ranged weapons are grouped the same way as melee weapons, except for firearms, which are grouped by era. Bows, crossbows, blowguns, slings, and firearms fire the ammunition listed under [Ammunition](/dnd/weapons/ammunition/). Some groups also give extra properties to every weapon in them:
+
+- **Thrown weapons** gain the [thrown](/dnd/weapons/properties/#thrown) property.
+- **Medieval firearms** gain [misfire](/dnd/weapons/properties/#misfire) (2) and [sundering](/dnd/weapons/properties/#sundering) (3).
+- **Renaissance firearms** gain misfire (1) and [velocity](/dnd/weapons/properties/#velocity).
+- **Industrial and modern firearms** gain velocity.
+
+<WeaponGroupCards type="Ranged" />
+
+## Gear and Rules
+
+<SectionCards
+	cards={[
+		{ title: 'Switch Weapons', text: 'Two weapons in one, switched between attacks.', href: '/dnd/weapons/switch/' },
+		{ title: 'Ammunition', text: 'Arrows, quarrels, bullets, pellets, grenade rounds and rockets.', href: '/dnd/weapons/ammunition/' },
+		{ title: 'Bombs', text: 'Bomb variants and what happens when a bomb misses.', href: '/dnd/weapons/bombs/' },
+		{ title: 'Weapon Properties', text: 'Every property A to Z, with the Weapon Mastery DC.', href: '/dnd/weapons/properties/' },
+	]}
+/>

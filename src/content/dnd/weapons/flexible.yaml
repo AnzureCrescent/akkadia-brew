@@ -1,0 +1,102 @@
+# Flexible Weapons: one entry per weapon, grouped into the same tables as the brew.
+# Every weapon here gets its own page. The README explains each field.
+name: Flexible Weapons
+type: Melee
+order: 4
+tables:
+  - heading: Simple Flexible Weapons
+    tier: Simple
+    weapons:
+      - name: Lasso
+        cost: 1 sp
+        damage: —
+        weight: 5 lb.
+        properties: Breakable, bypass, finesse, grappling, reach, restraining (body/legs), thrown (20/60)
+
+      - name: Peasant flail
+        cost: 8 gp
+        damage: 1d8 bludgeoning or piercing
+        weight: 5 lb.
+        properties: Bypass, two-handed
+
+      - name: Scourge
+        cost: 1 gp
+        damage: 1d4 slashing
+        weight: 1 lb.
+        properties: Bypass, disarming, finesse, nonlethal
+
+      - name: Whip
+        cost: 2 gp
+        damage: 1d4 slashing
+        weight: 3 lb.
+        properties: Bypass, disarming, finesse, grappling, nonlethal, reach, restraining (hand), tripping, weak
+  - heading: Martial Flexible Weapons
+    tier: Martial
+    weapons:
+      - name: Bolas
+        cost: 5 gp
+        damage: —
+        weight: 2 lb.
+        properties: Breakable, bypass, finesse, grappling, reach, restraining (legs), thrown (20/60)
+
+      - name: Chain, light
+        cost: 15 gp
+        damage: 1d4 bludgeoning
+        weight: 5 lb.
+        properties: Breakable, bypass, finesse, grappling, reach, restraining (hand), tripping, two-handed
+
+      - name: Chain, spiked
+        cost: 25 gp
+        damage: 2d4 piercing
+        weight: 10 lb.
+        properties: Breakable, bypass, finesse, grappling, ongoing (1), reach, two-handed
+
+      - name: Flail
+        cost: 10 gp
+        damage: 1d8 bludgeoning or piercing
+        weight: 2 lb.
+        properties: Bypass
+
+      - name: Flail, dire
+        cost: 90 gp
+        damage: 2d4 bludgeoning or piercing
+        weight: 10 lb.
+        properties: Bypass, double-sided, heavy, two-handed
+
+      - name: Flail, heavy
+        cost: 15 gp
+        damage: 1d10 bludgeoning or piercing
+        weight: 10 lb.
+        properties: Bypass, heavy, two-handed
+
+      - name: Flail, staff
+        cost: 15 gp
+        damage: 2d4 bludgeoning or piercing
+        weight: 10 lb.
+        properties: Bypass, reach, riposte, two-handed
+
+      - name: Net
+        cost: 1 gp
+        damage: —
+        weight: 3 lb.
+        properties: Breakable, finesse, grappling, restraining (all/hand), thrown (5/15)
+
+      - name: Net, barbed
+        cost: 20 gp
+        damage: —
+        weight: 6 lb.
+        properties: Breakable, finesse, grappling, ongoing (1), restraining (all/hand), thrown (5/15)
+
+      - name: Whip, combat
+        cost: 5 gp
+        damage: 1d4 slashing
+        weight: 3 lb.
+        properties: Bypass, disarming, finesse, grappling, reach, restraining (hand), tripping, vicious
+  - heading: Exotic Flexible Weapons
+    tier: Exotic
+    weapons:
+      - name: Chain, meteor
+        cost: 75 gp
+        damage: 1d8 bludgeoning
+        weight: 8 lb.
+        properties: Bypass, finesse, grappling, reach, restraining (hand/legs), two-handed

@@ -1,0 +1,54 @@
+---
+/** Every weapon property, A to Z, with the weapons that have it. Data: src/content/dnd/properties/*.md */
+import { render } from 'astro:content';
+import { getDnd } from '../../lib/dnd/data';
+
+const dnd = await getDnd();
+const letters = [...new Set(dnd.properties.map((p) => p.name[0].toUpperCase()))];
+const items = await Promise.all(
+	dnd.properties.map(async (p) => {
+		const { Content } = await render(p.entry);
+		const users = dnd.weapons.filter((w) =>
+			[...w.properties, ...w.table.grants, ...w.group.grants].some((t) => dnd.propertyByKey.get(t.key) === p),
+		);
+		return { p, Content, users };
+	}),
+);
+const firstOfLetter = new Set(letters.map((l) => dnd.properties.find((p) => p.name[0].toUpperCase() === l)!.id));
+---
+
+<nav class="ab-az" aria-label="Jump to letter">
+	{
+		letters.map((l) => (
+			<a href={`#${dnd.properties.find((p) => p.name[0].toUpperCase() === l)!.anchor}`}>{l}</a>
+		))
+	}
+</nav>
+
+{
+	items.map(({ p, Content, users }) => (
+		<section class="ab-property" data-letter={firstOfLetter.has(p.id) ? p.name[0].toUpperCase() : undefined}>
+			<h3 id={p.anchor}>
+				{p.name}
+				{p.special && <span class="ab-badge">Special · {p.special}</span>}
+				{p.shield && <span class="ab-badge ab-badge--quiet">Shields</span>}
+			</h3>
+			<Content />
+			{users.length > 0 && (
+				<details class="ab-users">
+					<summary>
+						Used by {users.length} weapon{users.length === 1 ? '' : 's'}
+					</summary>
+					<p>
+						{users.map((w, i) => (
+							<>
+								<a href={w.href}>{w.title}</a>
+								{i < users.length - 1 && ', '}
+							</>
+						))}
+					</p>
+				</details>
+			)}
+		</section>
+	))
+}

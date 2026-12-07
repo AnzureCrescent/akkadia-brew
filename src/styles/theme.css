@@ -1,0 +1,838 @@
+/* =============================================================================
+   Akkadia Brew theme
+   -----------------------------------------------------------------------------
+   1. Colours and fonts for each game   <- the part you will most likely change
+   2. Shared pieces (headings, header, sidebar)
+   3. Landing page (title, tiles, latest updates)
+   4. Cards, stats, notes and badges
+   5. Tables and the weapon finder
+   6. Property and bomb lists
+   7. Extra touches per game
+   Every page gets data-sys="hub", "dnd", "cyberpunk" or "ffrpg" on <html>.
+   ========================================================================== */
+
+/* 1. Colours and fonts ------------------------------------------------------ */
+
+/* Landing page ("hub"): graphite, chalk and signal red. */
+:root {
+	--ab-display: 'Archivo Black', Impact, sans-serif;
+	--ab-display-weight: 400;
+	--sl-font: 'Inter Variable', system-ui, sans-serif;
+	--sl-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+	--ab-bg: #15161a;
+	--ab-panel: #1e2026;
+	--ab-line: #30323a;
+	--ab-muted: #a9a69e;
+	--ab-ink: #f3f1ec;
+	--ab-acc: #ff4655;
+	--ab-on-acc: #15161a;
+	--ab-link: #ff8a93;
+
+	--sl-color-white: #f7f5f0;
+	--sl-color-gray-1: #efede8;
+	--sl-color-gray-2: #e2dfd8;
+	--sl-color-gray-3: #a9a69e;
+	--sl-color-gray-4: #4a4c55;
+	--sl-color-gray-5: #30323a;
+	--sl-color-gray-6: #1e2026;
+	--sl-color-gray-7: #1a1b20;
+	--sl-color-black: #15161a;
+	--sl-color-accent-low: #3b1a20;
+	--sl-color-accent: #ff4655;
+	--sl-color-accent-high: #ff8a93;
+}
+
+/* D&D 5e: a light page, crimson and gold, Cinzel headings and Crimson Pro text. */
+:root[data-sys='dnd'] {
+	--ab-display: 'Cinzel Variable', Georgia, serif;
+	--ab-display-weight: 700;
+	--sl-font: 'Crimson Pro Variable', Georgia, serif;
+	--sl-text-body: 1.125rem;
+
+	--ab-bg: #ffffff;
+	--ab-panel: #f7f2ec;
+	--ab-line: #e6dacb;
+	--ab-muted: #6b5a4b;
+	--ab-ink: #22170f;
+	--ab-acc: #8c1c2b;
+	--ab-on-acc: #ffffff;
+	--ab-link: #8c1c2b;
+	--ab-gold: #b8892c;
+
+	--sl-color-white: #22170f;
+	--sl-color-gray-1: #2e2117;
+	--sl-color-gray-2: #3a2b1f;
+	--sl-color-gray-3: #6b5a4b;
+	--sl-color-gray-4: #a3907c;
+	--sl-color-gray-5: #e6dacb;
+	--sl-color-gray-6: #f7f2ec;
+	--sl-color-gray-7: #fbf8f4;
+	--sl-color-black: #ffffff;
+	--sl-color-accent-low: #f5e3e5;
+	--sl-color-accent: #8c1c2b;
+	--sl-color-accent-high: #6b1320;
+}
+
+/* Cyberpunk: near-black, signal red and teal, Chakra Petch headings. */
+:root[data-sys='cyberpunk'] {
+	--ab-display: 'Chakra Petch', sans-serif;
+	--ab-display-weight: 700;
+
+	--ab-bg: #0c0f13;
+	--ab-panel: #131920;
+	--ab-line: #222b35;
+	--ab-muted: #8f9ba8;
+	--ab-ink: #e8eef2;
+	--ab-acc: #ff3b4e;
+	--ab-on-acc: #0c0f13;
+	--ab-link: #3fe0d0;
+
+	--sl-color-white: #f2f6f9;
+	--sl-color-gray-1: #e8eef2;
+	--sl-color-gray-2: #d5dee5;
+	--sl-color-gray-3: #8f9ba8;
+	--sl-color-gray-4: #3c4855;
+	--sl-color-gray-5: #222b35;
+	--sl-color-gray-6: #131920;
+	--sl-color-gray-7: #10151b;
+	--sl-color-black: #0c0f13;
+	--sl-color-accent-low: #3a1219;
+	--sl-color-accent: #ff3b4e;
+	--sl-color-accent-high: #3fe0d0;
+}
+
+/* Final Fantasy RPG: menu-window blue and crystal, Marcellus headings and Nunito text. */
+:root[data-sys='ffrpg'] {
+	--ab-display: 'Marcellus', Georgia, serif;
+	--ab-display-weight: 400;
+	--sl-font: 'Nunito Variable', system-ui, sans-serif;
+
+	--ab-bg: #09122e;
+	--ab-panel: #13235a;
+	--ab-line: #2a3d7f;
+	--ab-muted: #aab7de;
+	--ab-ink: #f4f7ff;
+	--ab-acc: #7fd4ff;
+	--ab-on-acc: #09122e;
+	--ab-link: #9be0ff;
+
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #eef2ff;
+	--sl-color-gray-2: #e3e9fb;
+	--sl-color-gray-3: #aab7de;
+	--sl-color-gray-4: #4b5e9e;
+	--sl-color-gray-5: #2a3d7f;
+	--sl-color-gray-6: #13235a;
+	--sl-color-gray-7: #0f1d4c;
+	--sl-color-black: #09122e;
+	--sl-color-accent-low: #173a6e;
+	--sl-color-accent: #7fd4ff;
+	--sl-color-accent-high: #9be0ff;
+}
+
+/* Starlight's own colour roles, worked out from the values above. */
+:root,
+:root[data-sys] {
+	--sl-color-text: var(--sl-color-gray-2);
+	--sl-color-text-accent: var(--ab-link);
+	--sl-color-text-invert: var(--ab-on-acc);
+	--sl-color-bg: var(--ab-bg);
+	--sl-color-bg-nav: var(--ab-bg);
+	--sl-color-bg-sidebar: var(--ab-bg);
+	--sl-color-bg-inline-code: var(--ab-panel);
+	--sl-color-bg-accent: var(--ab-acc);
+	--sl-color-hairline-light: var(--ab-line);
+	--sl-color-hairline: var(--ab-line);
+	--sl-color-hairline-shade: var(--ab-line);
+	--sl-color-backdrop-overlay: color-mix(in srgb, var(--ab-bg) 70%, transparent);
+}
+
+/* 2. Shared pieces ---------------------------------------------------------- */
+
+h1#_top,
+.ab-hero h1,
+.sl-markdown-content :is(h2, h3, h4),
+.site-title,
+.ab-updates h2 {
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+	letter-spacing: -0.005em;
+}
+.sl-markdown-content h3 {
+	font-size: var(--sl-text-h4);
+}
+.site-title {
+	color: var(--sl-color-white);
+	font-size: 1.25rem;
+}
+.sl-markdown-content a {
+	color: var(--ab-link);
+}
+.sl-markdown-content strong {
+	color: inherit;
+}
+
+/* "Coming later" entries in the sidebar look disabled. */
+.sidebar-content a.soon {
+	display: flex;
+	align-items: baseline;
+	gap: 0.5rem;
+	pointer-events: none;
+	color: var(--ab-muted);
+	opacity: 0.75;
+}
+.sidebar-content a.soon::after {
+	content: 'soon';
+	margin-inline-start: auto;
+	font-size: 0.6875rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.ab-site-footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	margin-top: 2.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--ab-line);
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+}
+.ab-site-footer strong {
+	color: var(--ab-ink);
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+}
+
+/* 3. Landing page ----------------------------------------------------------- */
+
+.ab-hero {
+	padding-block: clamp(1rem, 4vw, 2.5rem) 0.5rem;
+}
+.ab-hero h1 {
+	margin: 0;
+	font-size: clamp(2.5rem, 6vw, 3.75rem);
+	line-height: 1.02;
+	color: var(--sl-color-white);
+}
+.ab-hero__tagline {
+	max-width: 56ch;
+	margin: 0.75rem 0 0;
+	color: var(--ab-muted);
+	font-size: 1.125rem;
+}
+
+.ab-tiles {
+	display: grid;
+	grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+	gap: 1rem;
+	margin: 1.75rem 0 2.75rem;
+}
+.sl-markdown-content .ab-tile,
+.ab-tile {
+	position: relative;
+	display: block;
+	aspect-ratio: 16 / 9;
+	border-radius: 14px;
+	overflow: hidden;
+	isolation: isolate;
+	color: #fff;
+	text-decoration: none;
+	transition:
+		transform 0.25s,
+		box-shadow 0.25s;
+}
+.ab-tile--dnd {
+	grid-row: span 2;
+	aspect-ratio: auto;
+	min-height: 18rem;
+}
+.ab-tile > svg,
+.ab-tile .ab-tile__art {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.ab-tile__cap {
+	position: absolute;
+	inset: auto 0 0 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	padding: 3rem 1.25rem 1.1rem;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+}
+.ab-tile__name {
+	font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+	line-height: 1.05;
+	text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.ab-tile--dnd .ab-tile__name {
+	font-size: clamp(1.75rem, 3.4vw, 3rem);
+}
+.ab-tile__sub {
+	font-size: 0.95rem;
+	opacity: 0.9;
+}
+.ab-tile:hover,
+.ab-tile:focus-visible {
+	transform: translateY(-4px);
+	box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+.ab-tile--dnd .ab-tile__name {
+	font-family: 'Cinzel Variable', Georgia, serif;
+	font-weight: 700;
+}
+.ab-tile--cyberpunk .ab-tile__name {
+	font-family: 'Chakra Petch', sans-serif;
+	font-weight: 700;
+}
+.ab-tile--ffrpg .ab-tile__name {
+	font-family: 'Marcellus', Georgia, serif;
+}
+.ab-tile--ffrpg::after {
+	content: '';
+	position: absolute;
+	inset: 8px;
+	border: 3px solid #e8eeff;
+	border-radius: 10px;
+	pointer-events: none;
+}
+.ab-tile--cyberpunk:hover .ab-tile__name {
+	animation: ab-glitch 0.5s steps(2) 2;
+}
+@keyframes ab-glitch {
+	0% { text-shadow: 3px 0 #ff3b4e, -3px 0 #3fe0d0; }
+	50% { text-shadow: -3px 1px #ff3b4e, 3px -1px #3fe0d0; }
+	100% { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); }
+}
+
+.ab-updates h2 {
+	margin: 0 0 0.75rem;
+	font-size: 1.5rem;
+	color: var(--sl-color-white);
+}
+.ab-updates ol {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 2rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--ab-line);
+}
+.ab-updates li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25rem 0.75rem;
+	margin: 0;
+	padding: 0.75rem 0;
+	border-bottom: 1px solid var(--ab-line);
+}
+.ab-updates li a {
+	color: var(--ab-ink);
+	font-weight: 600;
+	text-decoration: none;
+}
+.ab-updates li a:hover {
+	color: var(--ab-link);
+}
+.ab-updates time {
+	margin-inline-start: auto;
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+	white-space: nowrap;
+}
+.ab-updates p {
+	flex-basis: 100%;
+	margin: 0;
+	color: var(--ab-muted);
+	font-size: 0.9375rem;
+}
+
+/* 4. Cards, stats, notes and badges ----------------------------------------- */
+
+.ab-tag {
+	display: inline-block;
+	padding: 0.05rem 0.5rem;
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--ab-acc) 18%, transparent);
+	color: var(--ab-ink);
+	font-size: 0.8125rem;
+	white-space: nowrap;
+}
+
+.sl-markdown-content .ab-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+	gap: 0.75rem;
+	margin-block: 1.25rem;
+}
+.sl-markdown-content .ab-cards > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-card {
+	display: block;
+	padding: 1rem 1.125rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-radius: 12px;
+	color: var(--ab-ink);
+	text-decoration: none;
+}
+.ab-card b {
+	display: block;
+	margin-bottom: 0.25rem;
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+	font-size: 1.2rem;
+	line-height: 1.2;
+}
+.ab-card span {
+	display: block;
+	margin: 0;
+	color: var(--ab-muted);
+	font-size: 0.95rem;
+	line-height: 1.45;
+}
+.sl-markdown-content a.ab-card:hover {
+	border-color: var(--ab-acc);
+}
+.sl-markdown-content .ab-card--soon {
+	border-style: dashed;
+	opacity: 0.8;
+}
+
+.ab-eyebrow {
+	color: var(--ab-muted);
+	font-size: 0.95rem;
+}
+.sl-markdown-content .ab-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+	gap: 0.5rem;
+	margin-block: 1rem 1.25rem;
+}
+.sl-markdown-content .ab-stats > * {
+	margin: 0;
+}
+.ab-stat {
+	padding: 0.6rem 0.9rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-radius: 12px;
+}
+.ab-stat b {
+	display: block;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+.ab-stat span {
+	display: block;
+	color: var(--ab-ink);
+	font-size: 1.05rem;
+	font-weight: 600;
+}
+.ab-note,
+.ab-grants {
+	padding: 0.6rem 0.9rem;
+	background: var(--ab-panel);
+	border-inline-start: 3px solid var(--ab-acc);
+	border-radius: 0 8px 8px 0;
+}
+.ab-badge {
+	display: inline-block;
+	padding: 0.1rem 0.55rem;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--ab-acc) 15%, transparent);
+	color: var(--ab-ink);
+	font-family: var(--sl-font);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+.ab-badge--quiet {
+	background: transparent;
+	border: 1px solid var(--ab-line);
+}
+.ab-meta {
+	color: var(--ab-muted);
+	font-size: 0.95em;
+	font-style: italic;
+}
+
+/* 5. Tables and the weapon finder ------------------------------------------- */
+
+.sl-markdown-content .ab-scroll {
+	margin-block: 1rem 1.75rem;
+	overflow-x: auto;
+	border: 1px solid var(--ab-line);
+	border-radius: 10px;
+}
+.sl-markdown-content .ab-table {
+	display: table;
+	width: 100%;
+	margin: 0;
+	border-collapse: collapse;
+	font-size: 0.9375rem;
+	line-height: 1.45;
+}
+.sl-markdown-content .ab-table :is(thead, tbody, tr, th, td) {
+	margin: 0;
+}
+.sl-markdown-content .ab-table :is(th, td) {
+	padding: 0.6rem 0.75rem;
+	border: 0;
+	text-align: start;
+	vertical-align: top;
+}
+.sl-markdown-content .ab-table th {
+	background: var(--ab-panel);
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-table td {
+	border-top: 1px solid var(--ab-line);
+}
+.sl-markdown-content .ab-table tbody tr:hover {
+	background: color-mix(in srgb, var(--ab-acc) 6%, transparent);
+}
+.sl-markdown-content .ab-table .ab-c {
+	text-align: center;
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-table .ab-n {
+	text-align: end;
+	white-space: nowrap;
+}
+.ab-weapon-link {
+	font-weight: 600;
+	text-decoration: none;
+}
+.sl-markdown-content .ab-weapon-link {
+	color: var(--ab-ink);
+}
+.sl-markdown-content .ab-weapon-link:hover {
+	color: var(--ab-link);
+	text-decoration: underline;
+}
+.sl-markdown-content .ab-prop {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--ab-acc) 45%, transparent);
+	text-underline-offset: 0.15em;
+}
+.sl-markdown-content .ab-prop:hover {
+	color: var(--ab-link);
+}
+.ab-table td small {
+	display: block;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+
+/* Tables written in Markdown (proficiencies, ammunition, Slow Weapons...). */
+.sl-markdown-content table:not(.ab-table) {
+	width: fit-content;
+	max-width: 100%;
+	border: 1px solid var(--ab-line);
+	border-radius: 10px;
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+	font-size: 0.9375rem;
+	line-height: 1.45;
+}
+.sl-markdown-content table:not(.ab-table) :is(th, td) {
+	padding: 0.5rem 0.85rem;
+}
+.sl-markdown-content table:not(.ab-table) th {
+	background: var(--ab-panel);
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	border: 0;
+}
+.sl-markdown-content table:not(.ab-table) td {
+	border: 0;
+	border-top: 1px solid var(--ab-line);
+}
+:root[data-sys='dnd'] .sl-markdown-content table:not(.ab-table) th {
+	color: var(--ab-acc);
+}
+:root[data-sys='dnd'] .sl-markdown-content table:not(.ab-table) tbody tr:nth-child(even) {
+	background: #fbf7f1;
+}
+
+/* The finder can use more width than a normal page. */
+:root:has(.ab-finder) {
+	--sl-content-width: 68rem;
+}
+.ab-finder__tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.6rem 1rem;
+}
+.ab-input,
+.ab-select select {
+	min-height: 2.75rem;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 8px;
+	background: var(--ab-panel);
+	color: var(--ab-ink);
+	font: inherit;
+	font-size: 1rem;
+}
+.ab-input {
+	width: min(22rem, 100%);
+}
+.ab-select {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+}
+.ab-count {
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+}
+.sl-markdown-content .ab-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 0.75rem;
+}
+.sl-markdown-content .ab-chips > * {
+	margin: 0;
+}
+.ab-chip {
+	min-height: 2.5rem;
+	padding: 0 1rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 999px;
+	background: var(--ab-panel);
+	color: var(--ab-ink);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+.ab-chip[aria-pressed='true'] {
+	background: var(--ab-acc);
+	border-color: var(--ab-acc);
+	color: var(--ab-on-acc);
+}
+.ab-finder th[data-col] {
+	padding: 0;
+}
+.ab-finder th button {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	width: 100%;
+	padding: 0.6rem 0.75rem;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+.ab-finder th.ab-n button {
+	justify-content: flex-end;
+}
+.ab-finder th button:hover {
+	color: var(--ab-ink);
+}
+.ab-finder th i {
+	color: var(--ab-acc);
+	font-size: 0.7rem;
+	font-style: normal;
+}
+.ab-finder .ab-empty td {
+	padding: 1.5rem 0.75rem;
+	color: var(--ab-muted);
+}
+
+/* On phones, each table row becomes a small card with labels. */
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-stack thead {
+		display: none;
+	}
+	.sl-markdown-content :is(.ab-stack, .ab-stack tbody) {
+		display: block;
+	}
+	.sl-markdown-content .ab-stack tr {
+		display: block;
+		padding: 0.6rem 0.75rem;
+		border-top: 1px solid var(--ab-line);
+	}
+	.sl-markdown-content .ab-stack tbody tr:first-child {
+		border-top: 0;
+	}
+	.sl-markdown-content .ab-stack tr[hidden] {
+		display: none;
+	}
+	.sl-markdown-content .ab-table.ab-stack td {
+		position: relative;
+		display: block;
+		padding: 0.1rem 0 0.1rem 6rem;
+		border: 0;
+		text-align: start;
+		white-space: normal;
+	}
+	.sl-markdown-content .ab-stack td::before {
+		content: attr(data-l);
+		position: absolute;
+		inset-inline-start: 0;
+		top: 0.15rem;
+		width: 5.5rem;
+		color: var(--ab-muted);
+		font-size: 0.8125rem;
+		font-weight: 600;
+	}
+	.sl-markdown-content .ab-table.ab-stack td:first-child {
+		padding: 0 0 0.25rem;
+		font-size: 1.05rem;
+	}
+	.sl-markdown-content .ab-stack td:first-child::before {
+		content: none;
+	}
+	.ab-finder .ab-empty td {
+		padding-inline-start: 0;
+	}
+	.ab-updates ol {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* 6. Property and bomb lists ------------------------------------------------ */
+
+.sl-markdown-content .ab-az {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin-block: 1rem;
+}
+.sl-markdown-content .ab-az > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-az a {
+	display: grid;
+	place-items: center;
+	min-width: 2.25rem;
+	min-height: 2.25rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 8px;
+	background: var(--ab-panel);
+	color: var(--ab-ink);
+	font-weight: 600;
+	text-decoration: none;
+}
+.sl-markdown-content .ab-az a:hover {
+	border-color: var(--ab-acc);
+}
+.sl-markdown-content .ab-property {
+	margin-top: 1.75rem;
+	padding-top: 0.25rem;
+	border-top: 1px solid var(--ab-line);
+}
+.sl-markdown-content h2 + .ab-property {
+	border-top: 0;
+	margin-top: 0;
+}
+.sl-markdown-content .ab-property h3 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.35rem 0.6rem;
+	margin-top: 1rem;
+}
+.ab-users summary {
+	color: var(--ab-muted);
+	font-size: 0.9rem;
+	cursor: pointer;
+}
+.ab-users p {
+	font-size: 0.95rem;
+}
+
+/* 7. Extra touches per game ------------------------------------------------- */
+
+/* D&D: crimson headings with a gold rule, like a printed rulebook. */
+:root[data-sys='dnd'] h1#_top {
+	color: var(--ab-acc);
+}
+:root[data-sys='dnd'] .sl-markdown-content h2 {
+	padding-bottom: 0.2rem;
+	border-bottom: 2px solid var(--ab-gold);
+	color: var(--ab-acc);
+}
+:root[data-sys='dnd'] .sl-markdown-content h3 {
+	color: var(--ab-acc);
+}
+:root[data-sys='dnd'] .sl-markdown-content .ab-table tbody tr:nth-child(even) {
+	background: #fbf7f1;
+}
+:root[data-sys='dnd'] .sl-markdown-content .ab-table th {
+	color: var(--ab-acc);
+}
+
+/* Cyberpunk: hazard stripe under the header, split-colour titles, clipped corners. */
+:root[data-sys='cyberpunk'] header.header::after {
+	content: '';
+	position: absolute;
+	inset: auto 0 -6px 0;
+	height: 6px;
+	background: repeating-linear-gradient(-45deg, #ffd23f 0 10px, #0c0f13 10px 20px);
+}
+:root[data-sys='cyberpunk'] h1#_top {
+	text-shadow:
+		2px 0 rgba(255, 59, 78, 0.75),
+		-2px 0 rgba(63, 224, 208, 0.6);
+}
+:root[data-sys='cyberpunk'] :is(.ab-card, .ab-stat) {
+	border-radius: 0;
+	clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+/* Final Fantasy RPG: blue menu windows with a white frame. */
+:root[data-sys='ffrpg'] :is(.ab-card, .ab-stat) {
+	background: linear-gradient(180deg, #2a52b8, #0f1f66);
+	border: 2px solid #dfe7ff;
+	border-radius: 8px;
+}
+:root[data-sys='ffrpg'] .ab-card span {
+	color: #d5def8;
+}
+
+@media (max-width: 50rem) {
+	.ab-tiles {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.ab-tile--dnd {
+		grid-row: auto;
+		aspect-ratio: 16 / 10;
+		min-height: 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.ab-tile {
+		transition: none;
+	}
+	.ab-tile--cyberpunk:hover .ab-tile__name {
+		animation: none;
+	}
+}

@@ -1,0 +1,30 @@
+---
+/** Cards linking to each weapon group, with how many weapons it holds. */
+import { getDnd } from '../../lib/dnd/data';
+
+interface Props {
+	type?: 'Melee' | 'Ranged' | 'Switch';
+}
+const dnd = await getDnd();
+const groups = dnd.groups.filter((g) => !Astro.props.type || g.type === Astro.props.type);
+const summary = (g: (typeof groups)[number]) => {
+	const tiers = ['Simple', 'Martial', 'Exotic']
+		.map((tier) => [tier, g.weapons.filter((w) => w.tier === tier).length] as const)
+		.filter(([, n]) => n > 0)
+		.map(([tier, n]) => `${n} ${tier.toLowerCase()}`);
+	const count = `${g.weapons.length} weapon${g.weapons.length === 1 ? '' : 's'}`;
+	if (g.id === 'firearms') return `${count} in ${g.tables.length} eras`;
+	return tiers.length > 1 ? `${count}: ${tiers.join(', ')}` : count;
+};
+---
+
+<div class="ab-cards">
+	{
+		groups.map((g) => (
+			<a class="ab-card" href={g.href}>
+				<b>{g.name}</b>
+				<span>{summary(g)}</span>
+			</a>
+		))
+	}
+</div>

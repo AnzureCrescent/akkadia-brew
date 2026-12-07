@@ -1,0 +1,30 @@
+---
+/** A weapon's properties, each linked to its rule on the Weapon Properties page. */
+import { getDnd } from '../../lib/dnd/data';
+import { capitalize, type Tag } from '../../lib/dnd/parse';
+
+interface Props {
+	tags: Tag[];
+	/** Capitalize the first one, like the brew tables do. */
+	sentence?: boolean;
+}
+const { tags, sentence = true } = Astro.props;
+const dnd = await getDnd();
+---
+
+{
+	tags.length === 0 ? (
+		<span class="ab-none">—</span>
+	) : (
+		tags.map((t, i) => {
+			const p = dnd.propertyByKey.get(t.key);
+			const label = sentence && i === 0 ? capitalize(t.raw) : t.raw;
+			return (
+				<>
+					{p ? <a class="ab-prop" href={p.href}>{label}</a> : label}
+					{i < tags.length - 1 && ', '}
+				</>
+			);
+		})
+	)
+}

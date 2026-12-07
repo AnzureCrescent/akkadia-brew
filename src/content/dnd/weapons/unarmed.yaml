@@ -1,0 +1,25 @@
+# Unarmed Gear: one entry per weapon, grouped into the same tables as the brew.
+# Every weapon here gets its own page. The README explains each field.
+name: Unarmed Gear
+type: Melee
+order: 7
+tables:
+  - heading: Unarmed Gear
+    weapons:
+      - name: Gauntlet, clawed
+        cost: 5 gp
+        damage: +1 slashing
+        weight: 1 lb.
+        properties: Beatdown (1d6), finesse, free-handed, light, vicious, worn
+
+      - name: Glove, armored
+        cost: 2 gp
+        damage: +1 bludgeoning
+        weight: 1 lb.
+        properties: Beatdown (1d6), finesse, free-handed, light, nonlethal, worn
+
+      - name: Knuckles, brass
+        cost: 1 gp
+        damage: +1 bludgeoning
+        weight: 1 lb.
+        properties: Beatdown (1d4), concealed, finesse, free-handed, light, nonlethal

@@ -1,0 +1,29 @@
+---
+/** "Latest updates" on the landing page. Add a line to src/content/updates.yaml when you publish something. */
+import { getCollection } from 'astro:content';
+import { SYSTEMS } from '../../lib/systems';
+import { withBase } from '../../lib/url';
+
+const updates = (await getCollection('updates'))
+	.map((u) => u.data)
+	.sort((a, b) => b.date.getTime() - a.date.getTime())
+	.slice(0, 6);
+const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const systemName = (id: string) => SYSTEMS.find((s) => s.id === id)?.name ?? id;
+---
+
+<section class="ab-updates" aria-labelledby="latest-updates">
+	<h2 id="latest-updates">Latest updates</h2>
+	<ol>
+		{
+			updates.map((u) => (
+				<li>
+					<a href={withBase(u.link)}>{u.title}</a>
+					<span class="ab-tag">{systemName(u.system)}</span>
+					<time datetime={u.date.toISOString().slice(0, 10)}>{fmt.format(u.date)}</time>
+					<p>{u.note}</p>
+				</li>
+			))
+		}
+	</ol>
+</section>

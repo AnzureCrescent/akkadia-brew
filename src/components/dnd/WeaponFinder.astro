@@ -1,0 +1,183 @@
+---
+/** Every weapon in one table: search, filter by type, tier and property, and sort by any column. */
+import { getDnd } from '../../lib/dnd/data';
+import PropertyTags from './PropertyTags.astro';
+
+const dnd = await getDnd();
+const weapons = [...dnd.weapons].sort((a, b) => a.title.localeCompare(b.title));
+const allTags = (w: (typeof dnd.weapons)[number]) => [...w.properties, ...w.table.grants, ...w.group.grants];
+const usedProps = dnd.properties.filter((p) =>
+	dnd.weapons.some((w) => allTags(w).some((t) => dnd.propertyByKey.get(t.key) === p)),
+);
+const num = (n: number | null) => (n === null ? '' : String(n));
+const tierOf = (w: (typeof weapons)[number]) =>
+	w.tier ?? (w.group.id === 'firearms' ? w.table.heading.replace(/ Firearms$/, '') : '—');
+const searchText = (w: (typeof weapons)[number]) =>
+	[w.title, w.name, w.group.name, w.table.heading, w.damage, w.cost, w.properties.map((t) => t.raw).join(' ')]
+		.join(' ')
+		.toLowerCase();
+---
+
+<div class="ab-finder" data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input
+			class="ab-input"
+			type="search"
+			data-q
+			placeholder="Filter weapons, e.g. reach or 2d6"
+			aria-label="Filter weapons"
+		/>
+		<label class="ab-select">
+			<span>Property</span>
+			<select data-prop aria-label="Only weapons with this property">
+				<option value="">Any</option>
+				{usedProps.map((p) => <option value={p.id}>{p.name}</option>)}
+			</select>
+		</label>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<div class="ab-chips" role="group" aria-label="Weapon type">
+		{['All', 'Melee', 'Ranged', 'Switch'].map((v) => (
+			<button type="button" class="ab-chip" data-chip="type" data-value={v} aria-pressed={String(v === 'All')}>
+				{v}
+			</button>
+		))}
+	</div>
+	<div class="ab-chips" role="group" aria-label="Tier">
+		{['All', 'Simple', 'Martial', 'Exotic'].map((v) => (
+			<button type="button" class="ab-chip" data-chip="tier" data-value={v} aria-pressed={String(v === 'All')}>
+				{v === 'All' ? 'All tiers' : v}
+			</button>
+		))}
+	</div>
+	<div class="ab-scroll">
+		<table class="ab-table ab-stack ab-finder__table">
+			<thead>
+				<tr>
+					<th data-col="name" aria-sort="ascending"><button type="button">Weapon<i aria-hidden="true">▲</i></button></th>
+					<th data-col="tier"><button type="button">Tier<i aria-hidden="true"></i></button></th>
+					<th data-col="cost" class="ab-n"><button type="button">Cost<i aria-hidden="true"></i></button></th>
+					<th data-col="damage"><button type="button">Damage<i aria-hidden="true"></i></button></th>
+					<th data-col="weight" class="ab-n"><button type="button">Weight<i aria-hidden="true"></i></button></th>
+					<th data-col="range" class="ab-n"><button type="button">Range<i aria-hidden="true"></i></button></th>
+					<th>Properties</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					weapons.map((w) => (
+						<tr
+							data-text={searchText(w)}
+							data-type={w.group.type}
+							data-tier={w.tier ?? ''}
+							data-props={[
+								...new Set(
+									[...w.properties, ...w.table.grants, ...w.group.grants]
+										.map((t) => dnd.propertyByKey.get(t.key)?.id)
+										.filter(Boolean),
+								),
+							].join(' ')}
+							data-name={w.title.toLowerCase()}
+							data-tierkey={tierOf(w)}
+							data-cost={num(w.sort.cost)}
+							data-damage={num(w.sort.damage)}
+							data-weight={num(w.sort.weight)}
+							data-range={num(w.sort.range)}
+						>
+							<td data-l="Weapon">
+								<a class="ab-weapon-link" href={w.href}>{w.title}</a>
+								<small>{w.group.name}</small>
+							</td>
+							<td data-l="Tier">{tierOf(w)}</td>
+							<td data-l="Cost" class="ab-n">{w.cost}</td>
+							<td data-l="Damage">
+								{w.group.type === 'Switch' ? `${w.form1} / ${w.form2}` : (w.damage ?? '—')}
+							</td>
+							<td data-l="Weight" class="ab-n">{w.weight}</td>
+							<td data-l="Range" class="ab-n">{w.range ?? '—'}</td>
+							<td data-l="Properties">
+								<PropertyTags tags={w.properties} />
+							</td>
+						</tr>
+					))
+				}
+				<tr class="ab-empty" hidden>
+					<td colspan="7">No weapons match. Clear the filters to see all {weapons.length}.</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-finder')) {
+		const tbody = root.querySelector('tbody')!;
+		const rows = [...tbody.querySelectorAll<HTMLTableRowElement>('tr:not(.ab-empty)')];
+		const empty = tbody.querySelector<HTMLTableRowElement>('.ab-empty')!;
+		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
+		const prop = root.querySelector<HTMLSelectElement>('[data-prop]')!;
+		const count = root.querySelector<HTMLElement>('[data-count]')!;
+		const state = { type: 'All', tier: 'All', key: 'name', dir: 1 };
+
+		const value = (row: HTMLTableRowElement, key: string): string | number => {
+			const raw = row.dataset[key] ?? '';
+			if (key === 'name' || key === 'tierkey') return raw;
+			return raw === '' ? Number.POSITIVE_INFINITY : Number(raw);
+		};
+
+		function draw() {
+			const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+			let shown = 0;
+			for (const row of rows) {
+				const ok =
+					(state.type === 'All' || row.dataset.type === state.type) &&
+					(state.tier === 'All' || row.dataset.tier === state.tier) &&
+					(!prop.value || (row.dataset.props ?? '').split(' ').includes(prop.value)) &&
+					terms.every((t) => (row.dataset.text ?? '').includes(t));
+				row.hidden = !ok;
+				if (ok) shown++;
+			}
+			const key = state.key === 'tier' ? 'tierkey' : state.key;
+			rows.sort((a, b) => {
+				const x = value(a, key);
+				const y = value(b, key);
+				// Weapons with no value (a dash in the table) always go last.
+				const xBlank = x === Number.POSITIVE_INFINITY;
+				const yBlank = y === Number.POSITIVE_INFINITY;
+				if (xBlank !== yBlank) return xBlank ? 1 : -1;
+				const c = typeof x === 'string' ? x.localeCompare(String(y)) : xBlank ? 0 : x - (y as number);
+				return c * state.dir || (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '');
+			});
+			tbody.append(...rows, empty);
+			empty.hidden = shown > 0;
+			count.textContent = `${shown} of ${rows.length}`;
+			for (const th of root.querySelectorAll<HTMLElement>('th[data-col]')) {
+				const on = th.dataset.col === state.key;
+				th.setAttribute('aria-sort', on ? (state.dir > 0 ? 'ascending' : 'descending') : 'none');
+				th.querySelector('i')!.textContent = on ? (state.dir > 0 ? '▲' : '▼') : '';
+			}
+		}
+
+		root.addEventListener('click', (e) => {
+			const target = e.target as HTMLElement;
+			const chip = target.closest<HTMLButtonElement>('[data-chip]');
+			if (chip) {
+				const kind = chip.dataset.chip as 'type' | 'tier';
+				state[kind] = chip.dataset.value!;
+				for (const b of root.querySelectorAll(`[data-chip="${kind}"]`)) b.setAttribute('aria-pressed', String(b === chip));
+				draw();
+				return;
+			}
+			const th = target.closest<HTMLElement>('th[data-col]');
+			if (th && target.closest('button')) {
+				const col = th.dataset.col!;
+				state.dir = state.key === col ? -state.dir : 1;
+				state.key = col;
+				draw();
+			}
+		});
+		q.addEventListener('input', draw);
+		prop.addEventListener('change', draw);
+		draw();
+	}
+</script>

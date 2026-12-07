@@ -1,0 +1,78 @@
+# Axes: one entry per weapon, grouped into the same tables as the brew.
+# Every weapon here gets its own page. The README explains each field.
+name: Axes
+type: Melee
+order: 1
+tables:
+  - heading: Simple Axes
+    tier: Simple
+    weapons:
+      - name: Handaxe
+        cost: 5 gp
+        damage: 1d6 slashing
+        weight: 2 lb.
+        properties: Finesse, light, thrown (20/60)
+
+      - name: Hatchet
+        cost: 3 gp
+        damage: 1d4 slashing
+        weight: 1 lb.
+        properties: Finesse, light, thrown (30/60)
+  - heading: Martial Axes
+    tier: Martial
+    weapons:
+      - name: Battleaxe
+        cost: 10 gp
+        damage: 1d8 slashing
+        weight: 4 lb.
+        properties: Sweeping, versatile (1d10)
+
+      - name: Broadaxe
+        cost: 8 gp
+        damage: 1d10 slashing
+        weight: 5 lb.
+        properties: Sweeping, two-handed
+
+      - name: Greataxe
+        cost: 30 gp
+        damage: 1d12 slashing
+        weight: 7 lb.
+        properties: Heavy, slow, sweeping, two-handed, wounding
+
+      - name: Maulaxe
+        cost: 25 gp
+        damage: 1d8 bludgeoning or slashing
+        weight: 4 lb.
+        properties: Sundering (2), sweeping, versatile (1d10)
+
+      - name: Waraxe
+        cost: 7 gp
+        damage: 1d8 slashing
+        weight: 3 lb.
+        properties: Sweeping
+  - heading: Exotic Axes
+    tier: Exotic
+    weapons:
+      - name: Colossal axe
+        cost: 600 gp
+        damage: 2d12 slashing
+        weight: 30 lb.
+        properties: Brutal, colossal, heavy, massive, reach, slow, sundering (2), superheavy, sweeping, two-handed
+
+      - name: Orc butchering axe
+        cost: 80 gp
+        damage: 2d10 slashing
+        weight: 25 lb.
+        properties: Brutal, fragile (2), heavy, massive, reach, slow, sundering (2), superheavy, terrifying (menacing flourish), two-handed
+
+      - name: Orc necksplitter
+        cost: 50 gp
+        damage: 1d10 slashing
+        weight: 8 lb.
+        properties: Brutal, fragile (2), versatile (1d12), wounding
+
+      - name: Urgosh, dwarven
+        cost: 50 gp
+        damage: 2d4 bludgeoning, slashing, or piercing
+        weight: 12 lb.
+        properties: Double-sided, heavy, slow, sweeping, two-handed

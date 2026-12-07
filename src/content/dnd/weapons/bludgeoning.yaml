@@ -1,0 +1,102 @@
+# Bludgeoning Weapons: one entry per weapon, grouped into the same tables as the brew.
+# Every weapon here gets its own page. The README explains each field.
+name: Bludgeoning Weapons
+type: Melee
+order: 3
+tables:
+  - heading: Simple Bludgeoning Weapons
+    tier: Simple
+    weapons:
+      - name: Club
+        cost: 1 sp
+        damage: 1d8 bludgeoning
+        weight: 2 lb.
+        properties: Nonlethal
+
+      - name: Greatclub
+        cost: 2 sp
+        damage: 1d10 bludgeoning
+        weight: 10 lb.
+        properties: Heavy, nonlethal, two-handed
+
+      - name: Hammer, light
+        cost: 2 gp
+        damage: 1d4 bludgeoning
+        weight: 2 lb.
+        properties: Finesse, light, thrown (30/60)
+
+      - name: Mace, light
+        cost: 5 gp
+        damage: 1d6 bludgeoning
+        weight: 4 lb.
+        properties: Finesse, light
+
+      - name: Sap
+        cost: 1 gp
+        damage: 1d4 bludgeoning
+        weight: 2 lb.
+        properties: Brutal, concealed, finesse, light, nonlethal
+
+      - name: Shovel
+        cost: 2 gp
+        damage: 1d8 bludgeoning or slashing
+        weight: 5 lb.
+        properties: Slow, two-handed
+
+      - name: Tonfa
+        cost: 1 sp
+        damage: 1d4 bludgeoning
+        weight: 1 lb.
+        properties: Light, parry, riposte
+  - heading: Martial Bludgeoning Weapons
+    tier: Martial
+    weapons:
+      - name: Earthbreaker
+        cost: 40 gp
+        damage: 2d6 bludgeoning
+        weight: 14 lb.
+        properties: Heavy, slow, sundering (2), two-handed, wounding
+
+      - name: Hammer, great
+        cost: 8 gp
+        damage: 1d10 bludgeoning
+        weight: 9 lb.
+        properties: Sundering (1), two-handed
+
+      - name: Mace
+        cost: 7 gp
+        damage: 1d8 bludgeoning
+        weight: 8 lb.
+        properties: Sundering (2)
+
+      - name: Maul
+        cost: 10 gp
+        damage: 1d10 bludgeoning
+        weight: 10 lb.
+        properties: Heavy, slow, sundering (1), two-handed, vicious
+
+      - name: Morningstar
+        cost: 15 gp
+        damage: 1d8 bludgeoning or piercing
+        weight: 4 lb.
+        properties: Sundering (2), vicious
+
+      - name: Warhammer
+        cost: 15 gp
+        damage: 1d8 bludgeoning
+        weight: 2 lb.
+        properties: Sundering (1), versatile (1d10)
+  - heading: Exotic Bludgeoning Weapons
+    tier: Exotic
+    weapons:
+      - name: Colossal hammer
+        cost: 400 gp
+        damage: 3d8 bludgeoning
+        weight: 35 lb.
+        properties: Bypass, colossal, heavy, massive, reach, slow, sundering (3), superheavy, two-handed, wounding
+
+      - name: Hooked hammer, gnomish
+        cost: 55 gp
+        damage: 1d8 bludgeoning or piercing
+        weight: 6 lb.
+        properties: Double-sided, sundering (1), tripping, versatile (1d10)

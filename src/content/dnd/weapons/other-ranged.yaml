@@ -1,0 +1,22 @@
+# Other Ranged Weapons: one entry per weapon, grouped into the same tables as the brew.
+# Every weapon here gets its own page. The README explains each field.
+name: Other Ranged Weapons
+type: Ranged
+order: 12
+tables:
+  - heading: Other Martial Ranged Weapons
+    tier: Martial
+    weapons:
+      - name: Blowgun
+        cost: 10 gp
+        damage: 1 piercing
+        weight: 1 lb.
+        range: 25/100
+        properties: Loading
+
+      - name: Blowgun, large
+        cost: 15 gp
+        damage: 1d4 piercing
+        weight: 2 lb.
+        range: 30/120
+        properties: Loading

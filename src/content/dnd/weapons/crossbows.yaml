@@ -1,0 +1,104 @@
+# Crossbows: one entry per weapon, grouped into the same tables as the brew.
+# Every weapon here gets its own page. The README explains each field.
+name: Crossbows
+type: Ranged
+order: 9
+tables:
+  - heading: Simple Crossbows
+    tier: Simple
+    weapons:
+      - name: Light, double
+        title: Crossbow, light, double
+        cost: 50 gp
+        damage: 1d8 piercing
+        weight: 9 lb.
+        range: 80/320
+        properties: Loading (2), mag (2), stock, two-handed
+
+      - name: Light, repeating
+        title: Crossbow, light, repeating
+        cost: 250 gp
+        damage: 1d8 piercing
+        weight: 8 lb.
+        range: 30/120
+        properties: Loading (5), mag (6), two-handed
+
+      - name: Light, standard
+        title: Crossbow, light, standard
+        cost: 25 gp
+        damage: 1d8 piercing
+        weight: 5 lb.
+        range: 80/320
+        properties: Loading (1), stock, two-handed
+
+      - name: Pellet crossbow
+        cost: 20 gp
+        damage: 1d6 bludgeoning
+        weight: 5 lb.
+        range: 40/160
+        properties: Loading, pellets, stock, two-handed
+  - heading: Martial Crossbows
+    tier: Martial
+    weapons:
+      - name: Hand, repeating
+        title: Crossbow, hand, repeating
+        cost: 400 gp
+        damage: 1d6 piercing
+        weight: 5 lb.
+        range: 30/120
+        properties: Light, loading (5), mag (6), point blank
+
+      - name: Hand, standard
+        title: Crossbow, hand, standard
+        cost: 75 gp
+        damage: 1d6 piercing
+        weight: 3 lb.
+        range: 30/120
+        properties: Light, loading, point blank
+
+      - name: Heavy, double
+        title: Crossbow, heavy, double
+        cost: 100 gp
+        damage: 1d10 piercing
+        weight: 36 lb.
+        range: 75/300
+        properties: Heavy, loading (4), mag (2), two-handed
+
+      - name: Heavy, repeating
+        title: Crossbow, heavy, repeating
+        cost: 300 gp
+        damage: 1d10 piercing
+        weight: 24 lb.
+        range: 50/200
+        properties: Heavy, loading (7), mag (6), two-handed
+
+      - name: Heavy, standard
+        title: Crossbow, heavy, standard
+        cost: 50 gp
+        damage: 1d10 piercing
+        weight: 18 lb.
+        range: 100/400
+        properties: Heavy, loading (2), stock, two-handed
+  - heading: Exotic Crossbows
+    tier: Exotic
+    weapons:
+      - name: Blade crossbow
+        cost: 300 gp
+        damage: 1d4 slashing
+        weight: 19 lb.
+        range: 50/200
+        properties: Caliber (3), loading (1), stock, two-handed
+
+      - name: Portable ballista
+        cost: 500 gp
+        damage: 2d8 piercing
+        weight: 40 lb.
+        range: 100/400
+        properties: Artillery, heavy, limit (tripod), loading (3), two-handed
+
+      - name: Wrist crossbow
+        cost: 300 gp
+        damage: 1d8 piercing
+        weight: 8 lb.
+        range: 30/120
+        properties: Concealed, free-handed, light, loading (1), point blank, worn

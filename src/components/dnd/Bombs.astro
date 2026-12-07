@@ -1,0 +1,50 @@
+---
+/** The Bombs table and every bomb's description. Data: src/content/dnd/bombs/*.md */
+import { render } from 'astro:content';
+import { getDnd } from '../../lib/dnd/data';
+import { slugify } from '../../lib/slug';
+
+const dnd = await getDnd();
+const bombs = await Promise.all(
+	dnd.bombs.map(async (b) => ({ ...b.data, anchor: `${slugify(b.data.name)}-bomb`, Content: (await render(b)).Content })),
+);
+---
+
+<div class="ab-scroll">
+	<table class="ab-table ab-table--compact">
+		<thead>
+			<tr>
+				<th>Bomb</th>
+				<th class="ab-c">Cost</th>
+				<th>Damage</th>
+				<th class="ab-c">Save</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				bombs.map((b) => (
+					<tr>
+						<td>
+							<a class="ab-weapon-link" href={`#${b.anchor}`}>{b.name}</a>
+						</td>
+						<td class="ab-c">{b.cost}</td>
+						<td>{b.damage}</td>
+						<td class="ab-c">{b.save}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>
+
+{
+	bombs.map((b) => (
+		<section class="ab-property">
+			<h3 id={b.anchor}>{b.name} Bomb</h3>
+			<p class="ab-meta">
+				{b.cost} · Damage: {b.damage} · Save: {b.save}
+			</p>
+			<b.Content />
+		</section>
+	))
+}

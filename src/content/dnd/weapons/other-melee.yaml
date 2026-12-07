@@ -1,0 +1,94 @@
+# Other Melee Weapons: one entry per weapon, grouped into the same tables as the brew.
+# Every weapon here gets its own page. The README explains each field.
+name: Other Melee Weapons
+type: Melee
+order: 6
+tables:
+  - heading: Other Simple Melee Weapons
+    tier: Simple
+    weapons:
+      - name: Fishhook
+        cost: 1 gp
+        damage: 1d6 bludgeoning or piercing
+        weight: 3 lb.
+        properties: Hooked, versatile (1d8)
+
+      - name: Hook, prosthetic
+        cost: 10 gp
+        damage: 1d4 piercing
+        weight: 1 lb.
+        properties: Disarming, worn
+
+      - name: Kobold scorpion on a stick
+        cost: 1 sp
+        damage: 1d6 poison
+        weight: ½ lb.
+        properties: —
+
+      - name: Pick, light
+        cost: 4 gp
+        damage: 1d4 piercing
+        weight: 2 lb.
+        properties: Finesse, light, sundering (1)
+
+      - name: Pickaxe
+        cost: 5 sp
+        damage: 1d6 piercing
+        weight: 10 lb.
+        properties: Brutal, heavy, slow, sundering (1), two-handed
+
+      - name: Plançon
+        cost: 10 sp
+        damage: 1d6 piercing
+        weight: 10 lb.
+        properties: Finesse
+
+      - name: Scythe
+        cost: 18 gp
+        damage: 1d8 slashing
+        weight: 4 lb.
+        properties: Critical, fragile (4), slow, tripping, two-handed
+
+      - name: Sickle
+        cost: 1 gp
+        damage: 1d4 slashing
+        weight: 2 lb.
+        properties: Finesse, fragile (6), light
+
+      - name: Stake, wooden
+        cost: —
+        damage: 1d4 piercing
+        weight: —
+        properties: Finesse, light
+  - heading: Other Martial Melee Weapons
+    tier: Martial
+    weapons:
+      - name: Catchpole
+        cost: 15 gp
+        damage: 1d6 piercing
+        weight: 6 lb.
+        properties: Grappling, reach, restraining (body/legs), two-handed
+
+      - name: Garrote, wire
+        cost: 3 gp
+        damage: 1d6 slashing
+        weight: 1 lb.
+        properties: Finesse, grappling, light, suffocating, two-handed
+
+      - name: Scythe, war
+        cost: 25 gp
+        damage: 2d4 slashing
+        weight: 10 lb.
+        properties: Critical, heavy, long, reach, slow, sweeping, tripping, two-handed
+
+      - name: Warpick, foot
+        cost: 5 gp
+        damage: 1d8 piercing
+        weight: 3 lb.
+        properties: Sundering (2), versatile (1d10)
+
+      - name: Warpick, horse
+        cost: 5 gp
+        damage: 1d6 piercing
+        weight: 2 lb.
+        properties: Momentum, sundering (2), versatile (1d8)

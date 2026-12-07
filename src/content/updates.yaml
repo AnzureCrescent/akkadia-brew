@@ -1,0 +1,29 @@
+# "Latest updates" on the landing page. Add an entry when you publish something new.
+# The six most recent show, newest first, whatever order they are in here.
+#   date:   when it went up (year-month-day)
+#   system: dnd, cyberpunk or ffrpg
+#   link:   the page it points to, starting with /
+
+- date: 2026-12-07
+  system: dnd
+  title: Weapons
+  link: /dnd/weapons/
+  note: Every Torre de Akkadia weapon in 13 groups, from axes to switch weapons, each with its own page.
+
+- date: 2026-12-07
+  system: dnd
+  title: All weapons
+  link: /dnd/weapons/all/
+  note: Search, filter and sort every weapon in one table.
+
+- date: 2026-12-07
+  system: dnd
+  title: Weapon properties
+  link: /dnd/weapons/properties/
+  note: Every property from Artillery to Wounding, with the weapons that have it.
+
+- date: 2026-12-07
+  system: dnd
+  title: Bombs
+  link: /dnd/weapons/bombs/
+  note: Twenty-three bomb variants and the rules for missed bombs.

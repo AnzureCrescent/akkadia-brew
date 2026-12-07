@@ -1,0 +1,49 @@
+---
+/**
+ * The game tiles on the landing page. To use a photo instead of the drawn art,
+ * put dnd.jpg, cyberpunk.jpg or ffrpg.jpg (or .png / .webp) in src/assets/tiles/.
+ */
+import { Image } from 'astro:assets';
+import { getDnd } from '../../lib/dnd/data';
+import { SYSTEMS } from '../../lib/systems';
+import { ART } from '../../lib/tile-art';
+import { withBase } from '../../lib/url';
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/tiles/*.{jpg,jpeg,png,webp,avif}', {
+	eager: true,
+});
+const photoFor = (id: string) =>
+	Object.entries(photos).find(([path]) => path.split('/').pop()!.replace(/\.[^.]+$/, '') === id)?.[1].default;
+
+const dnd = await getDnd();
+const live: Record<string, string> = {
+	dnd: `${dnd.weapons.length} weapons · ${dnd.properties.length} weapon properties`,
+};
+---
+
+<div class="ab-tiles">
+	{
+		SYSTEMS.map((s) => {
+			const photo = photoFor(s.id);
+			return (
+				<a class={`ab-tile ab-tile--${s.id}`} href={withBase(`${s.id}/`)}>
+					{photo ? (
+						<Image
+							class="ab-tile__art"
+							src={photo}
+							alt=""
+							widths={[640, 960, 1440]}
+							sizes="(min-width: 56rem) 60vw, 100vw"
+						/>
+					) : (
+						<Fragment set:html={ART[s.id]()} />
+					)}
+					<span class="ab-tile__cap">
+						<span class="ab-tile__name">{s.name}</span>
+						<span class="ab-tile__sub">{live[s.id] ?? s.subtitle}</span>
+					</span>
+				</a>
+			);
+		})
+	}
+</div>
