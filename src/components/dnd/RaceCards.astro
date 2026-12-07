@@ -1,0 +1,53 @@
+---
+/**
+ * The race cards on /dnd/races/, built from the race pages' frontmatter.
+ *   <RaceCards show="races" />     new races (pages with race:)
+ *   <RaceCards show="subraces" />  new subraces for official races (pages with subraces_for:)
+ * A new page in src/content/docs/dnd/races/ shows up here by itself.
+ */
+import { getRaces, raceHref } from '../../lib/dnd/races';
+
+interface Props {
+	show: 'races' | 'subraces';
+}
+const { races, official } = await getRaces();
+const names = (subs?: { name: string }[]) => (subs ?? []).map((s) => s.name).join(', ');
+---
+
+<div class="ab-cards ab-race-cards">
+	{
+		Astro.props.show === 'races'
+			? races.map((p) => {
+					const r = p.data.race!;
+					return (
+						<a class="ab-card ab-race-card" href={raceHref(p)}>
+							<b>
+								{p.data.title}
+								<span class="ab-badge">{r.type}</span>
+							</b>
+							<span>{r.summary}</span>
+							{(p.data.subraces?.length ?? 0) > 0 && (
+								<span class="ab-race-card__subs">Subraces: {names(p.data.subraces)}</span>
+							)}
+							<span class="ab-race-card__stats">
+								{[r.ability, r.size, r.speed].map((part) => (
+									<span>{part}</span>
+								))}
+							</span>
+						</a>
+					);
+				})
+			: official.map((p) => (
+					<a class="ab-card ab-race-card" href={raceHref(p)}>
+						<b>
+							{p.data.subraces_for!.race}
+							<span class="ab-badge">{p.data.subraces?.length ?? 0} subraces</span>
+						</b>
+						<span>{p.data.subraces_for!.summary}</span>
+						{(p.data.subraces?.length ?? 0) > 0 && (
+							<span class="ab-race-card__subs">Subraces: {names(p.data.subraces)}</span>
+						)}
+					</a>
+				))
+	}
+</div>

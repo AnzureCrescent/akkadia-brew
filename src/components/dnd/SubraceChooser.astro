@@ -1,0 +1,61 @@
+---
+/**
+ * The "choose one" subrace cards, built from the `subraces:` lines in the page's frontmatter.
+ * Each card jumps to the subrace's heading on the page. Subraces with a `book:` are grouped
+ * under that book, which must also be a heading on the page.
+ *   <SubraceChooser />
+ */
+import { failOnProblems } from '../../lib/checks';
+import { slugify } from '../../lib/slug';
+
+const { entry, headings } = Astro.locals.starlightRoute;
+const file = entry.filePath ?? entry.id;
+const subraces = entry.data.subraces ?? [];
+
+// Compared like page addresses, so "Volo's" matches the heading's curly "Volo’s".
+const same = (a: string, b: string) => slugify(a) === slugify(b);
+const anchorOf = (text: string) => headings.find((h) => same(h.text, text))?.slug;
+
+const problems: string[] = [];
+if (!subraces.length) problems.push('<SubraceChooser /> is on this page, but its frontmatter has no subraces: to show.');
+for (const s of subraces) {
+	if (!anchorOf(s.name)) {
+		problems.push(`The subrace "${s.name}" in subraces: has no heading with that name on the page, so its card can't jump to it.`);
+	}
+	if (s.book && !anchorOf(s.book)) {
+		problems.push(`The book "${s.book}" (subrace ${s.name}) has no heading with that name on the page.`);
+	}
+}
+failOnProblems(file, problems);
+
+// Keep the order of the frontmatter, grouping by book when there is one.
+const groups: { book?: string; items: typeof subraces }[] = [];
+for (const s of subraces) {
+	const group = groups.find((g) => g.book === s.book);
+	if (group) group.items.push(s);
+	else groups.push({ book: s.book, items: [s] });
+}
+---
+
+<div class="ab-subraces">
+	{
+		groups.map((g) => (
+			<>
+				{g.book && (
+					<p class="ab-subraces__book">
+						<a href={`#${anchorOf(g.book)}`}>{g.book}</a>
+					</p>
+				)}
+				<div class="ab-cards">
+					{g.items.map((s) => (
+						<a class="ab-card ab-subrace-card" href={`#${anchorOf(s.name)}`}>
+							<b>{s.name}</b>
+							{s.ability && <span class="ab-badge">{s.ability}</span>}
+							<span>{s.feature}</span>
+						</a>
+					))}
+				</div>
+			</>
+		))
+	}
+</div>

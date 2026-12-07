@@ -6,6 +6,12 @@
 
 - date: 2026-12-07
   system: dnd
+  title: Races
+  link: /dnd/races/
+  note: Lils, parasites, ratfolk and wildhosts, each with its own page, plus five new aasimar subraces.
+
+- date: 2026-12-07
+  system: dnd
   title: Combat Options
   link: /dnd/combat-options/
   note: 21 techniques anyone can use in a fight, with a finder by what you're spending and the weapon in your hand.

@@ -1,0 +1,60 @@
+---
+/**
+ * The at-a-glance strip at the top of a race page, built from the `race:` lines in the page's
+ * frontmatter (and its `subraces:` names, if it has any):
+ *   <RaceGlance />
+ */
+import { failOnProblems } from '../../lib/checks';
+import { slugify } from '../../lib/slug';
+
+const { entry, headings } = Astro.locals.starlightRoute;
+const file = entry.filePath ?? entry.id;
+const race = entry.data.race;
+if (!race) {
+	failOnProblems(file, ['<RaceGlance /> is on this page, but its frontmatter has no race: lines to show.']);
+}
+const subraces = entry.data.subraces ?? [];
+
+// The Subraces box links to the section heading just above the first subrace ("Lil Subraces").
+// Compared like page addresses, so "Volo's" matches the heading's curly "Volo’s".
+const same = (a: string, b: string) => slugify(a) === slugify(b);
+let subracesAnchor: string | undefined;
+if (subraces.length) {
+	const first = headings.findIndex((h) => same(h.text, subraces[0].name));
+	const section = headings
+		.slice(0, Math.max(first, 0))
+		.reverse()
+		.find((h) => h.depth < (headings[first]?.depth ?? 0));
+	subracesAnchor = section?.slug ?? headings[first]?.slug;
+}
+
+const cells: [string, string][] = race
+	? [
+			['Ability scores', race.ability],
+			['Creature type', race.type],
+			['Size', race.size],
+			['Speed', race.speed],
+			['Languages', race.languages],
+			...(race.more ?? []).map((m): [string, string] => [m.label, m.value]),
+		]
+	: [];
+---
+
+<div class="ab-stats ab-glance">
+	{
+		cells.map(([label, value]) => (
+			<div class="ab-stat">
+				<b>{label}</b>
+				<span>{value}</span>
+			</div>
+		))
+	}
+	{
+		subraces.length > 0 && (
+			<a class="ab-stat" href={subracesAnchor ? `#${subracesAnchor}` : undefined}>
+				<b>Subrace (choose one)</b>
+				<span>{subraces.map((s) => s.name).join(', ')}</span>
+			</a>
+		)
+	}
+</div>

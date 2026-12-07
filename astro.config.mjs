@@ -69,7 +69,13 @@ export default defineConfig({
 						{
 							label: 'Character Options',
 							items: [
-								soon('Races', '/dnd/#character-options'),
+								{
+									label: 'Races',
+									// Every page in src/content/docs/dnd/races/ is listed here by itself, in the
+									// order set by `sidebar: order:` in each page (then alphabetical).
+									collapsed: true,
+									items: [{ autogenerate: { directory: 'dnd/races' } }],
+								},
 								{ label: 'Classes', slug: 'dnd/classes' },
 								soon('Backgrounds', '/dnd/#character-options'),
 								soon('Feats', '/dnd/#character-options'),

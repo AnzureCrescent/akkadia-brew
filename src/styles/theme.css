@@ -494,9 +494,6 @@ h1#_top,
 .sl-markdown-content .ab-option {
 	margin-top: 2rem;
 }
-.ab-ofinder td .ab-badge {
-	margin-inline-start: 0.35rem;
-}
 .sl-markdown-content .ab-optlist {
 	padding: 0;
 	list-style: none;
@@ -525,6 +522,147 @@ h1#_top,
 	color: var(--ab-muted);
 	font-size: 0.95em;
 	font-style: italic;
+}
+
+/* Races: the at-a-glance strip, trait panels, subrace and race cards, roll table titles. */
+.sl-markdown-content .ab-glance {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sl-markdown-content a.ab-stat {
+	text-decoration: none;
+}
+.sl-markdown-content a.ab-stat span {
+	color: var(--ab-link);
+}
+.sl-markdown-content a.ab-stat:hover {
+	border-color: var(--ab-acc);
+}
+
+/* A race's traits: one panel, a thin rule between traits. A paragraph that starts with a
+   bold trait name opens a new trait; anything else (a second paragraph, a list, an italic
+   option such as Guardian Wings) belongs to the trait above it. */
+.sl-markdown-content .ab-traits {
+	margin-block: 1rem 1.75rem;
+	padding: 0.15rem 1.25rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-radius: 12px;
+}
+.sl-markdown-content .ab-traits > * {
+	margin: 0;
+	padding-block: 0 0.75rem;
+}
+.sl-markdown-content .ab-traits > p:is(:has(> :is(strong, em):first-child > strong), :has(> strong:first-child)) {
+	padding-top: 0.75rem;
+}
+.sl-markdown-content
+	.ab-traits
+	> p:is(:has(> :is(strong, em):first-child > strong), :has(> strong:first-child)):not(:first-child) {
+	border-top: 1px solid var(--ab-line);
+}
+.sl-markdown-content .ab-traits :is(p, li) > :is(strong, em):first-child,
+.sl-markdown-content .ab-traits :is(p, li) > :is(strong, em):first-child > :is(strong, em) {
+	color: var(--ab-acc);
+}
+/* An option inside a trait (Guardian Wings, Defensive Warfare): indented under it. */
+.sl-markdown-content .ab-traits > p:has(> em:first-child):not(:has(> em:first-child > strong)) {
+	margin-inline-start: 0.25rem;
+	padding-inline-start: 0.9rem;
+	border-inline-start: 2px solid var(--ab-gold, var(--ab-line));
+}
+.sl-markdown-content .ab-traits > ul {
+	padding-inline-start: 1.25rem;
+}
+.sl-markdown-content .ab-traits li + li {
+	margin-top: 0.5rem;
+}
+
+.sl-markdown-content .ab-subraces {
+	margin-block: 1rem 1.5rem;
+}
+.sl-markdown-content .ab-subraces .ab-cards {
+	margin-block: 0.5rem 1rem;
+}
+.sl-markdown-content .ab-subraces__book {
+	margin: 1rem 0 0;
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+	font-size: 0.95rem;
+	letter-spacing: 0.02em;
+}
+.sl-markdown-content .ab-subraces__book a {
+	color: var(--ab-muted);
+	text-decoration: none;
+}
+.sl-markdown-content .ab-card .ab-badge {
+	margin: 0 0 0.4rem;
+}
+.sl-markdown-content .ab-card b .ab-badge {
+	margin: 0 0 0 0.4rem;
+}
+.sl-markdown-content .ab-subrace-card {
+	border-top: 3px solid var(--ab-acc);
+}
+
+.sl-markdown-content .ab-race-cards {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.sl-markdown-content .ab-race-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+.sl-markdown-content .ab-race-card b {
+	font-size: 1.4rem;
+}
+.ab-card .ab-race-card__stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.5rem;
+	margin-top: auto;
+	padding-top: 0.5rem;
+	border-top: 1px solid var(--ab-line);
+	color: var(--ab-ink);
+	font-size: 0.9rem;
+}
+/* Each part stays on one line; a dot separates them. */
+.ab-card .ab-race-card__stats > span {
+	display: inline;
+	color: inherit;
+	font-size: inherit;
+	white-space: nowrap;
+}
+.ab-card .ab-race-card__stats > span:not(:last-child)::after {
+	content: '·';
+	margin-inline-start: 0.5rem;
+	color: var(--ab-muted);
+}
+.ab-card .ab-race-card__subs {
+	font-size: 0.9rem;
+	font-style: italic;
+}
+
+.sl-markdown-content .ab-table-title {
+	margin-bottom: -0.25rem;
+	color: var(--ab-acc);
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+	font-size: 1rem;
+	letter-spacing: 0.02em;
+}
+.sl-markdown-content .ab-quote {
+	font-style: italic;
+}
+.sl-markdown-content .ab-quote .ab-quote__by {
+	font-style: normal;
+	color: var(--ab-muted);
+	text-align: end;
+}
+
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-glance {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
 /* 5. Tables and the weapon finder ------------------------------------------- */
@@ -597,6 +735,12 @@ h1#_top,
 	display: block;
 	color: var(--ab-muted);
 	font-size: 0.8125rem;
+}
+/* "Superiority" under an option's cost in the finder: same small line as the rest of the
+   table, in the accent colour so it stands out. */
+.ab-table td small.ab-sup {
+	color: var(--ab-acc);
+	font-weight: 600;
 }
 
 /* Tables written in Markdown (proficiencies, ammunition, Slow Weapons...). */

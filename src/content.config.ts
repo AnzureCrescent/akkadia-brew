@@ -40,8 +40,45 @@ const weaponGroup = z.strictObject({
 		.min(1),
 });
 
+/** One subrace card in the "choose one" row on a race page. */
+const subrace = z.strictObject({
+	/** Must match the subrace's heading on the page, so the card can jump to it. */
+	name: text,
+	/** The ability score line on the card, e.g. "Intelligence +1". Leave it out if the subrace gives none. */
+	ability: text.optional(),
+	/** One line on what the subrace gives you. */
+	feature: text,
+	/** For subraces of an official race written for one book's version: cards are grouped by it. */
+	book: text.optional(),
+});
+
+/**
+ * Extra frontmatter for the race pages in src/content/docs/dnd/races/.
+ * A misspelled field name stops the build, the same as in the other data files.
+ */
+const racePage = z.object({
+	/** A new race: its at-a-glance strip, and its card on /dnd/races/. */
+	race: z
+		.strictObject({
+			/** One line for its card on /dnd/races/. */
+			summary: text,
+			ability: text,
+			type: text,
+			size: text,
+			speed: text,
+			languages: text,
+			/** Extra boxes for the strip, e.g. - { label: Darkvision, value: 60 ft. } */
+			more: z.array(z.strictObject({ label: text, value: text })).optional(),
+		})
+		.optional(),
+	/** New subraces for an official race, like the Aasimar Subraces page: its card on /dnd/races/. */
+	subraces_for: z.strictObject({ race: text, summary: text }).optional(),
+	/** The subrace cards on the page. */
+	subraces: z.array(subrace).optional(),
+});
+
 export const collections = {
-	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
+	docs: defineCollection({ loader: docsLoader(), schema: docsSchema({ extend: racePage }) }),
 
 	dndWeapons: defineCollection({
 		loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/dnd/weapons' }),

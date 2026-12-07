@@ -1,0 +1,143 @@
+---
+title: Aasimar Subraces
+description: New aasimar subraces for the Torre de Akkadia, grouped by the aasimar they're written for, Volo's Guide to Monsters or Monsters of the Multiverse.
+sidebar:
+  order: 2
+# The card for this page on /dnd/races/.
+subraces_for:
+  race: Aasimar
+  summary: New celestial bloodlines, for the Volo's Guide or the Monsters of the Multiverse aasimar.
+# The subrace cards at the top. Each name must match its heading below, and each
+# book must match one of the two section headings, so the cards are grouped under it.
+subraces:
+  - name: Chainwright
+    book: Volo's Guide to Monsters
+    ability: Wisdom +1
+    feature: "Chainbringer: binding chains, a flying speed, and one sure mental save."
+  - name: Titan
+    book: Volo's Guide to Monsters
+    ability: Strength +1
+    feature: "Divine Dynamo: grow a size, hit harder, and gain advantage on Strength."
+  - name: Lawbringer
+    book: Volo's Guide to Monsters
+    ability: Wisdom +1
+    feature: "Lawful Apotheosis: no disadvantage on your rolls, and you can tell when someone lies."
+  - name: Guardian
+    book: Monsters of the Multiverse
+    feature: A feather that guards an ally, and wings that shield everyone near you.
+  - name: War
+    book: Monsters of the Multiverse
+    feature: A rallying speech, and a war form that armors you or grows bladed wings.
+---
+
+import SubraceChooser from '~/components/dnd/SubraceChooser.astro';
+
+At your DM's discretion, you can choose one of the following subraces for your aasimar. Each one is written for one version of the aasimar, so they're grouped by that version below.
+
+<SubraceChooser />
+
+## Volo's Guide to Monsters
+
+The subrace takes the place of the protector, scourge, or fallen subrace. You keep the aasimar's base traits, except where the subrace changes them.
+
+### Chainwright
+
+The great prison of Carceri is not a place anyone would wish to live, but this breed of aasimar has not only survived living there as its constant wardens; it has flourished. As the foremost level of security, chainwrights are often charged with capture and containment, and they have gotten very good at it over the eons.
+
+<div class="ab-traits">
+
+***Ability Score Increase.*** Your Wisdom score increases by 1.
+
+***Race Modifications.*** You can change the following aspects of the base aasimar race:
+
+- You can replace either your resistance to necrotic damage or your resistance to radiant damage with resistance to force damage.
+- You can learn the *blade ward* cantrip instead of *light*.
+
+***Chainbringer.*** Starting at 3rd level, you can use your action to bring forth the order and power of the greatest jailers of Carceri, causing ethereal chains to emerge from your body and lash out at nearby objects, and your voice to become forceful and demanding.
+
+Your transformation lasts for 1 minute or until you end it as a bonus action. The first time you hit a creature with an attack on your turn, you cause magical chains to emerge from the ether and bind it, halving its speed until the start of your next turn. In addition, you gain a magical flying speed of 20 feet.
+
+Once before your transformation ends, if you fail an Intelligence, Wisdom, or Charisma saving throw, you can choose to succeed instead.
+
+Once you use this trait, you can't use it again until you finish a long rest.
+
+</div>
+
+### Titan
+
+Titan aasimar are empowered by the colossal strength of a celestial titan, most typically an empyrean. They stand resolute against those who would do evil, though some, touched by a corrupted or cursed titan, may turn their ire toward the forces of good, seeking only to darken the light in the world.
+
+<div class="ab-traits">
+
+***Ability Score Increase.*** Your Strength score increases by 1.
+
+***Powerful Build.*** You count as one size larger when determining your carrying capacity and the weight you can push, drag, or lift.
+
+***Divine Dynamo.*** Starting at 3rd level, you can use your action to unleash the divine energy within yourself, setting your eyes ablaze with fury as your towering form swells. The instant you transform, your size doubles in all dimensions, and your weight is multiplied by eight. This growth increases your size by one category, from Medium to Large, for example. If there isn't enough room for you to double in size, you attain the maximum possible size in the space available. Your weapons also grow to match your new size. While your weapons are enlarged, your attacks with them deal 1d4 extra damage.
+
+Your transformation lasts for 1 minute or until you end it as a bonus action. During it, you have advantage on Strength checks and on Strength and Constitution saving throws. In addition, once on each of your turns, you can deal extra radiant damage (or necrotic damage, if you are evil-aligned) to one target when you deal damage to it with an attack or a spell. The extra damage equals half your level (rounded up).
+
+Once you use this trait, you can't use it again until you finish a long rest.
+
+</div>
+
+### Lawbringer
+
+Aasimar with a blood connection to celestials of the Order domain feel an innate pull toward establishing law and balance. This can result in excellent diplomats and barterers, but also in immense zeal and arrogance.
+
+<div class="ab-traits">
+
+***Ability Score Increase.*** Your Wisdom score increases by 1.
+
+***Race Modifications.*** With your DM's permission, you can do the following:
+
+- You can learn the *guidance* or *resistance* cantrip instead of *light*.
+- You can replace your Healing Hands trait with the ability to cast *mind spike* once, using Charisma as your spellcasting ability. Once you use this ability, you can't do so again until you finish a short or long rest.
+
+***Lawful Apotheosis.*** Starting at 3rd level, you can use your action to turn into a physical embodiment of law. Your transformation lasts for 1 minute or until you end it as a bonus action. While transformed, you can't have disadvantage on any rolls you make. In addition, you can tell when a creature lies if it is within 10 feet of you. Once you use this trait, you can't use it again until you finish a long rest.
+
+</div>
+
+## Monsters of the Multiverse
+
+You keep the aasimar's traits, except those a feature replaces (noted in its name). The subrace's revelation takes the place of Celestial Revelation.
+
+### Guardian
+
+These aasimar have a purpose: protection. Whether in war, in times of peace, or on adventures, the divine powers they possess transform them into great guardians. However, what these aasimar protect varies with each individual and the deity that granted them their powers. Which side do they protect? Good? Evil? An artifact? The royal family? They follow the path predestined for them. And you? What do you protect?
+
+When you create a guardian aasimar, you gain all the base aasimar traits, plus the following ones.
+
+<div class="ab-traits">
+
+***Guardian Bringer (Replaces Light Bearer).*** You learn your choice of the *blade ward* or *resistance* cantrip instead of the *light* cantrip.
+
+***Guardian's Feather (Replaces Healing Hands).*** You can grant one of your protective feathers to a creature. This lets you protect it even if it is far away from you or you aren't paying attention. While the creature has the feather, it gains a +1 bonus to its Armor Class.
+
+The feather disappears when you finish a long rest. Once you use this trait, you can't use it again until you finish a long rest.
+
+***Guardian Revelation.*** When you reach 3rd level, you can use a bonus action to unleash the celestial energy within yourself, gaining the benefits of Guardian Wings. This transformation lasts for 1 minute or until you end it as a bonus action. Once you use this trait, you can't use it again until you finish a long rest.
+
+*Guardian Wings.* You summon two angelic wings adorned with delicate, dazzling feathers. These wings appear welcoming and protective to anyone who sees or feels them. While transformed, you have a flying speed equal to your walking speed. In addition, at the start of each of your turns, you can cover a number of creatures with your wings to protect them. Choose a number of creatures within 10 feet of you equal to your Charisma modifier. You and the chosen creatures gain temporary hit points equal to your proficiency bonus.
+
+</div>
+
+### War
+
+The war aasimar is fated to witness numerous conflicts throughout their life, encountering both the benefits and drawbacks of battle. Their insatiable desire for combat is nearly uncontrollable, always driven by the goal of victory. They are renowned for using diverse strategies in combat and for supporting whichever army aligns with their cause.
+
+When you create a war aasimar, you gain all the base aasimar traits, plus the following ones.
+
+<div class="ab-traits">
+
+***War Bringer (Replaces Light Bearer).*** You learn the *blade ward*, *true strike*, or *sword burst* cantrip (your choice) instead of the *light* cantrip. Charisma is your spellcasting ability for it.
+
+***Voice of Experience (Replaces Healing Hands).*** You can inspire your allies and teach them the tactics that bring victory in battle. As an action, you can start a tactical and motivational speech that lasts 1 minute. At the end of it, roll a number of d4s equal to your proficiency bonus. Each ally within 30 feet of you who listened to your entire speech gains temporary hit points equal to the total. Once you use this trait, you can't use it again until you finish a long rest.
+
+***War Revelation.*** When you reach 3rd level, you can use a bonus action to choose which war strategy to adopt. You gain the benefits of your choice for 1 minute. Once you transform this way, you can't do so again until you finish a long rest.
+
+*Defensive Warfare.* Gray, metallic energy surrounds you and grants you more protection. For the duration, you gain a +1 bonus to AC. In addition, when you take damage, you can use your reaction to reduce it by an amount equal to your proficiency bonus.
+
+*Offensive Warfare.* Two metallic wings in the form of metal blades, spikes, or plates emerge from your back. When you transform this way, and as a bonus action on each of your later turns, you can make an attack with your wings. They are melee weapons with the finesse and reach properties, and you are proficient with them. When you hit with them, you deal 2d4 + your Charisma modifier (minimum of 0) piercing, slashing, or bludgeoning damage (your choice when you transform). Furthermore, until the transformation ends, once on each of your turns, you can deal extra damage of the type you chose to one target when you deal damage to it with an attack or a spell. The extra damage equals your proficiency bonus.
+
+</div>

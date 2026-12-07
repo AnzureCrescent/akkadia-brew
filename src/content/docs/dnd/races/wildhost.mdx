@@ -1,0 +1,137 @@
+---
+title: Wildhost
+description: Wildhosts, trees and vegetation given sentience and the power to walk, with their traits and the Dryad and Treant subraces.
+sidebar:
+  order: 1
+# The at-a-glance strip at the top of the page and the card on /dnd/races/.
+# Short versions of the traits below: if you change a trait, change its line here too.
+race:
+  summary: Trees and brush that woke up and walked, leaving their forest only when it's in danger.
+  ability: Constitution +1 (+2 from subrace)
+  type: Plant
+  size: Medium
+  speed: 30 ft.
+  languages: Common and Sylvan
+# The subrace cards under "Wildhost Subraces". Each name must match its heading below.
+subraces:
+  - name: Dryad
+    ability: Charisma +2
+    feature: Steps from tree to tree and learns druid magic.
+  - name: Treant
+    ability: Strength +2
+    feature: Bark skin for armor, longer reach, and sturdy strength.
+---
+
+import RaceGlance from '~/components/dnd/RaceGlance.astro';
+import SubraceChooser from '~/components/dnd/SubraceChooser.astro';
+
+<RaceGlance />
+
+<blockquote class="ab-quote">
+
+In all my years of exploration, I have only met a handful of wildhosts. Whether that is because they are a rather reclusive species or because there are so few of them, I couldn't tell you. All I know is that a wildhost never leaves the woods from which it was born without good reason to do so, and seeing them in the settlements of man usually means something is very, very wrong with the nearby forests.
+
+<p class="ab-quote__by">— Valka Valkanen</p>
+
+</blockquote>
+
+Wildhosts are animate verdure: trees and other vegetation imbued with the gifts of sentience and locomotion.
+
+## Mystical Origin
+
+The exact origin of wildhosts remains a mystery yet unsolved, although popular belief among Vleuric naturalists holds that the first wildhosts came to be when ancient trees imbibed remnants of primordial wild magic, back when those remnants were far more common than they are nowadays. Some naturalists theorize that wildhosts are the result of attempts by ancient druidic orders to create guardians of nature to help them safeguard their forests.
+
+## Far from the Tree
+
+Aside from resembling trees and treelike vegetation, wildhosts have vastly different physiologies, which mainly seem to stem from the woodlands they are born from. A wildhost whose origin can be traced back to a deciduous forest might share traits with oak or birch trees, while wildhosts from the more frigid regions of Vleurland more commonly resemble pine trees or juniper bushes.
+
+## Bad Omen
+
+Superstition has it that seeing a wildhost is a bad omen, often linked to disasters such as crop failure or forest fires. The reason for this belief is that wildhosts are normally an exceptionally reclusive species, spending most if not all of their lives within the boundaries of their forests. Only if a serious threat is looming over their woodlands do wildhosts wander into civilization.
+
+## Branching Out
+
+Wildhosts that are, for whatever reason, unable or unwilling to return to their forests after interacting with civilization show a remarkable ability to pick up common customs and social norms. A wildhost that only recently came into contact with humans, dwarves, elves, or another humanoid species might at first be somewhat awkward to interact with, as concepts such as property or currency are alien to them, but most if not all wildhosts have no trouble picking up these concepts and adjusting to them.
+
+## Wildhost Names
+
+Wildhosts are unfamiliar with the concept of names until others introduce them to it. As such, they don't have a name until one is given to them. This name often refers to the place they came from, a distinctive limb, or a certain mannerism they have.
+
+**Wildhost Names:** Bramblefoot, Thicketfinger, Shrubtoe, Grover, Barkarm, Fellhand, Muirfoot, Heathbeard
+
+## Wildhost Mannerisms
+
+Due to the unorthodox way in which wildhosts are brought into the world, many of them display an odd quirk or two.
+
+<p class="ab-table-title">Wildhost Mannerisms</p>
+
+| d6 | Mannerism |
+|:--:|:----------|
+| 1 | You prefer to spend rainy days outside. |
+| 2 | You have an intense fear of fire. |
+| 3 | You are fascinated by small birds and rodents. |
+| 4 | You are wary around anyone who bears an axe. |
+| 5 | You never act out of haste. |
+| 6 | You feel uneasy around structures made of wood. |
+
+## Wildhost Traits
+
+Your wildhost character has the following racial traits.
+
+<div class="ab-traits">
+
+***Ability Score Increase.*** Your Constitution score increases by 1.
+
+***Creature Type.*** You are a plant.
+
+***Size.*** Your size is Medium (about 5 to 9 feet tall, depending on your ancestry).
+
+***Speed.*** Your base walking speed is 30 feet.
+
+***Taproot.*** Rather than eating and drinking, wildhosts prefer to draw sustenance from the nutrients in the ground. You gain the following benefits:
+
+- ***Dig In.*** When you take a long rest, you can spend six hours of it in direct contact with fertile soil in an inactive state, rather than sleeping, during which you remain conscious. If you do so, you can forgo the need to eat, drink, or sleep.
+- ***Mycelium.*** During a long rest, while in direct contact with the ground as described in Dig In, you can communicate telepathically, in a limited way, with vegetation within 30 feet of you. The vegetation understands the meaning of your words but can respond only with simple concepts and ideas. While communicating with nearby vegetation this way, you gain a bonus to your passive Wisdom (Perception) score equal to your proficiency bonus, and you can't be surprised.
+- ***Slow Metabolism.*** Once you finish a long rest under Dig In's conditions, you can stave off exhaustion from going without food or water for a number of consecutive days equal to your Constitution modifier (minimum of 1).
+
+***Wood for the Trees.*** You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena.
+
+***Languages.*** You can speak, read, and write Common and Sylvan.
+
+***Subrace.*** The kind of plant a wildhost is born from determines its subrace. Wildhost physiologies fall into two distinct categories: dryads and treants. Choose one of them; each grants benefits unique to that subrace.
+
+</div>
+
+## Wildhost Subraces
+
+<SubraceChooser />
+
+### Dryad
+
+Dryads are by far the most humanlike of the wildhosts. Their anatomy is structurally identical to that of humanoids, and they mingle with them much more often than treants do. Dryads are even known to live alongside druids on a select few occasions.
+
+<div class="ab-traits">
+
+***Ability Score Increase.*** Your Charisma score increases by 2.
+
+***Tree Step.*** While within 5 feet of a living tree, you can use a bonus action to magically step into it, provided your speed isn't 0. You then emerge either at a different point near that same tree or from a different living tree within 60 feet of the first one, appearing in an unoccupied space within 5 feet of it. To qualify for this trait, a tree must be at least one size larger than you. You can use this trait a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+***Arcane Nature.*** You learn one cantrip of your choice from the druid spell list. When you reach 3rd level, you also learn one 1st-level spell of your choice from that list. You always have that spell prepared, and you can cast it once without expending a spell slot. You regain the ability to do so when you finish a long rest. You can also cast the spell using any spell slots you have. Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select this subrace).
+
+</div>
+
+### Treant
+
+Treants resemble trees more than they do humanoids. Their sometimes uncanny physiology might not match that of a humanoid entirely, but there is more to treants than meets the eye: they are immensely patient, empathetic creatures. Small wildlife such as birds or rodents sometimes nest in a treant's crevices, and a treant might call these tenants friends rather than nuisances.
+
+<div class="ab-traits">
+
+***Ability Score Increase.*** Your Strength score increases by 2.
+
+***Skin of Bark.*** Your skin is made of thick, resilient bark. While you aren't wearing armor, your base Armor Class is 13 + your Dexterity modifier. You can use a shield and still gain this benefit.
+
+***Strong Limbs.*** You count as one size larger when determining your carrying capacity. In addition, when you make a melee attack on your turn, your reach for it is 5 feet greater than normal.
+
+***Sturdy as an Oak.*** When you make a Strength (Athletics) check or a Strength saving throw, you can roll a d4 and add the number rolled to the result. You must choose whether to do so before the result is declared. You can use this trait a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+</div>

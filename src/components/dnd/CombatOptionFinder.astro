@@ -75,7 +75,7 @@ const spendKey = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
 							</td>
 							<td data-l="Cost">
 								{o.cost}
-								{o.superiority && <span class="ab-badge ab-badge--superiority">Superiority</span>}
+								{o.superiority && <small class="ab-sup">Superiority</small>}
 							</td>
 							<td data-l="Requires">
 								{o.requires.length ? o.requires.join(', ') : '—'}
