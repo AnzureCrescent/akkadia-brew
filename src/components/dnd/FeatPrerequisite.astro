@@ -1,0 +1,35 @@
+---
+/** The prerequisite line under a feat's name. Feats it names link to their place on the site. */
+import { prerequisiteParts, type Feat } from '../../lib/dnd/feats';
+
+interface Props {
+	feat: Feat;
+}
+const { feat } = Astro.props;
+const parts = prerequisiteParts(feat);
+const core = feat.requires.filter((r) => !r.feat);
+---
+
+{
+	feat.prerequisite && (
+		<p class="ab-feat__pre">
+			<em>
+				Prerequisite:{' '}
+				{parts.map((p) =>
+					p.ref?.feat ? (
+						<a class="ab-prop" href={p.ref.feat.href}>
+							{p.text}
+						</a>
+					) : (
+						p.text
+					),
+				)}
+			</em>
+			{core.map((r) => (
+				<span class="ab-badge ab-badge--quiet" title="A feat from the core rules, not from this compendium">
+					{r.name}: core rules
+				</span>
+			))}
+		</p>
+	)
+}

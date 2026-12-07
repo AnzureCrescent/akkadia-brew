@@ -1,0 +1,106 @@
+---
+/**
+ * The feat table on the Feats overview: every feat, filtered by group, by the level you're at,
+ * and by any words in its name, prerequisite or summary.
+ */
+import { getFeats, inlineMarkdown, ordinal } from '../../lib/dnd/feats';
+
+const { groups, feats } = await getFeats();
+const searchText = (f: (typeof feats)[number]) =>
+	[f.name, f.group.label, f.prerequisite, f.shortPrerequisite, f.asi, f.summary].filter(Boolean).join(' ').toLowerCase();
+---
+
+<div class="ab-ffinder" data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input class="ab-input" type="search" data-q placeholder="Filter feats, e.g. grapple or fire" aria-label="Filter feats" />
+		<label class="ab-select">
+			<span>Your level</span>
+			<select data-level aria-label="Hide feats that need a higher level">
+				<option value="">Any</option>
+				{Array.from({ length: 20 }, (_, i) => <option value={i + 1}>{ordinal(i + 1)}</option>)}
+			</select>
+		</label>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<div class="ab-chips" role="group" aria-label="Feat group">
+		<button type="button" class="ab-chip" data-group="" aria-pressed="true">All</button>
+		{
+			groups.map((g) => (
+				<button type="button" class="ab-chip" data-group={g.key} aria-pressed="false">
+					{g.label}
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-scroll">
+		<table class="ab-table ab-stack">
+			<thead>
+				<tr>
+					<th>Feat</th>
+					<th>Prerequisite</th>
+					<th class="ab-c">+1</th>
+					<th>What it does</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					feats.map((f) => (
+						<tr data-group={f.group.key} data-level={f.level ?? ''} data-text={searchText(f)}>
+							<td data-l="Feat">
+								<a class="ab-weapon-link" href={f.href}>
+									{f.name}
+								</a>
+								<small>{f.group.label}</small>
+							</td>
+							<td data-l="Prerequisite">{f.shortPrerequisite ?? '—'}</td>
+							<td data-l="+1" class="ab-c">
+								{f.asi ?? '—'}
+							</td>
+							<td data-l="Does" set:html={inlineMarkdown(f.summary)} />
+						</tr>
+					))
+				}
+				<tr class="ab-empty" hidden>
+					<td colspan="4">No feat fits all of that. Try fewer filters.</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-ffinder')) {
+		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr:not(.ab-empty)')];
+		const empty = root.querySelector<HTMLTableRowElement>('.ab-empty')!;
+		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
+		const level = root.querySelector<HTMLSelectElement>('[data-level]')!;
+		const count = root.querySelector<HTMLElement>('[data-count]')!;
+		let group = '';
+
+		function draw() {
+			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+			const max = level.value ? Number(level.value) : Infinity;
+			let shown = 0;
+			for (const row of rows) {
+				const need = row.dataset.level ? Number(row.dataset.level) : 0;
+				const text = row.dataset.text ?? '';
+				const ok = (!group || row.dataset.group === group) && need <= max && words.every((w) => text.includes(w));
+				row.hidden = !ok;
+				if (ok) shown++;
+			}
+			empty.hidden = shown > 0;
+			count.textContent = `${shown} of ${rows.length}`;
+		}
+
+		root.addEventListener('click', (e) => {
+			const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-group]');
+			if (!chip || chip.tagName !== 'BUTTON') return;
+			group = chip.dataset.group ?? '';
+			for (const b of root.querySelectorAll('button[data-group]')) b.setAttribute('aria-pressed', String(b === chip));
+			draw();
+		});
+		q.addEventListener('input', draw);
+		level.addEventListener('change', draw);
+		draw();
+	}
+</script>

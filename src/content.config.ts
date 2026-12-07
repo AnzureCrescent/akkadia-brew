@@ -53,10 +53,17 @@ const subrace = z.strictObject({
 });
 
 /**
- * Extra frontmatter for the race pages in src/content/docs/dnd/races/.
- * A misspelled field name stops the build, the same as in the other data files.
+ * Extra frontmatter for pages in src/content/docs/: the race pages in dnd/races/ and the feat
+ * group pages in dnd/feats/. A misspelled field name stops the build, the same as in the other data files.
  */
-const racePage = z.object({
+const pageFields = z.object({
+	/**
+	 * Marks a feat group page (dnd/feats/technique.mdx...). Its feats are the files in the folder of
+	 * the same name in src/content/dnd/feats/. The page's description is the line shown under its title.
+	 *   order: alphabetical   by name
+	 *   order: by level       feats with no level first, then 4th, 8th...; by name within a level
+	 */
+	feats: z.strictObject({ order: z.enum(['alphabetical', 'by level']) }).optional(),
 	/** A new race: its at-a-glance strip, and its card on /dnd/races/. */
 	race: z
 		.strictObject({
@@ -78,7 +85,7 @@ const racePage = z.object({
 });
 
 export const collections = {
-	docs: defineCollection({ loader: docsLoader(), schema: docsSchema({ extend: racePage }) }),
+	docs: defineCollection({ loader: docsLoader(), schema: docsSchema({ extend: pageFields }) }),
 
 	dndWeapons: defineCollection({
 		loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/dnd/weapons' }),
@@ -127,6 +134,31 @@ export const collections = {
 			summary: text,
 			/** Properties that let a weapon use the option even if it doesn't meet the requirement. */
 			unlocked_by: z.array(text).optional(),
+		}),
+	}),
+
+	/**
+	 * src/content/dnd/feats/<group>/*.md: one file per feat. The folder is its group, and must match a
+	 * group page in src/content/docs/dnd/feats/ (technique/ -> technique.mdx).
+	 */
+	dndFeats: defineCollection({
+		loader: glob({ pattern: '**/*.md', base: './src/content/dnd/feats' }),
+		schema: z.strictObject({
+			name: text,
+			/** As written under the feat's name, without "Prerequisite:". Leave it out if there is none. */
+			prerequisite: text.optional(),
+			/** A shorter version for the finder table, as in the brew's at-a-glance tables. */
+			short_prerequisite: text.optional(),
+			/** The +1 column: the ability score the feat increases, e.g. Str/Dex/Con, or Any. */
+			asi: text.optional(),
+			/** One line for the finder table. *Italics* work. */
+			summary: text,
+			/**
+			 * Feats named in the prerequisite, linked there and drawn in the group's prerequisite tree.
+			 * With more than one, any of them is enough ("Battlechef or Culinarian feat").
+			 * A name that isn't a feat on the site must be listed as a core-rules feat in src/lib/dnd/feats.ts.
+			 */
+			requires: z.array(text).optional(),
 		}),
 	}),
 

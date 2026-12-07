@@ -14,6 +14,9 @@ const base = process.env.SITE_BASE || '/';
 // It points at the matching heading on that game's overview page.
 /** @param {string} label @param {string} page */
 const soon = (label, page) => ({ label, link: page, attrs: { class: 'soon' } });
+// The same greyed entry, tagged "none yet" instead of "soon": a section with nothing in it for now.
+/** @param {string} label @param {string} page */
+const none = (label, page) => ({ label, link: page, attrs: { class: 'soon none' } });
 
 export default defineConfig({
 	site,
@@ -77,8 +80,14 @@ export default defineConfig({
 									items: [{ autogenerate: { directory: 'dnd/races' } }],
 								},
 								{ label: 'Classes', slug: 'dnd/classes' },
-								soon('Backgrounds', '/dnd/#character-options'),
-								soon('Feats', '/dnd/#character-options'),
+								none('Backgrounds', '/dnd/#character-options'),
+								{
+									label: 'Feats',
+									// The overview and one page per group, from src/content/docs/dnd/feats/,
+									// in the order set by `sidebar: order:` in each page.
+									collapsed: true,
+									items: [{ autogenerate: { directory: 'dnd/feats' } }],
+								},
 								soon('Spells', '/dnd/#character-options'),
 							],
 						},

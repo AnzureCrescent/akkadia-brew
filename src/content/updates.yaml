@@ -6,6 +6,12 @@
 
 - date: 2026-12-07
   system: dnd
+  title: Feats
+  link: /dnd/feats/
+  note: 85 feats in nine groups, from martial techniques and divine gifts to sins and cooking, with a finder by group and level.
+
+- date: 2026-12-07
+  system: dnd
   title: Races
   link: /dnd/races/
   note: Lils, parasites, ratfolk and wildhosts, each with its own page, plus five new aasimar subraces.

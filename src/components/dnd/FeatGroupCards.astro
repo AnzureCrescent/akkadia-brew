@@ -1,0 +1,22 @@
+---
+/** One card per feat group on the Feats overview, from the group pages' titles and descriptions. */
+import { getFeats } from '../../lib/dnd/feats';
+
+const { groups } = await getFeats();
+---
+
+<div class="ab-cards ab-feat-cards">
+	{
+		groups.map((g) => (
+			<a class="ab-card" href={g.href}>
+				<b>
+					{g.label}
+					<span class="ab-badge">
+						{g.feats.length} {g.feats.length === 1 ? 'feat' : 'feats'}
+					</span>
+				</b>
+				<span>{g.intro}</span>
+			</a>
+		))
+	}
+</div>

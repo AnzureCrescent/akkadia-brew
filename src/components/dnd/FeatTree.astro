@@ -1,0 +1,68 @@
+---
+/**
+ * The prerequisite tree for a feat group: which feats lead into which. Drawn only when some of the
+ * group's feats name another feat in their prerequisite (requires: in the feat's file).
+ */
+import { featTree, BOX } from '../../lib/dnd/feat-tree';
+import type { FeatGroup } from '../../lib/dnd/feats';
+
+interface Props {
+	group: FeatGroup;
+}
+const tree = featTree(Astro.props.group);
+const marker = `ab-arrow-${Astro.props.group.key}`;
+const path = (e: NonNullable<typeof tree>['edges'][number]) => {
+	const x1 = e.from.x + BOX.w;
+	const y1 = e.from.y + BOX.h / 2;
+	const x2 = e.to.x - 3;
+	const y2 = e.to.y + BOX.h / 2;
+	const mid = (x1 + x2) / 2;
+	return `M${x1} ${y1} C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`;
+};
+---
+
+{
+	tree && (
+		<figure class="ab-feattree" data-pagefind-ignore>
+			<div class="ab-feattree__scroll">
+				<div class="ab-feattree__canvas" style={`width:${tree.width}px;height:${tree.height}px`}>
+					<svg width={tree.width} height={tree.height} aria-hidden="true">
+						<defs>
+							<marker id={marker} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+								<path d="M0 0 L8 4 L0 8 z" />
+							</marker>
+						</defs>
+						{tree.edges.map((e) => (
+							<path d={path(e)} marker-end={`url(#${marker})`} />
+						))}
+					</svg>
+					{tree.nodes.map((n) =>
+						n.feat ? (
+							<a
+								class="ab-feattree__node"
+								href={n.feat.href}
+								style={`left:${n.x}px;top:${n.y}px;width:${BOX.w}px;height:${BOX.h}px`}
+							>
+								<b>{n.name}</b>
+								<span>{n.note}</span>
+							</a>
+						) : (
+							<span
+								class="ab-feattree__node ab-feattree__node--core"
+								style={`left:${n.x}px;top:${n.y}px;width:${BOX.w}px;height:${BOX.h}px`}
+							>
+								<b>{n.name}</b>
+								<span>{n.note}</span>
+							</span>
+						),
+					)}
+				</div>
+			</div>
+			<figcaption>
+				Each arrow leads from a feat to the feats that need it.
+				{tree.anyOf && ' Where two arrows lead into a feat, either one is enough.'}
+				<span class="ab-feattree__hint"> Swipe sideways to see the whole tree.</span>
+			</figcaption>
+		</figure>
+	)
+}

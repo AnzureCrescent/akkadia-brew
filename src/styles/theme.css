@@ -194,6 +194,10 @@ h1#_top,
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
 }
+/* Sections with nothing in them for now, like Backgrounds. */
+.sidebar-content a.soon.none::after {
+	content: 'none yet';
+}
 
 .ab-site-footer {
 	display: flex;
@@ -1035,5 +1039,121 @@ h1#_top,
 	}
 	.ab-tile--cyberpunk:hover .ab-tile__name {
 		animation: none;
+	}
+}
+
+/* 8. Feats ------------------------------------------------------------------ */
+
+/* The line under a feat group page's title (its description). */
+.sl-markdown-content .ab-lead {
+	color: var(--ab-muted);
+	font-size: 1.15rem;
+	line-height: 1.5;
+}
+.sl-markdown-content .ab-feat {
+	margin-top: 2.25rem;
+}
+.sl-markdown-content .ab-feat__pre {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25rem 0.5rem;
+	margin-top: 0.4rem;
+	color: var(--ab-muted);
+}
+.sl-markdown-content .ab-feat__pre em {
+	color: var(--ab-ink);
+}
+/* A titled box inside a feat, like Pyromancy: Exploding and Igniting. */
+.sl-markdown-content .ab-note__title {
+	margin-top: 0.75rem;
+	color: var(--ab-acc);
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+	font-size: 1rem;
+	letter-spacing: 0.02em;
+}
+.sl-markdown-content .ab-feat-cards {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+/* Prerequisite tree: boxes placed by the page, arrows drawn underneath. */
+.sl-markdown-content .ab-feattree {
+	margin-block: 1.5rem 2rem;
+}
+.sl-markdown-content .ab-feattree__scroll {
+	overflow-x: auto;
+	padding: 1rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-radius: 12px;
+}
+.sl-markdown-content .ab-feattree__canvas {
+	position: relative;
+	margin: 0 auto;
+}
+.sl-markdown-content .ab-feattree svg {
+	position: absolute;
+	inset: 0;
+	overflow: visible;
+}
+.ab-feattree svg path {
+	fill: none;
+	stroke: var(--ab-gold, var(--ab-muted));
+	stroke-width: 1.75;
+}
+.ab-feattree svg marker path {
+	fill: var(--ab-gold, var(--ab-muted));
+	stroke: none;
+}
+.sl-markdown-content .ab-feattree__node {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	margin: 0;
+	padding: 0.3rem 0.6rem;
+	background: var(--ab-bg);
+	border: 1px solid var(--ab-line);
+	border-top: 3px solid var(--ab-acc);
+	border-radius: 8px;
+	color: var(--ab-ink);
+	text-decoration: none;
+	line-height: 1.2;
+}
+.sl-markdown-content a.ab-feattree__node:hover {
+	border-color: var(--ab-acc);
+}
+.sl-markdown-content .ab-feattree__node b {
+	font-size: 0.9rem;
+}
+.sl-markdown-content .ab-feattree__node span {
+	margin: 0;
+	color: var(--ab-muted);
+	font-size: 0.8rem;
+}
+.sl-markdown-content .ab-feattree__node--core {
+	border-style: dashed;
+	border-top: 3px solid var(--ab-line);
+	background: transparent;
+}
+.sl-markdown-content .ab-feattree figcaption {
+	margin-top: 0.5rem;
+	color: var(--ab-muted);
+	font-size: 0.9rem;
+}
+/* Small screens: the tree scrolls sideways, so say so. */
+.ab-feattree__hint {
+	display: none;
+}
+@media (max-width: 50rem) {
+	.ab-feattree__hint {
+		display: inline;
+	}
+}
+/* Finder: keep feat names on one line on wide screens. */
+@media (min-width: 40.01rem) {
+	.sl-markdown-content .ab-ffinder td:first-child {
+		min-width: 10.5rem;
 	}
 }
