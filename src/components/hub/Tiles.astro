@@ -4,7 +4,6 @@
  * put dnd.jpg, cyberpunk.jpg or ffrpg.jpg (or .png / .webp) in src/assets/tiles/.
  */
 import { Image } from 'astro:assets';
-import { getDnd } from '../../lib/dnd/data';
 import { SYSTEMS } from '../../lib/systems';
 import { ART } from '../../lib/tile-art';
 import { withBase } from '../../lib/url';
@@ -14,11 +13,6 @@ const photos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/tiles/*
 });
 const photoFor = (id: string) =>
 	Object.entries(photos).find(([path]) => path.split('/').pop()!.replace(/\.[^.]+$/, '') === id)?.[1].default;
-
-const dnd = await getDnd();
-const live: Record<string, string> = {
-	dnd: `${dnd.weapons.length} weapons · ${dnd.properties.length} weapon properties`,
-};
 ---
 
 <div class="ab-tiles">
@@ -40,7 +34,7 @@ const live: Record<string, string> = {
 					)}
 					<span class="ab-tile__cap">
 						<span class="ab-tile__name">{s.name}</span>
-						<span class="ab-tile__sub">{live[s.id] ?? s.subtitle}</span>
+						<span class="ab-tile__sub">{s.subtitle}</span>
 					</span>
 				</a>
 			);

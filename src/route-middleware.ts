@@ -17,7 +17,7 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  * 1. Shows only the sidebar of the game the page belongs to.
  * 2. Turns each weapon group link (Axes, Blades...) into a folder listing its weapons.
  * 3. Adds the weapon tables, bombs and properties to "On this page".
- * 4. Recomputes the Previous/Next links at the bottom of the page.
+ * The Previous/Next links at the bottom of pages are turned off in astro.config.mjs (pagination: false).
  */
 export const onRequest = defineRouteMiddleware(async (context) => {
 	const route = context.locals.starlightRoute;
@@ -26,7 +26,6 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 
 	if (section === 'hub') {
 		route.sidebar = [];
-		route.pagination = { prev: undefined, next: undefined };
 		return;
 	}
 
@@ -89,13 +88,6 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		}
 	}
 
-	// "Coming later" entries are never the current page and are skipped by Previous/Next.
-	const all = links(route.sidebar);
-	for (const l of all) if (isSoon(l)) l.isCurrent = false;
-	const pages = all.filter((l) => !isSoon(l));
-	const index = pages.findIndex((l) => normalizePath(l.href) === here);
-	route.pagination = {
-		prev: index > 0 ? pages[index - 1] : undefined,
-		next: index >= 0 && index < pages.length - 1 ? pages[index + 1] : undefined,
-	};
+	// "Coming later" entries are never the current page.
+	for (const l of links(route.sidebar)) if (isSoon(l)) l.isCurrent = false;
 });

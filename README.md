@@ -22,8 +22,10 @@ The preview updates as you save files. Search only works in a real build: `npm r
 | D&D weapons, one file per group | `src/content/dnd/weapons/*.yaml` |
 | D&D weapon properties, one file each | `src/content/dnd/properties/*.md` |
 | D&D bombs, one file each | `src/content/dnd/bombs/*.md` |
+| D&D class list | `src/content/dnd/classes.yaml` |
 | "Latest updates" on the landing page | `src/content/updates.yaml` |
-| Sidebar order | `astro.config.mjs` |
+| Sidebar order, and "soon" entries | `astro.config.mjs` |
+| Line under each game on the landing tiles | `src/lib/systems.ts` |
 | Colours and fonts for each game | `src/styles/theme.css` (section 1) |
 | Tile photos for the landing page | `src/assets/tiles/` |
 
@@ -48,6 +50,14 @@ Open its group, for example `src/content/dnd/weapons/axes.yaml`, find the right 
 
 The weapon gets its own page, a row in its group's table, a line in the sidebar and a row in All weapons automatically.
 
+## Add a section that's coming later
+
+A section that isn't on the site yet shows twice: as a greyed "soon" entry in the sidebar
+(`soon('Armor', '/dnd/#equipment')` in `astro.config.mjs`) and as a dashed "Coming later" card on the
+game's overview page (a card with only a `title` in its `SectionCards`). When the section is written,
+swap both for real links. The D&D sections follow the Torre de Akkadia compendium: House Rules,
+Character Options, Equipment, Upgrades.
+
 ## Add a property or a bomb
 
 Make a new file in `src/content/dnd/properties/` (or `bombs/`), copying an existing one. The part between the `---` lines is the name and details; below it is the rules text in Markdown.
@@ -59,6 +69,7 @@ Every time the site is built (or while `npm run dev` is running), it checks the 
 - two weapons, properties, bombs or groups have the same name (capitals, accents and punctuation don't count, so "Sword, Bastard" and "sword bastard" clash),
 - a weapon lists a property that doesn't exist (usually a typo),
 - a switch weapon names a form that isn't a weapon,
+- two classes in `classes.yaml` have the same name,
 - a field name is misspelled (for example `propeties:`).
 
 On GitHub the same checks run before publishing, so a mistake never reaches the live site: it keeps the last good version.

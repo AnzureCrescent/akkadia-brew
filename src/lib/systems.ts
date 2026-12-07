@@ -7,7 +7,7 @@ export interface SystemInfo {
 	id: SystemId;
 	/** Name on the landing page tile and in the header. */
 	name: string;
-	/** Small line under the name on the tile when the section has no rules yet. */
+	/** Small line under the name on the tile: what the section holds, or "Coming soon". */
 	subtitle: string;
 	/** Light or dark page colours for this game. */
 	theme: 'light' | 'dark';
@@ -15,7 +15,7 @@ export interface SystemInfo {
 
 /** The order here is the order of the tiles on the landing page. */
 export const SYSTEMS: SystemInfo[] = [
-	{ id: 'dnd', name: 'D&D 5e', subtitle: 'Torre de Akkadia', theme: 'light' },
+	{ id: 'dnd', name: 'D&D 5e', subtitle: 'House Rules · Character Options · Equipment · Upgrades', theme: 'light' },
 	{ id: 'cyberpunk', name: 'Cyberpunk', subtitle: 'Coming soon', theme: 'dark' },
 	{ id: 'ffrpg', name: 'Final Fantasy RPG', subtitle: '3rd edition · Coming soon', theme: 'dark' },
 ];

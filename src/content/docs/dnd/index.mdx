@@ -1,36 +1,43 @@
 ---
 title: D&D 5e
-description: Homebrew for the Torre de Akkadia, our D&D 5e server.
+description: The Torre de Akkadia compendium, our D&D 5e server's house rules and homebrew.
 ---
 
 import SectionCards from '~/components/SectionCards.astro';
 
-Homebrew for the Torre de Akkadia, our D&D 5e server. Everything here exists alongside the *Player's Handbook*: anything not covered on this site works as written in the core rules.
+Welcome, traveler, to the Torre de Akkadia compendium. Every option, item and house rule used on the server lives here, gathered in one place so nothing gets lost between channels. The house rules come first, since they apply to everyone at the table. The new options follow: what you can play, what you can carry, and what you can bolt onto either. Anything not covered here works as written in the core rules.
 
-## What's here
+## House Rules
 
-<SectionCards
-	cards={[
-		{ title: 'Weapons', text: 'Advanced melee and ranged weapons, sorted into groups.', href: '/dnd/weapons/' },
-		{ title: 'All weapons', text: 'Every weapon in one table you can search, filter and sort.', href: '/dnd/weapons/all/' },
-		{ title: 'Weapon properties', text: 'Every property A to Z, and the weapons that have it.', href: '/dnd/weapons/properties/' },
-		{ title: 'Bombs', text: 'Bomb variants with their costs, damage and saving throws.', href: '/dnd/weapons/bombs/' },
-	]}
-/>
+<SectionCards cards={[{ title: 'Combat Options' }]} />
 
-## Coming later
-
-These sections show up here as their rules are added.
+## Character Options
 
 <SectionCards
 	cards={[
-		{ title: 'Classes' },
-		{ title: 'Subclasses' },
 		{ title: 'Races' },
+		{ title: 'Classes', text: 'Every class on the server, with its role and how it plays.', href: '/dnd/classes/' },
+		{ title: 'Backgrounds' },
 		{ title: 'Feats' },
 		{ title: 'Spells' },
-		{ title: 'Armor and shields' },
-		{ title: 'Items' },
-		{ title: 'Combat options' },
 	]}
 />
+
+## Equipment
+
+<SectionCards
+	cards={[
+		{
+			title: 'Weapons',
+			text: 'Every weapon in 13 groups, a searchable table of all of them, properties, ammunition and bombs.',
+			href: '/dnd/weapons/',
+		},
+		{ title: 'Armor' },
+		{ title: 'Mundane Items' },
+		{ title: 'Magic Items' },
+	]}
+/>
+
+## Upgrades
+
+<SectionCards cards={[{ title: 'Echoes of Battle' }, { title: 'Grafts' }]} />

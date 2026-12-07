@@ -68,6 +68,21 @@ export const collections = {
 		schema: z.strictObject({ name: text, cost: cell, damage: cell, save: cell }),
 	}),
 
+	/** src/content/dnd/classes.yaml: the class list on /dnd/classes/. */
+	dndClasses: defineCollection({
+		loader: file('./src/content/dnd/classes.yaml', {
+			parser: (raw) =>
+				(parse(raw) ?? []).map((entry: Record<string, unknown>, i: number) => ({ id: String(i), ...entry })),
+		}),
+		// strictObject so a misspelled field name stops the build (id is added by the parser above).
+		schema: z.strictObject({
+			id: z.string(),
+			name: text,
+			role: z.enum(['Martial', 'Half Caster', 'Full Caster']),
+			summary: text,
+		}),
+	}),
+
 	updates: defineCollection({
 		loader: file('./src/content/updates.yaml', {
 			parser: (raw) =>

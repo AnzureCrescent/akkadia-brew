@@ -173,6 +173,11 @@ h1#_top,
 	color: inherit;
 }
 
+/* Previous/Next is turned off; drop the empty box Starlight still leaves in the footer. */
+.pagination-links:empty {
+	display: none;
+}
+
 /* "Coming later" entries in the sidebar look disabled. */
 .sidebar-content a.soon {
 	display: flex;
@@ -406,7 +411,16 @@ h1#_top,
 }
 .sl-markdown-content .ab-card--soon {
 	border-style: dashed;
+	background: transparent;
 	opacity: 0.8;
+}
+/* A small tag after a card title, like a class's role. */
+.ab-card .ab-badge {
+	display: inline-block;
+	margin-inline-start: 0.4rem;
+	color: var(--ab-ink);
+	font-size: 0.75rem;
+	line-height: 1.6;
 }
 
 .ab-eyebrow {

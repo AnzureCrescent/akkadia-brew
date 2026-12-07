@@ -1,0 +1,60 @@
+# The classes on /dnd/classes/. They show in alphabetical order, whatever order they are in here.
+#   name:    the class name
+#   role:    Martial, Half Caster or Full Caster
+#   summary: one line on how the class plays
+
+- name: Artificer
+  role: Half Caster
+  summary: A magical inventor who channels spells through tools and infused gear, played from the books or as the Alternate Artificer.
+
+- name: Barbarian
+  role: Martial
+  summary: A fierce warrior fueled by primal rage, played from the books or as the Alternate Barbarian.
+
+- name: Cleric
+  role: Full Caster
+  summary: A priestly champion who wields divine magic in service of a higher power, played from the books or as the Alternate Cleric.
+
+- name: Dragon Knight
+  role: Martial
+  summary: A knight bonded to a dragon that grows from a clumsy hatchling into a breath-wielding mount, fighting at their side and sharing their fate.
+
+- name: Druid
+  role: Full Caster
+  summary: A priest of the Old Faith who wields the powers of nature and takes on animal forms, played from the books or as the Alternate Druid.
+
+- name: Fighter
+  role: Martial
+  summary: A master of martial combat, skilled with a variety of weapons and armor, played from the books or as the Alternate Fighter.
+
+- name: Monk
+  role: Martial
+  summary: A master of martial arts, harnessing the power of the body in pursuit of physical and spiritual perfection, played from the books or as the Alternate Monk.
+
+- name: Paladin
+  role: Half Caster
+  summary: A holy warrior bound to a sacred oath, played from the books or as the Alternate Paladin.
+
+- name: Ranger
+  role: Half Caster
+  summary: A warrior who uses martial prowess and nature magic to combat threats on the edges of civilization, played from the books or as the Alternate Ranger.
+
+- name: Rogue
+  role: Martial
+  summary: A scoundrel who uses stealth and trickery to overcome obstacles and enemies, played from the books or as the Alternate Rogue.
+
+- name: Spellseeker
+  role: Full Caster
+  summary: A wandering scholar who learns spells by watching others cast them, drawing on every class's spell list and borrowing their features as the research deepens.
+
+- name: Titan
+  role: Martial
+  summary: A defender born of a moment of sacrifice, who takes the blows meant for allies and raises a bulwark of protective magic shaped by their code.
+
+- name: Voyager
+  role: Half Caster
+  summary: A Charisma caster trailed by drifting spirits, sending them to allies to share their boons while weaving charms, illusions, and support magic.
+
+- name: Wizard
+  role: Full Caster
+  summary: A scholarly magic-user capable of manipulating the structures of reality, played from the books or as the Alternate Wizard.

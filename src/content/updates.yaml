@@ -6,6 +6,12 @@
 
 - date: 2026-12-07
   system: dnd
+  title: Classes
+  link: /dnd/classes/
+  note: Every class on the server, with its role and how it plays.
+
+- date: 2026-12-07
+  system: dnd
   title: Weapons
   link: /dnd/weapons/
   note: Every Torre de Akkadia weapon in 13 groups, from axes to switch weapons, each with its own page.

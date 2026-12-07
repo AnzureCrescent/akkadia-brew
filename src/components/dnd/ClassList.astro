@@ -1,0 +1,35 @@
+---
+/**
+ * The class cards on /dnd/classes/, from src/content/dnd/classes.yaml, in alphabetical order.
+ */
+import { getCollection } from 'astro:content';
+import { failOnProblems, findDuplicates } from '../../lib/checks';
+
+const file = 'src/content/dnd/classes.yaml';
+const classes = (await getCollection('dndClasses'))
+	.map((c) => c.data)
+	.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+
+failOnProblems(
+	file,
+	findDuplicates(
+		classes.map((c) => ({ name: c.name, where: `${file} (${c.name})` })),
+		'class',
+		'Each class gets one entry.',
+	),
+);
+---
+
+<div class="ab-cards">
+	{
+		classes.map((c) => (
+			<div class="ab-card">
+				<b>
+					{c.name}
+					<span class="ab-badge">{c.role}</span>
+				</b>
+				<span>{c.summary}</span>
+			</div>
+		))
+	}
+</div>

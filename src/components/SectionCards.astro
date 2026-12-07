@@ -1,6 +1,6 @@
 ---
 /**
- * A row of cards. Cards with an href are links; cards without one show as "not written yet".
+ * A row of cards. Cards with an href are links; cards without one show as "Coming later".
  *   <SectionCards cards={[{ title: 'Weapons', text: '189 weapons', href: '/dnd/weapons/' }, { title: 'Spells' }]} />
  */
 import { withBase } from '../lib/url';
@@ -26,7 +26,7 @@ interface Props {
 			) : (
 				<div class="ab-card ab-card--soon">
 					<b>{c.title}</b>
-					<span>{c.text ?? 'Not written yet'}</span>
+					<span>{c.text ?? 'Coming later'}</span>
 				</div>
 			),
 		)

@@ -10,6 +10,11 @@ import { baseLinks } from './src/lib/base-links.mjs';
 const site = process.env.SITE_URL || undefined;
 const base = process.env.SITE_BASE || '/';
 
+// A greyed-out "soon" sidebar entry for a section that isn't on the site yet.
+// It points at the matching heading on that game's overview page.
+/** @param {string} label @param {string} page */
+const soon = (label, page) => ({ label, link: page, attrs: { class: 'soon' } });
+
 export default defineConfig({
 	site,
 	base,
@@ -43,63 +48,82 @@ export default defineConfig({
 			},
 			routeMiddleware: './src/route-middleware.ts',
 			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
+			// No Previous/Next links at the bottom of pages.
+			pagination: false,
 			// Each top-level group is one game. A page only shows the sidebar of its own game.
 			// Weapon group pages (Axes, Blades...) automatically list every weapon in them.
 			sidebar: [
 				{
 					label: 'D&D 5e',
+					// Same order as the Torre de Akkadia compendium: house rules first, then what you
+					// can play, what you can carry, and what you can bolt onto either.
 					items: [
 						{ label: 'Overview', slug: 'dnd' },
 						{
-							label: 'Weapons',
+							label: 'House Rules',
+							items: [soon('Combat Options', '/dnd/#house-rules')],
+						},
+						{
+							label: 'Character Options',
 							items: [
-								{ label: 'Weapons overview', slug: 'dnd/weapons' },
-								{ label: 'All weapons', slug: 'dnd/weapons/all' },
-								{
-									label: 'Melee weapons',
-									items: [
-										'dnd/weapons/axes',
-										'dnd/weapons/blades',
-										'dnd/weapons/bludgeoning',
-										'dnd/weapons/flexible',
-										'dnd/weapons/polearms',
-										'dnd/weapons/other-melee',
-										'dnd/weapons/unarmed',
-									],
-								},
-								{
-									label: 'Ranged weapons',
-									items: [
-										'dnd/weapons/bows',
-										'dnd/weapons/crossbows',
-										'dnd/weapons/firearms',
-										'dnd/weapons/thrown',
-										'dnd/weapons/other-ranged',
-									],
-								},
-								{
-									label: 'Gear and rules',
-									items: [
-										'dnd/weapons/switch',
-										'dnd/weapons/ammunition',
-										'dnd/weapons/bombs',
-										'dnd/weapons/properties',
-									],
-								},
+								soon('Races', '/dnd/#character-options'),
+								{ label: 'Classes', slug: 'dnd/classes' },
+								soon('Backgrounds', '/dnd/#character-options'),
+								soon('Feats', '/dnd/#character-options'),
+								soon('Spells', '/dnd/#character-options'),
 							],
 						},
 						{
-							label: 'Coming later',
+							label: 'Equipment',
 							items: [
-								{ label: 'Classes', link: '/dnd/#coming-later', attrs: { class: 'soon' } },
-								{ label: 'Subclasses', link: '/dnd/#coming-later', attrs: { class: 'soon' } },
-								{ label: 'Races', link: '/dnd/#coming-later', attrs: { class: 'soon' } },
-								{ label: 'Feats', link: '/dnd/#coming-later', attrs: { class: 'soon' } },
-								{ label: 'Spells', link: '/dnd/#coming-later', attrs: { class: 'soon' } },
-								{ label: 'Armor and shields', link: '/dnd/#coming-later', attrs: { class: 'soon' } },
-								{ label: 'Items', link: '/dnd/#coming-later', attrs: { class: 'soon' } },
-								{ label: 'Combat options', link: '/dnd/#coming-later', attrs: { class: 'soon' } },
+								{
+									label: 'Weapons',
+									// Folded on other pages; opens by itself on any weapons page.
+									collapsed: true,
+									items: [
+										{ label: 'Weapons overview', slug: 'dnd/weapons' },
+										{ label: 'All weapons', slug: 'dnd/weapons/all' },
+										{
+											label: 'Melee weapons',
+											items: [
+												'dnd/weapons/axes',
+												'dnd/weapons/blades',
+												'dnd/weapons/bludgeoning',
+												'dnd/weapons/flexible',
+												'dnd/weapons/polearms',
+												'dnd/weapons/other-melee',
+												'dnd/weapons/unarmed',
+											],
+										},
+										{
+											label: 'Ranged weapons',
+											items: [
+												'dnd/weapons/bows',
+												'dnd/weapons/crossbows',
+												'dnd/weapons/firearms',
+												'dnd/weapons/thrown',
+												'dnd/weapons/other-ranged',
+											],
+										},
+										{
+											label: 'Gear and rules',
+											items: [
+												'dnd/weapons/switch',
+												'dnd/weapons/ammunition',
+												'dnd/weapons/bombs',
+												'dnd/weapons/properties',
+											],
+										},
+									],
+								},
+								soon('Armor', '/dnd/#equipment'),
+								soon('Mundane Items', '/dnd/#equipment'),
+								soon('Magic Items', '/dnd/#equipment'),
 							],
+						},
+						{
+							label: 'Upgrades',
+							items: [soon('Echoes of Battle', '/dnd/#upgrades'), soon('Grafts', '/dnd/#upgrades')],
 						},
 					],
 				},
@@ -110,11 +134,11 @@ export default defineConfig({
 						{
 							label: 'Coming later',
 							items: [
-								{ label: 'Martial arts', link: '/cyberpunk/#coming-later', attrs: { class: 'soon' } },
-								{ label: 'Neuralware', link: '/cyberpunk/#coming-later', attrs: { class: 'soon' } },
-								{ label: 'Weapons', link: '/cyberpunk/#coming-later', attrs: { class: 'soon' } },
-								{ label: 'Armor', link: '/cyberpunk/#coming-later', attrs: { class: 'soon' } },
-								{ label: 'Netrunning', link: '/cyberpunk/#coming-later', attrs: { class: 'soon' } },
+								soon('Martial arts', '/cyberpunk/#coming-later'),
+								soon('Neuralware', '/cyberpunk/#coming-later'),
+								soon('Weapons', '/cyberpunk/#coming-later'),
+								soon('Armor', '/cyberpunk/#coming-later'),
+								soon('Netrunning', '/cyberpunk/#coming-later'),
 							],
 						},
 					],
@@ -126,10 +150,10 @@ export default defineConfig({
 						{
 							label: 'Coming later',
 							items: [
-								{ label: 'Jobs', link: '/ffrpg/#coming-later', attrs: { class: 'soon' } },
-								{ label: 'Abilities', link: '/ffrpg/#coming-later', attrs: { class: 'soon' } },
-								{ label: 'Equipment', link: '/ffrpg/#coming-later', attrs: { class: 'soon' } },
-								{ label: 'Bestiary', link: '/ffrpg/#coming-later', attrs: { class: 'soon' } },
+								soon('Jobs', '/ffrpg/#coming-later'),
+								soon('Abilities', '/ffrpg/#coming-later'),
+								soon('Equipment', '/ffrpg/#coming-later'),
+								soon('Bestiary', '/ffrpg/#coming-later'),
 							],
 						},
 					],
