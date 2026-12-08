@@ -12,10 +12,12 @@
 - name: Barbarian
   role: Martial
   summary: A fierce warrior fueled by primal rage, played from the books or as the Alternate Barbarian.
+  href: /dnd/classes/barbarian/
 
 - name: Cleric
   role: Full Caster
   summary: A priestly champion who wields divine magic in service of a higher power, played from the books or as the Alternate Cleric.
+  href: /dnd/classes/cleric/
 
 - name: Dragon Knight
   role: Martial

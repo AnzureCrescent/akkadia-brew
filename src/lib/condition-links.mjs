@@ -15,6 +15,7 @@ export const CONDITION_WORDS = [
 	[/\bblinded\b/i, 'blinded'],
 	[/\bcharmed\b/i, 'charmed'],
 	[/\bdeafened\b/i, 'deafened'],
+	[/\bdrowsy\b/i, 'drowsy'],
 	[/\bfrightened\b/i, 'frightened'],
 	[/\bfrostbit(?:ten|e)\b/i, 'frostbitten'],
 	[/\bgrappled\b/i, 'grappled'],

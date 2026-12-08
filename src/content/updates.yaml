@@ -6,6 +6,18 @@
 
 - date: 2026-12-08
   system: dnd
+  title: Cleric
+  link: /dnd/classes/cleric/
+  note: A new Divine Domain, the Sleep Domain, for the book cleric and the Alternate Cleric. Its clerics stay aware in their sleep, drowse their foes in a cloud that follows them, and put an ally into a sleep that shields and heals it. Drowsy is now on the Conditions page.
+
+- date: 2026-12-08
+  system: dnd
+  title: Barbarian
+  link: /dnd/classes/barbarian/
+  note: Three new Primal Paths, each on its own page. The Path of the Banshee screams as it rages, the Path of the Gentle Blossom heals its allies in a field of flowers, and the Path of the Primeval fights beside a beast with three stat blocks to choose from.
+
+- date: 2026-12-08
+  system: dnd
   title: Artificer
   link: /dnd/classes/artificer/
   note: The first class with pages of its own. Three new specialists (the Augmenter and its 43 augmentations, the Bombardier, and the Porter with its carryall) and 30 new infusions, with a finder by level, item and attunement.

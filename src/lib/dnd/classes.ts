@@ -10,7 +10,8 @@ import { ordinal } from './feats';
  * ## headings followed by a line like
  *   *3rd-level Bombardier feature*
  *   *9th-level Bombardier feature (10th level for the Alternate Artificer)*
- * so the overview's Features by Level table and the strip at the top of the page follow the page.
+ * so the overview's Features by Level table follows the page. The name in the line can be the page
+ * title or its last words: "*3rd-level Banshee feature*" on the page "Path of the Banshee".
  */
 
 type Page = CollectionEntry<'docs'>;
@@ -33,7 +34,7 @@ export interface Subclass {
 	features: Feature[];
 }
 
-const FEATURE_LINE =
+export const FEATURE_LINE =
 	/^\*(\d+)(?:st|nd|rd|th)-level (.+?) feature(?: \((\d+)(?:st|nd|rd|th) level for the (.+?)\))?\*\s*$/;
 
 const fileOf = (p: Page) => p.filePath ?? `src/content/docs/${p.id}.mdx`;
@@ -64,7 +65,7 @@ export async function featuresOf(page: Page, pageHeadings?: Heading[]): Promise<
 	for (const s of sections(page.body ?? '')) {
 		const m = FEATURE_LINE.exec(s.first);
 		if (!m) continue;
-		if (m[2] !== page.data.title) {
+		if (m[2] !== page.data.title && !page.data.title.endsWith(` ${m[2]}`)) {
 			problems.push(
 				`The feature "${s.heading}" says it's a ${m[2]} feature, but the page is ${page.data.title}. ` +
 					`Its line should read *${ordinal(Number(m[1]))}-level ${page.data.title} feature*.`,
@@ -110,6 +111,64 @@ export async function getSubclasses(className: string): Promise<Subclass[]> {
 			features: await featuresOf(p),
 		})),
 	);
+}
+
+export interface BeastGrowth {
+	/** The feature that gives it, e.g. "Fury of the Wilds", and its heading's anchor. */
+	feature: string;
+	slug: string;
+	level: number;
+	/** The feature's text that every beast gets, then the paragraph for this beast without its name. */
+	common: string[];
+	own: string;
+}
+
+/**
+ * What a companion gains at higher levels, read from the subclass page: every feature with a
+ * paragraph that starts with the companion's name in bold italics, like
+ *   ***Fierce Beast.*** The beast gains a bonus to the damage...
+ * The feature's other paragraphs (except a lead-in ending in ":") are the part every companion gets.
+ */
+export function beastGrowth(page: Page, beast: string): BeastGrowth[] {
+	const lines = (page.body ?? '').split(/\r?\n/);
+	const out: BeastGrowth[] = [];
+	let i = 0;
+	while (i < lines.length) {
+		const h = /^## (.+?)\s*$/.exec(lines[i]);
+		if (!h) {
+			i++;
+			continue;
+		}
+		let end = i + 1;
+		while (end < lines.length && !/^#{1,2} /.test(lines[end])) end++;
+		const paras = lines
+			.slice(i + 1, end)
+			.join('\n')
+			.split(/\n\s*\n/)
+			.map((p) => p.trim().replace(/\s*\n\s*/g, ' '))
+			.filter(Boolean);
+		const line = paras[0] && FEATURE_LINE.exec(paras[0]);
+		const lead = `***${beast}.***`;
+		const own = paras.find((p) => p.startsWith(lead));
+		if (line && own) {
+			const named = /^\*\*\*[^*]+\.\*\*\*/;
+			const first = paras.findIndex((p) => named.test(p));
+			out.push({
+				feature: h[1],
+				slug: slugify(h[1]),
+				level: Number(line[1]),
+				common: paras.slice(1, first).filter((p) => !p.endsWith(':')),
+				own: own.slice(lead.length).trim(),
+			});
+		}
+		i = end;
+	}
+	if (out.length === 0) {
+		failOnProblems(fileOf(page), [
+			`No feature on this page has a paragraph starting with ***${beast}.***, so its "At higher levels" box would be empty. Check the name.`,
+		]);
+	}
+	return out;
 }
 
 export interface Infusion {

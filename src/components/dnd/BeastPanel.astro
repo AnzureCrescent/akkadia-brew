@@ -1,0 +1,40 @@
+---
+/**
+ * One companion's tab inside <BeastTabs>: its stat block (written inside the tag), then an
+ * "At higher levels" box with what that companion gains from the page's later features
+ * (every feature paragraph that starts with its name, like ***Fierce Beast.***).
+ *   <BeastPanel name="Fierce Beast" tag="Most attacks"> ...stat block... </BeastPanel>
+ * name: the stat block's name, as the features write it. tag: a few words for its tab.
+ */
+import { beastGrowth } from '../../lib/dnd/classes';
+import { ordinal } from '../../lib/dnd/feats';
+import { graftInline } from '../../lib/dnd/grafts';
+import { slugify } from '../../lib/slug';
+
+interface Props {
+	name: string;
+	tag?: string;
+}
+
+const { name, tag = '' } = Astro.props;
+const growth = beastGrowth(Astro.locals.starlightRoute.entry, name);
+---
+
+<section class="ab-beast" id={slugify(name)} data-beast={name} data-tag={tag}>
+	<slot />
+	<div class="ab-note ab-note--box ab-beast__grows">
+		<p class="ab-note__title">At higher levels</p>
+		<dl>
+			{
+				growth.map((g) => (
+					<>
+						<dt>
+							{ordinal(g.level)} level: <a href={`#${g.slug}`}>{g.feature}</a>
+						</dt>
+						<dd set:html={[...g.common, g.own].map((p) => graftInline(p)).join(' ')} />
+					</>
+				))
+			}
+		</dl>
+	</div>
+</section>

@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import { satteri } from '@astrojs/markdown-satteri';
 import { baseLinks } from './src/lib/base-links.mjs';
 import { conditionLinks } from './src/lib/condition-links.mjs';
+import { featureLines } from './src/lib/feature-lines.mjs';
 
 // On your computer these are empty, so the site runs at http://localhost:4321/.
 // The GitHub Pages workflow (.github/workflows/deploy.yml) fills them in with your
@@ -24,8 +25,9 @@ export default defineConfig({
 	base,
 	markdown: {
 		// Lets you write links like /dnd/weapons/properties/#reach in any Markdown file, and links
-		// condition names in the D&D rules (prone, stunned, the Upper Hand...) to the Conditions page.
-		processor: satteri({ hastPlugins: [conditionLinks(base), baseLinks(base)] }),
+		// condition names in the D&D rules (prone, stunned, the Upper Hand...) to the Conditions page,
+		// and marks the "3rd-level ... feature" line under each class feature's heading.
+		processor: satteri({ hastPlugins: [conditionLinks(base), featureLines(), baseLinks(base)] }),
 	},
 	integrations: [
 		starlight({
@@ -35,10 +37,10 @@ export default defineConfig({
 			customCss: [
 				'@fontsource-variable/inter/wght.css',
 				'@fontsource/archivo-black/400.css',
-				// Cyberpunk: free stand-ins for Futura PT, Industry Inc Stencil and Bisect (see theme.css, section 1).
+				// Cyberpunk: free stand-ins for Futura PT, Industry Inc and Bisect (see theme.css, section 1).
 				'@fontsource-variable/jost/wght.css',
 				'@fontsource-variable/jost/wght-italic.css',
-				'@fontsource/saira-stencil-one/400.css',
+				'@fontsource-variable/exo/wght.css',
 				'@fontsource/rubik-glitch/400.css',
 				'@fontsource-variable/cinzel/wght.css',
 				'@fontsource-variable/crimson-pro/wght.css',
@@ -99,6 +101,16 @@ export default defineConfig({
 											label: 'Artificer',
 											collapsed: true,
 											items: [{ autogenerate: { directory: 'dnd/classes/artificer' } }],
+										},
+										{
+											label: 'Barbarian',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/barbarian' } }],
+										},
+										{
+											label: 'Cleric',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/cleric' } }],
 										},
 									],
 								},

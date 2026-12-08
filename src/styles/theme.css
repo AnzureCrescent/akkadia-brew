@@ -131,15 +131,15 @@
 	}
 }
 
-/* Cyberpunk fonts. The ones we want are paid: Futura PT (text), Industry Inc Stencil
+/* Cyberpunk fonts. The ones we want are paid: Futura PT (text), Industry Inc
    (headings inside a page) and Darumo's Bisect (page titles, the site name on Cyberpunk
    pages, and the Cyberpunk tile on the landing page). Until they're licensed, free
-   look-alikes stand in: Jost, Saira Stencil One and Rubik Glitch.
+   look-alikes stand in: Jost, Exo (Medium, set by --ab-display-weight below) and Rubik Glitch.
    To switch to a real font, change its line here (and its @fontsource line in astro.config.mjs).
    These sit on every page because the landing page tile uses --ab-cp-title too. */
 :root {
 	--ab-cp-text: 'Jost Variable', system-ui, sans-serif;
-	--ab-cp-heading: 'Saira Stencil One', sans-serif;
+	--ab-cp-heading: 'Exo Variable', sans-serif;
 	--ab-cp-title: 'Rubik Glitch', sans-serif;
 }
 
@@ -147,7 +147,7 @@
 :root[data-sys='cyberpunk'] {
 	--sl-font: var(--ab-cp-text);
 	--ab-display: var(--ab-cp-heading);
-	--ab-display-weight: 400;
+	--ab-display-weight: 500;
 	--ab-title: var(--ab-cp-title);
 
 	--ab-bg: #0c0f13;
@@ -2801,28 +2801,8 @@ a.ab-cond {
 	font-weight: 600;
 }
 
-/* A subclass page's strip of features by level, at the top. */
-.sl-markdown-content .ab-sglance {
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
-}
-.ab-sglance .ab-stat b small {
-	display: block;
-	font-weight: 500;
-}
-.ab-sglance .ab-stat span {
-	font-size: 0.95rem;
-	line-height: 1.45;
-}
-.sl-markdown-content .ab-sglance a {
-	color: var(--ab-link);
-	text-decoration: none;
-}
-.sl-markdown-content .ab-sglance a:hover {
-	text-decoration: underline;
-}
-
 /* The line under each feature's heading: "3rd-level Porter feature". */
-.sl-markdown-content:has(.ab-sglance) :is(h2, .sl-heading-wrapper.level-h2) + p:has(> em:only-child) {
+.sl-markdown-content p.ab-feature-line {
 	margin-top: 0.25rem;
 	color: var(--ab-muted);
 	font-size: 0.95rem;
@@ -2936,4 +2916,79 @@ a.ab-cond {
 }
 .sl-markdown-content .ab-ifinder td:nth-child(2) {
 	white-space: nowrap;
+}
+
+/* The Banshee's Screams at a Glance table and the line under it. */
+.sl-markdown-content .ab-screams td small {
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-screams td:first-child {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-screams__note {
+	margin-top: 0.5rem;
+	color: var(--ab-muted);
+	font-size: 0.95rem;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-screams td:first-child {
+		white-space: normal;
+	}
+	.sl-markdown-content .ab-screams td:first-child small {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+	.sl-markdown-content .ab-screams td[data-l='From 10th']:empty,
+	.sl-markdown-content .ab-screams tr:last-child td[data-l='From 10th'] {
+		display: none;
+	}
+}
+
+/* The Primeval beasts: a tab per stat block, and what each gains at higher levels. */
+.sl-markdown-content .ab-beasts {
+	margin-top: 1rem;
+}
+.sl-markdown-content .ab-beasts__tabs[hidden],
+.ab-beast[hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-beasts > .ab-beast + .ab-beast {
+	margin-top: 2rem;
+}
+.sl-markdown-content .ab-beast .ab-statblock {
+	margin-block: 1rem 1.25rem;
+}
+.sl-markdown-content :is(.ab-beast__grows, .ab-grows) {
+	max-width: 40rem;
+}
+.sl-markdown-content :is(.ab-beast__grows, .ab-grows) dl {
+	margin: 0.5rem 0 0;
+}
+.sl-markdown-content :is(.ab-beast__grows, .ab-grows) dt {
+	margin-top: 0.75rem;
+	font-weight: 700;
+}
+.sl-markdown-content :is(.ab-beast__grows, .ab-grows) dt:first-child {
+	margin-top: 0;
+}
+.sl-markdown-content :is(.ab-beast__grows, .ab-grows) dd {
+	margin: 0.2rem 0 0;
+}
+
+/* Cleric, Sleep Domain: a small caption under a table, and the sleep dice table. */
+.sl-markdown-content .ab-table-note {
+	margin-top: 0.5rem;
+	color: var(--ab-muted);
+	font-size: 0.95rem;
+}
+.sl-markdown-content .ab-sleep-dice {
+	display: table;
+	width: 100%;
+}
+.sl-markdown-content .ab-sleep-dice td:not(:first-child) {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-sleep-dice th {
+	white-space: normal;
 }

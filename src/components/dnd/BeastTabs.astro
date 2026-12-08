@@ -1,0 +1,95 @@
+---
+/**
+ * A tab for each companion stat block on a subclass page (the Primeval beasts), one tab open at a time.
+ * Each stat block goes in a <BeastPanel>:
+ *   <BeastTabs>
+ *   <BeastPanel name="Ambushing Beast" tag="Fast, knocks prone">
+ *   ...the stat block...
+ *   </BeastPanel>
+ *   </BeastTabs>
+ * A link to #ambushing-beast (the panel's anchor) opens that tab. Without JavaScript, every stat block shows.
+ */
+import { failOnProblems } from '../../lib/checks';
+
+const html = await Astro.slots.render('default');
+const panels = [...html.matchAll(/<section[^>]*\bid="([^"]+)"[^>]*\bdata-beast="([^"]+)"[^>]*\bdata-tag="([^"]*)"/g)].map(
+	(m) => ({ id: m[1], name: m[2], tag: m[3] }),
+);
+const { entry } = Astro.locals.starlightRoute;
+if (panels.length < 2) {
+	failOnProblems(entry.filePath ?? entry.id, ['<BeastTabs> needs at least two <BeastPanel> stat blocks inside it.']);
+}
+---
+
+<div class="ab-beasts" data-beasts>
+	<div class="ab-graft__tabs ab-beasts__tabs" role="tablist" aria-label="Primeval Beast" hidden>
+		{
+			panels.map((p, i) => (
+				<button
+					type="button"
+					role="tab"
+					class="ab-graft__tab"
+					id={`tab-${p.id}`}
+					aria-controls={p.id}
+					aria-selected={i === 0 ? 'true' : 'false'}
+					tabindex={i === 0 ? 0 : -1}
+					data-tab={p.id}
+				>
+					<b>{p.name}</b>
+					{p.tag && <small>{p.tag}</small>}
+				</button>
+			))
+		}
+	</div>
+	<Fragment set:html={html} />
+</div>
+
+<script is:inline>
+	(() => {
+		const root = document.currentScript.previousElementSibling;
+		if (!root || !root.matches('[data-beasts]')) return;
+		const bar = root.querySelector('[role="tablist"]');
+		const tabs = [...bar.querySelectorAll('[data-tab]')];
+		if (tabs.length < 2) return;
+		bar.hidden = false;
+		for (const t of tabs) {
+			const panel = document.getElementById(t.dataset.tab);
+			if (panel) {
+				panel.setAttribute('role', 'tabpanel');
+				panel.setAttribute('aria-labelledby', t.id);
+			}
+		}
+		function show(id, focus) {
+			const tab = tabs.find((t) => t.dataset.tab === id);
+			if (!tab) return false;
+			for (const t of tabs) {
+				const on = t === tab;
+				t.setAttribute('aria-selected', String(on));
+				t.tabIndex = on ? 0 : -1;
+				const panel = document.getElementById(t.dataset.tab);
+				if (panel) panel.hidden = !on;
+			}
+			if (focus) tab.focus();
+			return true;
+		}
+		if (!show(location.hash.slice(1))) show(tabs[0].dataset.tab);
+		addEventListener('hashchange', () => {
+			if (show(location.hash.slice(1))) root.scrollIntoView({ block: 'start' });
+		});
+		for (const t of tabs) {
+			t.addEventListener('click', () => {
+				show(t.dataset.tab);
+				history.replaceState(null, '', '#' + t.dataset.tab);
+			});
+			t.addEventListener('keydown', (e) => {
+				const i = tabs.indexOf(t);
+				const next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+				if (next === null) return;
+				e.preventDefault();
+				const to = tabs[(next + tabs.length) % tabs.length];
+				show(to.dataset.tab, true);
+				history.replaceState(null, '', '#' + to.dataset.tab);
+			});
+		}
+	})();
+</script>

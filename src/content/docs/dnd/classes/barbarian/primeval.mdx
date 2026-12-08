@@ -1,0 +1,230 @@
+---
+title: Path of the Primeval
+description: A Primal Path for barbarians whose rage calls an ancient beast to their side, with three beasts to choose from, each with its own stat block.
+sidebar:
+  order: 3
+# Its card and column on the Barbarian overview. The features come from the headings below:
+# every ## heading followed by a line like *3rd-level Primeval feature* is a feature.
+subclass:
+  class: Barbarian
+  summary: Calls a Primeval Beast (ambushing, fierce or sentinel) that fights beside you, grows while you rage, and shares your Reckless Attack.
+---
+
+import BeastTabs from '~/components/dnd/BeastTabs.astro';
+import BeastPanel from '~/components/dnd/BeastPanel.astro';
+
+The primordial fury of barbarians who walk the Path of the Primeval allows them to tap into a deep-rooted connection they have with the wilds from which they hail, their rage beckoning ancient beasts to their side in battle.
+
+## Primeval Companion
+
+*3rd-level Primeval feature*
+
+Your innate connection to nature summons a Primeval Beast to your side, whose strength reflects your own prowess. Choose its stat block: [Ambushing Beast](#ambushing-beast), [Fierce Beast](#fierce-beast), or [Sentinel Beast](#sentinel-beast). You also choose the kind of animal it is, choosing a kind appropriate for the stat block.
+
+The Primeval Beast is friendly to you and your allies and obeys your commands. It vanishes if you die.
+
+***The Beast in Combat.*** In combat, the beast acts during your turn. It can move and use its reaction on its own, but the only action it takes is the Dodge action unless you take a bonus action to command it to take an action in its stat block or some other action. You can also sacrifice one of your attacks when you take the Attack action to command the beast to use its Strike (Ambushing Strike, Fierce Strike, or Sentinel's Strike). If you're incapacitated, the beast acts on its own and isn't limited to the Dodge action.
+
+***Restoring or Replacing the Beast.*** If the beast has died within the last hour, you can perform a 10-minute ritual, during which you must remain within 5 feet of it. The beast returns to life at the end of the ritual with all its hit points restored.
+
+Whenever you finish a long rest, you can summon a different Primeval Beast, which appears in an unoccupied space within 5 feet of you. If you already have a Primeval Beast from this feature, the old one vanishes when the new one appears.
+
+### Primeval Companion Stat Blocks
+
+The following stat blocks are available to you when you summon your Primeval Companion.
+
+<BeastTabs>
+
+<BeastPanel name="Ambushing Beast" tag="Fast, knocks prone">
+
+<div class="ab-statblock">
+
+<p class="ab-statblock__name">Ambushing Beast</p>
+
+<p class="ab-statblock__type">Small beast</p>
+
+---
+
+**Armor Class** 11 + your Constitution modifier
+
+**Hit Points** 4 + four times your barbarian level (the Ambushing Beast has a number of Hit Dice [d6s] equal to your barbarian level)
+
+**Speed** 50 ft., climb or swim 40 ft. (your choice when you summon the Ambushing Beast)
+
+---
+
+| STR | DEX | CON | INT | WIS | CHA |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 16 (+3) | 15 (+2) | 13 (+1) | 8 (−1) | 15 (+2) | 9 (−1) |
+
+---
+
+**Senses** darkvision 60 ft., passive Perception 12
+
+**Languages** understands the languages you know
+
+**Challenge** — (0 XP)
+
+**Proficiency Bonus** equals your bonus
+
+---
+
+***Primeval Bond.*** Add your proficiency bonus to any ability check or saving throw the Ambushing Beast makes.
+
+***Rampaging Beast.*** While you're raging, the Ambushing Beast's size increases by 1 category if it's in a big enough space, and its attacks use a d10 for the damage die rather than a d6. This transformation lasts until your rage ends.
+
+***Nimble.*** The Ambushing Beast has advantage on Dexterity saving throws unless it's incapacitated.
+
+<p class="ab-statblock__section">Actions</p>
+
+***Ambushing Strike.*** *Melee Weapon Attack:* your Strength modifier + your proficiency bonus to hit, reach 5 ft., one target. *Hit:* 1d6 + 2 + your Constitution modifier slashing or piercing damage (your choice).
+
+If the Ambushing Beast moved at least 30 feet straight toward the target before the hit, it adds another damage die to the damage roll, and the target is knocked prone if it's no more than 1 size category larger than the Ambushing Beast.
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Fierce Beast" tag="Most attacks">
+
+<div class="ab-statblock">
+
+<p class="ab-statblock__name">Fierce Beast</p>
+
+<p class="ab-statblock__type">Small beast</p>
+
+---
+
+**Armor Class** 12 + your Constitution modifier
+
+**Hit Points** 5 + five times your barbarian level (the Fierce Beast has a number of Hit Dice [d8s] equal to your barbarian level)
+
+**Speed** 40 ft., climb or swim 30 ft. (your choice when you summon the Fierce Beast)
+
+---
+
+| STR | DEX | CON | INT | WIS | CHA |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 16 (+3) | 13 (+1) | 15 (+2) | 6 (−2) | 14 (+2) | 9 (−1) |
+
+---
+
+**Senses** darkvision 60 ft., passive Perception 12
+
+**Languages** understands the languages you know
+
+**Challenge** — (0 XP)
+
+**Proficiency Bonus** equals your bonus
+
+---
+
+***Primeval Bond.*** Add your proficiency bonus to any ability check or saving throw the Fierce Beast makes.
+
+***Rampaging Beast.*** While you're raging, the Fierce Beast's size increases by up to 2 categories if it's in a big enough space, and its attacks use a d8 for the damage die rather than a d4. This transformation lasts until your rage ends.
+
+***Relentless.*** When you use a bonus action to extend your rage, you can command your Fierce Beast as part of that bonus action.
+
+<p class="ab-statblock__section">Actions</p>
+
+***Fierce Strike.*** *Melee Weapon Attack:* your Strength modifier + your proficiency bonus to hit, reach 5 ft., one target. *Hit:* 1d4 + 3 + your Constitution modifier slashing or piercing damage (your choice).
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Sentinel Beast" tag="Toughest, guards allies">
+
+<div class="ab-statblock">
+
+<p class="ab-statblock__name">Sentinel Beast</p>
+
+<p class="ab-statblock__type">Small beast</p>
+
+---
+
+**Armor Class** 13 + your Constitution modifier
+
+**Hit Points** 6 + six times your barbarian level (the Sentinel Beast has a number of Hit Dice [d10s] equal to your barbarian level)
+
+**Speed** 40 ft.
+
+---
+
+| STR | DEX | CON | INT | WIS | CHA |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 14 (+2) | 13 (+1) | 16 (+3) | 6 (−2) | 14 (+2) | 10 (+0) |
+
+---
+
+**Damage Resistances** one of bludgeoning, piercing, or slashing (your choice when you summon the Sentinel Beast)
+
+**Senses** darkvision 60 ft., passive Perception 12
+
+**Languages** understands the languages you know
+
+**Challenge** — (0 XP)
+
+**Proficiency Bonus** equals your bonus
+
+---
+
+***Primeval Bond.*** Add your proficiency bonus to any ability check or saving throw the Sentinel Beast makes.
+
+***Rampaging Beast.*** While you're raging, the Sentinel Beast's size increases by up to 2 categories if it's in a big enough space, and its attacks use a d6 for the damage die rather than a d4. This transformation lasts until your rage ends.
+
+<p class="ab-statblock__section">Actions</p>
+
+***Sentinel's Strike.*** *Melee Weapon Attack:* your Strength modifier + your proficiency bonus to hit, reach 5 ft., one target. *Hit:* 1d4 + 2 + your Constitution modifier bludgeoning or piercing damage (your choice).
+
+<p class="ab-statblock__section">Reactions</p>
+
+***Sentinel's Rebuke.*** When a creature within 5 feet of the Sentinel Beast hits a creature other than the Sentinel Beast with an attack, the Sentinel Beast makes an opportunity attack against that creature.
+
+</div>
+
+</BeastPanel>
+
+</BeastTabs>
+
+## Wildspeech
+
+*3rd-level Primeval feature*
+
+You can cast *speak with animals*, but only as a ritual. In addition, you benefit from the effects of *speak with animals* while you're raging, whether or not you cast it beforehand.
+
+## Primal Bond
+
+*6th-level Primeval feature*
+
+When you use Reckless Attack, your Primeval Beast also benefits from its effects.
+
+In addition, whenever the beast hits with an attack roll and deals damage, it can deal your choice of force damage or one of its normal damage types.
+
+## Fury of the Wilds
+
+*10th-level Primeval feature*
+
+When you command your Primeval Beast to take the Attack action, the beast can make two attacks instead of one.
+
+In addition, the beast gains another benefit, depending on its stat block:
+
+***Ambushing Beast.*** The beast has advantage on initiative rolls, and as part of the bonus action you use to enter your rage, the beast can move up to half its speed.
+
+***Fierce Beast.*** The beast gains a bonus to the damage it deals with its attacks equal to your rage damage bonus.
+
+***Sentinel Beast.*** Whenever you use Reckless Attack, an exploit, or an [Echo of Battle](/dnd/echoes/), the beast also benefits from its effects.
+
+## Primeval Physique
+
+*14th-level Primeval feature*
+
+Your Primeval Beast's size increases to Medium.
+
+In addition, the beast gains another benefit, depending on its stat block:
+
+***Ambushing Beast.*** An attack the beast makes against a prone target scores a critical hit on a roll of 19 or 20.
+
+***Fierce Beast.*** When you use Reckless Attack and command the beast to take an action, you can also command it to make one attack with its Fierce Strike as a bonus action.
+
+***Sentinel Beast.*** The beast benefits from Relentless Rage when it drops to 0 hit points while you're raging.
