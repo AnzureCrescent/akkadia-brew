@@ -9,13 +9,18 @@ export interface SystemInfo {
 	name: string;
 	/** Small line under the name on the tile: what the section holds, or "Coming soon". */
 	subtitle: string;
-	/** Light or dark page colours for this game. */
-	theme: 'light' | 'dark';
+	/**
+	 * Page colours for this game: always light, always dark, or "switchable".
+	 * Switchable games follow the player's device (dark if their phone or PC is set to dark)
+	 * and get a sun/moon button in the header that changes it. The choice is remembered.
+	 * A switchable game needs both colour sets in src/styles/theme.css section 1.
+	 */
+	theme: 'light' | 'dark' | 'switchable';
 }
 
 /** The order here is the order of the tiles on the landing page. */
 export const SYSTEMS: SystemInfo[] = [
-	{ id: 'dnd', name: 'D&D 5e', subtitle: 'House Rules · Character Options · Equipment · Upgrades', theme: 'light' },
+	{ id: 'dnd', name: 'D&D 5e', subtitle: 'House Rules · Character Options · Equipment · Upgrades', theme: 'switchable' },
 	{ id: 'cyberpunk', name: 'Cyberpunk', subtitle: 'Coming soon', theme: 'dark' },
 	{ id: 'ffrpg', name: 'Final Fantasy RPG', subtitle: '3rd edition · Coming soon', theme: 'dark' },
 ];
@@ -26,6 +31,6 @@ export function sectionFromPath(pathname: string): Section {
 	return (SYSTEMS.find((s) => s.id === first)?.id ?? 'hub') as Section;
 }
 
-export function themeFor(section: Section): 'light' | 'dark' {
+export function themeFor(section: Section): SystemInfo['theme'] {
 	return SYSTEMS.find((s) => s.id === section)?.theme ?? 'dark';
 }

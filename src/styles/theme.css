@@ -11,6 +11,7 @@
    8. Feats
    9. Spells
    Every page gets data-sys="hub", "dnd", "cyberpunk" or "ffrpg" on <html>.
+   D&D pages also get data-mode="light" or "dark" (the sun/moon button in the header).
    ========================================================================== */
 
 /* 1. Colours and fonts ------------------------------------------------------ */
@@ -45,7 +46,9 @@
 	--sl-color-accent-high: #ff8a93;
 }
 
-/* D&D 5e: a light page, crimson and gold, Cinzel headings and Crimson Pro text. */
+/* D&D 5e: a light page, crimson and gold, Cinzel headings and Crimson Pro text.
+   D&D also has a dark version, just below. Players get the one their device is set to,
+   and the sun/moon button in the header switches it. */
 :root[data-sys='dnd'] {
 	--ab-display: 'Cinzel Variable', Georgia, serif;
 	--ab-display-weight: 700;
@@ -61,6 +64,8 @@
 	--ab-on-acc: #ffffff;
 	--ab-link: #8c1c2b;
 	--ab-gold: #b8892c;
+	--ab-row: #fbf7f1; /* every other table row */
+	--ab-current: #8c1c2b; /* the current page in the sidebar */
 
 	--sl-color-white: #22170f;
 	--sl-color-gray-1: #2e2117;
@@ -74,6 +79,43 @@
 	--sl-color-accent-low: #f5e3e5;
 	--sl-color-accent: #8c1c2b;
 	--sl-color-accent-high: #6b1320;
+}
+
+/* D&D 5e, dark ("dungeon stone"): cool charcoal like dungeon walls, off-white text,
+   the same crimson and gold made brighter so they read on a dark page.
+   Screens only: printing a D&D page always uses the light colours. */
+@media screen {
+	:root[data-sys='dnd'][data-mode='dark'] {
+		--ab-bg: #121418;
+		--ab-panel: #1b1e24;
+		--ab-line: #2e333c;
+		--ab-muted: #a2a6ae;
+		--ab-ink: #eceae6;
+		--ab-acc: #e35d6e;
+		--ab-on-acc: #121418;
+		--ab-link: #f08a97;
+		--ab-gold: #c9a14a;
+		--ab-row: #171a1f;
+		--ab-current: #9a2536;
+
+		--sl-color-white: #f4f2ee;
+		--sl-color-gray-1: #eceae6;
+		--sl-color-gray-2: #dcdad5;
+		--sl-color-gray-3: #a2a6ae;
+		--sl-color-gray-4: #555b66;
+		--sl-color-gray-5: #2e333c;
+		--sl-color-gray-6: #1b1e24;
+		--sl-color-gray-7: #171a1f;
+		--sl-color-black: #121418;
+		--sl-color-accent-low: #3d1a21;
+		--sl-color-accent: #e35d6e;
+		--sl-color-accent-high: #f4a3ad;
+	}
+}
+@media print {
+	:root[data-sys='dnd'] {
+		color-scheme: light;
+	}
 }
 
 /* Cyberpunk: near-black, signal red and teal, Chakra Petch headings. */
@@ -199,6 +241,52 @@ h1#_top,
 /* Sections with nothing in them for now, like Backgrounds. */
 .sidebar-content a.soon.none::after {
 	content: 'none yet';
+}
+
+/* The sun/moon button (D&D only). It shows where it will take you:
+   a moon on a light page, a sun on a dark one. On phones it sits in the menu with its name. */
+.ab-mode {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.375rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 0.5rem;
+	background: transparent;
+	color: var(--sl-color-gray-2);
+	font: inherit;
+	font-size: var(--sl-text-sm);
+	cursor: pointer;
+}
+.ab-mode:hover {
+	border-color: var(--ab-acc);
+	color: var(--ab-acc);
+}
+.ab-mode:focus-visible {
+	outline: 2px solid var(--ab-acc);
+	outline-offset: 2px;
+}
+.ab-mode svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+:root:not([data-mode='dark']) :is(.ab-mode__sun, .ab-mode__to-light),
+:root[data-mode='dark'] :is(.ab-mode__moon, .ab-mode__to-dark) {
+	display: none;
+}
+/* Wide screens: just the icon (the name is still read out by screen readers). */
+.right-group .ab-mode__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+/* Phone menu: icon and name ("Dark mode"). */
+.mobile-preferences .ab-mode {
+	margin-block: 0.75rem;
+	padding: 0.5rem 0.75rem;
 }
 
 .ab-site-footer {
@@ -778,7 +866,7 @@ h1#_top,
 	color: var(--ab-acc);
 }
 :root[data-sys='dnd'] .sl-markdown-content table:not(.ab-table) tbody tr:nth-child(even) {
-	background: #fbf7f1;
+	background: var(--ab-row);
 }
 
 /* The finder can use more width than a normal page. */
@@ -790,6 +878,11 @@ h1#_top,
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.6rem 1rem;
+}
+/* Starlight gives every element that follows another one a top margin, which pushes the
+   second and later controls down. The flex gap already spaces them, so no margins here. */
+.sl-markdown-content .ab-finder__tools > * {
+	margin: 0;
 }
 .ab-input,
 .ab-select select {
@@ -991,10 +1084,18 @@ h1#_top,
 	color: var(--ab-acc);
 }
 :root[data-sys='dnd'] .sl-markdown-content .ab-table tbody tr:nth-child(even) {
-	background: #fbf7f1;
+	background: var(--ab-row);
 }
 :root[data-sys='dnd'] .sl-markdown-content .ab-table th {
 	color: var(--ab-acc);
+}
+/* The current page in the sidebar: a solid crimson bar with pale text, in light and dark. */
+:root[data-sys='dnd'] .sidebar-content a[aria-current='page'] {
+	background-color: var(--ab-current);
+	color: var(--sl-color-black);
+}
+:root[data-sys='dnd'][data-mode='dark'] .sidebar-content a[aria-current='page'] {
+	color: var(--sl-color-white);
 }
 
 /* Cyberpunk: hazard stripe under the header, split-colour titles, clipped corners. */

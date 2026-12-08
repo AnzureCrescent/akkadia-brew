@@ -69,11 +69,14 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		route.sidebar = expand(route.sidebar);
 
 		// On a spell card (/dnd/spells/<level>/<spell>/), mark its level page so the Spells group opens there.
+		// Only links inside Spells count: the D&D Overview (/dnd/) also starts the address, but isn't current.
 		const spellsRoot = normalizePath(withBase('dnd/spells/'));
 		if (here.startsWith(spellsRoot)) {
 			for (const l of links(route.sidebar)) {
 				const href = normalizePath(l.href);
-				if (href !== spellsRoot && href !== here && here.startsWith(href)) l.isCurrent = true;
+				if (href.startsWith(spellsRoot) && href !== spellsRoot && href !== here && here.startsWith(href)) {
+					l.isCurrent = true;
+				}
 			}
 		}
 

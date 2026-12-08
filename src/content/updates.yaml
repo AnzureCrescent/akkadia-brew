@@ -6,6 +6,12 @@
 
 - date: 2026-12-07
   system: dnd
+  title: Dark mode
+  link: /dnd/
+  note: The D&D pages now turn dark when your phone or computer is set to dark. The sun or moon button at the top (in the menu on phones) switches it, and the site remembers your choice.
+
+- date: 2026-12-07
+  system: dnd
   title: Spells
   link: /dnd/spells/
   note: 422 spells from cantrips to 9th level, each with its own card, and a finder by class, level, tradition and book. Homebrew spells are written out in full; Valda's and Dark Arts spells have their details and page numbers.

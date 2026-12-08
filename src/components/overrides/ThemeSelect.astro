@@ -1,3 +1,76 @@
 ---
-// Intentionally empty: each game has its own colours, so there is no light/dark switch.
+/**
+ * The sun/moon button that switches a game between light and dark pages.
+ * Only games marked "switchable" in src/lib/systems.ts get it (D&D); the others have one fixed look.
+ * Starlight shows this in the header on wide screens and at the bottom of the menu on phones.
+ * The choice is saved in the player's browser; ThemeProvider.astro reads it when a page loads.
+ */
+import { Icon } from '@astrojs/starlight/components';
+import { sectionFromPath, themeFor } from '../../lib/systems';
+
+const section = sectionFromPath(Astro.url.pathname);
+const switchable = themeFor(section) === 'switchable';
 ---
+
+{
+	switchable && (
+		<ab-mode-switch data-section={section}>
+			<button type="button" class="ab-mode">
+				<Icon name="moon" class="ab-mode__moon" />
+				<Icon name="sun" class="ab-mode__sun" />
+				<span class="ab-mode__label">
+					<span class="sr-only">Switch to </span>
+					<span class="ab-mode__to-dark">Dark mode</span>
+					<span class="ab-mode__to-light">Light mode</span>
+				</span>
+			</button>
+		</ab-mode-switch>
+	)
+}
+
+<script>
+	const root = document.documentElement;
+	const deviceDark = matchMedia('(prefers-color-scheme: dark)');
+	const deviceMode = () => (deviceDark.matches ? 'dark' : 'light');
+	const storageKey = (section: string) => 'akkadia-mode-' + section;
+
+	function savedMode(section: string): string | null {
+		try {
+			return localStorage.getItem(storageKey(section));
+		} catch {
+			return null;
+		}
+	}
+
+	function showMode(mode: 'light' | 'dark') {
+		root.dataset.mode = mode;
+		root.dataset.theme = mode;
+		const title = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+		document.querySelectorAll<HTMLButtonElement>('ab-mode-switch button').forEach((b) => (b.title = title));
+	}
+
+	class ModeSwitch extends HTMLElement {
+		connectedCallback() {
+			const section = this.dataset.section ?? root.dataset.sys ?? '';
+			showMode(root.dataset.mode === 'dark' ? 'dark' : 'light');
+			this.querySelector('button')?.addEventListener('click', () => {
+				const next = root.dataset.mode === 'dark' ? 'light' : 'dark';
+				try {
+					// Same as the device setting: forget the choice, so the page follows the device again.
+					if (next === deviceMode()) localStorage.removeItem(storageKey(section));
+					else localStorage.setItem(storageKey(section), next);
+				} catch {}
+				showMode(next);
+			});
+		}
+	}
+	if (!customElements.get('ab-mode-switch')) customElements.define('ab-mode-switch', ModeSwitch);
+
+	// If the player hasn't chosen, follow their device when it changes (e.g. phones that go dark at sunset).
+	deviceDark.addEventListener('change', () => {
+		const section = document.querySelector<HTMLElement>('ab-mode-switch')?.dataset.section;
+		if (!section) return;
+		const saved = savedMode(section);
+		if (saved !== 'dark' && saved !== 'light') showMode(deviceMode());
+	});
+</script>
