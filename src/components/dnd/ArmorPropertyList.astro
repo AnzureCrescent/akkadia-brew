@@ -1,0 +1,45 @@
+---
+/** Every armor property, A to Z, with the pieces that have it. Data: src/content/dnd/armor-properties/*.md */
+import { render } from 'astro:content';
+import { getArmor } from '../../lib/dnd/armor';
+
+const armor = await getArmor();
+const items = await Promise.all(
+	armor.properties.map(async (p) => {
+		const { Content } = await render(p.entry);
+		const users = armor.pieces.filter((piece) => piece.properties.some((t) => armor.propertyByKey.get(t.key) === p));
+		return { p, Content, users };
+	}),
+);
+---
+
+<nav class="ab-az" aria-label="Jump to property">
+	{armor.properties.map((p) => <a href={`#${p.anchor}`}>{p.name}</a>)}
+</nav>
+
+{
+	items.map(({ p, Content, users }) => (
+		<section class="ab-property">
+			<h3 id={p.anchor}>
+				{p.name}
+				{p.special && <span class="ab-badge">Special · {p.special}</span>}
+			</h3>
+			<Content />
+			{users.length > 0 && (
+				<details class="ab-users">
+					<summary>
+						Used by {users.length} piece{users.length === 1 ? '' : 's'}
+					</summary>
+					<p>
+						{users.map((piece, i) => (
+							<>
+								<a href={piece.href}>{piece.name}</a>
+								{i < users.length - 1 && ', '}
+							</>
+						))}
+					</p>
+				</details>
+			)}
+		</section>
+	))
+}

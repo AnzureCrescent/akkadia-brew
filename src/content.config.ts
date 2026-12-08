@@ -40,6 +40,23 @@ const weaponGroup = z.strictObject({
 		.min(1),
 });
 
+/** One armor piece, a row of an armor table. Unknown field names are an error. */
+const armorPiece = z.strictObject({
+	name: text,
+	structure: z.enum(['Light', 'Medium', 'Heavy']),
+	cost: cell,
+	/** "+1", or — for none. */
+	ac: cell,
+	/** A number, or — for none. */
+	strength: cell,
+	weight: cell,
+	properties: cell.optional(),
+});
+
+/** Reads a YAML list file and gives each entry an id, for the file() loader. */
+const listParser = (raw: string) =>
+	(parse(raw) ?? []).map((entry: Record<string, unknown>, i: number) => ({ id: String(i), ...entry }));
+
 /** One subrace card in the "choose one" row on a race page. */
 const subrace = z.strictObject({
 	/** Must match the subrace's heading on the page, so the card can jump to it. */
@@ -162,6 +179,55 @@ export const collections = {
 	dndBombs: defineCollection({
 		loader: glob({ pattern: '*.md', base: './src/content/dnd/bombs' }),
 		schema: z.strictObject({ name: text, cost: cell, damage: cell, save: cell }),
+	}),
+
+	/** src/content/dnd/armor/<slot>.yaml: one file per armor slot (Underlay, Mesolay...), shown on /dnd/armor/tables/. */
+	dndArmor: defineCollection({
+		loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/dnd/armor' }),
+		schema: z.strictObject({
+			/** The table's heading: "Underlay", "Cloaks". */
+			name: text,
+			/** The name for one piece, when it differs from the heading: "Cloak". */
+			slot: text.optional(),
+			/** Its place in the set builder and on the tables page: 1 is first. */
+			order: z.number(),
+			pieces: z.array(armorPiece).min(1),
+		}),
+	}),
+
+	/** src/content/dnd/armor-properties/*.md: one file per armor property, shown on /dnd/armor/properties/. */
+	dndArmorProperties: defineCollection({
+		loader: glob({ pattern: '*.md', base: './src/content/dnd/armor-properties' }),
+		schema: z.strictObject({
+			name: text,
+			/** For "(Special, Attack Action)" properties: what using it costs. */
+			special: text.optional(),
+		}),
+	}),
+
+	/** src/content/dnd/armor-layers.yaml: the Armor Layers paragraphs (see its header). */
+	dndArmorLayers: defineCollection({
+		loader: file('./src/content/dnd/armor-layers.yaml', { parser: listParser }),
+		schema: z.strictObject({
+			id: z.string(),
+			name: text,
+			slots: z.array(text).min(1),
+			text: text,
+			magic: text.optional(),
+		}),
+	}),
+
+	/** src/content/dnd/armor-structures.yaml: the Armor Structures table and paragraphs (see its header). */
+	dndArmorStructures: defineCollection({
+		loader: file('./src/content/dnd/armor-structures.yaml', { parser: listParser }),
+		schema: z.strictObject({
+			id: z.string(),
+			name: z.enum(['Light', 'Medium', 'Heavy']),
+			frame: text,
+			proficiency: text,
+			dex: text,
+			text: text,
+		}),
 	}),
 
 	/** src/content/dnd/combat-options/*.md: one file per combat option, shown on /dnd/combat-options/. */

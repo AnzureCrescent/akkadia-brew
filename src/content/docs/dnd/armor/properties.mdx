@@ -1,0 +1,23 @@
+---
+title: Armor Properties
+description: Every armor property A to Z, which pieces have it, and the order in which armor reduces damage.
+---
+
+import ArmorPropertyList from '~/components/dnd/ArmorPropertyList.astro';
+
+Every property used by the armor in this brew is listed here in alphabetical order. A number or word in parentheses after a property, such as *coverage (2)* or *soak (piercing)*, is that component's value for it.
+
+## All properties
+
+<ArmorPropertyList />
+
+## Order of Damage Reduction
+
+When you take damage from an attack, apply your armor in this order:
+
+1. Calculate the weapon's damage and note its type: bludgeoning, piercing, or slashing.
+2. If you have damage reduction against that type, subtract it from the total. If the damage is nonmagical, also subtract 1 for every 2 points of Coverage you have.
+3. If you have soak against that type, subtract 1 if the remaining damage is 10 or more.
+4. If you have resistance to that damage type, you take only half the remaining damage.
+
+[Take a Hit](/dnd/armor/builder/#take-a-hit), under the set builder, walks through these steps with your own set.

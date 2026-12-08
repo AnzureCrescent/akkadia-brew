@@ -1,4 +1,5 @@
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
+import { getArmor } from './lib/dnd/armor';
 import { getCombatOptions } from './lib/dnd/combat';
 import { getDnd } from './lib/dnd/data';
 import { getFeats } from './lib/dnd/feats';
@@ -19,8 +20,9 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  * Runs for every page before it is drawn:
  * 1. Shows only the sidebar of the game the page belongs to.
  * 2. Turns each weapon group link (Axes, Blades...) into a folder listing its weapons.
- * 3. Adds the weapon tables, bombs, properties, combat options and feats to "On this page".
- * 4. On a spell card, marks its level page in the sidebar.
+ * 3. Adds the weapon tables, bombs, properties, combat options, feats, armor tables and armor
+ *    properties to "On this page".
+ * 4. On a spell card, marks its level page in the sidebar. On an armor piece's page, marks Armor tables.
  * The Previous/Next links at the bottom of pages are turned off in astro.config.mjs (pagination: false).
  */
 export const onRequest = defineRouteMiddleware(async (context) => {
@@ -80,6 +82,13 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 			}
 		}
 
+		// On an armor piece's page (/dnd/armor/<slot>/<piece>/), mark Armor tables so the Armor group opens there.
+		const armorRoot = normalizePath(withBase('dnd/armor/'));
+		if (here.startsWith(armorRoot) && here.slice(armorRoot.length).split('/').filter(Boolean).length === 2) {
+			const tables = normalizePath(withBase('dnd/armor/tables/'));
+			for (const l of links(route.sidebar)) if (normalizePath(l.href) === tables) l.isCurrent = true;
+		}
+
 		// "On this page" for pages whose headings come from data rather than Markdown.
 		const toc = route.toc;
 		const rel = stripBase(context.url.pathname).replace(/\/+$/, '');
@@ -109,6 +118,17 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		if (toc && rel.startsWith('dnd/feats/')) {
 			const group = (await getFeats()).groups.find((g) => rel === `dnd/feats/${g.key}`);
 			for (const f of group?.feats ?? []) toc.items.push({ depth: 2, slug: f.anchor, text: f.name, children: [] });
+		}
+		if (toc && rel === 'dnd/armor/tables') {
+			for (const slot of (await getArmor()).slots) {
+				toc.items.push({ depth: 2, slug: slot.anchor, text: slot.name, children: [] });
+			}
+		}
+		if (toc && rel === 'dnd/armor/properties') {
+			const parent = toc.items.find((i) => i.slug === 'all-properties') ?? toc.items.at(-1)!;
+			for (const p of (await getArmor()).properties) {
+				parent.children.push({ depth: 3, slug: p.anchor, text: p.name, children: [] });
+			}
 		}
 		if (toc && rel === 'dnd/weapons/properties') {
 			const parent = toc.items.find((i) => i.slug === 'all-properties') ?? toc.items.at(-1)!;

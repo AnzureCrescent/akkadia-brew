@@ -1,0 +1,35 @@
+# Head: one entry per piece, in the brew's order. Fields are explained at the top of underlay.yaml.
+name: Head
+order: 5
+pieces:
+  - name: Padded coif
+    structure: Light
+    cost: 5 gp
+    ac: —
+    strength: —
+    weight: 1 lb.
+    properties: Coverage (1)
+
+  - name: Chain coif
+    structure: Medium
+    cost: 40 gp
+    ac: —
+    strength: —
+    weight: 8 lb.
+    properties: Coverage (2)
+
+  - name: Helm and bevor
+    structure: Heavy
+    cost: 75 gp
+    ac: —
+    strength: 9
+    weight: 2 lb.
+    properties: Coverage (1), visor
+
+  - name: Great helm
+    structure: Heavy
+    cost: 90 gp
+    ac: —
+    strength: 11
+    weight: 5 lb.
+    properties: Coverage (2), visor (always lowered)

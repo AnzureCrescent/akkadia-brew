@@ -1,0 +1,29 @@
+# Cloaks: one entry per piece, in the brew's order. Fields are explained at the top of underlay.yaml.
+# slot: the name for one piece ("Cloak"), since the table is called Cloaks.
+name: Cloaks
+slot: Cloak
+order: 4
+pieces:
+  - name: Light cloak
+    structure: Light
+    cost: 5 gp
+    ac: —
+    strength: —
+    weight: 1 lb.
+    properties: Stealthy
+
+  - name: Fur cloak
+    structure: Medium
+    cost: 5 gp
+    ac: —
+    strength: 9
+    weight: 8 lb.
+    properties: Bulky, damage reduction (1 bludgeoning)
+
+  - name: Mail cloak
+    structure: Medium
+    cost: 100 gp
+    ac: "+1"
+    strength: 11
+    weight: 40 lb.
+    properties: Bulky, cumbersome, noisy

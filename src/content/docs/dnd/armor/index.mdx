@@ -1,0 +1,68 @@
+---
+title: Armor
+description: Advanced armor for the Torre de Akkadia, built in layers, with a set builder, armor tables and properties.
+---
+
+import ArmorLayers from '~/components/dnd/ArmorLayers.astro';
+import ArmorStructures from '~/components/dnd/ArmorStructures.astro';
+import MagicArmor from '~/components/dnd/MagicArmor.astro';
+import SectionCards from '~/components/SectionCards.astro';
+
+Every piece of armor used on the Torre de Akkadia is gathered here: the advanced armor system, its layers and structures, the armor tables, and the properties that make each piece work. Advanced armor exists alongside the armor in the *Player's Handbook*.
+
+To put a set together, use the [Set Builder](/dnd/armor/builder/): it adds up your Armor Class and everything else your set does. [All armor](/dnd/armor/all/) lists every piece in one table you can filter and sort, and each piece has its own page.
+
+## Advanced Armor
+
+On the Torre de Akkadia, you can use the advanced armor system presented here in addition to the standard armor of the *Player's Handbook*. The two systems are fully interchangeable, so you can choose whichever suits your character best. However, a character can use only one of them: you can't combine the two systems on the same character.
+
+The advanced armor system is more detailed and flexible than the standard one. It allows more customization, including mixing different types of armor across the parts of a set. You can build a set suited to your character's preferences and fighting style, balancing protection and mobility more precisely.
+
+Each piece of armor, such as a helmet, a breastplate, a pair of bracers, or a cloak, is chosen on its own, which allows a great variety of combinations. You can design your gear to be as effective as possible for the circumstances of an adventure or the challenges you face.
+
+### Penalties Override Bonuses
+
+Penalties imposed by one armor component aren't canceled by bonuses from another; they override them. For example, if one component gives you disadvantage on Dexterity (Stealth) checks and another gives you advantage, the two don't cancel out: you have disadvantage. This keeps the interactions between components consistent and balanced, and it stops combinations from making a character overpowered or inconsistent.
+
+## Armor Layers
+
+Advanced armor is made of layers of protection that, combined, give you your Armor Class and other qualities. You can wear one armor component in each of the three main layers (underlay, mesolay, and overlay), plus a cloak and one supplementary component each for the head, the hands, and the vitals.
+
+<div class="ab-note ab-note--box">
+
+<p class="ab-note__title">Building a Set</p>
+
+You can wear one component in each of these slots: **underlay**, **mesolay**, **overlay**, **cloak**, **head**, **hands**, and **vitals**.
+
+**Armor Class** = 10 + the AC bonus of each armor component you wear + your Dexterity modifier, as your armor's structure allows (see [Armor Structure](#armor-structure))
+
+A shield adds its bonus to your AC as usual.
+
+</div>
+
+<ArmorLayers />
+
+## Armor Structure
+
+An armor's structure is its main material and how it affects your mobility. Each structure needs its own armor proficiency. When you wear armor components of different structures, the rules of the most rigid structure apply to your armor's Dexterity bonus.
+
+<ArmorStructures />
+
+## Magic Armor
+
+Magic armor works differently in this system. Each layer of magic armor applies its enhancement bonus to that layer's signature property:
+
+<MagicArmor />
+
+This lets magic armor fit into the system more flexibly, giving each layer its own benefit and making it easier to customize and optimize your defenses.
+
+## Tables and Tools
+
+<SectionCards
+	cards={[
+		{ title: 'Set Builder', text: 'Pick a piece for each slot and see your AC, damage reduction, penalties and cost.', href: '/dnd/armor/builder/' },
+		{ title: 'All Armor', text: 'Every piece in one table, filtered by slot, structure or property.', href: '/dnd/armor/all/' },
+		{ title: 'Armor Tables', text: 'The seven tables, from underlay to vitals.', href: '/dnd/armor/tables/' },
+		{ title: 'Armor Properties', text: 'Every property A to Z, and the order of damage reduction.', href: '/dnd/armor/properties/' },
+	]}
+/>

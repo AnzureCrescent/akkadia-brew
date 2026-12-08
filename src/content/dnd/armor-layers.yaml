@@ -1,0 +1,28 @@
+# The Armor Layers paragraphs on /dnd/armor/, in the brew's order. Each piece's page repeats the
+# paragraph about its slot.
+#   name    the bold name at the start of the paragraph
+#   slots   the files in src/content/dnd/armor/ it's about (every slot needs exactly one paragraph)
+#   text    the paragraph
+#   magic   the layer's line under Magic Armor, if it has one
+- name: Underlay
+  slots: [underlay]
+  text: The protection worn directly against the body. It usually consists of thick, soft clothing that protects the skin from weapons. These components are easy to hide under ordinary clothing, and they absorb the damage of the most powerful blows that get through the outer armor.
+  magic: Soak prevents 1, 2, or 3 additional points of damage when you take 10 or more damage.
+
+- name: Mesolay
+  slots: [mesolay]
+  text: The protection worn over the underlay, which mitigates much of the damage of a blow that gets through the overlay. These components give solid damage reduction against certain types of melee damage, and they count as a secondary layer in a warrior's set.
+  magic: Damage reduction prevents 1, 2, or 3 additional points of damage of the type it reduces.
+
+- name: Overlay
+  slots: [overlay]
+  text: 'The outer protection: what someone without training in armor would simply call "armor." The overlay acts as an impenetrable shell that stops much of a blow''s force, and it''s your main source of Armor Class.'
+  magic: The AC bonus increases by 1, 2, or 3, as with standard magic armor (*Dungeon Master's Guide*, p. 152).
+
+- name: Cloak
+  slots: [cloaks]
+  text: An additional layer that covers the body. It protects against environmental hazards, such as rain or snow, or it conceals your face, your clothing (light armor included), and the movement of your hands.
+
+- name: Head, Hands, and Vitals
+  slots: [head, hands, vitals]
+  text: These components protect exposed parts, such as the head, the arms, or any gap in the armor. Each gives a small amount of Coverage, which helps protect against targeted blows and prevents open wounds.

@@ -1,0 +1,18 @@
+---
+/** The Armor Layers paragraphs, one per layer: <ArmorLayers />. Data: src/content/dnd/armor-layers.yaml */
+import { getArmor, prose } from '../../lib/dnd/armor';
+
+
+const armor = await getArmor();
+---
+
+{
+	armor.layers.map((l) => (
+		<p id={l.anchor} class="ab-armor-para">
+			<em>
+				<strong>{l.name}.</strong>
+			</em>{' '}
+			<Fragment set:html={prose(l.text)} />
+		</p>
+	))
+}

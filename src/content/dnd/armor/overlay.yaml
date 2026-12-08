@@ -1,0 +1,131 @@
+# Overlay: one entry per piece, in the brew's order. Fields are explained at the top of underlay.yaml.
+name: Overlay
+order: 3
+pieces:
+  - name: Overcoat
+    structure: Light
+    cost: 5 gp
+    ac: —
+    strength: —
+    weight: 3 lb.
+    properties: Coverage (1)
+
+  - name: Boiled leather
+    structure: Light
+    cost: 35 gp
+    ac: "+1"
+    strength: —
+    weight: 3 lb.
+    properties: —
+
+  - name: Hide tunic
+    structure: Medium
+    cost: 2 gp
+    ac: "+1"
+    strength: —
+    weight: 2 lb.
+    properties: —
+
+  - name: Padded jack
+    structure: Medium
+    cost: 5 gp
+    ac: "+1"
+    strength: 9
+    weight: 8 lb.
+    properties: Bulky, damage reduction (1 piercing)
+
+  - name: Pelt armor
+    structure: Medium
+    cost: 10 gp
+    ac: "+1"
+    strength: 9
+    weight: 10 lb.
+    properties: Bulky, damage reduction (1 slashing)
+
+  - name: Chain shirt
+    structure: Medium
+    cost: 40 gp
+    ac: "+2"
+    strength: 9
+    weight: 10 lb.
+    properties: —
+
+  - name: Scale mail
+    structure: Medium
+    cost: 40 gp
+    ac: "+3"
+    strength: 11
+    weight: 35 lb.
+    properties: Bulky, noisy
+
+  - name: Breastplate
+    structure: Medium
+    cost: 390 gp
+    ac: "+3"
+    strength: 11
+    weight: 10 lb.
+    properties: Hard
+
+  - name: Banded plate
+    structure: Medium
+    cost: 440 gp
+    ac: "+4"
+    strength: 12
+    weight: 35 lb.
+    properties: Bulky, exotic, hard, noisy
+
+  - name: Half plate
+    structure: Medium
+    cost: 740 gp
+    ac: "+4"
+    strength: 13
+    weight: 30 lb.
+    properties: Bulky, hard, noisy
+
+  - name: Hero plate
+    structure: Medium
+    cost: 790 gp
+    ac: "+5"
+    strength: 13
+    weight: 45 lb.
+    properties: Exotic, hard
+
+  - name: Ring mail
+    structure: Heavy
+    cost: 20 gp
+    ac: "+3"
+    strength: 13
+    weight: 30 lb.
+    properties: Bulky, cumbersome, noisy
+
+  - name: Chain mail
+    structure: Heavy
+    cost: 65 gp
+    ac: "+5"
+    strength: 13
+    weight: 45 lb.
+    properties: Bulky, cumbersome, noisy
+
+  - name: Splint mail
+    structure: Heavy
+    cost: 190 gp
+    ac: "+6"
+    strength: 15
+    weight: 50 lb.
+    properties: Bulky, hard, noisy
+
+  - name: Full plate
+    structure: Heavy
+    cost: 1,490 gp
+    ac: "+7"
+    strength: 15
+    weight: 55 lb.
+    properties: Bulky, hard, noisy
+
+  - name: Mountain plate
+    structure: Heavy
+    cost: 1,990 gp
+    ac: "+8"
+    strength: 15
+    weight: 75 lb.
+    properties: Bulky, exotic, hard, noisy

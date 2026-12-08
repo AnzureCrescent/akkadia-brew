@@ -1,0 +1,19 @@
+---
+/** The Magic Armor list: each layer's signature property. Data: the magic lines in src/content/dnd/armor-layers.yaml */
+import { getArmor, prose } from '../../lib/dnd/armor';
+
+
+const armor = await getArmor();
+---
+
+<ul>
+	{
+		armor.layers
+			.filter((l) => l.magic)
+			.map((l) => (
+				<li>
+					<strong>{l.name}.</strong> <Fragment set:html={prose(l.magic!)} />
+				</li>
+			))
+	}
+</ul>

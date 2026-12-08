@@ -140,7 +140,19 @@ export default defineConfig({
 										},
 									],
 								},
-								soon('Armor', '/dnd/#equipment'),
+								{
+									label: 'Armor',
+									// Folded on other pages; opens by itself on any armor page. A piece's own
+									// page (/dnd/armor/overlay/breastplate/) marks Armor tables as the current page.
+									collapsed: true,
+									items: [
+										{ label: 'Armor overview', slug: 'dnd/armor' },
+										{ label: 'Set builder', slug: 'dnd/armor/builder' },
+										{ label: 'All armor', slug: 'dnd/armor/all' },
+										{ label: 'Armor tables', slug: 'dnd/armor/tables' },
+										{ label: 'Armor properties', slug: 'dnd/armor/properties' },
+									],
+								},
 								soon('Mundane Items', '/dnd/#equipment'),
 								soon('Magic Items', '/dnd/#equipment'),
 							],

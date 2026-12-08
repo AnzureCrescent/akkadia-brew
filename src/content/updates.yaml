@@ -6,6 +6,12 @@
 
 - date: 2026-12-07
   system: dnd
+  title: Armor
+  link: /dnd/armor/
+  note: Advanced armor in seven slots, from underlay to vitals, each piece with its own page. The set builder adds up your AC, damage reduction and Coverage, lists every penalty, and walks a hit through your armor step by step.
+
+- date: 2026-12-07
+  system: dnd
   title: Dark mode
   link: /dnd/
   note: The D&D pages now turn dark when your phone or computer is set to dark. The sun or moon button at the top (in the menu on phones) switches it, and the site remembers your choice.

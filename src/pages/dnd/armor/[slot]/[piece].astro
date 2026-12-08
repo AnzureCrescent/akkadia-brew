@@ -1,0 +1,134 @@
+---
+/**
+ * One page per armor piece, built from the YAML files in src/content/dnd/armor/.
+ * Address: /dnd/armor/<slot>/<piece>/, e.g. /dnd/armor/overlay/breastplate/
+ * It repeats the rules that apply to the piece: its layer, its structure, each property and magic armor.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { render } from 'astro:content';
+import ArmorPropertyTags from '../../../../components/dnd/ArmorPropertyTags.astro';
+import { getArmor, MAGIC_KIND, pieceProperties, prose } from '../../../../lib/dnd/armor';
+import { capitalize } from '../../../../lib/dnd/parse';
+import { withBase } from '../../../../lib/url';
+
+export async function getStaticPaths() {
+	const armor = await getArmor();
+	return armor.pieces.map((p) => ({ params: { slot: p.slot.id, piece: p.slug } }));
+}
+
+const armor = await getArmor();
+const piece = armor.pieces.find((p) => p.slot.id === Astro.params.slot && p.slug === Astro.params.piece)!;
+const { slot, structure } = piece;
+const uses = await Promise.all(
+	pieceProperties(piece, armor).map(async (u) => ({ ...u, Content: (await render(u.property.entry)).Content })),
+);
+const layer = slot.layer;
+const magic = MAGIC_KIND[slot.id] ? layer.magic : undefined;
+const builder = withBase(`dnd/armor/builder/?${slot.id}=${piece.slug}`);
+const others = slot.pieces.filter((p) => p !== piece);
+
+const headings = [
+	{ depth: 2, slug: 'slot', text: `Slot: ${slot.label}` },
+	{ depth: 2, slug: 'structure', text: `Structure: ${structure.title}` },
+	...(uses.length ? [{ depth: 2, slug: 'properties', text: 'Properties' }] : []),
+	...uses.map((u) => ({ depth: 3, slug: u.property.anchor, text: capitalize(u.tag.raw) })),
+	...(magic ? [{ depth: 2, slug: 'magic', text: 'Magic' }] : []),
+	{ depth: 2, slug: 'try-it', text: 'Try it on' },
+];
+
+const stats: [string, string][] = [
+	['AC', piece.ac],
+	['Strength', piece.strength],
+	['Cost', piece.cost],
+	['Weight', piece.weight],
+];
+const description = `${piece.name}: ${structure.name.toLowerCase()} ${slot.label.toLowerCase()} armor. ${
+	piece.acBonus ? `${piece.ac} AC, ` : ''
+}${piece.cost}, ${piece.weight}.`;
+---
+
+<StarlightPage frontmatter={{ title: piece.name, description }} headings={headings}>
+	<p class="ab-eyebrow">
+		<a href={slot.href}>{slot.label}</a> · <a href={structure.href}>{structure.title}</a>
+	</p>
+
+	<div class="ab-stats">
+		{
+			stats.map(([label, value]) => (
+				<div class="ab-stat">
+					<b>{label}</b>
+					<span>{value}</span>
+				</div>
+			))
+		}
+	</div>
+
+	<p class="ab-props-line">
+		<strong>Properties:</strong> <ArmorPropertyTags tags={piece.properties} />
+	</p>
+
+	<h2 id="slot">Slot: {slot.label}</h2>
+	<p>
+		<em><strong>{layer.name}.</strong></em> <Fragment set:html={prose(layer.text)} />
+	</p>
+	<p class="ab-meta">
+		You can wear one piece in each slot. Other {slot.label.toLowerCase()} pieces:{' '}
+		{
+			others.map((p, i) => (
+				<>
+					<a href={p.href}>{p.name}</a>
+					{i < others.length - 1 && ', '}
+				</>
+			))
+		}.
+	</p>
+
+	<h2 id="structure">Structure: {structure.title}</h2>
+	<p>
+		<em><strong>{structure.title}.</strong></em> <Fragment set:html={prose(structure.text)} />
+	</p>
+	<p class="ab-meta">
+		When you wear pieces of different structures, the rules of the most rigid one apply to your Dexterity bonus.
+		See <a href={withBase('dnd/armor/#armor-structure')}>Armor Structure</a>.
+	</p>
+
+	{
+		uses.length > 0 && (
+			<>
+				<h2 id="properties">Properties</h2>
+				{uses.map((u) => (
+					<section class="ab-property">
+						<h3 id={u.property.anchor}>
+							{capitalize(u.tag.raw)}
+							{u.property.special && <span class="ab-badge">Special · {u.property.special}</span>}
+						</h3>
+						<u.Content />
+					</section>
+				))}
+			</>
+		)
+	}
+
+	{
+		magic && (
+			<>
+				<h2 id="magic">Magic</h2>
+				<p>
+					A magic {slot.label.toLowerCase()} applies its enhancement bonus to the layer’s signature property:
+				</p>
+				<p>
+					<strong>{layer.name}.</strong> <Fragment set:html={prose(magic)} />
+				</p>
+				<p class="ab-meta">
+					See <a href={withBase('dnd/armor/#magic-armor')}>Magic Armor</a>.
+				</p>
+			</>
+		)
+	}
+
+	<h2 id="try-it">Try it on</h2>
+	<p>
+		The <a href={builder}>set builder</a> opens with this piece already picked, and shows your AC and everything else
+		the full set does.
+	</p>
+</StarlightPage>

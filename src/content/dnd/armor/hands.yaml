@@ -1,0 +1,27 @@
+# Hands: one entry per piece, in the brew's order. Fields are explained at the top of underlay.yaml.
+name: Hands
+order: 6
+pieces:
+  - name: Padded limb guards
+    structure: Light
+    cost: 5 gp
+    ac: —
+    strength: —
+    weight: 2 lb.
+    properties: Coverage (1)
+
+  - name: Steel bracers
+    structure: Medium
+    cost: 10 gp
+    ac: —
+    strength: —
+    weight: 2 lb.
+    properties: Beatdown (1 bludgeoning), coverage (1)
+
+  - name: Spiked bracers
+    structure: Medium
+    cost: 15 gp
+    ac: —
+    strength: —
+    weight: 4 lb.
+    properties: Beatdown (1d4 piercing), coverage (1)

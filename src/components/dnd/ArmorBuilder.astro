@@ -1,0 +1,504 @@
+---
+/**
+ * The set builder on /dnd/armor/builder/: one piece per slot, plus Strength, Dexterity and a shield.
+ * It adds up AC, damage reduction, soak and Coverage, and lists every rule the set brings into play.
+ * The choices are kept in the address (?overlay=breastplate&str=14...), so a set can be shared as a link.
+ * <TakeAHit /> on the same page reads the set from here.
+ * Data: src/content/dnd/armor/. The wording of the rule lines is in the script below.
+ */
+import { getArmor, briefOf, MAGIC_KIND, RIGIDITY } from '../../lib/dnd/armor';
+
+const armor = await getArmor();
+
+/** Everything the script needs, sent to the page as JSON. */
+const payload = {
+	slots: armor.slots.map((s) => ({
+		id: s.id,
+		label: s.label,
+		magic: MAGIC_KIND[s.id] ?? null,
+		pieces: s.pieces.map((p) => ({
+			slug: p.slug,
+			name: p.name,
+			href: p.href,
+			structure: p.structure.name,
+			ac: p.acBonus,
+			str: p.strengthScore,
+			cost: p.cost,
+			gp: p.sort.cost ?? 0,
+			weight: p.weight,
+			lb: p.sort.weight ?? 0,
+			e: p.effects,
+			tags: p.properties.map((t) => ({ raw: t.raw, href: armor.propertyByKey.get(t.key)?.href ?? '' })),
+		})),
+	})),
+	rules: Object.fromEntries(armor.properties.map((p) => [p.anchor, p.href])),
+	structures: Object.fromEntries(
+		armor.structures.map((s) => [s.name, { href: s.href, proficiency: s.proficiency, rank: RIGIDITY[s.name] }]),
+	),
+};
+const json = JSON.stringify(payload).replace(/</g, '\\u003c');
+const order = ['Light', 'Medium', 'Heavy'] as const;
+---
+
+<div class="ab-builder" data-pagefind-ignore>
+	<script is:inline type="application/json" data-armor set:html={json} />
+	<div class="ab-builder__grid">
+		<div class="ab-builder__picks">
+			<a class="ab-builder__mini" href="#ab-result" data-mini aria-hidden="true" tabindex="-1">AC 10</a>
+			<fieldset class="ab-builder__box">
+				<legend>Your character</legend>
+				<div class="ab-builder__you">
+					<label class="ab-num">
+						<span>Strength</span>
+						<input type="number" inputmode="numeric" min="1" max="30" value="10" data-str />
+						<small data-str-mod>+0</small>
+					</label>
+					<label class="ab-num">
+						<span>Dexterity</span>
+						<input type="number" inputmode="numeric" min="1" max="30" value="10" data-dex />
+						<small data-dex-mod>+0</small>
+					</label>
+					<label class="ab-check"><input type="checkbox" data-shield /> Shield (+2)</label>
+				</div>
+			</fieldset>
+
+			<fieldset class="ab-builder__box">
+				<legend>Your set</legend>
+				{
+					armor.slots.map((slot) => (
+						<div class="ab-slot" data-slot={slot.id}>
+							<label class="ab-slot__name" for={`ab-pick-${slot.id}`}>
+								{slot.label}
+							</label>
+							<div class="ab-slot__controls">
+								<select id={`ab-pick-${slot.id}`} class="ab-slot__pick" data-pick>
+									<option value="">None</option>
+									{order.map((structure) => {
+										const list = slot.pieces.filter((p) => p.structure.name === structure);
+										return list.length > 0 ? (
+											<optgroup label={structure}>
+												{list.map((p) => {
+													const brief = briefOf(p);
+													return <option value={p.slug}>{brief ? `${p.name} (${brief})` : p.name}</option>;
+												})}
+											</optgroup>
+										) : null;
+									})}
+								</select>
+								{MAGIC_KIND[slot.id] && (
+									<select class="ab-slot__magic" data-magic aria-label={`Magic ${slot.label.toLowerCase()} bonus`}>
+										<option value="0">Not magic</option>
+										<option value="1">+1</option>
+										<option value="2">+2</option>
+										<option value="3">+3</option>
+									</select>
+								)}
+								<label class="ab-check ab-slot__visor" data-visor-wrap hidden>
+									<input type="checkbox" data-visor /> Visor lowered
+								</label>
+							</div>
+							<p class="ab-slot__line" data-line />
+						</div>
+					))
+				}
+			</fieldset>
+		</div>
+
+		<section class="ab-builder__result" id="ab-result" aria-label="Your set" aria-live="polite">
+			<div class="ab-ac">
+				<span class="ab-ac__label">Armor Class</span>
+				<b class="ab-ac__value" data-ac>10</b>
+				<span class="ab-ac__alt" data-ac-alt hidden></span>
+			</div>
+			<p class="ab-ac__sum" data-ac-sum></p>
+			<p class="ab-ac__notes" data-ac-notes></p>
+
+			<h3>Damage you stop</h3>
+			<div class="ab-scroll">
+				<table class="ab-table ab-dr">
+					<thead>
+						<tr>
+							<th></th>
+							<th class="ab-c">Bludg.</th>
+							<th class="ab-c">Pierc.</th>
+							<th class="ab-c">Slash.</th>
+						</tr>
+					</thead>
+					<tbody data-dr></tbody>
+				</table>
+			</div>
+			<p class="ab-builder__small" data-coverage></p>
+
+			<h3>Rules in play</h3>
+			<ul class="ab-builder__rules" data-rules></ul>
+
+			<dl class="ab-builder__facts">
+				<div><dt>Proficiency</dt><dd data-prof>—</dd></div>
+				<div><dt>Cost</dt><dd data-cost>—</dd></div>
+				<div><dt>Weight</dt><dd data-weight>—</dd></div>
+			</dl>
+
+			<div class="ab-builder__actions">
+				<button type="button" class="ab-chip" data-copy>Copy link to this set</button>
+				<button type="button" class="ab-chip ab-chip--quiet" data-clear>Start over</button>
+			</div>
+		</section>
+	</div>
+</div>
+
+<script>
+	type DamageType = 'bludgeoning' | 'piercing' | 'slashing';
+	interface Effects {
+		bulky: boolean;
+		concealed: boolean;
+		noisy: boolean;
+		hard: boolean;
+		cumbersome: boolean;
+		exotic: boolean;
+		stealthy: boolean;
+		coverage: number;
+		soak?: DamageType;
+		reduction: { type: DamageType; amount: number }[];
+		beatdown?: string;
+		visor?: 'optional' | 'always';
+	}
+	interface Piece {
+		slug: string;
+		name: string;
+		href: string;
+		structure: 'Light' | 'Medium' | 'Heavy';
+		ac: number;
+		str: number | null;
+		cost: string;
+		gp: number;
+		weight: string;
+		lb: number;
+		e: Effects;
+		tags: { raw: string; href: string }[];
+	}
+	interface Slot {
+		id: string;
+		label: string;
+		magic: 'soak' | 'reduction' | 'ac' | null;
+		pieces: Piece[];
+	}
+	interface Payload {
+		slots: Slot[];
+		rules: Record<string, string>;
+		structures: Record<string, { href: string; proficiency: string; rank: number }>;
+	}
+	interface Worn {
+		slot: Slot;
+		piece: Piece;
+		magic: number;
+	}
+	/** What the set does against one hit; read by <TakeAHit />. */
+	interface ArmorSet {
+		worn: Worn[];
+		reduction: Record<DamageType, { amount: number; from: string[] }>;
+		coverage: number;
+		soak?: { type: DamageType; amount: number; from: string };
+	}
+
+	const TYPES: DamageType[] = ['bludgeoning', 'piercing', 'slashing'];
+	const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+	const signed = (n: number) => (n < 0 ? `−${-n}` : `+${n}`);
+	const mod = (score: number) => Math.floor((score - 10) / 2);
+	const list = (names: string[]) =>
+		names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+	const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-builder')) {
+		const data: Payload = JSON.parse(root.querySelector('[data-armor]')!.textContent || '{}');
+		const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+		const strIn = $<HTMLInputElement>('[data-str]');
+		const dexIn = $<HTMLInputElement>('[data-dex]');
+		const shieldIn = $<HTMLInputElement>('[data-shield]');
+		const rows = data.slots.map((slot) => {
+			const el = $(`[data-slot="${slot.id}"]`);
+			return {
+				slot,
+				el,
+				pick: el.querySelector<HTMLSelectElement>('[data-pick]')!,
+				magic: el.querySelector<HTMLSelectElement>('[data-magic]'),
+				visorWrap: el.querySelector<HTMLElement>('[data-visor-wrap]')!,
+				visor: el.querySelector<HTMLInputElement>('[data-visor]')!,
+				line: el.querySelector<HTMLElement>('[data-line]')!,
+			};
+		});
+		const rule = (anchor: string, label: string) =>
+			data.rules[anchor] ? `<a href="${data.rules[anchor]}">${esc(label)}</a>` : esc(label);
+		/** An ability score from 1 to 30; anything else counts as 10. */
+		const toScore = (value: string | null) => {
+			const n = Math.round(Number(value));
+			return Number.isFinite(n) && n >= 1 ? Math.min(n, 30) : 10;
+		};
+		const score = (input: HTMLInputElement) => toScore(input.value);
+
+		// ---- The address keeps the set: ?underlay=aketon&overlay=breastplate&overlay-magic=1&str=14...
+		function readAddress() {
+			const q = new URLSearchParams(location.search);
+			for (const r of rows) {
+				const slug = q.get(r.slot.id) ?? '';
+				r.pick.value = r.slot.pieces.some((p) => p.slug === slug) ? slug : '';
+				if (r.magic) r.magic.value = ['1', '2', '3'].includes(q.get(`${r.slot.id}-magic`) ?? '') ? q.get(`${r.slot.id}-magic`)! : '0';
+				r.visor.checked = q.get('visor') === '1';
+			}
+			if (q.get('str')) strIn.value = String(toScore(q.get('str')));
+			if (q.get('dex')) dexIn.value = String(toScore(q.get('dex')));
+			shieldIn.checked = q.get('shield') === '1';
+		}
+		function writeAddress() {
+			const q = new URLSearchParams();
+			for (const r of rows) {
+				if (r.pick.value) q.set(r.slot.id, r.pick.value);
+				if (r.pick.value && r.magic && r.magic.value !== '0') q.set(`${r.slot.id}-magic`, r.magic.value);
+				if (r.pick.value && !r.visorWrap.hidden && r.visor.checked) q.set('visor', '1');
+			}
+			if (score(strIn) !== 10) q.set('str', String(score(strIn)));
+			if (score(dexIn) !== 10) q.set('dex', String(score(dexIn)));
+			if (shieldIn.checked) q.set('shield', '1');
+			const search = q.toString();
+			history.replaceState(history.state, '', `${location.pathname}${search ? `?${search}` : ''}${location.hash}`);
+		}
+
+		function draw() {
+			const str = score(strIn);
+			const dex = score(dexIn);
+			const dexMod = mod(dex);
+			$('[data-str-mod]').textContent = signed(mod(str));
+			$('[data-dex-mod]').textContent = signed(dexMod);
+
+			const worn: Worn[] = [];
+			for (const r of rows) {
+				const piece = r.slot.pieces.find((p) => p.slug === r.pick.value);
+				if (r.magic) r.magic.disabled = !piece || (r.slot.magic === 'soak' && !piece.e.soak) || (r.slot.magic === 'reduction' && piece.e.reduction.length === 0);
+				if (r.magic?.disabled) r.magic.value = '0';
+				r.visorWrap.hidden = piece?.e.visor !== 'optional';
+				if (!piece) {
+					r.line.innerHTML = '';
+					continue;
+				}
+				worn.push({ slot: r.slot, piece, magic: Number(r.magic?.value ?? 0) });
+				const bits = [
+					`<a href="${data.structures[piece.structure].href}">${piece.structure}</a>`,
+					piece.ac ? `AC ${signed(piece.ac)}` : '',
+					piece.str !== null ? `Str ${piece.str}` : '',
+					esc(piece.cost),
+					esc(piece.weight),
+					piece.tags.map((t) => (t.href ? `<a href="${t.href}">${esc(t.raw)}</a>` : esc(t.raw))).join(', '),
+				].filter(Boolean);
+				r.line.innerHTML = `${bits.join(' · ')} · <a class="ab-slot__more" href="${piece.href}">Details</a>`;
+			}
+			const has = (key: keyof Effects) => worn.filter((w) => w.piece.e[key]);
+			const names = (ws: Worn[]) => ws.map((w) => w.piece.name);
+
+			// ---- Armor Class
+			const rank = Math.max(-1, ...worn.map((w) => data.structures[w.piece.structure].rank));
+			const rigid = worn.filter((w) => data.structures[w.piece.structure].rank === rank);
+			const bulky = has('bulky');
+			const weak = bulky.filter((w) => w.piece.str !== null && str < w.piece.str);
+			const notes: string[] = [];
+			let dexPart = dexMod;
+			if (rank === 2) {
+				dexPart = Math.min(dexMod, 0);
+				notes.push(
+					`Heavy armor (${esc(list(names(rigid)))}): no Dexterity bonus${dexMod < 0 ? ', but your penalty still applies' : ''}.`,
+				);
+			} else if (rank === 1) {
+				dexPart = Math.min(dexMod, 2);
+				if (dexMod > 2) notes.push(`Medium armor (${esc(list(names(rigid)))}) limits your Dexterity bonus to +2.`);
+			}
+			if (weak.length && dexPart > 3) {
+				dexPart = 3;
+				notes.push(`Your Strength is too low for ${esc(list(names(weak)))}, so your Dexterity bonus is at most +3.`);
+			}
+			const overlayMagic = worn.find((w) => w.slot.magic === 'ac')?.magic ?? 0;
+			const head = worn.find((w) => w.piece.e.visor);
+			const visorDown = !!head && (head.piece.e.visor === 'always' || rows.find((r) => r.slot === head.slot)!.visor.checked);
+			const parts: [string, number][] = [['base', 10]];
+			for (const w of worn) if (w.piece.ac) parts.push([w.piece.name, w.piece.ac]);
+			if (overlayMagic) parts.push([`magic ${worn.find((w) => w.slot.magic === 'ac')!.slot.label.toLowerCase()}`, overlayMagic]);
+			parts.push(['Dex', dexPart]);
+			if (shieldIn.checked) parts.push(['shield', 2]);
+			if (visorDown) parts.push(['visor', 1]);
+			const ac = parts.reduce((sum, [, n]) => sum + n, 0);
+			$('[data-ac]').textContent = String(ac);
+			$('[data-mini]').innerHTML = `<b>AC ${ac}</b><span>${worn.length ? `${worn.length} of ${rows.length} slots` : 'No armor'} · See the full result ↓</span>`;
+			$('[data-ac-sum]').innerHTML = parts
+				.map(([label, n], i) => (i === 0 ? `${n} ${esc(label)}` : `${n < 0 ? '−' : '+'} ${Math.abs(n)} ${esc(label)}`))
+				.join(' ');
+			const alt = $('[data-ac-alt]');
+			alt.hidden = !visorDown;
+			alt.textContent = visorDown ? `${ac - 2} against creatures outside your view` : '';
+			if (worn.length === 0) notes.push('No armor: your AC is 10 + your Dexterity modifier.');
+			$('[data-ac-notes]').innerHTML = notes.join(' ');
+
+			// ---- Damage reduction, Coverage and soak
+			const set: ArmorSet = {
+				worn,
+				reduction: { bludgeoning: { amount: 0, from: [] }, piercing: { amount: 0, from: [] }, slashing: { amount: 0, from: [] } },
+				coverage: worn.reduce((sum, w) => sum + w.piece.e.coverage, 0),
+			};
+			for (const w of worn) {
+				for (const r of w.piece.e.reduction) {
+					const bonus = w.slot.magic === 'reduction' ? w.magic : 0;
+					set.reduction[r.type].amount += r.amount + bonus;
+					set.reduction[r.type].from.push(bonus ? `${w.piece.name} +${bonus}` : w.piece.name);
+				}
+			}
+			const soaker = worn.find((w) => w.piece.e.soak);
+			if (soaker) {
+				const bonus = soaker.slot.magic === 'soak' ? soaker.magic : 0;
+				set.soak = { type: soaker.piece.e.soak!, amount: 1 + bonus, from: bonus ? `${soaker.piece.name} +${bonus}` : soaker.piece.name };
+			}
+			const cov = Math.floor(set.coverage / 2);
+			const cell = (n: number, prefix = '') => `<td class="ab-c">${n ? `${prefix}${n}` : '—'}</td>`;
+			$('[data-dr]').innerHTML = [
+				`<tr><th scope="row">${rule('damage-reduction', 'Damage reduction')}</th>${TYPES.map((t) => cell(set.reduction[t].amount)).join('')}</tr>`,
+				`<tr><th scope="row">${rule('coverage', 'Coverage')} <small>nonmagical</small></th>${TYPES.map(() => cell(cov)).join('')}</tr>`,
+				`<tr><th scope="row">${rule('soak', 'Soak')} <small>hits of 10+</small></th>${TYPES.map((t) => cell(set.soak?.type === t ? set.soak.amount : 0)).join('')}</tr>`,
+			].join('');
+			$('[data-coverage]').innerHTML = set.coverage
+				? `Coverage ${set.coverage} (${esc(list(worn.filter((w) => w.piece.e.coverage).map((w) => `${w.piece.name} ${w.piece.e.coverage}`)))}): −1 for every 2 points.` +
+					(set.coverage >= 4
+						? ' <strong>Coverage 4:</strong> you’re immune to bleeding wounds, and you have advantage on saving throws against being paralyzed and against diseases from a creature’s attacks or touch.'
+						: ` ${plural(4 - set.coverage, 'more point')} for the Coverage 4 benefits.`)
+				: 'No Coverage. Head, hands and vitals pieces add it.';
+
+			// ---- Rules in play. Each line points to the rule it sums up.
+			const rules: string[] = [];
+			if (bulky.length) {
+				const n = bulky.length;
+				rules.push(
+					`${rule('bulky', `Bulky ×${n}`)} (${esc(list(names(bulky)))}): subtract ${2 * n} from initiative rolls, and standing up from prone costs ${10 * n} extra feet. You can’t benefit from Concealed, and it can’t be hidden in plain sight.`,
+				);
+				if (weak.length) {
+					rules.push(
+						`${rule('bulky', 'Strength too low')} for ${esc(list(weak.map((w) => `${w.piece.name} (${w.piece.str})`)))}: speed −10 feet, Dexterity bonus to AC at most +3, and disadvantage on ability checks that use Dexterity.`,
+					);
+				}
+				const climb = bulky.filter((w) => w.piece.str !== null && str < w.piece.str + 2);
+				if (climb.length) {
+					rules.push(
+						`${rule('bulky', 'Bulky')}: disadvantage on Strength (Athletics) and Dexterity (Acrobatics) checks to swim, climb, run and similar, because your Strength isn’t at least 2 higher than ${esc(list(climb.map((w) => `${w.piece.name}’s ${w.piece.str}`)))}.`,
+					);
+				}
+			}
+			const noisy = has('noisy');
+			if (noisy.length) {
+				rules.push(`${rule('noisy', 'Noisy')} (${esc(list(names(noisy)))}): disadvantage on Dexterity (Stealth) checks to move silently.`);
+			}
+			const stealthy = has('stealthy');
+			if (stealthy.length) {
+				rules.push(
+					`${rule('stealthy', 'Stealthy')} (${esc(list(names(stealthy)))}): advantage on Stealth and Sleight of Hand checks to hide your identity or what’s in your hands. ` +
+						(bulky.length ? 'You still look armed, because you wear Bulky armor.' : 'You appear unarmed.'),
+				);
+				if (noisy.length) {
+					rules.push(
+						`Penalties override bonuses: if one Stealth check gets advantage from Stealthy and disadvantage from Noisy, you have disadvantage.`,
+					);
+				}
+			}
+			const concealed = has('concealed');
+			if (concealed.length) {
+				if (bulky.length) {
+					rules.push(`${rule('concealed', 'Concealed')} (${esc(list(names(concealed)))}): no effect while you wear Bulky armor.`);
+				} else if (concealed.length === worn.length) {
+					rules.push(
+						`${rule('concealed', 'Concealed')}: under your clothing, you appear to wear no armor unless an observer succeeds on a DC 15 Wisdom (Perception) check (with advantage if touching you).`,
+					);
+				} else {
+					const open = worn.filter((w) => !w.piece.e.concealed);
+					rules.push(
+						`${rule('concealed', 'Concealed')} (${esc(list(names(concealed)))}): no effect, because you also wear ${esc(list(names(open)))}.`,
+					);
+				}
+			}
+			const hard = has('hard');
+			if (hard.length) {
+				rules.push(
+					`${rule('hard', 'Hard')} (${esc(list(names(hard)))}): you recover no levels of exhaustion on a long rest while wearing it, and it’s vulnerable to Sundering weapons.`,
+				);
+			}
+			const cumbersome = has('cumbersome');
+			if (cumbersome.length) {
+				rules.push(
+					`${rule('cumbersome', 'Cumbersome')} (${esc(list(names(cumbersome)))}): wearing it for more than 8 hours gives you 1 level of exhaustion.`,
+				);
+			}
+			if (visorDown && head) {
+				rules.push(
+					`${rule('visor', 'Visor')} (${esc(head.piece.name)}${head.piece.e.visor === 'always' ? ', always lowered' : ''}): +1 AC and your face is hidden, but −2 AC against attacks from creatures you aren’t looking at directly or didn’t attack or target on your last turn, and disadvantage on Perception checks outside your direct field of view.`,
+				);
+			} else if (head) {
+				rules.push(`${rule('visor', 'Visor')} (${esc(head.piece.name)}): raised. Lower it as a bonus action for +1 AC.`);
+			}
+			const beat = has('beatdown');
+			for (const w of beat) {
+				rules.push(
+					`${rule('beatdown', 'Beatdown')} (${esc(w.piece.name)}): your special unarmed strike against a restrained target, or one both grappled and prone, deals an extra ${esc(w.piece.e.beatdown!)} damage.`,
+				);
+			}
+			// The chafing line is about the cuirass, so only heavy body pieces (mesolay, overlay) bring it up.
+			const heavyBody = worn.filter((w) => w.piece.structure === 'Heavy' && ['mesolay', 'overlay'].includes(w.slot.id));
+			if (heavyBody.length && !worn.some((w) => w.slot.id === 'underlay')) {
+				rules.push(
+					`<a href="${data.structures.Heavy.href}">Heavy armor</a> needs an underlay to keep it from chafing.`,
+				);
+			}
+			$('[data-rules]').innerHTML = rules.length
+				? rules.map((r) => `<li>${r}</li>`).join('')
+				: `<li class="ab-builder__none">${worn.length ? 'Nothing else: this set has no penalties or special rules.' : 'Pick pieces to see their rules.'}</li>`;
+
+			// ---- Proficiency, cost and weight
+			const structures = [...new Set(worn.map((w) => w.piece.structure))].sort((a, b) => data.structures[a].rank - data.structures[b].rank);
+			const prof = structures.map((s) => `<a href="${data.structures[s].href}">${esc(data.structures[s].proficiency)}</a>`);
+			if (has('exotic').length) prof.push(rule('exotic', 'Exotic armor'));
+			$('[data-prof]').innerHTML = prof.length ? prof.join(', ') : '—';
+			const gp = worn.reduce((sum, w) => sum + w.piece.gp, 0);
+			const lb = worn.reduce((sum, w) => sum + w.piece.lb, 0);
+			$('[data-cost]').textContent = worn.length ? `${gp.toLocaleString('en-US')} gp${worn.some((w) => w.magic) ? ' + magic' : ''}` : '—';
+			$('[data-weight]').textContent = worn.length ? `${lb.toLocaleString('en-US')} lb.` : '—';
+
+			(window as unknown as { abArmorSet?: ArmorSet }).abArmorSet = set;
+			document.dispatchEvent(new CustomEvent('ab-armor-set', { detail: set }));
+		}
+
+		function update() {
+			draw();
+			writeAddress();
+		}
+
+		root.addEventListener('change', update);
+		root.addEventListener('input', (e) => {
+			if ((e.target as HTMLElement).matches('input[type="number"]')) update();
+		});
+		$('[data-clear]').addEventListener('click', () => {
+			for (const r of rows) {
+				r.pick.value = '';
+				if (r.magic) r.magic.value = '0';
+				r.visor.checked = false;
+			}
+			strIn.value = '10';
+			dexIn.value = '10';
+			shieldIn.checked = false;
+			update();
+		});
+		const copy = $<HTMLButtonElement>('[data-copy]');
+		copy.addEventListener('click', async () => {
+			const label = copy.textContent;
+			try {
+				await navigator.clipboard.writeText(location.href);
+				copy.textContent = 'Link copied';
+			} catch {
+				copy.textContent = 'Copy the address bar instead';
+			}
+			setTimeout(() => (copy.textContent = label), 2000);
+		});
+
+		readAddress();
+		update();
+	}
+</script>

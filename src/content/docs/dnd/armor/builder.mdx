@@ -1,0 +1,18 @@
+---
+title: Set Builder
+description: Build an advanced armor set and see your AC, damage reduction, Coverage, penalties, proficiencies, cost and weight.
+tableOfContents: false
+---
+
+import ArmorBuilder from '~/components/dnd/ArmorBuilder.astro';
+import TakeAHit from '~/components/dnd/TakeAHit.astro';
+
+Pick one piece for each slot you want to fill, then set your Strength and Dexterity scores. The builder adds up your Armor Class, the damage your set stops, and every rule it brings into play, following the [Advanced Armor](/dnd/armor/) rules. Your choices are kept in the page's address, so you can copy the link to share your set.
+
+<ArmorBuilder />
+
+## Take a Hit
+
+Type a hit's damage and pick its type to see how much of it gets through your set, step by step, following the [Order of Damage Reduction](/dnd/armor/properties/#order-of-damage-reduction).
+
+<TakeAHit />

@@ -1,0 +1,179 @@
+---
+/** Every armor piece in one table: search, filter by slot, structure and property, and sort by any column. */
+import { getArmor } from '../../lib/dnd/armor';
+import ArmorPropertyTags from './ArmorPropertyTags.astro';
+
+const armor = await getArmor();
+const pieces = [...armor.pieces].sort((a, b) => a.name.localeCompare(b.name));
+const usedProps = armor.properties.filter((p) =>
+	armor.pieces.some((piece) => piece.properties.some((t) => armor.propertyByKey.get(t.key) === p)),
+);
+const num = (n: number | null) => (n === null ? '' : String(n));
+const searchText = (p: (typeof pieces)[number]) =>
+	[p.name, p.slot.name, p.slot.label, p.structure.name, p.cost, p.properties.map((t) => t.raw).join(' ')]
+		.join(' ')
+		.toLowerCase();
+---
+
+<div class="ab-finder ab-afinder" data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input
+			class="ab-input"
+			type="search"
+			data-q
+			placeholder="Filter armor, e.g. coverage or plate"
+			aria-label="Filter armor"
+		/>
+		<label class="ab-select">
+			<span>Property</span>
+			<select data-prop aria-label="Only pieces with this property">
+				<option value="">Any</option>
+				{usedProps.map((p) => <option value={p.id}>{p.name}</option>)}
+			</select>
+		</label>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<div class="ab-chips" role="group" aria-label="Slot">
+		{
+			[{ id: 'All', label: 'All slots' }, ...armor.slots.map((s) => ({ id: s.id, label: s.name }))].map((s) => (
+				<button type="button" class="ab-chip" data-chip="slot" data-value={s.id} aria-pressed={String(s.id === 'All')}>
+					{s.label}
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-chips" role="group" aria-label="Structure">
+		{
+			['All', ...armor.structures.map((s) => s.name)].map((v) => (
+				<button type="button" class="ab-chip" data-chip="structure" data-value={v} aria-pressed={String(v === 'All')}>
+					{v === 'All' ? 'All structures' : v}
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-scroll">
+		<table class="ab-table ab-stack ab-finder__table">
+			<thead>
+				<tr>
+					<th data-col="name" aria-sort="ascending"><button type="button">Piece<i aria-hidden="true">▲</i></button></th>
+					<th data-col="slot"><button type="button">Slot<i aria-hidden="true"></i></button></th>
+					<th data-col="structure"><button type="button">Structure<i aria-hidden="true"></i></button></th>
+					<th data-col="ac" class="ab-n"><button type="button">AC<i aria-hidden="true"></i></button></th>
+					<th data-col="cost" class="ab-n"><button type="button">Cost<i aria-hidden="true"></i></button></th>
+					<th data-col="str" class="ab-n"><button type="button">Strength<i aria-hidden="true"></i></button></th>
+					<th data-col="weight" class="ab-n"><button type="button">Weight<i aria-hidden="true"></i></button></th>
+					<th>Properties</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					pieces.map((p) => (
+						<tr
+							data-text={searchText(p)}
+							data-slot={p.slot.id}
+							data-structure={p.structure.name}
+							data-props={[...new Set(p.properties.map((t) => armor.propertyByKey.get(t.key)?.id).filter(Boolean))].join(' ')}
+							data-name={p.name.toLowerCase()}
+							data-slotkey={String(p.slot.order).padStart(2, '0')}
+							data-structurekey={String(['Light', 'Medium', 'Heavy'].indexOf(p.structure.name))}
+							data-ac={p.acBonus ? String(p.acBonus) : ''}
+							data-cost={num(p.sort.cost)}
+							data-str={num(p.strengthScore)}
+							data-weight={num(p.sort.weight)}
+						>
+							<td data-l="Piece">
+								<a class="ab-weapon-link" href={p.href}>{p.name}</a>
+							</td>
+							<td data-l="Slot">{p.slot.label}</td>
+							<td data-l="Structure">{p.structure.name}</td>
+							<td data-l="AC" class="ab-n">{p.ac}</td>
+							<td data-l="Cost" class="ab-n">{p.cost}</td>
+							<td data-l="Strength" class="ab-n">{p.strength}</td>
+							<td data-l="Weight" class="ab-n">{p.weight}</td>
+							<td data-l="Properties">
+								<ArmorPropertyTags tags={p.properties} />
+							</td>
+						</tr>
+					))
+				}
+				<tr class="ab-empty" hidden>
+					<td colspan="8">No armor matches. Clear the filters to see all {pieces.length}.</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-afinder')) {
+		const tbody = root.querySelector('tbody')!;
+		const rows = [...tbody.querySelectorAll<HTMLTableRowElement>('tr:not(.ab-empty)')];
+		const empty = tbody.querySelector<HTMLTableRowElement>('.ab-empty')!;
+		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
+		const prop = root.querySelector<HTMLSelectElement>('[data-prop]')!;
+		const count = root.querySelector<HTMLElement>('[data-count]')!;
+		const state = { slot: 'All', structure: 'All', key: 'name', dir: 1 };
+		const TEXT = new Set(['name', 'slotkey', 'structurekey']);
+
+		const value = (row: HTMLTableRowElement, key: string): string | number => {
+			const raw = row.dataset[key] ?? '';
+			if (TEXT.has(key)) return raw;
+			return raw === '' ? Number.POSITIVE_INFINITY : Number(raw);
+		};
+
+		function draw() {
+			const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+			let shown = 0;
+			for (const row of rows) {
+				const ok =
+					(state.slot === 'All' || row.dataset.slot === state.slot) &&
+					(state.structure === 'All' || row.dataset.structure === state.structure) &&
+					(!prop.value || (row.dataset.props ?? '').split(' ').includes(prop.value)) &&
+					terms.every((t) => (row.dataset.text ?? '').includes(t));
+				row.hidden = !ok;
+				if (ok) shown++;
+			}
+			const key = state.key === 'slot' ? 'slotkey' : state.key === 'structure' ? 'structurekey' : state.key;
+			rows.sort((a, b) => {
+				const x = value(a, key);
+				const y = value(b, key);
+				// Pieces with no value (a dash in the table) always go last.
+				const xBlank = x === Number.POSITIVE_INFINITY;
+				const yBlank = y === Number.POSITIVE_INFINITY;
+				if (xBlank !== yBlank) return xBlank ? 1 : -1;
+				const c = typeof x === 'string' ? x.localeCompare(String(y)) : xBlank ? 0 : x - (y as number);
+				return c * state.dir || (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '');
+			});
+			tbody.append(...rows, empty);
+			empty.hidden = shown > 0;
+			count.textContent = `${shown} of ${rows.length}`;
+			for (const th of root.querySelectorAll<HTMLElement>('th[data-col]')) {
+				const on = th.dataset.col === state.key;
+				th.setAttribute('aria-sort', on ? (state.dir > 0 ? 'ascending' : 'descending') : 'none');
+				th.querySelector('i')!.textContent = on ? (state.dir > 0 ? '▲' : '▼') : '';
+			}
+		}
+
+		root.addEventListener('click', (e) => {
+			const target = e.target as HTMLElement;
+			const chip = target.closest<HTMLButtonElement>('[data-chip]');
+			if (chip) {
+				const kind = chip.dataset.chip as 'slot' | 'structure';
+				state[kind] = chip.dataset.value!;
+				for (const b of root.querySelectorAll(`[data-chip="${kind}"]`)) b.setAttribute('aria-pressed', String(b === chip));
+				draw();
+				return;
+			}
+			const th = target.closest<HTMLElement>('th[data-col]');
+			if (th && target.closest('button')) {
+				const col = th.dataset.col!;
+				state.dir = state.key === col ? -state.dir : 1;
+				state.key = col;
+				draw();
+			}
+		});
+		q.addEventListener('input', draw);
+		prop.addEventListener('change', draw);
+		draw();
+	}
+</script>

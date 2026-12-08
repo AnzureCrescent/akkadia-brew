@@ -1,0 +1,52 @@
+---
+/**
+ * Every armor table, one per slot, each under its own heading: <ArmorTables />.
+ * Data: src/content/dnd/armor/<slot>.yaml. A new slot file shows up here by itself.
+ */
+import { getArmor } from '../../lib/dnd/armor';
+import ArmorPropertyTags from './ArmorPropertyTags.astro';
+
+const armor = await getArmor();
+---
+
+{
+	armor.slots.map((slot) => (
+		<section class="ab-armor-table">
+			<h2 id={slot.anchor}>{slot.name}</h2>
+			<div class="ab-scroll">
+				<table class="ab-table ab-stack">
+					<thead>
+						<tr>
+							<th>Name</th>
+							<th>Structure</th>
+							<th class="ab-c">Cost</th>
+							<th class="ab-c">AC</th>
+							<th class="ab-c">Strength</th>
+							<th class="ab-c">Weight</th>
+							<th>Properties</th>
+						</tr>
+					</thead>
+					<tbody>
+						{slot.pieces.map((p) => (
+							<tr>
+								<td data-l="Name">
+									<a class="ab-weapon-link" href={p.href}>
+										{p.name}
+									</a>
+								</td>
+								<td data-l="Structure">{p.structure.name}</td>
+								<td data-l="Cost" class="ab-c">{p.cost}</td>
+								<td data-l="AC" class="ab-c">{p.ac}</td>
+								<td data-l="Strength" class="ab-c">{p.strength}</td>
+								<td data-l="Weight" class="ab-c">{p.weight}</td>
+								<td data-l="Properties">
+									<ArmorPropertyTags tags={p.properties} />
+								</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</section>
+	))
+}

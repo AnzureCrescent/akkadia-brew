@@ -1,0 +1,19 @@
+# Vitals: one entry per piece, in the brew's order. Fields are explained at the top of underlay.yaml.
+name: Vitals
+order: 7
+pieces:
+  - name: Thigh plates
+    structure: Heavy
+    cost: 50 gp
+    ac: —
+    strength: 11
+    weight: 1 lb.
+    properties: Coverage (1)
+
+  - name: Gardbraces and faulds
+    structure: Heavy
+    cost: 60 gp
+    ac: —
+    strength: 11
+    weight: 4 lb.
+    properties: Coverage (2), noisy

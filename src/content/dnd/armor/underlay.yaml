@@ -1,0 +1,41 @@
+# Underlay: one entry per piece, in the brew's order (light to heavy, then the least protection to the most).
+# Every piece gets its own page at /dnd/armor/underlay/<name>/ and shows up in the set builder.
+#   structure   Light, Medium or Heavy
+#   ac          the AC bonus, written "+1", or — for none
+#   strength    the Strength requirement, or — for none
+#   properties  as in the brew table: "Concealed, soak (bludgeoning)". Each one must have a file in
+#               src/content/dnd/armor-properties/.
+name: Underlay
+order: 1
+pieces:
+  - name: Gambeson
+    structure: Light
+    cost: 5 gp
+    ac: "+1"
+    strength: —
+    weight: 8 lb.
+    properties: Noisy
+
+  - name: Aketon
+    structure: Light
+    cost: 10 gp
+    ac: "+1"
+    strength: —
+    weight: 8 lb.
+    properties: Concealed, soak (bludgeoning)
+
+  - name: Jack of plates
+    structure: Light
+    cost: 10 gp
+    ac: "+1"
+    strength: —
+    weight: 18 lb.
+    properties: Concealed, soak (slashing)
+
+  - name: Leather tunic
+    structure: Light
+    cost: 10 gp
+    ac: "+1"
+    strength: —
+    weight: 10 lb.
+    properties: Concealed, soak (piercing)

@@ -1,0 +1,118 @@
+---
+/**
+ * "Take a hit" on /dnd/armor/builder/: type a hit's damage and type, and it walks through the
+ * Order of Damage Reduction with the set picked in <ArmorBuilder /> (which must be on the same page).
+ */
+---
+
+<div class="ab-hit" data-pagefind-ignore>
+	<div class="ab-hit__tools">
+		<label class="ab-num">
+			<span>Damage</span>
+			<input type="number" inputmode="numeric" min="0" max="999" value="12" data-dmg />
+		</label>
+		<div class="ab-chips" role="group" aria-label="Damage type">
+			{
+				['bludgeoning', 'piercing', 'slashing'].map((t) => (
+					<button type="button" class="ab-chip" data-type={t} aria-pressed={String(t === 'slashing')}>
+						{t[0].toUpperCase() + t.slice(1)}
+					</button>
+				))
+			}
+		</div>
+		<label class="ab-check"><input type="checkbox" data-magical /> Magical weapon</label>
+		<label class="ab-check"><input type="checkbox" data-resist /> You have resistance</label>
+	</div>
+	<ol class="ab-hit__steps" data-steps></ol>
+	<p class="ab-hit__total" data-total aria-live="polite"></p>
+</div>
+
+<script>
+	type DamageType = 'bludgeoning' | 'piercing' | 'slashing';
+	interface ArmorSet {
+		reduction: Record<DamageType, { amount: number; from: string[] }>;
+		coverage: number;
+		soak?: { type: DamageType; amount: number; from: string };
+	}
+	const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+	const list = (names: string[]) =>
+		names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-hit')) {
+		const dmgIn = root.querySelector<HTMLInputElement>('[data-dmg]')!;
+		const magicalIn = root.querySelector<HTMLInputElement>('[data-magical]')!;
+		const resistIn = root.querySelector<HTMLInputElement>('[data-resist]')!;
+		const steps = root.querySelector<HTMLElement>('[data-steps]')!;
+		const total = root.querySelector<HTMLElement>('[data-total]')!;
+		let type: DamageType = 'slashing';
+		let set: ArmorSet | undefined = (window as unknown as { abArmorSet?: ArmorSet }).abArmorSet;
+
+		function draw() {
+			const start = Math.max(0, Math.round(Number(dmgIn.value)) || 0);
+			const out: string[] = [];
+			out.push(`<li><b>Damage.</b> ${start} ${type}.</li>`);
+
+			// Step 2: damage reduction, then Coverage at the same step.
+			let left = start;
+			const dr = set?.reduction[type];
+			const step2: string[] = [];
+			if (dr && dr.amount) {
+				left = Math.max(0, left - dr.amount);
+				step2.push(`−${dr.amount} from damage reduction (${esc(list(dr.from))}).`);
+			} else {
+				step2.push(`No damage reduction against ${type}.`);
+			}
+			const coverage = set?.coverage ?? 0;
+			const cov = Math.floor(coverage / 2);
+			if (cov && magicalIn.checked) {
+				step2.push(`Coverage doesn’t reduce magical damage.`);
+			} else if (cov) {
+				left = Math.max(0, left - cov);
+				step2.push(`−${cov} from Coverage ${coverage}.`);
+			} else if (coverage) {
+				step2.push(`Coverage ${coverage} isn’t enough: it takes 2 points to reduce 1.`);
+			}
+			out.push(`<li><b>Damage reduction and Coverage.</b> ${step2.join(' ')} <span class="ab-hit__left">${left} left.</span></li>`);
+
+			// Step 3: soak, only if the damage left is 10 or more.
+			const soak = set?.soak;
+			let step3: string;
+			if (!soak || soak.type !== type) {
+				step3 = `No soak against ${type}.`;
+			} else if (left >= 10) {
+				left = Math.max(0, left - soak.amount);
+				step3 = `${left + soak.amount} is 10 or more: −${soak.amount} (${esc(soak.from)}).`;
+			} else {
+				step3 = `${left} is less than 10, so ${esc(soak.from)} doesn’t soak it.`;
+			}
+			out.push(`<li><b>Soak.</b> ${step3} <span class="ab-hit__left">${left} left.</span></li>`);
+
+			// Step 4: resistance halves what's left, rounded down.
+			if (resistIn.checked) {
+				const half = Math.floor(left / 2);
+				out.push(`<li><b>Resistance.</b> Half of ${left}, rounded down. <span class="ab-hit__left">${half} left.</span></li>`);
+				left = half;
+			} else {
+				out.push(`<li><b>Resistance.</b> None.</li>`);
+			}
+
+			steps.innerHTML = out.join('');
+			total.innerHTML = `You take <strong>${left}</strong> ${type} damage${start ? ` (${start - left} stopped)` : ''}.`;
+		}
+
+		root.addEventListener('click', (e) => {
+			const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-type]');
+			if (!chip) return;
+			type = chip.dataset.type as DamageType;
+			for (const b of root.querySelectorAll('[data-type]')) b.setAttribute('aria-pressed', String(b === chip));
+			draw();
+		});
+		root.addEventListener('input', draw);
+		root.addEventListener('change', draw);
+		document.addEventListener('ab-armor-set', (e) => {
+			set = (e as CustomEvent<ArmorSet>).detail;
+			draw();
+		});
+		draw();
+	}
+</script>

@@ -1,0 +1,51 @@
+# Mesolay: one entry per piece, in the brew's order. Fields are explained at the top of underlay.yaml.
+name: Mesolay
+order: 2
+pieces:
+  - name: Lamellar mail
+    structure: Light
+    cost: 300 gp
+    ac: —
+    strength: 11
+    weight: 10 lb.
+    properties: Concealed, damage reduction (2 bludgeoning)
+
+  - name: Buff coat
+    structure: Medium
+    cost: 300 gp
+    ac: —
+    strength: 11
+    weight: 10 lb.
+    properties: Concealed, damage reduction (2 piercing)
+
+  - name: Coat of plates
+    structure: Medium
+    cost: 300 gp
+    ac: —
+    strength: 11
+    weight: 10 lb.
+    properties: Concealed, damage reduction (2 slashing)
+
+  - name: Banded mail
+    structure: Heavy
+    cost: 450 gp
+    ac: —
+    strength: 13
+    weight: 20 lb.
+    properties: Bulky, damage reduction (3 bludgeoning), noisy
+
+  - name: Brigandine
+    structure: Heavy
+    cost: 450 gp
+    ac: —
+    strength: 13
+    weight: 20 lb.
+    properties: Bulky, damage reduction (3 slashing), noisy
+
+  - name: Loricated mail
+    structure: Heavy
+    cost: 450 gp
+    ac: —
+    strength: 13
+    weight: 20 lb.
+    properties: Bulky, damage reduction (3 piercing), noisy

@@ -1,0 +1,21 @@
+# The Armor Structures table and paragraphs on /dnd/armor/, from the most flexible to the most rigid.
+# Each piece's page repeats the paragraph about its structure.
+#   name, frame, proficiency, dex   the four columns of the table
+#   text                            the paragraph after "Light (Jack)."
+- name: Light
+  frame: Jack
+  proficiency: Light armor
+  dex: Full modifier
+  text: You need proficiency with light armor. A jack is flexible and lets you move freely. Most are made of canvas or leather, often reinforced and hardened in places. When every armor component you wear is light, add your Dexterity modifier to your AC.
+
+- name: Medium
+  frame: Hauberk
+  proficiency: Medium armor
+  dex: Up to +2
+  text: You need proficiency with medium armor. A hauberk is a shirt of armor that is still flexible enough to dodge blows, but it restricts your agility. The most common hauberk is made of interlocking steel or iron rings, woven into mail. While you wear a medium component, the Dexterity bonus to your AC is limited to +2, even if your Dexterity modifier is higher.
+
+- name: Heavy
+  frame: Cuirass
+  proficiency: Heavy armor
+  dex: None; a penalty still applies
+  text: You need proficiency with heavy armor. A formidable armor built around a rigid cuirass that protects your vital organs. It's uncomfortable to wear on its own and needs an underlay to keep it from chafing. While you wear a heavy component, you don't add your Dexterity modifier to your AC, but if your Dexterity score is lower than 10, you subtract its penalty.

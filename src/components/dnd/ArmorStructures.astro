@@ -1,0 +1,42 @@
+---
+/** The Armor Structures table and the paragraph for each structure: <ArmorStructures />. Data: src/content/dnd/armor-structures.yaml */
+import { getArmor, prose } from '../../lib/dnd/armor';
+
+
+const armor = await getArmor();
+---
+
+<p class="ab-table-title">Armor Structures</p>
+<table>
+	<thead>
+		<tr>
+			<th>Structure</th>
+			<th>Frame</th>
+			<th>Proficiency</th>
+			<th>Dexterity Bonus to AC</th>
+		</tr>
+	</thead>
+	<tbody>
+		{
+			armor.structures.map((s) => (
+				<tr>
+					<td>{s.name}</td>
+					<td>{s.frame}</td>
+					<td>{s.proficiency}</td>
+					<td>{s.dex}</td>
+				</tr>
+			))
+		}
+	</tbody>
+</table>
+
+{
+	armor.structures.map((s) => (
+		<p id={s.anchor} class="ab-armor-para">
+			<em>
+				<strong>{s.title}.</strong>
+			</em>{' '}
+			<Fragment set:html={prose(s.text)} />
+		</p>
+	))
+}
