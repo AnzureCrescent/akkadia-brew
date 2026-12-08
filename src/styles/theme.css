@@ -130,10 +130,24 @@
 	}
 }
 
-/* Cyberpunk: near-black, signal red and teal, Chakra Petch headings. */
+/* Cyberpunk fonts. The ones we want are paid: Futura PT (text), Industry Inc Stencil
+   (headings inside a page) and Darumo's Bisect (page titles, the site name on Cyberpunk
+   pages, and the Cyberpunk tile on the landing page). Until they're licensed, free
+   look-alikes stand in: Jost, Saira Stencil One and Rubik Glitch.
+   To switch to a real font, change its line here (and its @fontsource line in astro.config.mjs).
+   These sit on every page because the landing page tile uses --ab-cp-title too. */
+:root {
+	--ab-cp-text: 'Jost Variable', system-ui, sans-serif;
+	--ab-cp-heading: 'Saira Stencil One', sans-serif;
+	--ab-cp-title: 'Rubik Glitch', sans-serif;
+}
+
+/* Cyberpunk: near-black, signal red and teal. Industry Inc is all capitals, so headings are too. */
 :root[data-sys='cyberpunk'] {
-	--ab-display: 'Chakra Petch', sans-serif;
-	--ab-display-weight: 700;
+	--sl-font: var(--ab-cp-text);
+	--ab-display: var(--ab-cp-heading);
+	--ab-display-weight: 400;
+	--ab-title: var(--ab-cp-title);
 
 	--ab-bg: #0c0f13;
 	--ab-panel: #131920;
@@ -214,6 +228,11 @@ h1#_top,
 	font-family: var(--ab-display);
 	font-weight: var(--ab-display-weight);
 	letter-spacing: -0.005em;
+}
+/* A game can give its page titles and the site name a font of their own (Cyberpunk does). */
+h1#_top,
+.site-title {
+	font-family: var(--ab-title, var(--ab-display));
 }
 .sl-markdown-content h3 {
 	font-size: var(--sl-text-h4);
@@ -400,8 +419,8 @@ h1#_top,
 	font-weight: 700;
 }
 .ab-tile--cyberpunk .ab-tile__name {
-	font-family: 'Chakra Petch', sans-serif;
-	font-weight: 700;
+	font-family: var(--ab-cp-title);
+	font-weight: 400;
 }
 .ab-tile--ffrpg .ab-tile__name {
 	font-family: 'Marcellus', Georgia, serif;
@@ -1111,6 +1130,16 @@ h1#_top,
 }
 
 /* Cyberpunk: hazard stripe under the header, split-colour titles, clipped corners. */
+/* Headings are all capitals, like Industry Inc. A new Cyberpunk piece set in --ab-display goes in this list too. */
+:root[data-sys='cyberpunk'] :is(
+	.sl-markdown-content :is(h2, h3, h4),
+	.sl-markdown-content :is(.ab-table-title, .ab-note__title),
+	.ab-card b,
+	.ab-site-footer strong
+) {
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
 :root[data-sys='cyberpunk'] header.header::after {
 	content: '';
 	position: absolute;

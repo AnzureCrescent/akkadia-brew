@@ -35,8 +35,11 @@ export default defineConfig({
 			customCss: [
 				'@fontsource-variable/inter/wght.css',
 				'@fontsource/archivo-black/400.css',
-				'@fontsource/chakra-petch/500.css',
-				'@fontsource/chakra-petch/700.css',
+				// Cyberpunk: free stand-ins for Futura PT, Industry Inc Stencil and Bisect (see theme.css, section 1).
+				'@fontsource-variable/jost/wght.css',
+				'@fontsource-variable/jost/wght-italic.css',
+				'@fontsource/saira-stencil-one/400.css',
+				'@fontsource/rubik-glitch/400.css',
 				'@fontsource-variable/cinzel/wght.css',
 				'@fontsource-variable/crimson-pro/wght.css',
 				'@fontsource-variable/crimson-pro/wght-italic.css',
