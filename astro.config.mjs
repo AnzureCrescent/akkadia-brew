@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { satteri } from '@astrojs/markdown-satteri';
 import { baseLinks } from './src/lib/base-links.mjs';
+import { conditionLinks } from './src/lib/condition-links.mjs';
 
 // On your computer these are empty, so the site runs at http://localhost:4321/.
 // The GitHub Pages workflow (.github/workflows/deploy.yml) fills them in with your
@@ -22,8 +23,9 @@ export default defineConfig({
 	site,
 	base,
 	markdown: {
-		// Lets you write links like /dnd/weapons/properties/#reach in any Markdown file.
-		processor: satteri({ hastPlugins: [baseLinks(base)] }),
+		// Lets you write links like /dnd/weapons/properties/#reach in any Markdown file, and links
+		// condition names in the D&D rules (prone, stunned, the Upper Hand...) to the Conditions page.
+		processor: satteri({ hastPlugins: [conditionLinks(base), baseLinks(base)] }),
 	},
 	integrations: [
 		starlight({
@@ -67,6 +69,8 @@ export default defineConfig({
 							items: [
 								{ label: 'Standard Actions', slug: 'dnd/standard-actions' },
 								{ label: 'Combat Options', slug: 'dnd/combat-options' },
+								{ label: 'Conditions', slug: 'dnd/conditions' },
+								{ label: 'Exhaust and Stress', slug: 'dnd/exhaust-and-stress' },
 							],
 						},
 						{
@@ -159,7 +163,16 @@ export default defineConfig({
 						},
 						{
 							label: 'Upgrades',
-							items: [soon('Echoes of Battle', '/dnd/#upgrades'), soon('Grafts', '/dnd/#upgrades')],
+							items: [
+								{
+									label: 'Echoes of Battle',
+									// The overview, Using Echoes and one page per tier, from src/content/docs/dnd/echoes/,
+									// in the order set by `sidebar: order:` in each page. An echo's own page opens its tier.
+									collapsed: true,
+									items: [{ autogenerate: { directory: 'dnd/echoes' } }],
+								},
+								soon('Grafts', '/dnd/#upgrades'),
+							],
 						},
 					],
 				},

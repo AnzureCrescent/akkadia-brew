@@ -1,0 +1,27 @@
+---
+/**
+ * The conditions of one group on /dnd/conditions/, each under its own heading.
+ *   <ConditionList group="Server" />   or   <ConditionList group="Core" />
+ * Data: src/content/dnd/conditions/*.md
+ */
+import { render } from 'astro:content';
+import { getConditions } from '../../lib/dnd/conditions';
+
+interface Props {
+	group: 'Server' | 'Core';
+}
+const conditions = await Promise.all(
+	(await getConditions())
+		.filter((c) => c.group === Astro.props.group)
+		.map(async (c) => ({ ...c, Content: (await render(c.entry)).Content })),
+);
+---
+
+{
+	conditions.map((c) => (
+		<section class="ab-property ab-condition">
+			<h3 id={c.anchor}>{c.name}</h3>
+			<c.Content />
+		</section>
+	))
+}

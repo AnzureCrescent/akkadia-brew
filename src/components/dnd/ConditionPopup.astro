@@ -1,0 +1,92 @@
+---
+/**
+ * The popup that shows a condition's rules when its name is tapped: any link to
+ * /dnd/conditions/#<condition> on another page. On the Conditions page itself, links just jump.
+ * Lives in the footer override, so every page has it. It loads /dnd/conditions.json on the first tap.
+ */
+import { withBase } from '../../lib/url';
+---
+
+<div
+	id="ab-cond-pop"
+	class="ab-cond-pop"
+	popover="auto"
+	role="dialog"
+	aria-labelledby="ab-cond-pop-title"
+	data-src={withBase('dnd/conditions.json')}
+	data-page={withBase('dnd/conditions/')}
+>
+	<div class="ab-cond-pop__head">
+		<p class="ab-cond-pop__title" id="ab-cond-pop-title"></p>
+		<button type="button" class="ab-cond-pop__close" aria-label="Close" popovertarget="ab-cond-pop" popovertargetaction="hide">
+			×
+		</button>
+	</div>
+	<p class="ab-cond-pop__tag"></p>
+	<div class="ab-cond-pop__body"></div>
+	<a class="ab-cond-pop__more" href={withBase('dnd/conditions/')}>All conditions →</a>
+</div>
+
+<script>
+	const pop = document.getElementById('ab-cond-pop');
+	if (pop && 'showPopover' in pop) {
+		type Entry = { name: string; group: string; html: string };
+		let data: Promise<Record<string, Entry> | null> | undefined;
+		const load = () =>
+			(data ??= fetch(pop.dataset.src!)
+				.then((r) => (r.ok ? r.json() : null))
+				.catch(() => null));
+		const page = new URL(pop.dataset.page!, location.href).pathname;
+		const title = pop.querySelector<HTMLElement>('.ab-cond-pop__title')!;
+		const tag = pop.querySelector<HTMLElement>('.ab-cond-pop__tag')!;
+		const body = pop.querySelector<HTMLElement>('.ab-cond-pop__body')!;
+		const more = pop.querySelector<HTMLAnchorElement>('.ab-cond-pop__more')!;
+		let opener: HTMLElement | null = null;
+
+		document.addEventListener('click', async (e) => {
+			if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+			const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
+			if (!a || pop.contains(a)) return;
+			const url = new URL(a.href, location.href);
+			if (url.origin !== location.origin || url.pathname !== page || !url.hash || location.pathname === page) return;
+			e.preventDefault();
+			const c = (await load())?.[decodeURIComponent(url.hash.slice(1))];
+			if (!c) {
+				location.href = a.href;
+				return;
+			}
+			title.textContent = c.name;
+			tag.textContent = c.group === 'Server' ? 'Server rule' : 'Core rules';
+			body.innerHTML = c.html;
+			more.href = url.href;
+			more.textContent = `${c.name} on the Conditions page →`;
+			opener = a;
+			pop.showPopover();
+			// Beside the link on wide screens; phones get a sheet at the bottom (CSS).
+			if (matchMedia('(min-width: 40rem)').matches) {
+				const r = a.getBoundingClientRect();
+				const w = pop.offsetWidth;
+				const h = pop.offsetHeight;
+				const left = Math.min(Math.max(8, r.left), innerWidth - w - 8);
+				const below = r.bottom + 8 + h <= innerHeight;
+				pop.style.left = `${left}px`;
+				pop.style.top = `${below ? r.bottom + 8 : Math.max(8, r.top - h - 8)}px`;
+			} else {
+				pop.style.left = '';
+				pop.style.top = '';
+			}
+			pop.querySelector<HTMLElement>('.ab-cond-pop__close')!.focus({ preventScroll: true });
+		});
+		pop.addEventListener('toggle', (e) => {
+			if ((e as ToggleEvent).newState === 'closed') opener?.focus({ preventScroll: true });
+		});
+		// A popup beside a link would drift away from it on scroll, so close it.
+		addEventListener(
+			'scroll',
+			() => {
+				if (pop.matches(':popover-open') && matchMedia('(min-width: 40rem)').matches) pop.hidePopover();
+			},
+			{ passive: true },
+		);
+	}
+</script>

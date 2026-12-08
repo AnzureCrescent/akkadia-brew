@@ -1,0 +1,275 @@
+# Tier 3 Echoes of Battle: one entry per echo, A to Z. Each gets its own page at
+# /dnd/echoes/tier-3/<name>/ and a row on the Tier 3 page.
+#
+#   name:        as in the brew
+#   applicable:  the brew's "Applicable to" line, shown on the echo's page
+#   fits:        the same line for the finder: which weapons can hold it. One entry per part:
+#                  melee                        any melee weapon
+#                  shield                       a shield
+#                  group <id>                   a weapon group: axes, blades, bludgeoning, flexible,
+#                                               other-melee, polearms, unarmed, bows, crossbows...
+#                  property <name>              any weapon with the property (colossal, thrown...)
+#                  weapon <name>                one weapon, by its exact name (weapon Sickle)
+#                  named <word>                 every weapon with the word in its name (named flail)
+#                  table <heading>              one table of a group (table Simple Bows)
+#                  damage <type>                weapons that can deal that damage type
+#                Add "with <property>" or "without <property>" after any of them, and "melee only"
+#                at the end, e.g. "group blades without two-handed", "property heavy melee only".
+#   except:      parts that can't hold it, written the same way (optional)
+#   uses:        Action, Bonus action, Reaction, With an attack, Free, or Not stated
+#   duration:    as in the brew's Duration line; leave it out if it has none
+#   unlimited:   true if it doesn't spend a use (Kick)
+#   summary:     one line for the tables and the finder, in our own words
+#   text:        the rules, as in the brew. Each d6 grows with "Your level" (see Damage Scaling).
+
+tier: 3
+echoes:
+  - name: Blood Tax
+    applicable: Blades and Polearms
+    fits: [group blades, group polearms]
+    uses: Bonus action
+    summary: "Bonus action before attacking: hits deal 1d6 extra piercing and heal you half of it; two hits on one creature earn another attack."
+    text: |
+      Before attacking on your turn, you can use your bonus action to twist this weapon, building power. Each attack you hit on the same turn with the weapon deals an extra 1d6 damage, and its damage type becomes piercing. You regain hit points equal to half of the extra damage dealt.
+
+      If you hit two of these attacks against the same creature, you may make an additional attack with the weapon against that creature.
+
+  - name: Carian Grandeur
+    applicable: Blades, sickle
+    fits: [group blades, weapon Sickle]
+    uses: Action
+    summary: Charge a magic greatsword over several turns, then hit everything in a line for 2d6 to 6d6 extra force.
+    text: |
+      As an action, you transform your weapon into a magical greatsword, charging its power. On your next turn, make a melee attack against every target in a 20-foot-long, 5-foot-wide line. The attack deals an additional 2d6 force damage on a hit.
+
+      For each subsequent turn you spend charging, the line increases by 10 feet and the damage increases by 2d6, up to a maximum of a 40-foot line and 6d6 extra force damage.
+
+  - name: Carian Retaliation
+    applicable: Shield
+    fits: [shield]
+    uses: Reaction
+    summary: "Reaction to a spell attack: reduce its damage by 1d10 + proficiency bonus and fire three glintblades for 1d6 + Intelligence each."
+    text: |
+      As a reaction to being hit with a ranged or melee spell attack, you can swing the shield to dispel the spell.
+
+      You reduce the damage of the attack by 1d10 + your proficiency bonus, and can retaliate with summoned glintblades by making three ranged spell attacks using your Intelligence modifier against any creature within 30 feet of you. The glintblades deal 1d6 + your Intelligence modifier force damage on a hit.
+
+  - name: Chilling Mist
+    applicable: Any melee weapon except flexible weapons, unarmed gear
+    fits: [melee]
+    except: [group flexible, group unarmed]
+    uses: Action
+    duration: 1 minute
+    summary: Attack for 2d6 extra cold and leave a frostbite mist; for a minute your hits add 1d4 cold.
+    text: |
+      As an action, coat this weapon in frost, and release it with a slash, making an attack with the weapon. The attack deals an additional 2d6 cold damage.
+
+      The attack releases a cloud of chilling mist in a 5-foot radius around the target creature. Any creature that starts its turn in the mist apart from you suffers the Frostbite condition until the end of its next turn.
+
+      The cloud of mist lasts for one minute. During this minute, attacks made with the weapon deal 1d4 additional cold damage.
+
+  - name: Flaming Strike
+    applicable: Any melee weapon except colossal weapons or flexible weapons
+    fits: [melee]
+    except: [property colossal, group flexible]
+    uses: Action
+    duration: 1 minute
+    summary: A 15-foot cone of flames for 1d6 fire, then a flaming attack; for a minute your hits add 1d4 fire.
+    text: |
+      Using your action, you emit a burst of flames from your hand in a wide arc. All creatures in a 15-foot cone in front of you take 1d6 fire damage. You can then make an attack with this weapon, carrying the flames with it.
+
+      This attack and all attacks you make with the weapon for the next minute deal an additional 1d4 fire damage.
+
+  - name: Glintblade Phalanx
+    applicable: Blades, polearms, sickle
+    fits: [group blades, group polearms, weapon Sickle]
+    uses: Action
+    duration: 1 minute
+    summary: Four glintblades hover for a minute, striking hostile creatures that end their turn within 15 feet for 1d6 + Intelligence force.
+    text: |
+      As an action, you form an arc of four magic glintblades overhead. Whenever a hostile creature ends its turn within 15 feet of you, it is struck by a glintblade. Make a ranged spell attack against the creature using your Intelligence modifier. On a hit, the target takes 1d6 + your Intelligence modifier force damage.
+
+      The glintblades last for one minute or until all four of them are used.
+
+  - name: Hoarfrost Stomp
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Action
+    summary: "A 20-foot cone of frost: 2d6 cold damage and frostbite on a failed Constitution save."
+    text: |
+      As an action, you stomp hard upon the ground, spreading a 20-foot cone of freezing mist and ice along the ground.
+
+      Every creature in the cone must make a Constitution saving throw with a DC equal to 8 + your Ability modifier (of your choosing) + your proficiency bonus. Upon failure, the creature takes 2d6 cold damage and is frostbitten until the end of its next turn.
+
+  - name: Ice Spear
+    applicable: Polearms, double-sided weapons
+    fits: [group polearms, property double-sided]
+    uses: Action
+    summary: An ice spear thrown up to 60 feet for 2d6 + Strength cold, and frostbite on a hit.
+    text: |
+      As an action, you spin this weapon, channeling cold magic and releasing it as a spear of ice. Make a ranged weapon attack using your Strength modifier with a range of 60 feet. The attack deals 2d6 + your Strength modifier cold damage.
+
+      If the attack hits, the creature is frostbitten until the end of its next turn.
+
+  - name: Lifesteal Fist
+    applicable: Unarmed Gear
+    fits: [group unarmed]
+    uses: Free
+    summary: When you grapple a creature, drain 2d6 necrotic damage and regain that many hit points.
+    text: |
+      If you successfully grapple an enemy, you can choose to drain their vital energies, dealing 2d6 necrotic damage. You regain hit points equal to the damage dealt.
+
+  - name: Lightning Ram
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Action
+    duration: 1 minute
+    summary: "Roll for up to a minute: 20 feet more speed, no opportunity attacks, and 1d6 lightning to whatever you pass."
+    text: |
+      As an action, you let out the bleat of a tumbling ram, and begin rolling until the start of your next turn. While you are rolling, your speed increases by 20 feet and moving does not provoke opportunity attacks.
+
+      When you move within 5 feet of a creature or object that isn't being worn or carried, it takes 1d6 lightning damage from your lightning-clad, rolling body.
+
+      At the start of subsequent turns, you can continue rolling using your action. You can do this for one minute.
+
+  - name: Lightning Slash
+    applicable: Blades, Axes, Bludgeoning Weapons, Flails
+    fits: [group blades, group axes, group bludgeoning, named flail]
+    uses: Action
+    duration: 1 minute
+    summary: Attack for 2d6 extra lightning damage; for a minute your hits add 1d4 lightning.
+    text: |
+      As an action, you can call down lightning into this weapon and swing it down, making an attack with the weapon against a creature within reach. If the attack hits, the creature takes 2d6 lightning damage.
+
+      For one minute, attacks made with the weapon deal 1d4 additional lightning damage.
+
+  - name: Lion's Claw
+    applicable: Axes, Blades, Bludgeoning weapons, Colossal weapons, Flails, Warpick
+    fits: [group axes, group blades, group bludgeoning, property colossal, named flail, named warpick]
+    uses: With an attack
+    summary: In the Attack action, somersault 15 feet without provoking and attack for 2d6 extra damage.
+    text: |
+      You can use the Attack action to somersault up to 15 feet through the air towards a creature without provoking opportunity attacks, making an attack against it with the weapon upon your landing.
+
+      This attack deals an additional 2d6 damage. If you're able to make multiple attacks with the Attack action, this attack replaces one of them.
+
+  - name: Overbearing Slam
+    applicable: Colossal weapon, two-handed blades, polearms with the superheavy property
+    fits: [property colossal, group blades with two-handed, group polearms with superheavy]
+    uses: Action
+    summary: An attack that knocks the target prone on a failed Strength save, or on a hit if it's Large or smaller.
+    text: |
+      As an action, you channel the crushing force of a mountain's collapse into a single strike. Make a melee weapon attack against a creature. The creature must succeed on a Strength saving throw (DC = 8 + your Strength modifier + your proficiency bonus) or be knocked prone. If the creature's size is Large or smaller, the attack knocks it prone on a hit.
+
+  - name: Phoenixdash Slash
+    applicable: Weapons with the slashing property
+    fits: [damage slashing melee only]
+    uses: Action
+    summary: Dash 60 feet on fiery wings and strike for 2d6 + modifier fire, burning and pushing creatures along your path.
+    text: |
+      You channel primordial flame magic to create fiery wings that propel you in a blazing strike. As an action, you move up to 60 feet in a straight line. Any opportunity attacks against you in this movement are made with disadvantage. Upon reaching your destination, make a single melee weapon attack.
+
+      - On a hit, the attack deals additional fire damage equal to 2d6 + your Strength or Dexterity modifier.
+      - Any creature within 5 feet of your path must make a Dexterity saving throw (DC = 8 + your proficiency bonus + your Strength or Dexterity modifier). On a failed save, the creature takes 1d6 fire damage and is pushed 5 feet away from your path.
+      - If you are missed by an attack of opportunity while moving this way, the attacker takes fire damage equal to 1d6.
+
+      This movement does not let you move around enemies or obstacles.
+
+  - name: Poison Moth Flight
+    applicable: Blades, sickle
+    fits: [group blades, weapon Sickle]
+    uses: Action
+    summary: Attack that poisons the target for 1d6; if it's already poisoned, the poison bursts for 3d6 more.
+    text: |
+      As an action, you make an attack with this weapon, infusing it with poison. If the attack hits, the target is inflicted with the poisoned condition until the end of its next turn, and takes 1d6 poison damage.
+
+      If the target creature already has the poisoned condition when the attack hits, the condition ends and it takes an additional 3d6 poison damage.
+
+  - name: Poisonous Mist
+    applicable: Any melee weapon except flexible weapons, unarmed gear
+    fits: [melee]
+    except: [group flexible, group unarmed]
+    uses: Action
+    duration: 1 minute  # added on the site; the brew has no Duration line
+    summary: Attack for 2d6 extra poison and leave a toxic mist; for a minute your hits add 1d4 poison.
+    text: |
+      As an action, bathe this weapon in poison, and release it with a slash, making an attack with the weapon. The attack deals an additional 2d6 poison damage.
+
+      The attack releases a cloud of toxic mist in a 5-foot radius around the target creature. Any creature apart from you that starts its turn in the mist is poisoned until the end of its next turn.
+
+      The cloud of toxic mist lasts for one minute. During this minute, attacks made with the weapon deal 1d4 additional poison damage.
+
+  - name: Rising Magma Strike
+    applicable: Blades, Polearms, Axes
+    fits: [group blades, group polearms, group axes]
+    uses: Action
+    duration: 1 minute  # added on the site; the brew has no Duration line
+    summary: "Magma erupts in a 10-foot circle up to 60 feet away: 2d6 + proficiency bonus fire and slowed, then burning ground for a minute."
+    text: |
+      As an action, you perform a focused strike that channels the magma from the earth into a powerful eruption. Choose a point on the ground within 60 feet. Magma erupts in a 10-foot-radius circle centered on that point.
+
+      Each creature in the area must make a Dexterity saving throw (DC = 8 + your Ability modifier + your proficiency bonus). On a failed save, a creature takes fire damage equal to 2d6 + your proficiency bonus and is scorched, reducing its movement speed by 10 feet until the end of its next turn. On a successful save, a creature takes half as much damage and does not have its movement reduced.
+
+      For the next minute, the ground in the affected area becomes difficult terrain, and any creature that starts its turn there takes 1d6 fire damage.
+
+  - name: Sacred Blade
+    applicable: Any melee weapon except flexible weapons, unarmed gear
+    fits: [melee]
+    except: [group flexible, group unarmed]
+    uses: Action
+    duration: 1 minute
+    summary: Fire a golden blade at a creature up to 60 feet away for 1d6 extra radiant; for a minute your hits add 1d4 radiant.
+    text: |
+      As an action, you make an attack with this weapon against a creature within 60 feet of you by firing a golden blade projectile. The attack deals an additional 1d6 radiant damage.
+
+      For one minute, attacks you make with this weapon deal an additional 1d4 radiant damage.
+
+  - name: Sacred Order
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Action
+    duration: 1 minute
+    summary: For a minute, hits add 1d4 radiant (2d4 against undead), and undead slain this way stay dead.
+    text: |
+      As an action, perform a salute and grant this weapon holy essence. For one minute, your attacks with the weapon deal an additional 1d4 radiant damage. Against undead this damage is increased to 2d4.
+
+      If you slay undead with this damage, they cannot return to life by any means short of the *wish* spell.
+
+  - name: Seppuku
+    applicable: Blades, Polearms, double-sided weapons
+    fits: [group blades, group polearms, property double-sided]
+    uses: Action
+    duration: 1 minute
+    summary: Take 2d6 + your level in piercing; for a minute hits deal 1d6 extra, and a critical hit adds 10d4 piercing.
+    text: |
+      Using your action, you thrust this weapon into your stomach to stain it with blood. You take 2d6 + your character level piercing damage.
+
+      For one minute, your attacks with the weapon deal an additional 1d6 damage. If you score a critical hit with one of these attacks, the target takes an additional 10d4 piercing damage.
+
+  - name: Troll's Roar
+    applicable: Colossal weapons, greataxe, greatsword, maul
+    fits: [property colossal, weapon Greataxe, weapon Greatsword, weapon Maul]
+    uses: Action  # site fix: the brew doesn't say
+    summary: A 10-foot roar knocks Large or smaller creatures prone, then an attack that deals 4d6 extra on a hit.
+    text: |  # site fix: the brew reads "You let out an intense roar"
+      As an action, you let out an intense roar, generating a powerful shockwave in a 10-foot radius around you. Each creature in the area other than you that is Large or smaller must succeed on a Strength saving throw with a DC equal to 8 + your Strength modifier + your proficiency bonus or be knocked prone.
+
+      You can then make an attack with this weapon. If the attack hits, it deals an additional 4d6 damage.
+
+  - name: Vow of the Indomitable
+    applicable: Shield
+    fits: [shield]
+    uses: Reaction
+    summary: "Reaction: take no damage from a hit smaller than your hit point maximum, then you're incapacitated until your next turn ends."
+    text: |
+      When you take an amount of damage from a creature that is less than your maximum hit points, you can use your reaction to reduce the damage to zero. You are then incapacitated until the end of your next turn.
+
+  - name: Waves of Darkness
+    applicable: Colossal Weapons, two-handed axes, two-handed polearms, two-handed bludgeoning weapons
+    fits: [property colossal, group axes with two-handed, group polearms with two-handed, group bludgeoning with two-handed]
+    uses: Action
+    summary: 3d6 force damage to every creature within 10 feet, no save, then an attack.
+    text: |
+      As an action, you plunge this weapon into the ground, releasing three waves of darkness around you. All other creatures within 10 feet of you take 3d6 force damage as all three waves unavoidably hit them.
+
+      You can then make an attack with the weapon.

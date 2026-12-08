@@ -223,6 +223,18 @@ spells:
     attack_save: WIS save
     damage_effect: Distracted
     summary: A sparkling coin that draws the attention of creatures around you.
+  - name: Glintstone Pebble
+    school: Evocation
+    tradition: glintstone
+    source: ER:S
+    casting_time: 1 action
+    range: 90 feet
+    components: S, M
+    duration: Instantaneous
+    classes: [Artificer, Sorcerer, Wizard]
+    attack_save: Ranged spell attack
+    damage_effect: 2d4 force
+    summary: A bolt of glintstone at a creature or object; more bolts at 5th, 11th and 17th level, each with its own attack.
   - name: Glitterbeam
     source: LL
   - name: Gravity Whip

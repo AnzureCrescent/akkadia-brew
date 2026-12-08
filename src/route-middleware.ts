@@ -1,6 +1,7 @@
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
 import { getArmor } from './lib/dnd/armor';
 import { getCombatOptions } from './lib/dnd/combat';
+import { getConditions } from './lib/dnd/conditions';
 import { getDnd } from './lib/dnd/data';
 import { getFeats } from './lib/dnd/feats';
 import { getItems } from './lib/dnd/items';
@@ -22,8 +23,9 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  * 1. Shows only the sidebar of the game the page belongs to.
  * 2. Turns each weapon group link (Axes, Blades...) into a folder listing its weapons.
  * 3. Adds the weapon tables, bombs, properties, combat options, feats, armor tables, armor
- *    properties and mundane items to "On this page".
- * 4. On a spell card, marks its level page in the sidebar. On an armor piece's page, marks Armor tables.
+ *    properties, mundane items and conditions to "On this page".
+ * 4. On a spell card, marks its level page in the sidebar. On an echo's page, marks its tier page.
+ *    On an armor piece's page, marks Armor tables.
  * The Previous/Next links at the bottom of pages are turned off in astro.config.mjs (pagination: false).
  */
 export const onRequest = defineRouteMiddleware(async (context) => {
@@ -83,6 +85,15 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 			}
 		}
 
+		// On an echo's page (/dnd/echoes/<tier>/<echo>/), mark its tier page so the Echoes group opens there.
+		const echoesRoot = normalizePath(withBase('dnd/echoes/'));
+		if (here.startsWith(echoesRoot) && here.slice(echoesRoot.length).split('/').filter(Boolean).length === 2) {
+			for (const l of links(route.sidebar)) {
+				const href = normalizePath(l.href);
+				if (href.startsWith(echoesRoot) && href !== echoesRoot && here.startsWith(href)) l.isCurrent = true;
+			}
+		}
+
 		// On an armor piece's page (/dnd/armor/<slot>/<piece>/), mark Armor tables so the Armor group opens there.
 		const armorRoot = normalizePath(withBase('dnd/armor/'));
 		if (here.startsWith(armorRoot) && here.slice(armorRoot.length).split('/').filter(Boolean).length === 2) {
@@ -139,6 +150,15 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 				}
 				if (item.slug === 'whetblades') {
 					for (const w of whetblades) item.children.push({ depth: 3, slug: w.anchor, text: w.name, children: [] });
+				}
+			}
+		}
+		if (toc && rel === 'dnd/conditions') {
+			const conditions = await getConditions();
+			for (const item of toc.items) {
+				const group = item.slug === 'server-conditions' ? 'Server' : item.slug === 'core-conditions' ? 'Core' : undefined;
+				for (const c of conditions.filter((c) => c.group === group)) {
+					item.children.push({ depth: 3, slug: c.anchor, text: c.name, children: [] });
 				}
 			}
 		}

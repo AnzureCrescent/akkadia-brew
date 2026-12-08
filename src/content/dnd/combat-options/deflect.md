@@ -7,7 +7,7 @@ summary: "With the Upper Hand, cut a melee attack’s damage by your weapon’s 
 unlocked_by: [Parry, Riposte]
 ---
 
-When a creature you can see makes a melee attack against you and you have [the Upper Hand](/dnd/combat-options/#the-upper-hand) against it, you can use your reaction to try to deflect the attack, as long as its damage hasn't been rolled yet. Attacks with [Flexible weapons](/dnd/weapons/flexible/), such as flails, can't be deflected.
+When a creature you can see makes a melee attack against you and you have [the Upper Hand](/dnd/conditions/#the-upper-hand) against it, you can use your reaction to try to deflect the attack, as long as its damage hasn't been rolled yet. Attacks with [Flexible weapons](/dnd/weapons/flexible/), such as flails, can't be deflected.
 
 If you're proficient with the weapon you're wielding, roll its damage dice without any modifiers and reduce the attack's damage by the result.
 

@@ -6,6 +6,24 @@
 
 - date: 2026-12-08
   system: dnd
+  title: Conditions
+  link: /dnd/conditions/
+  note: Every condition in one place, the server's own and the core ones. Tap a condition's name anywhere on the site to read it without leaving the page.
+
+- date: 2026-12-08
+  system: dnd
+  title: Echoes of Battle
+  link: /dnd/echoes/
+  note: 110 echoes in four tiers, each with its own page. Choose your weapon to see what it can hold, and your level to see each echo's dice, your uses and the stress it costs.
+
+- date: 2026-12-08
+  system: dnd
+  title: Exhaust and Stress
+  link: /dnd/exhaust-and-stress/
+  note: The server's rules for wear on body and mind, now in English on their own page under House Rules.
+
+- date: 2026-12-08
+  system: dnd
   title: Mundane Items
   link: /dnd/mundane-items/
   note: Alchemical concoctions, tools, trickware and whetblades, with a price list up top. A table lines up every whetblade affinity by the ability it adds, and the page now says how affinities are applied.

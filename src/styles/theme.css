@@ -1865,3 +1865,261 @@ h1#_top,
 	background: color-mix(in srgb, var(--ab-gold) 16%, transparent);
 	box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--ab-gold) 16%, transparent);
 }
+
+/* 12. Echoes of Battle ------------------------------------------------------ */
+
+/* The finder and the tier tables have four wide columns, so they get the wide page. */
+:root:has(:is(.ab-efinder, .ab-etier)) {
+	--sl-content-width: 68rem;
+}
+@media (min-width: 40.01rem) {
+	.sl-markdown-content :is(.ab-efinder, .ab-etier) td:first-child {
+		min-width: 12rem;
+	}
+	.sl-markdown-content .ab-etier td:nth-child(3) {
+		min-width: 12rem;
+		color: var(--ab-muted);
+	}
+	.sl-markdown-content :is(.ab-efinder, .ab-etier) td:nth-child(2):not(.ab-c),
+	.sl-markdown-content .ab-efinder td:nth-child(3) {
+		white-space: nowrap;
+	}
+}
+
+/* "Your level": the select, then a line saying what it changes. */
+.sl-markdown-content .ab-level {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	margin-block: 1rem 0.75rem;
+	padding: 0.6rem 0.9rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-radius: 10px;
+}
+.sl-markdown-content .ab-level > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-level__info {
+	color: var(--ab-muted);
+	font-size: 0.95rem;
+	line-height: 1.4;
+}
+
+/* A d6 that "Your level" has grown: gold underline, and the hover title says by how much. */
+.ab-d6.is-up {
+	padding-inline: 0.15em;
+	border-radius: 4px;
+	background: color-mix(in srgb, var(--ab-gold) 18%, transparent);
+	box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--ab-gold) 70%, transparent);
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: help;
+}
+
+/* "+1 stress" next to an echo above your tier. */
+.ab-stress {
+	margin-inline-start: 0.4rem;
+	background: transparent;
+	border: 1px solid var(--ab-acc);
+	color: var(--ab-acc);
+}
+.ab-stress[hidden],
+.ab-echo__stress[hidden],
+.ab-efinder__form[hidden] {
+	display: none;
+}
+.ab-table td small.ab-efinder__form {
+	font-style: italic;
+}
+.sl-markdown-content p.ab-echo__stress {
+	margin-block: 0 0.75rem;
+}
+
+/* An echo's page. */
+.sl-markdown-content .ab-echo__for {
+	margin-top: 1rem;
+}
+.sl-markdown-content .ab-echo__for b {
+	color: var(--ab-ink);
+}
+.sl-markdown-content .ab-echo__fits {
+	margin-top: 0.35rem;
+	font-size: 0.95rem;
+}
+.ab-echo__fits summary {
+	width: fit-content;
+	color: var(--ab-link);
+	font-weight: 600;
+	cursor: pointer;
+}
+.sl-markdown-content .ab-echo__fits dl {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.35rem 1rem;
+	margin-top: 0.6rem;
+	padding: 0.6rem 0.9rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-radius: 10px;
+}
+.sl-markdown-content .ab-echo__fits :is(dt, dd) {
+	margin: 0;
+}
+.sl-markdown-content .ab-echo__fits dt a {
+	color: var(--ab-ink);
+	font-weight: 600;
+	text-decoration: none;
+}
+.sl-markdown-content .ab-echo__fits dd a {
+	text-decoration: none;
+}
+.sl-markdown-content .ab-echo__fits dd a:hover {
+	text-decoration: underline;
+}
+.ab-echo__form {
+	color: var(--ab-muted);
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-echo__fits dl {
+		grid-template-columns: 1fr;
+	}
+	.sl-markdown-content .ab-echo__fits dd {
+		margin-bottom: 0.4rem;
+	}
+}
+.sl-markdown-content .ab-echo__text {
+	margin-top: 1.5rem;
+	font-size: 1.0625rem;
+}
+.sl-markdown-content .ab-echo__using {
+	margin-top: 1.75rem;
+}
+.sl-markdown-content .ab-echo__using-title {
+	color: var(--ab-acc);
+	font-family: var(--ab-display);
+	font-size: 0.95rem;
+	letter-spacing: 0.02em;
+}
+.sl-markdown-content .ab-echo__using ul {
+	margin-top: 0.35rem;
+	padding-inline-start: 1.1rem;
+}
+.sl-markdown-content .ab-echo__using li + li {
+	margin-top: 0.3rem;
+}
+/* The four tier cards on the overview sit in one row when there's room. */
+.sl-markdown-content .ab-echo-cards {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+}
+
+/* 13. Conditions ------------------------------------------------------------ */
+
+/* A condition name that opens its rules (src/lib/condition-links.mjs): a dotted underline says "tap to read". */
+a.ab-cond {
+	text-decoration-style: dotted;
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 0.2em;
+}
+
+/* The popup (ConditionPopup.astro): beside the link on wide screens, a sheet at the bottom on phones. */
+.ab-cond-pop {
+	position: fixed;
+	inset: auto;
+	margin: 0;
+	width: min(26rem, calc(100vw - 16px));
+	max-height: min(70vh, 32rem);
+	overflow: auto;
+	padding: 0.85rem 1rem 1rem;
+	background: var(--ab-panel);
+	color: var(--ab-ink);
+	border: 1px solid var(--ab-line);
+	border-radius: 12px;
+	box-shadow: 0 14px 36px rgb(0 0 0 / 0.28);
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+.ab-cond-pop::backdrop {
+	background: transparent;
+}
+.ab-cond-pop__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+.ab-cond-pop__title {
+	margin: 0;
+	color: var(--ab-acc);
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight, 600);
+	font-size: 1.2rem;
+}
+.ab-cond-pop__close {
+	padding: 0.05rem 0.45rem;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--ab-muted);
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+}
+.ab-cond-pop__close:hover,
+.ab-cond-pop__close:focus-visible {
+	background: var(--ab-row, var(--ab-bg));
+	color: var(--ab-ink);
+}
+.ab-cond-pop__tag {
+	margin: 0.1rem 0 0.55rem;
+	color: var(--ab-gold, var(--ab-muted));
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.ab-cond-pop__body :is(p, ul) {
+	margin: 0 0 0.5rem;
+}
+.ab-cond-pop__body ul {
+	padding-inline-start: 1.1rem;
+}
+.ab-cond-pop__body li + li {
+	margin-top: 0.3rem;
+}
+.ab-cond-pop__body a {
+	color: var(--ab-link);
+}
+.ab-cond-pop__more {
+	display: inline-block;
+	margin-top: 0.4rem;
+	color: var(--ab-link);
+	font-weight: 600;
+	text-decoration: none;
+}
+.ab-cond-pop__more:hover {
+	text-decoration: underline;
+}
+@media (max-width: 40rem) {
+	.ab-cond-pop {
+		inset: auto 8px 8px 8px;
+		width: auto;
+	}
+}
+
+/* The Conditions page: each condition is a property-style entry; the SRD credit sits small at the end. */
+.sl-markdown-content .ab-condition :is(ul, p) {
+	margin-top: 0.4rem;
+}
+.sl-markdown-content .ab-condition:has(h3:target) {
+	box-shadow: inset 3px 0 0 var(--ab-gold, var(--ab-acc));
+	padding-inline-start: 0.75rem;
+}
+.sl-markdown-content p.ab-srd {
+	margin-top: 2.5rem;
+	color: var(--ab-muted);
+	font-size: 0.85rem;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}

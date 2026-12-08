@@ -104,6 +104,11 @@ const pageFields = z.object({
 	 * the files in the folder of the same name in src/content/dnd/spells/. level: 0 is cantrips.
 	 */
 	spells: z.strictObject({ level: z.number().int().min(0).max(9) }).optional(),
+	/**
+	 * Marks an Echoes of Battle tier page (dnd/echoes/tier-1.mdx...). Its echoes are
+	 * src/content/dnd/echoes/<this page's file name>.yaml.
+	 */
+	echoes: z.strictObject({ tier: z.number().int().min(1).max(4) }).optional(),
 });
 
 /** The schools of magic a spell can belong to. */
@@ -123,8 +128,8 @@ const spellFields = z.strictObject({
 	name: text,
 	/** Abjuration, Conjuration... Leave it out until it's known. */
 	school: z.enum(SCHOOLS).optional(),
-	/** A restricted tradition: chronomancy, graviturgy, hemomancy or Renaissance. */
-	tradition: z.enum(['chronomancy', 'graviturgy', 'hemomancy', 'Renaissance']).optional(),
+	/** A restricted tradition: chronomancy, glintstone, graviturgy, hemomancy or Renaissance. */
+	tradition: z.enum(['chronomancy', 'glintstone', 'graviturgy', 'hemomancy', 'Renaissance']).optional(),
 	/**
 	 * Hemomancy spells only: "blood price" if its text asks you to spend hit points, "tagged" if it
 	 * doesn't (the server added the tag). Leave it out until it's checked against the book.
@@ -389,6 +394,51 @@ export const collections = {
 			kind: text,
 			cost: cell.optional(),
 			affinities: z.array(z.strictObject({ name: text, text: text })).min(1),
+		}),
+	}),
+
+	/**
+	 * src/content/dnd/echoes/tier-<n>.yaml: the Echoes of Battle of one tier (see the header of each
+	 * file). Every echo gets its own page at /dnd/echoes/tier-<n>/<name>/.
+	 */
+	dndEchoes: defineCollection({
+		loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/dnd/echoes' }),
+		schema: z.strictObject({
+			tier: z.number().int().min(1).max(4),
+			echoes: z
+				.array(
+					z.strictObject({
+						name: text,
+						/** The brew's "Applicable to" line. */
+						applicable: text,
+						/** Which weapons can hold it, for the finder (see the file's header). */
+						fits: z.array(text).min(1),
+						except: z.array(text).optional(),
+						uses: z.enum(['Action', 'Bonus action', 'Reaction', 'With an attack', 'Free', 'Not stated']),
+						duration: text.optional(),
+						unlimited: z.boolean().optional(),
+						/** One line for the tables and the finder, in our own words. *Italics* work. */
+						summary: text,
+						/** The rules, as in the brew. Paragraphs, "- " lists, *italics* and **bold** work. */
+						text: text,
+					}),
+				)
+				.min(1),
+		}),
+	}),
+
+	/**
+	 * src/content/dnd/conditions/<name>.md: one condition each, shown on /dnd/conditions/ and in the
+	 * popup that opens when a condition's name is tapped anywhere on the site.
+	 *   group: Server (the server's own) or Core (the core rules, from the SRD 5.1)
+	 *   order: where a Server condition goes on the page (Core ones are A to Z)
+	 */
+	dndConditions: defineCollection({
+		loader: glob({ pattern: '*.md', base: './src/content/dnd/conditions' }),
+		schema: z.strictObject({
+			name: text,
+			group: z.enum(['Server', 'Core']),
+			order: z.number().optional(),
 		}),
 	}),
 

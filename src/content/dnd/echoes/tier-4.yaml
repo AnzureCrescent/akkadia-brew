@@ -1,0 +1,97 @@
+# Tier 4 Echoes of Battle: one entry per echo, A to Z. Each gets its own page at
+# /dnd/echoes/tier-4/<name>/ and a row on the Tier 4 page.
+#
+#   name:        as in the brew
+#   applicable:  the brew's "Applicable to" line, shown on the echo's page
+#   fits:        the same line for the finder: which weapons can hold it. One entry per part:
+#                  melee                        any melee weapon
+#                  shield                       a shield
+#                  group <id>                   a weapon group: axes, blades, bludgeoning, flexible,
+#                                               other-melee, polearms, unarmed, bows, crossbows...
+#                  property <name>              any weapon with the property (colossal, thrown...)
+#                  weapon <name>                one weapon, by its exact name (weapon Sickle)
+#                  named <word>                 every weapon with the word in its name (named flail)
+#                  table <heading>              one table of a group (table Simple Bows)
+#                  damage <type>                weapons that can deal that damage type
+#                Add "with <property>" or "without <property>" after any of them, and "melee only"
+#                at the end, e.g. "group blades without two-handed", "property heavy melee only".
+#   except:      parts that can't hold it, written the same way (optional)
+#   uses:        Action, Bonus action, Reaction, With an attack, Free, or Not stated
+#   duration:    as in the brew's Duration line; leave it out if it has none
+#   unlimited:   true if it doesn't spend a use (Kick)
+#   summary:     one line for the tables and the finder, in our own words
+#   text:        the rules, as in the brew. Each d6 grows with "Your level" (see Damage Scaling).
+
+tier: 4
+echoes:
+  - name: Black Flame Tornado
+    applicable: Polearms, double-sided weapons
+    fits: [group polearms, property double-sided]
+    uses: Action
+    summary: Attack every creature within 10 feet with 2d4 extra fire, keep the tornado going, and end it in a 2d6 fire vortex.
+    text: |
+      As an action, you begin twirling your weapon, summoning a black flame tornado. As part of this action, you can make an attack against each creature within 10 feet of you. Any attacks that you hit deal an additional 2d4 fire damage.
+
+      On your next turn, you can use your action to twirl your weapon again, continuing the tornado and making more attacks.
+
+      You can use your bonus action after continuing the tornado to end it, slamming your weapon into the ground and creating a raging vortex of black flames. Every other creature within 10 feet of you must make a Dexterity saving throw with a DC equal to 8 + your Strength modifier + your proficiency bonus. Upon failure, they take 2d6 fire damage.
+
+  - name: Cragblade
+    applicable: Any melee weapon except flexible weapons
+    fits: [melee]
+    except: [group flexible]
+    uses: Action
+    duration: 1 minute
+    summary: "Plant your weapon and pull it out coated in rock: for a minute, hits add your Strength modifier or knock the target prone."
+    text: |
+      As an action, slam this weapon into the ground. You can make an attack with the weapon as part of this action. At the start of your next turn, you remove the weapon from the ground, coating it in rocks from the earth for one minute.
+
+      While the weapon is coated in earth, you can choose to apply one of the following effects to a creature when it is hit by an attack with the weapon:
+
+      - The creature takes additional bludgeoning damage equal to your Strength modifier.
+      - The creature is knocked prone.
+
+  - name: Hoarah Loux's Earthshaker
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Action
+    summary: "A 20-foot shockwave: 3d6 bludgeoning and prone on a failed Strength save, and you can repeat it next turn."
+    text: |
+      As an action, you slam your hands into the ground, unleashing an earth-shaking shockwave in a 20-foot radius around you.
+
+      All creatures other than you in this area must make a Strength saving throw with a DC equal to 8 + your Strength modifier + your proficiency bonus. Upon failing the saving throw, the creature is knocked prone and takes 3d6 bludgeoning damage.
+
+      On your next turn, you can repeat this action.
+
+  - name: Loretta's Slash
+    applicable: Polearm weapons, double-sided weapons
+    fits: [group polearms, property double-sided]
+    uses: Action
+    summary: A glintstone attack, a 10-foot leap, and another attack on landing, each with 1d6 extra force.
+    text: |
+      Using your action, you imbue this weapon with glintstone, making an attack with it. After making this attack, you leap 10 feet into the air, then descend to any surface within 10 feet of your original position.
+
+      If there are any creatures within reach of the weapon after you land, you can make an attack against them with it. All attacks made as part of this action deal an additional 1d6 force damage.
+
+  - name: Phantom Slash
+    applicable: Polearms, double-sided weapons
+    fits: [group polearms, property double-sided]
+    uses: Action
+    summary: A phantom instructor of the Night's Cavalry charges and attacks beside you, twice.
+    text: |
+      As an action, you can create an apparition of the former instructor of the Night's Cavalry. Both you and the instructor move up to 10 feet forward and make a melee weapon attack against a creature within 10 feet of you.
+
+      The apparition uses a halberd which has a +5 bonus to its attack in addition to your proficiency bonus. When the apparition's attack hits, it deals 1d12 + 5 slashing damage.
+
+      You and the apparition can make one additional attack each using your bonus action, after which it disappears.
+
+  - name: Shared Order
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Action
+    duration: 1 minute
+    summary: For a minute, the weapons of allies within 10 feet add 1d4 radiant (2d4 against undead).
+    text: |
+      As an action, perform a salute and grant the weapons of all allies within 10 feet of you, including yourself, holy essence. For one minute, attacks with these weapons deal an additional 1d4 radiant damage. Against undead, this damage is increased to 2d4.
+
+      If you slay undead with this damage, they cannot return to life by any means short of the *wish* spell itself.

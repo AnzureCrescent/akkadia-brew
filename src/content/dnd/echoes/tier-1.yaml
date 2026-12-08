@@ -1,0 +1,387 @@
+# Tier 1 Echoes of Battle: one entry per echo, A to Z. Each gets its own page at
+# /dnd/echoes/tier-1/<name>/ and a row on the Tier 1 page.
+#
+#   name:        as in the brew
+#   applicable:  the brew's "Applicable to" line, shown on the echo's page
+#   fits:        the same line for the finder: which weapons can hold it. One entry per part:
+#                  melee                        any melee weapon
+#                  shield                       a shield
+#                  group <id>                   a weapon group: axes, blades, bludgeoning, flexible,
+#                                               other-melee, polearms, unarmed, bows, crossbows...
+#                  property <name>              any weapon with the property (colossal, thrown...)
+#                  weapon <name>                one weapon, by its exact name (weapon Sickle)
+#                  named <word>                 every weapon with the word in its name (named flail)
+#                  table <heading>              one table of a group (table Simple Bows)
+#                  damage <type>                weapons that can deal that damage type
+#                Add "with <property>" or "without <property>" after any of them, and "melee only"
+#                at the end, e.g. "group blades without two-handed", "property heavy melee only".
+#   except:      parts that can't hold it, written the same way (optional)
+#   uses:        Action, Bonus action, Reaction, With an attack, Free, or Not stated
+#   duration:    as in the brew's Duration line; leave it out if it has none
+#   unlimited:   true if it doesn't spend a use (Kick)
+#   summary:     one line for the tables and the finder, in our own words
+#   text:        the rules, as in the brew. Each d6 grows with "Your level" (see Damage Scaling).
+
+tier: 1
+echoes:
+  - name: Assassin's Gambit
+    applicable: Blades without the two-handed property, sickle
+    fits: [group blades without two-handed, weapon Sickle]
+    uses: Action
+    duration: 1 hour  # added on the site; the brew has no Duration line
+    summary: Wound yourself for your level in slashing damage to gain advantage on Stealth checks for an hour.
+    text: |
+      As an action, inflict a wound upon yourself, dealing slashing damage equal to your character level. You gain advantage on Stealth checks for one hour.
+
+  - name: Barbaric Roar
+    applicable: Any melee weapon except weapons with the light property and flexible weapons
+    fits: [melee]
+    except: [property light, group flexible]
+    uses: Action
+    duration: 1 minute
+    summary: For a minute, your first hit each turn adds your Strength modifier to its damage.
+    text: |
+      Using your action, let loose a bestial roar. For one minute, the first attack you hit on a turn with this weapon deals additional damage equal to your Strength modifier.
+
+  - name: Barrage
+    applicable: Simple bows, shortbows
+    fits: [table Simple Bows, named shortbow]
+    uses: Bonus action
+    summary: Make two attacks with your bow as a bonus action.
+    text: |
+      As a bonus action, make two attacks with your bow.
+
+  - name: Barricade Shield
+    applicable: Shield
+    fits: [shield]
+    uses: Bonus action
+    duration: 2 rounds
+    summary: +3 AC on top of your shield's bonus for two rounds.
+    text: |
+      As a bonus action, focus your energy into your shield. It gives you a +3 bonus to your Armor Class in addition to its usual bonus for two rounds.
+
+  - name: Beast's Roar
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Action
+    summary: "A roar that reaches 90 feet: a ranged attack for 4d6 + Strength thunder damage."
+    text: |
+      You can use your action to unleash a bestial roar, screaming towards your target. Make a ranged weapon attack using your Strength modifier with a range of 90 feet. On a hit, the target takes 4d6 + your Strength modifier thunder damage.
+
+  - name: Bellow of the Tarrasque
+    applicable: Any melee weapon except light weapons
+    fits: [melee]
+    except: [property light]
+    uses: With an attack
+    summary: "Swap an attack for a 30-foot roar: 2d6 + Strength thunder damage and a push of up to 30 feet."
+    text: |
+      Once per turn, when you take the Attack action, you can replace one of your attacks with a thunderous roar infused with the strength of a tarrasque. Make a ranged weapon attack using your Strength modifier with a range of 30 feet. On a hit, the target takes 2d6 + your Strength modifier in thunder damage and is pushed up to 30 feet away from you.
+
+      This roar can be heard up to 300 feet away.
+
+  - name: Bestial Stance
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Bonus action
+    duration: 1 minute  # added on the site; the brew has no Duration line
+    summary: For a minute, fight from prone without its drawbacks, and your shoves from prone are harder to resist.
+    text: |
+      As a bonus action, you assume the feral posture of a beast. For one minute, you gain the following benefits:
+
+      - You can move while prone without expending additional movement.
+      - You do not suffer disadvantage on melee weapon attacks due to being prone.
+      - Creatures within 5 feet of you do not have advantage on attack rolls against you solely because you are prone.
+      - When you shove a creature while prone, the creature has disadvantage on its saving throw or contested ability check.
+
+  - name: Brace Stance
+    applicable: Polearms, Shields and melee weapons with the superheavy property
+    fits: [group polearms, shield, property superheavy melee only]
+    uses: Bonus action
+    duration: 1 minute
+    summary: For a minute, a readied attack against a creature that moved 10 feet deals 1d6 + Strength extra and can knock it prone.
+    text: |
+      As a bonus action, you assume a stalwart defensive stance, bracing for incoming threats. For the duration, whenever you Ready your Action to make a melee weapon attack and the target moves at least 10 feet before triggering this attack, the following effects occur on a hit: the attack deals additional damage equal to 1d6 + your Strength modifier, and the target must succeed on a Strength saving throw (DC = 8 + your Strength modifier + your proficiency bonus) or be knocked prone.
+
+  - name: Braggart's Roar
+    applicable: Any melee weapon except weapons with the light property and flexible weapons
+    fits: [melee]
+    except: [property light, group flexible]
+    uses: Action
+    duration: 1 minute
+    summary: For a minute, +1 damage with this weapon, and the first damage you take on your turn drops by your proficiency bonus.
+    text: |
+      As an action, declare your presence with a boastful roar. For one minute, attacks made with this weapon deal +1 damage, and whenever you take damage for the first time on your turn, you can reduce it by an amount equal to your proficiency bonus.
+
+  - name: Charge Forth
+    applicable: Polearms
+    fits: [group polearms]
+    uses: Action
+    summary: Move up to 30 feet, then attack for 3d6 extra piercing damage.
+    text: |
+      As an action, you can move up to 30 feet. After you have stopped moving, you can make an attack with this weapon. The attack deals an additional 3d6 piercing damage.
+
+  - name: Crippling Strike
+    applicable: Polearms, axes, bludgeoning weapons
+    fits: [group polearms, group axes, group bludgeoning]
+    uses: With an attack
+    summary: On a hit, 1d6 extra slashing damage, and a failed Strength save cuts the target's speed until it heals.
+    text: |
+      When you hit a creature with a melee weapon attack, you can cripple its movement. The attack deals additional 1d6 slashing damage, and the target must succeed on a Strength saving throw (DC = 8 + your Strength or Dexterity modifier + your proficiency bonus). On a failed save, its speed is reduced by 10 feet and its Dash action grants only half the normal movement.
+
+      This effect lasts until the target regains hit points or a creature succeeds on a DC 15 Wisdom (Medicine) check as an action to staunch the bleeding.
+
+  - name: Determination
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Bonus action
+    duration: 1 minute
+    summary: Your next attack with this weapon within a minute deals 2d6 extra damage.
+    text: |
+      Using your bonus action, you hold your weapon to your face and pledge your resolve. For one minute, your next attack with this weapon deals an additional 2d6 damage.
+
+  - name: Double Slash
+    applicable: Blades, Sickle
+    fits: [group blades, weapon Sickle]
+    uses: Action
+    summary: Attack once as an action; if you hit, take the Attack action as a bonus action.
+    text: |
+      As an action, you swing this weapon once, making an attack against a creature within reach. If you hit the attack, you can take the Attack action using your bonus action.
+
+      Each attack deals slashing damage.
+
+  - name: Earthshaker
+    applicable: Colossal weapon, two-handed axes, two-handed bludgeoning, two-handed polearms
+    fits: [property colossal, group axes with two-handed, group bludgeoning with two-handed, group polearms with two-handed]
+    uses: Action
+    summary: "A 20-foot shockwave: creatures that fail a Strength save fall prone and take 3d6 bludgeoning damage."
+    text: |
+      As an action, you slam this weapon into the ground, unleashing an earth-shaking shockwave in a 20-foot radius around you.
+
+      All creatures other than you in this area must make a Strength saving throw with a DC equal to 8 + your Strength modifier + your proficiency bonus. Upon failing the saving throw, the creature is knocked prone and takes 3d6 bludgeoning damage.
+
+  - name: Enchanted Shot
+    applicable: Bows, except greatbow
+    fits: [group bows]
+    except: [weapon Greatbow]
+    uses: Bonus action
+    summary: Your next shot has advantage and deals 1d6 extra piercing damage.
+    text: |
+      Using your bonus action, you enhance your next shot. You have advantage on the next ranged attack made with this weapon, and it deals an additional 1d6 piercing damage.
+
+  - name: Endure
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Bonus action
+    summary: Until your next turn ends, resist all damage and ignore stuns, grapples, restraints and being knocked prone.
+    text: |
+      Using your bonus action, you assume an anchored stance to brace for incoming attacks. Until the end of your next turn, you cannot be stunned, restrained, knocked prone or grappled, and you are resistant to all damage.
+
+  - name: Glintstone Pebble
+    applicable: Blades, polearms
+    fits: [group blades, group polearms]
+    uses: Action
+    summary: Cast *glintstone pebble*; your next attack becomes a thrust with 1d6 extra force damage.
+    text: |
+      Using your action, you cast the spell [Glintstone Pebble](/dnd/spells/cantrips/glintstone-pebble/) using Intelligence as your spellcasting ability modifier. Until the end of your next turn, your next attack with this weapon is an enhanced glintstone thrust. It deals piercing damage in place of its normal type, and an additional 1d6 force damage.
+
+  - name: Impaling Thrust
+    applicable: Unarmed Gear, Blades, Polearms, Sickle
+    fits: [group unarmed, group blades, group polearms, weapon Sickle]
+    uses: Action
+    summary: An attack with 5 feet more reach, +5 to hit and 2d6 extra piercing damage, stepping 5 feet in.
+    text: |
+      As an action, you make an attack with this weapon as if its reach has increased by 5 feet, and move 5 feet towards the target of the attack.
+
+      The attack deals piercing damage, has a +5 bonus to hit and deals an extra 2d6 damage.
+
+  - name: Kick
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Free
+    unlimited: true
+    summary: Shoved targets have disadvantage, and a successful shove knocks them prone and 5 feet back. No limit on uses.
+    text: |
+      When you shove a creature, you push them back with a high kick. The creature has disadvantage on the contested ability check. If you succeed, you knock the target prone and push it 5 feet away from you.
+
+      This Echo of Battle is not limited in the amount of times it can be used.
+
+  - name: Mighty Shot
+    applicable: Bows, except greatbows
+    fits: [group bows]
+    except: [weapon Greatbow]
+    uses: Bonus action
+    summary: Your next bow attack deals 2d6 extra piercing damage; a critical hit knocks the target prone.
+    text: |
+      As a bonus action, you ready this bow, pushing it to its limit. Your next attack with the bow deals an additional 2d6 piercing damage. If you score a critical hit with this attack, the target is knocked prone.
+
+  - name: Parry
+    applicable: Unarmed Gear, dagger, rapier, scimitar, sickle, shield
+    fits: [group unarmed, named dagger melee only, weapon Rapier, weapon Scimitar, weapon Sickle, shield]
+    uses: Reaction
+    summary: "Reaction: beat their attack roll with a Dexterity check to turn a hit into a miss and stun the attacker. Fail and take double damage."
+    text: |
+      When a creature hits you with a melee weapon attack, you can use your reaction to swing this weapon or shield to deflect the attack. Roll an ability check using your Dexterity modifier. The DC is equal to the attack roll total of the attack that hit you.
+
+      If you succeed, the attack is turned into a miss, and the creature that hit you is stunned until the start of its next turn. While it is stunned, the next melee weapon attack that hits it is a critical hit.
+
+      If you fail, the damage you take from the attack is doubled.
+
+  - name: Parrying Step
+    applicable: Elegant one-handed blade
+    fits: [group blades with elegant without two-handed]
+    uses: Reaction
+    summary: "Reaction: counterattack; if you beat their attack roll, they miss and you step 5 feet away."
+    text: |
+      When a creature hits you with a melee weapon attack and you are not wearing a shield, you can use your reaction to make a melee weapon attack against it. If your attack roll exceeds the total of their attack roll, their attack misses you and you can move up to 5 feet without provoking opportunity attacks.
+
+  - name: Quickstep
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Free
+    summary: Move 10 feet on your turn without provoking opportunity attacks.
+    text: |
+      On your turn, you can decide to move 10 feet without provoking opportunity attacks.
+
+  - name: Shield Bash
+    applicable: Shield
+    fits: [shield]
+    uses: Action
+    summary: Charge 10 feet and bash for 3d6 + Strength; a Large or smaller target is stunned and pushed 10 feet.
+    text: |
+      As an action, you can charge towards a creature within 10 feet of you with this shield. When you reach it, you make a melee weapon attack against it with the shield using your Strength modifier. If the attack hits, the target takes 3d6 + your Strength modifier bludgeoning damage. If the target is Large or smaller, they are stunned until the end of their next turn and pushed 10 feet back. Otherwise, they are pushed 5 feet back.
+
+  - name: Shield Crash
+    applicable: Shield
+    fits: [shield]
+    uses: Action
+    summary: "Charge up to 20 feet: 2d6 + Strength to your target, 1d6 and prone to creatures along your path."
+    text: |
+      As an action, you can charge towards a creature within 20 feet of you with this shield. When you reach it, you make a melee weapon attack against it with the shield using your Strength modifier. If the attack hits, the target takes 2d6 + your Strength modifier bludgeoning damage. Creatures within 5 feet of your charge path take 1d6 bludgeoning damage and are knocked prone. The primary target is knocked prone and pushed 15 feet back.
+
+  - name: Sky Shot
+    applicable: bows except greatbow
+    fits: [group bows]
+    except: [weapon Greatbow]
+    uses: With an attack
+    summary: Arc an arrow over barriers up to 100 feet tall without giving away where you're hidden.
+    text: |
+      When you make an attack using this bow, you can choose to turn the attack into a skyshot. If you are hidden—both unseen and unheard—when you make this attack, it does not give away your location, whether it hits or misses.
+
+      The attack bypasses physical barriers up to 100 feet tall by traveling over them.
+
+  - name: Spinning Slash
+    applicable: Axes, Polearms, Blades
+    fits: [group axes, group polearms, group blades]
+    uses: Action
+    summary: 1d6 slashing damage to every creature within reach, then step 5 feet and attack.
+    text: |
+      As an action, you slash with this weapon. Each creature other than you within reach takes 1d6 slashing damage.
+
+      You can then move 5 feet forward and make an attack with this weapon against a creature within reach.
+
+  - name: Spinning Strikes
+    applicable: Polearms
+    fits: [group polearms]
+    uses: Action
+    summary: "Spin for up to three rounds: 1d6 slashing around you, and ranged attacks against you have disadvantage."
+    text: |  # site fix: the brew reads "within feet of you"
+      As an action, you begin spinning this weapon above your head until the start of your next turn. Each creature within your weapon's reach takes 1d6 slashing damage. While you are spinning the weapon, ranged attack rolls have disadvantage against you, and your speed is reduced to 5 feet.
+
+      For three rounds, you can use your action to continue spinning the weapon, dealing the damage again.
+
+  - name: Square Off
+    applicable: Non two-handed blades
+    fits: [group blades without two-handed]
+    uses: Bonus action
+    duration: 1 minute
+    summary: Your next attack has +5 to hit, or deals 1d6 extra damage with a 5-foot step.
+    text: |
+      As a bonus action, you can enter a stance with this weapon, holding it horizontally. For one minute, when you make your next attack with the weapon, choose one of the following effects to apply to the attack:
+
+      - You have a +5 bonus to hit.
+      - The attack deals an additional 1d6 damage, and you can move 5 feet as part of making the attack.
+
+  - name: Stamp (Sweep)
+    applicable: Axes, bludgeoning weapons, colossal weapons, quarterstaff, warpick, flail
+    fits: [group axes, group bludgeoning, property colossal, weapon Quarterstaff, named warpick, named flail]
+    uses: Bonus action
+    summary: "Hold a low stance: reduce one hit by 1d6 + proficiency bonus and add 1d6 to your next attack, but you can't move."
+    text: |
+      As a bonus action, enter a low stance with this weapon. Until the end of your next turn or until your next attack, you gain the following effects:
+
+      - You can reduce one instance of damage by 1d6 + your proficiency bonus.
+      - Your next attack deals an additional 1d6 damage.
+      - Your speed is reduced to 0 feet.
+
+  - name: Stamp (Upward Cut)
+    applicable: Axes, bludgeoning weapons, colossal weapons, quarterstaff, warpick, flail, greatsword
+    fits: [group axes, group bludgeoning, property colossal, weapon Quarterstaff, named warpick, named flail, weapon Greatsword]
+    uses: Bonus action
+    summary: "Hold a low stance: reduce one hit by 1d6 + proficiency bonus, and your next attack launches a Medium or smaller target 10 feet up."
+    text: |
+      As a bonus action, enter a low stance with this weapon. Until the end of your next turn or until your next attack, you gain the following effects:
+
+      - You can reduce one instance of damage by 1d6 + your proficiency bonus.
+      - Your next attack knocks Medium or smaller targets 10 feet into the air.
+      - Your speed is reduced to 0 feet.
+
+  - name: Sword Dance
+    applicable: Blades, Axes, Polearms, double-sided weapons
+    fits: [group blades, group axes, group polearms, property double-sided]
+    uses: With an attack
+    summary: Attacks in your Attack action deal 1d4 extra; if one hits, a bonus action attack deals 1d6 extra.
+    text: |
+      When you take the Attack action on your turn, you can choose to begin a sword dance, turning your attacks into upward slashes. Each attack you take with this weapon as part of the Attack action on this turn deals an extra 1d4 damage.
+
+      If you hit at least one of these attacks, you can make an additional attack with the weapon as a bonus action. This attack deals an extra 1d6 damage.
+
+  - name: Unsheathe
+    applicable: Non two-handed Blades
+    fits: [group blades without two-handed]
+    uses: Bonus action
+    duration: 1 minute  # added on the site; the brew has no Duration line
+    summary: Sheathe your blade; your next attack has +5 to hit, 1d6 extra damage and a 5-foot step.
+    text: |
+      As a bonus action, you can sheathe your blade for one minute or until you make your next attack. You can move up to 5 feet as part of your next attack with this weapon.
+
+      The attack has a +5 bonus to hit and deals 1d6 additional damage.
+
+  - name: Vacuum Slice
+    applicable: Axes, Blades, sickle, colossal weapons, double-sided weapons
+    fits: [group axes, group blades, weapon Sickle, property colossal, property double-sided]
+    uses: Action
+    summary: A slash that flies down a 20-foot line for 1d6 slashing damage.
+    text: |
+      As an action, swing this weapon downward to create a blade-like projectile in a 20-foot-long, 5-foot-wide line. Every creature within the area takes 1d6 slashing damage.
+
+  - name: War Cry
+    applicable: Any melee weapon except light blades, flexible weapons
+    fits: [melee]
+    except: [group blades with light, group flexible]
+    uses: Action
+    duration: 1 minute  # added on the site; the brew has no Duration line
+    summary: For a minute, your first hit each turn adds your Strength modifier, or you trade it for 5 feet of extra reach.
+    text: |
+      Using your action, you give a war cry to rally the spirit. For one minute, the first attack you hit on a turn with this weapon deals additional damage equal to your Strength modifier.
+
+      Additionally, at the start of each of your turns, you can choose to sacrifice the additional damage from the cry to increase the reach of your weapon by 5 feet until the end of that turn.
+
+  - name: Wild Strikes
+    applicable: Any non-light melee weapon  # brew: Any non-light weapon
+    fits: [melee without light]
+    uses: Action  # site fix: the brew doesn't say
+    duration: Up to 1 minute  # added on the site; the brew has no Duration line
+    summary: For up to a minute, every hit with this weapon deals 1d4 extra, but your speed drops to 5 feet.
+    text: |  # site fix: the brew reads "You begin wildly swinging"
+      As an action, you begin wildly swinging this weapon for up to 1 minute. While you swing the weapon, your movement speed is reduced to 5 feet and each attack you hit with the weapon deals an additional 1d4 damage.
+
+      If you use your action to do something other than attack, you stop swinging the weapon.
+
+  - name: Wolffang Strike
+    applicable: Any melee weapon except light weapons
+    fits: [melee]
+    except: [property light]
+    uses: Reaction
+    summary: "Reaction: attack a creature you knock prone, with advantage and 1d6 extra if you're prone too."
+    text: |
+      As a reaction, when you knock a creature prone, you can immediately make a melee attack against it. If you are also prone, this attack deals an additional 1d6 damage and has advantage.

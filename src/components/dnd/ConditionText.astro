@@ -1,0 +1,19 @@
+---
+/**
+ * One condition's rules, wherever a page shows them in full (the Upper Hand box on Combat Options).
+ * The text lives in src/content/dnd/conditions/, so it's the same here and on the Conditions page.
+ *   <ConditionText name="The Upper Hand" />
+ */
+import { render } from 'astro:content';
+import { failOnProblems } from '../../lib/checks';
+import { getConditions } from '../../lib/dnd/conditions';
+
+interface Props {
+	name: string;
+}
+const condition = (await getConditions()).find((c) => c.name === Astro.props.name);
+if (!condition) failOnProblems(Astro.url.pathname, [`<ConditionText name="${Astro.props.name}" />: there is no such condition.`]);
+const { Content } = await render(condition!.entry);
+---
+
+<Content />

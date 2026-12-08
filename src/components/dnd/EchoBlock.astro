@@ -1,0 +1,117 @@
+---
+/**
+ * The body of an echo's page (src/pages/dnd/echoes/[tier]/[echo].astro): its tier, what using it
+ * takes, its duration and price, what it can go on (with every weapon that fits), its text, then
+ * a short "Using it" list built from the rules on Using Echoes of Battle.
+ */
+import { echoHtml, sheetExample, type Echo } from '../../lib/dnd/echoes';
+import { getEchoes, priceText } from '../../lib/dnd/echoes';
+import { withBase } from '../../lib/url';
+
+interface Props {
+	echo: Echo;
+}
+const { echo } = Astro.props;
+const { rulesHref, exhaustHref, stressHref } = await getEchoes();
+const stats: [string, string][] = [
+	['Tier', String(echo.tier.tier)],
+	['Uses', echo.uses],
+	['Duration', echo.duration ?? '—'],
+	['Price', priceText(echo.tier)],
+];
+
+// The weapons that fit, grouped as on the weapon pages.
+const byGroup = new Map<string, { name: string; href: string; items: typeof echo.fits }>();
+for (const f of echo.fits) {
+	const g = f.weapon.group;
+	if (!byGroup.has(g.id)) byGroup.set(g.id, { name: g.name, href: g.href, items: [] });
+	byGroup.get(g.id)!.items.push(f);
+}
+const count = echo.fits.length;
+const fitsLabel = [count ? `${count} ${count === 1 ? 'weapon' : 'weapons'}` : '', echo.shield ? 'shields' : '']
+	.filter(Boolean)
+	.join(' and ');
+const example = `${sheetExample(echo)} (${echo.name})`;
+---
+
+<div class="ab-echo">
+	<div class="ab-spell__stats">
+		{
+			stats.map(([label, value]) => (
+				<div>
+					<b>{label}</b>
+					<span>{value}</span>
+				</div>
+			))
+		}
+	</div>
+
+	<p class="ab-echo__for"><b>Applicable to:</b> {echo.applicable}</p>
+	<details class="ab-echo__fits">
+		<summary>Fits {fitsLabel}</summary>
+		<dl>
+			{
+				[...byGroup.values()].map((g) => (
+					<>
+						<dt>
+							<a href={g.href}>{g.name}</a>
+						</dt>
+						<dd>
+							{g.items.map((f, i) => (
+								<>
+									{i > 0 && ' · '}
+									<a href={f.weapon.href}>{f.weapon.title}</a>
+									{f.form && <span class="ab-echo__form"> ({f.form})</span>}
+								</>
+							))}
+						</dd>
+					</>
+				))
+			}
+			{
+				echo.shield && (
+					<>
+						<dt>
+							<a href={withBase('dnd/armor/')}>Shields</a>
+						</dt>
+						<dd>Any shield</dd>
+					</>
+				)
+			}
+		</dl>
+	</details>
+
+	<div class="ab-echo__text" set:html={echoHtml(echo.text)} />
+
+	<div class="ab-note ab-echo__using">
+		<p class="ab-echo__using-title"><strong>Using it</strong></p>
+		<ul>
+			<li>
+				Write it after the weapon’s name on your sheet, as in <strong>{example}</strong>, or it doesn’t count. See the{' '}
+				<a href={`${rulesHref}#quick-reference`}>Quick Reference</a>.
+			</li>
+			{
+				echo.unlimited ? (
+					<li>It doesn’t spend your echo uses, as its text says.</li>
+				) : (
+					<li>
+						Each use spends one of your echo <a href={`${rulesHref}#uses`}>uses</a>. Out of uses, it costs{' '}
+						<a href={exhaustHref}>{echo.tier.tier} Exhaust</a> each time.
+					</li>
+				)
+			}
+			<li class="ab-echo__stress" data-stress-tier={echo.tier.tier} data-long hidden>
+				At your level, each use also costs <strong data-stress-n></strong> <a href={stressHref}>stress</a>: it’s a Tier{' '}
+				{echo.tier.tier} echo, and you’re a Tier <span data-char-tier></span> character.
+			</li>
+			{
+				echo.duration && (
+					<li>
+						While it lasts, you can’t concentrate on spells, and using another echo with a similar effect ends it. See{' '}
+						<a href={`${rulesHref}#uses`}>Uses</a>.
+					</li>
+				)
+			}
+		</ul>
+	</div>
+</div>

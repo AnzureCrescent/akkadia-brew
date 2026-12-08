@@ -1,0 +1,474 @@
+# Tier 2 Echoes of Battle: one entry per echo, A to Z. Each gets its own page at
+# /dnd/echoes/tier-2/<name>/ and a row on the Tier 2 page.
+#
+#   name:        as in the brew
+#   applicable:  the brew's "Applicable to" line, shown on the echo's page
+#   fits:        the same line for the finder: which weapons can hold it. One entry per part:
+#                  melee                        any melee weapon
+#                  shield                       a shield
+#                  group <id>                   a weapon group: axes, blades, bludgeoning, flexible,
+#                                               other-melee, polearms, unarmed, bows, crossbows...
+#                  property <name>              any weapon with the property (colossal, thrown...)
+#                  weapon <name>                one weapon, by its exact name (weapon Sickle)
+#                  named <word>                 every weapon with the word in its name (named flail)
+#                  table <heading>              one table of a group (table Simple Bows)
+#                  damage <type>                weapons that can deal that damage type
+#                Add "with <property>" or "without <property>" after any of them, and "melee only"
+#                at the end, e.g. "group blades without two-handed", "property heavy melee only".
+#   except:      parts that can't hold it, written the same way (optional)
+#   uses:        Action, Bonus action, Reaction, With an attack, Free, or Not stated
+#   duration:    as in the brew's Duration line; leave it out if it has none
+#   unlimited:   true if it doesn't spend a use (Kick)
+#   summary:     one line for the tables and the finder, in our own words
+#   text:        the rules, as in the brew. Each d6 grows with "Your level" (see Damage Scaling).
+
+tier: 2
+echoes:
+  - name: Blood Blade
+    applicable: Blades without the two-handed property, sickle
+    fits: [group blades without two-handed, weapon Sickle]
+    uses: With an attack
+    summary: Pay hit points to reach 60 feet with an attack; a critical hit adds 5d4 piercing damage.
+    text: |
+      When you make an attack with this weapon, you can choose to take slashing damage equal to half your character level to increase the reach of the weapon to 60 feet for that attack. If you score a critical hit with the attack, the target takes an additional 5d4 piercing damage as blood hemorrhages from their body.
+
+  - name: Bloodhound Step
+    applicable: Any melee weapons
+    fits: [melee]
+    uses: Bonus action
+    summary: Turn invisible and move up to 15 feet without provoking opportunity attacks.
+    text: |
+      As a bonus action, you turn invisible, moving up to 15 feet. This movement doesn't provoke opportunity attacks, and the invisibility ends when you stop moving.
+
+  - name: Bloody Slash
+    applicable: Blades, sickle
+    fits: [group blades, weapon Sickle]
+    uses: With an attack
+    summary: Pay hit points for 10 more feet of reach and 2d6 extra slashing; a critical hit adds 3d4 piercing.
+    text: |
+      When you make an attack with this weapon, you can choose to coat your blade in your own blood. You take slashing damage equal to half your character level, granting the attack the following benefits:
+
+      - Its reach increases by 10 feet.
+      - The damage type becomes slashing.
+      - It deals an extra 2d6 damage.
+      - If you score a critical hit with the attack, it deals an additional 3d4 piercing damage.
+
+  - name: Carian Greatsword
+    applicable: Blades, sickle
+    fits: [group blades, weapon Sickle]
+    uses: Action
+    summary: Attack every creature in a 20-foot line, with 1d6 extra force damage on a hit.
+    text: |
+      As an action, you briefly transform this blade into a magical greatsword, swinging it down. Make an attack with this weapon targeting every creature in a 20-foot-long, 5-foot-wide line. If the attack hits, it deals an additional 1d6 force damage.
+
+  - name: Coiling Grasp
+    applicable: Unarmed weapons
+    fits: [group unarmed]
+    uses: Bonus action
+    summary: While grappling, try to knock the creature prone, with the odds in your favor if you're prone.
+    text: |
+      As a bonus action while grappling a creature, you can attempt to knock them prone. Make a Strength (Athletics) check contested by the creature's Strength (Athletics) or Dexterity (Acrobatics) check.
+
+      If you are prone when you use this ability, you have advantage and the target has disadvantage on this check.
+
+  - name: Concussive Slam
+    applicable: Any melee weapon with the heavy, superheavy or colossal property
+    fits: [property heavy melee only, property superheavy melee only, property colossal melee only]
+    uses: Action
+    summary: A hit deals 2d6 extra thunder and can deafen; creatures within 10 feet of the impact take 4d4 thunder and slow down.
+    text: |
+      As an action, you channel primal power into your weapon and deliver a resounding strike. Choose a point within your melee reach and make an attack with your weapon. On a hit, the target takes an additional 2d6 thunder damage and must succeed on a Constitution saving throw (DC = 8 + your Strength modifier + your proficiency bonus) or become deafened until the end of their next turn. While deafened in this way, the target cannot take reactions.
+
+      Additionally, all creatures within a 10-foot radius of the point of impact must succeed on a Constitution saving throw or take 4d4 thunder damage and be momentarily staggered, reducing their speed by 10 feet until the end of their next turn.
+
+  - name: Cragbound Strike
+    applicable: Bludgeoning weapon
+    fits: [group bludgeoning]
+    uses: Action
+    summary: Attack for 2d6 extra bludgeoning damage, knocking a Large or smaller target prone or 10 feet back.
+    text: |
+      As an action, slam your weapon into the ground, siphoning away heavy stone and earth to magnetize your weapon, and make an attack against a creature within reach. The attack deals an additional 2d6 bludgeoning damage. If the creature is Large or smaller, it is knocked prone or pushed 10 feet back (your choice).
+
+  - name: Cunning Equine Kick
+    applicable: Unarmed weapons, flexible weapons
+    fits: [group unarmed, group flexible]
+    uses: Reaction
+    summary: "Reaction when you're prone and missed: counterattack with advantage for 2d4 extra, knocking the attacker prone."
+    text: |
+      When a creature you can see misses you with a melee attack while you are prone, you can use your reaction to perform a counterattack. Make a melee weapon attack or unarmed strike against the creature with advantage.
+
+      - On a hit, the attack deals an additional 2d4 bludgeoning damage, as your kick lands with the force of a wild beast.
+      - If the creature is Large or smaller, it is knocked prone.
+
+  - name: Deadly Skewer
+    applicable: Polearms, weapons with the piercing property
+    fits: [group polearms, damage piercing melee only]
+    uses: Reaction
+    summary: "Reaction: impale a creature falling onto you for 1d6 extra piercing and toss it aside."
+    text: |
+      When a falling creature directly above you enters your weapon's reach, you can use your reaction to impale it. Make a melee weapon attack with advantage. On a hit:
+
+      - The attack deals additional 1d6 piercing damage.
+      - You can toss the target to an unoccupied space within 5 feet of you.
+
+      This Echo cannot target creatures more than one size category larger than you.
+
+  - name: Eruption
+    applicable: Colossal weapons, two-handed axes, two-handed blades, two-handed bludgeoning weapons  # brew: Colossal weapons, two-handed axes, blades, bludgeoning weapons
+    fits: [property colossal, group axes with two-handed, group blades with two-handed, group bludgeoning with two-handed]
+    uses: Action
+    summary: "Attack, then lava erupts under the target at the end of your turn: 4d6 fire and prone on a failed save."
+    text: |
+      Using your action, you slam this weapon into the ground, making an attack with the weapon against a creature within reach.
+
+      At the end of your turn, you lift the weapon, creating a pool of lava that erupts underneath the creature. It and any other creatures within 5 feet of it of your choice must make a Dexterity saving throw with a DC equal to 8 + your Strength modifier + your proficiency bonus. Upon failure, it takes 4d6 fire damage and is knocked prone.
+
+  - name: Explosive Toss
+    applicable: Thrown weapons
+    fits: [property thrown]
+    uses: Bonus action
+    summary: A thrown attack with no long-range disadvantage and 2d6 extra fire; a critical hit adds 3d4 fire.
+    text: |
+      As a bonus action, you channel a burst of compressed heat into a thrown weapon, propelling it with immense force. This attack does not suffer disadvantage when thrown at long range, and on a hit, deals an additional 2d6 fire damage.
+
+      If the attack scores a critical hit, the target takes an additional 3d4 fire damage as the compressed heat detonates on impact.
+
+  - name: Feintstep
+    applicable: One-handed blades, flexible weapons
+    fits: [group blades without two-handed, group flexible]
+    uses: Bonus action
+    summary: "Bonus action against an opportunity attack: it has disadvantage, and if it misses you close in and strike for 1d6 extra."
+    text: |
+      When a creature makes an opportunity attack against you on your turn, you can use a bonus action to feint and exploit their overcommitment. The attacker rolls the attack with disadvantage. If the attack misses:
+
+      - You immediately move up to 10 feet toward the creature.
+      - Make a melee weapon attack against it. This attack deals additional 1d6 slashing damage.
+
+  - name: Flame of the Redmanes
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Bonus action
+    summary: "A 15-foot cone of flames: 2d6 fire damage on a failed Dexterity save."
+    text: |
+      As a bonus action, you release a 15-foot cone of flames in front of you. Every creature within the cone must succeed on a Dexterity saving throw with a DC equal to 8 + your Ability modifier (of your choosing) + your proficiency bonus. Upon failure, they take 2d6 fire damage.
+
+  - name: Flamecut Parry
+    applicable: Blades, Polearms
+    fits: [group blades, group polearms]
+    uses: Reaction
+    summary: "Reaction: cut fire damage by your weapon's dice + proficiency bonus, and send it back if you stop it all."
+    text: |
+      When you make a Dexterity saving throw to take half damage from an effect that deals fire damage, you can use your reaction to channel this technique. You make a slashing motion with your weapon, rolling its damage dice. Reduce the fire damage you would take by the total rolled plus your proficiency bonus.
+
+      If this reduction brings the damage to 0, the flames are redirected harmlessly in a 15-foot cone. Each creature in the cone must make a Dexterity saving throw with a DC equal to 8 + your Dexterity or Strength modifier (your choice) + your proficiency bonus. On a failure, a creature takes fire damage equal to half the amount rolled.
+
+  - name: Giant Hunt
+    applicable: Colossal weapon, two-handed blades, polearms, double-sided weapons
+    fits: [property colossal, group blades with two-handed, group polearms, property double-sided]
+    uses: Action
+    summary: "Step in and attack: launch a Medium or smaller target 10 feet up, or deal 4d6 extra to a Large or bigger one."
+    text: |
+      As an action, step forward 5 feet and make an attack against a creature with this weapon. The attack deals piercing damage. If the creature's size is Medium or smaller, the attack lifts it 10 feet into the air on a hit.
+
+      If the creature's size is Large or bigger, the attack deals an additional 4d6 damage.
+
+  - name: Golden Land
+    applicable: Colossal weapon, two-handed axes, two-handed polearms, two-handed bludgeoning weapons  # brew: Colossal weapon, two-handed axes, polearms, bludgeoning weapons
+    fits: [property colossal, group axes with two-handed, group polearms with two-handed, group bludgeoning with two-handed]
+    uses: Action
+    summary: A 10-foot blast for 2d6 radiant damage, then two golden darts for 2d4 radiant on your next turn.
+    text: |
+      As an action, you thrust this weapon into the ground, causing a blast of sacred energy that explodes in a 10-foot radius around you. Creatures other than you in the area must make a Dexterity saving throw with a DC equal to 8 + your Strength modifier + your proficiency bonus. Upon failure, they take 2d6 radiant damage.
+
+      At the start of your next turn, the remaining sacred energy coalesces into golden darts. Make two ranged spell attacks using your Wisdom or Charisma modifier against any creature within 30 feet of you. On a hit, they take 2d4 radiant damage.
+
+  - name: Golden Parry
+    applicable: Shield
+    fits: [shield]
+    uses: Reaction
+    summary: "Reaction: beat their attack roll with a Charisma or Wisdom check to turn a hit into a miss and stun the attacker. Fail and take double damage."
+    text: |
+      When a creature hits you with a melee weapon attack, you can use your reaction to perform an Erdtree incantation and swing your shield to deflect the attack. Roll an ability check using your Charisma or Wisdom modifier (your choice). The DC is equal to the attack roll total of the attack that hit you.
+
+      If you succeed, the attack is turned into a miss, and the creature that hit you is stunned until the start of its next turn. While it is stunned, the next melee weapon attack that hits it is a critical hit.
+
+      If you fail, the damage you take from the attack is doubled.
+
+  - name: Golden Slam
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Action
+    summary: "Leap and land in a 10-foot golden shockwave: 3d6 radiant and prone on a failed save (5d6 from higher up)."
+    text: |
+      As an action, you leap 10 feet into the air and move to a point within 15 feet of you, beginning to fall. When you land, you send a golden shockwave in a 10-foot radius around yourself, forcing every creature in the area to make a Dexterity saving throw with a DC equal to 8 + your Wisdom or Charisma modifier (your choice) + your proficiency bonus.
+
+      Upon failure, they take 3d6 radiant damage and are knocked prone. If you fall from a height of more than 10 feet, the damage is increased to 5d6.
+
+  - name: Golden Vow
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Action
+    duration: 1 minute
+    summary: For a minute, chosen allies within 30 feet can reduce damage they take, or add radiant damage, by your proficiency bonus.
+    text: |
+      Using your action, raise this weapon aloft and pledge your honor to the Erdtree in battle. Each creature of your choice within 30 feet of you gains the following benefits for 1 minute:
+
+      - Whenever a blessed creature takes damage, it can use its reaction to reduce that damage by an amount equal to your proficiency bonus.
+      - Whenever a blessed creature deals damage, it can use its reaction to deal an amount of extra radiant damage equal to your proficiency bonus.
+
+  - name: Gravitas
+    applicable: Any melee weapon except daggers and flexible weapons
+    fits: [melee]
+    except: [named dagger, group flexible]
+    uses: Action
+    summary: Pull Large or smaller creatures within 30 feet 10 feet toward you; on a failed save, 1d6 force and 10 feet more.
+    text: |
+      Using your action, thrust this weapon into the ground to create a gravity well. Every other creature that is Large or smaller within 30 feet of you is pulled up to 10 feet towards you.
+
+      Pulled creatures must make a Strength saving throw with a DC equal to 8 + your Ability modifier (of your choosing) + your proficiency bonus. Upon failure, they take 1d6 force damage and can be pulled an additional 10 feet.
+
+  - name: Ground Slam
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Action
+    summary: "Leap and land in a 10-foot shockwave: 3d6 bludgeoning and prone on a failed save (5d6 from higher up)."
+    text: |
+      As an action, you leap 10 feet into the air and move to a point within 15 feet of you, beginning to fall. When you land, you send a shockwave in a 10-foot radius around yourself, forcing every creature in the area to make a Dexterity saving throw with a DC equal to 8 + your Strength modifier + your proficiency bonus.
+
+      Upon failure, they take 3d6 bludgeoning damage and are knocked prone. If you fall from a height of more than 10 feet, the damage is increased to 5d6.
+
+  - name: Holy Ground
+    applicable: Shield
+    fits: [shield]
+    uses: Action
+    duration: 30 seconds (5 rounds)
+    summary: "A 5-foot consecrated area for 5 rounds: +1 AC inside, and 1d4 + 1 healing for creatures ending their turn there."
+    text: |
+      Using your action, you raise your shield to create a consecrated area around you with a 5-foot radius. When a creature ends its turn in the area, it heals 1d4 + 1 hit points. Any creature that stands within the area has a +1 bonus to its Armor Class.
+
+      The consecrated area remains for 30 seconds.
+
+  - name: Piercing Fang
+    applicable: Blades, Polearms, Double-sided weapons
+    fits: [group blades, group polearms, property double-sided]
+    uses: Action
+    summary: Charge up to 10 feet and thrust for 1d6 extra piercing, with +10 to hit against shields or armor.
+    text: |
+      As an action, you hold this weapon horizontally, and move up to 10 feet towards a creature. When you reach it, you make an attack with the weapon.
+
+      The damage type of the attack is piercing and it deals an additional 1d6 damage. If the target is using a shield or armor, the attack has a +10 bonus to hit.
+
+  - name: Prayerful Strike
+    applicable: Axes, Bludgeoning weapons, colossal weapons, flexible weapons, warpick
+    fits: [group axes, group bludgeoning, property colossal, group flexible, named warpick]
+    uses: Action
+    summary: Attack; on a hit, you and allies within 10 feet of the target regain hit points equal to your level.
+    text: |
+      Using your action, you raise this weapon aloft in prayer, then slam it down, making an attack with it.
+
+      If the attack hits, you and any allied creatures within 10 feet of the target creature regain an amount of hit points equal to your character level.
+
+  - name: Prelate's Charge
+    applicable: Colossal weapons, two-handed axes, two-handed bludgeoning weapons
+    fits: [property colossal, group axes with two-handed, group bludgeoning with two-handed]
+    uses: Action
+    summary: Charge 40 feet leaving a trail of lava that burns for 1d6, then attack for 2d6 extra fire.
+    text: |
+      As an action, slam this weapon into the ground, creating a surge of flames and charging with it. You can charge up to 40 feet in a straight line. This leaves a trail of lava that is 5 feet wide that lasts until the end of your next turn. Each creature other than you that enters the trail on a turn or starts its turn there takes 1d6 fire damage.
+
+      When the charge ends, you can make an attack with the weapon. It deals an additional 2d6 fire damage.
+
+  - name: Rain of Arrows
+    applicable: Bows
+    fits: [group bows]
+    uses: Action
+    summary: "Arrows rain on a 10-foot circle: 3d6 + Strength or Dexterity piercing on a failed Dexterity save."
+    text: |
+      Using your action, choose a 10-foot-radius circle within the range of this weapon. You fire a burst of arrows into the sky. Every creature in the area must make a Dexterity saving throw with a DC equal to 8 + your Strength or Dexterity modifier (your choice) + your proficiency bonus.
+
+      Upon failure, a creature takes 3d6 + your Strength or Dexterity modifier piercing damage as arrows fall upon it.
+
+  - name: Raptor of the Mists
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Reaction
+    summary: "Reaction: beat the attack roll to leap out of the way, then attack when you land on your turn."
+    text: |
+      As a reaction to being hit with an attack, you can make an ability check using your Dexterity modifier with a DC equal to the attack roll total of the attack that hit you.
+
+      If you succeed, the attack is turned into a miss and you jump 5 feet into the air, landing at the start of your turn. When you land, you can make an attack with this weapon.
+
+  - name: Repeating Thrust
+    applicable: Unarmed gear, blades, polearms
+    fits: [group unarmed, group blades, group polearms]
+    uses: Bonus action
+    summary: "Bonus action before attacking: your hits deal 1d6 extra piercing, and two hits on one creature earn another attack."
+    text: |
+      Before attacking on your turn, you can use your bonus action to twist this weapon, building power. Every attack you hit on the same turn with the weapon deals an additional 1d6 piercing damage.
+
+      If you hit two of these attacks against the same creature, you may make one additional attack with the weapon against that creature.
+
+  - name: Royal Knight's Resolve
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Bonus action
+    duration: 1 minute  # added on the site; the brew has no Duration line
+    summary: Your next attack with this weapon within a minute deals 3d6 extra damage.
+    text: |
+      Using your bonus action, you hold your weapon to your face and pledge your resolve. For one minute, your next attack with this weapon deals an additional 3d6 damage.
+
+  - name: Sacred Ring of Light
+    applicable: Polearms
+    fits: [group polearms]
+    uses: With an attack
+    summary: Swap an attack for a ring of light at 30 feet, 2d6 + Wisdom or Charisma radiant, and fire another as a bonus action.
+    text: |
+      When you make an attack, you can choose to replace it with a ranged spell attack using your Wisdom or Charisma modifier (your choice), firing a ring of light towards a creature within 30 feet of you. On a hit, the attack does 2d6 + your Wisdom or Charisma modifier radiant damage.
+
+      On the same turn that you make this attack, you can use your bonus action to fire another ring of light.
+
+  - name: Searing Flame Burn
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: With an attack
+    summary: On a hit, 1d6 extra fire damage, and the target can't regain hit points until your next turn.
+    text: |
+      When you make an attack with this weapon, you can choose to wreathe it in searing flames. On a hit, the attack deals an additional 1d6 fire damage, and the target cannot regain hit points or gain temporary hit points until the start of your next turn as the burning flames sear their flesh.
+
+  - name: Spectral Lance
+    applicable: Polearms
+    fits: [group polearms]
+    uses: Action
+    summary: Hurl a phantom spear up to 60 feet for 3d6 + Constitution piercing, knocking a Large or smaller target prone.
+    text: |
+      You can use your action to create a phantasmic spear from this weapon, hurling it towards a creature within 60 feet of you. Make a ranged weapon attack against the target using your Constitution modifier. The attack deals 3d6 + your Constitution modifier piercing damage.
+
+      If the attack hits and the creature is Large or smaller, it is knocked prone.
+
+  - name: Spinning Flamewheel
+    applicable: Blades, polearms, double-sided weapons
+    fits: [group blades, group polearms, property double-sided]
+    uses: Action
+    summary: 2d6 fire to every creature within 10 feet (half on a save), plus one attack that deals fire damage.
+    text: |
+      As an action, you unleash a surge of fiery energy, causing your weapon to spin with searing flames. Every creature within a 10-foot radius of you must make a Dexterity saving throw with a DC equal to 8 + your Strength or Dexterity modifier (your choice) + your proficiency bonus.
+
+      - On a failed save, the creature takes 2d6 fire damage.
+      - On a successful save, the creature takes half as much damage.
+
+      You may make a single melee weapon attack as part of this action against one creature within reach. This attack deals fire damage instead of its normal damage type.
+
+  - name: Spinning Leaf Drop
+    applicable: Unarmed Gear, Flexible Weapons
+    fits: [group unarmed, group flexible]
+    uses: Reaction
+    summary: "Reaction after a 10-foot fall or jump: kick a creature for 1d6, take half the falling damage and land on your feet."
+    text: |
+      A martial art mimicking the descent of autumn leaves, turning gravity into a weapon. When you fall at least 10 feet or land from a jump of at least 10 feet, you can use your reaction to spin like a leaf in the wind, lashing out with a flurry of kicks. Make an unarmed strike against a creature you can see. On a hit:
+
+      - The attack deals 1d6 bludgeoning damage.
+      - You take half the falling damage you would normally take.
+      - You land gracefully, avoiding being knocked prone.
+
+  - name: Spinning Weapon
+    applicable: Non two-handed melee weapons except double-sided weapons  # brew: Non two-handed weapons except double-sided weapons
+    fits: [melee without two-handed]
+    except: [property double-sided]
+    uses: Bonus action
+    summary: Your weapon hovers and spins until your next turn, attacking any creature that enters its reach; your speed drops to 5 feet.
+    text: |
+      As a bonus action, you cause this weapon to hover and spin in front of you until the end of your next turn.
+
+      Until the spinning ends, you can make an attack against any creature that enters the reach of your weapon, and your speed is reduced to 5 feet.
+
+  - name: Storm Assault
+    applicable: Polearms, double-sided weapons
+    fits: [group polearms, property double-sided]
+    uses: Action
+    summary: Leap 10 feet on storm winds (1d4 as you rise, 1d6 as you land) and attack when you come down.
+    text: |
+      As an action, you leap 10 feet into the air. As you leap, every other creature within 5 feet of you takes 1d4 bludgeoning damage as the storm wind strikes them. You can choose to land in a position 10 feet away from your original location.
+
+      When you land, other creatures within 5 feet of your new position take 1d6 bludgeoning damage from a second storm wind, and you can make an attack against a creature within reach using this weapon.
+
+  - name: Storm Blade
+    applicable: Blades
+    fits: [group blades]
+    uses: With an attack
+    summary: Swap an attack for a gust that strikes up to 30 feet away for 3d6 + Dexterity bludgeoning.
+    text: |
+      When you make an attack, you can choose to replace the attack with a ranged weapon attack using your Dexterity modifier. The attack has a range of 30 feet and deals 3d6 + your Dexterity modifier bludgeoning damage.
+
+  - name: Storm Stomp
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Action
+    summary: "A 10-foot storm: Large or smaller creatures that fail a Strength save fall prone and can't move."
+    text: |
+      As an action, you stomp the ground, creating a storm in a 10-foot-radius sphere around you. Every other creature that is Large or smaller in the area must make a Strength saving throw with a DC of 8 + your Strength or Dexterity modifier (your choice) + your proficiency bonus. Upon failure, they are knocked prone and their speed is reduced to 0 until the end of their next turn.
+
+  - name: Storm Wall
+    applicable: Shield
+    fits: [shield]
+    uses: Reaction
+    summary: "Reaction: beat a melee or ranged attack roll with a Dexterity check to turn a hit into a miss; melee attackers are stunned. Fail and take double damage."
+    text: |
+      When a creature hits you with a melee or ranged weapon attack, you can use your reaction to swing this shield to deflect the attack using a wall of storm winds. Roll an ability check using your Dexterity modifier. The DC is equal to the attack roll total of the attack that hit you.
+
+      If you succeed, the attack is turned into a miss. If the attack was a melee weapon attack, the creature that hit you is stunned until the start of its next turn. While it is stunned, the next melee weapon attack that hits it is a critical hit.
+
+      If you fail the ability check, the damage you take from the attack is doubled.
+
+  - name: Stormcaller
+    applicable: Any non-finesse melee weapon  # brew: Any non-finesse weapon
+    fits: [melee without finesse]
+    uses: Action
+    summary: "Spin up storm winds for up to three turns: 1d6 slashing within 10 feet on a failed save, prone after two fails in a row."
+    text: |
+      As an action, you can spin this weapon to channel the tempests of Stormveil, causing every other creature within 10 feet of you to make a Strength saving throw with a DC equal to 8 + your Strength or Dexterity modifier (your choice) + your proficiency bonus.
+
+      Upon failure, the creature takes 1d6 slashing damage from the storm winds. You can repeat this action up to two times on subsequent turns. If the creature fails the save two rounds in a row, it is knocked prone.
+
+  - name: Sunflare Strike
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: With an attack
+    summary: Once per turn, a hit adds 2d6 radiant or fire damage and can blind the target.
+    text: |
+      When you make an attack with this weapon, you can choose to channel the brilliance of the sun into a devastating strike. The attack has the following properties:
+
+      - Damage: The target takes an additional 2d6 radiant or fire damage (your choice).
+      - Blinding Flash: The target must succeed on a Constitution saving throw (DC = 8 + your Ability modifier (of your choosing) + your proficiency bonus) or be blinded until the end of its next turn.
+
+      This ability can be used once per turn. If the attack misses, the radiant energy dissipates harmlessly.
+
+  - name: Thops' Barrier
+    applicable: Shield
+    fits: [shield]
+    uses: Reaction
+    summary: "Reaction: beat a melee attack or ranged spell attack with a Dexterity or Intelligence check to turn it into a miss. Fail and take double damage."
+    text: |
+      When a creature hits you with a melee weapon attack or ranged spell attack, you can use your reaction to swing this shield to deflect the attack using a magical forcefield. Roll an ability check using your Dexterity or Intelligence modifier (your choice). The DC is equal to the attack roll total of the attack that hit you.
+
+      If you succeed, the attack is turned into a miss. If the attack was a melee weapon attack, the creature that hit you is stunned until the start of its next turn. While it is stunned, the next melee weapon attack that hits it is a critical hit.
+
+      If you fail the ability check, the damage you take from the attack is doubled.
+
+  - name: Through and Through
+    applicable: Greatbow
+    fits: [weapon Greatbow]
+    uses: Action
+    summary: "A great arrow down a 240-foot line: 3d6 + Strength or Dexterity piercing on a failed Dexterity save."
+    text: |
+      As an action, you fire a mighty great arrow that can penetrate through enemies. Every creature in a 240-foot-long, 5-foot-wide line must make a Dexterity saving throw with a DC equal to 8 + your Strength or Dexterity modifier (your choice) + your proficiency bonus. Upon failure, they take 3d6 + your Strength or Dexterity modifier (your choice) piercing damage.
+
+  - name: White Shadow's Lure
+    applicable: Any melee weapon
+    fits: [melee]
+    uses: Action
+    duration: 1 minute  # added on the site; the brew has no Duration line
+    summary: Create a decoy within 60 feet for a minute; nearby humanoids that fail an Intelligence save attack it.
+    text: |
+      As an action, silently create a white shadow at any point within 60 feet of you that lasts for one minute.
+
+      The white shadow tricks nearby enemies into attacking it in a 30-foot radius around itself. Humanoids that enter the area or start their turn in it must make an Intelligence saving throw with a DC equal to 8 + your Ability modifier (your choice) + your proficiency bonus. Upon failure, they perceive the shadow as a hated enemy, and are compelled to attack it until the start of their next turn.

@@ -1,0 +1,107 @@
+---
+/**
+ * "Your level" for the Echoes of Battle pages. Choosing a level:
+ *   - grows every d6 on the page by the Echo Damage table (Damage Scaling),
+ *   - shows your character tier and how many uses you get per rest,
+ *   - shows "+N stress" next to every echo above your tier (Uses).
+ * The level is kept on this device (localStorage), so every echo page opens at it.
+ *   <EchoLevel />
+ */
+import { ordinal } from '../../lib/dnd/echoes';
+---
+
+<div class="ab-level" data-pagefind-ignore>
+	<label class="ab-select">
+		<span>Your level</span>
+		<select data-echo-level aria-label="Your character's level">
+			<option value="">Not set</option>
+			{Array.from({ length: 20 }, (_, i) => <option value={i + 1}>{ordinal(i + 1)}</option>)}
+		</select>
+	</label>
+	<p class="ab-level__info" data-level-info aria-live="polite">
+		Choose your level to see each echo’s dice at your level, your uses and any stress.
+	</p>
+</div>
+
+<script>
+	const KEY = 'akkadia-dnd-level';
+	const STEPS: [number, number][] = [
+		[5, 1],
+		[9, 2],
+		[13, 3],
+		[17, 4],
+		[20, 5],
+	];
+	const ordinal = (n: number) => {
+		const s = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th';
+		return `${n}${s}`;
+	};
+	const tierOf = (level: number) => (level < 5 ? 1 : level < 11 ? 2 : level < 17 ? 3 : 4);
+
+	function read(): number {
+		try {
+			const v = Number(localStorage.getItem(KEY));
+			return v >= 1 && v <= 20 ? v : 0;
+		} catch {
+			return 0;
+		}
+	}
+	function save(level: number) {
+		try {
+			if (level) localStorage.setItem(KEY, String(level));
+			else localStorage.removeItem(KEY);
+		} catch {
+			/* storage off: the level still works on this page */
+		}
+	}
+
+	function apply(level: number) {
+		const extra = level ? STEPS.filter(([l]) => level >= l).length : 0;
+		const tier = level ? tierOf(level) : 0;
+		const pb = level ? Math.ceil(level / 4) + 1 : 0;
+
+		for (const sel of document.querySelectorAll<HTMLSelectElement>('[data-echo-level]')) sel.value = level ? String(level) : '';
+
+		for (const d of document.querySelectorAll<HTMLElement>('.ab-d6')) {
+			const n = Number(d.dataset.n);
+			d.textContent = `${n + extra}d6`;
+			d.classList.toggle('is-up', extra > 0);
+			if (extra > 0) d.title = `${n}d6 + ${extra}d6 at ${ordinal(level)} level (Echo Damage)`;
+			else d.removeAttribute('title');
+		}
+
+		for (const s of document.querySelectorAll<HTMLElement>('[data-stress-tier]')) {
+			const stress = tier ? Math.max(0, Number(s.dataset.stressTier) - tier) : 0;
+			s.hidden = stress === 0;
+			if (s.dataset.long !== undefined) {
+				s.querySelector<HTMLElement>('[data-stress-n]')!.textContent = String(stress);
+				const ct = s.querySelector<HTMLElement>('[data-char-tier]');
+				if (ct) ct.textContent = String(tier);
+			} else s.textContent = `+${stress} stress`;
+		}
+
+		for (const info of document.querySelectorAll<HTMLElement>('[data-level-info]')) {
+			info.textContent = level
+				? [
+						`Tier ${tier} character`,
+						`${pb} uses per short or long rest`,
+						extra ? `every d6 rolls +${extra}d6` : 'd6s as written until 5th level',
+					].join(' · ')
+				: 'Choose your level to see each echo’s dice at your level, your uses and any stress.';
+		}
+	}
+
+	let level = read();
+	apply(level);
+	for (const sel of document.querySelectorAll<HTMLSelectElement>('[data-echo-level]')) {
+		sel.addEventListener('change', () => {
+			level = sel.value ? Number(sel.value) : 0;
+			save(level);
+			apply(level);
+		});
+	}
+	// Another tab changed the level: follow it.
+	window.addEventListener('storage', (e) => {
+		if (e.key === KEY) apply((level = read()));
+	});
+</script>

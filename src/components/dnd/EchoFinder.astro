@@ -1,0 +1,178 @@
+---
+/**
+ * The echo finder on the Echoes of Battle overview: choose a weapon (or a shield) to see every
+ * echo it can hold, then narrow by tier, by what using it takes, or by any word.
+ * Put <EchoLevel /> above it so the dice and stress follow your level.
+ */
+import { getDnd } from '../../lib/dnd/data';
+import { ECHO_USES, echoInline, getEchoes } from '../../lib/dnd/echoes';
+import { slugify } from '../../lib/slug';
+
+const dnd = await getDnd();
+const { echoes, tiers } = await getEchoes();
+const groups = dnd.groups.filter((g) => g.type !== 'Switch');
+const switches = dnd.groups.filter((g) => g.type === 'Switch');
+
+// For each weapon, the rows (by position) of the echoes it can hold: { "axes/greataxe": [0, 4, ...] }.
+const fits: Record<string, number[]> = {};
+echoes.forEach((e, i) => {
+	for (const f of e.fits) (fits[`${f.weapon.group.id}/${f.weapon.slug}`] ??= []).push(i);
+	if (e.shield) (fits.shield ??= []).push(i);
+});
+// The form a switch weapon holds an echo in: { "switch/gunsword": { 3: "sword, bastard form" } }.
+const forms: Record<string, Record<number, string>> = {};
+echoes.forEach((e, i) => {
+	for (const f of e.fits) if (f.form) (forms[`${f.weapon.group.id}/${f.weapon.slug}`] ??= {})[i] = f.form;
+});
+const used = ECHO_USES.filter((u) => echoes.some((e) => e.uses === u));
+const searchText = (e: (typeof echoes)[number]) =>
+	[e.name, e.applicable, e.uses, e.duration, e.summary, e.text].filter(Boolean).join(' ').toLowerCase();
+---
+
+<div class="ab-efinder" data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<label class="ab-select">
+			<span>Your weapon</span>
+			<select data-weapon aria-label="The weapon or shield to put an echo in">
+				<option value="">Any weapon</option>
+				{
+					groups.map((g) => (
+						<optgroup label={g.name}>
+							{g.weapons.map((w) => (
+								<option value={`${g.id}/${w.slug}`}>{w.title}</option>
+							))}
+						</optgroup>
+					))
+				}
+				{
+					switches.map((g) => (
+						<optgroup label={g.name}>
+							{g.weapons.map((w) => (
+								<option value={`${g.id}/${w.slug}`}>{w.title}</option>
+							))}
+						</optgroup>
+					))
+				}
+				<optgroup label="Shields">
+					<option value="shield">Shield</option>
+				</optgroup>
+			</select>
+		</label>
+		<input class="ab-input" type="search" data-q placeholder="Filter echoes, e.g. prone or fire" aria-label="Filter echoes" />
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<div class="ab-chips" role="group" aria-label="Tier">
+		<button type="button" class="ab-chip" data-tier="" aria-pressed="true">All tiers</button>
+		{
+			tiers.map((t) => (
+				<button type="button" class="ab-chip" data-tier={t.tier} aria-pressed="false">
+					{t.label}
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-chips" role="group" aria-label="What using it takes">
+		<button type="button" class="ab-chip" data-use="" aria-pressed="true">Anything</button>
+		{
+			used.map((u) => (
+				<button type="button" class="ab-chip" data-use={slugify(u)} aria-pressed="false">
+					{u}
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-scroll">
+		<table class="ab-table ab-stack">
+			<thead>
+				<tr>
+					<th>Echo</th>
+					<th class="ab-c">Tier</th>
+					<th>Uses</th>
+					<th>What it does</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					echoes.map((e, i) => (
+						<tr data-i={i} data-tier={e.tier.tier} data-use={slugify(e.uses)} data-text={searchText(e)}>
+							<td data-l="Echo">
+								<a class="ab-weapon-link" href={e.href}>
+									{e.name}
+								</a>
+								<small class="ab-efinder__form" hidden />
+								<span class="ab-badge ab-stress" data-stress-tier={e.tier.tier} hidden />
+							</td>
+							<td data-l="Tier" class="ab-c">
+								{e.tier.tier}
+							</td>
+							<td data-l="Uses">
+								{e.uses}
+								{e.duration && <small>{e.duration}</small>}
+							</td>
+							<td data-l="Does" set:html={echoInline(e.summary)} />
+						</tr>
+					))
+				}
+				<tr class="ab-empty" hidden>
+					<td colspan="4">No echo fits all of that. Try fewer filters.</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<script is:inline type="application/json" data-fits set:html={JSON.stringify({ fits, forms })} />
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-efinder')) {
+		const { fits, forms } = JSON.parse(root.querySelector('[data-fits]')!.textContent || '{}') as {
+			fits: Record<string, number[]>;
+			forms: Record<string, Record<string, string>>;
+		};
+		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr:not(.ab-empty)')];
+		const empty = root.querySelector<HTMLTableRowElement>('.ab-empty')!;
+		const weapon = root.querySelector<HTMLSelectElement>('[data-weapon]')!;
+		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
+		const count = root.querySelector<HTMLElement>('[data-count]')!;
+		let tier = '';
+		let use = '';
+
+		function draw() {
+			const holds = weapon.value ? new Set(fits[weapon.value] ?? []) : null;
+			const form = forms[weapon.value] ?? {};
+			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+			let shown = 0;
+			for (const row of rows) {
+				const i = Number(row.dataset.i);
+				const text = row.dataset.text ?? '';
+				const ok =
+					(!holds || holds.has(i)) &&
+					(!tier || row.dataset.tier === tier) &&
+					(!use || row.dataset.use === use) &&
+					words.every((w) => text.includes(w));
+				row.hidden = !ok;
+				if (ok) shown++;
+				const note = row.querySelector<HTMLElement>('.ab-efinder__form')!;
+				note.hidden = !form[i];
+				note.textContent = form[i] ? `In its ${form[i]}` : '';
+			}
+			empty.hidden = shown > 0;
+			count.textContent = `${shown} of ${rows.length}`;
+		}
+
+		root.addEventListener('click', (e) => {
+			const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('button.ab-chip');
+			if (!chip) return;
+			if (chip.dataset.tier !== undefined) {
+				tier = chip.dataset.tier;
+				for (const b of root.querySelectorAll('[data-tier].ab-chip')) b.setAttribute('aria-pressed', String(b === chip));
+			} else if (chip.dataset.use !== undefined) {
+				use = chip.dataset.use;
+				for (const b of root.querySelectorAll('[data-use].ab-chip')) b.setAttribute('aria-pressed', String(b === chip));
+			}
+			draw();
+		});
+		weapon.addEventListener('change', draw);
+		q.addEventListener('input', draw);
+		draw();
+	}
+</script>

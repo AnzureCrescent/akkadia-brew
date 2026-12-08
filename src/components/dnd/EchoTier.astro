@@ -1,0 +1,59 @@
+---
+/**
+ * A tier page: "Your level", then every echo of the tier in a table. Each name opens the echo's page.
+ *   <EchoTier />
+ * The echoes are src/content/dnd/echoes/<this page's file name>.yaml.
+ */
+import { failOnProblems } from '../../lib/checks';
+import { echoInline, getEchoes, priceText } from '../../lib/dnd/echoes';
+import EchoLevel from './EchoLevel.astro';
+
+const { entry } = Astro.locals.starlightRoute;
+const { tiers, finderHref, stressHref } = await getEchoes();
+const tier = tiers.find((t) => entry.id === `dnd/echoes/${t.key}`);
+if (!tier) {
+	failOnProblems(entry.filePath ?? entry.id, ['<EchoTier /> is on this page, but the page has no "echoes:" line in its frontmatter.']);
+}
+const { echoes } = tier!;
+---
+
+<p class="ab-lead">
+	{echoes.length} echoes, from A to Z. Each costs {priceText(tier!)}. Choose one to open its page, or use the{' '}
+	<a href={finderHref}>finder</a> to see what your weapon can hold.
+</p>
+<EchoLevel />
+<p class="ab-note ab-echo__stress" data-stress-tier={tier!.tier} data-long hidden>
+	At your level, each of these echoes also costs <strong data-stress-n></strong> <a href={stressHref}>stress</a> per use:
+	they’re Tier {tier!.tier}, and you’re a Tier <span data-char-tier></span> character.
+</p>
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-etier">
+		<thead>
+			<tr>
+				<th>Echo</th>
+				<th>Uses</th>
+				<th>Applicable to</th>
+				<th>What it does</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				echoes.map((e) => (
+					<tr>
+						<td data-l="Echo">
+							<a class="ab-weapon-link" href={e.href}>
+								{e.name}
+							</a>
+						</td>
+						<td data-l="Uses">
+							{e.uses}
+							{e.duration && <small>{e.duration}</small>}
+						</td>
+						<td data-l="For">{e.applicable}</td>
+						<td data-l="Does" set:html={echoInline(e.summary)} />
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>

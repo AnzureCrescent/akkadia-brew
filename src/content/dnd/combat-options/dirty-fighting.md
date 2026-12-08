@@ -8,7 +8,7 @@ summary: "With the Upper Hand, restrain, headlock, blind or stun with a grapple 
 
 Dirty fighting is a catch-all name for the frowned-upon grappling techniques that exploit an opponent.
 
-If you have [the Upper Hand](/dnd/combat-options/#the-upper-hand) against your target, you can replace one of your attacks with a dirty move from the list below. Make a contested grapple check against the target. If you fail, you provoke an opportunity attack from it. If you succeed, the dirty move takes effect.
+If you have [the Upper Hand](/dnd/conditions/#the-upper-hand) against your target, you can replace one of your attacks with a dirty move from the list below. Make a contested grapple check against the target. If you fail, you provoke an opportunity attack from it. If you succeed, the dirty move takes effect.
 
 ***Restrain.*** The target is grappled and restrained by you.
 

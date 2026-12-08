@@ -1,0 +1,27 @@
+---
+/**
+ * One page per echo, built from src/content/dnd/echoes/tier-<n>.yaml.
+ * Address: /dnd/echoes/<tier>/<echo>/, e.g. /dnd/echoes/tier-1/barbaric-roar/
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import EchoBlock from '../../../../components/dnd/EchoBlock.astro';
+import EchoLevel from '../../../../components/dnd/EchoLevel.astro';
+import { getEchoes } from '../../../../lib/dnd/echoes';
+
+export async function getStaticPaths() {
+	const { echoes } = await getEchoes();
+	return echoes.map((e) => ({ params: { tier: e.tier.key, echo: e.anchor } }));
+}
+
+const { echoes, overviewHref } = await getEchoes();
+const echo = echoes.find((e) => e.tier.key === Astro.params.tier && e.anchor === Astro.params.echo)!;
+---
+
+<StarlightPage frontmatter={{ title: echo.name, description: echo.summary.replace(/\*/g, ''), tableOfContents: false }}>
+	<p class="ab-eyebrow">
+		<em>Tier {echo.tier.tier} Echo of Battle</em> · <a href={echo.tier.href}>{echo.tier.title}</a> ·{' '}
+		<a href={overviewHref}>All echoes</a>
+	</p>
+	<EchoLevel />
+	<EchoBlock echo={echo} />
+</StarlightPage>

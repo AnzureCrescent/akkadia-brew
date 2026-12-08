@@ -1,0 +1,22 @@
+---
+/** One card per tier on the Echoes of Battle overview: how many echoes, the price, and who pays stress. */
+import { getEchoes, priceText, stressLine } from '../../lib/dnd/echoes';
+
+const { tiers } = await getEchoes();
+---
+
+<div class="ab-cards ab-echo-cards">
+	{
+		tiers.map((t) => (
+			<a class="ab-card" href={t.href}>
+				<b>
+					{t.label}
+					<span class="ab-badge">{t.echoes.length} echoes</span>
+				</b>
+				<span>
+					{priceText(t)[0].toUpperCase() + priceText(t).slice(1)} each. {stressLine(t.tier)}
+				</span>
+			</a>
+		))
+	}
+</div>
