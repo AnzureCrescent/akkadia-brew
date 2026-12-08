@@ -112,6 +112,11 @@ export default defineConfig({
 											collapsed: true,
 											items: [{ autogenerate: { directory: 'dnd/classes/cleric' } }],
 										},
+										{
+											label: 'Dragon Knight',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/dragon-knight' } }],
+										},
 									],
 								},
 								none('Backgrounds', '/dnd/#character-options'),

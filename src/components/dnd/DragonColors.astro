@@ -1,0 +1,86 @@
+---
+/**
+ * Dragon Knight overview: "Choosing Your Dragon", one row per dragon color, putting together the
+ * Dragon Covenant and Breath Weapons tables (Class Features) and the Covenant Adjustments table
+ * (Dragon Companion). Claude's summary: if one of those tables changes, change the row here too.
+ * The Platinum and Shadow rows come from those Practices' 3rd-level features.
+ */
+import { withBase } from '../../lib/url';
+
+const traits = withBase('/dnd/classes/dragon-knight/dragon-companion/#traits');
+
+// color, damage type, breath shape, breath save, immunity, extra speed, trait
+const colors: [string, string, 'Line' | 'Cone', 'Dex' | 'Con', string, 'Swim' | 'Climb', string][] = [
+	['Black', 'Acid', 'Line', 'Dex', 'Acid', 'Swim', 'Amphibious'],
+	['Blue', 'Lightning', 'Line', 'Dex', 'Lightning', 'Climb', ''],
+	['Brass', 'Fire', 'Line', 'Dex', 'Fire', 'Climb', ''],
+	['Bronze', 'Lightning', 'Line', 'Dex', 'Lightning', 'Swim', 'Amphibious'],
+	['Copper', 'Acid', 'Line', 'Dex', 'Acid', 'Climb', ''],
+	['Gold', 'Fire', 'Cone', 'Dex', 'Fire', 'Swim', 'Amphibious'],
+	['Green', 'Poison', 'Cone', 'Con', 'Poison, and the poisoned condition', 'Swim', 'Amphibious'],
+	['Red', 'Fire', 'Cone', 'Dex', 'Fire', 'Climb', ''],
+	['Silver', 'Cold', 'Cone', 'Con', 'Cold', 'Climb', ''],
+	['White', 'Cold', 'Cone', 'Con', 'Cold', 'Climb', 'Ice Walk'],
+];
+
+// From 3rd level, these Practices change the dragon whatever its color.
+const practices: [string, string, string, 'Line' | 'Cone', 'Dex' | 'Con'][] = [
+	['Platinum', '/dnd/classes/dragon-knight/platinum/#draconic-radiance', 'Radiant', 'Line', 'Dex'],
+	['Shadow', '/dnd/classes/dragon-knight/shadow/#draconic-darkness', 'Necrotic', 'Cone', 'Con'],
+];
+---
+
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-dragon-colors">
+		<thead>
+			<tr>
+				<th>Color</th>
+				<th>Damage type</th>
+				<th>Breath</th>
+				<th>Immunity</th>
+				<th>Speed</th>
+				<th>Trait</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				colors.map(([color, type, shape, save, immune, speed, trait]) => (
+					<tr>
+						<td data-l="Color">
+							<b>{color}</b>
+						</td>
+						<td data-l="Damage type">{type}</td>
+						<td data-l="Breath">
+							{shape}, {save} save
+						</td>
+						<td data-l="Immunity">{immune}</td>
+						<td data-l="Speed">{speed}</td>
+						<td data-l="Trait">{trait ? <a href={traits}>{trait}</a> : '—'}</td>
+					</tr>
+				))
+			}
+			<tr class="ab-dragon-colors__group">
+				<th colspan="6" scope="colgroup">From 3rd level, whatever its color</th>
+			</tr>
+			{
+				practices.map(([name, href, type, shape, save]) => (
+					<tr>
+						<td data-l="Color">
+							<b>{name}</b>
+							<small>
+								<a href={withBase(href)}>{name} Practice</a>
+							</small>
+						</td>
+						<td data-l="Damage type">{type}</td>
+						<td data-l="Breath">
+							{shape}, {save} save
+						</td>
+						<td data-l="Immunity">{type} only, instead of its color's</td>
+						<td data-l="Speed">Its color's</td>
+						<td data-l="Trait">Its color's</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>

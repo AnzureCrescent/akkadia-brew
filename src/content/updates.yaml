@@ -6,6 +6,12 @@
 
 - date: 2026-12-08
   system: dnd
+  title: Dragon Knight
+  link: /dnd/classes/dragon-knight/
+  note: The first whole new class on the site. Dragon knights fight beside a dragon companion that grows from a clumsy hatchling into a breath-wielding mount. Its class features, the dragon's stat block, and the Rider, Elemental, Platinum and Shadow Practices each have a page.
+
+- date: 2026-12-08
+  system: dnd
   title: Cleric
   link: /dnd/classes/cleric/
   note: A new Divine Domain, the Sleep Domain, for the book cleric and the Alternate Cleric. Its clerics stay aware in their sleep, drowse their foes in a cloud that follows them, and put an ally into a sleep that shields and heals it. Drowsy is now on the Conditions page.

@@ -1,0 +1,213 @@
+---
+/**
+ * Dragon Companion page: "Your Dragon by Level", what the dragon companion has at each level where
+ * something about it changes. Claude's summary of the Class Features page (Companion's Bond,
+ * Dragon's Fury, Draconic Growth, Rending Strikes, Breath Weapon, Draconic Advancement, Coordinated
+ * Assault, Titanic Roar, Ancient Resistance, Fulfilled Covenant). If one of those changes, change
+ * the matching row here too. Each row shows everything the dragon has at that level, not just what's new.
+ * At 5th level Rending Strikes grows both bite dice to 2d6 (the user's ruling, 2026-12-08).
+ */
+import { ordinal } from '../../lib/dnd/feats';
+import { withBase } from '../../lib/url';
+
+const features = '/dnd/classes/dragon-knight/class-features/';
+
+interface Row {
+	level: number;
+	/** The features that change the dragon at this level: [name, anchor on Class Features]. */
+	from: [string, string][];
+	size: string;
+	speed: string;
+	/** A short line under the speed. */
+	speedNote?: string;
+	/** Lines for the Attacks cell; a single string when it can't attack. */
+	attacks: string[] | string;
+	/** Breath Weapon: [dice, line, cone]. */
+	breath?: [string, string, string];
+	isNew: string;
+}
+
+const fury = (bite: string, tail: string, wing: string, claw = '2d6') => [
+	`Claw ${claw}`,
+	`Bite ${bite}`,
+	`Tail ${tail}`,
+	`Wing ${wing}`,
+];
+
+const rows: Row[] = [
+	{
+		level: 1,
+		from: [["Companion's Bond", 'companions-bond']],
+		size: 'Medium',
+		speed: '20 ft., fly 30 ft.',
+		speedNote: 'Falls if it ends its turn in the air',
+		attacks: "Can't take the Attack action",
+		isNew: "Acts on your turn and obeys your commands. Can't be ridden.",
+	},
+	{
+		level: 2,
+		from: [["Dragon's Fury", 'dragons-fury']],
+		size: 'Medium',
+		speed: '20 ft., fly 30 ft.',
+		speedNote: 'Falls if it ends its turn in the air',
+		attacks: fury('1d6 + 1d6', '1d6, reach 5 ft.', '5 ft., push 5 ft.', '1d6'),
+		isNew: 'Takes the Attack action, with its bite, tail and wing attacks.',
+	},
+	{
+		level: 5,
+		from: [
+			['Draconic Growth', 'draconic-growth'],
+			['Rending Strikes', 'rending-strikes'],
+		],
+		size: 'Medium',
+		speed: '30 ft., fly 45 ft.',
+		attacks: fury('2d6 + 2d6', '2d6, reach 5 ft.', '5 ft., push 5 ft.'),
+		isNew: 'Stays in the air at the end of its turn. Its attacks count as magical.',
+	},
+	{
+		level: 6,
+		from: [
+			['Breath Weapon', 'breath-weapon'],
+			["Dragon's Fury", 'dragons-fury'],
+		],
+		size: 'Medium',
+		speed: '30 ft., fly 45 ft.',
+		attacks: fury('2d6 + 2d6', '2d6, reach 10 ft.', '10 ft., push 10 ft.'),
+		breath: ['4d8', 'Line 5 × 30 ft.', 'Cone 15 ft.'],
+		isNew: 'Breath Weapon, once per short or long rest.',
+	},
+	{
+		level: 9,
+		from: [
+			['Draconic Advancement', 'draconic-advancement'],
+			['Draconic Growth', 'draconic-growth'],
+		],
+		size: 'Large',
+		speed: '40 ft., fly 60 ft.',
+		attacks: fury('2d6 + 2d6', '2d6, reach 10 ft.', '10 ft., push 10 ft.'),
+		breath: ['4d8', 'Line 5 × 30 ft.', 'Cone 15 ft.'],
+		isNew: 'Can be ridden, and can fly carrying a creature it has grappled. Advantage on all saving throws while it can see you.',
+	},
+	{
+		level: 10,
+		from: [
+			["Dragon's Fury", 'dragons-fury'],
+			['Breath Weapon', 'breath-weapon'],
+		],
+		size: 'Large',
+		speed: '40 ft., fly 60 ft.',
+		attacks: fury('2d6 + 3d6', '2d6, reach 15 ft.', '15 ft., push 15 ft.'),
+		breath: ['6d8', 'Line 10 × 60 ft.', 'Cone 30 ft.'],
+		isNew: 'Bigger bite, tail, wing and breath.',
+	},
+	{
+		level: 11,
+		from: [['Coordinated Assault', 'coordinated-assault']],
+		size: 'Large',
+		speed: '40 ft., fly 60 ft.',
+		attacks: fury('2d6 + 3d6', '2d6, reach 15 ft.', '15 ft., push 15 ft.'),
+		breath: ['6d8', 'Line 10 × 60 ft.', 'Cone 30 ft.'],
+		isNew: 'When you miss with a weapon attack on your turn, it can use its reaction to make one claw attack.',
+	},
+	{
+		level: 13,
+		from: [['Titanic Roar', 'titanic-roar']],
+		size: 'Large',
+		speed: '40 ft., fly 60 ft.',
+		attacks: fury('2d6 + 3d6', '2d6, reach 15 ft.', '15 ft., push 15 ft.'),
+		breath: ['6d8', 'Line 10 × 60 ft.', 'Cone 30 ft.'],
+		isNew: 'Titanic Roar: creatures of your choice within 20 feet make a Wisdom save or are frightened of it for 1 minute. Once per long rest.',
+	},
+	{
+		level: 14,
+		from: [
+			["Dragon's Fury", 'dragons-fury'],
+			['Breath Weapon', 'breath-weapon'],
+		],
+		size: 'Large',
+		speed: '40 ft., fly 60 ft.',
+		attacks: fury('2d6 + 4d6', '2d6, reach 20 ft.', '20 ft., push 20 ft.'),
+		breath: ['8d8', 'Line 10 × 120 ft.', 'Cone 60 ft.'],
+		isNew: 'Its biggest bite, tail, wing and breath.',
+	},
+	{
+		level: 17,
+		from: [['Ancient Resistance', 'ancient-resistance']],
+		size: 'Large',
+		speed: '40 ft., fly 60 ft.',
+		attacks: fury('2d6 + 4d6', '2d6, reach 20 ft.', '20 ft., push 20 ft.'),
+		breath: ['8d8', 'Line 10 × 120 ft.', 'Cone 60 ft.'],
+		isNew: 'When it fails a saving throw, you can have it succeed instead. Once per long rest, shared with your own saves.',
+	},
+	{
+		level: 20,
+		from: [['Fulfilled Covenant', 'fulfilled-covenant']],
+		size: 'Large',
+		speed: '40 ft., fly 60 ft.',
+		attacks: fury('2d6 + 4d6', '2d6, reach 20 ft.', '20 ft., push 20 ft.'),
+		breath: ['8d8', 'Line 10 × 120 ft.', 'Cone 60 ft.'],
+		isNew: 'Shares one pool of hit points with you.',
+	},
+];
+---
+
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-dragon-levels">
+		<thead>
+			<tr>
+				<th>Level</th>
+				<th>Size and speed</th>
+				<th>Attacks</th>
+				<th>Breath</th>
+				<th>New at this level</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				rows.map((r) => (
+					<tr>
+						<td data-l="Level">
+							<b>{ordinal(r.level)}</b>
+							<small>
+								{r.from.map(([name, anchor], i) => (
+									<>
+										{i > 0 && ', '}
+										<a href={withBase(`${features}#${anchor}`)}>{name}</a>
+									</>
+								))}
+							</small>
+						</td>
+						<td data-l="Size and speed">
+							<span class="ab-line">{r.size}</span>
+							<span class="ab-line">{r.speed}</span>
+							{r.speedNote && <small>{r.speedNote}</small>}
+						</td>
+						<td data-l="Attacks">
+							{typeof r.attacks === 'string' ? (
+								r.attacks
+							) : (
+								<ul class="ab-dragon-levels__attacks">
+									{r.attacks.map((a) => (
+										<li>{a}</li>
+									))}
+								</ul>
+							)}
+						</td>
+						<td data-l="Breath">
+							{r.breath ? (
+								<>
+									<b>{r.breath[0]}</b>
+									<span class="ab-line">{r.breath[1]}</span>
+									<span class="ab-line">{r.breath[2]}</span>
+								</>
+							) : (
+								'—'
+							)}
+						</td>
+						<td data-l="New at this level">{r.isNew}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>

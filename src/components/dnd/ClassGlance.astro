@@ -1,0 +1,30 @@
+---
+/**
+ * The at-a-glance strip at the top of a class overview, like the race pages' strip.
+ *   <ClassGlance cells={[['Hit Die', 'd10'], ['Saving throws', 'Constitution, Charisma']]} />
+ * A cell can link somewhere: ['Role', 'Martial, with a dragon', '/dnd/classes/dragon-knight/dragon-companion/'].
+ */
+import { withBase } from '../../lib/url';
+
+interface Props {
+	cells: ([string, string] | [string, string, string])[];
+}
+---
+
+<div class="ab-stats ab-glance ab-class-glance">
+	{
+		Astro.props.cells.map(([label, value, href]) =>
+			href ? (
+				<a class="ab-stat" href={withBase(href)}>
+					<b>{label}</b>
+					<span>{value}</span>
+				</a>
+			) : (
+				<div class="ab-stat">
+					<b>{label}</b>
+					<span>{value}</span>
+				</div>
+			),
+		)
+	}
+</div>

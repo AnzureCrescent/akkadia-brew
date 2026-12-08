@@ -11,7 +11,8 @@ import { ordinal } from './feats';
  *   *3rd-level Bombardier feature*
  *   *9th-level Bombardier feature (10th level for the Alternate Artificer)*
  * so the overview's Features by Level table follows the page. The name in the line can be the page
- * title or its last words: "*3rd-level Banshee feature*" on the page "Path of the Banshee".
+ * title, its last words or its first words: "*3rd-level Banshee feature*" on the page "Path of the
+ * Banshee", "*3rd-level Rider feature*" on the page "Rider Practice".
  */
 
 type Page = CollectionEntry<'docs'>;
@@ -65,7 +66,8 @@ export async function featuresOf(page: Page, pageHeadings?: Heading[]): Promise<
 	for (const s of sections(page.body ?? '')) {
 		const m = FEATURE_LINE.exec(s.first);
 		if (!m) continue;
-		if (m[2] !== page.data.title && !page.data.title.endsWith(` ${m[2]}`)) {
+		const title = page.data.title;
+		if (m[2] !== title && !title.endsWith(` ${m[2]}`) && !title.startsWith(`${m[2]} `)) {
 			problems.push(
 				`The feature "${s.heading}" says it's a ${m[2]} feature, but the page is ${page.data.title}. ` +
 					`Its line should read *${ordinal(Number(m[1]))}-level ${page.data.title} feature*.`,

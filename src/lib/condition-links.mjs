@@ -2,7 +2,8 @@
  * Links condition names in the D&D rules to the Conditions page, so a tap opens their rules in a
  * popup (ConditionPopup.astro). The first time each condition is named in a document (a page, a feat,
  * a combat option, a weapon property...), the word becomes a link: "knocked prone" → prone → #prone.
- * Words inside links, headings, code and table headers are left alone.
+ * Words inside links, headings, code and table headers are left alone, and so is a word that isn't
+ * the condition ("you may have frightened travelers"): write it as <span class="ab-plain">frightened</span>.
  * (A hast plugin for Astro's Markdown processor, Sätteri, like base-links.mjs.)
  */
 
@@ -74,6 +75,8 @@ export function conditionLinks(base = '/') {
 				for (let p = ctx.parent(node); p && p.type !== 'root'; p = ctx.parent(p)) {
 					const tag = p.tagName ?? p.name;
 					if (tag && SKIP.has(String(tag).toLowerCase())) return;
+					const cls = p.properties?.className ?? p.attributes?.find?.((a) => a.name === 'class')?.value;
+					if (cls && (Array.isArray(cls) ? cls : String(cls).split(/\s+/)).includes('ab-plain')) return;
 				}
 				const parts = splitConditions(node.value, linked, own);
 				if (parts.length === 1 && typeof parts[0] === 'string') return;

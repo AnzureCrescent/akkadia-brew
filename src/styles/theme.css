@@ -2827,6 +2827,10 @@ a.ab-cond {
 .sl-markdown-content .ab-subclass-cards .ab-card {
 	border-top: 3px solid var(--ab-acc);
 }
+/* Four subclasses (the Dragon Knight's Practices): two by two instead of three and one. */
+.sl-markdown-content .ab-subclass-cards:has(> .ab-card:nth-child(4):last-child) {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
 .sl-markdown-content .ab-subclass-table td:first-child b {
 	white-space: nowrap;
 }
@@ -2991,4 +2995,86 @@ a.ab-cond {
 }
 .sl-markdown-content .ab-sleep-dice th {
 	white-space: normal;
+}
+
+/* Dragon Knight: label lines like "Hit Dice: 1d10..." kept close together, and the brew's credits. */
+.sl-markdown-content .ab-statlines > p {
+	margin: 0;
+}
+.sl-markdown-content .ab-statlines > p + p {
+	margin-top: 0.2rem;
+}
+.sl-markdown-content .ab-statlines + .ab-statlines {
+	margin-top: 0.9rem;
+}
+.sl-markdown-content .ab-credits {
+	color: var(--ab-muted);
+	font-size: 0.9rem;
+}
+.sl-markdown-content .ab-credits > p {
+	margin: 0;
+}
+.sl-markdown-content .ab-credits > p + p {
+	margin-top: 0.15rem;
+}
+.sl-markdown-content .ab-credits > p:last-child {
+	margin-top: 0.75rem;
+}
+.sl-markdown-content .ab-credits strong {
+	color: var(--ab-ink);
+}
+
+/* Dragon Knight: the class glance strip (three by two), the dragon by level and by color tables. */
+.sl-markdown-content .ab-class-glance {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+@media (max-width: 30rem) {
+	.sl-markdown-content .ab-class-glance {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+a.ab-stat {
+	color: inherit;
+	text-decoration: none;
+}
+a.ab-stat:hover {
+	border-color: var(--ab-acc);
+}
+.sl-markdown-content :is(.ab-dragon-levels, .ab-dragon-colors) {
+	display: table;
+	width: 100%;
+	font-size: 0.9rem;
+}
+.sl-markdown-content :is(.ab-dragon-levels, .ab-dragon-colors) td small {
+	display: block;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-dragon-levels td:first-child {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-dragon-levels td:first-child small {
+	white-space: normal;
+	min-width: 6.5rem;
+}
+.sl-markdown-content .ab-dragon-levels__attacks {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.sl-markdown-content .ab-dragon-levels__attacks li {
+	margin: 0;
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-dragon-colors .ab-dragon-colors__group th {
+	padding-top: 0.9rem;
+	text-align: start;
+}
+.sl-markdown-content .ab-dragon-levels .ab-line,
+.sl-markdown-content .ab-dragon-levels td[data-l='Breath'] b {
+	display: block;
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-dragon-colors td[data-l='Breath'] {
+	white-space: nowrap;
 }
