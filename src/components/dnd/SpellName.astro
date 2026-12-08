@@ -1,0 +1,24 @@
+---
+/**
+ * The Spell cell of a spell table: the name (a link to its card), an ALT tag, and its one-line
+ * summary if it has one.
+ */
+import { inlineMarkdown } from '../../lib/dnd/feats';
+import { getSpells, type Spell } from '../../lib/dnd/spells';
+
+interface Props {
+	spell: Spell;
+}
+const { spell } = Astro.props;
+const { rulesHref } = await getSpells();
+---
+
+<a class="ab-weapon-link ab-spell-link" href={spell.href}>{spell.name}</a>
+{
+	spell.alt && (
+		<a class="ab-badge ab-badge--alt" href={`${rulesHref}#alt-spells`} title="An alternate version of a spell that already exists">
+			ALT
+		</a>
+	)
+}
+{spell.summary && <small set:html={inlineMarkdown(spell.summary)} />}

@@ -1,0 +1,31 @@
+---
+/** The Hemomancy Costs table on Spellcasting Rules, from HEMOMANCY_COSTS in src/lib/dnd/spells.ts. */
+import { ordinal } from '../../lib/dnd/feats';
+import { HEMOMANCY_COSTS } from '../../lib/dnd/spells';
+
+const rows = Object.entries(HEMOMANCY_COSTS)
+	.map(([level, [min, max]]) => ({ level: Number(level), min, max }))
+	.sort((a, b) => a.level - b.level);
+---
+
+<p class="ab-table-title">Hemomancy Costs</p>
+<table class="ab-costs">
+	<thead>
+		<tr>
+			<th>Spell Level</th>
+			<th>Minimum Cost</th>
+			<th>Maximum Cost</th>
+		</tr>
+	</thead>
+	<tbody>
+		{
+			rows.map((r) => (
+				<tr>
+					<td>{r.level === 0 ? 'Cantrip' : ordinal(r.level)}</td>
+					<td>{r.min}</td>
+					<td>{r.max}</td>
+				</tr>
+			))
+		}
+	</tbody>
+</table>

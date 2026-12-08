@@ -1,0 +1,26 @@
+---
+/**
+ * One card per spell, built from src/content/dnd/spells/ (homebrew Markdown and the books YAML).
+ * Address: /dnd/spells/<level>/<spell>/, e.g. /dnd/spells/1st-level/badberry/
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import SpellBlock from '../../../../components/dnd/SpellBlock.astro';
+import { getSpells, spellKind } from '../../../../lib/dnd/spells';
+
+export async function getStaticPaths() {
+	const { spells } = await getSpells();
+	return spells.map((s) => ({ params: { level: s.page.key, spell: s.anchor } }));
+}
+
+const { spells } = await getSpells();
+const spell = spells.find((s) => s.page.key === Astro.params.level && s.anchor === Astro.params.spell)!;
+const kind = spellKind(spell);
+const description = spell.summary ?? `${kind}, from ${spell.source.name}.`;
+---
+
+<StarlightPage frontmatter={{ title: spell.name, description, tableOfContents: false }}>
+	<p class="ab-eyebrow">
+		<em>{kind[0].toUpperCase() + kind.slice(1)}</em> · <a href={spell.page.href}>{spell.page.title}</a>
+	</p>
+	<SpellBlock spell={spell} />
+</StarlightPage>

@@ -2,6 +2,7 @@ import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlig
 import { getCombatOptions } from './lib/dnd/combat';
 import { getDnd } from './lib/dnd/data';
 import { getFeats } from './lib/dnd/feats';
+import { getSpells } from './lib/dnd/spells';
 import { slugify } from './lib/slug';
 import { sectionFromPath } from './lib/systems';
 import { normalizePath, stripBase, withBase } from './lib/url';
@@ -19,6 +20,7 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  * 1. Shows only the sidebar of the game the page belongs to.
  * 2. Turns each weapon group link (Axes, Blades...) into a folder listing its weapons.
  * 3. Adds the weapon tables, bombs, properties, combat options and feats to "On this page".
+ * 4. On a spell card, marks its level page in the sidebar.
  * The Previous/Next links at the bottom of pages are turned off in astro.config.mjs (pagination: false).
  */
 export const onRequest = defineRouteMiddleware(async (context) => {
@@ -65,6 +67,15 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 				};
 			});
 		route.sidebar = expand(route.sidebar);
+
+		// On a spell card (/dnd/spells/<level>/<spell>/), mark its level page so the Spells group opens there.
+		const spellsRoot = normalizePath(withBase('dnd/spells/'));
+		if (here.startsWith(spellsRoot)) {
+			for (const l of links(route.sidebar)) {
+				const href = normalizePath(l.href);
+				if (href !== spellsRoot && href !== here && here.startsWith(href)) l.isCurrent = true;
+			}
+		}
 
 		// "On this page" for pages whose headings come from data rather than Markdown.
 		const toc = route.toc;

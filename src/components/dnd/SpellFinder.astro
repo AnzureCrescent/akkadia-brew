@@ -1,0 +1,179 @@
+---
+/**
+ * The spell table on the Spells overview: every spell, filtered by class (Expanded Access included),
+ * level, tradition, book, and any words in its name, school, classes or summary.
+ */
+import { inlineMarkdown } from '../../lib/dnd/feats';
+import { getSpells } from '../../lib/dnd/spells';
+import { slugify } from '../../lib/slug';
+import SpellName from './SpellName.astro';
+import SpellSource from './SpellSource.astro';
+import SpellTradition from './SpellTradition.astro';
+
+const { levels, spells, sources, classes, access, rulesHref } = await getSpells();
+const traditions = [...new Set(spells.flatMap((s) => (s.tradition ? [s.tradition] : [])))].sort((a, b) =>
+	a.localeCompare(b),
+);
+const fromBooks = spells.filter((s) => !s.homebrew);
+const withDetails = fromBooks.filter((s) => s.hasBookDetails).length;
+const searchText = (s: (typeof spells)[number]) =>
+	[s.name, s.school, s.tradition, s.classes.join(' '), s.source.tag, s.source.name, s.summary, s.alt && 'alt']
+		.filter(Boolean)
+		.join(' ')
+		.toLowerCase();
+---
+
+<div class="ab-sfinder" data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input class="ab-input" type="search" data-q placeholder="Filter spells, e.g. curse or gravity" aria-label="Filter spells" />
+		<label class="ab-select">
+			<span>Your class</span>
+			<select data-class aria-label="Show only the spells on your class's list">
+				<option value="">Any</option>
+				{classes.map((c) => <option value={slugify(c)}>{c}</option>)}
+			</select>
+		</label>
+		<label class="ab-select">
+			<span>Tradition</span>
+			<select data-trad aria-label="Tradition">
+				<option value="">Any</option>
+				<option value="none">None</option>
+				{traditions.map((t) => <option value={t}>{t}</option>)}
+			</select>
+		</label>
+		<label class="ab-select">
+			<span>Source</span>
+			<select data-source aria-label="Book">
+				<option value="">Any</option>
+				{sources.filter((s) => s.spells.length).map((s) => <option value={s.tag}>{s.homebrew ? 'Homebrew (HB)' : `${s.name} (${s.tag})`}</option>)}
+			</select>
+		</label>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<div class="ab-chips" role="group" aria-label="Spell level">
+		<button type="button" class="ab-chip" data-level="" aria-pressed="true">All</button>
+		{
+			levels.map((l) => (
+				<button type="button" class="ab-chip" data-level={l.level} aria-pressed="false">
+					{l.level === 0 ? 'Cantrips' : l.short}
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-sfinder__notes">
+		{
+			classes.map((c) => {
+				const rule = access.find((a) => a.className === c);
+				return (
+					<p class="ab-note" data-for={slugify(c)} hidden>
+						{rule ? (
+							<>
+								<strong>{c}</strong> gets{' '}
+								<a href={`${rulesHref}#expanded-access`}>Expanded Access</a>:{' '}
+								<span set:html={inlineMarkdown(rule.rule)} />{' '}
+								{spells.some((s) => s.classes.includes(c)) && 'It also gets the spells that list it.'}
+							</>
+						) : (
+							<>
+								Showing the spells on the <strong>{c.toLowerCase()}</strong> spell list.
+							</>
+						)}
+						{withDetails < fromBooks.length && (
+							<span class="ab-sfinder__missing">
+								{' '}Spells from the books join class lists as their book's details are added ({withDetails} of{' '}
+								{fromBooks.length} so far).
+							</span>
+						)}
+					</p>
+				);
+			})
+		}
+	</div>
+	<div class="ab-scroll">
+		<table class="ab-table ab-stack">
+			<thead>
+				<tr>
+					<th>Spell</th>
+					<th>Level</th>
+					<th>School</th>
+					<th>Tradition</th>
+					<th>Classes</th>
+					<th>Source</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					spells.map((s) => (
+						<tr
+							data-level={s.level}
+							data-trad={s.tradition ?? 'none'}
+							data-source={s.source.tag}
+							data-classes={`|${s.allClasses.map(slugify).join('|')}|`}
+							data-text={searchText(s)}
+						>
+							<td data-l="Spell">
+								<SpellName spell={s} />
+							</td>
+							<td data-l="Level">{s.page.short}</td>
+							<td data-l="School">{s.school ?? '—'}</td>
+							<td data-l="Tradition">
+								<SpellTradition spell={s} />
+							</td>
+							<td data-l="Classes">{s.classes.length ? s.classes.join(', ') : '—'}</td>
+							<td data-l="Source">
+								<SpellSource spell={s} />
+							</td>
+						</tr>
+					))
+				}
+				<tr class="ab-empty" hidden>
+					<td colspan="6">No spell fits all of that. Try fewer filters.</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-sfinder')) {
+		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr:not(.ab-empty)')];
+		const empty = root.querySelector<HTMLTableRowElement>('.ab-empty')!;
+		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
+		const cls = root.querySelector<HTMLSelectElement>('[data-class]')!;
+		const trad = root.querySelector<HTMLSelectElement>('[data-trad]')!;
+		const source = root.querySelector<HTMLSelectElement>('[data-source]')!;
+		const notes = [...root.querySelectorAll<HTMLElement>('[data-for]')];
+		const count = root.querySelector<HTMLElement>('[data-count]')!;
+		let level = '';
+
+		function draw() {
+			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+			let shown = 0;
+			for (const row of rows) {
+				const d = row.dataset;
+				const ok =
+					(!level || d.level === level) &&
+					(!cls.value || (d.classes ?? '').includes(`|${cls.value}|`)) &&
+					(!trad.value || d.trad === trad.value) &&
+					(!source.value || d.source === source.value) &&
+					words.every((w) => (d.text ?? '').includes(w));
+				row.hidden = !ok;
+				if (ok) shown++;
+			}
+			for (const n of notes) n.hidden = n.dataset.for !== cls.value;
+			empty.hidden = shown > 0;
+			count.textContent = `${shown} of ${rows.length}`;
+		}
+
+		root.addEventListener('click', (e) => {
+			const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-level]');
+			if (!chip) return;
+			level = chip.dataset.level ?? '';
+			for (const b of root.querySelectorAll('button[data-level]')) b.setAttribute('aria-pressed', String(b === chip));
+			draw();
+		});
+		q.addEventListener('input', draw);
+		for (const s of [cls, trad, source]) s.addEventListener('change', draw);
+		draw();
+	}
+</script>

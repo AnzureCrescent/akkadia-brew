@@ -1,0 +1,24 @@
+---
+title: Spells
+description: Every spell the Torre de Akkadia adds, from cantrips to 9th level, with a finder by class, level, tradition and book.
+sidebar:
+  label: Spells overview
+  order: 0
+---
+
+import SpellLevelCards from '~/components/dnd/SpellLevelCards.astro';
+import SpellFinder from '~/components/dnd/SpellFinder.astro';
+
+Every spell the Torre de Akkadia adds to the game is gathered here, drawn from third-party books and from the server's own homebrew. The rules for learning, casting, and creating these spells are on [Spellcasting Rules](/dnd/spells/rules/). Each spell has its own card, each level has a page listing its spells, and the finder below searches all of them.
+
+## Spell Levels
+
+<SpellLevelCards />
+
+## Find a Spell
+
+Choose your class, a level, a tradition or a book, or type a word, to narrow the list. Your class shows every spell on its list, including the ones it gets through [Expanded Access](/dnd/spells/rules/#expanded-access). Choose a spell to open its card: homebrew spells are written out in full, and the others show their details and the page to read in their book.
+
+**Source** is the book a spell comes from. A spell with an entry in the **Tradition** column is restricted; see [Specialized Traditions](/dnd/spells/rules/#specialized-traditions). **ALT** marks an alternate version of an existing spell.
+
+<SpellFinder />

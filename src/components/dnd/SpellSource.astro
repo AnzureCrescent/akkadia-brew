@@ -1,0 +1,18 @@
+---
+/**
+ * The Source cell of a spell table: the book's tag (its full name on hover, and on phones),
+ * and the page number once it's in the spell's file.
+ */
+import { getSpells, type Spell } from '../../lib/dnd/spells';
+
+interface Props {
+	spell: Spell;
+}
+const { spell } = Astro.props;
+const { rulesHref } = await getSpells();
+const { source } = spell;
+---
+
+<a class="ab-badge ab-badge--quiet ab-src" href={`${rulesHref}#sources`} title={source.name}>{source.tag}</a>
+{spell.bookPage && <span class="ab-src__page">p.&nbsp;{spell.bookPage}</span>}
+{!source.homebrew && <small class="ab-src__name">{source.name}</small>}

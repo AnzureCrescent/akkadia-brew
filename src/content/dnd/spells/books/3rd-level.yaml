@@ -1,0 +1,486 @@
+# 3rd-level spells from the books, A to Z. Homebrew ones are in homebrew/3rd-level/, one file each.
+# Fill in a spell's details as its book comes in; leave out what you don't know.
+#   name, source (a tag from ../spell-sources.yaml)   always
+#   school, tradition, alt: true                      as in the brew
+#   hemomancy: blood price | tagged                   hemomancy spells: blood price if its text asks for
+#                                                     hit points, tagged if not (see Spellcasting Rules)
+#   blood_cost                                        a hemomancy cantrip's own cost, e.g. 1 hit point
+#   page, casting_time, range, components, duration,
+#   ritual: true, classes: [Druid, Warlock]           from the book (components: letters, plus gp cost)
+#   attack_save, damage_effect                        plain text from the spell's rules, at its base level,
+#                                                     e.g. CON save / 2d6 fire, prone
+#   summary                                           one line in our own words, for the finder
+
+spells:
+  - name: Acid Cloud
+    source: TEaB
+  - name: After Image
+    school: Illusion
+    source: VSS
+    page: "330"
+    casting_time: 1 action
+    range: Self
+    components: V, S, M (50 gp)
+    duration: 10 minutes
+    classes: [Investigator, Ranger, Sorcerer, Warlock, Wizard]
+    attack_save: None
+    damage_effect: Buff (attacks may miss)
+    summary: An illusory double that takes some of the hits meant for you.
+  - name: Almighty Assault
+    school: Evocation
+    source: CoFS:A
+    page: "160"
+    casting_time: 1 action
+    range: 5 feet
+    components: V, M
+    duration: Instantaneous
+    classes: [Paladin]
+    attack_save: Melee weapon attack + DEX save
+    damage_effect: 2d10 radiant, pushed, prone
+    summary: A melee attack that bursts into an area whose shape depends on your weapon's damage type.
+  - name: Animate Blood
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: blood price
+    source: DA:PC
+    page: "25"
+    casting_time: 1 bonus action
+    range: 10 feet
+    components: V, S, M
+    duration: Concentration, up to 10 minutes.
+    classes: [Cleric, Sorcerer, Wizard]
+    attack_save: DEX save
+    damage_effect: 6d4 necrotic (droplet burst)
+    summary: Turns spent hit points into droplets of blood you can steer, spy through or explode.
+  - name: Beacon of False Life
+    school: Necromancy
+    source: DA:PC
+    page: "25"
+    casting_time: 1 action
+    range: Self (30-foot radius)
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Cleric, Sorcerer, Warlock, Wizard]
+    attack_save: None
+    damage_effect: 2d4 temporary HP each turn
+    summary: An aura that gives you and the undead you control temporary hit points every turn.
+  - name: Blackened Heart
+    school: Necromancy
+    source: CoFS:A
+    page: "162"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Cleric, Druid, Sorcerer, Wizard]
+    attack_save: CON save
+    damage_effect: 10d6 poison (delayed)
+    summary: Poisons a creature so it takes heavy poison damage at the start of its next turn.
+  - name: Blasphemy
+    school: Abjuration
+    source: CoFS:A
+    page: "162"
+    casting_time: 1 action
+    range: Self (60 feet)
+    components: V
+    duration: 1 minute
+    classes: [Bard]
+    attack_save: CHA save
+    damage_effect: Healing blocked, 1d6 psychic instead
+    summary: Turns healing spells against creatures around you, hurting them instead.
+  - name: Bloodsight
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: blood price
+    source: DA:PC
+    page: "26"
+    casting_time: 1 action
+    range: Self
+    components: V, S
+    duration: Concentration, up to 10 minutes
+    classes: [Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: Detection
+    summary: Shows how wounded nearby creatures are; the range grows with the hit points you spend.
+  - name: Cold Snap
+    source: TEaB
+  - name: Creeping Dark
+    school: Transmutation
+    source: CoFS:A
+    page: "164"
+    casting_time: 1 action
+    range: Self
+    components: V, S
+    duration: 1 minute
+    classes: [Bard, Ranger, Sorcerer, Wizard]
+    attack_save: Melee spell attack
+    damage_effect: 4d6 force, resistance
+    summary: "Wraps you in living shadow: resistance to nonmagical weapons and heavy obscurement."
+  - name: Crushing Tide
+    school: Evocation
+    source: CoFS:A
+    page: "164"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Druid, Sorcerer, Wizard]
+    attack_save: STR save
+    damage_effect: 3d6 bludgeoning, prone
+    summary: A rushing wave that knocks creatures in a line prone and batters them.
+  - name: Curse of Blades
+    school: Enchantment
+    source: VSS
+    page: "334"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Bard, Necromancer, Warlock, Witch, Wizard]
+    attack_save: WIS save
+    damage_effect: Cursed (attacks itself)
+    summary: Binds a creature to its weapon, and each time it attacks it also strikes itself.
+  - name: Dampen Gravity
+    tradition: graviturgy
+    source: SoGM
+  - name: Dead Fog
+    school: Necromancy
+    source: VSS
+    page: "335"
+    casting_time: 1 action
+    range: 120 feet
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Necromancer]
+    attack_save: CON save
+    damage_effect: 3d8 necrotic, heavily obscured
+    summary: A fog of necromantic mist that hides the area and harms those inside; you can spend hit points to empower it.
+  - name: Detect Interference
+    school: Divination
+    source: CoFS:A
+    page: "165"
+    casting_time: 1 action
+    range: Self (300 feet)
+    components: V, S
+    duration: 1 hour
+    classes: [Warlock]
+    attack_save: None
+    damage_effect: Detection
+    summary: Lets you sense spells being cast and otherworldly powers within 300 feet.
+  - name: Dire Wail
+    source: LL
+  - name: Eldritch Barrier
+    school: Abjuration
+    source: CoFS:A
+    page: "166"
+    casting_time: 1 action
+    range: Self
+    components: V, S
+    duration: 1 minute
+    classes: [Warlock]
+    attack_save: None
+    damage_effect: Warding, 1d8 force (reaction)
+    summary: "Shields you from unnatural energies: resistance to force and psychic damage, and better saves against fear and charm."
+  - name: Fallen Soul
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: tagged
+    source: CoFS:A
+    page: "167"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Warlock]
+    attack_save: DEX save
+    damage_effect: 3d10 slashing
+    summary: Summons a wraith-like phantom with a blade that flies and strikes at your command.
+  - name: Flicker
+    school: Transmutation
+    source: DA:PC
+    page: "27"
+    casting_time: 1 action
+    range: Self
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Bard, Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: Teleportation
+    summary: Lets you blink 5 feet as a bonus action and sometimes teleport out of an attack.
+  - name: Fox's Fangs
+    school: Illusion
+    source: CoFS:A
+    page: "168"
+    casting_time: 1 action
+    range: Self
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Ranger, Warlock]
+    attack_save: Ranged spell attack
+    damage_effect: 2d6 psychic
+    summary: Nine illusory blades you can fling instead of making weapon attacks.
+  - name: Frozen Lance
+    school: Conjuration
+    source: CoFS:A
+    page: "168"
+    casting_time: 1 action
+    range: Self
+    components: V, S, M
+    duration: Instantaneous
+    classes: [Druid, Ranger, Sorcerer, Wizard]
+    attack_save: Melee spell attack
+    damage_effect: 6d6 cold, prone
+    summary: Rush at a creature with an ice-encased weapon that deals cold damage and knocks it prone.
+  - name: Funeral Pyre
+    school: Conjuration
+    source: CoFS:A
+    page: "168"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S, M
+    duration: Instantaneous
+    classes: [Cleric, Paladin, Sorcerer, Wizard]
+    attack_save: DEX save
+    damage_effect: 2d8 fire, restrained
+    summary: Burning wooden spikes rise around a creature to trap it.
+  - name: Geomantic Discernment
+    school: Divination
+    source: VSS
+    page: "342"
+    casting_time: 1 action
+    range: Self (100-foot radius)
+    components: V, S
+    duration: Concentration, up to 10 minutes
+    ritual: true
+    classes: [Druid, Investigator, Ranger, Wizard]
+    attack_save: None
+    damage_effect: Detection
+    summary: Lets you sense valuable metals, gems and ores around you.
+  - name: Glitterdust
+    school: Conjuration
+    source: VSS
+    page: "342"
+    casting_time: 1 action
+    range: Self (15-foot cone)
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Bard, Sorcerer, Witch, Wizard]
+    attack_save: CON save
+    damage_effect: Blinded, no invisibility
+    summary: A cone of golden dust that can blind creatures and keeps anyone in it from being invisible.
+  - name: Grim Scythe
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: tagged
+    source: CoFS:A
+    page: "169"
+    casting_time: 1 action
+    range: 15 feet
+    components: V, S, M
+    duration: Instantaneous
+    classes: [Warlock]
+    attack_save: CHA save
+    damage_effect: 10d4 necrotic
+    summary: A hooded reaper appears at your shoulder and cleaves a creature.
+  - name: Healing Wave
+    source: TEaB
+  - name: Heavy Stomp
+    tradition: graviturgy
+    source: SoGM
+  - name: Ice Claw Prison
+    school: Evocation
+    source: VSS
+    page: "344"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Sorcerer, Warlock, Wizard]
+    attack_save: Melee spell attack + STR save
+    damage_effect: 3d8 slashing or cold, restrained
+    summary: A giant claw of ice that slashes and grabs creatures at your command.
+  - name: Irreversible Smite
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: tagged
+    source: CoFS:A
+    page: "170"
+    casting_time: 1 bonus action
+    range: Self
+    components: V
+    duration: Concentration, up to 1 minute
+    classes: [Paladin]
+    attack_save: Melee weapon attack
+    damage_effect: 3d6 necrotic, no healing
+    summary: Your next melee hit deals extra necrotic damage, and the target can’t heal while the spell lasts.
+  - name: Luring Light
+    school: Illusion
+    source: CoFS:A
+    page: "171"
+    casting_time: 1 action
+    range: 15 feet
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Druid]
+    attack_save: WIS save
+    damage_effect: Lured; you turn invisible
+    summary: Turns you invisible behind a bright lure that draws hostile creatures in.
+  - name: Maim
+    school: Necromancy
+    source: DA:PC
+    page: "28"
+    casting_time: 1 action
+    range: Touch
+    components: V, S, M
+    duration: Instantaneous
+    classes: [Cleric]
+    attack_save: CON save
+    damage_effect: 8d4 necrotic, no reactions
+    summary: A disease that deals necrotic damage without killing and stops the target's reactions.
+  - name: Mass Shield
+    source: TEaB
+  - name: Meteorite
+    tradition: graviturgy
+    source: SoGM
+  - name: Petrify
+    source: TEaB
+  - name: Phantasmal Beauty
+    school: Illusion
+    source: VSS
+    page: "350"
+    casting_time: 1 action
+    range: 120 feet
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Bard, Witch, Wizard]
+    attack_save: WIS save
+    damage_effect: Incapacitated
+    summary: Shows a creature its deepest desire, leaving it spellbound and unable to move.
+  - name: Polybrachia
+    school: Conjuration
+    source: VSS
+    page: "351"
+    casting_time: 1 action
+    range: Touch
+    components: V, S, M
+    duration: Concentration, up to 10 minutes
+    classes: [Martyr, Paladin, Ranger, Warlock, Wizard]
+    attack_save: None
+    damage_effect: Buff (extra arms)
+    summary: Gives a willing creature two extra arms of arcane energy.
+  - name: Quake Walk
+    tradition: graviturgy
+    source: TEaB
+  - name: Relocate
+    tradition: graviturgy
+    source: TEaB
+  - name: Ruby-Eye Curse
+    school: Necromancy
+    source: VSS
+    page: "353"
+    casting_time: 1 action
+    range: Touch
+    components: V, S
+    duration: Concentration, up to 10 minutes
+    classes: [Necromancer, Witch]
+    attack_save: CON save
+    damage_effect: Cursed (blind beyond 5 ft)
+    summary: Curses a creature so it is blind beyond 5 feet.
+  - name: Rusting Grasp
+    school: Transmutation
+    source: VSS
+    page: "353"
+    casting_time: 1 action
+    range: Touch
+    components: V, S
+    duration: Instantaneous
+    classes: [Druid, Necromancer, Witch, Wizard]
+    attack_save: Melee spell attack
+    damage_effect: 6d4 acid, corrodes armor
+    summary: An acid touch that also corrodes metal armor or shields.
+  - name: Sand Cloak
+    source: TEaB
+  - name: Séance
+    school: Necromancy
+    source: VSS
+    page: "353"
+    casting_time: 10 minutes
+    range: Self
+    components: V, S, M
+    duration: 1 minute
+    classes: [Investigator, Necromancer, Witch]
+    attack_save: None
+    damage_effect: Communication
+    summary: Calls a spirit to answer questions, with the help of at least three others.
+  - name: Shadow Toxin
+    school: Necromancy
+    source: CoFS:A
+    page: "175"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: 1 minute
+    classes: [Bard, Sorcerer, Wizard]
+    attack_save: INT save
+    damage_effect: 3d8 psychic
+    summary: A needle of darkness that makes it hard for a creature to cast spells on its allies.
+  - name: Skewering Vines
+    school: Conjuration
+    source: CoFS:A
+    page: "176"
+    casting_time: 1 action
+    range: Self
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Druid]
+    attack_save: Ranged spell attack
+    damage_effect: 3d10 piercing
+    summary: A mass of vines around you that lashes at targets you choose each turn.
+  - name: Sonic Wave
+    source: LL
+  - name: Spectral Passage
+    source: LL
+  - name: Swift Ward
+    source: TEaB
+  - name: Terra Steed
+    source: TEaB
+  - name: Tides of Blood
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: blood price
+    source: DA:PC
+    page: "31"
+    casting_time: 1 action
+    range: Self (20-foot radius)
+    components: V, S
+    duration: 1 round
+    classes: [Sorcerer, Wizard]
+    attack_save: DEX save
+    damage_effect: 4d6 + HP spent necrotic
+    summary: Gathers blood from you and nearby corpses, then releases it as a necrotic burst around you.
+  - name: Toxic Breath
+    source: TEaB
+  - name: Umbral Form
+    school: Transmutation
+    source: DA:PC
+    page: "31"
+    casting_time: 1 action
+    range: Touch
+    components: V, S, M
+    duration: Concentration, up to 1 hour
+    classes: [Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: Shapechanging
+    summary: Turns a willing creature into a silent, hard-to-hit shadow that slides along surfaces.
+  - name: Venom Blast
+    school: Conjuration
+    source: CoFS:A
+    page: "180"
+    casting_time: 1 action
+    range: 120 feet
+    components: V, S, M
+    duration: Instantaneous
+    classes: [Druid, Ranger, Sorcerer, Wizard]
+    attack_save: CON save
+    damage_effect: 6d6 poison, poisoned
+    summary: A spectral serpent that sprays venom over an area.

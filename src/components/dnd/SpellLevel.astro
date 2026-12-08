@@ -1,0 +1,62 @@
+---
+/**
+ * A spell level page: every spell of the level in a table. Each name opens the spell's card.
+ *   <SpellLevel />
+ * The spells are src/content/dnd/spells/books/<this page's file name>.yaml and the files in
+ * src/content/dnd/spells/homebrew/<this page's file name>/.
+ */
+import { failOnProblems } from '../../lib/checks';
+import { getSpells } from '../../lib/dnd/spells';
+import SpellName from './SpellName.astro';
+import SpellSource from './SpellSource.astro';
+import SpellTradition from './SpellTradition.astro';
+
+const { entry } = Astro.locals.starlightRoute;
+const { levels } = await getSpells();
+const level = levels.find((l) => entry.id === `dnd/spells/${l.key}`);
+if (!level) {
+	failOnProblems(entry.filePath ?? entry.id, ['<SpellLevel /> is on this page, but the page has no spells: lines in its frontmatter.']);
+}
+const { spells } = level!;
+const homebrew = spells.filter((s) => s.homebrew).length;
+const noun = level!.level === 0 ? 'cantrips' : 'spells';
+const lead = [
+	`${spells.length} ${noun}, from A to Z${homebrew ? `, ${homebrew} of them homebrew` : ''}.`,
+	'Choose one to open its card.',
+].join(' ');
+---
+
+<p class="ab-lead">{lead}</p>
+<slot />
+<div class="ab-scroll">
+	<table class="ab-table ab-stack">
+		<thead>
+			<tr>
+				<th>Spell</th>
+				<th>School</th>
+				<th>Tradition</th>
+				<th>Classes</th>
+				<th>Source</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				spells.map((s) => (
+					<tr>
+						<td data-l="Spell">
+							<SpellName spell={s} />
+						</td>
+						<td data-l="School">{s.school ?? '—'}</td>
+						<td data-l="Tradition">
+							<SpellTradition spell={s} />
+						</td>
+						<td data-l="Classes">{s.classes.length ? s.classes.join(', ') : '—'}</td>
+						<td data-l="Source">
+							<SpellSource spell={s} />
+						</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>

@@ -1,0 +1,53 @@
+# Expanded Access: classes that can learn whole groups of spells from the books, without checking
+# every spell against every class. Shown on Spellcasting Rules and used by the class picker.
+#
+# To add a class, copy an entry and change it:
+#   class            the class name, as it appears in spell lists
+#   rule             the sentence shown on Spellcasting Rules (*italics* work)
+# A spell is included if it matches ANY of these (leave out the ones you don't need):
+#   lists            spells on these classes' lists, e.g. [Druid, Warlock]
+#   schools          spells of these schools, e.g. [Necromancy]
+#   name_contains    spells whose name contains one of these words, e.g. [hex, curse]
+#   ritual: true     spells with the ritual tag
+# ...and it must pass all of these limits:
+#   max_level        no spells above this level, e.g. 5
+#   except_sources   spells from these books don't count, e.g. [VSS]
+#                    (usually the book the class comes from, since its own list already covers it)
+# Keep `rule` and the filters saying the same thing.
+
+- class: Investigator
+  rule: Every ritual spell and every divination spell, except spells from VSS.
+  ritual: true
+  schools: [Divination]
+  except_sources: [VSS]
+
+- class: Martyr
+  rule: Every cleric and paladin spell of 5th level or lower, except spells from VSS.
+  lists: [Cleric, Paladin]
+  max_level: 5
+  except_sources: [VSS]
+
+- class: Necromancer
+  rule: Every necromancy spell, except spells from VSS.
+  schools: [Necromancy]
+  except_sources: [VSS]
+
+- class: Shaman
+  rule: Every druid and warlock spell, except spells from LL.
+  lists: [Druid, Warlock]
+  except_sources: [LL]
+
+- class: Vessel
+  rule: Every cleric and warlock spell, except spells from LL.
+  lists: [Cleric, Warlock]
+  except_sources: [LL]
+
+- class: Voyager
+  rule: Every bard spell. The voyager’s own spell list is in its class brew.
+  lists: [Bard]
+
+- class: Witch
+  rule: Every warlock spell, plus every spell with *hex* or *curse* in its name, except spells from VSS.
+  lists: [Warlock]
+  name_contains: [hex, curse]
+  except_sources: [VSS]

@@ -1,0 +1,81 @@
+---
+title: Spellcasting Rules
+description: Where the spells come from, the restricted traditions and hemomancy, spell variants, and which classes get expanded access.
+sidebar:
+  label: Spellcasting Rules
+  order: 1
+---
+
+import SpellSources from '~/components/dnd/SpellSources.astro';
+import HemomancyCosts from '~/components/dnd/HemomancyCosts.astro';
+import ExpandedAccessList from '~/components/dnd/ExpandedAccessList.astro';
+
+Each spell in this compendium is added to the class and subclass spell lists its book gives it. Homebrew spells name their classes in their own entries. To see every spell on your class's list, choose your class in the finder on the [Spells overview](/dnd/spells/#find-a-spell).
+
+## Sources
+
+<SpellSources />
+
+### ALT Spells
+
+A spell marked **ALT** is an alternate version of a spell that already exists in the game. If you use this expanded list, you automatically use the ALT version of any spell that has one.
+
+## Specialized Traditions
+
+Some spells carry a tag that marks a unique magical tradition: chronomancy, graviturgy, hemomancy, or Renaissance. Traditions are narrower than schools of magic, and only characters with the right training or an innate affinity for them can use their spells.
+
+***Restricted Access.*** Having a tradition spell on your spell list isn't enough. You can learn or prepare it only if one of the following is true:
+
+- Your class, subclass, or a feat grants explicit access to its tradition. For example, the right wizard school can grant chronomancy or graviturgy, and a feat can grant hemomancy.
+- You gain a feature, feat, or boon that lets you learn or prepare spells of that tradition.
+
+***Scroll Exception.*** Any spellcaster can still cast these spells from a spell scroll.
+
+## Hemomancy
+
+Spells with the hemomancy tag draw on your own hit points. Spending hit points this way deals necrotic damage to you equal to the amount spent, and this damage can't be reduced by any means. You can't use temporary hit points to cast hemomancy spells. There are two kinds of hemomancy spells, and each spell's card says which kind it is. How many hit points you can spend depends on the spell's level, as shown on the Hemomancy Costs table.
+
+<HemomancyCosts />
+
+***Higher-Level Slots.*** If you cast a hemomancy spell using a spell slot of a higher level, use the row for the slot's level. For example, a 1st-level blood price spell cast with a 3rd-level slot costs at least 7 hit points, and you can spend up to 20.
+
+### Blood Price Spells
+
+A hemomancy spell whose text tells you to spend hit points has a blood price, and its text says what those hit points do. When you cast it, you must spend a number of hit points between the minimum and maximum for its level. For example, if you cast a 2nd-level blood price spell, you must spend at least 4 hit points, but you can choose to spend up to 15 to empower it.
+
+### Tagged Spells
+
+A hemomancy spell whose text doesn't ask for hit points costs none to cast. When you cast it, you can choose to spend hit points to empower it, up to the maximum for its level. For each hit point you spend, you can do one of the following:
+
+- Add 1 necrotic damage to the spell's effect.
+- Increase the healing the spell provides by 1 hit point.
+
+This extra damage or healing applies after the spell's main effect is resolved. The extra damage is always necrotic unless the spell specifies another type.
+
+### Hemomancy Cantrips
+
+The table has no row for cantrips. A hemomancy cantrip costs only what its own text says (*bloodletting* costs 1 hit point), and it can't be empowered.
+
+## Spell Variants
+
+Spell variants are alternate versions of existing spells, designed to offer new thematic and damage options without overloading a class's standard spell list. Each variant starts from an existing spell and changes one or more of its elements: damage type, school of magic, saving throw, verbal or material component, or range. A variant is always treated as a separate spell. Learning or preparing a variant replaces the original spell on your spell list, and it doesn't give you access to other variants of the same spell.
+
+***Creating a Variant.*** Creating a new variant takes five workdays and 25 gp of suitable ink per level of the spell being modified. Cantrips count as level 0 and take one workday and 10 gp of ink. While you design it, the new spell's name and mechanics must make logical sense: if the concept isn't viable within arcane theory, the variant can't be formulated.
+
+***Staff Review.*** Once finished, the variant is presented at the market, where the staff evaluate its viability, consistency, and balance. If the variant is denied, the workdays and ink aren't refunded. If it's accepted, its damage dice can be adjusted up or down to make up for the change in damage type and keep it balanced, without affecting the original spell's saving throws or secondary effects. Any bonus or reduction you have to the cost of copying spells or crafting scrolls also applies to the workdays and ink a variant costs.
+
+***Finding Variants.*** Variants can be found on scrolls, in arcane tomes, and in magic items. DMs can include them in monsters' spell lists or award them as treasure, story hooks, or adventure rewards, so players discover and acquire new versions of spells over the course of the campaign.
+
+### New Material Components
+
+Most variants keep the original spell's material components. However, the player or staff member who reviews the spell when it's created can replace those components with others that better suit the variant's theme, as long as the minimum gp cost stays the same. For example, a variant of *circle of death* might require a different ceremonial powder, but it still requires materials worth at least 500 gp.
+
+This gives specialized spellcasters an orderly system of magical innovation that balances creativity and rigor, widening the game's narrative and tactical possibilities.
+
+## Expanded Access
+
+These classes can learn spells from the books above through the rules below, so no one has to check every new spell against every class. Only the classes and subclasses known so far are listed; if another one should be here, let the staff know so the list can be updated. Spells already on a class's original spell list don't count.
+
+<ExpandedAccessList />
+
+Tradition spells still require access to their tradition; see [Specialized Traditions](#specialized-traditions). The finder on the [Spells overview](/dnd/spells/#find-a-spell) applies these rules when you choose your class.

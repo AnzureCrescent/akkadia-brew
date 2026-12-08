@@ -1,0 +1,187 @@
+---
+/**
+ * The body of a spell's card (src/pages/dnd/spells/[level]/[spell].astro): casting time, range,
+ * components and duration, tags, classes, notes on its tradition and hemomancy cost, then its text
+ * (homebrew) or a one-line description in our own words and where to read it (spells from the books).
+ */
+import { render } from 'astro:content';
+import { inlineMarkdown } from '../../lib/dnd/feats';
+import { getSpells, HEMOMANCY_COSTS, type Spell } from '../../lib/dnd/spells';
+
+interface Props {
+	spell: Spell;
+}
+const { spell } = Astro.props;
+const { rulesHref } = await getSpells();
+const Content = spell.entry ? (await render(spell.entry)).Content : undefined;
+const stats = [
+	['Casting Time', spell.castingTime],
+	['Range', spell.range],
+	['Components', spell.components],
+	['Duration', spell.duration],
+].filter((s): s is [string, string] => Boolean(s[1]));
+const trad = spell.tradition;
+const Trad = trad ? trad[0].toUpperCase() + trad.slice(1) : '';
+const row = HEMOMANCY_COSTS[spell.level];
+const cantrip = spell.level === 0;
+const sourceHref = `${rulesHref}#sources`;
+const hasFacts = Boolean(spell.attackSave || spell.damageEffect);
+---
+
+<div class="ab-spell">
+	{
+		stats.length > 0 && (
+			<div class="ab-spell__stats">
+				{stats.map(([label, value]) => (
+					<div>
+						<b>{label}</b>
+						<span>{value}</span>
+					</div>
+				))}
+			</div>
+		)
+	}
+	<p class="ab-spell__tags">
+		{
+			trad && (
+				<a class="ab-badge ab-badge--trad" href={`${rulesHref}#specialized-traditions`}>
+					{trad}
+				</a>
+			)
+		}
+		{spell.concentration && <span class="ab-badge ab-badge--quiet">Concentration</span>}
+		{spell.ritual && <span class="ab-badge ab-badge--quiet">Ritual</span>}
+		{
+			spell.alt && (
+				<a class="ab-badge ab-badge--alt" href={`${rulesHref}#alt-spells`}>
+					ALT
+				</a>
+			)
+		}
+		<a class="ab-badge ab-badge--quiet ab-src" href={sourceHref} title={spell.source.name}>
+			{spell.source.tag}
+		</a>
+		{spell.bookPage && <span class="ab-src__page">p.&nbsp;{spell.bookPage}</span>}
+	</p>
+	{
+		(spell.classes.length > 0 || spell.accessClasses.length > 0) && (
+			<p class="ab-spell__classes">
+				{spell.classes.length > 0 && (
+					<>
+						<b>Classes:</b> {spell.classes.join(', ')}
+					</>
+				)}
+				{spell.accessClasses.length > 0 && (
+					<span class="ab-spell__access-classes">
+						{spell.classes.length > 0 && <br />}
+						<b>Through <a href={`${rulesHref}#expanded-access`}>Expanded Access</a>:</b> {spell.accessClasses.join(', ')}
+					</span>
+				)}
+			</p>
+		)
+	}
+	{
+		trad && (
+			<div class="ab-note ab-spell__access">
+				<p>
+					<strong>{Trad} spell.</strong> You can learn or prepare it only if a class, subclass, feat or other feature gives
+					you access to {trad}. Anyone can cast it from a spell scroll. See{' '}
+					<a href={`${rulesHref}#specialized-traditions`}>Specialized Traditions</a>.
+				</p>
+				{trad === 'hemomancy' && (
+					<p>
+						{spell.hemomancy === 'blood price' &&
+							(cantrip ? (
+								<>
+									<strong>Blood price:</strong> {spell.bloodCost}, as its text says. Cantrips can’t be empowered.
+								</>
+							) : (
+								row && (
+									<>
+										<strong>Blood price:</strong> you spend {row[0]} to {row[1]} hit points to cast it (more with a higher-level
+										slot), and its text says what they do.
+									</>
+								)
+							))}
+						{spell.hemomancy === 'tagged' &&
+							(cantrip ? (
+								<>
+									<strong>Tagged:</strong> it costs no hit points, and cantrips can’t be empowered.
+								</>
+							) : (
+								row && (
+									<>
+										<strong>Tagged:</strong> it costs no hit points, but you can spend up to {row[1]} (more with a higher-level
+										slot) to empower it: +1 necrotic damage or +1 healing per hit point.
+									</>
+								)
+							))}
+						{!spell.hemomancy && (
+							<>
+								<strong>Hemomancy:</strong> whether its text asks for hit points hasn’t been checked against its book yet.
+							</>
+						)}{' '}
+						See <a href={`${rulesHref}#hemomancy`}>Hemomancy</a>.
+					</p>
+				)}
+			</div>
+		)
+	}
+	{
+		Content ? (
+			<>
+				{hasFacts && (
+					<p class="ab-spell__facts">
+						{spell.attackSave && (
+							<>
+								<b>Attack/Save:</b> {spell.attackSave}
+							</>
+						)}
+						{spell.attackSave && spell.damageEffect && <br />}
+						{spell.damageEffect && (
+							<>
+								<b>Damage/Effect:</b> {spell.damageEffect}
+							</>
+						)}
+					</p>
+				)}
+				<div class="ab-spell__text">
+					<Content />
+				</div>
+			</>
+		) : (
+			<>
+				{spell.summary && (
+					<p class="ab-spell__summary" set:html={inlineMarkdown(spell.summary)} />
+				)}
+				{hasFacts && (
+					<p class="ab-spell__facts">
+						{spell.attackSave && (
+							<>
+								<b>Attack/Save:</b> {spell.attackSave}
+							</>
+						)}
+						{spell.attackSave && spell.damageEffect && <br />}
+						{spell.damageEffect && (
+							<>
+								<b>Damage/Effect:</b> {spell.damageEffect}
+							</>
+						)}
+					</p>
+				)}
+				<p class="ab-spell__book">
+					{spell.hasBookDetails ? (
+						<>
+							Full text: <em>{spell.source.name}</em>
+							{spell.bookPage ? `, p. ${spell.bookPage}` : ''}.
+						</>
+					) : (
+						<>
+							This spell is from <em>{spell.source.name}</em>. Its details haven’t been added from the book yet.
+						</>
+					)}
+				</p>
+			</>
+		)
+	}
+</div>

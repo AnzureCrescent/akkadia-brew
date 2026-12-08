@@ -1,0 +1,119 @@
+# 9th-level spells from the books, A to Z. Homebrew ones are in homebrew/9th-level/, one file each.
+# Fill in a spell's details as its book comes in; leave out what you don't know.
+#   name, source (a tag from ../spell-sources.yaml)   always
+#   school, tradition, alt: true                      as in the brew
+#   hemomancy: blood price | tagged                   hemomancy spells: blood price if its text asks for
+#                                                     hit points, tagged if not (see Spellcasting Rules)
+#   blood_cost                                        a hemomancy cantrip's own cost, e.g. 1 hit point
+#   page, casting_time, range, components, duration,
+#   ritual: true, classes: [Druid, Warlock]           from the book (components: letters, plus gp cost)
+#   attack_save, damage_effect                        plain text from the spell's rules, at its base level,
+#                                                     e.g. CON save / 2d6 fire, prone
+#   summary                                           one line in our own words, for the finder
+
+spells:
+  - name: Acid Ward
+    source: TEaB
+  - name: Caldera
+    source: TEaB
+  - name: Combustion
+    source: TEaB
+  - name: Deep Freeze
+    source: TEaB
+  - name: Drain Life
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: blood price
+    source: DA:PC
+    page: "27"
+    casting_time: 1 action
+    range: 30 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Cleric, Sorcerer, Wizard]
+    attack_save: CON save
+    damage_effect: 12d12 + 2× HP spent necrotic
+    summary: A huge necrotic drain whose damage adds twice the hit points you spend.
+  - name: Earth Whelm
+    source: TEaB
+  - name: Elemental Step
+    source: TEaB
+  - name: End of Days
+    school: Conjuration
+    source: CoFS:A
+    page: "166"
+    casting_time: 10 minutes
+    range: 10 miles
+    components: V, S, M (1,000 gp)
+    duration: 24 hours
+    classes: [Cleric, Warlock, Wizard]
+    attack_save: None
+    damage_effect: Darkness (no sunlight)
+    summary: Blots out the sun over a huge area, so it is always night there.
+  - name: Grand Flood
+    source: TEaB
+  - name: Heart of Darkness
+    school: Necromancy
+    source: VSS
+    page: "343"
+    casting_time: 1 hour
+    range: Self (1-mile radius)
+    components: V, S, M (10,000 gp)
+    duration: Until dispelled
+    classes: [Necromancer]
+    attack_save: None
+    damage_effect: Summoning (undead)
+    summary: Raises up to a hundred skeletons and zombies across the land around you.
+  - name: Identity Curse
+    school: Enchantment
+    source: VSS
+    page: "345"
+    casting_time: 1 action
+    range: Touch
+    components: V, S
+    duration: Until dispelled
+    classes: [Witch]
+    attack_save: WIS save
+    damage_effect: Unconscious, memories lost
+    summary: "Makes a creature forget who it is: its name and personal memories."
+  - name: Mass Renewal
+    source: TEaB
+  - name: Megalith
+    source: TEaB
+  - name: Obliteration Beam
+    source: TEaB
+  - name: Oppose
+    tradition: graviturgy
+    source: SoGM
+  - name: Ordainment of Colors
+    source: TEaB
+  - name: Ordainment of Crystal
+    source: TEaB
+  - name: Ordainment of Lava
+    source: TEaB
+  - name: Ordainment of Metal
+    source: TEaB
+  - name: Ordainment of Mist
+    source: TEaB
+  - name: Ordainment of Storms
+    source: TEaB
+  - name: Paradox
+    school: Transmutation
+    tradition: chronomancy
+    source: VSS
+    page: "350"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Sorcerer, Warlock, Wizard]
+    attack_save: None
+    damage_effect: Undoes an action, 10d8 psychic
+    summary: Undoes one action taken in the last round.
+  - name: Resonance
+    tradition: graviturgy
+    source: TEaB
+  - name: Summon Primal Spirit
+    source: TEaB
+  - name: Torch of Life
+    source: TEaB

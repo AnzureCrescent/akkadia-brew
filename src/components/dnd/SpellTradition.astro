@@ -1,0 +1,43 @@
+---
+/**
+ * The Tradition cell of a spell table: the tradition as a tag that links to its access rule,
+ * and, for hemomancy, what it costs in hit points.
+ */
+import { getSpells, hemomancyCost, type Spell } from '../../lib/dnd/spells';
+
+interface Props {
+	spell: Spell;
+}
+const { spell } = Astro.props;
+const { rulesHref } = await getSpells();
+const cost = hemomancyCost(spell);
+const costTitle =
+	spell.hemomancy === 'blood price'
+		? 'Blood price: hit points you must spend to cast it'
+		: spell.hemomancy === 'tagged'
+			? spell.level === 0
+				? 'Tagged hemomancy cantrip: no hit point cost, and it can’t be empowered'
+				: 'Tagged hemomancy: no cost, but you can spend up to this to empower it'
+			: 'Not checked against its book yet';
+---
+
+{
+	spell.tradition ? (
+		<>
+			<a
+				class="ab-badge ab-badge--trad"
+				href={`${rulesHref}#specialized-traditions`}
+				title={`Restricted: you need access to ${spell.tradition} to learn or prepare it. Anyone can cast it from a scroll.`}
+			>
+				{spell.tradition}
+			</a>
+			{cost && (
+				<small class="ab-hemo" title={costTitle}>
+					{cost}
+				</small>
+			)}
+		</>
+	) : (
+		'—'
+	)
+}

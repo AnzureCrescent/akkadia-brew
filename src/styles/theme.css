@@ -8,6 +8,8 @@
    5. Tables and the weapon finder
    6. Property and bomb lists
    7. Extra touches per game
+   8. Feats
+   9. Spells
    Every page gets data-sys="hub", "dnd", "cyberpunk" or "ffrpg" on <html>.
    ========================================================================== */
 
@@ -1156,4 +1158,161 @@ h1#_top,
 	.sl-markdown-content .ab-ffinder td:first-child {
 		min-width: 10.5rem;
 	}
+}
+
+/* 9. Spells ----------------------------------------------------------------- */
+
+/* The finder has six columns, so it gets the wide page like the weapon finder. */
+:root:has(.ab-sfinder) {
+	--sl-content-width: 68rem;
+}
+@media (min-width: 40.01rem) {
+	.sl-markdown-content .ab-sfinder td:first-child {
+		min-width: 13rem;
+	}
+}
+.sl-markdown-content .ab-sfinder__notes > * {
+	margin-top: 0.75rem;
+}
+.ab-sfinder__missing {
+	color: var(--ab-muted);
+}
+
+/* A spell from a book: its name in bold, but not a link (it has no page of its own). */
+.ab-spell-name {
+	color: var(--ab-ink);
+	font-weight: 600;
+}
+/* A homebrew spell's name links to its write-up, so it's in the link colour. */
+.sl-markdown-content .ab-weapon-link.ab-spell-link {
+	color: var(--ab-link);
+}
+/* Tags in spell tables: ALT, the tradition, the book. */
+.sl-markdown-content :is(.ab-badge--alt, .ab-badge--trad, .ab-src) {
+	text-decoration: none;
+}
+.sl-markdown-content .ab-badge--alt {
+	margin-inline-start: 0.35rem;
+	background: transparent;
+	border: 1px solid var(--ab-acc);
+	color: var(--ab-acc);
+}
+.sl-markdown-content .ab-badge--trad {
+	background: color-mix(in srgb, var(--ab-gold, var(--ab-acc)) 18%, transparent);
+	border: 1px solid color-mix(in srgb, var(--ab-gold, var(--ab-acc)) 55%, transparent);
+	color: var(--ab-ink);
+	font-style: italic;
+}
+.sl-markdown-content :is(.ab-badge--alt, .ab-badge--trad, .ab-src):hover {
+	border-color: var(--ab-acc);
+}
+.ab-table td small.ab-hemo {
+	margin-top: 0.15rem;
+}
+.ab-src__page {
+	margin-inline-start: 0.35rem;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	white-space: nowrap;
+}
+/* The book's full name shows under its tag on phones, where there's no hover. */
+.ab-table td small.ab-src__name {
+	display: none;
+}
+@media (max-width: 40rem) {
+	.ab-table td small.ab-src__name {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+}
+
+.sl-markdown-content .ab-spell-cards {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+/* A spell's card (its own page): stat boxes, tags, classes, notes, then its text or summary. */
+.sl-markdown-content .ab-spell {
+	margin-top: 0.75rem;
+}
+.sl-markdown-content .ab-spell__tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+	margin-top: 0.85rem;
+}
+.sl-markdown-content .ab-spell__tags .ab-badge--alt {
+	margin-inline-start: 0;
+}
+.sl-markdown-content .ab-spell__tags .ab-src__page {
+	margin-inline-start: 0;
+}
+.sl-markdown-content .ab-spell__access-classes b {
+	color: var(--ab-ink);
+}
+.sl-markdown-content .ab-spell__access > p + p {
+	margin-top: 0.5rem;
+}
+.sl-markdown-content .ab-spell__summary {
+	margin-top: 1.25rem;
+	font-size: 1.0625rem;
+}
+.sl-markdown-content .ab-spell__facts {
+	margin-top: 0.75rem;
+}
+.sl-markdown-content .ab-spell__facts b {
+	color: var(--ab-ink);
+}
+.sl-markdown-content .ab-spell__book {
+	color: var(--ab-muted);
+}
+.sl-markdown-content .ab-spell__text {
+	margin-top: 1.25rem;
+}
+.ab-sfinder .ab-select select {
+	max-width: min(18rem, 60vw);
+}
+.sl-markdown-content .ab-spell h3 {
+	font-size: 1.5rem;
+}
+.sl-markdown-content .ab-spell__kind {
+	margin-top: 0.15rem;
+	color: var(--ab-muted);
+}
+.sl-markdown-content .ab-spell__stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+	gap: 0.5rem;
+	margin-top: 0.75rem;
+}
+.sl-markdown-content .ab-spell__stats > div {
+	margin: 0;
+	padding: 0.5rem 0.8rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-radius: 10px;
+}
+.ab-spell__stats b {
+	display: block;
+	color: var(--ab-acc);
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+.ab-spell__stats span {
+	display: block;
+	color: var(--ab-ink);
+	line-height: 1.35;
+}
+.sl-markdown-content .ab-spell__classes {
+	margin-top: 0.6rem;
+}
+.sl-markdown-content .ab-spell__classes b {
+	color: var(--ab-ink);
+}
+.sl-markdown-content .ab-spell__access {
+	border-inline-start-color: var(--ab-gold, var(--ab-acc));
+}
+/* The Hemomancy Costs numbers sit in the middle of their columns. */
+.sl-markdown-content .ab-costs :is(th, td) {
+	text-align: center;
 }

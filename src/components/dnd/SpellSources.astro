@@ -1,0 +1,27 @@
+---
+/** The Sources table on Spellcasting Rules, from src/content/dnd/spell-sources.yaml. */
+import { getSpells } from '../../lib/dnd/spells';
+
+const { sources } = await getSpells();
+---
+
+<table>
+	<thead>
+		<tr>
+			<th>Tag</th>
+			<th>Source</th>
+			<th>Spells</th>
+		</tr>
+	</thead>
+	<tbody>
+		{
+			sources.map((s) => (
+				<tr>
+					<td>{s.tag}</td>
+					<td>{s.name}</td>
+					<td>{s.spells.length}</td>
+				</tr>
+			))
+		}
+	</tbody>
+</table>

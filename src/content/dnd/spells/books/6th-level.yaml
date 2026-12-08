@@ -1,0 +1,205 @@
+# 6th-level spells from the books, A to Z. Homebrew ones are in homebrew/6th-level/, one file each.
+# Fill in a spell's details as its book comes in; leave out what you don't know.
+#   name, source (a tag from ../spell-sources.yaml)   always
+#   school, tradition, alt: true                      as in the brew
+#   hemomancy: blood price | tagged                   hemomancy spells: blood price if its text asks for
+#                                                     hit points, tagged if not (see Spellcasting Rules)
+#   blood_cost                                        a hemomancy cantrip's own cost, e.g. 1 hit point
+#   page, casting_time, range, components, duration,
+#   ritual: true, classes: [Druid, Warlock]           from the book (components: letters, plus gp cost)
+#   attack_save, damage_effect                        plain text from the spell's rules, at its base level,
+#                                                     e.g. CON save / 2d6 fire, prone
+#   summary                                           one line in our own words, for the finder
+
+spells:
+  - name: Annihilation Disk
+    source: TEaB
+  - name: Anti-Gravity Step
+    tradition: graviturgy
+    source: SoGM
+  - name: Antiballistics Field
+    school: Abjuration
+    tradition: Renaissance
+    source: VSS
+    page: "330"
+    casting_time: 1 action
+    range: Self (40-foot radius sphere)
+    components: V, S, M
+    duration: Concentration, up to 10 minutes
+    classes: [Cleric, Wizard]
+    attack_save: None
+    damage_effect: Warding (firearms fail)
+    summary: A 40-foot field around you where firearm attacks fail and guns jam.
+  - name: Arcane Capacitor
+    school: Evocation
+    source: VSS
+    page: "330"
+    casting_time: 1 action
+    range: Touch
+    components: V, S, M
+    duration: Instantaneous
+    classes: [Sorcerer, Wizard]
+    attack_save: Melee spell attack
+    damage_effect: 5d10 force, regain a 1st-level slot
+    summary: A force-damage touch attack that also gives you back a spent 1st-level slot.
+  - name: Banshee's Wail
+    school: Necromancy
+    source: DA:PC
+    page: "25"
+    casting_time: 1 action
+    range: Self (20-foot radius)
+    components: V, S, M
+    duration: Instantaneous
+    classes: [Bard, Cleric, Warlock, Wizard]
+    attack_save: CON save
+    damage_effect: 4d8 psychic, unconscious, deafened
+    summary: A wail that deals psychic damage around you and knocks creatures out and deaf.
+  - name: Beluud's Boiling Bubble
+    source: TEaB
+  - name: Blood Cartography
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: tagged
+    source: CoFS:A
+    page: "162"
+    casting_time: 1 action
+    range: Touch
+    components: V, S, M
+    duration: Instantaneous
+    ritual: true
+    classes: [Bard, Cleric, Druid, Warlock, Wizard]
+    attack_save: None
+    damage_effect: Detection
+    summary: Turns blood into a map of everywhere its owner went in the past month.
+  - name: Corruption Curse
+    school: Necromancy
+    source: VSS
+    page: "334"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Witch]
+    attack_save: CON save
+    damage_effect: Cursed (weakness of your choice)
+    summary: Curses a creature with a weakness of your choice.
+  - name: Dark Lagoon
+    source: TEaB
+  - name: Elemental Curse
+    school: Evocation
+    source: VSS
+    page: "337"
+    casting_time: 1 action
+    range: Touch
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Witch]
+    attack_save: CON save
+    damage_effect: Cursed (vulnerability)
+    summary: Curses a creature with vulnerability to an element of your choice.
+  - name: Force of Nature
+    source: TEaB
+  - name: Frenzy
+    school: Enchantment
+    source: VSS
+    page: "340"
+    casting_time: 1 action
+    range: 120 feet
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Bard, Necromancer, Witch, Wizard]
+    attack_save: WIS save
+    damage_effect: Frenzied (attacks the nearest creature)
+    summary: Drives a crowd into a violent frenzy, attacking whoever is nearest.
+  - name: Gahoul's Spectral Scythe
+    school: Necromancy
+    source: VSS
+    page: "341"
+    casting_time: 1 action
+    range: Self (60-foot line)
+    components: V, S
+    duration: 1 round
+    classes: [Necromancer]
+    attack_save: DEX save
+    damage_effect: 6d8 necrotic
+    summary: Throws a phantom scythe down a line, dealing necrotic damage to everyone it passes.
+  - name: Game of Fate
+    school: Enchantment
+    source: VSS
+    page: "341"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S, M
+    duration: 1 hour
+    classes: [Bard, Investigator, Wizard]
+    attack_save: WIS save
+    damage_effect: 6d6 psychic (loser)
+    summary: Forces a creature into a game of chance; the loser takes psychic damage.
+  - name: Gate Walk
+    source: TEaB
+  - name: Howling Void
+    source: TEaB
+  - name: Inexorable Sarcophagus
+    school: Necromancy
+    source: VSS
+    page: "346"
+    casting_time: 1 action
+    range: 30 feet
+    components: V, S, M (1,000 gp)
+    duration: Concentration, up to 1 minute
+    classes: [Necromancer]
+    attack_save: DEX save
+    damage_effect: Restrained
+    summary: A sarcophagus that pulls a creature in and holds it until it breaks free.
+  - name: Investiture of Shadow
+    school: Transmutation
+    source: DA:PC
+    page: "28"
+    casting_time: 1 action
+    range: Self
+    components: V, S
+    duration: Concentration, up to 10 minutes
+    classes: [Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: Buff (invisibility, sight in darkness)
+    summary: "Wraps you in shadow: invisibility each turn, sight in darkness and more."
+  - name: Rain of Blood
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: blood price
+    source: DA:PC
+    page: "29"
+    casting_time: 1 action
+    range: 150 feet
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Sorcerer, Wizard]
+    attack_save: DEX save
+    damage_effect: 4d6 + half HP spent necrotic, slowed
+    summary: A rain of your blood that hurts and slows creatures over a wide area.
+  - name: Seismic Jaws
+    tradition: graviturgy
+    source: TEaB
+  - name: Star Step
+    source: TEaB
+  - name: Swelling Storm
+    source: TEaB
+  - name: Trailblazer
+    source: TEaB
+  - name: Unbound Chamber
+    tradition: graviturgy
+    source: SoGM
+  - name: Winter Flower
+    school: Evocation
+    source: VSS
+    page: "357"
+    casting_time: 1 action
+    range: 120 feet
+    components: V, S, M
+    duration: 24 hours
+    classes: [Druid, Sorcerer, Wizard]
+    attack_save: DEX save
+    damage_effect: 10d8 cold
+    summary: A small flower you can make burst into a shower of ice.
+  - name: Zone of Restoration
+    source: TEaB

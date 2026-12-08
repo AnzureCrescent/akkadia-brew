@@ -53,8 +53,8 @@ const subrace = z.strictObject({
 });
 
 /**
- * Extra frontmatter for pages in src/content/docs/: the race pages in dnd/races/ and the feat
- * group pages in dnd/feats/. A misspelled field name stops the build, the same as in the other data files.
+ * Extra frontmatter for pages in src/content/docs/: the race pages in dnd/races/, the feat
+ * group pages in dnd/feats/ and the spell level pages in dnd/spells/. A misspelled field name stops the build, the same as in the other data files.
  */
 const pageFields = z.object({
 	/**
@@ -82,6 +82,58 @@ const pageFields = z.object({
 	subraces_for: z.strictObject({ race: text, summary: text }).optional(),
 	/** The subrace cards on the page. */
 	subraces: z.array(subrace).optional(),
+	/**
+	 * Marks a spell level page (dnd/spells/cantrips.mdx, dnd/spells/1st-level.mdx...). Its spells are
+	 * the files in the folder of the same name in src/content/dnd/spells/. level: 0 is cantrips.
+	 */
+	spells: z.strictObject({ level: z.number().int().min(0).max(9) }).optional(),
+});
+
+/** The schools of magic a spell can belong to. */
+const SCHOOLS = [
+	'Abjuration',
+	'Conjuration',
+	'Divination',
+	'Enchantment',
+	'Evocation',
+	'Illusion',
+	'Necromancy',
+	'Transmutation',
+] as const;
+
+/** What a spell can have, homebrew or from a book. Unknown field names are an error. */
+const spellFields = z.strictObject({
+	name: text,
+	/** Abjuration, Conjuration... Leave it out until it's known. */
+	school: z.enum(SCHOOLS).optional(),
+	/** A restricted tradition: chronomancy, graviturgy, hemomancy or Renaissance. */
+	tradition: z.enum(['chronomancy', 'graviturgy', 'hemomancy', 'Renaissance']).optional(),
+	/**
+	 * Hemomancy spells only: "blood price" if its text asks you to spend hit points, "tagged" if it
+	 * doesn't (the server added the tag). Leave it out until it's checked against the book.
+	 */
+	hemomancy: z.enum(['blood price', 'tagged']).optional(),
+	/** A blood price cantrip's own cost, as its text says, e.g. "1 hit point". */
+	blood_cost: text.optional(),
+	/** true for an ALT spell: an alternate version of a spell that already exists. */
+	alt: z.boolean().optional(),
+	/** The page in its book. */
+	page: cell.optional(),
+	casting_time: text.optional(),
+	range: text.optional(),
+	components: text.optional(),
+	/** Write "Concentration, up to 1 minute" and the spell counts as concentration. */
+	duration: text.optional(),
+	/** true if it can be cast as a ritual. */
+	ritual: z.boolean().optional(),
+	/** The classes whose spell lists it's on, e.g. [Druid, Ranger]. */
+	classes: z.array(text).optional(),
+	/** Plain text from the spell's rules at its base level, e.g. "CON save" or "Melee spell attack". */
+	attack_save: text.optional(),
+	/** Plain text from the spell's rules at its base level, e.g. "2d6 fire, prone" or "Teleportation". */
+	damage_effect: text.optional(),
+	/** One line for the finder table, in our own words. *Italics* work. */
+	summary: text.optional(),
 });
 
 export const collections = {
@@ -160,6 +212,68 @@ export const collections = {
 			 */
 			requires: z.array(text).optional(),
 		}),
+	}),
+
+	/**
+	 * src/content/dnd/spells/homebrew/<level>/*.md: one file per homebrew spell, its text below the
+	 * frontmatter. The folder is its level, and must match a level page in src/content/docs/dnd/spells/
+	 * (1st-level/ -> 1st-level.mdx).
+	 */
+	dndSpells: defineCollection({
+		loader: glob({ pattern: '**/*.md', base: './src/content/dnd/spells/homebrew' }),
+		schema: spellFields.extend({
+			school: z.enum(SCHOOLS),
+			casting_time: text,
+			range: text,
+			components: text,
+			duration: text,
+			classes: z.array(text).min(1),
+			summary: text,
+		}),
+	}),
+
+	/**
+	 * src/content/dnd/spells/books/<level>.yaml: the spells from the books, one file per level
+	 * (1st-level.yaml -> 1st-level.mdx). Fill in each spell's details as its book comes in.
+	 */
+	dndBookSpells: defineCollection({
+		loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/dnd/spells/books' }),
+		schema: z.strictObject({
+			spells: z.array(
+				spellFields.extend({
+					/** A tag from src/content/dnd/spell-sources.yaml: VSS, TEaB... */
+					source: text,
+				}),
+			),
+		}),
+	}),
+
+	/** src/content/dnd/expanded-access.yaml: classes that get whole groups of spells (see its header). */
+	dndExpandedAccess: defineCollection({
+		loader: file('./src/content/dnd/expanded-access.yaml', {
+			parser: (raw) =>
+				(parse(raw) ?? []).map((entry: Record<string, unknown>, i: number) => ({ id: String(i), ...entry })),
+		}),
+		schema: z.strictObject({
+			id: z.string(),
+			class: text,
+			rule: text,
+			lists: z.array(text).optional(),
+			schools: z.array(z.enum(SCHOOLS)).optional(),
+			name_contains: z.array(text).optional(),
+			ritual: z.boolean().optional(),
+			max_level: z.number().int().min(0).max(9).optional(),
+			except_sources: z.array(text).optional(),
+		}),
+	}),
+
+	/** src/content/dnd/spell-sources.yaml: the books the spells come from. */
+	dndSpellSources: defineCollection({
+		loader: file('./src/content/dnd/spell-sources.yaml', {
+			parser: (raw) =>
+				(parse(raw) ?? []).map((entry: Record<string, unknown>, i: number) => ({ id: String(i), ...entry })),
+		}),
+		schema: z.strictObject({ id: z.string(), tag: text, name: text }),
 	}),
 
 	/** src/content/dnd/classes.yaml: the class list on /dnd/classes/. */

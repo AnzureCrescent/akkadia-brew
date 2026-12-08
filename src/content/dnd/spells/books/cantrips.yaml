@@ -1,0 +1,403 @@
+# Cantrips from the books, A to Z. Homebrew ones are in homebrew/cantrips/, one file each.
+# Fill in a spell's details as its book comes in; leave out what you don't know.
+#   name, source (a tag from ../spell-sources.yaml)   always
+#   school, tradition, alt: true                      as in the brew
+#   hemomancy: blood price | tagged                   hemomancy spells: blood price if its text asks for
+#                                                     hit points, tagged if not (see Spellcasting Rules)
+#   blood_cost                                        a hemomancy cantrip's own cost, e.g. 1 hit point
+#   page, casting_time, range, components, duration,
+#   ritual: true, classes: [Druid, Warlock]           from the book (components: letters, plus gp cost)
+#   attack_save, damage_effect                        plain text from the spell's rules, at its base level,
+#                                                     e.g. CON save / 2d6 fire, prone
+#   summary                                           one line in our own words, for the finder
+
+spells:
+  - name: Beckon Air
+    source: LL
+  - name: Bloodletting
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: blood price
+    blood_cost: 1 hit point
+    source: DA:PC
+    page: "26"
+    casting_time: 1 action
+    range: Touch
+    components: V, S
+    duration: Instantaneous
+    classes: [Sorcerer, Wizard]
+    attack_save: Melee spell attack
+    damage_effect: 1d12 necrotic
+    summary: For 1 hit point, a touch that deals necrotic damage and feeds you if it kills.
+  - name: Break
+    school: Evocation
+    source: CoFS:A
+    page: "162"
+    casting_time: 1 action
+    range: 30 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Cleric, Sorcerer, Warlock, Wizard]
+    attack_save: DEX save
+    damage_effect: 10 thunder (object), 1d4 piercing
+    summary: A thunderclap that damages an object and sprays shrapnel at nearby creatures.
+  - name: Candy Blast
+    school: Conjuration
+    source: VSS
+    page: "332"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Sorcerer, Witch, Wizard]
+    attack_save: Ranged spell attack
+    damage_effect: 1d8 bludgeoning, difficult terrain
+    summary: Pelts a target with candy for bludgeoning damage and leaves difficult terrain.
+  - name: Card Trick
+    school: Transmutation
+    source: VSS
+    page: "332"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S, M
+    duration: Instantaneous
+    classes: [Bard, Sorcerer, Witch, Wizard]
+    attack_save: Spell attack or DEX save
+    damage_effect: 1d6 force
+    summary: Flings a charged card for force damage, by attack roll or Dexterity save.
+  - name: Cheat
+    school: Divination
+    source: VSS
+    page: "332"
+    casting_time: 1 bonus action
+    range: Self
+    components: S, M
+    duration: 1 round
+    classes: [Bard, Necromancer, Sorcerer, Warlock, Witch, Wizard]
+    attack_save: None
+    damage_effect: Utility
+    summary: Lets you reroll ability checks in nonmagical games of skill.
+  - name: Cheerful Song
+    school: Enchantment
+    source: CoFS:A
+    page: "163"
+    casting_time: 1 action
+    range: 60 feet
+    components: V
+    duration: Instantaneous
+    classes: [Bard, Cleric, Druid, Sorcerer, Warlock, Wizard]
+    attack_save: None
+    damage_effect: Buff (+1, 1 temporary HP)
+    summary: A cheerful tune that gives up to three allies a temporary hit point and a small bonus.
+  - name: Concealed Shot
+    school: Illusion
+    tradition: Renaissance
+    source: VSS
+    page: "333"
+    casting_time: 1 action
+    range: Self
+    components: S, M
+    duration: Instantaneous
+    classes: [Bard, Druid, Sorcerer, Warlock, Wizard]
+    attack_save: Ranged weapon attack
+    damage_effect: Weapon damage, hidden shot
+    summary: Makes a ranged attack's shot invisible and silent, so no one sees where it came from.
+  - name: Conjure Arms
+    source: TEaB
+  - name: Control Flame
+    source: LL
+    alt: true
+  - name: Cryptogram
+    school: Conjuration
+    source: VSS
+    page: "334"
+    casting_time: 1 action
+    range: Unlimited
+    components: V, S, M
+    duration: Instantaneous
+    classes: [Bard, Necromancer, Sorcerer, Warlock, Witch, Wizard]
+    attack_save: None
+    damage_effect: Communication
+    summary: Sends a tiny scroll with an eight-character message to someone you know.
+  - name: Douse
+    school: Conjuration
+    source: CoFS:A
+    page: "166"
+    casting_time: 1 action
+    range: 30 feet
+    components: S
+    duration: Instantaneous
+    classes: [Cleric, Druid, Sorcerer, Warlock, Wizard]
+    attack_save: CON save
+    damage_effect: 1d8 cold, puts out flames
+    summary: A splash of saltwater that puts out flames and can chill or scald a creature.
+  - name: Dueling Shadows
+    school: Transmutation
+    source: DA:PC
+    page: "27"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Bard, Warlock, Wizard]
+    attack_save: DEX save
+    damage_effect: 1d4 necrotic
+    summary: Two creatures' shadows lash each other for necrotic damage, again if either moves.
+  - name: Earth Stomp
+    source: TEaB
+  - name: Eye of Anubis
+    school: Necromancy
+    source: VSS
+    page: "337"
+    casting_time: 1 action
+    range: 60 feet
+    components: M
+    duration: Instantaneous
+    classes: [Cleric, Necromancer, Witch]
+    attack_save: Ranged spell attack
+    damage_effect: 1d8 necrotic, can't Disengage
+    summary: A beam from your eye that deals necrotic damage and stops the target from disengaging.
+  - name: Eye of Ra
+    school: Evocation
+    source: VSS
+    page: "338"
+    casting_time: 1 action
+    range: 60 feet
+    components: M
+    duration: Instantaneous
+    classes: [Cleric]
+    attack_save: Ranged spell attack
+    damage_effect: 1d8 radiant, can't Hide
+    summary: A beam from your eye that deals radiant damage and stops the target from hiding.
+  - name: Flesh Ripper
+    school: Transmutation
+    tradition: hemomancy
+    hemomancy: tagged
+    source: VSS
+    page: "338"
+    casting_time: 1 action
+    range: 30 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Necromancer]
+    attack_save: Ranged spell attack + STR save
+    damage_effect: 1d8 piercing, held in place
+    summary: A spectral meat hook that deals piercing damage and keeps the target from moving away.
+  - name: Force Strike
+    tradition: graviturgy
+    source: TEaB
+  - name: Forget
+    school: Enchantment
+    tradition: chronomancy
+    source: CoFS:A
+    page: "168"
+    casting_time: 1 action
+    range: Self
+    components: V, S
+    duration: 8 hours
+    classes: [Bard, Sorcerer, Warlock, Wizard]
+    attack_save: None
+    damage_effect: Utility (sealed memory)
+    summary: Seals away one of your own memories so no one can read it from you.
+  - name: Fresh Paint
+    school: Conjuration
+    source: CoFS:A
+    page: "168"
+    casting_time: 1 action
+    range: Self
+    components: S
+    duration: 1 hour
+    classes: [Bard, Druid, Sorcerer, Warlock, Wizard]
+    attack_save: None
+    damage_effect: Creation (paint)
+    summary: Creates temporary magical paint that lasts longer the more you spread.
+  - name: Glimmer
+    school: Illusion
+    source: CoFS:A
+    page: "169"
+    casting_time: 1 action
+    range: Self (30 feet)
+    components: V, S, M
+    duration: 1 round
+    classes: [Bard, Sorcerer, Warlock, Wizard]
+    attack_save: WIS save
+    damage_effect: Distracted
+    summary: A sparkling coin that draws the attention of creatures around you.
+  - name: Glitterbeam
+    source: LL
+  - name: Gravity Whip
+    tradition: graviturgy
+    source: SoGM
+  - name: Guard
+    source: TEaB
+  - name: Hocuspocus
+    school: Conjuration
+    source: VSS
+    page: "343"
+    casting_time: 1 action
+    range: 30 feet
+    components: V, S
+    duration: 1 minute
+    classes: [Necromancer, Warlock, Witch]
+    attack_save: None
+    damage_effect: Utility
+    summary: "Small spooky effects: flickering flames, eerie sounds and the like."
+  - name: Jolt
+    school: Evocation
+    source: CoFS:A
+    page: "170"
+    casting_time: 1 action
+    range: 30 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Cleric, Druid, Sorcerer, Warlock, Wizard]
+    attack_save: CON save
+    damage_effect: 1d8 lightning
+    summary: A spark that helps a dying creature with its death saves, or shocks an enemy.
+  - name: Lacerate
+    school: Necromancy
+    source: DA:PC
+    page: "28"
+    casting_time: 1 action
+    range: 30 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Cleric, Sorcerer, Warlock, Wizard]
+    attack_save: Ranged spell attack
+    damage_effect: 2 × 1d4 necrotic
+    summary: Two necrotic bolts; if both hit, they also lower the target's hit point maximum.
+  - name: Life Thread
+    school: Necromancy
+    source: DA:PC
+    page: "28"
+    casting_time: 1 action
+    range: 5 feet
+    components: V, M
+    duration: 1 minute
+    classes: [Sorcerer, Warlock, Wizard]
+    attack_save: CHA save
+    damage_effect: 2d6 necrotic
+    summary: Ties a creature next to you to your soul; it takes necrotic damage if it moves away.
+  - name: Lightning Surge
+    school: Evocation
+    source: VSS
+    page: "347"
+    casting_time: 1 action
+    range: Self (5-foot radius)
+    components: V, S, M
+    duration: Instantaneous
+    classes: [Necromancer, Sorcerer, Warlock, Wizard]
+    attack_save: DEX save
+    damage_effect: 1d6 lightning
+    summary: Short lightning bolts hit every creature next to you.
+  - name: Minor Lifesteal
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: tagged
+    source: VSS
+    page: "349"
+    casting_time: 1 action
+    range: 60 feet
+    components: S
+    duration: Instantaneous
+    classes: [Necromancer, Sorcerer, Witch, Wizard]
+    attack_save: CON save
+    damage_effect: 1d4 necrotic, temporary HP
+    summary: Drains a creature for necrotic damage and gives you that much as temporary hit points.
+  - name: Mold Earth
+    source: LL
+    alt: true
+  - name: Moment to Think
+    school: Transmutation
+    tradition: chronomancy
+    source: VSS
+    page: "350"
+    casting_time: 1 bonus action
+    range: Self
+    components: V
+    duration: Instantaneous
+    classes: [Cleric, Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: Utility
+    summary: Stops time for a moment so you can search, use an object or recall something.
+  - name: Otherworldly Grasp
+    source: LL
+  - name: Razor Leaf
+    source: TEaB
+  - name: Renewal
+    source: TEaB
+  - name: Scorch
+    school: Evocation
+    source: CoFS:A
+    page: "174"
+    casting_time: 1 action
+    range: 30 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Cleric, Sorcerer, Warlock, Wizard]
+    attack_save: DEX save
+    damage_effect: 1d8 fire
+    summary: Sets an unattended object on fire, singeing creatures next to it.
+  - name: Seance
+    source: LL
+  - name: Seek Phrase
+    school: Divination
+    source: CoFS:A
+    page: "174"
+    casting_time: 1 action
+    range: Touch
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Bard, Sorcerer, Warlock, Wizard]
+    attack_save: None
+    damage_effect: Utility
+    summary: Highlights every instance of a word or phrase in a book or other writing.
+  - name: Shadowthorn
+    school: Conjuration
+    source: CoFS:A
+    page: "174"
+    casting_time: 1 action
+    range: 10 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Sorcerer, Warlock, Wizard]
+    attack_save: Melee spell attack
+    damage_effect: 1d6 piercing, pushed 5 ft
+    summary: A spike of shadow that deals piercing damage and shoves a creature away.
+  - name: Shape Water
+    source: LL
+    alt: true
+  - name: Spark of Life
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: tagged
+    source: VSS
+    page: "354"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Necromancer]
+    attack_save: Melee spell attack
+    damage_effect: 1d4–1d12 bludgeoning (by corpse size)
+    summary: Makes a fresh corpse stand up for one slam attack.
+  - name: Tempestuous Blade
+    source: LL
+  - name: Tend Plants
+    source: TEaB
+  - name: Umbraturgy
+    school: Transmutation
+    source: DA:PC
+    page: "31"
+    casting_time: 1 action
+    range: 15 feet
+    components: V, S
+    duration: Up to 1 hour
+    classes: [Bard, Cleric, Sorcerer, Warlock, Wizard]
+    attack_save: None
+    damage_effect: Utility
+    summary: "Small shadow tricks: reshape shadows or help creatures hide in the dark."
+  - name: Waterspout
+    source: TEaB
+  - name: Weathering
+    source: TEaB

@@ -88,7 +88,13 @@ export default defineConfig({
 									collapsed: true,
 									items: [{ autogenerate: { directory: 'dnd/feats' } }],
 								},
-								soon('Spells', '/dnd/#character-options'),
+								{
+									label: 'Spells',
+									// The overview, Spellcasting Rules and one page per spell level, from
+									// src/content/docs/dnd/spells/, in the order set by `sidebar: order:` in each page.
+									collapsed: true,
+									items: [{ autogenerate: { directory: 'dnd/spells' } }],
+								},
 							],
 						},
 						{

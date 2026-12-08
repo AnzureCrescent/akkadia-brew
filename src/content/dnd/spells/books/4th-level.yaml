@@ -1,0 +1,435 @@
+# 4th-level spells from the books, A to Z. Homebrew ones are in homebrew/4th-level/, one file each.
+# Fill in a spell's details as its book comes in; leave out what you don't know.
+#   name, source (a tag from ../spell-sources.yaml)   always
+#   school, tradition, alt: true                      as in the brew
+#   hemomancy: blood price | tagged                   hemomancy spells: blood price if its text asks for
+#                                                     hit points, tagged if not (see Spellcasting Rules)
+#   blood_cost                                        a hemomancy cantrip's own cost, e.g. 1 hit point
+#   page, casting_time, range, components, duration,
+#   ritual: true, classes: [Druid, Warlock]           from the book (components: letters, plus gp cost)
+#   attack_save, damage_effect                        plain text from the spell's rules, at its base level,
+#                                                     e.g. CON save / 2d6 fire, prone
+#   summary                                           one line in our own words, for the finder
+
+spells:
+  - name: Accursed Touch
+    source: LL
+  - name: Ashen Pack
+    school: Conjuration
+    source: CoFS:A
+    page: "161"
+    casting_time: 1 action
+    range: Self
+    components: V, S
+    duration: Concentration, up to 10 minutes
+    classes: [Druid, Ranger, Sorcerer, Wizard]
+    attack_save: Melee spell attack + STR save
+    damage_effect: 4d10 fire, prone
+    summary: Summons three flaming wolves of ash and metal that dash out to bite and trip foes.
+  - name: Assassin's Promise
+    school: Enchantment
+    source: CoFS:A
+    page: "161"
+    casting_time: 1 action
+    range: 30 feet
+    components: V
+    duration: 24 hours
+    classes: [Ranger]
+    attack_save: None
+    damage_effect: Cursed (layers pay off if it dies)
+    summary: Marks a humanoid for death; each time you hurt it you stack a curse that pays off if it dies.
+  - name: Boulder Shot
+    source: TEaB
+  - name: Cage of Briars
+    school: Conjuration
+    source: CoFS:A
+    page: "163"
+    casting_time: 1 minute
+    range: 30 feet
+    components: V, S, M
+    duration: 8 hours
+    classes: [Druid, Ranger]
+    attack_save: None
+    damage_effect: Control (cage)
+    summary: Traps a 10-foot cube inside a cage of thorny briars.
+  - name: Collapsed Stars
+    tradition: graviturgy
+    source: SoGM
+  - name: Crimson Cloak
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: tagged
+    source: CoFS:A
+    page: "164"
+    casting_time: 1 action
+    range: Self
+    components: V, S, M (10 gp)
+    duration: Concentration, up to 1 minute
+    classes: [Warlock]
+    attack_save: None
+    damage_effect: Warding (resist a spell)
+    summary: A cloak that soaks up blood as you and those near you get hurt, then spends it to blunt a damaging spell.
+  - name: Cyclone
+    source: TEaB
+  - name: Dark Empowerment
+    school: Transmutation
+    source: CoFS:A
+    page: "164"
+    casting_time: 1 action
+    range: Self
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Cleric, Paladin, Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: Buff (Large, fearsome)
+    summary: Dark energy makes you Large and fearsome.
+  - name: Deadly Doorway
+    school: Necromancy
+    source: CoFS:A
+    page: "165"
+    casting_time: 1 action
+    range: Touch
+    components: V, S, M
+    duration: 1 hour
+    classes: [Warlock]
+    attack_save: CHA save
+    damage_effect: 5d10 necrotic, paralyzed
+    summary: "Traps a doorway: the first creature through without the right word or action takes necrotic damage and is paralyzed."
+  - name: Dire Warning
+    school: Divination
+    tradition: chronomancy
+    source: VSS
+    page: "336"
+    casting_time: 1 action
+    range: Self
+    components: V, S
+    duration: Instantaneous
+    classes: [Cleric, Investigator, Necromancer, Wizard]
+    attack_save: None
+    damage_effect: Foreknowledge
+    summary: Receives a short warning from your future self, which you must send back later.
+  - name: Distort Gravity
+    school: Transmutation
+    tradition: graviturgy
+    source: VSS
+    page: "337"
+    casting_time: 1 action
+    range: Touch
+    components: V, S, M
+    duration: Concentration, up to 1 hour
+    ritual: true
+    classes: [Druid, Investigator, Necromancer, Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: Control (gravity)
+    summary: Turns a wall or other surface into "the ground" for anything near it.
+  - name: Draining Thread
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: blood price
+    source: DA:PC
+    page: "27"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Cleric, Sorcerer, Wizard]
+    attack_save: DEX save
+    damage_effect: 7d6 + HP spent necrotic
+    summary: A thread of blood that deals necrotic damage and refunds part of the cost if it kills.
+  - name: Eldritch Tentacles
+    source: LL
+  - name: Enhance Body
+    source: TEaB
+  - name: Flashing Blades
+    school: Illusion
+    source: CoFS:A
+    page: "167"
+    casting_time: 1 action
+    range: Self
+    components: V, S, M
+    duration: 1 minute
+    classes: [Bard]
+    attack_save: WIS save
+    damage_effect: +1d8 radiant per hit
+    summary: Coats your weapon in luminous shadow for extra radiant damage on every hit.
+  - name: Fling
+    tradition: graviturgy
+    source: SoGM
+  - name: Forbidden Obelisk
+    school: Conjuration
+    source: CoFS:A
+    page: "167"
+    casting_time: 1 action
+    range: 30 feet
+    components: V, S
+    duration: Concentration, up to 1 hour
+    classes: [Druid]
+    attack_save: WIS save
+    damage_effect: Blinded
+    summary: Raises a rune-covered obelisk that blinds those who read it, or sharpens the minds of those who resist.
+  - name: Frost Armor
+    source: TEaB
+  - name: Gahoul's Scapegoat
+    school: Abjuration
+    source: VSS
+    page: "341"
+    casting_time: 1 minute
+    range: Self
+    components: V, S, M
+    duration: 8 hours
+    classes: [Necromancer, Witch]
+    attack_save: None
+    damage_effect: Warding (swap places)
+    summary: Marks a willing creature so you can swap places with it to make it take a hit meant for you.
+  - name: Glistening Acid Slick
+    source: TEaB
+  - name: Grasp of the Grave
+    school: Necromancy
+    source: VSS
+    page: "342"
+    casting_time: 1 action
+    range: 120 feet
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Necromancer]
+    attack_save: STR save
+    damage_effect: 3d6 necrotic, dragged
+    summary: Skeletal arms in an area deal necrotic damage and drag creatures where you choose.
+  - name: Gravity Barrier
+    tradition: graviturgy
+    source: SoGM
+  - name: Greater Renewal
+    source: TEaB
+  - name: Haunt
+    school: Divination
+    source: CoFS:A
+    page: "169"
+    casting_time: 1 bonus action
+    range: 10 feet
+    components: V, S
+    duration: Concentration, up to 1 hour
+    classes: [Bard, Ranger, Warlock]
+    attack_save: None
+    damage_effect: Detection (tracks the target)
+    summary: Curses a creature so you always know where it is and what it sees.
+  - name: Heat Wave
+    source: TEaB
+  - name: Holy Glare
+    source: TEaB
+  - name: Intensify Gravity
+    school: Transmutation
+    tradition: graviturgy
+    source: VSS
+    page: "346"
+    casting_time: 1 action
+    range: 100 feet
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Cleric, Druid, Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: Control (half movement)
+    summary: Heavy gravity in a large area halves everyone’s movement.
+  - name: Invitation
+    school: Enchantment
+    source: CoFS:A
+    page: "170"
+    casting_time: 1 minute
+    range: 1 mile
+    components: V, S, M
+    duration: Concentration, up to 1 hour
+    classes: [Warlock]
+    attack_save: WIS save
+    damage_effect: Compelled to come to you
+    summary: A magic letter that compels its recipient to come to you.
+  - name: Life Spring
+    source: TEaB
+  - name: Mandy's Enchanted Carriage
+    school: Transmutation
+    source: VSS
+    page: "348"
+    casting_time: 1 minute
+    range: 30 feet
+    components: V, S, M
+    duration: Special
+    classes: [Druid, Witch]
+    attack_save: None
+    damage_effect: Creation (carriage)
+    summary: Turns a vegetable into a magic carriage with two horses.
+  - name: Mandy's Feral Follower
+    school: Transmutation
+    source: VSS
+    page: "348"
+    casting_time: 1 minute
+    range: 30 feet
+    components: V, S, M
+    duration: Special
+    classes: [Druid, Witch]
+    attack_save: None
+    damage_effect: Shapechanging
+    summary: Turns a small beast into a friendly humanoid helper.
+  - name: March of Blades
+    source: TEaB
+  - name: Mark of Objection
+    school: Abjuration
+    source: CoFS:A
+    page: "171"
+    casting_time: 1 action
+    range: Touch
+    components: V, S
+    duration: 1 hour
+    classes: [Cleric, Paladin]
+    attack_save: None
+    damage_effect: Warding (swap places, take the damage)
+    summary: Marks an ally so you can swap places with it and take the damage instead.
+  - name: Rary's Rapid Replication
+    school: Conjuration
+    source: DA:PC
+    page: "29"
+    casting_time: 1 action
+    range: 20 feet
+    components: V, S
+    duration: Concentration, up to 10 minutes
+    classes: [Druid, Wizard]
+    attack_save: None
+    damage_effect: Summoning (shadow swarms)
+    summary: Turns small animals into shadowy swarms that follow your commands.
+  - name: Rend Shadows
+    school: Necromancy
+    source: DA:PC
+    page: "30"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Wizard]
+    attack_save: None
+    damage_effect: Summoning (hostile shadows)
+    summary: Tears the shadows from up to four creatures and sets them on their owners.
+  - name: Sanguine Sanctum
+    school: Abjuration
+    tradition: hemomancy
+    hemomancy: blood price
+    source: DA:PC
+    page: "30"
+    casting_time: 1 action
+    range: Self (10-foot radius hemisphere)
+    components: V, S
+    duration: Concentration, up to 1 hour
+    classes: [Cleric, Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: Warding (blood dome)
+    summary: A dome of blood that blocks targeting in and out; its hit points grow with what you spend.
+  - name: Serpentine Ward
+    school: Transmutation
+    source: CoFS:A
+    page: "174"
+    casting_time: 1 action
+    range: 15 feet
+    components: V, S, M
+    duration: 1 minute
+    classes: [Druid, Ranger]
+    attack_save: DEX save
+    damage_effect: 4d10 poison, poisoned
+    summary: Throws a serpent figure that waits to strike creatures that stop near it.
+  - name: Shadow Refuge
+    school: Illusion
+    source: CoFS:A
+    page: "175"
+    casting_time: 1 bonus action
+    range: Self
+    components: V, S
+    duration: 1 round
+    classes: [Bard, Warlock]
+    attack_save: None
+    damage_effect: Can't be targeted; next hit +4d6 psychic, prone
+    summary: Steps you out of reality for a moment, then empowers your next attack.
+  - name: Shattersong
+    school: Evocation
+    source: CoFS:A
+    page: "175"
+    casting_time: 1 bonus action
+    range: Self
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Bard]
+    attack_save: STR save
+    damage_effect: 2d6 thunder, prone
+    summary: A discordant song that deals thunder damage around you and distorts reality.
+  - name: Slime Sphere
+    school: Conjuration
+    source: CoFS:A
+    page: "177"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Sorcerer, Wizard]
+    attack_save: DEX save
+    damage_effect: Restrained, 2d8 acid
+    summary: A huge sphere of sticky slime that traps the creatures inside it.
+  - name: Star Chart
+    source: SoGM
+  - name: Steam Strike
+    source: TEaB
+  - name: Stockade Sprouts
+    source: TEaB
+  - name: Unseen Claw
+    school: Divination
+    source: CoFS:A
+    page: "179"
+    casting_time: 1 action
+    range: 120 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Bard, Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: 4d10 force
+    summary: Senses every creature nearby and strikes one with a claw of darkness.
+  - name: Unspoken Agreement
+    school: Enchantment
+    source: CoFS:A
+    page: "179"
+    casting_time: 1 bonus action
+    range: 30 feet
+    components: S
+    duration: Instantaneous
+    classes: [Bard, Paladin, Ranger, Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: An ally takes an action
+    summary: Signals an ally, who takes an action of their choice right away.
+  - name: Wall of Bones
+    school: Conjuration
+    source: DA:PC
+    page: "31"
+    casting_time: 1 action
+    range: 90 feet
+    components: V, S, M
+    duration: Concentration, up to 10 minutes
+    classes: [Sorcerer, Warlock, Wizard]
+    attack_save: DEX save
+    damage_effect: 1d8 bludgeoning, restrained
+    summary: A wall of writhing bones that batters and restrains creatures that start their turn beside it.
+  - name: Watery Tentacles
+    school: Conjuration
+    source: VSS
+    page: "356"
+    casting_time: 1 action
+    range: Self
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Druid, Warlock, Wizard]
+    attack_save: STR save
+    damage_effect: Grappled
+    summary: Three water tentacles around you that grab creatures within 30 feet.
+  - name: Windblade
+    school: Evocation
+    source: CoFS:A
+    page: "180"
+    casting_time: 1 action
+    range: 30 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Druid, Ranger, Sorcerer, Wizard]
+    attack_save: DEX save
+    damage_effect: 8d8 slashing
+    summary: An invisible scythe of wind that slashes everything in a cone.

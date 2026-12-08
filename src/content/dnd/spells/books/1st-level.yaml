@@ -1,0 +1,616 @@
+# 1st-level spells from the books, A to Z. Homebrew ones are in homebrew/1st-level/, one file each.
+# Fill in a spell's details as its book comes in; leave out what you don't know.
+#   name, source (a tag from ../spell-sources.yaml)   always
+#   school, tradition, alt: true                      as in the brew
+#   hemomancy: blood price | tagged                   hemomancy spells: blood price if its text asks for
+#                                                     hit points, tagged if not (see Spellcasting Rules)
+#   blood_cost                                        a hemomancy cantrip's own cost, e.g. 1 hit point
+#   page, casting_time, range, components, duration,
+#   ritual: true, classes: [Druid, Warlock]           from the book (components: letters, plus gp cost)
+#   attack_save, damage_effect                        plain text from the spell's rules, at its base level,
+#                                                     e.g. CON save / 2d6 fire, prone
+#   summary                                           one line in our own words, for the finder
+
+spells:
+  - name: Accelerate/Decelerate
+    school: Transmutation
+    tradition: chronomancy
+    source: VSS
+    page: "329"
+    casting_time: 1 reaction, which you take when a creature you can see within 60 feet is hit with an attack
+    range: 60 feet
+    components: V, S, M
+    duration: Instantaneous
+    classes: [Bard, Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: ±1d6 + modifier damage
+    summary: Adds damage to an attack as it lands, or takes damage away from it.
+  - name: Accursed Act
+    school: Enchantment
+    source: VSS
+    page: "329"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Witch, Wizard]
+    attack_save: WIS save
+    damage_effect: 1d8 + modifier psychic
+    summary: Curses a creature so it takes psychic damage whenever it attacks or casts a spell.
+  - name: Action
+    school: Transmutation
+    tradition: chronomancy
+    source: VSS
+    page: "329"
+    casting_time: 1 action
+    range: 30 feet
+    components: V, S, M
+    duration: 1 round
+    classes: [Bard, Paladin, Sorcerer, Witch, Wizard]
+    attack_save: None
+    damage_effect: Buff (extra action)
+    summary: Gives a willing creature an extra, limited action on its next turn.
+  - name: Arcane Lance
+    source: LL
+  - name: Assassin's Burial
+    school: Enchantment
+    source: CoFS:A
+    page: "161"
+    casting_time: 1 action
+    range: Touch
+    components: V, S, M
+    duration: 24 hours
+    classes: [Warlock]
+    attack_save: CHA save
+    damage_effect: Frightened, forgets the corpse
+    summary: Enchants a fresh corpse so whoever finds it is frightened and keeps forgetting it.
+  - name: Beluud's Corrosive Caress
+    source: TEaB
+  - name: Black Lotus Assault
+    school: Illusion
+    source: CoFS:A
+    page: "161"
+    casting_time: Special
+    range: Self
+    components: V, S, M
+    duration: 1 minute
+    classes: [Bard, Ranger, Sorcerer, Wizard]
+    attack_save: WIS save
+    damage_effect: Effects build with each hit
+    summary: Black lotus petals swirl around your weapon to distract foes as you attack.
+  - name: Blackblood
+    school: Transmutation
+    tradition: hemomancy
+    hemomancy: blood price
+    source: DA:PC
+    page: "25"
+    casting_time: 1 action
+    range: Self
+    components: V, S
+    duration: 1 hour
+    classes: [Cleric, Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: Temporary HP; 1d8 poison, poisoned (to attackers)
+    summary: Turns spent hit points into temporary hit points that poison anyone who hits you up close.
+  - name: Blackflame
+    school: Transmutation
+    source: DA:PC
+    page: "25"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Bard, Cleric, Sorcerer, Warlock, Wizard]
+    attack_save: DEX save
+    damage_effect: 2d6 fire + 1d6 necrotic
+    summary: Turns a nearby flame black so it lashes nearby creatures with fire and necrotic damage.
+  - name: Blood Print
+    school: Necromancy
+    source: VSS
+    page: "331"
+    casting_time: 1 action
+    range: Touch
+    components: V, S, M
+    duration: Instantaneous
+    ritual: true
+    classes: [Bard, Cleric, Druid, Investigator, Martyr, Necromancer, Paladin, Ranger, Sorcerer, Witch, Wizard]
+    attack_save: None
+    damage_effect: Detection
+    summary: Turns blood on a surface into a print that tells you whose blood it is.
+  - name: Bloodburn
+    school: Evocation
+    tradition: hemomancy
+    hemomancy: blood price
+    source: DA:PC
+    page: "25"
+    casting_time: 1 action
+    range: 120 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Sorcerer, Wizard]
+    attack_save: CON save
+    damage_effect: 2d6 + HP spent fire, prone
+    summary: Boils a creature's blood for fire damage boosted by the hit points you spend, and knocks it prone.
+  - name: Burnt Offering
+    school: Abjuration
+    source: VSS
+    page: "332"
+    casting_time: 10 minutes
+    range: Self
+    components: V, S, M
+    duration: 24 hours
+    ritual: true
+    classes: [Martyr]
+    attack_save: None
+    damage_effect: Buff (Wisdom to AC)
+    summary: A burnt sacrifice that lets you use Wisdom instead of Dexterity for your AC.
+  - name: Chromatic Bullet
+    school: Evocation
+    tradition: Renaissance
+    source: VSS
+    page: "333"
+    casting_time: 1 bonus action
+    range: Self
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Paladin, Ranger]
+    attack_save: Ranged weapon attack
+    damage_effect: +2d4 elemental (your choice)
+    summary: Your next firearm hit deals extra elemental damage of your choice.
+  - name: Clue
+    school: Divination
+    source: VSS
+    page: "333"
+    casting_time: 1 action
+    range: Touch
+    components: V, S, M
+    duration: 10 minutes
+    ritual: true
+    classes: [Bard, Cleric, Druid, Investigator, Paladin, Ranger, Witch, Wizard]
+    attack_save: None
+    damage_effect: Detection
+    summary: Makes recent footprints and fingerprints in an area glow.
+  - name: Conflagration
+    source: TEaB
+  - name: Conjure Cover
+    school: Conjuration
+    tradition: Renaissance
+    source: VSS
+    page: "333"
+    casting_time: 1 bonus action
+    range: 10 feet
+    components: V, S, M
+    duration: Concentration, up to 1 hour
+    ritual: true
+    classes: [Druid, Investigator, Ranger, Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: Creation (half cover)
+    summary: Raises a low stone wall that gives cover.
+  - name: Conjure Critters
+    source: TEaB
+  - name: Consecrated Armor
+    school: Abjuration
+    source: VSS
+    page: "334"
+    casting_time: 1 action
+    range: Self
+    components: V, S, M
+    duration: 8 hours
+    ritual: true
+    classes: [Cleric, Investigator]
+    attack_save: None
+    damage_effect: Buff (AC 12 + Dexterity)
+    summary: Sets your AC to 12 + Dexterity, higher against fiends and undead.
+  - name: Corruption
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: tagged
+    source: CoFS:A
+    page: "164"
+    casting_time: 1 action
+    range: 120 feet
+    components: V, S
+    duration: 1 minute
+    classes: [Warlock]
+    attack_save: CHA save
+    damage_effect: 1d6 necrotic (spreading)
+    summary: A spreading curse on the ground that grows each turn and harms creatures in it.
+  - name: Cruorwhip
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: blood price
+    source: DA:PC
+    page: "26"
+    casting_time: 1 bonus action
+    range: Self
+    components: V, S
+    duration: 1 minute
+    classes: [Cleric, Sorcerer, Wizard]
+    attack_save: Melee spell attack
+    damage_effect: 2d6 necrotic
+    summary: Forms a whip of your own blood whose reach grows with the hit points you spend.
+  - name: Curse of Chains
+    school: Enchantment
+    source: VSS
+    page: "335"
+    casting_time: 1 action
+    range: 120 feet
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Witch]
+    attack_save: CON save
+    damage_effect: Cursed (chained together)
+    summary: Chains two creatures together so neither can willingly move away from the other.
+  - name: Dead Mist Lash
+    school: Necromancy
+    source: VSS
+    page: "335"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Necromancer]
+    attack_save: Ranged spell attack
+    damage_effect: 3d8 necrotic
+    summary: A necrotic lash from the Dead Mists; you can spend hit points to cast it as if from a higher slot.
+  - name: Defiant Smite
+    school: Abjuration
+    source: CoFS:A
+    page: "165"
+    casting_time: 1 bonus action
+    range: Self
+    components: V
+    duration: Concentration, up to 1 minute
+    classes: [Paladin]
+    attack_save: Melee weapon attack + CHA save
+    damage_effect: 1d6 force, hindered attacks
+    summary: Your next melee hit deals extra force damage and hinders the target’s attacks.
+  - name: Defy Ruin
+    school: Abjuration
+    source: CoFS:A
+    page: "165"
+    casting_time: 1 action
+    range: 30 feet
+    components: V, S
+    duration: 8 hours
+    classes: [Cleric, Paladin]
+    attack_save: None
+    damage_effect: Warding (object)
+    summary: Makes an object resistant to damage and immune to small hits.
+  - name: Duskwalk
+    school: Divination
+    source: CoFS:A
+    page: "166"
+    casting_time: 1 action
+    range: 15 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Bard, Druid, Ranger, Sorcerer, Wizard]
+    attack_save: Melee spell attack
+    damage_effect: Teleportation, 1d6 psychic
+    summary: Teleports you into shadow or next to a creature, with a quick melee spell attack.
+  - name: Ethereal Anchor
+    source: LL
+  - name: Exhume
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: tagged
+    source: VSS
+    page: "337"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S, M
+    duration: Instantaneous
+    ritual: true
+    classes: [Cleric, Necromancer, Wizard]
+    attack_save: None
+    damage_effect: Creation (bones)
+    summary: Raises piles of bones out of the ground, more in a burial place.
+  - name: Fall
+    tradition: graviturgy
+    source: SoGM
+  - name: Falling Spider's Spite
+    school: Necromancy
+    source: CoFS:A
+    page: "167"
+    casting_time: 1 reaction, made when an enemy falls prone within your reach
+    range: Touch
+    components: V, S
+    duration: Instantaneous
+    classes: [Ranger]
+    attack_save: Melee weapon attack + CON save
+    damage_effect: Slowed, poisoned
+    summary: Leaps on a prone creature with an attack that slows and can poison it.
+  - name: Flash
+    source: TEaB
+  - name: Flawed Reconstruction
+    school: Transmutation
+    tradition: hemomancy
+    hemomancy: tagged
+    source: VSS
+    page: "338"
+    casting_time: 1 action
+    range: Touch
+    components: V, S, M
+    duration: Instantaneous
+    classes: [Necromancer, Warlock, Witch, Wizard]
+    attack_save: None
+    damage_effect: Healing 4d6 (lowers max HP)
+    summary: Heals a creature a lot, but lowers its hit point maximum by the same amount until a long rest.
+  - name: Ghastly Flight
+    source: LL
+  - name: Halo of Glory
+    source: TEaB
+  - name: Hellfire Lash
+    school: Transmutation
+    source: CoFS:A
+    page: "169"
+    casting_time: Special
+    range: Self
+    components: V, S, M
+    duration: 1 turn
+    classes: [Warlock]
+    attack_save: Melee weapon attack
+    damage_effect: 1d8 fire, pull
+    summary: Turns your whip into a flaming lash for extra fire damage.
+  - name: Hollowing Curse
+    school: Necromancy
+    source: VSS
+    page: "344"
+    casting_time: 1 action
+    range: 30 feet
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Necromancer, Sorcerer, Warlock, Witch, Wizard]
+    attack_save: DEX save
+    damage_effect: 2d6 necrotic, then 1d6 per action
+    summary: Necrotic tendrils that curse a creature so you can keep draining it with your action.
+  - name: Hunter's Pace
+    school: Transmutation
+    source: CoFS:A
+    page: "170"
+    casting_time: 1 bonus action
+    range: Self
+    components: V
+    duration: Concentration, up to 1 hour
+    classes: [Druid, Ranger]
+    attack_save: None
+    damage_effect: Buff (movement)
+    summary: A hunting cry that makes you a tireless runner, jumper, climber and swimmer.
+  - name: Icicle Javelin
+    school: Conjuration
+    source: VSS
+    page: "344"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S, M
+    duration: Instantaneous
+    classes: [Druid, Sorcerer, Wizard]
+    attack_save: Ranged spell attack
+    damage_effect: 3d8 cold, pinned
+    summary: A huge icicle that deals cold damage and can pin the target to a wall.
+  - name: Indemnify
+    school: Necromancy
+    source: VSS
+    page: "345"
+    casting_time: 1 bonus action
+    range: 30 feet
+    components: V, S, M
+    duration: Concentration, up to 1 hour
+    classes: [Martyr, Necromancer]
+    attack_save: CON save
+    damage_effect: 1d8 radiant or necrotic whenever you lose HP
+    summary: Marks a creature so it takes damage whenever you lose hit points.
+  - name: Inflict Pain
+    school: Necromancy
+    source: DA:PC
+    page: "28"
+    casting_time: 1 action
+    range: Touch
+    components: V, S
+    duration: Instantaneous
+    classes: [Bard, Cleric]
+    attack_save: CON save
+    damage_effect: 1d10 necrotic, incapacitated
+    summary: A painful touch that deals necrotic damage and leaves the target incapacitated for a turn.
+  - name: Lashing Tendrils
+    school: Transmutation
+    source: VSS
+    page: "347"
+    casting_time: 1 action
+    range: Self
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Warlock]
+    attack_save: DEX save
+    damage_effect: 1d6 bludgeoning
+    summary: Whipping tendrils that strike creatures that come close to you.
+  - name: Lightning Shard
+    school: Evocation
+    source: CoFS:A
+    page: "171"
+    casting_time: Special
+    range: Self
+    components: V, S, M
+    duration: 1 turn
+    classes: [Warlock]
+    attack_save: Melee weapon attack + CON save
+    damage_effect: 1d6 slashing, 1d6 lightning
+    summary: Lightning hones your weapon for extra damage on your next hit.
+  - name: Masterful Focus
+    school: Enchantment
+    source: CoFS:A
+    page: "171"
+    casting_time: 1 action
+    range: Self
+    components: V
+    duration: Concentration, up to 10 minutes
+    classes: [Ranger, Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: Buff (wider critical range)
+    summary: Sharpens your reflexes so your attacks score critical hits more easily.
+  - name: Memorize
+    school: Enchantment
+    source: VSS
+    page: "349"
+    casting_time: 1 action
+    range: Touch
+    components: V, S, M (10 gp, consumed)
+    duration: Instantaneous
+    ritual: true
+    classes: [Bard, Cleric, Investigator, Necromancer, Wizard]
+    attack_save: None
+    damage_effect: Utility
+    summary: Lets you remember a page perfectly for a year.
+  - name: Might of the Abyss
+    school: Evocation
+    source: VSS
+    page: "349"
+    casting_time: 1 action
+    range: 15 feet
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Cleric, Necromancer]
+    attack_save: None
+    damage_effect: Buff (+1d4 weapon damage)
+    summary: Three allies near you add a d4 to their weapon damage.
+  - name: Psychedelics
+    school: Illusion
+    source: VSS
+    page: "352"
+    casting_time: 1 action
+    range: Self (60-foot radius)
+    components: V, S, M
+    duration: 1 hour
+    classes: [Bard, Druid, Ranger, Witch]
+    attack_save: DEX save
+    damage_effect: Disadvantage on attacks
+    summary: Turns colors wild around you and can give creatures disadvantage on attacks for a turn.
+  - name: Pyrokinesis
+    source: TEaB
+  - name: Radic's Sudden Spark
+    source: TEaB
+  - name: Reaper's Scythe
+    school: Necromancy
+    source: DA:PC
+    page: "30"
+    casting_time: 1 bonus action
+    range: Self
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Cleric, Warlock]
+    attack_save: Melee spell attack
+    damage_effect: 2d4 necrotic, temporary HP
+    summary: Conjures a two-handed scythe of necrotic energy that gives you temporary hit points when it hits.
+  - name: Rimesworn Blade
+    school: Evocation
+    source: CoFS:A
+    page: "174"
+    casting_time: Special
+    range: Self
+    components: V, S, M
+    duration: 1 turn
+    classes: [Warlock]
+    attack_save: Melee weapon attack + DEX save
+    damage_effect: 1d8 cold, 1d8 piercing
+    summary: Coats your weapon in brittle ice for extra damage on your next hit.
+  - name: Rumbling Charge
+    school: Transmutation
+    source: VSS
+    page: "353"
+    casting_time: 1 action
+    range: Self
+    components: V, S, M
+    duration: Instantaneous
+    classes: [Druid, Sorcerer, Wizard]
+    attack_save: STR save
+    damage_effect: 2d12 bludgeoning
+    summary: Charges you 30 feet in a line, slamming into whatever blocks you.
+  - name: Rumor
+    school: Enchantment
+    source: VSS
+    page: "353"
+    casting_time: 1 action
+    range: Self (100-foot radius)
+    components: V, S
+    duration: 1 minute
+    ritual: true
+    classes: [Bard, Investigator, Witch, Wizard]
+    attack_save: None
+    damage_effect: Social
+    summary: Spreads a short rumor that people nearby think they overheard.
+  - name: Shrill Whistle
+    school: Evocation
+    source: CoFS:A
+    page: "176"
+    casting_time: 1 action
+    range: 120 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Bard, Druid, Ranger]
+    attack_save: CON save
+    damage_effect: 1d8 thunder, deafened
+    summary: A piercing whistle that deals thunder damage and deafens creatures you choose.
+  - name: Starlight
+    source: TEaB
+  - name: Stone Blast
+    source: TEaB
+  - name: Swoop
+    source: TEaB
+  - name: Time Hop
+    school: Conjuration
+    tradition: chronomancy
+    source: VSS
+    page: "355"
+    casting_time: 1 bonus action
+    range: Self
+    components: V, S, M
+    duration: Varies
+    classes: [Sorcerer, Wizard]
+    attack_save: None
+    damage_effect: Movement (forward in time)
+    summary: Skips you a few rounds into the future, out of reach in the meantime.
+  - name: Time's Arrow
+    school: Transmutation
+    tradition: chronomancy
+    source: VSS
+    page: "355"
+    casting_time: 1 action
+    range: Touch
+    components: V, S, M
+    duration: 1 hour
+    classes: [Ranger, Wizard]
+    attack_save: Ranged attack
+    damage_effect: Delayed missile
+    summary: Freezes a missile in the air until something comes in front of it, then it fires.
+  - name: Torrent
+    source: LL
+  - name: Transient Bulwark
+    school: Abjuration
+    source: VSS
+    page: "356"
+    casting_time: 1 action
+    range: Self
+    components: V, S, M (10 gp, consumed)
+    duration: 8 hours
+    ritual: true
+    classes: [Investigator, Martyr, Wizard]
+    attack_save: None
+    damage_effect: Buff (−10 to the next attack)
+    summary: The next attack against you takes a -10 penalty.
+  - name: Water Whip
+    source: TEaB
+  - name: Wind Funnel
+    source: TEaB
+  - name: Zephyr's Feather
+    school: Conjuration
+    source: VSS
+    page: "357"
+    casting_time: 1 action
+    range: Self
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Ranger, Sorcerer, Warlock, Wizard]
+    attack_save: Ranged spell attack
+    damage_effect: 2d8 slashing
+    summary: Three razor feathers orbit you, each one a slashing ranged attack.

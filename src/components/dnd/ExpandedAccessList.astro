@@ -1,0 +1,18 @@
+---
+/** The Expanded Access rules on Spellcasting Rules, from src/content/dnd/expanded-access.yaml, A to Z. */
+import { inlineMarkdown } from '../../lib/dnd/feats';
+import { getSpells } from '../../lib/dnd/spells';
+
+const { access } = await getSpells();
+---
+
+{
+	access.map((a) => (
+		<p>
+			<em>
+				<strong>{a.className}.</strong>
+			</em>{' '}
+			<Fragment set:html={inlineMarkdown(a.rule)} />
+		</p>
+	))
+}

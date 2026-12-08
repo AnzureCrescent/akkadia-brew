@@ -1,0 +1,25 @@
+# The books on the Spells pages. Each spell file's source: must be one of these tags.
+# Add a line here before adding spells from a new book.
+#   tag:  the short name used in the tables, as in the brew
+#   name: the book's full name, shown in the Sources table and when you hover a tag
+
+- tag: CoFS:A
+  name: "Compendium of Forgotten Secrets: Awakening"
+
+- tag: DA:PC
+  name: "Dark Arts: Player Companion"
+
+- tag: LL
+  name: Laserllama
+
+- tag: SoGM
+  name: Secrets of Gravity Magic
+
+- tag: TEaB
+  name: The Elements and Beyond
+
+- tag: VSS
+  name: Valda's Spire of Secrets
+
+- tag: HB
+  name: Homebrew, written up in this compendium

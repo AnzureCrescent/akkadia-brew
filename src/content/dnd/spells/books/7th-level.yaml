@@ -1,0 +1,153 @@
+# 7th-level spells from the books, A to Z. Homebrew ones are in homebrew/7th-level/, one file each.
+# Fill in a spell's details as its book comes in; leave out what you don't know.
+#   name, source (a tag from ../spell-sources.yaml)   always
+#   school, tradition, alt: true                      as in the brew
+#   hemomancy: blood price | tagged                   hemomancy spells: blood price if its text asks for
+#                                                     hit points, tagged if not (see Spellcasting Rules)
+#   blood_cost                                        a hemomancy cantrip's own cost, e.g. 1 hit point
+#   page, casting_time, range, components, duration,
+#   ritual: true, classes: [Druid, Warlock]           from the book (components: letters, plus gp cost)
+#   attack_save, damage_effect                        plain text from the spell's rules, at its base level,
+#                                                     e.g. CON save / 2d6 fire, prone
+#   summary                                           one line in our own words, for the finder
+
+spells:
+  - name: Cruel Wind
+    school: Evocation
+    source: CoFS:A
+    page: "164"
+    casting_time: 1 action
+    range: 300 feet
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Cleric, Druid, Warlock]
+    attack_save: CON save
+    damage_effect: 6d6 cold each turn
+    summary: A freezing wind that deals cold damage to everyone around you each turn.
+  - name: Crush
+    tradition: graviturgy
+    source: SoGM
+  - name: Curse of Binding
+    school: Enchantment
+    source: VSS
+    page: "334"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S, M
+    duration: Until dispelled
+    ritual: true
+    classes: [Witch]
+    attack_save: CHA save
+    damage_effect: Cursed (bound to a place)
+    summary: Binds a creature or object to a place so it can never leave.
+  - name: Elemental Chain
+    source: TEaB
+  - name: Explosive Rift
+    source: TEaB
+  - name: Globe of Winter
+    source: TEaB
+  - name: Hemoplague
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: blood price
+    source: DA:PC
+    page: "28"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S
+    duration: Concentration, up to 1 minute
+    classes: [Cleric, Sorcerer, Wizard]
+    attack_save: CON save
+    damage_effect: 6d8 necrotic, infected
+    summary: Poisoned blood hits one creature per 5 hit points spent, dealing necrotic damage and infecting it.
+  - name: Impressions of the Past
+    school: Divination
+    tradition: chronomancy
+    source: VSS
+    page: "345"
+    casting_time: 1 action
+    range: Self
+    components: V, S, M (100 gp)
+    duration: Concentration, up to 1 minute
+    classes: [Cleric, Wizard]
+    attack_save: None
+    damage_effect: Detection (the past)
+    summary: Lets you see and hear your location as it was at a time in the past.
+  - name: Inevitable Boulder
+    school: Conjuration
+    source: VSS
+    page: "345"
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S, M
+    duration: Concentration, up to 1 minute
+    classes: [Druid, Wizard]
+    attack_save: DEX save
+    damage_effect: 6d10 bludgeoning, prone
+    summary: A huge boulder that chases a creature of your choice.
+  - name: Living Burial
+    source: TEaB
+  - name: Mass Skirmish
+    school: Transmutation
+    source: VSS
+    page: "349"
+    casting_time: 1 action
+    range: Self (30-foot radius)
+    components: V, S, M
+    duration: Concentration, up to 10 minutes
+    classes: [Cleric, Wizard]
+    attack_save: None
+    damage_effect: Buff (movement)
+    summary: Lets any number of allies move faster, ignore difficult terrain and avoid opportunity attacks.
+  - name: Mighty Roots
+    source: TEaB
+  - name: Misty March
+    source: TEaB
+  - name: Otherworldly Lair
+    school: Transmutation
+    tradition: graviturgy
+    source: CoFS:A
+    page: "172"
+    casting_time: 10 minutes
+    range: Touch
+    components: V, S, M
+    duration: 24 hours
+    classes: [Sorcerer, Warlock]
+    attack_save: None
+    damage_effect: Lair (depends on your patron)
+    summary: Transforms the area around you into a lair of your Alrisen patron.
+  - name: Primordial Tides
+    source: TEaB
+  - name: Rescue the Dying
+    source: TEaB
+  - name: Sandstorm
+    source: TEaB
+  - name: Spreading Nightmare
+    school: Enchantment
+    source: CoFS:A
+    page: "177"
+    casting_time: 1 minute
+    range: 1 mile
+    components: V, S
+    duration: 8 hours
+    classes: [Bard, Druid, Warlock]
+    attack_save: WIS save
+    damage_effect: Frightened (spreads)
+    summary: Wakes a sleeper in a terror that spreads to anyone who sees them, and on from there.
+  - name: Storm Spear
+    source: TEaB
+  - name: Umbral Assault
+    school: Transmutation
+    source: DA:PC
+    page: "31"
+    casting_time: 1 action
+    range: 30 feet
+    components: V, S
+    duration: Instantaneous
+    classes: [Bard, Warlock, Wizard]
+    attack_save: DEX save
+    damage_effect: 3d6 necrotic per creature next to it
+    summary: The shadows around a creature turn on it; the more crowded it is, the more it hurts.
+  - name: Void Meteorites
+    tradition: graviturgy
+    source: SoGM
