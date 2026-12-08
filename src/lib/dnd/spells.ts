@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../checks';
+import { splitConditions } from '../condition-links.mjs';
 import { slugify } from '../slug';
 import { withBase } from '../url';
 import { ordinal } from './feats';
@@ -105,6 +106,8 @@ export interface Spell {
 	where: string;
 	/** Homebrew spells only: the Markdown file with its text. */
 	entry?: CollectionEntry<'dndSpells'>;
+	/** Spells from the books written out with text: in their YAML entry: that text as HTML. */
+	textHtml?: string;
 }
 
 export interface SpellData {
@@ -265,6 +268,7 @@ async function load(): Promise<SpellData> {
 		attack_save?: string;
 		damage_effect?: string;
 		summary?: string;
+		text?: string;
 	};
 	const spells: Spell[] = [];
 	function add(d: Fields, page: SpellLevel, source: SpellSource, where: string, entry?: CollectionEntry<'dndSpells'>) {
@@ -316,6 +320,7 @@ async function load(): Promise<SpellData> {
 			hasBookDetails: homebrew || Boolean(d.school) || Boolean(d.classes?.length),
 			where,
 			entry,
+			textHtml: d.text ? spellTextHtml(d.text) : undefined,
 		});
 	}
 
@@ -397,4 +402,68 @@ async function load(): Promise<SpellData> {
 
 	failOnProblems('the spells', problems);
 	return { levels, spells, sources, classes, access, rulesHref };
+}
+
+/**
+ * A book spell's text: (written in its YAML entry) as HTML, laid out like a homebrew spell's text:
+ * paragraphs, "- " lists, ***bold italic*** (At Higher Levels.), **bold**, *italics*,
+ * [links](/dnd/...), and curly quotes. The first time each condition is named, it links to the
+ * Conditions page, the same as in every other D&D text (src/lib/condition-links.mjs).
+ */
+export function spellTextHtml(text: string): string {
+	const linked = new Set<string>();
+	const inline = (line: string) => {
+		const html = line
+			.replace(/&/g, '&amp;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;')
+			.replace(/\[([^\]]+)\]\((\/[^)\s]+)\)/g, (_, label, href) => `<a href="${withBase(href.replace(/^\//, ''))}">${label}</a>`)
+			.replace(/(^|[\s(\[—])"/g, '$1“')
+			.replace(/"(?![^<]*>)/g, '”')
+			.replace(/'/g, '’')
+			.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+			.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+		let inLink = false;
+		return html
+			.split(/(<[^>]+>)/)
+			.map((piece) => {
+				if (piece.startsWith('<')) {
+					if (/^<a[\s>]/.test(piece)) inLink = true;
+					else if (piece === '</a>') inLink = false;
+					return piece;
+				}
+				if (inLink || !piece) return piece;
+				return splitConditions(piece, linked, undefined)
+					.map((part: string | { word: string; anchor: string }) =>
+						typeof part === 'string'
+							? part
+							: `<a class="ab-cond" href="${withBase(`dnd/conditions/#${part.anchor}`)}">${part.word}</a>`,
+					)
+					.join('');
+			})
+			.join('');
+	};
+	const out: string[] = [];
+	for (const block of text.trim().split(/\n\s*\n/)) {
+		const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+		let para: string[] = [];
+		let list: string[] = [];
+		const flush = () => {
+			if (para.length) out.push(`<p>${inline(para.join(' '))}</p>`);
+			if (list.length) out.push(`<ul>${list.map((li) => `<li>${inline(li)}</li>`).join('')}</ul>`);
+			para = [];
+			list = [];
+		};
+		for (const line of lines) {
+			if (line.startsWith('- ')) {
+				if (para.length) flush();
+				list.push(line.slice(2));
+			} else {
+				if (list.length) flush();
+				para.push(line);
+			}
+		}
+		flush();
+	}
+	return out.join('\n');
 }

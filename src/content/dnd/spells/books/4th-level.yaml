@@ -10,6 +10,9 @@
 #   attack_save, damage_effect                        plain text from the spell's rules, at its base level,
 #                                                     e.g. CON save / 2d6 fire, prone
 #   summary                                           one line in our own words, for the finder
+#   text: |                                           optional: the full text, each line indented under it
+#                                                     and a blank line between paragraphs; the card then
+#                                                     shows it the way a homebrew spell's text shows
 
 spells:
   - name: Accursed Touch

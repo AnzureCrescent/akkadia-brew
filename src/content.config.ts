@@ -314,6 +314,11 @@ export const collections = {
 				spellFields.extend({
 					/** A tag from src/content/dnd/spell-sources.yaml: VSS, TEaB... */
 					source: text,
+					/**
+					 * Optional: the spell's full text, written as a YAML block (text: |). With it, the card
+					 * shows the text the way a homebrew spell's does, instead of "Full text: <book>".
+					 */
+					text: text.optional(),
 				}),
 			),
 		}),

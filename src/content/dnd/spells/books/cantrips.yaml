@@ -10,6 +10,9 @@
 #   attack_save, damage_effect                        plain text from the spell's rules, at its base level,
 #                                                     e.g. CON save / 2d6 fire, prone
 #   summary                                           one line in our own words, for the finder
+#   text: |                                           optional: the full text, each line indented under it
+#                                                     and a blank line between paragraphs; the card then
+#                                                     shows it the way a homebrew spell's text shows
 
 spells:
   - name: Beckon Air
@@ -235,6 +238,10 @@ spells:
     attack_save: Ranged spell attack
     damage_effect: 2d4 force
     summary: A bolt of glintstone at a creature or object; more bolts at 5th, 11th and 17th level, each with its own attack.
+    text: |
+      You launch a magical projectile at a creature or object within range. Make a ranged spell attack against the target. On a hit, the target takes 2d4 force damage.
+
+      ***At Higher Levels.*** You can fire more projectiles when you reach higher levels: two at 5th level, three at 11th level, and four at 17th level. You can direct the projectile at the same target or at different ones. Make a separate attack roll for each projectile.
   - name: Glitterbeam
     source: LL
   - name: Gravity Whip

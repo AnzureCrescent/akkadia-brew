@@ -2,7 +2,8 @@
 /**
  * The body of a spell's card (src/pages/dnd/spells/[level]/[spell].astro): casting time, range,
  * components and duration, tags, classes, notes on its tradition and hemomancy cost, then its text
- * (homebrew) or a one-line description in our own words and where to read it (spells from the books).
+ * (homebrew, or a book spell with text: in its YAML entry) or a one-line description in our own words
+ * and where to read it (other spells from the books).
  */
 import { render } from 'astro:content';
 import { inlineMarkdown } from '../../lib/dnd/feats';
@@ -128,7 +129,7 @@ const hasFacts = Boolean(spell.attackSave || spell.damageEffect);
 		)
 	}
 	{
-		Content ? (
+		Content || spell.textHtml ? (
 			<>
 				{hasFacts && (
 					<p class="ab-spell__facts">
@@ -146,7 +147,7 @@ const hasFacts = Boolean(spell.attackSave || spell.damageEffect);
 					</p>
 				)}
 				<div class="ab-spell__text">
-					<Content />
+					{Content ? <Content /> : <Fragment set:html={spell.textHtml} />}
 				</div>
 			</>
 		) : (
