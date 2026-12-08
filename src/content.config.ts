@@ -109,6 +109,27 @@ const pageFields = z.object({
 	 * src/content/dnd/echoes/<this page's file name>.yaml.
 	 */
 	echoes: z.strictObject({ tier: z.number().int().min(1).max(4) }).optional(),
+	/**
+	 * Marks a subclass page (dnd/classes/artificer/bombardier.mdx...): its card and column on its
+	 * class's overview. Its features are its ## headings followed by a line like
+	 * *3rd-level Bombardier feature*.
+	 */
+	subclass: z.strictObject({ class: text, summary: text }).optional(),
+	/**
+	 * The finder lines on an infusions page (dnd/classes/artificer/infusions.mdx). Each name must
+	 * match a ### heading on the page.
+	 */
+	infusions: z
+		.array(
+			z.strictObject({
+				name: text,
+				/** The finder's item chip. */
+				kind: z.enum(['Armor', 'Weapons', 'Worn gear', 'Gadgets']),
+				/** One line for the finder, as in the brew's tables. *Italics* work. */
+				effect: text,
+			}),
+		)
+		.optional(),
 });
 
 /** The schools of magic a spell can belong to. */
@@ -364,6 +385,8 @@ export const collections = {
 			name: text,
 			role: z.enum(['Martial', 'Half Caster', 'Full Caster']),
 			summary: text,
+			/** The class's own pages on the site, if it has them: /dnd/classes/artificer/. */
+			href: text.optional(),
 		}),
 	}),
 

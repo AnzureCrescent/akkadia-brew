@@ -1,0 +1,91 @@
+---
+title: Bombardier
+description: An artificer specialist who brews bombs every day, fills them with the formulae of their choice, and blows open walls, vaults and enemy lines.
+sidebar:
+  order: 3
+# Its card and column on the Artificer overview. The features come from the headings below:
+# every ## heading followed by a line like *3rd-level Bombardier feature* is a feature.
+subclass:
+  class: Artificer
+  summary: Makes a fresh batch of bombs every day, fills them with bomb formulae, and breaches walls, vaults and enemy lines.
+---
+
+import SubclassGlance from '~/components/dnd/SubclassGlance.astro';
+
+<SubclassGlance />
+
+The Bombardier is a master of destruction, blending arcane knowledge with explosive concoctions to wreak havoc. On the battlefield, they are invaluable to armies, expertly breaching fortifications and clearing magical minefields.
+
+But their skills extend beyond the front lines: criminal gangs and underground organizations also seek their expertise. With their ability to crack even the most fortified vaults, take down enemies in a burst of fire and shrapnel, or create diversions that sow chaos, Bombardiers are as much a tool for heists as they are for warfare.
+
+Whether serving a lord or a gang leader, a Bombardier's explosive innovations always ensure that things go off with a bang.
+
+## Tool Proficiency
+
+*3rd-level Bombardier feature*
+
+You gain proficiency with jeweler's tools. If you already have this proficiency, you gain proficiency with one other type of artisan's tools of your choice.
+
+You also gain proficiency with [bombs](/dnd/weapons/thrown/#exotic-thrown-weapons), even though they're exotic weapons.
+
+## Bombardier Spells
+
+*3rd-level Bombardier feature*
+
+You always have certain spells prepared after you reach particular levels in this class, as shown in the Bombardier Spells table. These spells count as artificer spells for you, but they don't count against the number of artificer spells you prepare.
+
+<p class="ab-table-title">Bombardier Spells</p>
+
+| Artificer Level | Spells |
+|:---------------:|:-------|
+| 3rd  | *thunderwave*, *alarm* |
+| 5th  | *shatter*, *pyrotechnics* |
+| 9th  | *fireball*, *glyph of warding* |
+| 13th | *wall of fire*, *resilient sphere* |
+| 17th | *destructive wave*, *flame strike* |
+
+## Engineered Explosives
+
+*3rd-level Bombardier feature*
+
+You've learned how to create and use [bombs](/dnd/weapons/bombs/). As part of a long rest, you can use tinker's tools to create a number of bombs equal to your Intelligence modifier (minimum of one). These bombs last until they're used or you finish a long rest.
+
+Once per turn, you can take the Use an Object action to prime a bomb with explosive reagents and make an attack with it, increasing the bomb's explosive potential. When you do so, you can add your Intelligence modifier, instead of your Dexterity modifier, to the bomb's damage roll.
+
+In addition, when you throw a bomb this way, its damage increases by 1d10 when you reach 5th level (2d10), 11th level (3d10), and 17th level (4d10).
+
+When one of your bombs calls for a saving throw, its save DC is calculated as follows:
+
+<p class="ab-formula">**Bomb save DC** = 8 + your Intelligence modifier + your proficiency bonus</p>
+
+Your bombs deal double damage to objects and structures. If the object is nonmagical and has an AC lower than 10 + your Intelligence modifier, the bomb automatically scores a critical hit.
+
+## Alchemical Arsenal
+
+*5th-level Bombardier feature*
+
+You've developed deep knowledge of incendiary devices, allowing you to enhance and control their effects. When you finish a long rest, you choose one of the bomb formulae below to apply to each bomb you create. The bombs are described in [Bombs](/dnd/weapons/bombs/#bomb-variants):
+
+- [Cryo Bomb](/dnd/weapons/bombs/#cryo-bomb)
+- [Flash Bomb](/dnd/weapons/bombs/#flash-bomb)
+- [Incendiary Bomb](/dnd/weapons/bombs/#incendiary-bomb)
+- [Shrapnel Bomb](/dnd/weapons/bombs/#shrapnel-bomb)
+- [Smoke Bomb](/dnd/weapons/bombs/#smoke-bomb)
+- [Sonic Bomb](/dnd/weapons/bombs/#sonic-bomb)
+- [Triggered Bomb](/dnd/weapons/bombs/#triggered-bomb)
+
+A formula that changes the bomb's damage dice changes all of them, including the extra dice from Engineered Explosives: at 5th level, a cryo bomb deals 2d8 cold damage instead of 2d10 fire damage.
+
+## Improved Bombs
+
+*9th-level Bombardier feature (10th level for the Alternate Artificer)*
+
+Your bombs become yet more potent. You can choose an additional effect from the Alchemical Arsenal list, applying both effects to your bombs. When you finish a short rest, you can create one bomb to replace one you've already used.
+
+If both formulae change the bomb's damage or saving throw, choose which one sets them when you create the bombs; the other adds only its other effects. For example, a cryo shrapnel bomb can deal cold damage with d8s and call for a Constitution saving throw, and the shrapnel still makes its targets bleed.
+
+## Empowered Explosives
+
+*15th-level Bombardier feature*
+
+Your mastery of explosives reaches its peak. You can choose to deal force damage with your bombs instead of fire damage. When you throw a bomb, you can expend a spell slot to increase its power: the bomb's damage increases by one die per level of the spell slot, and its radius increases by 5 feet per level.

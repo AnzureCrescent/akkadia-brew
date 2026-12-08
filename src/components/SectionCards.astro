@@ -1,6 +1,7 @@
 ---
 /**
  * A row of cards. Cards with an href are links; cards without one show as "Coming later".
+ * An href can be a site path (/dnd/weapons/) or a full web address (https://...).
  *   <SectionCards cards={[{ title: 'Weapons', text: '189 weapons', href: '/dnd/weapons/' }, { title: 'Spells' }]} />
  */
 import { withBase } from '../lib/url';
@@ -19,7 +20,7 @@ interface Props {
 	{
 		Astro.props.cards.map((c) =>
 			c.href ? (
-				<a class="ab-card" href={withBase(c.href)}>
+				<a class="ab-card" href={/^https?:\/\//.test(c.href) ? c.href : withBase(c.href)}>
 					<b>{c.title}</b>
 					{c.text && <span>{c.text}</span>}
 				</a>

@@ -6,6 +6,12 @@
 
 - date: 2026-12-08
   system: dnd
+  title: Artificer
+  link: /dnd/classes/artificer/
+  note: The first class with pages of its own. Three new specialists (the Augmenter and its 43 augmentations, the Bombardier, and the Porter with its carryall) and 30 new infusions, with a finder by level, item and attunement.
+
+- date: 2026-12-08
+  system: dnd
   title: Grafts
   link: /dnd/grafts/
   note: Every graft for sale, the server's own and those from four books, in one finder by tier, slot, price and what it's for. Each of the server's grafts has a page with a tab per tier that marks what's new, and the body planner adds up the price and the surgery.

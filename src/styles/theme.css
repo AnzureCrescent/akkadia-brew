@@ -15,6 +15,7 @@
    12. Echoes of Battle
    13. Conditions
    14. Grafts
+   15. Classes
    Every page gets data-sys="hub", "dnd", "cyberpunk" or "ffrpg" on <html>.
    D&D pages also get data-mode="light" or "dark" (the sun/moon button in the header).
    ========================================================================== */
@@ -2788,4 +2789,151 @@ a.ab-cond {
 	margin-inline-start: 0.25rem;
 	padding: 0 0.75rem;
 	font-size: 0.8125rem;
+}
+
+/* 15. Classes --------------------------------------------------------------- */
+
+/* "Full rules →" on a class card that has pages of its own. */
+.ab-card span.ab-card__more {
+	margin-top: 0.5rem;
+	color: var(--ab-link);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+/* A subclass page's strip of features by level, at the top. */
+.sl-markdown-content .ab-sglance {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+}
+.ab-sglance .ab-stat b small {
+	display: block;
+	font-weight: 500;
+}
+.ab-sglance .ab-stat span {
+	font-size: 0.95rem;
+	line-height: 1.45;
+}
+.sl-markdown-content .ab-sglance a {
+	color: var(--ab-link);
+	text-decoration: none;
+}
+.sl-markdown-content .ab-sglance a:hover {
+	text-decoration: underline;
+}
+
+/* The line under each feature's heading: "3rd-level Porter feature". */
+.sl-markdown-content:has(.ab-sglance) :is(h2, .sl-heading-wrapper.level-h2) + p:has(> em:only-child) {
+	margin-top: 0.25rem;
+	color: var(--ab-muted);
+	font-size: 0.95rem;
+}
+
+/* A formula on its own line, like the Bomb save DC. */
+.sl-markdown-content .ab-formula {
+	width: fit-content;
+	max-width: 100%;
+	margin-inline: auto;
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 8px;
+	background: var(--ab-panel);
+	text-align: center;
+}
+
+/* The class overview: subclass cards and the Features by Level table. */
+.sl-markdown-content .ab-subclass-cards {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+.sl-markdown-content .ab-subclass-cards .ab-card {
+	border-top: 3px solid var(--ab-acc);
+}
+.sl-markdown-content .ab-subclass-table td:first-child b {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-subclass-table td a {
+	white-space: nowrap;
+}
+
+/* A creature's stat block, like the Porter's carryall. */
+.sl-markdown-content .ab-statblock {
+	max-width: 40rem;
+	margin-block: 1.5rem 2rem;
+	padding: 0.75rem 1.25rem 1rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-top: 4px solid var(--ab-gold, var(--ab-acc));
+	border-bottom: 4px solid var(--ab-gold, var(--ab-acc));
+	border-radius: 4px;
+	font-size: 0.9375rem;
+	line-height: 1.45;
+}
+.sl-markdown-content .ab-statblock > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-statblock > p + p {
+	margin-top: 0.3rem;
+}
+.sl-markdown-content .ab-statblock .ab-statblock__name {
+	color: var(--ab-acc);
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+	font-size: 1.5rem;
+	line-height: 1.2;
+}
+.sl-markdown-content .ab-statblock .ab-statblock__type {
+	margin-top: 0;
+	color: var(--ab-muted);
+	font-style: italic;
+}
+.sl-markdown-content .ab-statblock hr {
+	height: 2px;
+	margin-block: 0.6rem;
+	border: 0;
+	background: linear-gradient(to right, var(--ab-acc), transparent);
+}
+.sl-markdown-content .ab-statblock strong {
+	color: var(--ab-acc);
+}
+.sl-markdown-content .ab-statblock em > strong {
+	color: var(--ab-ink);
+}
+.sl-markdown-content .ab-statblock table {
+	display: table;
+	width: 100%;
+	border: 0;
+	border-radius: 0;
+	font-size: 0.875rem;
+}
+.sl-markdown-content .ab-statblock table :is(th, td) {
+	padding: 0.15rem 0.25rem;
+	background: transparent;
+	border: 0;
+	text-align: center;
+}
+:root[data-sys='dnd'] .sl-markdown-content .ab-statblock table tbody tr:nth-child(even) {
+	background: transparent;
+}
+.sl-markdown-content .ab-statblock .ab-statblock__section {
+	margin-top: 0.9rem;
+	padding-bottom: 0.15rem;
+	border-bottom: 1px solid var(--ab-acc);
+	color: var(--ab-acc);
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+	font-size: 1.15rem;
+}
+.sl-markdown-content .ab-statblock .ab-statblock__section + p {
+	margin-top: 0.5rem;
+}
+
+/* The infusion finder. */
+.sl-markdown-content .ab-ifinder .ab-chips + .ab-chips {
+	margin-top: 0.5rem;
+}
+.ab-ifinder .ab-empty td {
+	padding: 1.5rem 0.75rem;
+	color: var(--ab-muted);
+}
+.sl-markdown-content .ab-ifinder td:nth-child(2) {
+	white-space: nowrap;
 }

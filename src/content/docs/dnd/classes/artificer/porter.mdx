@@ -1,0 +1,127 @@
+---
+title: Porter
+description: An artificer specialist who builds a carryall, a clattering frame of mechanical arms that grabs, anchors and throws friends and foes.
+sidebar:
+  order: 4
+# Its card and column on the Artificer overview. The features come from the headings below:
+# every ## heading followed by a line like *3rd-level Porter feature* is a feature.
+subclass:
+  class: Artificer
+  summary: Builds a carryall, a construct of mechanical arms that grabs enemies, anchors itself, and throws whatever it holds.
+---
+
+import SubclassGlance from '~/components/dnd/SubclassGlance.astro';
+
+<SubclassGlance />
+
+Porters are famed for their carryalls: chaotic collections of mechanical arms built for hauling and loading cargo. Faced with the dangers of the world, some porters now use their carryalls to snatch up their enemies and drag them to their doom.
+
+## Tool Proficiency
+
+*3rd-level Porter feature*
+
+You gain proficiency with smith's tools. If you already have this proficiency, you gain proficiency with one other type of artisan's tools of your choice.
+
+## Porter Spells
+
+*3rd-level Porter feature*
+
+You always have certain spells prepared after you reach particular levels in this class, as shown in the Porter Spells table. These spells count as artificer spells for you, but they don't count against the number of artificer spells you prepare.
+
+<p class="ab-table-title">Porter Spells</p>
+
+| Artificer Level | Spells |
+|:---------------:|:-------|
+| 3rd  | *catapult*, *floating disk* |
+| 5th  | *enlarge/reduce*, *earthbind* |
+| 9th  | *conjure barrage*, *slow* |
+| 13th | *black tentacles*, *freedom of movement* |
+| 17th | *arcane hand*, *hold monster* |
+
+## Carryall
+
+*3rd-level Porter feature*
+
+You have learned the secrets of creating a carryall. Using smith's tools, you can spend 1 minute to create a carryall in an unoccupied space within 5 feet of you. Once you create a carryall, you can't do so again until you finish a long rest, unless you expend a spell slot to create one. You can have only one carryall at a time; if you make a new one, the old one disappears. The carryall disappears if it's reduced to 0 hit points, and you can dismiss it early as a bonus action.
+
+The carryall is friendly to you and your companions, and it obeys your commands. Its game statistics are in the carryall stat block, which uses your proficiency bonus (PB) in several places. When the carryall forces a creature to make a saving throw, it uses your artificer spell save DC.
+
+In combat, the carryall shares your initiative count, but it takes its turn immediately after yours. It can move and use its reaction on its own, but it can't take actions on its own unless you take a bonus action on your turn to command it to take one. If you're incapacitated, the carryall takes any action of its choice.
+
+<div class="ab-statblock">
+
+<p class="ab-statblock__name">Carryall</p>
+
+<p class="ab-statblock__type">Medium construct</p>
+
+---
+
+**Armor Class** 13 (natural armor)
+
+**Hit Points** 10 + five times your artificer level (the carryall has a number of Hit Dice [d8s] equal to your artificer level)
+
+**Speed** 30 ft.
+
+---
+
+| STR | DEX | CON | INT | WIS | CHA |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 16 (+3) | 15 (+2) | 15 (+2) | 4 (−3) | 10 (+0) | 4 (−3) |
+
+---
+
+**Saving Throws** Str +3 plus PB, Dex +2 plus PB
+
+**Skills** Acrobatics +2 plus PB, Athletics +3 plus PB × 2
+
+**Damage Immunities** poison, psychic
+
+**Condition Immunities** charmed, deafened, exhaustion, frightened, poisoned, prone
+
+**Senses** passive Perception 10
+
+**Languages** understands the languages you speak but can't speak
+
+---
+
+***All Arms.*** The carryall has 2 + PB arms that it can use to grapple creatures. One arm can grapple a creature that is the same size as the carryall or smaller. Three arms can grapple a creature one size larger than the carryall. Dragging a creature it's grappling doesn't halve the carryall's speed, regardless of the creature's size.
+
+<p class="ab-statblock__section">Actions</p>
+
+***Grab.*** Each creature of the carryall's choice within 5 feet of it must make a Dexterity saving throw. On a failed save, the carryall can grapple it.
+
+***Anchor.*** The carryall grabs onto every solid surface within its reach. It has advantage on all saving throws made to resist being moved until it moves or is moved. While the carryall is anchored, a creature grappling it that tries to move it must first win a Strength (Athletics) contest against the carryall.
+
+***Reposition.*** The carryall moves each creature it's grappling to an unoccupied space within 5 feet of it.
+
+***Throw.*** The carryall throws one creature it's grappling that is its size or smaller up to 20 feet in any direction. The creature must succeed on a Dexterity saving throw or land prone.
+
+<p class="ab-statblock__section">Reactions</p>
+
+***Quick Catch.*** The carryall tries to grapple a falling creature or object within 5 feet of it that is its size or smaller.
+
+</div>
+
+## Armed and Dangerous
+
+*5th-level Porter feature*
+
+Whenever you take the Attack action on your turn, your carryall can try to grapple one creature or use its Throw action.
+
+## Armature Extension
+
+*9th-level Porter feature (10th level for the Alternate Artificer)*
+
+The range of the carryall's Grab action increases by 5 feet. In addition, as an action, the carryall can pull a willing creature you can see up to 30 feet toward it.
+
+## Reinforced Frame
+
+*15th-level Porter feature*
+
+The carryall has advantage on Strength checks. When you create your carryall, its size can be Large instead of Medium.
+
+## Flinging Frenzy
+
+*15th-level Porter feature*
+
+After the carryall uses its Grab or Reposition action, it can throw each creature it's grappling 30 feet in any direction. Each thrown creature must succeed on a Dexterity saving throw or land prone. The carryall can choose a different direction for each creature it throws. You can use this feature a number of times equal to your Intelligence modifier, and you regain all expended uses when you finish a long rest.

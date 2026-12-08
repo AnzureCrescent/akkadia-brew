@@ -1,9 +1,11 @@
 ---
 /**
  * The class cards on /dnd/classes/, from src/content/dnd/classes.yaml, in alphabetical order.
+ * A class with an href (its own pages) links there; the others are plain cards.
  */
 import { getCollection } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../../lib/checks';
+import { withBase } from '../../lib/url';
 
 const file = 'src/content/dnd/classes.yaml';
 const classes = (await getCollection('dndClasses'))
@@ -22,14 +24,24 @@ failOnProblems(
 
 <div class="ab-cards">
 	{
-		classes.map((c) => (
-			<div class="ab-card">
-				<b>
-					{c.name}
-					<span class="ab-badge">{c.role}</span>
-				</b>
-				<span>{c.summary}</span>
-			</div>
-		))
+		classes.map((c) => {
+			const inner = (
+				<>
+					<b>
+						{c.name}
+						<span class="ab-badge">{c.role}</span>
+					</b>
+					<span>{c.summary}</span>
+					{c.href && <span class="ab-card__more">Full rules →</span>}
+				</>
+			);
+			return c.href ? (
+				<a class="ab-card" href={withBase(c.href)}>
+					{inner}
+				</a>
+			) : (
+				<div class="ab-card">{inner}</div>
+			);
+		})
 	}
 </div>

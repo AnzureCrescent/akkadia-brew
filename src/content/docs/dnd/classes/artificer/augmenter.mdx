@@ -1,0 +1,76 @@
+---
+title: Augmenter
+description: An artificer specialist who imbues body parts and weapons with augmentations, swaps them between rests, and overclocks them in moments of desperation.
+sidebar:
+  order: 1
+# Its card and column on the Artificer overview. The features come from the headings below:
+# every ## heading followed by a line like *3rd-level Augmenter feature* is a feature.
+subclass:
+  class: Artificer
+  summary: Imbues body parts and weapons with augmentations, swaps them between rests, and overclocks them when it counts.
+---
+
+import SubclassGlance from '~/components/dnd/SubclassGlance.astro';
+
+<SubclassGlance />
+
+## Augmentations
+
+*3rd-level Augmenter feature*
+
+At 3rd level, you can imbue body parts and items with a level of arcane magic that surpasses your infusions. You learn a number of [augmentations](/dnd/classes/artificer/augmentations/) equal to your number of infusions known. In addition, you can install a number of augmentations equal to the number of items you can infuse; these are called augmentation slots. You can also gain an extra augmentation slot at the cost of two infusion slots.
+
+You learn new augmentations as you gain levels, and you can swap out which augmentations are installed when you finish a long rest. Weapon augments can't be applied to a magic weapon, unless it's magical because of an infusion.
+
+***Quick Swap.*** For when you really need a quick augment swap. Outside of a long rest, you can spend 1 minute and make a DC 20 check with smith's tools. On a success, you make the swap, and you can't swap augmentations again until you finish a long rest. On a failure, you can't try again.
+
+## Augmenter Spells
+
+*3rd-level Augmenter feature*
+
+You always have certain spells prepared after you reach particular levels in this class, as shown in the Augmenter Spells table. These spells count as artificer spells for you, but they don't count against the number of artificer spells you prepare.
+
+<p class="ab-table-title">Augmenter Spells</p>
+
+| Artificer Level | Spells |
+|:---------------:|:-------|
+| 3rd  | *zephyr strike*, *shield* |
+| 5th  | *enhance ability*, *kinetic jaunt* |
+| 9th  | *lightning bolt*, *thunder step* |
+| 13th | *freedom of movement*, *greater invisibility* |
+| 17th | *steel wind strike*, *telekinesis* |
+
+## Overclock Surge
+
+*5th-level Augmenter feature*
+
+At 5th level, you have learned to push your augmentations to their limit in moments of desperation. As a bonus action, you can expend an artificer spell slot to overclock one type of augmentation that you have (Body or Weapon) for 1 minute. You can overclock each type of augmentation only once per long rest.
+
+***Body Overclock.*** Choose two of the following benefits:
+
+- Your speed increases by 5 feet, plus 5 feet per level of the expended spell slot.
+- You have advantage on Strength and Dexterity saving throws.
+- Opportunity attacks against you have disadvantage.
+- You gain a +1 bonus to AC.
+
+If you expend a spell slot of 3rd level or higher, you can also choose from these benefits:
+
+- If you drop to 0 hit points and don't die outright, you drop to 1 hit point instead, and you can't be dropped to 0 hit points until the end of your next turn. This can happen only once per overclock.
+- You gain resistance to one damage type of your choice.
+- You gain a +2 bonus to AC.
+
+***Weapon Overclock.*** Your next attack roll has advantage. In addition, whenever you hit a creature while overclocked, you can expend another artificer spell slot to deal extra force damage equal to 2d4 + 1d6 per level of the expended spell slot. If your weapon is a ranged weapon, you add d4s instead of d6s. You can do this only once per turn.
+
+## Teardown
+
+*9th-level Augmenter feature (10th level for the Alternate Artificer)*
+
+At 9th level, you have learned to augment magic items. In addition, you can swap one augmentation when you finish a short rest, and when you fail the check for Quick Swap, you can try again after 30 minutes of work.
+
+Finally, you can tear down a rare or lower magic item you have and apply one effect from that item as an augment, which you learn. If the item required attunement, you must attune to the augment. The DM determines your teardown trait. When you do this, the original magic item loses all its magical properties.
+
+## Augment Mastery
+
+*15th-level Augmenter feature*
+
+At 15th level, you have honed your skill with your augments. You gain two extra augmentation slots. In addition, you can use Overclock Surge on both Body and Weapon augmentations at the same time with the same spell slot.

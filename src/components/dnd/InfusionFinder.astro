@@ -1,0 +1,127 @@
+---
+/**
+ * The finder on an infusions page: every infusion on the page, filtered by level, by the kind of
+ * item, by attunement and by any words in its name, item or effect.
+ *   <InfusionFinder />
+ * The lines come from the page's `infusions:` frontmatter; the level and item from the page itself.
+ */
+import { infusionsOf } from '../../lib/dnd/classes';
+import { inlineMarkdown, ordinal } from '../../lib/dnd/feats';
+
+const { entry, headings } = Astro.locals.starlightRoute;
+const infusions = infusionsOf(entry, headings);
+const levels = [...new Set(infusions.map((i) => i.level))].sort((a, b) => a - b);
+const KINDS = ['Armor', 'Weapons', 'Worn gear', 'Gadgets'];
+const searchText = (i: (typeof infusions)[number]) => [i.name, i.item, i.kind, i.effect].join(' ').toLowerCase();
+---
+
+<div class="ab-ifinder" data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input class="ab-input" type="search" data-q placeholder="Filter infusions, e.g. belt or fire" aria-label="Filter infusions" />
+		<label class="ab-select">
+			<span>Attunement</span>
+			<select data-attune aria-label="Attunement">
+				<option value="">Any</option>
+				<option value="yes">Needs attunement</option>
+				<option value="no">No attunement</option>
+			</select>
+		</label>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<div class="ab-chips" role="group" aria-label="Level">
+		<button type="button" class="ab-chip" data-level="" aria-pressed="true">All levels</button>
+		{
+			levels.map((l) => (
+				<button type="button" class="ab-chip" data-level={l} aria-pressed="false">
+					{ordinal(l)}
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-chips" role="group" aria-label="Kind of item">
+		<button type="button" class="ab-chip" data-kind="" aria-pressed="true">All items</button>
+		{
+			KINDS.map((k) => (
+				<button type="button" class="ab-chip" data-kind={k} aria-pressed="false">
+					{k}
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-scroll">
+		<table class="ab-table ab-stack">
+			<thead>
+				<tr>
+					<th>Infusion</th>
+					<th>Level</th>
+					<th>Item</th>
+					<th class="ab-c">Attune.</th>
+					<th>What it does</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					infusions.map((i) => (
+						<tr data-level={i.level} data-kind={i.kind} data-attune={i.attunement ? 'yes' : 'no'} data-text={searchText(i)}>
+							<td data-l="Infusion">
+								<a class="ab-weapon-link" href={`#${i.anchor}`}>
+									{i.name}
+								</a>
+								<small>{i.kind}</small>
+							</td>
+							<td data-l="Level">{ordinal(i.level)}</td>
+							<td data-l="Item">{i.item}</td>
+							<td data-l="Attunement" class="ab-c">
+								{i.attunement ? 'Yes' : '—'}
+							</td>
+							<td data-l="Does" set:html={inlineMarkdown(i.effect)} />
+						</tr>
+					))
+				}
+				<tr class="ab-empty" hidden>
+					<td colspan="5">No infusion fits all of that. Try fewer filters.</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-ifinder')) {
+		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr:not(.ab-empty)')];
+		const empty = root.querySelector<HTMLTableRowElement>('.ab-empty')!;
+		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
+		const attune = root.querySelector<HTMLSelectElement>('[data-attune]')!;
+		const count = root.querySelector<HTMLElement>('[data-count]')!;
+		const pick = { level: '', kind: '' };
+
+		function draw() {
+			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+			let shown = 0;
+			for (const row of rows) {
+				const text = row.dataset.text ?? '';
+				const ok =
+					(!pick.level || row.dataset.level === pick.level) &&
+					(!pick.kind || row.dataset.kind === pick.kind) &&
+					(!attune.value || row.dataset.attune === attune.value) &&
+					words.every((w) => text.includes(w));
+				row.hidden = !ok;
+				if (ok) shown++;
+			}
+			empty.hidden = shown > 0;
+			count.textContent = `${shown} of ${rows.length}`;
+		}
+
+		root.addEventListener('click', (e) => {
+			const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-level], button[data-kind]');
+			if (!chip) return;
+			const key = 'level' in chip.dataset ? 'level' : 'kind';
+			pick[key] = chip.dataset[key] ?? '';
+			for (const b of root.querySelectorAll(`button[data-${key}]`)) b.setAttribute('aria-pressed', String(b === chip));
+			draw();
+		});
+		q.addEventListener('input', draw);
+		attune.addEventListener('change', draw);
+		draw();
+	}
+</script>

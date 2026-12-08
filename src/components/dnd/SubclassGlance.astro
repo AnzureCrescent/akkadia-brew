@@ -1,0 +1,44 @@
+---
+/**
+ * The strip at the top of a subclass page: its features by level, each linking to its heading.
+ * Read from the page itself: every ## heading followed by a line like *3rd-level Porter feature*.
+ *   <SubclassGlance />
+ */
+import { failOnProblems } from '../../lib/checks';
+import { featuresOf } from '../../lib/dnd/classes';
+import { ordinal } from '../../lib/dnd/feats';
+
+const { entry, headings } = Astro.locals.starlightRoute;
+if (!entry.data.subclass) {
+	failOnProblems(entry.filePath ?? entry.id, [
+		'<SubclassGlance /> is on this page, but its frontmatter has no subclass: lines.',
+	]);
+}
+const features = await featuresOf(entry, headings);
+const levels = [...new Set(features.map((f) => f.level))].sort((a, b) => a - b);
+---
+
+<div class="ab-stats ab-sglance" aria-label="Features by level">
+	{
+		levels.map((level) => {
+			const here = features.filter((f) => f.level === level);
+			const alt = here.find((f) => f.alt)?.alt;
+			return (
+				<div class="ab-stat">
+					<b>
+						{ordinal(level)} level
+						{alt && <small>{`${ordinal(alt.level)} for the ${alt.who}`}</small>}
+					</b>
+					<span>
+						{here.map((f, i) => (
+							<>
+								{i > 0 && <br />}
+								<a href={`#${f.slug}`}>{f.name}</a>
+							</>
+						))}
+					</span>
+				</div>
+			);
+		})
+	}
+</div>

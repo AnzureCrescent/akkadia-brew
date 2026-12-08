@@ -1,0 +1,76 @@
+---
+/**
+ * A class overview's subclass cards and its Features by Level table, read from the subclass pages
+ * (pages with `subclass: { class: ... }` in their frontmatter, in sidebar order).
+ *   <Subclasses class="Artificer" />
+ */
+import { getSubclasses } from '../../lib/dnd/classes';
+import { ordinal } from '../../lib/dnd/feats';
+import { withBase } from '../../lib/url';
+
+interface Props {
+	class: string;
+}
+
+const subclasses = await getSubclasses(Astro.props.class);
+const levels = [...new Set(subclasses.flatMap((s) => s.features.map((f) => f.level)))].sort((a, b) => a - b);
+// A level where some feature comes later for another version of the class, e.g. "10th for the Alternate Artificer".
+const altOf = (level: number) =>
+	[
+		...new Set(
+			subclasses.flatMap((s) =>
+				s.features.filter((f) => f.level === level && f.alt).map((f) => `${ordinal(f.alt!.level)} for the ${f.alt!.who}`),
+			),
+		),
+	].join('; ');
+---
+
+<div class="ab-cards ab-subclass-cards">
+	{
+		subclasses.map((s) => (
+			<a class="ab-card" href={withBase(s.href)}>
+				<b>{s.name}</b>
+				<span>{s.summary}</span>
+			</a>
+		))
+	}
+</div>
+
+<p class="ab-table-title">Features by Level</p>
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-subclass-table">
+		<thead>
+			<tr>
+				<th>Level</th>
+				{subclasses.map((s) => <th>{s.name}</th>)}
+			</tr>
+		</thead>
+		<tbody>
+			{
+				levels.map((level) => (
+					<tr>
+						<td data-l="Level">
+							<b>{ordinal(level)}</b>
+							{altOf(level) && <small>{altOf(level)}</small>}
+						</td>
+						{subclasses.map((s) => {
+							const here = s.features.filter((f) => f.level === level);
+							return (
+								<td data-l={s.name}>
+									{here.length === 0
+										? '—'
+										: here.map((f, i) => (
+												<>
+													{i > 0 && ', '}
+													<a href={withBase(`${s.href}#${f.slug}`)}>{f.name}</a>
+												</>
+											))}
+								</td>
+							);
+						})}
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>

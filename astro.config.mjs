@@ -87,7 +87,21 @@ export default defineConfig({
 									collapsed: true,
 									items: [{ autogenerate: { directory: 'dnd/races' } }],
 								},
-								{ label: 'Classes', slug: 'dnd/classes' },
+								{
+									label: 'Classes',
+									// The class list, then a folder for each class that has pages of its own
+									// (src/content/docs/dnd/classes/<class>/), in the order set by `sidebar: order:`
+									// in each page. Copy the Artificer block for the next class.
+									collapsed: true,
+									items: [
+										{ label: 'Classes overview', slug: 'dnd/classes' },
+										{
+											label: 'Artificer',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/artificer' } }],
+										},
+									],
+								},
 								none('Backgrounds', '/dnd/#character-options'),
 								{
 									label: 'Feats',
