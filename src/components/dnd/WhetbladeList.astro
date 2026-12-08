@@ -1,0 +1,27 @@
+---
+/**
+ * Each whetblade with its affinities, word for word. Every affinity paragraph has its own anchor
+ * ("#cold-affinity") so the affinity table can link to it. Data: src/content/dnd/whetblades.yaml
+ */
+import { prose } from '../../lib/dnd/armor';
+import { getItems } from '../../lib/dnd/items';
+
+const { whetblades } = await getItems();
+---
+
+{
+	whetblades.map((w) => (
+		<section class="ab-property ab-whetblade">
+			<h3 id={w.anchor}>{w.name}</h3>
+			<p class="ab-meta">{w.cost ? `${w.kind}, ${w.cost}` : w.kind}</p>
+			{w.affinities.map((a) => (
+				<p class="ab-affinity" id={a.anchor}>
+					<em>
+						<strong>{a.name}.</strong>
+					</em>{' '}
+					<Fragment set:html={prose(a.text)} />
+				</p>
+			))}
+		</section>
+	))
+}

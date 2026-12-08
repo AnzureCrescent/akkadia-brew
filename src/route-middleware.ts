@@ -3,6 +3,7 @@ import { getArmor } from './lib/dnd/armor';
 import { getCombatOptions } from './lib/dnd/combat';
 import { getDnd } from './lib/dnd/data';
 import { getFeats } from './lib/dnd/feats';
+import { getItems } from './lib/dnd/items';
 import { getSpells } from './lib/dnd/spells';
 import { slugify } from './lib/slug';
 import { sectionFromPath } from './lib/systems';
@@ -20,8 +21,8 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  * Runs for every page before it is drawn:
  * 1. Shows only the sidebar of the game the page belongs to.
  * 2. Turns each weapon group link (Axes, Blades...) into a folder listing its weapons.
- * 3. Adds the weapon tables, bombs, properties, combat options, feats, armor tables and armor
- *    properties to "On this page".
+ * 3. Adds the weapon tables, bombs, properties, combat options, feats, armor tables, armor
+ *    properties and mundane items to "On this page".
  * 4. On a spell card, marks its level page in the sidebar. On an armor piece's page, marks Armor tables.
  * The Previous/Next links at the bottom of pages are turned off in astro.config.mjs (pagination: false).
  */
@@ -128,6 +129,17 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 			const parent = toc.items.find((i) => i.slug === 'all-properties') ?? toc.items.at(-1)!;
 			for (const p of (await getArmor()).properties) {
 				parent.children.push({ depth: 3, slug: p.anchor, text: p.name, children: [] });
+			}
+		}
+		if (toc && rel === 'dnd/mundane-items') {
+			const { items, whetblades } = await getItems();
+			for (const item of toc.items) {
+				for (const i of items) {
+					if (slugify(i.section) === item.slug) item.children.push({ depth: 3, slug: i.anchor, text: i.title, children: [] });
+				}
+				if (item.slug === 'whetblades') {
+					for (const w of whetblades) item.children.push({ depth: 3, slug: w.anchor, text: w.name, children: [] });
+				}
 			}
 		}
 		if (toc && rel === 'dnd/weapons/properties') {

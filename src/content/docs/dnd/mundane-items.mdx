@@ -1,0 +1,40 @@
+---
+title: Mundane Items
+description: Alchemical concoctions, tools, trickware and whetblades, with a price list of every item.
+---
+
+import AffinityTable from '~/components/dnd/AffinityTable.astro';
+import MundaneItems from '~/components/dnd/MundaneItems.astro';
+import MundanePriceList from '~/components/dnd/MundanePriceList.astro';
+import WhetbladeList from '~/components/dnd/WhetbladeList.astro';
+
+{/* The items are in src/content/dnd/items/ (one file each) and the whetblades in
+    src/content/dnd/whetblades.yaml. A new item shows up in the price list and under its heading by itself. */}
+
+Every mundane item the Torre de Akkadia adds to the game is gathered here. Some are the server's own, and others were taken from other books and adjusted to work together on the server. Where an item differs from its original, the version here is the one that applies. [Weapons](/dnd/weapons/), [armor](/dnd/armor/), and magic items have sections of their own. The price list below shows every item at a glance; choose a name to jump to its rules.
+
+## Price List
+
+<MundanePriceList />
+
+## Alchemical Concoctions
+
+<MundaneItems section="Alchemical Concoctions" />
+
+## Tools
+
+<MundaneItems section="Tools" />
+
+## Trickware
+
+<MundaneItems section="Trickware" />
+
+## Whetblades
+
+A whetblade offers a choice of affinities for a weapon. An affinity changes which ability modifier the weapon adds to its damage and, for most affinities, the type of that added damage.
+
+***Applying an Affinity.*** During a short or long rest, you can use a whetblade to give a melee or thrown weapon one of the whetblade's affinities, replacing any affinity the weapon already has. A weapon can have only one affinity at a time, and the whetblade isn't used up. Weapons that fire ammunition can't take an affinity.
+
+<AffinityTable />
+
+<WhetbladeList />

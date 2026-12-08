@@ -357,6 +357,41 @@ export const collections = {
 		}),
 	}),
 
+	/**
+	 * src/content/dnd/items/*.md: one file per mundane item (not whetblades), its text below the
+	 * frontmatter. Shown on /dnd/mundane-items/ under its section, and in the price list.
+	 */
+	dndItems: defineCollection({
+		loader: glob({ pattern: '*.md', base: './src/content/dnd/items' }),
+		schema: z.strictObject({
+			name: text,
+			/** The heading it's listed under on the page. A new section also needs a heading there. */
+			section: z.enum(['Alchemical Concoctions', 'Tools', 'Trickware']),
+			/** The line under its name, as in the brew: "Alchemical concoction". */
+			kind: text,
+			/** As in the brew: "200 gp". Leave it out if it has none. */
+			cost: cell.optional(),
+			/** Its place inside the section: 1 is first. */
+			order: z.number(),
+			/** One line for the price list, in our own words. */
+			summary: text,
+			/** Short tags under its name, in our own words: [Action, Thrown 20 ft.]. */
+			quick: z.array(text).optional(),
+		}),
+	}),
+
+	/** src/content/dnd/whetblades.yaml: the whetblades and their affinities (see its header). */
+	dndWhetblades: defineCollection({
+		loader: file('./src/content/dnd/whetblades.yaml', { parser: listParser }),
+		schema: z.strictObject({
+			id: z.string(),
+			name: text,
+			kind: text,
+			cost: cell.optional(),
+			affinities: z.array(z.strictObject({ name: text, text: text })).min(1),
+		}),
+	}),
+
 	updates: defineCollection({
 		loader: file('./src/content/updates.yaml', {
 			parser: (raw) =>

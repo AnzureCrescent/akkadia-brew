@@ -4,9 +4,11 @@ import { getCollection } from 'astro:content';
 import { SYSTEMS } from '../../lib/systems';
 import { withBase } from '../../lib/url';
 
+// Newest first; entries with the same date keep their order in the file (ids are 0, 1, 2... as
+// written, but the collection can hand them back as "0", "1", "10", "11", "2", so sort by number).
 const updates = (await getCollection('updates'))
+	.sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || Number(a.id) - Number(b.id))
 	.map((u) => u.data)
-	.sort((a, b) => b.date.getTime() - a.date.getTime())
 	.slice(0, 6);
 const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const systemName = (id: string) => SYSTEMS.find((s) => s.id === id)?.name ?? id;

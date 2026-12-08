@@ -153,7 +153,7 @@ export default defineConfig({
 										{ label: 'Armor properties', slug: 'dnd/armor/properties' },
 									],
 								},
-								soon('Mundane Items', '/dnd/#equipment'),
+								{ label: 'Mundane Items', slug: 'dnd/mundane-items' },
 								soon('Magic Items', '/dnd/#equipment'),
 							],
 						},

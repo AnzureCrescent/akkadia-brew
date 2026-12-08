@@ -1,0 +1,54 @@
+# Whetblades: the Whetblades section of /dnd/mundane-items/, one entry per whetblade.
+#   name:        as written in the brew: "Black Whetblade"
+#   kind:        the line under its name: Tool
+#   cost:        optional; leave it out and the price list shows a dash
+#   affinities:  in the brew's order; each has a name and its text, word for word
+#
+# The affinity table on the page is worked out from each affinity's text:
+#   "you add your Intelligence modifier to the damage"  -> which modifier it adds
+#   "you don't add your ability modifier"               -> no modifier
+#   "The added damage is cold damage."                  -> the damage type
+#   "If you score a critical hit with this weapon, ..." -> what a critical hit does
+# If a text can't be read that way, the build stops and says which affinity to check.
+
+- name: Black Whetblade
+  kind: Tool
+  affinities:
+    - name: Poison
+      text: When you roll damage for this weapon, you don't add your ability modifier. If you score a critical hit with this weapon, the target is poisoned for 1 minute.
+    - name: Blood
+      text: When you roll damage for this weapon, you don't add your ability modifier. If you score a critical hit with this weapon, the target takes an extra 10d4 piercing damage.
+    - name: Occult
+      text: When you roll damage for this weapon, you add your Constitution modifier to the damage instead of its usual ability modifier. The added damage is necrotic damage.
+
+- name: Glintstone Whetblade
+  kind: Tool
+  affinities:
+    - name: Magic
+      text: When you roll damage for this weapon, you add your Intelligence modifier to the damage instead of its usual ability modifier. The added damage is force damage.
+    - name: Cold
+      text: When you roll damage for this weapon, you add your Intelligence modifier to the damage instead of its usual ability modifier. The added damage is cold damage.
+
+- name: Iron Whetblade
+  kind: Tool
+  affinities:
+    - name: Heavy
+      text: When you roll damage for this weapon, you add your Strength modifier to the damage instead of its usual ability modifier.
+    - name: Keen
+      text: When you roll damage for this weapon, you add your Dexterity modifier to the damage instead of its usual ability modifier.
+
+- name: Lightning Whetblade
+  kind: Tool
+  affinities:
+    - name: Lightning
+      text: When you roll damage for this weapon, you add your Dexterity modifier to the damage instead of its usual ability modifier. The added damage is lightning damage.
+    - name: Sacred
+      text: When you roll damage for this weapon, you add your Wisdom or Charisma modifier (your choice when you apply this affinity) to the damage instead of its usual ability modifier. The added damage is radiant damage.
+
+- name: Red-Hot Whetblade
+  kind: Tool
+  affinities:
+    - name: Fire
+      text: When you roll damage for this weapon, you add your Strength modifier to the damage instead of its usual ability modifier. The added damage is fire damage.
+    - name: Flame Art
+      text: When you roll damage for this weapon, you add your Wisdom or Charisma modifier (your choice when you apply this affinity) to the damage instead of its usual ability modifier. The added damage is fire damage.

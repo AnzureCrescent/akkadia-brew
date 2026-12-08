@@ -1,0 +1,87 @@
+---
+/**
+ * The price list at the top of /dnd/mundane-items/: every item with its type, cost and one line on
+ * what it does, in two groups (Consumables and Gear) like the brew's first page. Names jump to the
+ * item's rules further down. Data: src/content/dnd/items/*.md and src/content/dnd/whetblades.yaml
+ */
+import { GROUPS, getItems } from '../../lib/dnd/items';
+
+const { items, whetblades, whetbladeCost } = await getItems();
+
+interface Row {
+	name: string;
+	anchor: string;
+	kind: string;
+	cost: string;
+	summary: string;
+	note?: string;
+}
+
+const kinds = [...new Set(whetblades.map((w) => w.kind))];
+const groups = GROUPS.map((g) => ({
+	name: g.name,
+	rows: [
+		...g.sections.flatMap((s) =>
+			items
+				.filter((i) => i.section === s)
+				.map((i): Row => ({ name: i.title, anchor: i.anchor, kind: i.kind, cost: i.cost ?? '—', summary: i.summary })),
+		),
+		...(g.whetblades && whetblades.length
+			? [
+					{
+						name: 'Whetblades',
+						anchor: 'whetblades',
+						kind: kinds.length === 1 ? kinds[0] : '—',
+						cost: whetbladeCost,
+						summary:
+							'Change which ability a melee or thrown weapon adds to its damage, and usually the type of that damage.',
+						note: new Intl.ListFormat('en', { type: 'conjunction' }).format(
+							whetblades.map((w) => w.name.replace(/ Whetblade$/, '')),
+						),
+					} satisfies Row,
+				]
+			: []),
+	],
+})).filter((g) => g.rows.length);
+---
+
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-pricelist">
+		<thead>
+			<tr>
+				<th>Item</th>
+				<th>Type</th>
+				<th class="ab-n">Cost</th>
+				<th>What it does</th>
+			</tr>
+		</thead>
+		{
+			groups.map((g) => (
+				<tbody>
+					<tr class="ab-pricelist__group">
+						<th colspan="4" scope="colgroup">
+							{g.name}
+						</th>
+					</tr>
+					{g.rows.map((r) => (
+						<tr>
+							<td>
+								<a class="ab-weapon-link" href={`#${r.anchor}`}>
+									{r.name}
+								</a>
+							</td>
+							<td data-l="Type">{r.kind}</td>
+							<td class="ab-n" data-l="Cost">
+								{r.cost}
+							</td>
+							<td data-l="What it does">
+								{r.summary}
+								{r.note && <small>{r.note}</small>}
+							</td>
+						</tr>
+					))}
+				</tbody>
+			))
+		}
+	</table>
+</div>

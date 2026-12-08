@@ -11,6 +11,7 @@
    8. Feats
    9. Spells
    10. Armor
+   11. Mundane items
    Every page gets data-sys="hub", "dnd", "cyberpunk" or "ffrpg" on <html>.
    D&D pages also get data-mode="light" or "dark" (the sun/moon button in the header).
    ========================================================================== */
@@ -1050,7 +1051,7 @@ h1#_top,
 	padding-top: 0.25rem;
 	border-top: 1px solid var(--ab-line);
 }
-.sl-markdown-content h2 + .ab-property {
+.sl-markdown-content :is(h2, .sl-heading-wrapper.level-h2) + .ab-property {
 	border-top: 0;
 	margin-top: 0;
 }
@@ -1801,4 +1802,66 @@ h1#_top,
 	color: var(--ab-acc);
 	font-family: var(--ab-display);
 	font-size: 1.5rem;
+}
+
+/* 11. Mundane items --------------------------------------------------------- */
+
+/* Price list: a row naming each group (Consumables, Gear) starts its part of the table. */
+.sl-markdown-content .ab-pricelist .ab-pricelist__group th {
+	padding-block: 0.5rem 0.4rem;
+	background: var(--ab-panel);
+	border-top: 1px solid var(--ab-line);
+	color: var(--ab-acc);
+	font-family: var(--ab-display);
+	font-size: 0.8125rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.sl-markdown-content .ab-pricelist tbody tr.ab-pricelist__group:hover {
+	background: none;
+}
+@media (min-width: 40rem) {
+	.sl-markdown-content .ab-pricelist td:first-child {
+		white-space: nowrap;
+	}
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-pricelist tr.ab-pricelist__group {
+		padding: 0;
+		border-top: 0;
+	}
+	.sl-markdown-content .ab-pricelist .ab-pricelist__group th {
+		display: block;
+		padding-inline: 0.75rem;
+	}
+}
+
+/* An item's quick tags, between its type line and its rules. */
+.sl-markdown-content .ab-item__quick {
+	margin-top: 0.5rem;
+}
+
+/* Affinity table: the ability buttons sit right above it. "Weapon’s own" stays on one line. */
+.sl-markdown-content .ab-affinities .ab-scroll {
+	margin-top: 0.75rem;
+}
+@media (min-width: 40rem) {
+	.sl-markdown-content .ab-affinities__type {
+		white-space: nowrap;
+	}
+}
+/* Phones: skip the empty "—" lines in each affinity's card. */
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-affinities td.ab-dash {
+		display: none;
+	}
+}
+/* Each affinity paragraph is a link target: leave room under the header, and mark the one you jumped to. */
+.sl-markdown-content .ab-affinity {
+	scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+	border-radius: 6px;
+}
+.sl-markdown-content .ab-affinity:target {
+	background: color-mix(in srgb, var(--ab-gold) 16%, transparent);
+	box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--ab-gold) 16%, transparent);
 }

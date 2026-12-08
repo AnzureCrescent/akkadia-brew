@@ -4,6 +4,12 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-08
+  system: dnd
+  title: Mundane Items
+  link: /dnd/mundane-items/
+  note: Alchemical concoctions, tools, trickware and whetblades, with a price list up top. A table lines up every whetblade affinity by the ability it adds, and the page now says how affinities are applied.
+
 - date: 2026-12-07
   system: dnd
   title: Armor

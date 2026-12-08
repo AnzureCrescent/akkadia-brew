@@ -1,0 +1,77 @@
+---
+/**
+ * Every whetblade affinity in one table: what it adds to damage, the type of that damage and what a
+ * critical hit does, worked out from each affinity's text. Buttons above it show only the
+ * affinities that add one ability. Data: src/content/dnd/whetblades.yaml
+ */
+import { ABILITIES, getItems } from '../../lib/dnd/items';
+import { capitalize } from '../../lib/dnd/parse';
+
+const { affinities } = await getItems();
+const used = ABILITIES.filter((a) => affinities.some((x) => x.ability === a.id));
+const label = (id: string) => ABILITIES.find((a) => a.id === id)!;
+---
+
+<div class="ab-affinities" data-pagefind-ignore>
+	<div class="ab-chips" role="group" aria-label="Show affinities that add">
+		{
+			[{ id: 'all', label: 'All affinities' }, ...used].map((a) => (
+				<button type="button" class="ab-chip" data-ability={a.id} aria-pressed={String(a.id === 'all')}>
+					{a.label}
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-scroll">
+		<table class="ab-table ab-stack">
+			<thead>
+				<tr>
+					<th>Affinity</th>
+					<th>Whetblade</th>
+					<th>Adds to damage</th>
+					<th>Damage type</th>
+					<th>On a critical hit</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					affinities.map((a) => (
+						<tr data-ability={a.ability}>
+							<td>
+								<a class="ab-weapon-link" href={`#${a.anchor}`}>
+									{a.name}
+								</a>
+							</td>
+							<td data-l="Whetblade">
+								<a class="ab-prop" href={`#${a.whetblade.anchor}`}>
+									{a.whetblade.name.replace(/ Whetblade$/, '')}
+								</a>
+							</td>
+							<td data-l="Adds">
+								{a.ability === 'none' ? 'No modifier' : `${label(a.ability).name} modifier`}
+							</td>
+							<td class:list={['ab-affinities__type', { 'ab-dash': a.ability === 'none' }]} data-l="Type">
+								{a.ability === 'none' ? '—' : a.damageType ? capitalize(a.damageType) : 'Weapon’s own'}
+							</td>
+							<td class:list={{ 'ab-dash': !a.crit }} data-l="Critical hit">{a.crit ? capitalize(a.crit) : '—'}</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-affinities')) {
+		const chips = [...root.querySelectorAll<HTMLButtonElement>('.ab-chip')];
+		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+		for (const chip of chips) {
+			chip.addEventListener('click', () => {
+				const pick = chip.dataset.ability!;
+				for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+				for (const r of rows) r.hidden = pick !== 'all' && r.dataset.ability !== pick;
+			});
+		}
+	}
+</script>

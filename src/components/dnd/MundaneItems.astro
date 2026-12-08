@@ -1,0 +1,38 @@
+---
+/**
+ * The items under one heading of /dnd/mundane-items/, each with its type and cost line (as in the
+ * brew), its quick tags and its rules.
+ *   <MundaneItems section="Alchemical Concoctions" />
+ * Data: src/content/dnd/items/*.md
+ */
+import { render } from 'astro:content';
+import { getItems, type Section } from '../../lib/dnd/items';
+
+interface Props {
+	section: Section;
+}
+
+const { items } = await getItems();
+const mine = await Promise.all(
+	items
+		.filter((i) => i.section === Astro.props.section)
+		.map(async (i) => ({ ...i, Content: (await render(i.entry)).Content })),
+);
+---
+
+{
+	mine.map((i) => (
+		<section class="ab-property ab-item">
+			<h3 id={i.anchor}>{i.title}</h3>
+			<p class="ab-meta">{i.cost ? `${i.kind}, ${i.cost}` : i.kind}</p>
+			{i.quick.length > 0 && (
+				<p class="ab-option-line ab-item__quick">
+					{i.quick.map((q) => (
+						<span class="ab-badge ab-badge--quiet">{q}</span>
+					))}
+				</p>
+			)}
+			<i.Content />
+		</section>
+	))
+}
