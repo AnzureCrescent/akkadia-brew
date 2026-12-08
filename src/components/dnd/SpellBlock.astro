@@ -45,7 +45,7 @@ const hasFacts = Boolean(spell.attackSave || spell.damageEffect);
 	<p class="ab-spell__tags">
 		{
 			trad && (
-				<a class="ab-badge ab-badge--trad" href={`${rulesHref}#specialized-traditions`}>
+				<a class={`ab-badge ab-badge--trad ab-trad--${trad.toLowerCase()}`} href={`${rulesHref}#specialized-traditions`}>
 					{trad}
 				</a>
 			)
@@ -83,7 +83,7 @@ const hasFacts = Boolean(spell.attackSave || spell.damageEffect);
 	}
 	{
 		trad && (
-			<div class="ab-note ab-spell__access">
+			<div class={`ab-note ab-spell__access ab-trad--${trad.toLowerCase()}`}>
 				<p>
 					<strong>{Trad} spell.</strong> You can learn or prepare it only if a class, subclass, feat or other feature gives
 					you access to {trad}. Anyone can cast it from a spell scroll. See{' '}

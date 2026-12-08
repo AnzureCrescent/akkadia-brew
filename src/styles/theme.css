@@ -66,6 +66,10 @@
 	--ab-on-acc: #ffffff;
 	--ab-link: #8c1c2b;
 	--ab-gold: #b8892c;
+	/* The restricted spell traditions: their tags and access boxes (section 9). */
+	--ab-glint: #087a8c; /* glintstone */
+	--ab-blood: #a10d24; /* hemomancy */
+	--ab-grav: #5a3fc0; /* graviturgy */
 	--ab-row: #fbf7f1; /* every other table row */
 	--ab-current: #8c1c2b; /* the current page in the sidebar */
 
@@ -97,6 +101,9 @@
 		--ab-on-acc: #121418;
 		--ab-link: #f08a97;
 		--ab-gold: #c9a14a;
+		--ab-glint: #6fe6ff;
+		--ab-blood: #ff4058;
+		--ab-grav: #ad94ff;
 		--ab-row: #171a1f;
 		--ab-current: #9a2536;
 
@@ -1414,6 +1421,162 @@ h1#_top,
 }
 .sl-markdown-content .ab-spell__access {
 	border-inline-start-color: var(--ab-gold, var(--ab-acc));
+}
+/* Some restricted spell traditions get a colour and a touch of their own, on their tag (spell tables
+   and cards) and their access box: glintstone glows blue-white with drifting dust, hemomancy beats
+   like a heart, and graviturgy pulls specks into a dark well. The others (chronomancy, Renaissance)
+   keep the gold. To give one a look: a colour in section 1 (light and dark), a --t line here, its
+   name in the three :is() lists, and a ::before effect. Movement only plays when the device doesn't
+   ask for reduced motion. */
+.sl-markdown-content .ab-trad--glintstone {
+	--t: var(--ab-glint);
+}
+.sl-markdown-content .ab-trad--hemomancy {
+	--t: var(--ab-blood);
+}
+.sl-markdown-content .ab-trad--graviturgy {
+	--t: var(--ab-grav);
+}
+.sl-markdown-content
+	.ab-badge--trad:is(.ab-trad--glintstone, .ab-trad--hemomancy, .ab-trad--graviturgy) {
+	background: color-mix(in srgb, var(--t) 14%, transparent);
+	border-color: color-mix(in srgb, var(--t) 65%, transparent);
+	box-shadow: 0 0 8px -1px color-mix(in srgb, var(--t) 55%, transparent);
+}
+.sl-markdown-content
+	.ab-spell__access:is(.ab-trad--glintstone, .ab-trad--hemomancy, .ab-trad--graviturgy) {
+	/* The specks and marks: lighter than the colour in dark mode, darker in light mode. */
+	--d: color-mix(in srgb, var(--t) 75%, var(--ab-ink));
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	border-inline-start-color: var(--t);
+	background:
+		radial-gradient(130% 160% at 0% 50%, color-mix(in srgb, var(--t) 14%, transparent), transparent 65%),
+		var(--ab-panel);
+	box-shadow:
+		inset 0 0 0 1px color-mix(in srgb, var(--t) 18%, transparent),
+		-2px 0 14px -3px color-mix(in srgb, var(--t) 70%, transparent),
+		0 0 22px -8px color-mix(in srgb, var(--t) 45%, transparent);
+}
+.sl-markdown-content .ab-spell__access[class*='ab-trad--'] > p:first-child > strong:first-child {
+	color: var(--t, inherit);
+	text-shadow: 0 0 10px color-mix(in srgb, var(--t, transparent) 55%, transparent);
+}
+.sl-markdown-content
+	.ab-spell__access:is(.ab-trad--glintstone, .ab-trad--hemomancy, .ab-trad--graviturgy)::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+/* Glintstone: specks of starlight drifting up and twinkling. */
+.sl-markdown-content .ab-spell__access.ab-trad--glintstone::before {
+	inset: -20px 0;
+	background:
+		radial-gradient(2.2px 2.2px at 6% 30%, var(--d), transparent),
+		radial-gradient(1.6px 1.6px at 14% 78%, var(--d), transparent),
+		radial-gradient(2.8px 2.8px at 27% 22%, var(--d), transparent),
+		radial-gradient(1.6px 1.6px at 39% 64%, var(--d), transparent),
+		radial-gradient(2.2px 2.2px at 52% 18%, var(--d), transparent),
+		radial-gradient(1.6px 1.6px at 63% 82%, var(--d), transparent),
+		radial-gradient(2.8px 2.8px at 74% 40%, var(--d), transparent),
+		radial-gradient(1.6px 1.6px at 85% 70%, var(--d), transparent),
+		radial-gradient(2.2px 2.2px at 94% 26%, var(--d), transparent);
+}
+
+/* Hemomancy: a red glow from the edge that beats twice, then rests. */
+.sl-markdown-content .ab-spell__access.ab-trad--hemomancy::before {
+	background: radial-gradient(70% 150% at 0% 50%, color-mix(in srgb, var(--t) 30%, transparent), transparent 70%);
+	opacity: 0.35;
+}
+
+/* Graviturgy: a dark well near the right edge, with specks being pulled into it. */
+.sl-markdown-content .ab-spell__access.ab-trad--graviturgy {
+	background:
+		radial-gradient(
+			circle at 90% 50%,
+			color-mix(in srgb, var(--t) 30%, #000) 0 5px,
+			color-mix(in srgb, var(--t) 75%, transparent) 6px 7px,
+			color-mix(in srgb, var(--t) 18%, transparent) 9px,
+			transparent 60px
+		),
+		radial-gradient(130% 160% at 0% 50%, color-mix(in srgb, var(--t) 14%, transparent), transparent 65%),
+		var(--ab-panel);
+}
+.sl-markdown-content .ab-spell__access.ab-trad--graviturgy::before {
+	inset: -40% -10%;
+	transform-origin: 90% 50%;
+	background:
+		radial-gradient(2.2px 2.2px at 12% 20%, var(--d), transparent),
+		radial-gradient(1.6px 1.6px at 30% 80%, var(--d), transparent),
+		radial-gradient(2.2px 2.2px at 48% 35%, var(--d), transparent),
+		radial-gradient(1.6px 1.6px at 60% 70%, var(--d), transparent),
+		radial-gradient(2.2px 2.2px at 70% 15%, var(--d), transparent),
+		radial-gradient(1.6px 1.6px at 78% 88%, var(--d), transparent),
+		radial-gradient(1.6px 1.6px at 22% 52%, var(--d), transparent);
+	opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.sl-markdown-content .ab-spell__access.ab-trad--glintstone::before {
+		animation:
+			ab-trad-drift 9s linear infinite,
+			ab-trad-twinkle 3s ease-in-out infinite alternate;
+	}
+	.sl-markdown-content .ab-spell__access.ab-trad--hemomancy::before {
+		animation: ab-trad-heartbeat 2.4s ease-out infinite;
+	}
+	.sl-markdown-content .ab-spell__access.ab-trad--graviturgy::before {
+		animation: ab-trad-pull 5s ease-in infinite;
+	}
+}
+@keyframes ab-trad-drift {
+	from {
+		transform: translateY(10px);
+	}
+	to {
+		transform: translateY(-10px);
+	}
+}
+@keyframes ab-trad-twinkle {
+	from {
+		opacity: 0.25;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes ab-trad-heartbeat {
+	0%,
+	45%,
+	100% {
+		opacity: 0.35;
+	}
+	8% {
+		opacity: 1;
+	}
+	18% {
+		opacity: 0.5;
+	}
+	26% {
+		opacity: 0.9;
+	}
+}
+@keyframes ab-trad-pull {
+	0% {
+		transform: scale(1.25);
+		opacity: 0;
+	}
+	30% {
+		opacity: 0.7;
+	}
+	100% {
+		transform: scale(0.15);
+		opacity: 0;
+	}
 }
 /* The Hemomancy Costs numbers sit in the middle of their columns. */
 .sl-markdown-content .ab-costs :is(th, td) {

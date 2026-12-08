@@ -25,7 +25,7 @@ const costTitle =
 	spell.tradition ? (
 		<>
 			<a
-				class="ab-badge ab-badge--trad"
+				class={`ab-badge ab-badge--trad ab-trad--${spell.tradition.toLowerCase()}`}
 				href={`${rulesHref}#specialized-traditions`}
 				title={`Restricted: you need access to ${spell.tradition} to learn or prepare it. Anyone can cast it from a scroll.`}
 			>
