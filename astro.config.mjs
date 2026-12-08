@@ -71,6 +71,7 @@ export default defineConfig({
 								{ label: 'Combat Options', slug: 'dnd/combat-options' },
 								{ label: 'Conditions', slug: 'dnd/conditions' },
 								{ label: 'Exhaust and Stress', slug: 'dnd/exhaust-and-stress' },
+								{ label: 'Checkpoints and Downtime', slug: 'dnd/checkpoints-and-downtime' },
 							],
 						},
 						{
@@ -171,7 +172,13 @@ export default defineConfig({
 									collapsed: true,
 									items: [{ autogenerate: { directory: 'dnd/echoes' } }],
 								},
-								soon('Grafts', '/dnd/#upgrades'),
+								{
+									label: 'Grafts',
+									// The overview (with the finder), Grafting rules and the Body planner, from
+									// src/content/docs/dnd/grafts/. A graft's own page marks the overview.
+									collapsed: true,
+									items: [{ autogenerate: { directory: 'dnd/grafts' } }],
+								},
 							],
 						},
 					],

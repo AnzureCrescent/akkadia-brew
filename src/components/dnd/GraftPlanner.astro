@@ -1,0 +1,319 @@
+---
+/**
+ * The body planner on /dnd/grafts/planner/: add the grafts you want (and say which you already
+ * have) to see what's left to pay, which parts of your body they go in (a list with counts, no
+ * picture), and what the surgery
+ * costs you, following Implanting a Graft and Moving Up a Tier. Slots hold any number of grafts.
+ * The plan is kept in the address (?g=cyberclaws.3.1,datajack.0.0), so it can be shared as a link.
+ * Data: src/content/dnd/grafts/. The wording of the result lines is in the script below.
+ */
+import { slugify } from '../../lib/slug';
+import { AREAS, BOOKS, getGrafts, graftInline, priceText, type GraftRow } from '../../lib/dnd/grafts';
+
+const { rows, families, rulesHref, exhaustHref, acpHref, downtimeHref, overviewHref } = await getGrafts();
+
+const tierOf = (r: GraftRow) => ({
+	t: r.tier,
+	l: r.label,
+	p: r.price,
+	price: priceText(r),
+	slot: r.slot,
+	a: r.areas,
+	e: graftInline(r.effect),
+	needs: r.needs?.slug,
+});
+const items = [
+	...families.map((f) => ({
+		id: f.slug,
+		name: f.name,
+		href: f.href,
+		book: 'HB',
+		stack: f.rows.some((r) => r.stackable),
+		tiers: f.rows.map(tierOf),
+	})),
+	...rows
+		.filter((r) => r.book !== 'HB')
+		.map((r) => ({
+			id: slugify(r.name),
+			name: r.name,
+			href: '',
+			book: r.book,
+			stack: r.stackable,
+			tiers: [tierOf(r)],
+		})),
+].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+
+const range = (item: (typeof items)[number]) => {
+	const t = item.tiers;
+	const tiers = t.length > 1 ? `Tiers ${t[0].l}–${t.at(-1)!.l}` : `Tier ${t[0].l}`;
+	const price = t.length > 1 ? `${t[0].p}–${t.at(-1)!.p} PdA` : `${t[0].p} PdA`;
+	return `${item.name} (${item.book === 'HB' ? '' : `${item.book}, `}${tiers}, ${price})`;
+};
+const own = items.filter((i) => i.book === 'HB');
+const fromBooks = items.filter((i) => i.book !== 'HB');
+
+const payload = {
+	items,
+	books: BOOKS,
+	areas: AREAS.map((a) => ({ key: a.key, label: a.label })),
+	links: { rules: rulesHref, exhaust: exhaustHref, acp: acpHref, downtime: downtimeHref },
+};
+const json = JSON.stringify(payload).replace(/</g, '\\u003c');
+---
+
+<div class="ab-builder ab-planner" data-pagefind-ignore>
+	<script is:inline type="application/json" data-grafts set:html={json} />
+	<div class="ab-builder__grid">
+		<div class="ab-builder__picks">
+			<a class="ab-builder__mini" href="#ab-plan" data-mini aria-hidden="true" tabindex="-1">0 PdA</a>
+			<fieldset class="ab-builder__box">
+				<legend>Your grafts</legend>
+				<label class="ab-select ab-planner__add">
+					<span>Add a graft</span>
+					<select data-add>
+						<option value="">Choose a graft…</option>
+						<optgroup label="The server’s own">
+							{own.map((i) => <option value={i.id}>{range(i)}</option>)}
+						</optgroup>
+						<optgroup label="From books">
+							{fromBooks.map((i) => <option value={i.id}>{range(i)}</option>)}
+						</optgroup>
+					</select>
+				</label>
+				<p class="ab-planner__hint" data-hint>
+					Add the grafts you want, and the ones you already have. For a graft you have, say which tier you have:
+					moving it up only costs the difference. Browse them all in the <a href={overviewHref}>finder</a>.
+				</p>
+				<ol class="ab-planner__list" data-list></ol>
+			</fieldset>
+		</div>
+
+		<section class="ab-builder__result ab-planner__result" id="ab-plan" aria-label="Your plan" aria-live="polite">
+			<div class="ab-ac ab-planner__total">
+				<span class="ab-ac__label">Left to pay</span>
+				<b class="ab-ac__value"><span data-pda>0</span> <small>PdA</small></b>
+			</div>
+			<p class="ab-planner__sub" data-pda-note></p>
+
+			<div class="ab-planner__where" data-where hidden>
+				<span>Where they go</span>
+				<ul class="ab-planner__areas" data-areas></ul>
+			</div>
+
+			<h3>Surgery</h3>
+			<ul class="ab-planner__lines" data-surgery></ul>
+			<ul class="ab-planner__warn" data-warn></ul>
+
+			<div class="ab-builder__actions">
+				<button type="button" class="ab-chip" data-copy>Copy link to this plan</button>
+				<button type="button" class="ab-chip ab-chip--quiet" data-reset>Start over</button>
+			</div>
+		</section>
+	</div>
+</div>
+
+<script>
+	type Tier = { t: number; l: string; p: number; price: string; slot: string; a: string[]; e: string; needs?: string };
+	type Item = { id: string; name: string; href: string; book: string; stack: boolean; tiers: Tier[] };
+	type Pick = { id: string; want: number; have: number | null };
+
+	const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+	const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-planner')) {
+		const data = JSON.parse(root.querySelector('[data-grafts]')!.textContent || '{}') as {
+			items: Item[];
+			books: Record<string, string>;
+			areas: { key: string; label: string }[];
+			links: Record<string, string>;
+		};
+		const byId = new Map(data.items.map((i) => [i.id, i]));
+		const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
+		const add = $<HTMLSelectElement>('[data-add]');
+		const list = $<HTMLOListElement>('[data-list]');
+		const hint = $<HTMLElement>('[data-hint]');
+		let plan: Pick[] = [];
+
+		const tierOf = (item: Item, t: number) => item.tiers.find((x) => x.t === t) ?? item.tiers[0];
+		const cost = (p: Pick) => {
+			const item = byId.get(p.id)!;
+			const want = tierOf(item, p.want).p;
+			if (p.have === null) return want;
+			return Math.max(0, want - tierOf(item, p.have).p);
+		};
+		const surgery = (p: Pick) => p.have === null || p.have < p.want;
+
+		// --- the address -----------------------------------------------------------------------
+		function read() {
+			const raw = new URLSearchParams(location.search).get('g') ?? '';
+			plan = [];
+			for (const part of raw.split(',').filter(Boolean)) {
+				const [id, want, have] = part.split('.');
+				const item = byId.get(id);
+				if (!item) continue;
+				if (!item.stack && plan.some((p) => p.id === id)) continue;
+				const w = item.tiers.some((t) => t.t === Number(want)) ? Number(want) : item.tiers[0].t;
+				const h = have !== undefined && item.tiers.some((t) => t.t === Number(have) && t.t <= w) ? Number(have) : null;
+				plan.push({ id, want: w, have: h });
+			}
+		}
+		function write() {
+			const url = new URL(location.href);
+			if (plan.length) url.searchParams.set('g', plan.map((p) => [p.id, p.want, ...(p.have === null ? [] : [p.have])].join('.')).join(','));
+			else url.searchParams.delete('g');
+			history.replaceState(null, '', url);
+		}
+
+		// --- the list --------------------------------------------------------------------------
+		function rowHtml(p: Pick, i: number) {
+			const item = byId.get(p.id)!;
+			const tier = tierOf(item, p.want);
+			const name = item.href ? `<a class="ab-weapon-link" href="${item.href}#tier-${tier.l.toLowerCase()}">${esc(item.name)}</a>` : `<b>${esc(item.name)}</b>`;
+			const book = item.book === 'HB' ? '' : ` <abbr class="ab-tag" title="${esc(data.books[item.book])}">${item.book}</abbr>`;
+			const wantSel =
+				item.tiers.length > 1
+					? `<label class="ab-select"><span>Tier</span><select data-want="${i}">${item.tiers
+							.map((t) => `<option value="${t.t}"${t.t === p.want ? ' selected' : ''}>${t.l} · ${esc(t.price)}</option>`)
+							.join('')}</select></label>`
+					: `<span class="ab-planner__tier">Tier ${tier.l} · ${esc(tier.price)}</span>`;
+			const haveOpts = item.tiers.filter((t) => t.t <= p.want);
+			const haveSel =
+				haveOpts.length > 1 || item.tiers.length > 1
+					? `<label class="ab-select"><span>You have</span><select data-have="${i}"><option value="">Not yet</option>${haveOpts
+							.map((t) => `<option value="${t.t}"${t.t === p.have ? ' selected' : ''}>Tier ${t.l}</option>`)
+							.join('')}</select></label>`
+					: `<label class="ab-check"><input type="checkbox" data-have-one="${i}"${p.have !== null ? ' checked' : ''} /> You have it</label>`;
+			const c = cost(p);
+			const costText = p.have === null ? `${c} PdA` : c > 0 ? `+${c} PdA` : 'Installed';
+			return `<li class="ab-prow${p.have === p.want ? ' is-have' : ''}">
+				<div class="ab-prow__head">${name}${book}<span class="ab-prow__slot">${esc(tier.slot)}</span>
+					<b class="ab-prow__cost">${costText}</b>
+					<button type="button" class="ab-prow__x" data-x="${i}" aria-label="Remove ${esc(item.name)}">×</button></div>
+				<div class="ab-prow__controls">${wantSel}${haveSel}</div>
+				<p class="ab-prow__effect">${tier.e}</p>
+			</li>`;
+		}
+
+		function draw() {
+			list.innerHTML = plan.map(rowHtml).join('');
+			hint.hidden = plan.length > 0;
+			for (const opt of add.querySelectorAll('option')) {
+				const item = byId.get(opt.value);
+				opt.disabled = Boolean(item && !item.stack && plan.some((p) => p.id === item.id));
+			}
+
+			// Money.
+			const pda = plan.reduce((sum, p) => sum + cost(p), 0);
+			$('[data-pda]').textContent = String(pda);
+			const jack = plan.find((p) => p.id === 'datajack' && p.have === null);
+			$('[data-pda-note]').innerHTML = plan.length
+				? `For ${plural(plan.length, 'graft')}${plan.some((p) => p.have !== null) ? ', counting what you already have' : ''}.${
+						jack ? ' The datajack can be paid with 100 gp instead of 4 PdA.' : ''
+					}`
+				: 'Add a graft to start.';
+
+			// Body.
+			const wanted = plan.map((p) => tierOf(byId.get(p.id)!, p.want));
+			const counts = new Map<string, number>();
+			for (const t of wanted) for (const a of t.a) counts.set(a, (counts.get(a) ?? 0) + 1);
+			$('[data-areas]').innerHTML = data.areas
+				.filter((a) => counts.has(a.key))
+				.map((a) => `<li>${esc(a.label)} <b>${counts.get(a.key)}</b></li>`)
+				.join('');
+			$<HTMLElement>('[data-where]').hidden = counts.size === 0;
+
+			// Surgery, from Implanting a Graft.
+			const n = plan.filter(surgery).length;
+			const hadAny = plan.some((p) => p.have !== null);
+			const minutes = n === 0 ? 0 : hadAny ? 30 * n : 60 + 30 * (n - 1);
+			const time = `${Math.floor(minutes / 60) ? plural(Math.floor(minutes / 60), 'hour') : ''}${minutes % 60 ? `${minutes >= 60 ? ' ' : ''}${minutes % 60} minutes` : ''}`;
+			const dt = Math.ceil(minutes / 480);
+			const L = data.links;
+			const lines: string[] = [];
+			if (n === 0) lines.push(plan.length ? 'Nothing to install: you have all of these.' : 'Nothing to install yet.');
+			else {
+				lines.push(
+					`<b>${plural(n, 'surgery', 'surgeries')}</b>, ${time} in all (${hadAny ? '30 minutes each' : n === 1 ? '1 hour for your first graft' : '1 hour for your first graft, 30 minutes for each after'}). In downtime, ${dt === 1 ? 'that fits in <a href="' + L.downtime + '">1 DT</a>' : `that takes <a href="${L.downtime}">${dt} DT</a>`}.`,
+				);
+				lines.push(`<b>${8 * n} <a href="${L.acp}">ACP</a></b>: 8 for each surgery.`);
+				lines.push(
+					`<b>${n}d6 <a href="${L.exhaust}">Exhaust</a></b>: 1d6 for each surgery.${n > 1 ? ' Exhaust can’t go past 10.' : ''}`,
+				);
+				lines.push(`Your hit points are halved ${n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`}, once for each surgery.`);
+				if (!hadAny) lines.push('Your first graft takes all your Hit Dice.');
+				lines.push(`Each new graft’s abilities don’t work for 24 hours.`);
+			}
+			$('[data-surgery]').innerHTML = lines.map((l) => `<li>${l}</li>`).join('');
+
+			// Grafts that need another one.
+			const warn: string[] = [];
+			const has = (id: string) => plan.some((p) => p.id === id);
+			const needers = plan.filter((p) => tierOf(byId.get(p.id)!, p.want).needs && !has(tierOf(byId.get(p.id)!, p.want).needs!));
+			if (needers.length) {
+				const names = [...new Set(needers.map((p) => byId.get(p.id)!.name))];
+				warn.push(
+					`${names.join(' and ')} ${names.length === 1 ? 'needs' : 'need'} a datajack, which isn’t in your plan. <button type="button" class="ab-chip ab-chip--small" data-add-jack>Add a datajack</button>`,
+				);
+			}
+			$('[data-warn]').innerHTML = warn.map((w) => `<li>${w}</li>`).join('');
+			$('[data-mini]').textContent = `${pda} PdA · ${plural(n, 'surgery', 'surgeries')}`;
+		}
+
+		function update() {
+			write();
+			draw();
+		}
+
+		add.addEventListener('change', () => {
+			const item = byId.get(add.value);
+			add.value = '';
+			if (!item) return;
+			plan.push({ id: item.id, want: item.tiers[0].t, have: null });
+			update();
+		});
+		list.addEventListener('change', (e) => {
+			const el = e.target as HTMLInputElement | HTMLSelectElement;
+			if (el.dataset.want !== undefined) {
+				const p = plan[Number(el.dataset.want)];
+				p.want = Number(el.value);
+				if (p.have !== null && p.have > p.want) p.have = p.want;
+			} else if (el.dataset.have !== undefined) {
+				plan[Number(el.dataset.have)].have = el.value === '' ? null : Number(el.value);
+			} else if (el.dataset.haveOne !== undefined) {
+				const p = plan[Number(el.dataset.haveOne)];
+				p.have = (el as HTMLInputElement).checked ? p.want : null;
+			} else return;
+			update();
+		});
+		list.addEventListener('click', (e) => {
+			const x = (e.target as HTMLElement).closest<HTMLElement>('[data-x]');
+			if (!x) return;
+			plan.splice(Number(x.dataset.x), 1);
+			update();
+			add.focus();
+		});
+		root.addEventListener('click', (e) => {
+			if (!(e.target as HTMLElement).closest('[data-add-jack]')) return;
+			plan.push({ id: 'datajack', want: 0, have: null });
+			update();
+		});
+		$('[data-reset]').addEventListener('click', () => {
+			plan = [];
+			update();
+		});
+		const copy = $<HTMLButtonElement>('[data-copy]');
+		copy.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(location.href);
+				copy.textContent = 'Link copied';
+			} catch {
+				copy.textContent = 'Copy the address from the address bar';
+			}
+			setTimeout(() => (copy.textContent = 'Copy link to this plan'), 2500);
+		});
+
+		read();
+		write();
+		draw();
+	}
+</script>

@@ -1,0 +1,255 @@
+# Tier 0 grafts: every graft on sale at this tier, as in the brew's Grafts at a Glance table,
+# A to Z. The server's own grafts (book: HB) carry their full text; together with the same graft at
+# other tiers they make one page at /dnd/grafts/<name>/, with a tab for each tier.
+#
+#   name:        as in the brew
+#   slot:        where it goes in your body, as in the table (a slot holds any number of grafts)
+#   price:       in PdA (Soul Stones); price_note adds another price, like "or 100 gp"
+#   installer:   the proficiency the person installing it needs: Medicine, Tinker's tools, Arcana or
+#                Calligrapher's supplies (the brew's "Cybernetic" and "Tinkerer" are tinker's tools)
+#   self:        true if you can install it yourself
+#   book:        HB (the server's own), ERLW, TCE, VSS or XGE
+#   tags:        Offense, Defense, Mobility, Stealth, Social or Utility (one to three), for the finder
+#   effect:      the table's one line on what it does. Ending it with "Stackable." means it can be
+#                installed more than once
+# The server's own grafts also have:
+#   type:        the slot as the graft's own line words it, if it differs from slot: "torso, arms or legs"
+#   needs:       another graft it requires, by name (Datajack)
+#   attunement:  optional, if you can choose to attune to it
+#   text:        the rules, word for word. Paragraphs, "- " and "1. " lists, *italics*, **bold**,
+#                ***bold italics***, [links](/dnd/...) and <br> work.
+
+tier: 0
+grafts:
+  - name: Air Reserves
+    slot: Internal
+    price: 8
+    installer: Tinker's tools
+    book: HB
+    tags: [Utility]
+    effect: Hold your breath for 1 hour, even underwater or in a vacuum.
+    text: |
+      This air tank is implanted into your lungs, where it automatically stores and pressurizes air for later use. It allows extended underwater operations and works much like a gas mask while the air reserves last.
+
+      You can hold your breath for 1 hour, even in a vacuum.
+
+  - name: Arcane Synapses
+    slot: Head
+    price: 8
+    installer: Medicine
+    book: VSS
+    tags: [Utility]
+    effect: Learn one wizard cantrip; Intelligence is your spellcasting ability for it. Stackable.
+
+  - name: Darkvision
+    slot: Head
+    price: 10
+    installer: Medicine
+    book: VSS
+    tags: [Utility]
+    effect: Darkvision out to 60 feet.
+
+  - name: Data Lock
+    slot: Internal
+    price: 3
+    installer: Tinker's tools
+    book: HB
+    tags: [Utility]
+    effect: Locked data storage in your head; you can lock memories away behind a key.
+    text: |
+      This secure data storage is implanted directly into your head, along with a port to access it, which can be separate from a datajack port. Couriers and diplomats normally use it for data that can't be trusted to a briefcase, but it has other potential uses.
+
+      You can set a password, certificate, or other key to access the drive. You can choose to place memories inside the data lock, forgetting them until you access the drive. Information stored within the data lock is protected from anyone who doesn't have the key, potentially including you.
+
+  - name: Datajack
+    slot: Head
+    price: 4
+    price_note: or 100 gp
+    installer: Tinker's tools
+    book: HB
+    tags: [Utility]
+    effect: A port for plugging into machines and networks, with wireless and AR vision. Some grafts need one.
+    # Added for the site from the user's notes (2026-12-08).
+    text: |
+      An interface for connecting a person to machines. Datajacks are relatively common among the populace, at least among those who can afford one. The port may be obviously visible, such as an open socket on the side of the head, or more discreet, such as a small jack hidden by artificial skin.
+
+      A datajack adds a plug-in jack for entering the virtual reality spaces of networks and the internet. It also gives you wireless capabilities and AR vision, which you can turn on or off at any time on your turn (no action required).
+
+      A datajack doesn't require attunement. Some grafts can't be installed without one: [hacking tools](/dnd/grafts/hacking-tools/), the [sense-log](/dnd/grafts/sense-log/), the [smartgun system](/dnd/grafts/smartgun-system/), and the [encephalon](/dnd/grafts/encephalon/).
+
+  - name: Ersatz Eye
+    slot: Head
+    price: 1
+    installer: Medicine
+    book: XGE
+    tags: [Utility]
+    effect: Replaces a lost eye; you see through it normally, and only you can remove it.
+
+  - name: Extremophile Glands
+    slot: Internal
+    price: 7
+    installer: Tinker's tools
+    book: HB
+    tags: [Utility]
+    effect: Adapted to cold, to heat (half the water), or to high altitude; choose one.
+    text: |
+      Your fleshy surface cells are recalibrated to withstand some of the harshest natural environments. When you gain this graft, choose one of the following benefits:
+
+      - You're adapted to cold climates and ice-cold water.
+      - You're adapted to hot climates, you need to drink only half as much water per day, and you have advantage on Constitution saving throws to avoid [Exhaust](/dnd/exhaust-and-stress/#exhaust) from a lack of water.
+      - You're acclimated to high altitude, including elevations above 20,000 feet.
+
+  - name: Hacking Tools
+    slot: Internal
+    price: 5
+    installer: Tinker's tools
+    book: HB
+    tags: [Utility]
+    effect: Hack networks and devices with your mind. Requires a datajack.
+    needs: Datajack
+    text: |
+      By integrating hacking tools directly into your brain and nervous system, you can manipulate networks and the devices connected to them as naturally as you could play an instrument. Hacking tools include an upgrade to your datajack's processing power and a set of hacking applications and programs.
+
+  - name: Integrated Tools
+    slot: Arm
+    price: 2
+    installer: Tinker's tools
+    book: HB
+    tags: [Utility]
+    effect: One set of tools or instrument you're proficient with, built into your body.
+    text: |
+      A set of tools is concealed in your body, always in easy reach for when you need it. One set of artisan's tools, a gaming set, or a musical instrument you're proficient with is integrated into your body. You must have your hands free to use it.
+
+  - name: Integrated Weapon
+    slot: Varies
+    price: 5
+    installer: Tinker's tools
+    book: HB
+    tags: [Offense]
+    effect: "One weapon built into your body: concealed, and you can't be disarmed of it."
+    text: |
+      Your weapon becomes a part of you, physically and mentally, and is always within easy reach. Choose one weapon to integrate into your body.
+
+      The weapon is concealed when it isn't drawn, and you can draw it as normal at the start of combat. You must still have enough hands free to use it. You can stow the weapon on your turn (no action required). If you drop the weapon, it's automatically stowed.
+
+      You can't be disarmed of this weapon, but it can be destroyed or disabled. The weapon can be surgically switched for the price of the installation fee.
+
+  - name: Nanite Pigmentation
+    slot: Internal
+    price: 1
+    installer: Tinker's tools
+    book: HB
+    tags: [Social]
+    effect: Change, erase, or light up the tattoos on your skin as an action.
+    text: |
+      You inject nanites into your body that can change the color of areas of your skin at any time. They're handy for passing yourself off as a member of a gang or political group whose signature tattoo you know. The nanites can also light up and mimic LED tattoos.
+
+      As an action, you can alter the tattoos on your body, including erasing them or covering your entire body with a network of tattoos.
+
+  - name: Olfactory Implants
+    slot: Head
+    price: 8
+    installer: Medicine
+    book: VSS
+    tags: [Utility]
+    effect: Advantage on Wisdom (Perception) checks that rely on smell.
+
+  - name: Prosthetic Limb
+    slot: Limb
+    price: 1
+    installer: Medicine
+    book: XGE
+    tags: [Utility]
+    effect: Replaces a lost hand, arm, foot, or leg, and works like the real one.
+
+  - name: Quick-Fix Injector
+    slot: Internal
+    price: 4
+    installer: Tinker's tools
+    book: HB
+    tags: [Defense]
+    effect: Inject yourself with one stored dose of a drug or potion as a reaction.
+    text: |
+      An easy-to-use injector is installed in your body that can deliver drugs, potions, or chemicals.
+
+      Over the course of a long rest, you can fill the injector with a dose of the substance of your choice, which is used in the process. You can use your reaction at any time to inject yourself with the dose. For example, if you're shot, you can use your reaction to inject a *potion of healing*.
+
+  - name: Replacement
+    slot: Any
+    price: 5
+    installer: Medicine
+    book: VSS
+    tags: [Utility]
+    effect: A monster's limb or organ replaces a lost one; uses that part's slot.
+
+  - name: Sense-Log
+    slot: Internal
+    price: 3
+    installer: Tinker's tools
+    book: HB
+    tags: [Utility]
+    effect: Record everything you sense, plus your vital signs. Requires a datajack.
+    needs: Datajack
+    text: |
+      Cybernetic sensors are connected directly into your senses for recording purposes. This graft lets you record visual, auditory, olfactory, tactile, and taste data. The data can be offloaded to machines through your datajack port or wirelessly. The sense-log also collects your vital statistics.
+
+  - name: Smartgun System
+    slot: Internal
+    price: 10
+    installer: Tinker's tools
+    book: HB
+    tags: [Offense]
+    effect: Strength or Intelligence for attacks with smartguns. Requires a datajack.
+    needs: Datajack
+    text: |
+      Designed for those without the delicate knack for aiming who still want to rain lead. Sensors in your eyes and electrodes in your brain are linked directly to your smartgun to assist with aiming, letting you focus on compensating for recoil, muzzle rise, and target movement.
+
+      This graft lets you use firearms with the smartgun property. When you attack with a smartgun, you can use your Strength or Intelligence modifier, instead of Dexterity, for the attack rolls.
+
+  - name: Smuggling Compartment
+    slot: Internal
+    price: 8
+    installer: Tinker's tools
+    book: HB
+    tags: [Stealth]
+    effect: Hide up to 10 lb. of items inside your body, past X-rays and metal detectors.
+    text: |
+      Drug dealers, couriers, smugglers, and snack enthusiasts rejoice! This graft hollows out portions of your body that won't be missed, creating a velvety storage pocket.
+
+      You can conceal up to 10 pounds of items inside the smuggling compartment. Standard X-rays and metal detectors don't detect items inside it. You can't conceal objects longer than 3 feet or longer than half your height. It takes an action to retrieve an item from the compartment.
+
+  - name: Synth Hair
+    slot: Head
+    price: 2
+    installer: Tinker's tools
+    book: HB
+    tags: [Utility]
+    effect: Restyle your hair as a bonus action, and use it to handle objects as an action.
+    text: |
+      Your hair, or lack of hair, is replaced with synthetic fibers that you have some control over. As a bonus action, you can change the look, color, length, and style of your hair.
+
+      You can make it look and feel like natural hair, metal wire, string, or anything in between. It can be any color, it can have a metallic sheen, and it can even glow with LEDs. It can grow as long as 10 feet or retract into your head, leaving you bald. You can also have your hair braid, spike, coil, layer, fold, and otherwise shape itself into any hairstyle you can imagine.
+
+      As an action, you can use your hair to manipulate an object, open an unlocked door or container, stow or retrieve an item from an open container, or do a similar task. Your reach for this action equals your hair's current length.
+
+      Your hair can't attack, activate magic items, or carry more than 5 pounds. If your hair is cut, damaged, or destroyed, it's repaired when you finish a long rest.
+
+  - name: Voice Box
+    slot: Head
+    price: 8
+    installer: Medicine
+    book: VSS
+    tags: [Social, Stealth]
+    effect: Mimic any sound you've heard, voices included (Insight vs. your Deception).
+
+  - name: Voice Modulator
+    slot: Head
+    price: 2
+    installer: Tinker's tools
+    book: HB
+    tags: [Social]
+    effect: Triple your volume, mimic voices and sounds, and talk without speaking aloud.
+    text: |
+      Now you can auto-tune away your tone-deaf wailing! This graft replaces your voice box with a complicated set of audio devices. It comes with a small subvocal microphone that allows wireless communication without speaking out loud, and it can record and play back sounds it hears.
+
+      You can speak up to three times as loud as normal, and you can shift your pitch to make perfect bird calls, mellifluous singing, and uncanny vocal impressions.

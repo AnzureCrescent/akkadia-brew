@@ -1,0 +1,414 @@
+# Tier II grafts: every graft on sale at this tier, as in the brew's Grafts at a Glance table,
+# A to Z. The server's own grafts (book: HB) carry their full text; together with the same graft at
+# other tiers they make one page at /dnd/grafts/<name>/, with a tab for each tier.
+#
+#   name:        as in the brew
+#   slot:        where it goes in your body, as in the table (a slot holds any number of grafts)
+#   price:       in PdA (Soul Stones); price_note adds another price, like "or 100 gp"
+#   installer:   the proficiency the person installing it needs: Medicine, Tinker's tools, Arcana or
+#                Calligrapher's supplies (the brew's "Cybernetic" and "Tinkerer" are tinker's tools)
+#   self:        true if you can install it yourself
+#   book:        HB (the server's own), ERLW, TCE, VSS or XGE
+#   tags:        Offense, Defense, Mobility, Stealth, Social or Utility (one to three), for the finder
+#   effect:      the table's one line on what it does. Ending it with "Stackable." means it can be
+#                installed more than once
+# The server's own grafts also have:
+#   type:        the slot as the graft's own line words it, if it differs from slot: "torso, arms or legs"
+#   needs:       another graft it requires, by name (Datajack)
+#   attunement:  optional, if you can choose to attune to it
+#   text:        the rules, word for word. Paragraphs, "- " and "1. " lists, *italics*, **bold**,
+#                ***bold italics***, [links](/dnd/...) and <br> work.
+
+tier: 2
+grafts:
+  - name: Absorbing Tattoo
+    slot: Skin
+    price: 20
+    installer: Calligrapher's supplies
+    book: TCE
+    tags: [Defense]
+    effect: Resistance to one damage type; once a day, absorb a hit of it as healing.
+
+  - name: Barrier Tattoo (Medium)
+    slot: Skin
+    price: 15
+    installer: Calligrapher's supplies
+    book: TCE
+    tags: [Defense]
+    effect: While you wear no armor, your AC is 15 + your Dexterity modifier (max. 2).
+
+  - name: Bone Lacing
+    slot: Internal
+    price: 25
+    installer: Tinker's tools
+    book: HB
+    tags: [Defense]
+    effect: "+2 to Constitution checks and saves, more hit points; turn a crit into a hit."
+    text: |
+      Your bones are carefully coated with a thin layer of protective steel. Besides reinforcing your pathetic, shatterable organic bones, this graft also sets off metal detectors and increases your body weight by 20 percent. At Tier IV, the steel is replaced with nonmetal ceramic composites, and your musculoskeletal weak points, such as the gaps between your ribs, are lined with a protective mesh.
+
+      You have a +2 bonus to Constitution checks and Constitution saving throws. Your hit point maximum increases by an amount equal to your level, and it increases by 1 again whenever you gain a level. If an effect moves you against your will along the ground, you can reduce the distance you're moved by up to 10 feet.
+
+      When you suffer a critical hit, you can use your reaction to turn it into a normal hit. You can't use this ability again until you finish a short or long rest.
+
+  - name: Chameleon Skin
+    slot: Skin
+    price: 30
+    installer: Tinker's tools
+    book: HB
+    tags: [Stealth]
+    effect: Turn invisible as an action for up to 500 feet of movement.
+    text: |
+      This graft lets your skin release clouds of nanoparticles that bend light away from you, making you seem invisible to the casual observer. At higher tiers, the nanoparticles can follow and mask you in fast-paced combat.
+
+      As an action, you can turn invisible. Anything you're wearing or carrying is invisible with you. The invisibility ends if you attack or cast a spell. While you're invisible, the distance you move is deducted from the graft's maximum of 500 feet. After you've moved 500 feet, the graft stops working.
+
+      For every uninterrupted 2 hours the graft goes unused, it regains 100 feet of movement. While the graft is active, if you take damage or stand in an area of strong wind, it stops working until the end of your next turn.
+
+  - name: Chloroplast Skin
+    slot: Skin
+    price: 25
+    installer: Tinker's tools
+    book: HB
+    tags: [Defense]
+    effect: Feed on sunlight, regain 5 hit points every 10 minutes, resist radiant.
+    text: |
+      This bioware alters the genetics of your skin to contain chloroplasts, giving it limited photosynthesis. As a result, your body's cells regenerate themselves, and a little time spent outside in the sun can replace all your food. It may turn your skin a little green.
+
+      Instead of eating, you can spend 1 hour in sunlight to gain enough nourishment to sustain you for one day. You count as a plant for the purposes of spells, and you have resistance to radiant damage. You regain 5 hit points every 10 minutes, provided you have at least 1 hit point. You have advantage on Dexterity (Stealth) checks in forests, swamps, grasslands, and other green terrain.
+
+      While you're in direct sunlight, you also have advantage on Constitution saving throws and resistance to necrotic damage.
+
+  - name: Cyberclaws
+    slot: Hands
+    price: 28
+    installer: Tinker's tools
+    book: HB
+    tags: [Offense, Mobility]
+    effect: "+1 magic, silvered claws; a 20-foot climbing speed with both out."
+    text: |
+      Razor blades are implanted into your hands, extending from under your fingernails, along the edge of your hand, or between your knuckles. They allow for climbing and cutting with equal ease. The claws are made of magically reinforced steel and count as magic weapons, with a +1 bonus to attack and damage rolls made with them.
+
+      Unless you have the claws drawn, they're concealed. You can draw or stow one or both sets of claws at any time on your turn (no action required). You have proficiency with your claws, which deal 1d8 slashing damage and have the finesse, light, and silvered properties. When you roll a 20 on the d20 for an attack roll with the claws, you can make one additional melee weapon attack against the target.
+
+      While you have both claws drawn and both hands are otherwise empty, you can use them for two-weapon fighting, and you have a climbing speed of 20 feet. If you fall and at any point during the fall you're within 5 feet of a solid wall, you can use your reaction to stop falling and catch onto the wall's surface.
+
+  - name: Dermal Barrier
+    slot: Shoulders
+    price: 35
+    installer: Tinker's tools
+    book: HB
+    tags: [Defense]
+    effect: Deployable panels give you and adjacent allies three-quarters cover.
+    text: |
+      Plasteel panels are installed in your arms and shoulders that can extend and shift automatically to block attacks. Depending on how they're installed, the panels can shift to avoid disturbing your aim, be translucent, or have built-in cameras and LEDs that show you the area behind them. You can also direct the deployed barriers to protect nearby allies.
+
+      You can deploy or retract your barrier as a bonus action. While it's deployed, your speed is reduced by 10 feet, and at the end of each of your turns, you decide which way a 150-degree cone faces and whether the cone is active. You have three-quarters cover against attacks and effects from creatures and vehicles in the cone. Creatures of your choice within 5 feet of you also benefit from this cover.
+
+  - name: Doppel-Blooded
+    slot: Internal
+    price: 15
+    installer: Medicine
+    book: VSS
+    tags: [Stealth]
+    effect: Change your appearance for up to 1 hour, once per long rest.
+
+  - name: Draconis Fundamentum
+    slot: Internal
+    price: 20
+    installer: Medicine
+    book: VSS
+    tags: [Offense]
+    effect: 15-foot cone breath of the donor's damage type, 1d6 per proficiency bonus.
+
+  - name: Elastic Joints
+    slot: Internal
+    price: 40
+    installer: Tinker's tools
+    book: HB
+    tags: [Defense, Mobility]
+    effect: Slip grapples, squeeze through tiny gaps; turn a failed Dex save into a success.
+    text: |
+      Cartilage and connective tissue are old news. This graft replaces them with extremely flexible synthetic materials that can be crushed, cramped, and contorted without lasting injury. It may nauseate those who see it in action.
+
+      If you're grappled or restrained, you can spend half your movement to escape automatically. When an effect would knock you prone, you can use your reaction to not be knocked prone. You can move through spaces half as wide as you normally could without squeezing, and through spaces as narrow as your head.
+
+      In addition, when you fail a Dexterity saving throw, you can use your reaction to succeed instead. You can't use this ability again until you finish a short or long rest.
+
+  - name: Eldritch Claw Tattoo
+    slot: Skin
+    price: 35
+    installer: Calligrapher's supplies
+    book: TCE
+    tags: [Offense]
+    effect: "+1 magic unarmed strikes; once a day, 15-foot reach and +1d6 force for 1 minute."
+
+  - name: Elemental Emitter
+    slot: Internal, arms, hands
+    price: 40
+    installer: Tinker's tools
+    book: HB
+    tags: [Offense]
+    effect: "Acid, cold, fire, lightning, or thunder burst: DC 16, 6 charges. Stackable."
+    text: |
+      A small arcane battery is installed into your body, with synthetic ley lines that trace their way down your arms to your hands. The battery charges by soaking in ambient magic, and you can discharge it to cause elemental havoc. At higher tiers, the graft stores more and more magic, and the emitters can unleash catastrophic forces.
+
+      When this graft is installed, choose one of the following damage types. It sets the saving throw against your bursts and what happens to a target that fails it.
+
+      ***Acid.*** Dexterity. A target that fails grants advantage to the first attack roll made against it before the end of your next turn.
+
+      ***Cold.*** Constitution. A target that fails has its speed halved until the end of your next turn.
+
+      ***Fire.*** Dexterity. A target that fails starts burning for 1 minute, taking 1d6 fire damage at the start of each of its turns.
+
+      ***Lightning.*** Dexterity. A target that fails can't take reactions until the start of its next turn.
+
+      ***Thunder.*** Constitution. Vehicles and creatures made of inorganic material have disadvantage on the saving throw.
+
+      As an action, you can use a free hand to launch a burst as a cone, as a 5-foot-wide line, or as a sphere centered on a point you can see within 120 feet of you. Each target in the area must make a saving throw against the graft's DC, taking a number of d6s of damage equal to your proficiency bonus on a failed save, or half as much damage on a successful one.
+
+      The graft's tier sets its saving throw DC, its charges, how many charges it regains daily at dawn, and the largest burst you can create, since each larger burst costs more charges. For example, with a Tier II elemental emitter, you can expend 1 charge to create a 30-foot line, or 2 charges to create a 60-foot line.
+
+      **Saving Throw DC:** 16<br>
+      **Charges:** 6, regaining 1d4 + 2 at dawn<br>
+      **Burst Size (max. 2 charges):** cone 15 feet, line 30 feet, or sphere 10-foot radius per charge
+
+      You can buy this graft more than once, choosing a different damage type each time.
+
+  - name: EMP Projector
+    slot: Internal
+    price: 28
+    installer: Tinker's tools
+    book: HB
+    tags: [Utility]
+    effect: Shut down nearby machines and signals, or stun a construct or vehicle.
+    text: |
+      This graft has 10 charges. As an action, you can expend 1 or more charges to make machines within 30 feet of you stop working and to suppress wireless and radio connections within 100 feet of you. The effect lasts for a number of minutes equal to the charges you expended.
+
+      Alternatively, as a bonus action, you can expend 2 charges to try to disrupt a construct or vehicle you can see within 100 feet of you. A construct with the Electronics feature must succeed on a DC 15 Constitution saving throw or be stunned until the end of your next turn. On a successful save, this stunning effect ends. A vehicle must succeed on a DC 15 Constitution saving throw or its speed is reduced to 0 and it can't take actions or reactions until the end of your next turn.
+
+      You regain 1d8 + 2 charges over the course of a long rest. When you use this graft, it shuts down every other cybernetic graft in your body.
+
+  - name: Energetic Suture
+    slot: External
+    price: 16
+    installer: Medicine
+    book: VSS
+    tags: [Defense]
+    effect: Resistance to one damage type the donor resisted (acid, cold, fire, etc.).
+
+  - name: Fiend's Hide
+    slot: External
+    price: 18
+    installer: Medicine
+    book: VSS
+    tags: [Defense]
+    effect: Your AC equals 15 + your Dexterity modifier (max. 2).
+
+  - name: Heart of Steel
+    slot: Internal
+    price: 18
+    installer: Medicine
+    book: VSS
+    tags: [Defense]
+    effect: Ignore 1 level of exhaustion; 4 hours of rest count as 8.
+
+  - name: Hologram Projector
+    slot: Internal
+    price: 35
+    installer: Tinker's tools
+    book: HB
+    tags: [Stealth]
+    effect: "Nonmagical illusions: blur, disguise self, major image, and more (10 charges)."
+    text: |
+      Numerous hologram projectors and directional speakers are installed into your body. When you activate them, you can project images around yourself or the nearby environment.
+
+      The projectors create holograms that mimic illusion spells. While the effects are similar to magic and may require your concentration, they aren't magical, and spells such as *counterspell* and *dispel magic* don't affect them. If you lose sight of a hologram you created, it ends. Your spell save DC for these holograms is 15.
+
+      This graft has 10 charges. As an action, you can expend some of its charges to mimic one of the following spells: *blur* (2 charges), *disguise self* (1 charge), *major image* (3 charges; sounds and images only), *mirror image* (2 charges), or *silent image* (1 charge).
+
+      If you have an arm, leg, eye, or ear removed, you can use it to mimic the *programmed illusion* spell by setting it down within 120 feet of the target. As long as the limb isn't moved out of range or out of the target's sight, the hologram acts as the spell, except that it lasts for 48 hours.
+
+      The graft regains 1d8 + 2 charges when you finish a long rest. If you expend the last charge, roll a d20. On a 1, your holograms malfunction, and your appearance changes to a form of the DM's choice until you finish a long rest.
+
+  - name: Hydraulic Jack
+    slot: Legs
+    price: 35
+    installer: Tinker's tools
+    book: HB
+    tags: [Mobility, Offense]
+    effect: Tier I, plus 1d8 kicks and a falling stomp of up to 20d6.
+    text: |
+      Your leg muscles and tendons are replaced with hydraulic machinery that adjusts to swift movements and sudden falls. At Tier II, your hydraulic legs are weaponized pistons that can transmit tremendous kinetic energy. At Tier III, self-adjusting spikes and grips let you move across any surface at any angle.
+
+      Your speed increases by 15 feet, and your jump distance is tripled. Your long and high jumps are always made as if you had a running start, even if you didn't move before jumping. When you fall, you can use your reaction to take no damage from the fall.
+
+      In addition, your legs are natural weapons with the finesse property, which you can use to make unarmed strikes. On a hit, they deal bludgeoning damage equal to 1d8 + your Strength or Dexterity modifier (your choice).
+
+      When you use your reaction to take no damage from a fall, you can make a special unarmed strike against a target within your reach. On a hit, it deals its normal damage plus 1d6 for every 10 feet you fell, to a maximum of 20d6. You can't use this ability again until you finish a short or long rest.
+
+  - name: Indiscernible Anatomy
+    slot: Internal
+    price: 20
+    installer: Medicine
+    book: VSS
+    tags: [Defense]
+    effect: Any critical hit against you becomes a normal hit.
+
+  - name: Internal Battery
+    slot: Internal, legs
+    price: 30
+    installer: Tinker's tools
+    book: HB
+    tags: [Offense, Mobility]
+    effect: "10 charges: Dash as a bonus action, or 1d6 lightning per charge on a hit."
+    text: |
+      A battery installed in your body can power your legs or shock your foes. At Tier III, it automatically detects erratic heartbeats and delivers a defibrillating shock.
+
+      This graft has 10 charges. You can expend 2 charges to take the Dash action as a bonus action. When you hit a target with a melee attack, you can expend up to 3 charges to deal an extra 1d6 lightning damage per charge. If you take at least 4 lightning damage in a turn, you regain 1 charge.
+
+      Alternatively, you can use an action to touch a power source, such as a wall outlet or a battery, taking 1d6 lightning damage to gain 1 charge. You regain 1d8 + 2 charges over the course of a long rest.
+
+  - name: Jet Boosters
+    slot: Torso, limbs
+    price: 55
+    installer: Tinker's tools
+    book: HB
+    tags: [Mobility]
+    effect: Fly at your walking speed for up to 4 hours.
+    type: torso, arms or legs
+    text: |
+      Small jets are installed in your torso and limbs, letting you fly. Their battery is limited, but your body heat and blood circulation recharge it naturally.
+
+      You have a flying speed equal to your walking speed. You can fly for up to 4 hours, all at once or in several shorter flights, each one using a minimum of 1 minute from the duration. If you're flying when the duration runs out, or if you're knocked prone, you fall. You regain 2 hours of flight for every 24 hours you don't fly.
+
+      As a bonus action, you can expend 1 hour of your flight time to double your flying speed for 1 minute.
+
+  - name: Living Gloves
+    slot: Hands
+    price: 20
+    installer: Medicine
+    book: ERLW
+    tags: [Utility]
+    effect: Double proficiency bonus with Sleight of Hand or one tool; can't be removed.
+
+  - name: Mimic Metabolics
+    slot: Internal
+    price: 35
+    installer: Tinker's tools
+    book: HB
+    tags: [Stealth]
+    effect: Turn into an object your size or smaller; slip restraints as a bonus action.
+    text: |
+      This bioware is an experimental gene treatment that injects you with DNA from a species of creature that mimics the forms of objects for camouflage.
+
+      As an action, you can take on a mimic form, transforming into the shape of an object of your size or smaller. The object must be at least 6 inches wide or long and can weigh no more than your current weight. While in mimic form, you can't speak or take any actions other than reverting to your normal form as an action, but your senses are unchanged. Your gear melds into your new form, and you can't use, wield, or otherwise benefit from any of your equipment. Your form doesn't work like the object you mimic, and if you're touched, you feel organic and fleshy.
+
+      In this form, you have AC 10, 5 hit points, and a speed of 10 feet. The transformation lasts until you use an action to revert to your normal form, or until you drop to 0 hit points or die. When you revert, you return to the hit points you had before you transformed. If you revert because you dropped to 0 hit points, any excess damage carries over to your normal form, and as long as it doesn't reduce your normal form to 0 hit points, you aren't knocked unconscious. For every 10 minutes you spend in this form, roll a d20. On a 1, you're trapped in mimic form for 8 hours or until your form is destroyed.
+
+      You have advantage on ability checks to grapple creatures. As a bonus action, you can automatically escape restraints, such as the *entangle* spell, or a creature that has you grappled.
+
+      In addition, if a creature touches you while you're in mimic form, you can use your reaction to return to your normal form and try to grapple the creature.
+
+  - name: Overdrive Engine
+    slot: Internal
+    price: 45
+    installer: Tinker's tools
+    book: HB
+    tags: [Offense]
+    effect: One extra action once per rest, then take 3d8 fire damage.
+    text: |
+      A miniature jet turbine installed inside your body lets you move with extreme speed. Early prototypes had the unfortunate side effect of burning their users from the inside out. At Tier III, researchers have solved the overheating issue.
+
+      On your turn, you can take one additional action, and you take 3d8 fire damage at the end of that turn. This damage can't be reduced, except by expending up to 3 Hit Dice, removing 1d8 from the roll for each Hit Die spent. You can't use this graft on the same turn you use Action Surge. Once you use this graft, you can't do so again until you finish a short or long rest.
+
+  - name: Regenerating Marrow
+    slot: Internal
+    price: 22
+    installer: Medicine
+    book: VSS
+    tags: [Defense]
+    effect: Regain 1d10 + Con modifier hit points as a bonus action, once per rest.
+
+  - name: Ring of Fungal Symbiosis
+    slot: Arm
+    price: 25
+    installer: Arcana
+    self: true
+    book: HB
+    tags: [Utility]
+    effect: "Grows two of four mushrooms each long rest: fire, healing, bane, darkvision."
+    attunement: optional
+    text: |
+      Parasite or symbiote, the exact classification of this loop of living fungus is up for debate. When worn for an extended period, the ring co-opts its host, producing an assortment of fruiting fungal bodies each day. Whether those are of benefit depends entirely on how they're used.
+
+      Whenever you finish a long rest during which you wore this ring, you find a selection of toadstools has grown on the limb that bears it. Roll a d4 twice and consult the list below to determine which two mushrooms have grown.
+
+      1. ***Boomshroom.*** As an action, a creature can throw this volatile mushroom at a point it can see within 60 feet of it, where it explodes in a 10-foot-radius sphere of flame. Each creature in the area must make a DC 13 Dexterity saving throw, taking 4d6 fire damage on a failed save, or half as much damage on a successful one. The fire ignites flammable objects in the area that aren't being worn or carried.
+      2. ***Bloomshroom.*** As an action, a creature can eat this mushroom, regaining 2d4 + 2 hit points and gaining advantage on Constitution saving throws for 1 minute.
+      3. ***Doomshroom.*** As an action, a creature can throw this dusky mushroom at a point it can see within 60 feet of it, where it explodes in a 10-foot-radius sphere of purple spores. Each creature in the area must succeed on a DC 13 Constitution saving throw or be affected by the *bane* spell for 1 minute. An affected creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+      4. ***Gloomshroom.*** As an action, a creature can eat this mushroom. For the next hour, it has darkvision out to a range of 60 feet. If it already has darkvision, the range increases by 30 feet.
+
+      The mushrooms stay on your arm until you finish a long rest, but they lose all their magic 10 minutes after they're plucked. You can pluck a mushroom as part of the action to use it.
+
+      ***Optional Attunement.*** You can choose to attune to this ring. While attuned, you roll the d4 four times instead of twice to determine which mushrooms grow.
+
+  - name: Subdermal Plating
+    slot: Internal
+    price: 45
+    installer: Tinker's tools
+    book: HB
+    tags: [Defense]
+    effect: Tier I, plus resistance to a damage type for 1 minute as a reaction.
+    text: |
+      Armored plates sculpted to fit your body are fused with your skin. They can be customized for appearance and style when they're installed, making them hard to detect or obvious at a glance. At Tier II, the plating becomes reactive, and you can harden it against certain attacks.
+
+      You gain a +1 bonus to AC and a +1 bonus to Strength, Dexterity, and Constitution saving throws.
+
+      In addition, when you take damage of any type other than psychic, you can use your reaction to gain resistance to that damage type for 1 minute. You can't use this ability again until you finish a short or long rest.
+
+  - name: Tailored Pheromones
+    slot: Internal
+    price: 28
+    installer: Tinker's tools
+    book: HB
+    tags: [Social]
+    effect: Charm a non-hostile humanoid within 5 feet (DC 15 Wisdom).
+    text: |
+      Your body chemistry is designed to enchant others with pheromones released from your skin. In emergencies, you can exude a cloud of pheromones that leaves those around you in a daze.
+
+      As an action, you can target one non-hostile humanoid of your choice within 5 feet of you with your pheromones, forcing it to make a DC 15 Wisdom saving throw. It must breathe air to be affected. On a failed save, it's charmed by you for 1 hour or until you or your companions do anything harmful to it. The charmed creature regards you as a friendly acquaintance.
+
+      If a creature succeeds on its saving throw or the effect ends for it, the creature is immune to your pheromones for the next 24 hours. If it succeeds by 5 or more, it knows you tried to charm it.
+
+      You can use this ability a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+  - name: Tentacles
+    slot: Arms
+    price: 20
+    installer: Medicine
+    book: VSS
+    tags: [Offense]
+    effect: 1d6 tentacle strikes with a 10-foot reach (Str or Dex); grapple on a hit.
+
+  - name: Webspinner Apparatus
+    slot: Internal
+    price: 25
+    installer: Medicine
+    book: VSS
+    tags: [Offense]
+    effect: Cast web without a spell slot or components, once per rest.
+
+  - name: Wired Reflexes
+    slot: Internal
+    price: 40
+    installer: Tinker's tools
+    book: HB
+    tags: [Defense]
+    effect: "+2 to Dexterity checks and saves, advantage on initiative, an extra reaction."
+    text: |
+      Your nervous system is rewired, replacing slower organic processes with lightning-fast optical fibers and leaving almost no lag between brain and muscle. You can react and move in ways that seem superhuman. At Tier IV, you can preprogram your body with muscle memory, so it responds to a situation without active thought.
+
+      You have a +2 bonus to Dexterity checks and Dexterity saving throws. You have advantage on initiative rolls, and opportunity attacks against you have disadvantage.
+
+      You can take one additional reaction, and when you do, you gain a +2 bonus to AC until the end of your next turn. You can't use this ability again until you finish a short or long rest.

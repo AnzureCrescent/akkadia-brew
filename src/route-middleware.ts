@@ -25,7 +25,7 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  * 3. Adds the weapon tables, bombs, properties, combat options, feats, armor tables, armor
  *    properties, mundane items and conditions to "On this page".
  * 4. On a spell card, marks its level page in the sidebar. On an echo's page, marks its tier page.
- *    On an armor piece's page, marks Armor tables.
+ *    On an armor piece's page, marks Armor tables. On a graft's page, marks the Grafts overview.
  * The Previous/Next links at the bottom of pages are turned off in astro.config.mjs (pagination: false).
  */
 export const onRequest = defineRouteMiddleware(async (context) => {
@@ -99,6 +99,13 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		if (here.startsWith(armorRoot) && here.slice(armorRoot.length).split('/').filter(Boolean).length === 2) {
 			const tables = normalizePath(withBase('dnd/armor/tables/'));
 			for (const l of links(route.sidebar)) if (normalizePath(l.href) === tables) l.isCurrent = true;
+		}
+
+		// On a graft's page (/dnd/grafts/<graft>/), mark the Grafts overview so the Grafts group opens there.
+		const graftsRoot = normalizePath(withBase('dnd/grafts/'));
+		const sidebarLinks = links(route.sidebar);
+		if (here.startsWith(graftsRoot) && !sidebarLinks.some((l) => normalizePath(l.href) === here)) {
+			for (const l of sidebarLinks) if (normalizePath(l.href) === graftsRoot) l.isCurrent = true;
 		}
 
 		// "On this page" for pages whose headings come from data rather than Markdown.

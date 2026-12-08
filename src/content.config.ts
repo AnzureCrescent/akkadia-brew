@@ -433,6 +433,48 @@ export const collections = {
 	}),
 
 	/**
+	 * src/content/dnd/grafts/tier-<n>.yaml: every graft on sale at one tier (see the header of each
+	 * file). The server's own grafts get a page at /dnd/grafts/<name>/, one page for all its tiers.
+	 */
+	dndGrafts: defineCollection({
+		loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/dnd/grafts' }),
+		schema: z.strictObject({
+			tier: z.number().int().min(0).max(4),
+			grafts: z
+				.array(
+					z.strictObject({
+						name: text,
+						/** Where it goes in your body, as in the brew's table: Internal, Head, Torso, limbs... */
+						slot: text,
+						/** In PdA (Soul Stones). */
+						price: z.number().int().min(0),
+						/** Another way to pay, shown after the price: "or 100 gp". */
+						price_note: text.optional(),
+						/** The proficiency the person installing it needs. */
+						installer: z.enum(['Medicine', "Tinker's tools", 'Arcana', "Calligrapher's supplies"]),
+						/** true if you can install it yourself. */
+						self: z.boolean().optional(),
+						/** HB for the server's own; the others are described in their books. */
+						book: z.enum(['HB', 'ERLW', 'TCE', 'VSS', 'XGE']),
+						/** For the finder's chips: one to three. */
+						tags: z.array(z.enum(['Offense', 'Defense', 'Mobility', 'Stealth', 'Social', 'Utility'])).min(1).max(3),
+						/** The table's one line on what it does. "Stackable." at the end: it can be installed more than once. */
+						effect: text,
+						/** The server's own only: the slot as the graft's own line words it, if different. */
+						type: text.optional(),
+						/** The server's own only: a graft it requires, by name. */
+						needs: text.optional(),
+						/** The server's own only: you can choose to attune to it. */
+						attunement: z.literal('optional').optional(),
+						/** The server's own only: the rules, word for word. */
+						text: text.optional(),
+					}),
+				)
+				.min(1),
+		}),
+	}),
+
+	/**
 	 * src/content/dnd/conditions/<name>.md: one condition each, shown on /dnd/conditions/ and in the
 	 * popup that opens when a condition's name is tapped anywhere on the site.
 	 *   group: Server (the server's own) or Core (the core rules, from the SRD 5.1)

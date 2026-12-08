@@ -1,0 +1,221 @@
+---
+/**
+ * The body of a graft's page (src/pages/dnd/grafts/[graft].astro): a tab for each tier it's sold at,
+ * each with its stat boxes, tags and text, where what's new since the tier below is marked (the
+ * reader can turn the marks off). Then "Getting it installed", built from the Grafting rules.
+ */
+import { graftHtml, priceText, type GraftFamily, getGrafts } from '../../lib/dnd/grafts';
+
+interface Props {
+	family: GraftFamily;
+}
+const { family } = Astro.props;
+const { rulesHref, exhaustHref, acpHref, downtimeHref, families } = await getGrafts();
+const multi = family.rows.length > 1;
+const first = family.rows[0];
+const datajack = families.find((f) => f.slug === 'datajack');
+
+const panels = family.rows.map((row) => {
+	const { html, changed } = graftHtml(row.text!, row.below?.text);
+	const slot = row.type ? row.type[0].toUpperCase() + row.type.slice(1) : row.slot;
+	return {
+		row,
+		html,
+		changed,
+		dropped: html.includes('<del>'),
+		stats: [
+			['Tier', row.label],
+			['Slot', slot],
+			['Price', priceText(row)],
+			['Installer', row.installer + (row.self ? ' (self)' : '')],
+		] as [string, string][],
+		step: row.below ? row.price - row.below.price : 0,
+	};
+});
+
+const who: Record<string, string> = {
+	Medicine: 'someone proficient in Medicine',
+	'Tinker’s tools': 'someone proficient with tinker’s tools',
+	Arcana: 'someone proficient in Arcana',
+	'Calligrapher’s supplies': 'someone proficient with calligrapher’s supplies',
+};
+---
+
+<div class="ab-graft" data-graft>
+	{
+		multi && (
+			<div class="ab-graft__bar">
+				<div class="ab-graft__tabs" role="tablist" aria-label="Tier">
+					{family.rows.map((row, i) => (
+						<button
+							type="button"
+							role="tab"
+							class="ab-graft__tab"
+							id={`tab-${row.anchor}`}
+							aria-controls={`panel-${row.anchor}`}
+							aria-selected={i === 0 ? 'true' : 'false'}
+							tabindex={i === 0 ? 0 : -1}
+							data-tab={row.anchor}
+						>
+							<b>Tier {row.label}</b>
+							<small>{priceText(row)}</small>
+						</button>
+					))}
+				</div>
+				<label class="ab-check ab-graft__marks">
+					<input type="checkbox" data-marks checked /> Mark what’s new at each tier
+				</label>
+			</div>
+		)
+	}
+
+	{
+		panels.map(({ row, html, changed, dropped, stats, step }, i) => (
+			<section
+				class="ab-graft__tier"
+				id={`panel-${row.anchor}`}
+				role={multi ? 'tabpanel' : undefined}
+				aria-labelledby={multi ? `tab-${row.anchor}` : undefined}
+				hidden={multi && i > 0}
+			>
+				<div class="ab-spell__stats">
+					{stats.map(([label, value]) => (
+						<div>
+							<b>{label}</b>
+							<span>{value}</span>
+						</div>
+					))}
+				</div>
+				<p class="ab-graft__tags">
+					{row.needs && (
+						<a class="ab-badge" href={row.needs.href}>
+							Requires a datajack
+						</a>
+					)}
+					{row.attunement && <span class="ab-badge">Optional attunement</span>}
+					{row.self && <span class="ab-badge">You can install it yourself</span>}
+					{row.stackable && <span class="ab-badge">Stackable</span>}
+					{row.tags.map((t) => (
+						<span class="ab-badge ab-badge--quiet">{t}</span>
+					))}
+				</p>
+				{row.below && changed > 0 && (
+					<p class="ab-graft__since">
+						<span class="ab-graft__key" aria-hidden="true" />
+						<span>
+							Gold marks what’s new or changed since Tier {row.below.label}
+							{dropped ? '; struck-out words are what it dropped.' : '.'}
+						</span>
+					</p>
+				)}
+				<div class="ab-graft__text" set:html={html} />
+				{row.below && (
+					<p class="ab-graft__step">
+						<strong>Moving up from Tier {row.below.label}</strong> costs {step} PdA, the difference between the two
+						prices, and counts as replacing a graft (see{' '}
+						<a href={`${rulesHref}#moving-up-a-tier`}>Moving Up a Tier</a>).
+					</p>
+				)}
+			</section>
+		))
+	}
+
+	<div class="ab-note ab-graft__install">
+		<p class="ab-graft__install-title"><strong>Getting it installed</strong></p>
+		<dl>
+			<dt>Who</dt>
+			<dd>
+				{
+					first.self ? (
+						<>You can install it yourself. Otherwise, {who[first.installer]}.</>
+					) : (
+						<>
+							{who[first.installer][0].toUpperCase() + who[first.installer].slice(1)} (see{' '}
+							<a href={`${rulesHref}#tools-and-proficiency`}>Tools and Proficiency</a>).
+						</>
+					)
+				}
+				{
+					first.needs && datajack && (
+						<>
+							{' '}
+							You need a <a href={datajack.href}>datajack</a> first.
+						</>
+					)
+				}
+			</dd>
+			<dt>Where</dt>
+			<dd>A laboratory with a healer’s kit, alchemist’s supplies, and a scalpel.</dd>
+			<dt>Time</dt>
+			<dd>
+				1 hour if it’s your first graft, 30 minutes if not. In downtime, surgery takes up a whole{' '}
+				<a href={downtimeHref}>DT</a>, however short.
+			</dd>
+			<dt>Cost</dt>
+			<dd>
+				Half your current hit points, 1d6 <a href={exhaustHref}>Exhaust</a>, and 8 <a href={acpHref}>ACP</a>. Your first
+				graft also takes all your Hit Dice.
+			</dd>
+			<dt>After</dt>
+			<dd>Its abilities don’t work for 24 hours.</dd>
+		</dl>
+		<p class="ab-graft__install-more">
+			<a href={`${rulesHref}#implanting-a-graft`}>Implanting a Graft</a> has the full rules.
+		</p>
+	</div>
+</div>
+
+<script is:inline>
+	(() => {
+		const root = document.currentScript.previousElementSibling;
+		if (!root || !root.matches('[data-graft]')) return;
+		const tabs = [...root.querySelectorAll('[data-tab]')];
+		const marks = root.querySelector('[data-marks]');
+		const KEY = 'akkadia-graft-marks';
+		function show(id, focus) {
+			const tab = tabs.find((t) => t.dataset.tab === id);
+			if (!tab) return false;
+			for (const t of tabs) {
+				const on = t === tab;
+				t.setAttribute('aria-selected', String(on));
+				t.tabIndex = on ? 0 : -1;
+				const panel = document.getElementById('panel-' + t.dataset.tab);
+				if (panel) panel.hidden = !on;
+			}
+			if (focus) tab.focus();
+			return true;
+		}
+		if (tabs.length) {
+			show(location.hash.slice(1));
+			addEventListener('hashchange', () => show(location.hash.slice(1)));
+			for (const t of tabs) {
+				t.addEventListener('click', () => {
+					show(t.dataset.tab);
+					history.replaceState(null, '', '#' + t.dataset.tab);
+				});
+				t.addEventListener('keydown', (e) => {
+					const i = tabs.indexOf(t);
+					const next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+					if (next === null) return;
+					e.preventDefault();
+					const to = tabs[(next + tabs.length) % tabs.length];
+					show(to.dataset.tab, true);
+					history.replaceState(null, '', '#' + to.dataset.tab);
+				});
+			}
+		}
+		if (marks) {
+			try {
+				if (localStorage.getItem(KEY) === 'off') marks.checked = false;
+			} catch {}
+			const apply = () => root.classList.toggle('ab-graft--plain', !marks.checked);
+			apply();
+			marks.addEventListener('change', () => {
+				apply();
+				try {
+					localStorage.setItem(KEY, marks.checked ? 'on' : 'off');
+				} catch {}
+			});
+		}
+	})();
+</script>

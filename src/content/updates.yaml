@@ -6,6 +6,18 @@
 
 - date: 2026-12-08
   system: dnd
+  title: Grafts
+  link: /dnd/grafts/
+  note: Every graft for sale, the server's own and those from four books, in one finder by tier, slot, price and what it's for. Each of the server's grafts has a page with a tab per tier that marks what's new, and the body planner adds up the price and the surgery.
+
+- date: 2026-12-08
+  system: dnd
+  title: Checkpoints and Downtime
+  link: /dnd/checkpoints-and-downtime/
+  note: How ACP levels you up (with the ACP for each level), what Soul Stones (PdA) buy, how DT works, and how the three trade, now in English under House Rules.
+
+- date: 2026-12-08
+  system: dnd
   title: Conditions
   link: /dnd/conditions/
   note: Every condition in one place, the server's own and the core ones. Tap a condition's name anywhere on the site to read it without leaving the page.

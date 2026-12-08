@@ -1,0 +1,146 @@
+# Tier IV grafts: every graft on sale at this tier, as in the brew's Grafts at a Glance table,
+# A to Z. The server's own grafts (book: HB) carry their full text; together with the same graft at
+# other tiers they make one page at /dnd/grafts/<name>/, with a tab for each tier.
+#
+#   name:        as in the brew
+#   slot:        where it goes in your body, as in the table (a slot holds any number of grafts)
+#   price:       in PdA (Soul Stones); price_note adds another price, like "or 100 gp"
+#   installer:   the proficiency the person installing it needs: Medicine, Tinker's tools, Arcana or
+#                Calligrapher's supplies (the brew's "Cybernetic" and "Tinkerer" are tinker's tools)
+#   self:        true if you can install it yourself
+#   book:        HB (the server's own), ERLW, TCE, VSS or XGE
+#   tags:        Offense, Defense, Mobility, Stealth, Social or Utility (one to three), for the finder
+#   effect:      the table's one line on what it does. Ending it with "Stackable." means it can be
+#                installed more than once
+# The server's own grafts also have:
+#   type:        the slot as the graft's own line words it, if it differs from slot: "torso, arms or legs"
+#   needs:       another graft it requires, by name (Datajack)
+#   attunement:  optional, if you can choose to attune to it
+#   text:        the rules, word for word. Paragraphs, "- " and "1. " lists, *italics*, **bold**,
+#                ***bold italics***, [links](/dnd/...) and <br> work.
+
+tier: 4
+grafts:
+  - name: Bone Lacing
+    slot: Internal
+    price: 55
+    installer: Tinker's tools
+    book: HB
+    tags: [Defense]
+    effect: "+4 to Con checks and saves, no crits; drop to 1 hit point once a day."
+    text: |
+      Your bones are carefully coated with a thin layer of protective steel. Besides reinforcing your pathetic, shatterable organic bones, this graft also sets off metal detectors and increases your body weight by 20 percent. At Tier IV, the steel is replaced with nonmetal ceramic composites, and your musculoskeletal weak points, such as the gaps between your ribs, are lined with a protective mesh.
+
+      You have a +4 bonus to Constitution checks and Constitution saving throws. Your hit point maximum increases by an amount equal to twice your level, and it increases by 2 again whenever you gain a level. If an effect moves you against your will along the ground, you can reduce the distance you're moved by up to 20 feet. Any critical hit against you becomes a normal hit.
+
+      In addition, when you're reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. You can't use this ability again until you finish a long rest.
+
+  - name: Chameleon Skin
+    slot: Skin
+    price: 70
+    installer: Tinker's tools
+    book: HB
+    tags: [Stealth]
+    effect: Invisibility as a bonus action; damage and wind no longer break it.
+    text: |
+      This graft lets your skin release clouds of nanoparticles that bend light away from you, making you seem invisible to the casual observer. At higher tiers, the nanoparticles can follow and mask you in fast-paced combat.
+
+      As an action or a bonus action, you can turn invisible. Anything you're wearing or carrying is invisible with you. While you're invisible, the distance you move is deducted from the graft's maximum of 1,000 feet. After you've moved 1,000 feet, the graft stops working.
+
+      For every uninterrupted 2 hours the graft goes unused, it regains 200 feet of movement.
+
+  - name: Cyberclaws
+    slot: Hands
+    price: 65
+    installer: Tinker's tools
+    book: HB
+    tags: [Offense, Mobility]
+    effect: "+3 magic claws, with 5 charges of 4d6 extra poison damage."
+    text: |
+      Razor blades are implanted into your hands, extending from under your fingernails, along the edge of your hand, or between your knuckles. They allow for climbing and cutting with equal ease. The claws are made of magically reinforced steel and count as magic weapons, with a +3 bonus to attack and damage rolls made with them.
+
+      Unless you have the claws drawn, they're concealed. You can draw or stow one or both sets of claws at any time on your turn (no action required). You have proficiency with your claws, which deal 1d8 slashing damage and have the finesse, light, and silvered properties. When you roll a 20 on the d20 for an attack roll with the claws, you can make one additional melee weapon attack against the target.
+
+      While you have both claws drawn and both hands are otherwise empty, you can use them for two-weapon fighting, and you have a climbing speed of 20 feet. If you fall and at any point during the fall you're within 5 feet of a solid wall, you can use your reaction to stop falling and catch onto the wall's surface.
+
+      The claws have 5 charges. When you hit a creature with them, you can expend 1 charge to deal an extra 4d6 poison damage to it. The claws regain 1d4 + 1 expended charges when you finish a long rest.
+
+  - name: Gamma Organ
+    slot: Internal
+    price: 85
+    installer: Tinker's tools
+    book: HB
+    tags: [Offense]
+    effect: "Mutate for 1 minute: larger, Strength 25, more attacks as you irradiate."
+    text: |
+      A heavily mutated organ is implanted into your torso. It's loaded with highly dangerous radioactive chemicals that can be released into the rest of your body, causing sudden and drastic changes.
+
+      As a bonus action, you can gain 1 level of irradiation and become mutated for 1 minute. You can't become mutated again until you finish a short or long rest. While mutated, you can't cast spells or concentrate on them, and you gain the following benefits:
+
+      - Your size increases by one category. If your armor and equipment don't fit your new size, they're cast off or destroyed (your choice).
+      - You gain temporary hit points equal to twice your level.
+      - Your Strength score becomes 25.
+      - Your speed increases by 15 feet, and your jump distance is tripled.
+      - You ignore the effects of the irradiated condition.
+
+      While mutated, you can use a bonus action to gain 1 level of irradiation. Your unarmed strikes deal damage equal to 2d8 + your Strength modifier. When you take the Attack action on your turn, you can make a number of attacks equal to 1 + your irradiation level. While mutated, you ignore features, such as Extra Attack, that give you more attacks.
+
+      You have advantage on saving throws against effects that would irradiate you.
+
+  - name: Neural Burst
+    slot: Internal, head
+    price: 70
+    installer: Tinker's tools
+    book: HB
+    tags: [Defense, Offense]
+    effect: Negate a hit or a save as a reaction and take an extra turn; 1 exhaustion.
+    text: |
+      Your nervous system is replaced with a synthetic cable array based on fiber optics. For a short time, you can speed up your perception and movement to an astonishing degree. While you feel like you're moving and acting normally, everything else seems to move through molasses. The burden this puts on your body is crippling.
+
+      You can activate this graft as a reaction at any time. If you use it in reaction to an attack against you or a saving throw you make, you negate the trigger's damage and effects. When you use this reaction, you immediately take a turn, even in the middle of another creature's turn. During this turn, you have advantage on attack rolls, other creatures have disadvantage on saving throws against effects you cause, and other creatures can't take reactions. You gain 1 [Exhaust](/dnd/exhaust-and-stress/#exhaust) at the end of this extra turn.
+
+      Once you use this graft, you can't do so again until you finish a short or long rest.
+
+  - name: Ring of Fungal Symbiosis
+    slot: Arm
+    price: 75
+    installer: Arcana
+    self: true
+    book: HB
+    tags: [Utility]
+    effect: Grows two of six mushrooms each long rest (haste and slow added).
+    attunement: optional
+    text: |
+      Parasite or symbiote, the exact classification of this loop of living fungus is up for debate. When worn for an extended period, the ring co-opts its host, producing an assortment of fruiting fungal bodies each day. Whether those are of benefit depends entirely on how they're used.
+
+      Whenever you finish a long rest during which you wore this ring, you find a selection of toadstools has grown on the limb that bears it. Roll a d6 twice and consult the list below to determine which two mushrooms have grown.
+
+      1. ***Boomshroom.*** As an action, a creature can throw this volatile mushroom at a point it can see within 60 feet of it, where it explodes in a 10-foot-radius sphere of flame. Each creature in the area must make a DC 16 Dexterity saving throw, taking 4d6 fire damage on a failed save, or half as much damage on a successful one. The fire ignites flammable objects in the area that aren't being worn or carried.
+      2. ***Bloomshroom.*** As an action, a creature can eat this mushroom, regaining 2d4 + 2 hit points and gaining advantage on Constitution saving throws for 1 minute.
+      3. ***Doomshroom.*** As an action, a creature can throw this dusky mushroom at a point it can see within 60 feet of it, where it explodes in a 10-foot-radius sphere of purple spores. Each creature in the area must succeed on a DC 16 Constitution saving throw or be affected by the *bane* spell for 1 minute. An affected creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+      4. ***Gloomshroom.*** As an action, a creature can eat this mushroom. For the next hour, it has darkvision out to a range of 60 feet. If it already has darkvision, the range increases by 30 feet.
+      5. ***Rheumshroom.*** As an action, a creature can throw this sticky mushroom at a point it can see within 60 feet of it, where it explodes in a 10-foot-radius sphere of arthritis-inducing spores. Each creature in the area must succeed on a DC 16 Constitution saving throw or be affected by the *slow* spell for 1 minute. An affected creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+      6. ***Zoomshroom.*** As an action, a creature can eat this mushroom, gaining the benefits of the *haste* spell for 1 minute. At the start of each of its turns, roll a d6. On a 1, the effect ends, and the wave of lethargy described in the spell sweeps over it.
+
+      The mushrooms stay on your arm until you finish a long rest, but they lose all their magic 10 minutes after they're plucked. You can pluck a mushroom as part of the action to use it.
+
+      ***Optional Attunement.*** You can choose to attune to this ring. While attuned, you gain these benefits:
+
+      - You roll the d6 four times instead of twice to determine which mushrooms grow.
+      - ***Fungal Plating.*** When you finish a long rest while wearing the ring, hard sheets of organic mycoprotein cover your body. You gain the benefits of the *barkskin* spell for the next 24 hours (no concentration required). While this magic lasts, you gain 5 temporary hit points at the start of each of your turns.
+
+  - name: Wired Reflexes
+    slot: Internal
+    price: 120
+    installer: Tinker's tools
+    book: HB
+    tags: [Defense, Offense]
+    effect: "+4 to Dex checks and saves; once a day, an extra action each turn for 1 minute."
+    text: |
+      Your nervous system is rewired, replacing slower organic processes with lightning-fast optical fibers and leaving almost no lag between brain and muscle. You can react and move in ways that seem superhuman. At Tier IV, you can preprogram your body with muscle memory, so it responds to a situation without active thought.
+
+      You have a +4 bonus to Dexterity checks and Dexterity saving throws. You have advantage on initiative rolls, and opportunity attacks against you have disadvantage.
+
+      You can take one additional reaction, and when you do, you gain a +2 bonus to AC until the end of your next turn. You can't use this ability again until you finish a short or long rest.
+
+      In addition, you can activate your preprogrammed muscle memory as a bonus action. For 1 minute, you have advantage on Dexterity checks and Dexterity saving throws, and you can take one additional action on each of your turns. That action can be used only to take the Attack (one weapon attack only), Dash, Disengage, Hide, or Use an Object action. You can't use this ability again until you finish a long rest.

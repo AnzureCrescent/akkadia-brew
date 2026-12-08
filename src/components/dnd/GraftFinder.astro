@@ -1,0 +1,251 @@
+---
+/**
+ * The graft finder on the Grafts overview: every graft for sale, as in the brew's Grafts at a
+ * Glance tables (by tier, then A to Z), narrowed by any word, tier, what it's for, slot, installer,
+ * book and a top price. The server's own grafts link to their pages; the others name their book.
+ * Data: src/content/dnd/grafts/.
+ */
+import { AREAS, BOOKS, GRAFT_TAGS, getGrafts, graftInline } from '../../lib/dnd/grafts';
+
+const { rows, tiers } = await getGrafts();
+const installers = [...new Set(rows.map((r) => r.installer))].sort();
+const books = Object.keys(BOOKS).filter((b) => rows.some((r) => r.book === b));
+const usedAreas = AREAS.filter((a) => rows.some((r) => r.areas.includes(a.key)));
+/** Short book names for the Book select; the table's tags show the full name on hover. */
+const SHORT: Record<string, string> = { HB: 'the server’s own', ERLW: 'Eberron', TCE: 'Tasha’s', VSS: 'Valda’s Spire', XGE: 'Xanathar’s' };
+const searchText = (r: (typeof rows)[number]) =>
+	[r.name, r.slot, r.type, r.effect, r.tags.join(' '), r.installer, r.book, BOOKS[r.book], r.text]
+		.filter(Boolean)
+		.join(' ')
+		.toLowerCase();
+---
+
+<div class="ab-finder ab-gfinder" data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input class="ab-input" type="search" data-q placeholder="Filter grafts, e.g. claws or fly" aria-label="Filter grafts" />
+		<label class="ab-select">
+			<span>Slot</span>
+			<select data-area>
+				<option value="">Any</option>
+				{usedAreas.map((a) => <option value={a.key}>{a.label}</option>)}
+			</select>
+		</label>
+		<label class="ab-select">
+			<span>Installer</span>
+			<select data-installer>
+				<option value="">Anyone</option>
+				{installers.map((i) => <option value={i}>{i}</option>)}
+			</select>
+		</label>
+		<label class="ab-select">
+			<span>Book</span>
+			<select data-book>
+				<option value="">Any</option>
+				{books.map((b) => <option value={b}>{`${b} (${SHORT[b]})`}</option>)}
+			</select>
+		</label>
+		<label class="ab-num ab-gfinder__max">
+			<span>Up to</span>
+			<input type="number" inputmode="numeric" min="0" step="1" placeholder="any" data-max aria-label="Highest price in PdA" />
+			<small>PdA</small>
+		</label>
+		<label class="ab-select">
+			<span>Sort by</span>
+			<select data-sort>
+				<option value="tier">Tier</option>
+				<option value="name">Name</option>
+				<option value="price">Price</option>
+			</select>
+		</label>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<div class="ab-chips" role="group" aria-label="Tier">
+		<button type="button" class="ab-chip" data-tier="" aria-pressed="true">All tiers</button>
+		{
+			tiers.map((t) => (
+				<button type="button" class="ab-chip" data-tier={t.tier} aria-pressed="false">
+					Tier {t.label}
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-chips" role="group" aria-label="What it's for">
+		<button type="button" class="ab-chip" data-tag="" aria-pressed="true">Anything</button>
+		{
+			GRAFT_TAGS.map((t) => (
+				<button type="button" class="ab-chip" data-tag={t} aria-pressed="false">
+					{t}
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-scroll">
+		<table class="ab-table ab-stack ab-gfinder__table">
+			<thead>
+				<tr>
+					<th>Graft</th>
+					<th class="ab-c">Tier</th>
+					<th>Slot</th>
+					<th class="ab-n">Price</th>
+					<th>Installer</th>
+					<th>What it does</th>
+					<th class="ab-c">Book</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					tiers.map((t) => (
+						<>
+							<tr class="ab-gfinder__group" data-group={t.tier}>
+								<th colspan="7" scope="colgroup">
+									Tier {t.label}
+								</th>
+							</tr>
+							{rows
+								.filter((r) => r.tier === t.tier)
+								.map((r) => (
+									<tr
+										data-row
+										data-tier={r.tier}
+										data-name={r.name.toLowerCase()}
+										data-price={r.price}
+										data-areas={r.areas.join(' ')}
+										data-installer={r.installer}
+										data-book={r.book}
+										data-tags={r.tags.join(' ')}
+										data-text={searchText(r)}
+									>
+										<td data-l="Graft">
+											{r.href ? (
+												<a class="ab-weapon-link" href={r.href}>
+													{r.name}
+												</a>
+											) : (
+												<b class="ab-gfinder__book-name">{r.name}</b>
+											)}
+											<small class="ab-gfinder__meta">
+												Tier {r.label} · {r.book === 'HB' ? 'the server’s own' : BOOKS[r.book]}
+											</small>
+										</td>
+										<td data-l="Tier" class="ab-c">
+											{r.label}
+										</td>
+										<td data-l="Slot">{r.slot}</td>
+										<td data-l="Price" class="ab-n">
+											{r.price} PdA
+											{r.priceNote && <small>{r.priceNote}</small>}
+											{r.below && (
+												<small>
+													+{r.price - r.below.price} from {r.below.label}
+												</small>
+											)}
+										</td>
+										<td data-l="Installer">
+											{r.installer}
+											{r.self && <small>(self)</small>}
+										</td>
+										<td data-l="Does">
+											<span set:html={graftInline(r.effect)} />
+											<span class="ab-gfinder__tags">
+												{r.tags.map((tag) => (
+													<span class="ab-badge ab-badge--quiet">{tag}</span>
+												))}
+											</span>
+										</td>
+										<td data-l="Book" class="ab-c">
+											<abbr class="ab-tag" title={BOOKS[r.book]}>
+												{r.book}
+											</abbr>
+										</td>
+									</tr>
+								))}
+						</>
+					))
+				}
+				<tr class="ab-empty" hidden>
+					<td colspan="7">No graft fits all of that. Try fewer filters.</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-gfinder')) {
+		const body = root.querySelector('tbody')!;
+		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tr[data-row]')];
+		const groups = [...root.querySelectorAll<HTMLTableRowElement>('tr[data-group]')];
+		const empty = root.querySelector<HTMLTableRowElement>('.ab-empty')!;
+		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
+		const area = root.querySelector<HTMLSelectElement>('[data-area]')!;
+		const installer = root.querySelector<HTMLSelectElement>('[data-installer]')!;
+		const book = root.querySelector<HTMLSelectElement>('[data-book]')!;
+		const max = root.querySelector<HTMLInputElement>('[data-max]')!;
+		const sort = root.querySelector<HTMLSelectElement>('[data-sort]')!;
+		const count = root.querySelector<HTMLElement>('[data-count]')!;
+		const original = [...body.children];
+		let tier = '';
+		let tag = '';
+
+		function order() {
+			if (sort.value === 'tier') {
+				for (const el of original) body.append(el);
+				return;
+			}
+			const by =
+				sort.value === 'price'
+					? (a: HTMLElement, b: HTMLElement) =>
+							Number(a.dataset.price) - Number(b.dataset.price) || a.dataset.name!.localeCompare(b.dataset.name!)
+					: (a: HTMLElement, b: HTMLElement) =>
+							a.dataset.name!.localeCompare(b.dataset.name!) || Number(a.dataset.tier) - Number(b.dataset.tier);
+			for (const el of [...rows].sort(by)) body.append(el);
+			body.append(empty);
+		}
+
+		function draw() {
+			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+			const top = max.value === '' ? Infinity : Number(max.value);
+			const shownIn = new Set<string>();
+			let shown = 0;
+			for (const row of rows) {
+				const d = row.dataset;
+				const ok =
+					(!tier || d.tier === tier) &&
+					(!tag || d.tags!.split(' ').includes(tag)) &&
+					(!area.value || d.areas!.split(' ').includes(area.value)) &&
+					(!installer.value || d.installer === installer.value) &&
+					(!book.value || d.book === book.value) &&
+					Number(d.price) <= top &&
+					words.every((w) => d.text!.includes(w));
+				row.hidden = !ok;
+				if (ok) {
+					shown++;
+					shownIn.add(d.tier!);
+				}
+			}
+			for (const g of groups) g.hidden = sort.value !== 'tier' || !shownIn.has(g.dataset.group!);
+			empty.hidden = shown > 0;
+			count.textContent = `${shown} of ${rows.length}`;
+		}
+
+		const chips = (attr: string, set: (v: string) => void) => {
+			const buttons = [...root.querySelectorAll<HTMLButtonElement>(`button[${attr}]`)];
+			for (const b of buttons) {
+				b.addEventListener('click', () => {
+					for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
+					set(b.getAttribute(attr) ?? '');
+					draw();
+				});
+			}
+		};
+		chips('data-tier', (v) => (tier = v));
+		chips('data-tag', (v) => (tag = v));
+		for (const el of [q, max]) el.addEventListener('input', draw);
+		for (const el of [area, installer, book]) el.addEventListener('change', draw);
+		sort.addEventListener('change', () => {
+			order();
+			draw();
+		});
+		draw();
+	}
+</script>

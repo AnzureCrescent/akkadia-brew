@@ -12,6 +12,9 @@
    9. Spells
    10. Armor
    11. Mundane items
+   12. Echoes of Battle
+   13. Conditions
+   14. Grafts
    Every page gets data-sys="hub", "dnd", "cyberpunk" or "ffrpg" on <html>.
    D&D pages also get data-mode="light" or "dark" (the sun/moon button in the header).
    ========================================================================== */
@@ -2285,4 +2288,475 @@ a.ab-cond {
 	font-size: 0.85rem;
 	line-height: 1.5;
 	overflow-wrap: anywhere;
+}
+
+/* 14. Grafts ---------------------------------------------------------------- */
+
+/* Finder: a row naming each tier starts its part of the table (hidden when sorted by name or price). */
+.sl-markdown-content .ab-gfinder__group th {
+	padding-block: 0.5rem 0.4rem;
+	background: var(--ab-panel);
+	border-top: 1px solid var(--ab-line);
+	color: var(--ab-acc);
+	font-family: var(--ab-display);
+	font-size: 0.8125rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.sl-markdown-content .ab-gfinder tbody tr.ab-gfinder__group:hover {
+	background: none;
+}
+.ab-gfinder__group[hidden] {
+	display: none;
+}
+.ab-gfinder__book-name {
+	color: var(--ab-ink);
+}
+/* The server's own grafts link to their pages, so their names are in the link colour. */
+.sl-markdown-content .ab-gfinder a.ab-weapon-link {
+	color: var(--ab-link);
+}
+/* Phones: tier and book go on a small line under the name instead of rows of their own. */
+.sl-markdown-content .ab-table td small.ab-gfinder__meta {
+	display: none;
+}
+.sl-markdown-content .ab-gfinder__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	margin-top: 0.3rem;
+}
+.ab-gfinder__tags .ab-badge {
+	font-weight: 500;
+}
+.ab-gfinder abbr.ab-tag {
+	text-decoration: none;
+	cursor: help;
+}
+.ab-gfinder__max input {
+	width: 5.5rem;
+}
+.ab-gfinder__max small {
+	color: var(--ab-muted);
+}
+@media (min-width: 40.01rem) {
+	.sl-markdown-content .ab-gfinder td:first-child {
+		min-width: 10.5rem;
+	}
+	.sl-markdown-content .ab-gfinder td:nth-child(3) {
+		min-width: 6.5rem;
+	}
+	.sl-markdown-content .ab-gfinder td:nth-child(4),
+	.sl-markdown-content .ab-gfinder td:nth-child(5) {
+		white-space: nowrap;
+	}
+	.sl-markdown-content .ab-gfinder td:nth-child(6) {
+		min-width: 16rem;
+	}
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-gfinder tr.ab-gfinder__group {
+		padding: 0;
+		border-top: 0;
+	}
+	.sl-markdown-content .ab-gfinder .ab-gfinder__group th {
+		display: block;
+		padding-inline: 0.75rem;
+	}
+	.sl-markdown-content .ab-gfinder td.ab-n small {
+		display: inline;
+		margin-inline-start: 0.4rem;
+	}
+	.sl-markdown-content .ab-gfinder :is(td[data-l='Tier'], td[data-l='Book']) {
+		display: none;
+	}
+	.sl-markdown-content .ab-table td small.ab-gfinder__meta {
+		display: block;
+		margin-top: 0;
+		font-size: 0.8125rem;
+	}
+}
+
+/* A graft's page: tier tabs, then the chosen tier's boxes, tags and text. */
+.sl-markdown-content .ab-graft__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+	margin-top: 1rem;
+}
+.sl-markdown-content .ab-graft__bar > * {
+	margin: 0;
+}
+.ab-graft__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+.sl-markdown-content :is(.ab-graft__tabs, .ab-graft__tab, .ab-graft__since) > * {
+	margin: 0;
+}
+.ab-graft__tab {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	min-width: 6.5rem;
+	min-height: 2.75rem;
+	padding: 0.4rem 0.9rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 10px;
+	background: var(--ab-panel);
+	color: var(--ab-ink);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+.ab-graft__tab b {
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+	font-size: 1rem;
+	line-height: 1.2;
+}
+.ab-graft__tab small {
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.ab-graft__tab:hover {
+	border-color: var(--ab-acc);
+}
+.ab-graft__tab[aria-selected='true'] {
+	background: var(--ab-acc);
+	border-color: var(--ab-acc);
+	color: var(--ab-on-acc);
+}
+.ab-graft__tab[aria-selected='true'] small {
+	color: inherit;
+	opacity: 0.85;
+}
+.ab-graft__marks {
+	color: var(--ab-muted);
+	font-size: 0.9rem;
+}
+.ab-graft__tier[hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-graft__tier {
+	margin-top: 1rem;
+	scroll-margin-top: calc(var(--sl-nav-height) + 6rem);
+}
+.sl-markdown-content .ab-graft__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin-top: 0.75rem;
+}
+.sl-markdown-content .ab-graft__tags:empty {
+	display: none;
+}
+.sl-markdown-content .ab-graft__tags a.ab-badge {
+	text-decoration: none;
+}
+.sl-markdown-content .ab-graft__text {
+	margin-top: 1.25rem;
+	font-size: 1.0625rem;
+}
+.sl-markdown-content .ab-graft__text ol {
+	padding-inline-start: 1.4rem;
+}
+
+/* What's new since the tier below: a gold bar beside the paragraph, the new words lit in gold,
+   dropped words struck out. "Mark what's new" off (.ab-graft--plain) shows the plain text. */
+.sl-markdown-content .ab-graft__since {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 0.85rem;
+	color: var(--ab-muted);
+	font-size: 0.9rem;
+}
+.ab-graft__key {
+	flex: none;
+	width: 0.25rem;
+	height: 1.1rem;
+	border-radius: 2px;
+	background: var(--ab-gold);
+}
+.ab-graft__text :is(.ab-new, .ab-changed, .ab-gone) {
+	position: relative;
+}
+.ab-graft__text :is(.ab-new, .ab-changed, .ab-gone)::before {
+	content: '';
+	position: absolute;
+	inset-block: 0.15em;
+	inset-inline-start: -0.85rem;
+	width: 0.25rem;
+	border-radius: 2px;
+	background: var(--ab-gold);
+}
+.ab-graft__text li:is(.ab-new, .ab-changed, .ab-gone)::before {
+	inset-inline-start: -2.1rem;
+}
+.ab-graft__text ins {
+	padding-inline: 0.1em;
+	border-radius: 3px;
+	background: color-mix(in srgb, var(--ab-gold) 22%, transparent);
+	color: inherit;
+	text-decoration: none;
+	box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--ab-gold) 70%, transparent);
+}
+.ab-graft__text del {
+	color: var(--ab-muted);
+	text-decoration-thickness: 1.5px;
+}
+.ab-graft__text .ab-gone {
+	color: var(--ab-muted);
+}
+.ab-graft--plain .ab-graft__text :is(.ab-new, .ab-changed)::before,
+.ab-graft--plain .ab-graft__text del,
+.ab-graft--plain .ab-graft__text .ab-gone,
+.ab-graft--plain .ab-graft__since {
+	display: none;
+}
+.ab-graft--plain .ab-graft__text ins {
+	padding: 0;
+	background: none;
+	box-shadow: none;
+}
+.sl-markdown-content .ab-graft__step {
+	margin-top: 1.25rem;
+	color: var(--ab-muted);
+	font-size: 0.95rem;
+}
+.sl-markdown-content .ab-graft__step strong {
+	color: var(--ab-ink);
+}
+
+/* Getting it installed: a box after the text, a label column and a line for each. */
+.sl-markdown-content .ab-graft__install {
+	margin-top: 2rem;
+	padding-block: 0.75rem 0.85rem;
+}
+.sl-markdown-content .ab-graft__install-title {
+	color: var(--ab-acc);
+	font-family: var(--ab-display);
+	font-size: 0.95rem;
+	letter-spacing: 0.02em;
+}
+.sl-markdown-content .ab-graft__install dl {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.35rem 1rem;
+	margin-top: 0.5rem;
+}
+.sl-markdown-content .ab-graft__install :is(dt, dd) {
+	margin: 0;
+}
+.ab-graft__install dt {
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+	font-weight: 700;
+	line-height: 1.75;
+}
+.sl-markdown-content .ab-graft__install-more {
+	margin-top: 0.6rem;
+	font-size: 0.95rem;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-graft__install dl {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+	.sl-markdown-content .ab-graft__install dd {
+		margin-bottom: 0.4rem;
+	}
+}
+
+/* Body planner: the grafts on the left; the total, where they go and the surgery on the right. */
+.sl-markdown-content .ab-planner__add {
+	display: flex;
+	flex-wrap: wrap;
+	margin-top: 0.25rem;
+}
+.ab-planner__add select {
+	flex: 1 1 16rem;
+	min-width: 0;
+	max-width: 100%;
+	background: var(--ab-bg);
+}
+.sl-markdown-content .ab-planner__hint {
+	margin-top: 0.6rem;
+	color: var(--ab-muted);
+	font-size: 0.9rem;
+}
+.ab-planner__hint[hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-planner__list {
+	margin: 0.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+.sl-markdown-content .ab-prow {
+	margin: 0;
+	padding-block: 0.7rem;
+	border-top: 1px solid var(--ab-line);
+}
+.sl-markdown-content .ab-prow:first-child {
+	border-top: 0;
+}
+.sl-markdown-content .ab-prow > * {
+	margin: 0;
+}
+.ab-prow__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.2rem 0.5rem;
+}
+.ab-prow__slot {
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+}
+.ab-prow__cost {
+	margin-inline-start: auto;
+	color: var(--ab-ink);
+	white-space: nowrap;
+}
+.ab-prow.is-have .ab-prow__cost {
+	color: var(--ab-muted);
+	font-weight: 600;
+}
+.ab-prow__x {
+	min-width: 2rem;
+	min-height: 2rem;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: none;
+	color: var(--ab-muted);
+	font-size: 1.35rem;
+	line-height: 1;
+	cursor: pointer;
+}
+.ab-prow__x:hover,
+.ab-prow__x:focus-visible {
+	border-color: var(--ab-line);
+	color: var(--ab-ink);
+}
+.sl-markdown-content .ab-prow__controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem 1rem;
+	margin-top: 0.4rem;
+}
+.sl-markdown-content .ab-prow__controls > * {
+	margin: 0;
+}
+.ab-prow__controls select {
+	min-height: 2.5rem;
+	padding: 0.3rem 0.5rem;
+	font-size: 0.95rem;
+	background: var(--ab-bg);
+}
+.ab-prow__controls .ab-check {
+	min-height: 2.5rem;
+}
+.ab-planner__tier {
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+}
+.sl-markdown-content .ab-prow__effect {
+	margin-top: 0.35rem;
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+	line-height: 1.45;
+}
+.sl-markdown-content .ab-planner__sub {
+	color: var(--ab-muted);
+	font-size: 0.9rem;
+}
+/* "PdA" after the total stays in the body font (the display font would turn it into "PDA"). */
+.ab-planner__total .ab-ac__value small {
+	font-family: var(--sl-font);
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+/* Where the grafts go: one chip per part of the body, with how many grafts it holds. */
+.sl-markdown-content .ab-planner__where {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem 0.6rem;
+}
+.ab-planner__where[hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-planner__where > * {
+	margin: 0;
+}
+.ab-planner__where > span {
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.sl-markdown-content .ab-planner__areas {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.sl-markdown-content .ab-planner__areas li {
+	margin: 0;
+	padding: 0.15rem 0.6rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 999px;
+	color: var(--ab-ink);
+	font-size: 0.875rem;
+}
+.sl-markdown-content .ab-planner__areas b {
+	margin-inline-start: 0.2rem;
+	color: var(--ab-acc);
+}
+.sl-markdown-content :is(.ab-planner__lines, .ab-planner__warn) {
+	margin: 0;
+	padding-inline-start: 1.1rem;
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+.sl-markdown-content :is(.ab-planner__lines, .ab-planner__warn) li + li {
+	margin-top: 0.3rem;
+}
+.sl-markdown-content .ab-planner__warn:empty {
+	display: none;
+}
+.sl-markdown-content .ab-planner__warn {
+	padding: 0.6rem 0.75rem;
+	border: 1px solid var(--ab-acc);
+	border-radius: 8px;
+	list-style: none;
+}
+.sl-markdown-content .ab-planner__warn li {
+	margin: 0;
+}
+.ab-planner__warn .ab-chip {
+	display: inline-flex;
+	align-items: center;
+	margin: 0.4rem 0 0;
+}
+.ab-planner abbr.ab-tag {
+	margin-inline-start: 0.15rem;
+	text-decoration: none;
+	cursor: help;
+}
+.ab-chip--small {
+	min-height: 2rem;
+	margin-inline-start: 0.25rem;
+	padding: 0 0.75rem;
+	font-size: 0.8125rem;
 }

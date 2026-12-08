@@ -1,0 +1,257 @@
+# Tier I grafts: every graft on sale at this tier, as in the brew's Grafts at a Glance table,
+# A to Z. The server's own grafts (book: HB) carry their full text; together with the same graft at
+# other tiers they make one page at /dnd/grafts/<name>/, with a tab for each tier.
+#
+#   name:        as in the brew
+#   slot:        where it goes in your body, as in the table (a slot holds any number of grafts)
+#   price:       in PdA (Soul Stones); price_note adds another price, like "or 100 gp"
+#   installer:   the proficiency the person installing it needs: Medicine, Tinker's tools, Arcana or
+#                Calligrapher's supplies (the brew's "Cybernetic" and "Tinkerer" are tinker's tools)
+#   self:        true if you can install it yourself
+#   book:        HB (the server's own), ERLW, TCE, VSS or XGE
+#   tags:        Offense, Defense, Mobility, Stealth, Social or Utility (one to three), for the finder
+#   effect:      the table's one line on what it does. Ending it with "Stackable." means it can be
+#                installed more than once
+# The server's own grafts also have:
+#   type:        the slot as the graft's own line words it, if it differs from slot: "torso, arms or legs"
+#   needs:       another graft it requires, by name (Datajack)
+#   attunement:  optional, if you can choose to attune to it
+#   text:        the rules, word for word. Paragraphs, "- " and "1. " lists, *italics*, **bold**,
+#                ***bold italics***, [links](/dnd/...) and <br> work.
+
+tier: 1
+grafts:
+  - name: Amphibious Adaptation
+    slot: Head
+    price: 15
+    installer: Medicine
+    book: VSS
+    tags: [Mobility]
+    effect: Breathe air and water, and gain a swimming speed equal to your speed.
+
+  - name: Armblade
+    slot: Arm
+    price: 5
+    installer: Tinker's tools
+    book: ERLW
+    tags: [Offense]
+    effect: A one-handed weapon that extends from and retracts into your forearm (warforged).
+
+  - name: Auto-Injector
+    slot: External
+    price: 18
+    installer: Tinker's tools
+    book: HB
+    tags: [Defense]
+    effect: Two stored doses that inject themselves when a trigger you set happens.
+    text: |
+      Sensors are distributed through your body and hooked up to an injector, which can be filled with drugs, potions, or chemicals of your choice.
+
+      Over the course of a long rest, you can fill the injector with up to two substances, which are used in the process. When you do so, you set a triggering circumstance for each substance, which is automatically consumed when it happens. For example, you might set it to administer a *potion of healing* when you're reduced to 0 hit points.
+
+      You can flush any substance from the injector at any time to make room for new ones. Once you regain hit points from this graft, you can't do so again until you finish a long rest.
+
+  - name: Barrier Tattoo (Small)
+    slot: Skin
+    price: 1
+    installer: Calligrapher's supplies
+    book: TCE
+    tags: [Defense]
+    effect: While you wear no armor, your AC is 12 + your Dexterity modifier.
+
+  - name: Beast's Hide
+    slot: External
+    price: 18
+    installer: Medicine
+    book: VSS
+    tags: [Defense]
+    effect: Your AC equals 13 + your Dexterity modifier.
+
+  - name: Bestial Weapons
+    slot: Arms or head
+    price: 8
+    installer: Medicine
+    book: VSS
+    tags: [Offense]
+    effect: "Claws (slashing) or teeth (piercing): 1d6 unarmed strikes, Str or Dex. Stackable."
+
+  - name: Charging Hooves
+    slot: Legs
+    price: 10
+    installer: Medicine
+    book: VSS
+    tags: [Mobility]
+    effect: Once per turn, after moving 15 feet in a straight line, move 10 more for free.
+
+  - name: Climbing Apparatus
+    slot: Legs
+    price: 10
+    installer: Medicine
+    book: VSS
+    tags: [Mobility]
+    effect: A climbing speed equal to your speed.
+
+  - name: Cyberclaws
+    slot: Hands
+    price: 18
+    installer: Tinker's tools
+    book: HB
+    tags: [Offense, Mobility]
+    effect: Retractable 1d8 finesse, light claws; a 20-foot climbing speed with both out.
+    text: |
+      Razor blades are implanted into your hands, extending from under your fingernails, along the edge of your hand, or between your knuckles. They allow for climbing and cutting with equal ease.
+
+      Unless you have the claws drawn, they're concealed. You can draw or stow one or both sets of claws at any time on your turn (no action required). You have proficiency with your claws, which deal 1d8 slashing damage and have the finesse and light properties. When you roll a 20 on the d20 for an attack roll with the claws, you can make one additional melee weapon attack against the target.
+
+      While you have both claws drawn and both hands are otherwise empty, you can use them for two-weapon fighting, and you have a climbing speed of 20 feet. If you fall and at any point during the fall you're within 5 feet of a solid wall, you can use your reaction to stop falling and catch onto the wall's surface.
+
+  - name: Dopamine Booster
+    slot: Internal
+    price: 25
+    installer: Tinker's tools
+    book: HB
+    tags: [Social]
+    effect: "+2 to Charisma checks and saves; drugs can end charmed and give temporary hit points."
+    text: |
+      You're constantly fed a slow drip of dopamine, which boosts your confidence in social and tense situations. The graft can also enhance the effect of other drugs and chemicals, letting them flush your brain with an overwhelming high that leaves room for nothing else. At Tier III, dopamine is just one element in the cocktail of tailored hormones and chemicals that flood your brain.
+
+      You have a +2 bonus to Charisma checks and Charisma saving throws, and you have advantage on saving throws against drug addiction.
+
+      In addition, when you consume a dose of a drug, you can end one effect on yourself that is causing you to be charmed, and you gain temporary hit points equal to your level. These temporary hit points are added to any the drug grants. You can't use this ability again until you finish a short or long rest.
+
+  - name: Elemental Emitter
+    slot: Internal, arms, hands
+    price: 22
+    installer: Tinker's tools
+    book: HB
+    tags: [Offense]
+    effect: "Acid, cold, fire, lightning, or thunder burst: DC 14, 4 charges. Stackable."
+    text: |
+      A small arcane battery is installed into your body, with synthetic ley lines that trace their way down your arms to your hands. The battery charges by soaking in ambient magic, and you can discharge it to cause elemental havoc. At higher tiers, the graft stores more and more magic, and the emitters can unleash catastrophic forces.
+
+      When this graft is installed, choose one of the following damage types. It sets the saving throw against your bursts and what happens to a target that fails it.
+
+      ***Acid.*** Dexterity. A target that fails grants advantage to the first attack roll made against it before the end of your next turn.
+
+      ***Cold.*** Constitution. A target that fails has its speed halved until the end of your next turn.
+
+      ***Fire.*** Dexterity. A target that fails starts burning for 1 minute, taking 1d6 fire damage at the start of each of its turns.
+
+      ***Lightning.*** Dexterity. A target that fails can't take reactions until the start of its next turn.
+
+      ***Thunder.*** Constitution. Vehicles and creatures made of inorganic material have disadvantage on the saving throw.
+
+      As an action, you can use a free hand to launch a burst as a cone, as a 5-foot-wide line, or as a sphere centered on a point you can see within 120 feet of you. Each target in the area must make a saving throw against the graft's DC, taking a number of d6s of damage equal to your proficiency bonus on a failed save, or half as much damage on a successful one.
+
+      The graft's tier sets its saving throw DC, its charges, how many charges it regains daily at dawn, and the largest burst you can create, since each larger burst costs more charges. For example, with a Tier II elemental emitter, you can expend 1 charge to create a 30-foot line, or 2 charges to create a 60-foot line.
+
+      **Saving Throw DC:** 14<br>
+      **Charges:** 4, regaining 1d4 at dawn<br>
+      **Burst Size (max. 1 charge):** cone 15 feet, line 30 feet, or sphere 10-foot radius per charge
+
+      You can buy this graft more than once, choosing a different damage type each time.
+
+  - name: Encephalon
+    slot: Head
+    price: 30
+    installer: Tinker's tools
+    book: HB
+    tags: [Utility]
+    effect: "+2 to Intelligence checks and saves, one skill. Requires a datajack."
+    needs: Datajack
+    text: |
+      This graft rewires certain connections between your frontal lobe and hippocampus, allowing more efficient storage, transfer, and retrieval of both short-term and long-term memories. It also includes a bioware sample of gray matter that comes with built-in knowledge. At Tier III, a helpful artificial intelligence is installed into your brain.
+
+      You have a +2 bonus to Intelligence checks and Intelligence saving throws, and you gain proficiency in one skill. When you roll initiative, you can make an Intelligence check instead of a Dexterity check.
+
+      In addition, you can use your Intelligence modifier and proficiency bonus for any ability check or saving throw instead of the usual ability modifier. You can't use this ability again until you finish a short or long rest.
+
+  - name: Horns
+    slot: Head
+    price: 12
+    installer: Medicine
+    book: VSS
+    tags: [Offense]
+    effect: 1d6 horn or tusk strikes; after a 10-foot charge, a Strength contest knocks it prone.
+
+  - name: Hydraulic Jack
+    slot: Legs
+    price: 20
+    installer: Tinker's tools
+    book: HB
+    tags: [Mobility]
+    effect: "+15 feet of speed, triple jump distance, and no falling damage as a reaction."
+    text: |
+      Your leg muscles and tendons are replaced with hydraulic machinery that adjusts to swift movements and sudden falls. At Tier II, your hydraulic legs are weaponized pistons that can transmit tremendous kinetic energy. At Tier III, self-adjusting spikes and grips let you move across any surface at any angle.
+
+      Your speed increases by 15 feet, and your jump distance is tripled. Your long and high jumps are always made as if you had a running start, even if you didn't move before jumping. When you fall, you can use your reaction to take no damage from the fall.
+
+  - name: Immune System Booster
+    slot: Internal
+    price: 25
+    installer: Tinker's tools
+    book: HB
+    tags: [Defense]
+    effect: Immune to disease, poisoned, and drugs; resistance to poison damage.
+    text: |
+      Nanomachines reinforce your immune system, hunting down and removing harmful bacteria, viruses, and toxins, and your liver's filtering capabilities are vastly improved. When your immune system responds to invading poison, it energizes your whole body.
+
+      You're immune to disease and to the poisoned and irradiated conditions, and drugs no longer have any effect on you. You have advantage on saving throws against poison, and you have resistance to poison damage.
+
+      When you take poison damage, you can use your reaction to flush your system, negating the poison damage and gaining that many temporary hit points. You can't use this ability again until you finish a short or long rest.
+
+  - name: Integrated Grapple Gun
+    slot: Arm
+    price: 28
+    installer: Tinker's tools
+    book: HB
+    tags: [Mobility]
+    effect: "A 200-foot grappling line: climb, catch yourself as you fall, or reel creatures in."
+    text: |
+      A grappling hook launcher is implanted into your arm. As an action or a bonus action, you can launch a grappling hook and cable up to 200 feet. You can reel the cable in or give it slack, climbing up or down its length at your walking speed. Using it requires a free hand, and the cable can support up to 5,000 pounds.
+
+      In addition, you can use a free hand to make a special ranged attack against a creature you can see within 30 feet of you. If you can make multiple attacks with the Attack action, this attack replaces one of them. If the target is your size or smaller, you can make a Strength (Athletics) check contested by its Strength (Athletics) or Dexterity (Acrobatics) check (it chooses the ability to use) to pull it next to you and grapple it. If there's no open space next to you, the creature stops in the nearest open space and isn't grappled. If the target is larger than you, you can choose to be pulled to it instead, but you don't grapple it.
+
+      Finally, when you fall, you can use your reaction to fire your grappling hook and stop falling, provided there's a target within 200 feet of you that you could reasonably hook and the distance to it is greater than the distance you would fall. Instead of falling, you swing to hang beneath the target.
+
+  - name: Leaping Legs
+    slot: Legs
+    price: 10
+    installer: Medicine
+    book: VSS
+    tags: [Mobility]
+    effect: Double jump distance, and full jumps without a running start.
+
+  - name: Muscle Reinforcement
+    slot: Internal
+    price: 25
+    installer: Tinker's tools
+    book: HB
+    tags: [Offense]
+    effect: "+2 to Strength checks and saves; 2d6 extra damage and a shove, twice per rest."
+    text: |
+      Synthetic muscles and ligaments are implanted to enhance your muscular system beyond its biological limits. At Tier III, your muscles are replaced with carbon fibers that, when activated by your nervous system, let you perform impossible feats of might.
+
+      You have a +2 bonus to Strength checks and Strength saving throws. You count as one size larger when determining your carrying capacity and the weight you can push, drag, or lift, and you can grapple creatures up to two sizes larger than you.
+
+      When you hit a creature with a melee attack, you can deal an extra 2d6 bludgeoning damage to it and try to shove it. If you win the contest, you push it up to 10 feet away and knock it prone. Once you've used this ability twice, you can't use it again until you finish a short or long rest.
+
+  - name: Prehensile Tail
+    slot: External
+    price: 15
+    installer: Medicine
+    book: VSS
+    tags: [Offense, Utility]
+    effect: A 1d6 tail strike (Str or Dex), and a tail that can hold and handle objects.
+
+  - name: Subdermal Plating
+    slot: Internal
+    price: 22
+    installer: Tinker's tools
+    book: HB
+    tags: [Defense]
+    effect: "+1 AC, and +1 to Strength, Dexterity, and Constitution saves."
+    text: |
+      Armored plates sculpted to fit your body are fused with your skin. They can be customized for appearance and style when they're installed, making them hard to detect or obvious at a glance. At Tier II, the plating becomes reactive, and you can harden it against certain attacks.
+
+      You gain a +1 bonus to AC and a +1 bonus to Strength, Dexterity, and Constitution saving throws.
