@@ -1,0 +1,10 @@
+# The ranger's spell list page (/dnd/classes/ranger/spell-list/) shows every spell in the Spells
+# compendium whose classes: include Ranger, up to max_level (its highest spell slot level).
+# The official books' ranger spells aren't listed for now (the user, 2026-12-09: "just our
+# homebrew spells"). To add spells that have no card on this site, list them under spells:
+# with name, level, school and source (a tag added under books:), as voyager.yaml does.
+
+class: Ranger
+max_level: 5
+books: {}
+spells: []

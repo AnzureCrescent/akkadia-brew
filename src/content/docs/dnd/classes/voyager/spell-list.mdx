@@ -1,46 +1,19 @@
 ---
 title: Voyager Spell List
-description: Every spell a voyager can get, cantrips to 5th level, with your spirits' spells added when you pick them, and each spell's school and book.
+description: Every spell a voyager can learn, cantrips to 5th level, with your spirits' spells added when you pick them.
 sidebar:
   label: Spell List
   order: 3
+classSpells:
+  class: Voyager
 ---
 
-import ClassSpellTools from '~/components/dnd/ClassSpellTools.astro';
-import ClassSpellTable from '~/components/dnd/ClassSpellTable.astro';
+import ClassSpellList from '~/components/dnd/ClassSpellList.astro';
 
 {/* The spells are in src/content/dnd/class-spells/voyager.yaml (the voyager's own list and its
 spirits' spells) plus the Spells compendium (spells that list Voyager, and the bard spells it gets
 through Expanded Access). Add or change a spell there, not here. */}
 
-These are the spells you can learn as a voyager, sorted by level.
+These are the spells you can learn as a voyager, sorted by level. Pick your spirits under **Your spirits** to add their spells to the tables.
 
-***Expanded Access.*** You can also learn the bard spells added in the Torre de Akkadia [Spells compendium](/dnd/spells/) (see "[Expanded Access](/dnd/spells/rules/#expanded-access)" there).
-
-The tables below hold all of them, up to 5th level, the highest your spell slots go. Your [Harmonic Spirits](/dnd/classes/voyager/harmonic-spirits/)' bonus cantrips and expanded spells join them when you pick your spirits under **Your spirits**. A spell with a card in the Spells compendium links to it; the others are from the core books, as the **Source** column shows: PHB is the *Player's Handbook*, XGE *Xanathar's Guide to Everything*, TCE *Tasha's Cauldron of Everything* and FTD *Fizban's Treasury of Dragons*.
-
-<ClassSpellTools class="Voyager" />
-
-## Cantrips (0 Level)
-
-<ClassSpellTable class="Voyager" level={0} />
-
-## 1st Level
-
-<ClassSpellTable class="Voyager" level={1} />
-
-## 2nd Level
-
-<ClassSpellTable class="Voyager" level={2} />
-
-## 3rd Level
-
-<ClassSpellTable class="Voyager" level={3} />
-
-## 4th Level
-
-<ClassSpellTable class="Voyager" level={4} />
-
-## 5th Level
-
-<ClassSpellTable class="Voyager" level={5} />
+<ClassSpellList />

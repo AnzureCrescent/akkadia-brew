@@ -1,15 +1,14 @@
 ---
 /**
- * One level of a class's spell list (the Voyager Spell List): every spell of that level the class
- * can get, A to Z, with its school and book. Put it under the level's heading:
- *   <ClassSpellTable class="Voyager" level={1} />
+ * One level of a class's spell list page, with its heading ("1st Level"): every spell of that
+ * level the class can get, A to Z, with its school and book. ClassSpellList.astro puts one per level.
  * A spell with a card in the Spells compendium links to it (with its ALT tag, tradition and
  * summary, as on the compendium's own tables). The filters are in ClassSpellTools.astro.
  * A spell only a group gives (a spirit's, tr[data-only]) shows only when that group is picked;
  * spells from Expanded Access count as the class's list (data-from="list").
  */
 import { failOnProblems } from '../../lib/checks';
-import { getClassSpells } from '../../lib/dnd/class-spells';
+import { getClassSpells, levelHeading } from '../../lib/dnd/class-spells';
 import SpellName from './SpellName.astro';
 import SpellSource from './SpellSource.astro';
 import SpellTradition from './SpellTradition.astro';
@@ -23,9 +22,11 @@ const data = await getClassSpells(className);
 const found = data.levels.find((l) => l.level === level);
 if (!found) failOnProblems(Astro.url.pathname, [`<ClassSpellTable class="${className}" level={${level}} /> has no spells.`]);
 const rows = found!.rows;
+const heading = levelHeading(level);
 ---
 
-<div class="ab-cspells" data-level={level}>
+<section class="ab-cspells" data-level={level}>
+	<h2 id={heading.slug}>{heading.text}</h2>
 	<div class="ab-scroll">
 		<table class="ab-table ab-stack">
 			<thead>
@@ -75,4 +76,4 @@ const rows = found!.rows;
 			</tbody>
 		</table>
 	</div>
-</div>
+</section>

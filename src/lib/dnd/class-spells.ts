@@ -2,6 +2,7 @@ import { getCollection } from 'astro:content';
 import { failOnProblems } from '../checks';
 import { slugify } from '../slug';
 import { withBase } from '../url';
+import { ordinal } from './feats';
 import { getSpells, type Spell } from './spells';
 
 /**
@@ -45,6 +46,12 @@ export interface ClassSpellData {
 	group?: { label: string; chip: string; storage: string; items: ClassSpellGroup[] };
 	accessHref: string;
 	total: number;
+}
+
+/** A level's heading on a class's spell list page, and its anchor: "Cantrips", "1st Level". */
+export function levelHeading(level: number): { text: string; slug: string } {
+	const text = level === 0 ? 'Cantrips' : `${ordinal(level)} Level`;
+	return { text, slug: slugify(text) };
 }
 
 const cache = new Map<string, Promise<ClassSpellData>>();

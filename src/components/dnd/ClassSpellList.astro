@@ -1,0 +1,33 @@
+---
+/**
+ * A class's spell list page: the filters, then a table per level (with its heading).
+ *   <ClassSpellList />
+ * The page names its class in its frontmatter (classSpells: { class: Voyager }). The spells are
+ * src/content/dnd/class-spells/<class>.yaml plus the Spells compendium's spells for the class
+ * (see src/lib/dnd/class-spells.ts). The levels show in "On this page" (src/route-middleware.ts).
+ */
+import { failOnProblems } from '../../lib/checks';
+import { getClassSpells } from '../../lib/dnd/class-spells';
+import ClassSpellTable from './ClassSpellTable.astro';
+import ClassSpellTools from './ClassSpellTools.astro';
+
+const { entry } = Astro.locals.starlightRoute;
+const className = entry.data.classSpells?.class;
+if (!className) {
+	failOnProblems(entry.filePath ?? entry.id, ['<ClassSpellList /> is on this page, but the page has no classSpells: line in its frontmatter.']);
+}
+const data = await getClassSpells(className!);
+---
+
+{
+	data.total === 0 ? (
+		<p>No spells yet.</p>
+	) : (
+		<>
+			<ClassSpellTools class={className!} />
+			{data.levels.map((l) => (
+				<ClassSpellTable class={className!} level={l.level} />
+			))}
+		</>
+	)
+}

@@ -2,9 +2,7 @@
 /**
  * The filters over a class's spell tables (the Voyager Spell List): search, level, the class's
  * list or its groups' spells, and the group picker (Your spirits). A group's own spells (the
- * spirits') show only for the groups picked. Put it once, above the tables:
- *   <ClassSpellTools class="Voyager" />
- * then one <ClassSpellTable class="Voyager" level={0} /> under each level's heading.
+ * spirits') show only for the groups picked. ClassSpellList.astro puts it above the tables.
  * The spells come from src/content/dnd/class-spells/<class>.yaml and the Spells compendium
  * (see src/lib/dnd/class-spells.ts).
  */
@@ -43,15 +41,17 @@ const fromChips: [string, string][] = [
 			))
 		}
 	</div>
-	<div class="ab-chips" role="group" aria-label="Where the spell comes from">
-		{
-			fromChips.map(([v, label], i) => (
-				<button type="button" class="ab-chip" data-from={v} aria-pressed={String(i === 0)}>
-					{label}
-				</button>
-			))
-		}
-	</div>
+	{
+		group && (
+			<div class="ab-chips" role="group" aria-label="Where the spell comes from">
+				{fromChips.map(([v, label], i) => (
+					<button type="button" class="ab-chip" data-from={v} aria-pressed={String(i === 0)}>
+						{label}
+					</button>
+				))}
+			</div>
+		)
+	}
 	{group && <style is:inline set:html={hideRules} />}
 	{group && <SpiritPicker label={group.label} items={group.items} storage={group.storage} />}
 	<p class="ab-cspell-tools__empty" data-empty hidden>No spell fits all of that. Try fewer filters.</p>
@@ -70,11 +70,6 @@ const fromChips: [string, string][] = [
 		let level = '';
 		let from = '';
 
-		// A level's heading sits right before its table; hide both when nothing in it is left.
-		const headingOf = (s: HTMLElement) => {
-			const prev = s.previousElementSibling as HTMLElement | null;
-			return prev && (prev.matches('.sl-heading-wrapper') || /^H[2-6]$/.test(prev.tagName)) ? prev : null;
-		};
 
 		function draw() {
 			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -95,9 +90,8 @@ const fromChips: [string, string][] = [
 					? [...s.querySelectorAll<HTMLTableRowElement>('tbody tr')].filter((r) => getComputedStyle(r).display !== 'none').length
 					: 0;
 				shown += visible;
+				// A level with nothing left hides, heading and all.
 				s.hidden = visible === 0;
-				const h = headingOf(s);
-				if (h) h.style.display = visible === 0 ? 'none' : '';
 			}
 			const needPick = from === 'group' && !picked.length && Boolean(pickFirst);
 			empty.hidden = shown > 0 || needPick;

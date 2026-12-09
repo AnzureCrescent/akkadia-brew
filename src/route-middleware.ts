@@ -1,5 +1,6 @@
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
 import { getArmor } from './lib/dnd/armor';
+import { getClassSpells, levelHeading } from './lib/dnd/class-spells';
 import { getCombatOptions } from './lib/dnd/combat';
 import { getConditions } from './lib/dnd/conditions';
 import { getDnd } from './lib/dnd/data';
@@ -23,7 +24,7 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  * 1. Shows only the sidebar of the game the page belongs to.
  * 2. Turns each weapon group link (Axes, Blades...) into a folder listing its weapons.
  * 3. Adds the weapon tables, bombs, properties, combat options, feats, armor tables, armor
- *    properties, mundane items and conditions to "On this page".
+ *    properties, mundane items, conditions and a class spell list's levels to "On this page".
  * 4. On a spell card, marks its level page in the sidebar. On an echo's page, marks its tier page.
  *    On an armor piece's page, marks Armor tables. On a graft's page, marks the Grafts overview.
  * The Previous/Next links at the bottom of pages are turned off in astro.config.mjs (pagination: false).
@@ -167,6 +168,13 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 				for (const c of conditions.filter((c) => c.group === group)) {
 					item.children.push({ depth: 3, slug: c.anchor, text: c.name, children: [] });
 				}
+			}
+		}
+		const classSpells = route.entry.data.classSpells;
+		if (toc && classSpells) {
+			for (const l of (await getClassSpells(classSpells.class)).levels) {
+				const h = levelHeading(l.level);
+				toc.items.push({ depth: 2, slug: h.slug, text: h.text, children: [] });
 			}
 		}
 		if (toc && rel === 'dnd/weapons/properties') {

@@ -3587,6 +3587,15 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 .sl-markdown-content .ab-cspells[hidden] {
 	display: none;
 }
+/* Each level's heading looks like a Markdown h2 (Starlight sets those inline, so the gold rule
+   is only as wide as the words, with the same space above). */
+.sl-markdown-content .ab-cspells {
+	margin-top: 3.25rem;
+}
+.sl-markdown-content .ab-cspells > h2 {
+	display: inline-block;
+	margin: 0;
+}
 .sl-markdown-content .ab-cspells .ab-table {
 	display: table;
 	width: 100%;

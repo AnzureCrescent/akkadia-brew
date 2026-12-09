@@ -105,6 +105,11 @@ const pageFields = z.object({
 	 */
 	spells: z.strictObject({ level: z.number().int().min(0).max(9) }).optional(),
 	/**
+	 * Marks a class's spell list page (dnd/classes/voyager/spell-list.mdx...): <ClassSpellList />
+	 * shows src/content/dnd/class-spells/<class>.yaml and the compendium spells the class gets.
+	 */
+	classSpells: z.strictObject({ class: z.string().trim().min(1) }).optional(),
+	/**
 	 * Marks an Echoes of Battle tier page (dnd/echoes/tier-1.mdx...). Its echoes are
 	 * src/content/dnd/echoes/<this page's file name>.yaml.
 	 */
@@ -409,8 +414,9 @@ export const collections = {
 			/** Expanded Access spells from the compendium show up to this level (its highest spell slot). */
 			max_level: z.number().int().min(0).max(9),
 			/** The books of the spells that have no card on this site: tag and full name. */
-			books: z.record(text, text),
-			spells: z.array(classSpell).min(1),
+			books: z.record(text, text).default({}),
+			/** Its own list's spells beyond the compendium's (none yet for the book classes). */
+			spells: z.array(classSpell).default([]),
 			/** Spells some characters of the class get, with a "pick yours" filter (the voyager's spirits). */
 			groups: z
 				.strictObject({

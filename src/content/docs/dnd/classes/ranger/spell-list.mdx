@@ -1,0 +1,18 @@
+---
+title: Ranger Spell List
+description: The ranger spells in the Spells compendium, cantrips to 5th level, with each spell's school and book.
+sidebar:
+  label: Spell List
+  order: 0.5
+classSpells:
+  class: Ranger
+---
+
+import ClassSpellList from '~/components/dnd/ClassSpellList.astro';
+
+{/* The spells come from the Spells compendium: every spell whose classes: include Ranger.
+src/content/dnd/class-spells/ranger.yaml says how far up they go and can add spells of its own. */}
+
+These are the ranger spells in the [Spells compendium](/dnd/spells/), sorted by level. The ranger spells from the official books aren't listed here.
+
+<ClassSpellList />
