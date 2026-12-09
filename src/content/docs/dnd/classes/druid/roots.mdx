@@ -1,0 +1,200 @@
+---
+title: Circle of Roots
+description: A Druid Circle for herbalists who brew natural remedies to heal and cure, entangle foes without concentrating, and awaken a plant as an ally.
+sidebar:
+  order: 3
+# Its card and column on the Druid overview. The features come from the headings below:
+# every ## heading followed by a line like *2nd-level Roots feature* is a feature.
+subclass:
+  class: Druid
+  summary: Brews natural remedies that heal and end conditions, casts an entangle that spares your allies, and awakens a plant to fight beside you.
+---
+
+import BeastTabs from '~/components/dnd/BeastTabs.astro';
+import BeastPanel from '~/components/dnd/BeastPanel.astro';
+
+*Manifest plants' abilities to heal and invigorate*
+
+Druids of the Circle of Roots are herbalists and botanists who believe in the development of lush, livable forests where humanoids can live alongside nature and make use of its healing powers. They believe plants are the life force of all other life and are essential to livable environments, not just for people but for monsters and animals alike.
+
+## Circle of Roots Spells
+
+*2nd-level Roots feature (3rd level for the Alternate Druid)*
+
+Your connection to this circle ensures that you always have certain spells ready. When you reach a druid level specified in the Circle of Roots Spells table, you thereafter always have the listed spells prepared.
+
+<p class="ab-table-title">Circle of Roots Spells</p>
+
+| Druid Level | Spells |
+|:-----------:|:-------|
+| 3rd | *barkskin*, *entangle* |
+| 5th | *speak with plants* |
+| 7th | *conjure woodland beings* |
+| 9th | *tree stride* |
+
+<div class="ab-note ab-note--box ab-grows">
+	<p class="ab-note__title">At higher levels</p>
+	<dl>
+		<dt>6th level: <a href="#deep-roots">Deep Roots</a></dt>
+		<dd>Once per long rest, you can cast one of these spells without expending a spell slot. Your <i>entangle</i> doesn’t need concentration, spares the creatures you choose, and gives the others disadvantage on their first save.</dd>
+	</dl>
+</div>
+
+## Natural Remedy
+
+*2nd-level Roots feature (3rd level for the Alternate Druid)*
+
+You gain proficiency with the herbalism kit, and your proficiency bonus is doubled for any ability check you make with it for its intended purpose.
+
+Using your herbalism kit, you can spend 10 minutes making a natural remedy, which keeps its potency for 24 hours or until it's used. You can make two natural remedies, and you regain the ability to make them when you finish a long rest. As an action, you can apply a natural remedy to yourself or to a creature within 5 feet of you to do one of the following:
+
+- End one disease or one condition affecting the target. The condition can be blinded, deafened, paralyzed, or poisoned.
+- Reduce the target's [Exhaust](/dnd/exhaust-and-stress/#exhaust) by 2.
+- The target regains hit points equal to 2d8 + your druid level.
+- The target gains temporary hit points equal to 1d8 + your druid level, which last for 1 hour.
+
+You can make three natural remedies starting at 6th level, and four starting at 14th level.
+
+<div class="ab-note ab-note--box ab-grows">
+	<p class="ab-note__title">At higher levels</p>
+	<dl>
+		<dt>6th level</dt>
+		<dd>You can make three natural remedies.</dd>
+		<dt>10th level: <a href="#potent-remedy">Potent Remedy</a></dt>
+		<dd>Each remedy gives two of the options instead of one, and it can also end the charmed, frightened, or petrified condition.</dd>
+		<dt>14th level</dt>
+		<dd>You can make four natural remedies.</dd>
+	</dl>
+</div>
+
+## Deep Roots
+
+*6th-level Roots feature*
+
+You can cast one of the spells of 1st level or higher that you always have prepared from your Circle of Roots Spells without expending a spell slot. Once you do so, you can't do so again until you finish a long rest.
+
+In addition, when you cast *entangle*, the spell doesn't require concentration, and you can choose any number of creatures. A chosen creature automatically succeeds on its saving throw against the spell, and any creature not chosen has disadvantage on its initial saving throw.
+
+## Potent Remedy
+
+*10th-level Roots feature*
+
+Your natural remedies gain increased potency. Whenever one of your remedies is applied, you can choose two of the Natural Remedy options instead of one. In addition, the option to end a condition can also end the charmed, frightened, or petrified condition.
+
+## Uproot
+
+*14th-level Roots feature (18th level for the Alternate Druid)*
+
+Your attunement to plants allows you to raise them up as allies. This feature works like the *awaken* spell, but it can target only a plant, it has a casting time of 1 minute, and it requires no material components. There's no time limit on how long the awakened plant remains charmed by you, but you can have only one awakened plant at a time.
+
+Your awakened plant has resistance to bludgeoning, piercing, and slashing damage, and it's always under the effect of *barkskin*, giving it an AC of 17. This effect can't be removed in any way.
+
+Once you use this feature, or when your awakened plant dies, you can't use this feature again until you finish a long rest.
+
+### Awakened Plant Stat Blocks
+
+The *awaken* spell lets the DM choose statistics for an awakened plant, such as those of the awakened shrub or the awakened tree. Here are both, with Uproot's changes already in: AC 17 from *barkskin*, and resistance to bludgeoning, piercing, and slashing damage.
+
+<BeastTabs label="Awakened plant">
+
+<BeastPanel name="Awakened Shrub" tag="Small, hides as a bush" grows={false}>
+
+<div class="ab-statblock">
+
+<p class="ab-statblock__name">Awakened Shrub</p>
+
+<p class="ab-statblock__type">Small plant, unaligned</p>
+
+---
+
+**Armor Class** 17 (*barkskin*, from Uproot)
+
+**Hit Points** 10 (3d6)
+
+**Speed** 20 ft.
+
+---
+
+| STR | DEX | CON | INT | WIS | CHA |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 3 (−4) | 8 (−1) | 11 (+0) | 10 (+0) | 10 (+0) | 6 (−2) |
+
+---
+
+**Damage Vulnerabilities** fire
+
+**Damage Resistances** bludgeoning, piercing, slashing (from Uproot)
+
+**Senses** passive Perception 10
+
+**Languages** one language known by its creator
+
+**Challenge** 0 (10 XP)
+
+---
+
+***False Appearance.*** While the shrub remains motionless, it is indistinguishable from a normal shrub.
+
+<p class="ab-statblock__section">Actions</p>
+
+***Rake.*** *Melee Weapon Attack:* +1 to hit, reach 5 ft., one target. *Hit:* 1 (1d4 − 1) slashing damage.
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Awakened Tree" tag="Huge, hits hard" grows={false}>
+
+<div class="ab-statblock">
+
+<p class="ab-statblock__name">Awakened Tree</p>
+
+<p class="ab-statblock__type">Huge plant, unaligned</p>
+
+---
+
+**Armor Class** 17 (*barkskin*, from Uproot)
+
+**Hit Points** 59 (7d12 + 14)
+
+**Speed** 20 ft.
+
+---
+
+| STR | DEX | CON | INT | WIS | CHA |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 19 (+4) | 6 (−2) | 15 (+2) | 10 (+0) | 10 (+0) | 7 (−2) |
+
+---
+
+**Damage Vulnerabilities** fire
+
+**Damage Resistances** bludgeoning, piercing, slashing (from Uproot)
+
+**Senses** passive Perception 10
+
+**Languages** one language known by its creator
+
+**Challenge** 2 (450 XP)
+
+---
+
+***False Appearance.*** While the tree remains motionless, it is indistinguishable from a normal tree.
+
+<p class="ab-statblock__section">Actions</p>
+
+***Slam.*** *Melee Weapon Attack:* +6 to hit, reach 10 ft., one target. *Hit:* 14 (3d6 + 4) bludgeoning damage.
+
+</div>
+
+</BeastPanel>
+
+</BeastTabs>
+
+<p class="ab-srd">
+	The awakened shrub and awakened tree stat blocks are material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC
+	and available at <a href="https://dnd.wizards.com/resources/systems-reference-document">https://dnd.wizards.com/resources/systems-reference-document</a>.
+	The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at{' '}
+	<a href="https://creativecommons.org/licenses/by/4.0/legalcode">https://creativecommons.org/licenses/by/4.0/legalcode</a>.
+	The Armor Class and damage resistances are changed by Uproot.
+</p>

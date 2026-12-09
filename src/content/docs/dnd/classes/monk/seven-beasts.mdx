@@ -1,0 +1,227 @@
+---
+title: Way of the Seven Beasts
+description: A Monastic Tradition for monks who fight in animal styles learned from nature, from the crane's long reach to the tiger's claws, and switch between them mid-fight.
+sidebar:
+  order: 2
+# Its card and column on the Monk overview. The features come from the headings below:
+# every ## heading followed by a line like *3rd-level Seven Beasts feature* is a feature.
+# "also" adds the levels where Animal Styles gives more styles, which have no heading of their own.
+subclass:
+  class: Monk
+  summary: Learns six animal styles (crane, eagle, mantis, monkey, snake, tiger), switches between them as a bonus action, and at 17th unlocks the Hidden Dragon.
+  also:
+    - feature: Animal Styles
+      level: 6
+      label: Animal Styles (two more)
+    - feature: Animal Styles
+      level: 11
+      label: Animal Styles (two more)
+      alt: { level: 10, who: Alternate Monk }
+---
+
+import BeastTabs from '~/components/dnd/BeastTabs.astro';
+import BeastPanel from '~/components/dnd/BeastPanel.astro';
+
+Through deep study of nature, adherents of the Way of the Seven Beasts develop a collection of uniquely inspired fighting styles. From the viselike talons of the eagle to the deft dodging of the monkey, monks of this tradition blend their styles together as they fight, and the most adept can switch styles between strikes.
+
+## Animal Styles
+
+*3rd-level Seven Beasts feature*
+
+When you choose this tradition, your training leads you to master various styles of martial arts inspired by your observations of the natural world.
+
+Choose two of the following styles: Flying Crane, Soaring Eagle, Striking Mantis, Drunken Monkey, Fanged Snake, and Crouching Tiger. Each style grants you benefits at certain monk levels, as described under Animal Styles below.
+
+When you roll initiative, you can enter a style you know. You can also enter one as a bonus action on your turn. You gain a style's benefits for 1 minute, or until you enter a different style.
+
+You learn two more styles at 6th level, and two more at 11th level.
+
+<p class="ab-table-note">An Alternate Monk learns its last two styles, and gains the 11th-level benefit of each style it knows, at 10th level. All six styles are side by side in <a href="#styles-at-a-glance">Styles at a Glance</a>, at the end of this page.</p>
+
+<BeastTabs label="Animal style">
+
+<BeastPanel name="Flying Crane" tag="Reach, kicks" grows={false}>
+
+<p class="ab-style__name">Flying Crane</p>
+
+<div class="ab-traits">
+
+***Long Beak (3rd Level).*** The reach of your unarmed strikes increases by 5 feet, and they can deal piercing damage instead of bludgeoning damage.
+
+***Flying Kick (6th Level).*** When you take the Attack action on your turn, you can replace one of the attacks with a powerful kick against a creature within the reach of your unarmed strikes. If it hits, the kick deals its normal damage, and the target must succeed on a Strength saving throw against your ki save DC or be pushed 15 feet away from you and knocked prone.
+
+***Vital Blow (11th Level).*** When a creature misses you with a melee attack, you can use your reaction and spend 1 ki point to make a melee weapon attack against it. If the attack hits, the creature is incapacitated until the end of its next turn.
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Soaring Eagle" tag="Grabs, flies" grows={false}>
+
+<p class="ab-style__name">Soaring Eagle</p>
+
+<div class="ab-traits">
+
+***Seizing Fist (3rd Level).*** When you hit a creature with an unarmed strike, you can try to [grapple](/dnd/standard-actions/#grappling) it as part of the same attack.
+
+***Joint Lock (6th Level).*** When a creature grappled by you makes an attack, you can use your reaction to force it to make a Strength saving throw against your ki save DC. On a failed save, it's incapacitated until the end of its next turn.
+
+***Winged Step (11th Level).*** At the start of your turn, you can spend 1 ki point to gain a flying speed equal to your current walking speed for 1 minute. The flight comes only in short bursts: you fall if you end your turn in the air and nothing else is holding you aloft.
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Striking Mantis" tag="Moves foes, deflects" grows={false}>
+
+<p class="ab-style__name">Striking Mantis</p>
+
+<div class="ab-traits">
+
+***Hook and Pull (3rd Level).*** When you hit a creature that's no more than one size larger than you with an unarmed strike, you can move it 5 feet in a direction of your choice.
+
+***Whip Deflect (6th Level).*** When you're hit by a melee attack, you can use your reaction to try to deflect it. Make a Dexterity check contested by the attacker's Dexterity check. If you succeed, the attack misses you. Otherwise, it hits you as normal.
+
+***Rolling Strikes (11th Level).*** When you score a critical hit with an attack on your turn, you can spend 1 ki point to make another attack against the same target as part of the same action.
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Drunken Monkey" tag="Slips away, disarms" grows={false}>
+
+<p class="ab-style__name">Drunken Monkey</p>
+
+<div class="ab-traits">
+
+***Agile Footwork (3rd Level).*** When you make a melee attack with an unarmed strike, you can move 5 feet without using any of your speed and without provoking opportunity attacks. You can't move this way if your speed is 0, if you're prone, or if you otherwise can't move.
+
+***Trickster Thief (6th Level).*** When you're the target of a melee attack, you can use your reaction to try to disarm the attacker. After the attack, make an attack roll contested by the attacker's Strength (Athletics) or Dexterity (Acrobatics) check. You have advantage on the roll if the attack missed or if you're larger than the attacker. If you win, the creature drops one item of your choice that it's holding.
+
+***Lost Monkey (11th Level).*** When you use Flurry of Blows, you can replace one of its attacks with the Dodge action.
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Fanged Snake" tag="Hides, poisons" grows={false}>
+
+<p class="ab-style__name">Fanged Snake</p>
+
+<div class="ab-traits">
+
+***Hidden Viper (3rd Level).*** At the start of your turn, you can become invisible until the start of your next turn. Anything you're wearing or carrying is invisible as long as it's on your person. The invisibility ends early if you use any of your speed, speak, or take an action, a bonus action, or a reaction.
+
+***Serpent Sway (6th Level).*** When you take the Attack action on your turn, you can replace one of the attacks with a snake-like sway that lowers the guard of a creature you choose within 5 feet of you. The creature must make a Wisdom saving throw against your ki save DC. On a failed save, until the end of your turn, it's charmed by you and you have advantage on attack rolls against it.
+
+***Venomous Bite (11th Level).*** When you hit a creature with an unarmed strike, you can spend 1 ki point to force it to succeed on a Constitution saving throw against your ki save DC or be poisoned for 1 minute. While poisoned this way, the creature takes poison damage equal to a roll of your martial arts die at the start of each of its turns. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Crouching Tiger" tag="Hits harder, trips" grows={false}>
+
+<p class="ab-style__name">Crouching Tiger</p>
+
+<div class="ab-traits">
+
+***Iron Claws (3rd Level).*** You gain a +2 bonus to the damage rolls of your unarmed strikes, and they can deal slashing damage instead of bludgeoning damage.
+
+***Feral Pounce (6th Level).*** When you're the target of a ranged attack, you can use your reaction and spend 1 ki point to leap up to your speed toward the attacker. If you end this movement within 5 feet of it, the creature must succeed on a Strength saving throw against your ki save DC or be knocked prone.
+
+***Low Sweep (11th Level).*** When you take the Attack action on your turn, you can replace one of the attacks with a sweeping kick. Each creature of your choice within 5 feet of you must succeed on a Strength saving throw against your ki save DC or be knocked prone. A creature that fails the save by 5 or more also has its speed reduced to 0 until the end of its next turn.
+
+</div>
+
+</BeastPanel>
+
+</BeastTabs>
+
+<div class="ab-note ab-note--box ab-grows">
+	<p class="ab-note__title">At higher levels</p>
+	<dl>
+		<dt>17th level: <a href="#strike-stance-shifting">Strike Stance Shifting</a></dt>
+		<dd>When you hit with an unarmed strike, you can switch to another style you know as part of that attack, without using your bonus action.</dd>
+		<dt>17th level: <a href="#the-seventh-beast">The Seventh Beast</a></dt>
+		<dd>You learn a seventh style, Hidden Dragon, and enter it like the others.</dd>
+	</dl>
+</div>
+
+## Bonus Proficiency
+
+*3rd-level Seven Beasts feature*
+
+You gain proficiency in the Nature skill. If you're already proficient in it, your proficiency bonus is doubled for any ability check you make with it.
+
+## Strike Stance Shifting
+
+*17th-level Seven Beasts feature*
+
+When you hit with an unarmed strike, you can switch to another style you know as part of that attack.
+
+## The Seventh Beast
+
+*17th-level Seven Beasts feature*
+
+Having mastered all six styles, you receive a revelation: the Hidden Dragon style. You can enter it like your other styles, and while you're in it, you gain the following benefits:
+
+- When you hit with an unarmed strike, it can deal acid, cold, fire, lightning, or poison damage (your choice) instead of bludgeoning damage.
+- When you reduce a creature to 0 hit points with an attack, you can use your reaction to regain the ki points you spent on that attack.
+- When you hit with an unarmed strike, you can spend up to 3 ki points to empower it. Roll one extra martial arts die for each ki point you spend, and add the dice to the damage roll. The attack also deals force damage instead of bludgeoning damage.
+
+## Styles at a Glance
+
+What each style gives you, level by level. You're in one style at a time: you enter one when you roll initiative or as a bonus action on your turn, and it lasts 1 minute or until you enter another.
+
+<div class="ab-scroll">
+<table class="ab-table ab-stack ab-style-glance">
+<thead>
+<tr><th>Style</th><th>3rd level</th><th>6th level</th><th>11th level<small>10th for the Alternate Monk</small></th></tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#flying-crane">Flying Crane</a></td>
+<td data-l="3rd"><b>Long Beak.</b> Your unarmed strikes reach 5 feet farther and can deal piercing damage.</td>
+<td data-l="6th"><b>Flying Kick.</b> Replace an attack with a kick: on a hit, Strength save or pushed 15 feet and knocked prone.</td>
+<td data-l="11th"><b>Vital Blow.</b> Reaction and 1 ki when a creature misses you in melee: attack it, and a hit incapacitates it until the end of its next turn.</td>
+</tr>
+<tr>
+<td><a href="#soaring-eagle">Soaring Eagle</a></td>
+<td data-l="3rd"><b>Seizing Fist.</b> A hit with an unarmed strike can also try to grapple the target.</td>
+<td data-l="6th"><b>Joint Lock.</b> Reaction when a creature you're grappling attacks: Strength save or incapacitated until the end of its next turn.</td>
+<td data-l="11th"><b>Winged Step.</b> 1 ki at the start of your turn: fly at your walking speed for 1 minute, but you fall if you end a turn in the air.</td>
+</tr>
+<tr>
+<td><a href="#striking-mantis">Striking Mantis</a></td>
+<td data-l="3rd"><b>Hook and Pull.</b> A hit with an unarmed strike moves a creature up to one size larger than you 5 feet.</td>
+<td data-l="6th"><b>Whip Deflect.</b> Reaction when a melee attack hits you: contested Dexterity checks, and if you win, it misses.</td>
+<td data-l="11th"><b>Rolling Strikes.</b> 1 ki when you score a critical hit on your turn: another attack against the same target.</td>
+</tr>
+<tr>
+<td><a href="#drunken-monkey">Drunken Monkey</a></td>
+<td data-l="3rd"><b>Agile Footwork.</b> Each unarmed melee attack lets you move 5 feet for free, without provoking opportunity attacks.</td>
+<td data-l="6th"><b>Trickster Thief.</b> Reaction when a melee attack targets you: a contested roll to make the attacker drop an item.</td>
+<td data-l="11th"><b>Lost Monkey.</b> Replace one Flurry of Blows attack with the Dodge action.</td>
+</tr>
+<tr>
+<td><a href="#fanged-snake">Fanged Snake</a></td>
+<td data-l="3rd"><b>Hidden Viper.</b> Invisible from the start of your turn until you move, speak, or take an action, bonus action or reaction.</td>
+<td data-l="6th"><b>Serpent Sway.</b> Replace an attack with a sway: Wisdom save or charmed, with advantage on your attacks against it, until the end of your turn.</td>
+<td data-l="11th"><b>Venomous Bite.</b> 1 ki on a hit: Constitution save or poisoned for 1 minute, taking a martial arts die of poison damage each turn.</td>
+</tr>
+<tr>
+<td><a href="#crouching-tiger">Crouching Tiger</a></td>
+<td data-l="3rd"><b>Iron Claws.</b> +2 to your unarmed strikes' damage, which can be slashing.</td>
+<td data-l="6th"><b>Feral Pounce.</b> Reaction and 1 ki when a ranged attack targets you: leap up to your speed toward the attacker, and if you land next to it, Strength save or prone.</td>
+<td data-l="11th"><b>Low Sweep.</b> Replace an attack with a sweep: creatures you choose within 5 feet make a Strength save or fall prone, and on a fail by 5 or more their speed is 0 too.</td>
+</tr>
+<tr>
+<td><a href="#the-seventh-beast">Hidden Dragon</a><small>17th level, after all six</small></td>
+<td data-l="17th" colspan="3">Your unarmed strikes can deal acid, cold, fire, lightning or poison damage. Use your reaction to regain the ki you spent on an attack that drops a creature to 0 hit points. Spend up to 3 ki on a hit to add a martial arts die each, and deal force damage.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="ab-table-note">Every saving throw here is against your ki save DC. From 17th level, <a href="#strike-stance-shifting">Strike Stance Shifting</a> also lets a hit with an unarmed strike switch you to another style you know.</p>

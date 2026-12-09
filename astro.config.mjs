@@ -117,6 +117,21 @@ export default defineConfig({
 											collapsed: true,
 											items: [{ autogenerate: { directory: 'dnd/classes/dragon-knight' } }],
 										},
+										{
+											label: 'Druid',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/druid' } }],
+										},
+										{
+											label: 'Fighter',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/fighter' } }],
+										},
+										{
+											label: 'Monk',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/monk' } }],
+										},
 									],
 								},
 								none('Backgrounds', '/dnd/#character-options'),

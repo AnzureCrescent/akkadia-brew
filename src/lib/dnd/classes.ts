@@ -106,12 +106,21 @@ export async function getSubclasses(className: string): Promise<Subclass[]> {
 		),
 	);
 	return Promise.all(
-		pages.map(async (p) => ({
-			name: p.data.title,
-			summary: p.data.subclass!.summary,
-			href: `/${p.id}/`,
-			features: await featuresOf(p),
-		})),
+		pages.map(async (p) => {
+			const features = await featuresOf(p);
+			// Levels where a feature gives more without a heading of its own (subclass.also).
+			const problems: string[] = [];
+			for (const a of p.data.subclass!.also ?? []) {
+				const f = features.find((x) => slugify(x.name) === slugify(a.feature));
+				if (!f) {
+					problems.push(`subclass.also names "${a.feature}", which isn't one of this page's features.`);
+					continue;
+				}
+				features.push({ name: a.label ?? f.name, slug: f.slug, level: a.level, alt: a.alt });
+			}
+			failOnProblems(fileOf(p), problems);
+			return { name: p.data.title, summary: p.data.subclass!.summary, href: `/${p.id}/`, features };
+		}),
 	);
 }
 

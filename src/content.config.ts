@@ -113,8 +113,27 @@ const pageFields = z.object({
 	 * Marks a subclass page (dnd/classes/artificer/bombardier.mdx...): its card and column on its
 	 * class's overview. Its features are its ## headings followed by a line like
 	 * *3rd-level Bombardier feature*.
+	 * also: a feature that gives more at a level with no heading of its own, shown in Features by Level
+	 * (the Seven Beasts' Animal Styles at 6th and 11th): { feature, level, label?, alt? }.
 	 */
-	subclass: z.strictObject({ class: text, summary: text }).optional(),
+	subclass: z
+		.strictObject({
+			class: text,
+			summary: text,
+			also: z
+				.array(
+					z.strictObject({
+						/** One of the page's features, by its heading. */
+						feature: text,
+						level: z.number().int().min(1).max(20),
+						/** What the table shows, if not the feature's name: "Animal Styles (two more)". */
+						label: text.optional(),
+						alt: z.strictObject({ level: z.number().int().min(1).max(20), who: text }).optional(),
+					}),
+				)
+				.optional(),
+		})
+		.optional(),
 	/**
 	 * The finder lines on an infusions page (dnd/classes/artificer/infusions.mdx). Each name must
 	 * match a ### heading on the page.

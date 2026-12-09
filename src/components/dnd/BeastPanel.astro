@@ -5,6 +5,8 @@
  * (every feature paragraph that starts with its name, like ***Fierce Beast.***).
  *   <BeastPanel name="Fierce Beast" tag="Most attacks"> ...stat block... </BeastPanel>
  * name: the stat block's name, as the features write it. tag: a few words for its tab.
+ * grows={false}: no "At higher levels" box, for a stat block no later feature changes
+ * (the Circle of Roots' awakened plants).
  */
 import { beastGrowth } from '../../lib/dnd/classes';
 import { ordinal } from '../../lib/dnd/feats';
@@ -14,27 +16,30 @@ import { slugify } from '../../lib/slug';
 interface Props {
 	name: string;
 	tag?: string;
+	grows?: boolean;
 }
 
-const { name, tag = '' } = Astro.props;
-const growth = beastGrowth(Astro.locals.starlightRoute.entry, name);
+const { name, tag = '', grows = true } = Astro.props;
+const growth = grows ? beastGrowth(Astro.locals.starlightRoute.entry, name) : [];
 ---
 
 <section class="ab-beast" id={slugify(name)} data-beast={name} data-tag={tag}>
 	<slot />
-	<div class="ab-note ab-note--box ab-beast__grows">
-		<p class="ab-note__title">At higher levels</p>
-		<dl>
-			{
-				growth.map((g) => (
-					<>
-						<dt>
-							{ordinal(g.level)} level: <a href={`#${g.slug}`}>{g.feature}</a>
-						</dt>
-						<dd set:html={[...g.common, g.own].map((p) => graftInline(p)).join(' ')} />
-					</>
-				))
-			}
-		</dl>
-	</div>
+	{
+		grows && (
+			<div class="ab-note ab-note--box ab-beast__grows">
+				<p class="ab-note__title">At higher levels</p>
+				<dl>
+					{growth.map((g) => (
+						<>
+							<dt>
+								{ordinal(g.level)} level: <a href={`#${g.slug}`}>{g.feature}</a>
+							</dt>
+							<dd set:html={[...g.common, g.own].map((p) => graftInline(p)).join(' ')} />
+						</>
+					))}
+				</dl>
+			</div>
+		)
+	}
 </section>

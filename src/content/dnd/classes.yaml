@@ -27,14 +27,17 @@
 - name: Druid
   role: Full Caster
   summary: A priest of the Old Faith who wields the powers of nature and takes on animal forms, played from the books or as the Alternate Druid.
+  href: /dnd/classes/druid/
 
 - name: Fighter
   role: Martial
   summary: A master of martial combat, skilled with a variety of weapons and armor, played from the books or as the Alternate Fighter.
+  href: /dnd/classes/fighter/
 
 - name: Monk
   role: Martial
   summary: A master of martial arts, harnessing the power of the body in pursuit of physical and spiritual perfection, played from the books or as the Alternate Monk.
+  href: /dnd/classes/monk/
 
 - name: Paladin
   role: Half Caster

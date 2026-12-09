@@ -3078,3 +3078,145 @@ a.ab-stat:hover {
 .sl-markdown-content .ab-dragon-colors td[data-l='Breath'] {
 	white-space: nowrap;
 }
+
+/* Circle of Cataclysm: each element's form, its 14th-level power, and both together. */
+.sl-markdown-content .ab-cataclysm {
+	display: table;
+	width: 100%;
+	font-size: 0.9rem;
+}
+.sl-markdown-content .ab-cataclysm td {
+	vertical-align: top;
+}
+.sl-markdown-content .ab-cataclysm td:first-child small {
+	display: block;
+	min-width: 7rem;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	font-weight: normal;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-cataclysm td:first-child small {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+}
+
+/* Circle of the Intertwined: what the bonded ally gets, by level. */
+.sl-markdown-content .ab-bond {
+	display: table;
+	width: 100%;
+}
+.sl-markdown-content .ab-bond td {
+	vertical-align: top;
+}
+.sl-markdown-content .ab-bond td:first-child {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-bond td:first-child :is(small, a) {
+	display: block;
+	white-space: normal;
+}
+.sl-markdown-content .ab-bond td:first-child small {
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-bond ul {
+	margin: 0;
+	padding-inline-start: 1.1rem;
+}
+.sl-markdown-content .ab-bond li + li {
+	margin-top: 0.35rem;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-bond td:first-child :is(small, a) {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+}
+
+/* Mimic Knight: what each form of the mimic gives, by level. */
+.sl-markdown-content .ab-mimic-forms {
+	display: table;
+	width: 100%;
+	font-size: 0.9rem;
+}
+.sl-markdown-content .ab-mimic-forms td {
+	vertical-align: top;
+}
+.sl-markdown-content .ab-mimic-forms td:first-child {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-mimic-forms td:first-child a {
+	display: block;
+	white-space: normal;
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-mimic-forms ul {
+	margin: 0;
+	padding-inline-start: 1.1rem;
+}
+.sl-markdown-content .ab-mimic-forms li + li {
+	margin-top: 0.35rem;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-mimic-forms td:first-child a {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+	.sl-markdown-content .ab-mimic-forms td + td + td {
+		margin-top: 0.6rem;
+	}
+}
+
+/* Monk: the Seven Beasts' style tabs and Styles at a Glance, and the Unstoppable Force's Armor-Piercing table. */
+.sl-markdown-content .ab-style__name {
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+	font-size: 1.15rem;
+	color: var(--ab-acc);
+}
+/* The style's name shows only when the tabs don't (no JavaScript); with tabs, the tab names it. */
+.sl-markdown-content .ab-beasts:has(> .ab-beasts__tabs:not([hidden])) .ab-style__name {
+	display: none;
+}
+.sl-markdown-content .ab-style-glance {
+	display: table;
+	width: 100%;
+	font-size: 0.9rem;
+}
+.sl-markdown-content .ab-style-glance td {
+	vertical-align: top;
+}
+.sl-markdown-content .ab-style-glance :is(th, td) small {
+	display: block;
+	font-weight: 400;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-style-glance td:first-child {
+	white-space: nowrap;
+	font-weight: 700;
+}
+.sl-markdown-content .ab-piercing {
+	display: table;
+	font-size: 0.95rem;
+}
+.sl-markdown-content .ab-piercing th small {
+	display: block;
+	font-weight: 400;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-piercing td {
+	white-space: nowrap;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-style-glance td:first-child small {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+	.sl-markdown-content .ab-style-glance td + td {
+		margin-top: 0.4rem;
+	}
+}

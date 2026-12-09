@@ -6,6 +6,24 @@
 
 - date: 2026-12-08
   system: dnd
+  title: Monk
+  link: /dnd/classes/monk/
+  note: Three new Monastic Traditions, each on its own page, for the book monk and the Alternate Monk. The Way of the Immovable Object plants itself to shield its allies, the Way of the Seven Beasts fights in six animal styles and learns a seventh, and the Way of the Unstoppable Force punches through armor, resistance and anyone in its way.
+
+- date: 2026-12-08
+  system: dnd
+  title: Fighter
+  link: /dnd/classes/fighter/
+  note: A new Martial Archetype, the Mimic Knight, for the book fighter and the Alternate Fighter. Its fighters bond with a mimic that becomes their weapon, armor or shield, grabs and bites their foes, splits into two mimics at 10th level, and spawns a swarm of them from 15th.
+
+- date: 2026-12-08
+  system: dnd
+  title: Druid
+  link: /dnd/classes/druid/
+  note: Four new Druid Circles, each on its own page, for the book druid and the Alternate Druid. The Circle of Cataclysm turns into a living storm, earthquake or wildfire, the Circle of the Intertwined bonds with an ally, the Circle of Roots brews healing remedies and awakens a plant, and the Circle of Thorns fights with a deadlier thorn whip.
+
+- date: 2026-12-08
+  system: dnd
   title: Dragon Knight
   link: /dnd/classes/dragon-knight/
   note: The first whole new class on the site. Dragon knights fight beside a dragon companion that grows from a clumsy hatchling into a breath-wielding mount. Its class features, the dragon's stat block, and the Rider, Elemental, Platinum and Shadow Practices each have a page.

@@ -8,8 +8,15 @@
  *   </BeastPanel>
  *   </BeastTabs>
  * A link to #ambushing-beast (the panel's anchor) opens that tab. Without JavaScript, every stat block shows.
+ * label: what the tabs choose between, for screen readers (default "Primeval Beast").
  */
 import { failOnProblems } from '../../lib/checks';
+
+interface Props {
+	label?: string;
+}
+
+const { label = 'Primeval Beast' } = Astro.props;
 
 const html = await Astro.slots.render('default');
 const panels = [...html.matchAll(/<section[^>]*\bid="([^"]+)"[^>]*\bdata-beast="([^"]+)"[^>]*\bdata-tag="([^"]*)"/g)].map(
@@ -22,7 +29,7 @@ if (panels.length < 2) {
 ---
 
 <div class="ab-beasts" data-beasts>
-	<div class="ab-graft__tabs ab-beasts__tabs" role="tablist" aria-label="Primeval Beast" hidden>
+	<div class="ab-graft__tabs ab-beasts__tabs" role="tablist" aria-label={label} hidden>
 		{
 			panels.map((p, i) => (
 				<button
