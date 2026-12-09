@@ -1,0 +1,81 @@
+---
+/**
+ * "Your Horseman" on the Oath of the Four Horsemen page. Choosing a Horseman hides the
+ * other three's tenets, spells and options on the page; "All" shows everything.
+ *   <HorsemanPicker />
+ *
+ * What it hides (CSS in theme.css section 15, .ab-horseman):
+ *   - any element marked data-horseman="pestilence" | "war" | "famine" | "death",
+ *   - the other Horsemen's columns of the spells table inside div.ab-horsemen-spells
+ *     (columns by position: 3 Pestilence, 4 War, 5 Famine, 6 Death),
+ *   - the "Zombie" entry in "On this page" for anyone but Death.
+ * Horsemen at a Glance keeps all four rows and highlights yours (tr[data-horseman-row]).
+ *
+ * The choice is kept on this device (localStorage akkadia-dnd-horseman). The script is
+ * inline and sits right after the buttons, so it sets html[data-ab-horseman] before the
+ * rest of the page is drawn and a saved choice doesn't flash the other three first.
+ * Without JavaScript the picker stays hidden and the page shows all four.
+ */
+const HORSEMEN = ['Pestilence', 'War', 'Famine', 'Death'];
+---
+
+<div class="ab-horseman" data-ab-horseman-picker hidden data-pagefind-ignore>
+	<p class="ab-horseman__label" id="ab-horseman-label">Your Horseman</p>
+	<div class="ab-chips" role="group" aria-labelledby="ab-horseman-label">
+		<button type="button" class="ab-chip" data-pick="" aria-pressed="true">All</button>
+		{
+			HORSEMEN.map((h) => (
+				<button type="button" class="ab-chip" data-pick={h.toLowerCase()} aria-pressed="false">
+					{h}
+				</button>
+			))
+		}
+	</div>
+	<p class="ab-horseman__note" data-horseman-note aria-live="polite">
+		Choose yours to hide the other three on this page. <a href="#horsemen-at-a-glance">Horsemen at a Glance</a>, at the end, compares all four.
+	</p>
+</div>
+<script is:inline>
+	(() => {
+		const KEY = 'akkadia-dnd-horseman';
+		const NAMES = { pestilence: 'Pestilence', war: 'War', famine: 'Famine', death: 'Death' };
+		const box = document.currentScript && document.currentScript.previousElementSibling;
+		if (!box || !box.matches('[data-ab-horseman-picker]')) return;
+		const note = box.querySelector('[data-horseman-note]');
+		const allNote = note.innerHTML;
+		const read = () => {
+			try {
+				const v = localStorage.getItem(KEY) || '';
+				return v in NAMES ? v : '';
+			} catch {
+				return '';
+			}
+		};
+		const apply = (v) => {
+			const root = document.documentElement;
+			if (v) root.dataset.abHorseman = v;
+			else delete root.dataset.abHorseman;
+			for (const b of box.querySelectorAll('[data-pick]')) {
+				b.setAttribute('aria-pressed', String(b.dataset.pick === v));
+			}
+			note.innerHTML = v
+				? `Showing ${NAMES[v]} only. Choose All to see the other three, or compare them in <a href="#horsemen-at-a-glance">Horsemen at a Glance</a>.`
+				: allNote;
+		};
+		box.addEventListener('click', (e) => {
+			const b = e.target.closest('[data-pick]');
+			if (!b) return;
+			const v = b.dataset.pick;
+			try {
+				if (v) localStorage.setItem(KEY, v);
+				else localStorage.removeItem(KEY);
+			} catch {}
+			apply(v);
+		});
+		addEventListener('storage', (e) => {
+			if (e.key === KEY) apply(read());
+		});
+		box.hidden = false;
+		apply(read());
+	})();
+</script>

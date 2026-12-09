@@ -42,6 +42,7 @@
 - name: Paladin
   role: Half Caster
   summary: A holy warrior bound to a sacred oath, played from the books or as the Alternate Paladin.
+  href: /dnd/classes/paladin/
 
 - name: Ranger
   role: Half Caster

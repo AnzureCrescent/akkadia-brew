@@ -6,6 +6,12 @@
 
 - date: 2026-12-08
   system: dnd
+  title: Paladin
+  link: /dnd/classes/paladin/
+  note: Two new Sacred Oaths, each on its own page, for the book paladin and the Alternate Paladin. The Oath of the Four Horsemen channels Pestilence, War, Famine or Death, and the Oath of Mourning takes on its allies' pain, drops its foes to their knees in grief, and fights on at 0 hit points.
+
+- date: 2026-12-08
+  system: dnd
   title: Monk
   link: /dnd/classes/monk/
   note: Three new Monastic Traditions, each on its own page, for the book monk and the Alternate Monk. The Way of the Immovable Object plants itself to shield its allies, the Way of the Seven Beasts fights in six animal styles and learns a seventh, and the Way of the Unstoppable Force punches through armor, resistance and anyone in its way.

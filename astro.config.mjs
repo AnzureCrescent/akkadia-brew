@@ -132,6 +132,11 @@ export default defineConfig({
 											collapsed: true,
 											items: [{ autogenerate: { directory: 'dnd/classes/monk' } }],
 										},
+										{
+											label: 'Paladin',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/paladin' } }],
+										},
 									],
 								},
 								none('Backgrounds', '/dnd/#character-options'),

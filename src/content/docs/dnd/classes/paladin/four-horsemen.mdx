@@ -1,0 +1,254 @@
+---
+title: Oath of the Four Horsemen
+description: A Sacred Oath for paladins who embody Pestilence, War, Famine or Death, heralding the end of one age to pave the way for the next.
+sidebar:
+  order: 1
+# Its card and column on the Paladin overview. The features come from the headings below:
+# every ## heading followed by a line like *3rd-level Four Horsemen feature* is a feature.
+subclass:
+  class: Paladin
+  summary: Chooses Pestilence, War, Famine or Death, and draws its spells, Channel Divinity, aura and final apocalyptic form from that Horseman.
+---
+
+import HorsemanPicker from '~/components/dnd/HorsemanPicker.astro';
+
+The Oath of the Four Horsemen calls to those who embody the primal forces of destruction, heralding the end of one age to pave the way for the next. These paladins are avatars of the Four Horsemen: Pestilence, War, Famine, and Death. Each paladin chooses one of these archetypes, channeling its power to bring fear, judgment, and inevitable change upon the world.
+
+<HorsemanPicker />
+
+## Tenets of the Four Horsemen
+
+Paladins who swear the Oath of the Four Horsemen follow these tenets, with slight variations depending on their chosen Horseman.
+
+***Inevitability.*** All things end. Embrace this truth and use it to guide your path.
+
+***Balance Through Destruction.*** Destruction without purpose is chaos. Each act of ruin should serve a greater purpose.
+
+***Empower the Cycle.*** Recognize your role in the cosmic cycle of decay and renewal.
+
+***Judgment.*** The strong must wield power responsibly; the weak must be given a chance to prove their worth.
+
+Each Horseman adds a tenet tied to its aspect:
+
+<p data-horseman="pestilence">***Pestilence.*** Spread knowledge of the world's fragility and the endurance required to survive.</p>
+
+<p data-horseman="war">***War.*** Strive to overcome all opposition and prove that strength is absolute.</p>
+
+<p data-horseman="famine">***Famine.*** Teach others the value of sustenance by withholding it when necessary.</p>
+
+<p data-horseman="death">***Death.*** Ensure all things meet their final rest when the time comes.</p>
+
+## Oath Spells
+
+*3rd-level Four Horsemen feature*
+
+When you take this oath, choose a Horseman of the Apocalypse to draw power from: Pestilence, War, Famine, or Death.
+
+You gain oath spells at the paladin levels listed in the Oath of the Four Horsemen Spells table: the spells in the All column, and those in your Horseman's column.
+
+<p class="ab-table-title">Oath of the Four Horsemen Spells</p>
+
+<div class="ab-horsemen-spells">
+
+| Paladin Level | All | Pestilence | War | Famine | Death |
+|:-------------:|:----|:-----------|:----|:-------|:------|
+| 3rd  | *cause fear* | *bad blood*\* | *wrathful smite* | *rotting curse*\* | *ray of sickness* |
+| 5th  | *find steed* | *vicious vapors*\* | *instant counter*\* | *ray of enfeeblement* | *unholy wave*\* |
+| 9th  | *crusader's mantle* | *stinking cloud*\* | *enemies abound* | [*decay and desiccation*](/dnd/spells/3rd-level/decay-and-desiccation/)\* | *vampiric touch* |
+| 13th | *staggering smite* | *sickening radiance* | *dimension cutter*\* | *blight* | *spirit of death* |
+| 17th | *destructive wave* | *contagion* | *vorpal weapon*\* | *curse of impotence*\* | *killing curse*\* |
+
+</div>
+
+<p class="ab-table-note">\* From *Kibbles' Casting Compendium*.</p>
+
+## Channel Divinity
+
+*3rd-level Four Horsemen feature*
+
+You gain the following two Channel Divinity options.
+
+<div class="ab-traits">
+
+***Herald of the Horsemen.*** You invoke the essence of your Horseman. The effect depends on which Horseman you chose:
+
+<ul>
+	<li data-horseman="pestilence">***Pestilence.*** As an action, you unleash a wave of noxious energy. Each creature of your choice that you can see within 10 feet of you must succeed on a Constitution saving throw or be poisoned for 1 minute. While poisoned this way, a creature takes radiant or necrotic damage (your choice) equal to your Charisma modifier at the start of each of its turns.</li>
+	<li data-horseman="war">***War.*** As an action, you exude an infuriating presence. Each creature of your choice that you can see within 30 feet of you must succeed on a Wisdom saving throw or go berserk. On each of its turns while berserk, the creature must use its action to attack the nearest creature it can see. If it can make more than one attack (with Extra Attack or Multiattack, for example), it must make them all, moving on to the next nearest creature when its current target drops to 0 hit points. If it has more than one possible target, it attacks one at random. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The effect also ends if the creature starts its turn with no other creatures within 30 feet of it.</li>
+	<li data-horseman="famine">***Famine.*** As an action, you curse the area within 20 feet of you, creating a zone of scarcity for 1 minute. The zone moves with you. Each hostile creature in the zone must succeed on a Constitution saving throw or have disadvantage on attack rolls and saving throws while it's in the zone. A creature makes this saving throw only once, the first time it's in the zone: when you create the zone, or the first time it enters the zone or starts its turn there.</li>
+	<li data-horseman="death">***Death.*** As a bonus action, you mark a creature you can see within 30 feet of you for judgment, and a scythe-like mark appears on it. You have advantage on attack rolls against the creature for 1 minute, or until it drops to 0 hit points or falls unconscious. If it drops to 0 hit points before the minute is up, you can transfer the mark to a different creature within 30 feet of you (no action required).</li>
+</ul>
+
+***Apocalyptic Strike.*** When you hit a creature with a melee weapon attack, you can use your Channel Divinity to invoke the might of your Horseman. The target takes an extra 2d10 damage and suffers an effect based on your Horseman:
+
+<ul>
+	<li data-horseman="pestilence">***Pestilence.*** The target must succeed on a Constitution saving throw or be poisoned for 1 minute.</li>
+	<li data-horseman="war">***War.*** The target must succeed on a Strength saving throw or be knocked prone.</li>
+	<li data-horseman="famine">***Famine.*** The target's speed is reduced to 0 until the start of its next turn.</li>
+	<li data-horseman="death">***Death.*** The target must succeed on a Wisdom saving throw or be frightened for 1 minute.</li>
+</ul>
+
+</div>
+
+<p class="ab-table-note">An Alternate Paladin, which has no Channel Divinity, expends 2 Divine Fervor to use one of these options, and their saving throws use its spell save DC.</p>
+
+## Aura of the Horsemen
+
+*7th-level Four Horsemen feature*
+
+You radiate an aura that reflects your Horseman. The aura extends 10 feet from you, and it's active while you're conscious.
+
+<div class="ab-traits">
+
+<p data-horseman="pestilence">***Pestilence.*** When a hostile creature starts its turn in the aura, it takes poison damage equal to your Charisma modifier. This damage increases to twice your Charisma modifier at 18th level.</p>
+
+<p data-horseman="war">***War.*** Allies in the aura have advantage on initiative rolls and on saving throws against being frightened.</p>
+
+<p data-horseman="famine">***Famine.*** Hostile creatures in the aura can't regain hit points.</p>
+
+<p data-horseman="death">***Death.*** When a Small or larger creature within 10 feet of you dies, you or an ally in the aura gains temporary hit points equal to your Charisma modifier + your paladin level.</p>
+
+</div>
+
+At 18th level, the range of this aura increases to 30 feet.
+
+## Judgment of the Horseman
+
+*15th-level Four Horsemen feature*
+
+You gain a benefit based on your Horseman.
+
+<div class="ab-traits">
+
+<p data-horseman="pestilence">***Pestilence.*** A creature poisoned by you has disadvantage on saving throws against your spells and abilities.</p>
+
+<p data-horseman="war">***War.*** When you're hit by a melee attack, you can use your reaction to make a melee weapon attack with advantage against the attacker.</p>
+
+<p data-horseman="famine">***Famine.*** When a creature within 10 feet of you makes a saving throw, you can use your reaction to impose disadvantage on the roll.</p>
+
+<p data-horseman="death">***Death.*** When you're reduced to 0 hit points but not killed outright, you can use your reaction to make a melee weapon attack. If the attack hits, you regain hit points equal to half the damage it deals.</p>
+
+</div>
+
+## Aspect of Apocalypse
+
+*20th-level Four Horsemen feature*
+
+As an action, you can transform into a harbinger of the apocalypse. For 1 minute, you gain the following benefit based on your Horseman.
+
+<div class="ab-traits">
+
+<p data-horseman="pestilence">***Pestilence.*** At the start of each of your turns, each creature of your choice within 30 feet of you must succeed on a Constitution saving throw against your paladin spell save DC or take 3d10 necrotic damage and be poisoned until the end of your next turn.</p>
+
+<p data-horseman="war">***War.*** Your weapon attacks score a critical hit on a roll of 18–20, and they deal an extra 2d8 radiant damage on a hit.</p>
+
+<p data-horseman="famine">***Famine.*** When you hit a creature with a melee weapon attack, it must succeed on a Constitution saving throw against your paladin spell save DC or gain 1 [Exhaust](/dnd/exhaust-and-stress/#exhaust).</p>
+
+<p data-horseman="death">***Death.*** Your attacks deal an extra 2d8 necrotic damage on a hit, and when you reduce a creature to 0 hit points, you can raise it as a zombie under your control for 1 hour. It uses the [zombie stat block](#zombie) and obeys your spoken commands.</p>
+
+</div>
+
+Once you use this feature, you can't use it again until you finish a long rest.
+
+<div data-horseman="death">
+
+### Zombie
+
+Creatures you raise with Aspect of Apocalypse (Death) use this stat block.
+
+<div class="ab-statblock">
+
+<p class="ab-statblock__name">Zombie</p>
+
+<p class="ab-statblock__type">Medium undead, neutral evil</p>
+
+---
+
+**Armor Class** 8
+
+**Hit Points** 22 (3d8 + 9)
+
+**Speed** 20 ft.
+
+---
+
+| STR | DEX | CON | INT | WIS | CHA |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 13 (+1) | 6 (−2) | 16 (+3) | 3 (−4) | 6 (−2) | 5 (−3) |
+
+---
+
+**Saving Throws** Wis +0
+
+**Damage Immunities** poison
+
+**Condition Immunities** poisoned
+
+**Senses** darkvision 60 ft., passive Perception 8
+
+**Languages** understands all languages it spoke in life but can't speak
+
+**Challenge** 1/4 (50 XP)
+
+---
+
+***Undead Fortitude.*** If damage reduces the zombie to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the zombie drops to 1 hit point instead.
+
+<p class="ab-statblock__section">Actions</p>
+
+***Slam.*** *Melee Weapon Attack:* +3 to hit, reach 5 ft., one target. *Hit:* 4 (1d6 + 1) bludgeoning damage.
+
+</div>
+
+<p class="ab-srd">
+	The zombie stat block is material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC
+	and available at <a href="https://dnd.wizards.com/resources/systems-reference-document">https://dnd.wizards.com/resources/systems-reference-document</a>.
+	The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at
+	<a href="https://creativecommons.org/licenses/by/4.0/legalcode">https://creativecommons.org/licenses/by/4.0/legalcode</a>.
+</p>
+
+</div>
+
+## Horsemen at a Glance
+
+What each Horseman gives you, in one line per feature. The Herald and the Strike each take your Channel Divinity.
+
+<div class="ab-scroll">
+<table class="ab-table ab-stack ab-horsemen">
+<thead>
+<tr><th>Horseman</th><th>Channel Divinity<small>3rd level</small></th><th>Aura<small>7th level</small></th><th>Judgment<small>15th level</small></th><th>Aspect<small>20th level</small></th></tr>
+</thead>
+<tbody>
+<tr data-horseman-row="pestilence">
+<td>Pestilence</td>
+<td data-l="Channel Divinity"><b>Herald.</b> Action: creatures you choose within 10 feet are poisoned for 1 minute (Constitution) and take your Charisma modifier in radiant or necrotic damage each turn.<span class="ab-horsemen__strike"><b>Strike.</b> +2d10, poisoned for 1 minute (Constitution).</span></td>
+<td data-l="Aura">Foes that start their turn in it take poison damage equal to your Charisma modifier, twice that from 18th level.</td>
+<td data-l="Judgment">Creatures you've poisoned have disadvantage on saves against your spells and abilities.</td>
+<td data-l="Aspect">At the start of each of your turns, creatures you choose within 30 feet take 3d10 necrotic damage and are poisoned (Constitution).</td>
+</tr>
+<tr data-horseman-row="war">
+<td>War</td>
+<td data-l="Channel Divinity"><b>Herald.</b> Action: creatures you choose within 30 feet go berserk and attack the nearest creature (Wisdom, repeated each turn).<span class="ab-horsemen__strike"><b>Strike.</b> +2d10, knocked prone (Strength).</span></td>
+<td data-l="Aura">Allies have advantage on initiative and on saves against being frightened.</td>
+<td data-l="Judgment">Reaction when a melee attack hits you: attack the attacker with advantage.</td>
+<td data-l="Aspect">Critical hits on 18–20, and +2d8 radiant damage on weapon hits.</td>
+</tr>
+<tr data-horseman-row="famine">
+<td>Famine</td>
+<td data-l="Channel Divinity"><b>Herald.</b> Action: a 20-foot zone that moves with you for 1 minute; foes in it have disadvantage on attacks and saves (Constitution, once each).<span class="ab-horsemen__strike"><b>Strike.</b> +2d10, and its speed is 0 until the start of its next turn (no save).</span></td>
+<td data-l="Aura">Foes in it can't regain hit points.</td>
+<td data-l="Judgment">Reaction: give disadvantage on a save made within 10 feet of you.</td>
+<td data-l="Aspect">Your melee hits give 1 Exhaust (Constitution).</td>
+</tr>
+<tr data-horseman-row="death">
+<td>Death</td>
+<td data-l="Channel Divinity"><b>Herald.</b> Bonus action: mark a creature within 30 feet for advantage on your attacks against it for 1 minute; the mark moves on when it drops.<span class="ab-horsemen__strike"><b>Strike.</b> +2d10, frightened for 1 minute (Wisdom).</span></td>
+<td data-l="Aura">When a Small or larger creature dies within 10 feet of you, you or an ally gains your Charisma modifier + paladin level in temporary hit points.</td>
+<td data-l="Judgment">Reaction when you drop to 0 hit points: a melee attack that heals you for half its damage.</td>
+<td data-l="Aspect">+2d8 necrotic damage on your attacks, and creatures you drop rise as your zombies for 1 hour.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="ab-table-note">The ability in parentheses is the saving throw, always against your paladin spell save DC. An Alternate Paladin pays 2 Divine Fervor for the Herald or the Strike. The aura reaches 10 feet, and 30 feet from 18th level. Aspect of Apocalypse lasts 1 minute, once per long rest.</p>
