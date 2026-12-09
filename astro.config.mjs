@@ -150,6 +150,11 @@ export default defineConfig({
 											collapsed: true,
 											items: [{ autogenerate: { directory: 'dnd/classes/rogue' } }],
 										},
+										{
+											label: 'Spellseeker',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/spellseeker' } }],
+										},
 									],
 								},
 								none('Backgrounds', '/dnd/#character-options'),

@@ -57,6 +57,7 @@
 - name: Spellseeker
   role: Full Caster
   summary: A wandering scholar who learns spells by watching others cast them, drawing on every class's spell list and borrowing their features as the research deepens.
+  href: /dnd/classes/spellseeker/
 
 - name: Titan
   role: Martial

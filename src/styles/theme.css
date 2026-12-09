@@ -2837,6 +2837,12 @@ a.ab-cond {
 .sl-markdown-content .ab-subclass-table td a {
 	white-space: nowrap;
 }
+/* With four or more subclasses with long names (the Spellseeker's "Student of …"), headers and
+   feature names may wrap, so the table fits the page instead of scrolling. */
+.sl-markdown-content .ab-subclass-table--wrap th,
+.sl-markdown-content .ab-subclass-table--wrap td a {
+	white-space: normal;
+}
 
 /* A creature's stat block, like the Porter's carryall. */
 .sl-markdown-content .ab-statblock {
@@ -3436,4 +3442,42 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 		display: inline;
 		margin-inline-start: 0.35rem;
 	}
+}
+
+/* Spellseeker: the class table, with its 9 spell slot columns. It scrolls sideways on narrow
+   screens, keeping the Level column in place. The header has two rows: Level, Proficiency Bonus,
+   Features and Cantrips Known span both; the second row is 1st to 9th. */
+.sl-markdown-content .ab-slots {
+	font-size: 0.875rem;
+}
+.sl-markdown-content .ab-slots :is(th, td) {
+	padding: 0.45rem 0.3rem;
+	text-align: center;
+}
+.sl-markdown-content .ab-slots th {
+	vertical-align: bottom;
+}
+.sl-markdown-content .ab-slots :is(thead tr:first-child th:first-child, td:first-child) {
+	position: sticky;
+	inset-inline-start: 0;
+	z-index: 1;
+	padding-inline: 0.6rem;
+	background: var(--ab-bg);
+	text-align: start;
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-slots thead tr:first-child th:first-child {
+	background: var(--ab-panel);
+}
+.sl-markdown-content .ab-slots :is(thead tr:first-child th:nth-child(3), td:nth-child(3)) {
+	min-width: 9.5rem;
+	padding-inline: 0.6rem;
+	text-align: start;
+}
+.sl-markdown-content .ab-slots .ab-slots__group {
+	border-bottom: 1px solid var(--ab-line);
+}
+.sl-markdown-content .ab-slots tbody tr:nth-child(even),
+.sl-markdown-content .ab-slots tbody tr:nth-child(even) td:first-child {
+	background: var(--ab-row);
 }

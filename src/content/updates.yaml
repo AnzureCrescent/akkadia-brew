@@ -6,6 +6,12 @@
 
 - date: 2026-12-09
   system: dnd
+  title: Spellseeker
+  link: /dnd/classes/spellseeker/
+  note: A whole new class, the spellseeker, with its class features and four Mystical Focuses. Spellseekers learn spells by watching other creatures cast them and recreating what they saw, draw on every class's spell list, and borrow features from the classes whose spells they prepare.
+
+- date: 2026-12-09
+  system: dnd
   title: Rogue
   link: /dnd/classes/rogue/
   note: A new Roguish Archetype, the Mirror Duelist, for the book rogue and the Alternate Rogue. Its rogues fight surrounded by illusory duplicates of themselves that take hits in their place, mark the foes who break them, and let them teleport, vanish or strike harder as each one shatters.
