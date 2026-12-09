@@ -2793,14 +2793,6 @@ a.ab-cond {
 
 /* 15. Classes --------------------------------------------------------------- */
 
-/* "Full rules →" on a class card that has pages of its own. */
-.ab-card span.ab-card__more {
-	margin-top: 0.5rem;
-	color: var(--ab-link);
-	font-size: 0.875rem;
-	font-weight: 600;
-}
-
 /* The line under each feature's heading: "3rd-level Porter feature". */
 .sl-markdown-content p.ab-feature-line {
 	margin-top: 0.25rem;
