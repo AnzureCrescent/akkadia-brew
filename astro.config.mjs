@@ -145,6 +145,11 @@ export default defineConfig({
 											collapsed: true,
 											items: [{ autogenerate: { directory: 'dnd/classes/ranger' } }],
 										},
+										{
+											label: 'Rogue',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/rogue' } }],
+										},
 									],
 								},
 								none('Backgrounds', '/dnd/#character-options'),

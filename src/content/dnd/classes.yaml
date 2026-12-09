@@ -52,6 +52,7 @@
 - name: Rogue
   role: Martial
   summary: A scoundrel who uses stealth and trickery to overcome obstacles and enemies, played from the books or as the Alternate Rogue.
+  href: /dnd/classes/rogue/
 
 - name: Spellseeker
   role: Full Caster

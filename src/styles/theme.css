@@ -3388,3 +3388,52 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 		margin-inline-start: 0.35rem;
 	}
 }
+
+/* Mirror Duelist (Rogue): Minor illusion in brief, the Duelist's Mirror Image box
+   (rule names in the accent colour, like a trait panel), and Duplicates at a Glance. */
+.sl-markdown-content .ab-spell-brief {
+	max-width: 40rem;
+}
+.sl-markdown-content .ab-mirror-rules > p > :is(strong, em):first-child,
+.sl-markdown-content .ab-mirror-rules > p > :is(strong, em):first-child > :is(strong, em) {
+	color: var(--ab-acc);
+}
+.sl-markdown-content .ab-duplicates {
+	display: table;
+	width: 100%;
+	table-layout: fixed;
+	font-size: 0.9rem;
+}
+/* Same column widths in both tables, so they line up. */
+.sl-markdown-content .ab-duplicates th:first-child {
+	width: 28%;
+}
+.sl-markdown-content .ab-duplicates th:nth-child(2) {
+	width: 38%;
+}
+.sl-markdown-content .ab-duplicates td {
+	vertical-align: top;
+}
+.sl-markdown-content .ab-duplicates td:first-child {
+	font-weight: 700;
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-duplicates td small {
+	display: block;
+	font-weight: 400;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	white-space: normal;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-duplicates td + td {
+		margin-top: 0.4rem;
+	}
+	.sl-markdown-content .ab-duplicates td:first-child {
+		white-space: normal;
+	}
+	.sl-markdown-content .ab-duplicates td:first-child small {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+}

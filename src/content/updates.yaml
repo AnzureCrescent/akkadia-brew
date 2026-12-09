@@ -6,6 +6,12 @@
 
 - date: 2026-12-09
   system: dnd
+  title: Rogue
+  link: /dnd/classes/rogue/
+  note: A new Roguish Archetype, the Mirror Duelist, for the book rogue and the Alternate Rogue. Its rogues fight surrounded by illusory duplicates of themselves that take hits in their place, mark the foes who break them, and let them teleport, vanish or strike harder as each one shatters.
+
+- date: 2026-12-09
+  system: dnd
   title: Ranger
   link: /dnd/classes/ranger/
   note: A new Ranger Conclave, the Spirited Conclave, for the book ranger and the Alternate Ranger. Its rangers call a random spirit effect onto their marked prey with every hit, trap souls to question them, slip through walls as spirits, and answer blows with ghostly shields and bursts of force.
