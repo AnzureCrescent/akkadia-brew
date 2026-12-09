@@ -3595,7 +3595,7 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 	vertical-align: top;
 }
 .sl-markdown-content .ab-cspells td:first-child {
-	width: 38%;
+	width: 55%;
 }
 .sl-markdown-content .ab-cspells__trad {
 	display: block;
@@ -3629,11 +3629,6 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 }
 .sl-markdown-content .ab-spirit-picker .ab-chips {
 	margin-top: 0.5rem;
-}
-.sl-markdown-content .ab-spirit-picker__note {
-	margin-top: 0.6rem;
-	color: var(--ab-muted);
-	font-size: 0.875rem;
 }
 
 /* Voyager: Expanded Spells at a Glance (Harmonic Spirits; a spirit per row, a column per

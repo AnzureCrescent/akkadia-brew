@@ -1,7 +1,8 @@
 ---
 /**
- * The filters over a class's spell tables (the Voyager Spell List): search, level, where a spell
- * comes from, and the group picker (Your spirits). Put it once, above the tables:
+ * The filters over a class's spell tables (the Voyager Spell List): search, level, the class's
+ * list or its groups' spells, and the group picker (Your spirits). A group's own spells (the
+ * spirits') show only for the groups picked. Put it once, above the tables:
  *   <ClassSpellTools class="Voyager" />
  * then one <ClassSpellTable class="Voyager" level={0} /> under each level's heading.
  * The spells come from src/content/dnd/class-spells/<class>.yaml and the Spells compendium
@@ -16,22 +17,21 @@ interface Props {
 }
 const data = await getClassSpells(Astro.props.class);
 const { group } = data;
-// Picking spirits hides the rows only the other spirits give (tr[data-only]); one rule per spirit.
+// A spirit's own spells (tr[data-only]) show only while it's picked; one rule per spirit.
 const hideRules = (group?.items ?? [])
-	.map((g) => `html[data-ab-spirits]:not([data-ab-spirits~='${g.key}']) .ab-cspells tr[data-only='${g.key}'] { display: none; }`)
+	.map((g) => `html:not([data-ab-spirits~='${g.key}']) .ab-cspells tr[data-only='${g.key}'] { display: none; }`)
 	.join('\n');
 const fromChips: [string, string][] = [
 	['', 'From anywhere'],
 	['list', `${data.className} list`],
 	...(group ? ([['group', group.chip]] as [string, string][]) : []),
-	['access', 'Expanded Access'],
 ];
 ---
 
-<div class="ab-cspell-tools" data-ab-cspell-tools data-total={data.total} data-pagefind-ignore>
+<div class="ab-cspell-tools" data-ab-cspell-tools data-pagefind-ignore>
 	<div class="ab-finder__tools">
 		<input class="ab-input" type="search" data-q placeholder="Filter spells, e.g. charm or fire" aria-label="Filter spells" />
-		<span class="ab-count" data-count aria-live="polite">{data.total} spells</span>
+		<span class="ab-count" data-count aria-live="polite"></span>
 	</div>
 	<div class="ab-chips" role="group" aria-label="Spell level">
 		<button type="button" class="ab-chip" data-level="" aria-pressed="true">All levels</button>
@@ -55,6 +55,7 @@ const fromChips: [string, string][] = [
 	{group && <style is:inline set:html={hideRules} />}
 	{group && <SpiritPicker label={group.label} items={group.items} storage={group.storage} />}
 	<p class="ab-cspell-tools__empty" data-empty hidden>No spell fits all of that. Try fewer filters.</p>
+	{group && <p class="ab-cspell-tools__empty" data-pick-first hidden>Pick your {group.chip.toLowerCase()} above to see their spells.</p>}
 </div>
 
 <script>
@@ -65,6 +66,7 @@ const fromChips: [string, string][] = [
 		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
 		const count = tools.querySelector<HTMLElement>('[data-count]')!;
 		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
+		const pickFirst = tools.querySelector<HTMLElement>('[data-pick-first]');
 		let level = '';
 		let from = '';
 
@@ -76,14 +78,14 @@ const fromChips: [string, string][] = [
 
 		function draw() {
 			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-			// With some spirits picked, the Spirits chip shows only theirs.
+			// The Spirits chip shows the picked spirits' spells only.
 			const picked = (document.documentElement.dataset.abSpirits ?? '').split(' ').filter(Boolean);
 			for (const row of rows) {
 				const d = row.dataset;
 				const groups = (d.groups ?? '').split(' ').filter(Boolean);
 				row.hidden = !(
 					(!from || (d.from ?? '').split(' ').includes(from)) &&
-					(from !== 'group' || !picked.length || groups.some((g) => picked.includes(g))) &&
+					(from !== 'group' || groups.some((g) => picked.includes(g))) &&
 					words.every((w) => (d.text ?? '').includes(w))
 				);
 			}
@@ -97,8 +99,10 @@ const fromChips: [string, string][] = [
 				const h = headingOf(s);
 				if (h) h.style.display = visible === 0 ? 'none' : '';
 			}
-			empty.hidden = shown > 0;
-			count.textContent = `${shown} of ${tools!.dataset.total} spells`;
+			const needPick = from === 'group' && !picked.length && Boolean(pickFirst);
+			empty.hidden = shown > 0 || needPick;
+			if (pickFirst) pickFirst.hidden = !needPick;
+			count.textContent = `${shown} ${shown === 1 ? 'spell' : 'spells'}`;
 		}
 
 		tools.addEventListener('click', (e) => {

@@ -28,7 +28,7 @@ export interface ClassSpellRow {
 	/** Spells with no card: the book's tag and full name. */
 	book?: { tag: string; name: string };
 	from: SpellFrom[];
-	/** Words to search: name, school, book, where it comes from. */
+	/** Words to search: name, school, book, summary, and the group (spirit) that gives it. */
 	text: string;
 }
 
@@ -125,7 +125,7 @@ async function load(className: string): Promise<ClassSpellData> {
 			r.spell ? r.spell.source.tag : r.book?.tag,
 			r.spell ? r.spell.source.name : r.book?.name,
 			r.spell?.summary,
-			...r.from.map((f) => f.label),
+			...r.from.filter((f) => f.kind === 'group').map((f) => f.label),
 		]
 			.filter(Boolean)
 			.join(' ')

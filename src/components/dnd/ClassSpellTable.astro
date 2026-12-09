@@ -1,10 +1,12 @@
 ---
 /**
  * One level of a class's spell list (the Voyager Spell List): every spell of that level the class
- * can get, A to Z, with its school, book and where it comes from. Put it under the level's heading:
+ * can get, A to Z, with its school and book. Put it under the level's heading:
  *   <ClassSpellTable class="Voyager" level={1} />
  * A spell with a card in the Spells compendium links to it (with its ALT tag, tradition and
  * summary, as on the compendium's own tables). The filters are in ClassSpellTools.astro.
+ * A spell only a group gives (a spirit's, tr[data-only]) shows only when that group is picked;
+ * spells from Expanded Access count as the class's list (data-from="list").
  */
 import { failOnProblems } from '../../lib/checks';
 import { getClassSpells } from '../../lib/dnd/class-spells';
@@ -31,7 +33,6 @@ const rows = found!.rows;
 					<th>Spell</th>
 					<th>School</th>
 					<th>Source</th>
-					<th>From</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -41,7 +42,7 @@ const rows = found!.rows;
 						const only = groups.length === r.from.length && groups.length === 1 ? groups[0].key : undefined;
 						return (
 							<tr
-								data-from={[...new Set(r.from.map((f) => f.kind))].join(' ')}
+								data-from={[...new Set(r.from.map((f) => (f.kind === 'group' ? 'group' : 'list')))].join(' ')}
 								data-groups={groups.length ? groups.map((g) => g.key).join(' ') : undefined}
 								data-only={only}
 								data-text={r.text}
@@ -66,14 +67,6 @@ const rows = found!.rows;
 											<small class="ab-src__name">{r.book!.name}</small>
 										</>
 									)}
-								</td>
-								<td data-l="From">
-									{r.from.map((f, i) => (
-										<>
-											{i > 0 && ', '}
-											{f.href ? <a href={f.href}>{f.label}</a> : f.label}
-										</>
-									))}
 								</td>
 							</tr>
 						);

@@ -1,8 +1,8 @@
 ---
 /**
  * "Your spirits" on the Voyager Spell List (rendered by ClassSpellTools.astro, from the groups:
- * in src/content/dnd/class-spells/voyager.yaml). Any number can be picked. Picking some hides the
- * spells that only the other spirits give; with none picked, every spirit's spells show.
+ * in src/content/dnd/class-spells/voyager.yaml). Any number can be picked. A spirit's own spells
+ * show in the tables only while it's picked.
  *
  * The choice is kept on this device (localStorage, the key from the YAML; the keys joined by
  * spaces). The script is inline and sits right after the buttons, so it sets
@@ -30,9 +30,6 @@ const { label, items, storage } = Astro.props;
 		}
 		<button type="button" class="ab-chip ab-chip--quiet" data-clear>Clear</button>
 	</div>
-	<p class="ab-spirit-picker__note" data-spirit-note aria-live="polite">
-		Pick yours to show only their spells. Until you do, every spirit's spells are in the tables. Your choice is saved on this device.
-	</p>
 </div>
 <script is:inline>
 	(() => {
@@ -41,9 +38,6 @@ const { label, items, storage } = Astro.props;
 		const KEY = box.dataset.storage;
 		const buttons = [...box.querySelectorAll('[data-pick]')];
 		const ALL = buttons.map((b) => b.dataset.pick);
-		const NAMES = Object.fromEntries(buttons.map((b) => [b.dataset.pick, b.textContent.trim()]));
-		const note = box.querySelector('[data-spirit-note]');
-		const noneNote = note.textContent.trim();
 		const read = () => {
 			try {
 				const v = (localStorage.getItem(KEY) || '').split(' ');
@@ -65,10 +59,6 @@ const { label, items, storage } = Astro.props;
 			if (list.length) root.dataset.abSpirits = list.join(' ');
 			else delete root.dataset.abSpirits;
 			for (const b of buttons) b.setAttribute('aria-pressed', String(list.includes(b.dataset.pick)));
-			const names = list.map((k) => NAMES[k]);
-			note.textContent = names.length
-				? `Showing the spells of ${names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0]} among the spirits'. Pick a spirit again to take it off, or Clear to show every spirit's spells.`
-				: noneNote;
 			document.dispatchEvent(new Event('ab-spirits-change'));
 		};
 		box.addEventListener('click', (e) => {
