@@ -2843,6 +2843,13 @@ a.ab-cond {
 .sl-markdown-content .ab-subclass-table--wrap td a {
 	white-space: normal;
 }
+/* With six or more (the Titan's codes), the cells are also a little tighter, so seven columns fit. */
+.sl-markdown-content .ab-subclass-table--many {
+	font-size: 0.875rem;
+}
+.sl-markdown-content .ab-subclass-table--many :is(th, td) {
+	padding-inline: 0.45rem;
+}
 
 /* A creature's stat block, like the Porter's carryall. */
 .sl-markdown-content .ab-statblock {
@@ -3480,4 +3487,189 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 .sl-markdown-content .ab-slots tbody tr:nth-child(even),
 .sl-markdown-content .ab-slots tbody tr:nth-child(even) td:first-child {
 	background: var(--ab-row);
+}
+
+/* Titan: Relics at a Glance (one tbody per code, its name in a row of its own) and
+   Your Protection by Level (Class Features). */
+.sl-markdown-content :is(.ab-relics, .ab-protection) {
+	display: table;
+	width: 100%;
+	font-size: 0.9rem;
+}
+.sl-markdown-content :is(.ab-relics, .ab-protection) td {
+	vertical-align: top;
+}
+.sl-markdown-content .ab-relics td:first-child {
+	width: 11rem;
+	font-weight: 700;
+}
+.sl-markdown-content .ab-relics .ab-relics__code th {
+	padding-top: 0.9rem;
+	font-size: 0.95rem;
+	font-weight: 700;
+	text-align: start;
+}
+.sl-markdown-content .ab-relics tbody:first-of-type .ab-relics__code th {
+	padding-top: 0.5rem;
+}
+.sl-markdown-content .ab-protection td small {
+	display: block;
+	font-weight: 400;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-protection td:first-child {
+	font-weight: 700;
+	min-width: 7.5rem;
+}
+.sl-markdown-content .ab-protection td:nth-child(4) small {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-protection td:nth-child(2),
+.sl-markdown-content .ab-protection td:nth-child(5),
+.sl-markdown-content .ab-protection td:nth-child(6) {
+	white-space: nowrap;
+}
+@media (max-width: 40rem) {
+	/* Two columns only: the name is the card's title, the line under it needs no label. */
+	.sl-markdown-content .ab-table.ab-relics td + td {
+		padding-inline-start: 0;
+	}
+	.sl-markdown-content .ab-relics td + td::before {
+		content: none;
+	}
+	.sl-markdown-content .ab-relics .ab-relics__code {
+		padding: 0;
+	}
+	.sl-markdown-content .ab-relics .ab-relics__code th {
+		display: block;
+		padding: 0.6rem 0.75rem 0.4rem;
+	}
+	.sl-markdown-content .ab-protection td + td {
+		margin-top: 0.2rem;
+	}
+	.sl-markdown-content .ab-protection td:first-child small {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+	.sl-markdown-content .ab-protection td:nth-child(2),
+	.sl-markdown-content .ab-protection td:nth-child(5),
+	.sl-markdown-content .ab-protection td:nth-child(6) {
+		white-space: normal;
+	}
+	.sl-markdown-content .ab-protection td small {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+}
+
+/* Voyager: the Voyager Spell List's spells, each level's list in columns (three on wide
+   screens, fewer as the page narrows). The class table reuses the Spellseeker's .ab-slots.
+   "Your spirits" (SpiritPicker.astro) sets html[data-ab-spirits] to the chosen spirits,
+   e.g. "astral fallen": each spirit's spells (li[data-spirit]) show only when it's chosen, and
+   so do the spirit tags on spells already on the list (span.ab-spirit-tag[data-spirit]). */
+.sl-markdown-content .ab-spell-columns {
+	columns: 3 10rem;
+	column-gap: 2rem;
+	margin: 1rem 0 0;
+	padding-inline-start: 1.1rem;
+}
+.sl-markdown-content .ab-spell-columns li,
+.sl-markdown-content .ab-spell-columns li + li {
+	margin: 0 0 0.3rem;
+	break-inside: avoid;
+}
+.sl-markdown-content .ab-spell-columns sup {
+	line-height: 0;
+}
+.sl-markdown-content .ab-spirit-tag {
+	margin-inline-start: 0.3rem;
+	padding: 0 0.4rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 999px;
+	color: var(--ab-muted);
+	font-size: 0.75rem;
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-spell-columns [data-spirit] {
+	display: none;
+}
+html[data-ab-spirits~='astral'] .ab-spell-columns [data-spirit='astral'],
+html[data-ab-spirits~='empyrean'] .ab-spell-columns [data-spirit='empyrean'],
+html[data-ab-spirits~='fallen'] .ab-spell-columns [data-spirit='fallen'],
+html[data-ab-spirits~='hellion'] .ab-spell-columns [data-spirit='hellion'],
+html[data-ab-spirits~='tectonic'] .ab-spell-columns [data-spirit='tectonic'],
+html[data-ab-spirits~='torrent'] .ab-spell-columns [data-spirit='torrent'],
+html[data-ab-spirits~='verdant'] .ab-spell-columns [data-spirit='verdant'],
+html[data-ab-spirits~='wildfire'] .ab-spell-columns [data-spirit='wildfire'],
+html[data-ab-spirits~='wyrm'] .ab-spell-columns [data-spirit='wyrm'],
+html[data-ab-spirits~='zephyr'] .ab-spell-columns [data-spirit='zephyr'] {
+	display: revert;
+}
+.sl-markdown-content .ab-spirit-picker {
+	margin-block: 1.25rem 1.75rem;
+	padding: 0.75rem 1rem 0.85rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-radius: 12px;
+}
+.sl-markdown-content .ab-spirit-picker[hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-spirit-picker > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-spirit-picker__label {
+	font-weight: 700;
+	color: var(--ab-ink);
+}
+.sl-markdown-content .ab-spirit-picker .ab-chips {
+	margin-top: 0.5rem;
+}
+.sl-markdown-content .ab-spirit-picker__note {
+	margin-top: 0.6rem;
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+}
+
+/* Voyager: Expanded Spells at a Glance (Harmonic Spirits; a spirit per row, a column per
+   voyager level) and Your Spirits by Level (Class Features). */
+.sl-markdown-content :is(.ab-spirit-spells, .ab-spirit-levels) {
+	display: table;
+	width: 100%;
+	font-size: 0.9rem;
+}
+.sl-markdown-content :is(.ab-spirit-spells, .ab-spirit-levels) td {
+	vertical-align: top;
+}
+.sl-markdown-content .ab-spirit-spells td:first-child {
+	font-weight: 700;
+}
+.sl-markdown-content .ab-spirit-levels td:first-child {
+	min-width: 7.5rem;
+	font-weight: 700;
+}
+.sl-markdown-content .ab-spirit-levels td small {
+	display: block;
+	font-weight: 400;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-spirit-levels td:not(:first-child) {
+	white-space: nowrap;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content :is(.ab-spirit-spells, .ab-spirit-levels) td + td {
+		margin-top: 0.2rem;
+	}
+	.sl-markdown-content .ab-spirit-levels td small {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+}
+.sl-markdown-content .ab-spirit-spells :is(th, td) {
+	padding-inline: 0.55rem;
+}
+.sl-markdown-content :is(.ab-spirit-spells, .ab-slots) sup {
+	line-height: 0;
 }

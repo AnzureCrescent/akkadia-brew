@@ -38,7 +38,7 @@ const altOf = (level: number) =>
 
 <p class="ab-table-title">Features by Level</p>
 <div class="ab-scroll">
-	<table class:list={['ab-table ab-stack ab-subclass-table', { 'ab-subclass-table--wrap': subclasses.length >= 4 }]}>
+	<table class:list={['ab-table ab-stack ab-subclass-table', { 'ab-subclass-table--wrap': subclasses.length >= 4, 'ab-subclass-table--many': subclasses.length >= 6 }]}>
 		<thead>
 			<tr>
 				<th>Level</th>

@@ -17,6 +17,7 @@
 spells:
   - name: Beckon Air
     source: LL
+    classes: [Voyager]
   - name: Bloodletting
     school: Necromancy
     tradition: hemomancy

@@ -62,10 +62,12 @@
 - name: Titan
   role: Martial
   summary: A defender born of a moment of sacrifice, who takes the blows meant for allies and raises a bulwark of protective magic shaped by their code.
+  href: /dnd/classes/titan/
 
 - name: Voyager
   role: Half Caster
   summary: A Charisma caster trailed by drifting spirits, sending them to allies to share their boons while weaving charms, illusions, and support magic.
+  href: /dnd/classes/voyager/
 
 - name: Wizard
   role: Full Caster

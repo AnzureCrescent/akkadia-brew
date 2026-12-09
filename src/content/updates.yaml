@@ -6,6 +6,18 @@
 
 - date: 2026-12-09
   system: dnd
+  title: Voyager
+  link: /dnd/classes/voyager/
+  note: A whole new class, the voyager, with its class features, ten Harmonic Spirits, its own spell list and four Impulses. Voyagers travel with drifting spirits that they send to their allies to share each spirit's boon, cast their spirits' spells without a slot, and let their bigger spells cascade into new spell slots.
+
+- date: 2026-12-09
+  system: dnd
+  title: Titan
+  link: /dnd/classes/titan/
+  note: A whole new class, the titan, with its class features and six codes. Titans take the blows meant for their allies, raise a bulwark of protective magic around them, and draw on a different relic of their code after every long rest, from the Duskblade's empty scabbard to the Weavewalker's ancient tome.
+
+- date: 2026-12-09
+  system: dnd
   title: Spellseeker
   link: /dnd/classes/spellseeker/
   note: A whole new class, the spellseeker, with its class features and four Mystical Focuses. Spellseekers learn spells by watching other creatures cast them and recreating what they saw, draw on every class's spell list, and borrow features from the classes whose spells they prepare.

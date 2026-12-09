@@ -1,0 +1,95 @@
+---
+/**
+ * Titan Class Features, "Relics at a Glance": every code's three relics in one line each, grouped
+ * by code. Claude's summary of the relics on the six code pages (src/content/docs/dnd/classes/titan/):
+ * if a relic changes there, change its line here too. Empty Scabbard's damage type is the
+ * user's fill-in (2026-12-09).
+ */
+import { withBase } from '../../lib/url';
+
+// code, its page, [relic, in short (may hold <i>)][]
+const codes: [string, string, [string, string][]][] = [
+	[
+		'Duskblade',
+		'duskblade',
+		[
+			['Empty Scabbard', "Your weapon attacks deal an extra 1d4 damage of the weapon's type, plus 1d4 for each weapon attack that already hit that creature this turn."],
+			['Sealed Shadow', 'Darkvision out to 60 feet (or 60 feet more), and your armor never gives you disadvantage on Stealth checks.'],
+			['Weighted Cloak', "Without a shield: draw or stow any number of weapons for free, and +1 to attack and damage rolls with a weapon you haven't attacked with yet this turn."],
+		],
+	],
+	[
+		'Earthguard',
+		'earthguard',
+		[
+			['Ancient Runestone', 'Your first weapon hit on your turn can move the target 5 feet, if it\'s no more than one size larger than you.'],
+			['Cracked Geode', 'Recenter your bulwark as a bonus action.'],
+			['Tangled Root', 'A grapple or shove on your turn deals bludgeoning damage equal to your proficiency bonus, as does one creature starting its turn grappled by you.'],
+		],
+	],
+	[
+		'Frostwarden',
+		'frostwarden',
+		[
+			['Bearskin Blanket', 'Temporary hit points at the start of each of your turns: half your proficiency bonus, or all of it while you\'re below half your hit points.'],
+			['Frozen Skull', 'Advantage on death saving throws, and once stable you regain 1 hit point after 1d4 rounds.'],
+			['Shard of True Ice', 'Once per turn, advantage on a weapon attack against a creature whose speed is reduced or 0, and an extra 1d6 cold damage if it hits.'],
+		],
+	],
+	[
+		'Stormstriker',
+		'stormstriker',
+		[
+			['Blighted Totem', 'Advantage on initiative, and you can create your bulwark as a reaction when you roll it.'],
+			['Ionized Harness', 'Once per turn in the Attack action, move up to 10 feet right after an attack without provoking opportunity attacks.'],
+			['Thunderous Bell', 'Your body is a natural weapon you\'re proficient with: 1d10 + your Strength modifier thunder damage, doubled against objects and structures.'],
+		],
+	],
+	[
+		'Sunkeeper',
+		'sunkeeper',
+		[
+			['Empyrean Band', 'Take the Help action as a bonus action on each of your turns.'],
+			['Golden Medallion', 'Once per turn, an extra 2d4 fire damage when you hit with a weapon attack.'],
+			['Scorched Battle-Standard', 'Roll fire damage from your titan class features twice and use the higher result.'],
+		],
+	],
+	[
+		'Weavewalker',
+		'weavewalker',
+		[
+			['Ancient Tome', 'Up to three wizard cantrips of your choice until your next long rest, cast at will without material components, using Constitution.'],
+			['Gleaming Crystal', 'Add a d4 to the first attack roll you make on each of your turns.'],
+			['Pure Incense', 'Always under the effects of <i>detect magic</i>, with no concentration.'],
+		],
+	],
+];
+---
+
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-relics">
+		<thead>
+			<tr>
+				<th>Relic</th>
+				<th>In short</th>
+			</tr>
+		</thead>
+		{
+			codes.map(([code, page, relics]) => (
+				<tbody>
+					<tr class="ab-relics__code">
+						<th colspan="2" scope="colgroup">
+							<a href={withBase(`/dnd/classes/titan/${page}/#${page}-relics`)}>Code of the {code}</a>
+						</th>
+					</tr>
+					{relics.map(([relic, text]) => (
+						<tr>
+							<td>{relic}</td>
+							<td data-l="In short" set:html={text} />
+						</tr>
+					))}
+				</tbody>
+			))
+		}
+	</table>
+</div>

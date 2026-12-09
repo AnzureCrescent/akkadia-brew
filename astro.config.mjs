@@ -155,6 +155,16 @@ export default defineConfig({
 											collapsed: true,
 											items: [{ autogenerate: { directory: 'dnd/classes/spellseeker' } }],
 										},
+										{
+											label: 'Titan',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/titan' } }],
+										},
+										{
+											label: 'Voyager',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/voyager' } }],
+										},
 									],
 								},
 								none('Backgrounds', '/dnd/#character-options'),

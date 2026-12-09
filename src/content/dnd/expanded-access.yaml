@@ -43,7 +43,7 @@
   except_sources: [LL]
 
 - class: Voyager
-  rule: Every bard spell. The voyager’s own spell list is in its class brew.
+  rule: Every bard spell. The voyager’s own spell list is on its class pages.
   lists: [Bard]
 
 - class: Witch
