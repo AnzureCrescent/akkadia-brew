@@ -6,6 +6,12 @@
 
 - date: 2026-12-09
   system: dnd
+  title: Wizard
+  link: /dnd/classes/wizard/
+  note: Two new Arcane Traditions, the Magister and the Mathemagician, for the book wizard and the Alternate Wizard, plus the wizard's spell list. Magisters take a pupil and lend them spells from their spellbook each day; Mathemagicians rewrite their spells' math to reshape areas, move a spell's origin, turn a blast into a single precise shot, or split one spell into two.
+
+- date: 2026-12-09
+  system: dnd
   title: Voyager
   link: /dnd/classes/voyager/
   note: A whole new class, the voyager, with its class features, ten Harmonic Spirits, its own spell list and four Impulses. Voyagers travel with drifting spirits that they send to their allies to share each spirit's boon, cast their spirits' spells without a slot, and let their bigger spells cascade into new spell slots.

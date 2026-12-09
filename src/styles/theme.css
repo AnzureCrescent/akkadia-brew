@@ -3678,3 +3678,46 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 .sl-markdown-content .ab-spirit-spells :is(th, td) {
 	padding-inline: 0.55rem;
 }
+
+/* Wizard: the Magister's Your Pupil by Level, and the Mathemagician's Common Spells, Reshaped
+   (under the Alter Geometry table) and Mathemagics at a Glance. */
+.sl-markdown-content :is(.ab-pupil, .ab-geometry, .ab-mathemagics) {
+	display: table;
+	width: 100%;
+	font-size: 0.9rem;
+}
+.sl-markdown-content :is(.ab-pupil, .ab-geometry, .ab-mathemagics) td {
+	vertical-align: top;
+}
+.sl-markdown-content :is(.ab-pupil, .ab-geometry, .ab-mathemagics) td:first-child {
+	font-weight: 700;
+}
+.sl-markdown-content :is(.ab-pupil, .ab-geometry, .ab-mathemagics) td small {
+	display: block;
+	margin-top: 0.1rem;
+	font-weight: 400;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-pupil td:first-child {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-pupil td:is(:nth-child(2), :nth-child(3)) {
+	text-align: center;
+}
+.sl-markdown-content .ab-mathemagics td:first-child {
+	min-width: 9rem;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content :is(.ab-pupil, .ab-geometry, .ab-mathemagics) td + td {
+		margin-top: 0.2rem;
+		text-align: start;
+	}
+	.sl-markdown-content :is(.ab-pupil, .ab-geometry, .ab-mathemagics) td:first-child small {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+	.sl-markdown-content .ab-pupil td:first-child {
+		white-space: normal;
+	}
+}

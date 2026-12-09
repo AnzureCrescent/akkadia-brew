@@ -165,6 +165,11 @@ export default defineConfig({
 											collapsed: true,
 											items: [{ autogenerate: { directory: 'dnd/classes/voyager' } }],
 										},
+										{
+											label: 'Wizard',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/wizard' } }],
+										},
 									],
 								},
 								none('Backgrounds', '/dnd/#character-options'),

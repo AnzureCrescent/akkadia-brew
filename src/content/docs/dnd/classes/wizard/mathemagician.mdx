@@ -1,0 +1,138 @@
+---
+title: Mathemagician
+description: An Arcane Tradition for wizards who see the equations behind the world and rewrite their spells' math, reshaping areas, moving origins and splitting spells in two.
+sidebar:
+  order: 2
+# Its card and column on the Wizard overview. The features come from the headings below:
+# every ## heading followed by a line like *2nd-level Mathemagician feature* is a feature.
+# "Mathemagics at a Glance" has no feature line, so it isn't one.
+subclass:
+  class: Wizard
+  summary: Bends your spells' math to reroll 1s, move a spell's origin, reshape its area or fire it at one target, sees with truesight, and splits a spell into two from 14th level.
+---
+
+Mathemagicians view the world through the lens of mathematics, seeing the complex formulae and equations that govern the interactions of both the physical world and magical spells. They use their knowledge of the underlying mathematical principles to alter these functions, augmenting their spells.
+
+## Calculation Savant
+
+*2nd-level Mathemagician feature (3rd level for the Alternate Wizard)*
+
+You can determine the optimal way to perform a task by spending at least 1 uninterrupted minute performing mathemagical calculations. When you finish, you touch one creature and fill its mind with mathemagical knowledge of a task you describe. The knowledge lasts for 1 hour or until the creature is targeted by this feature again. If the creature makes an ability check to perform that task while it holds this knowledge, it adds your Intelligence modifier (minimum of +1) to the check, and then the knowledge fades.
+
+You can perform the calculations for longer to optimize them further: the bonus increases by 1 for each additional 10 minutes of calculations. This extra bonus can't exceed half your wizard level (rounded up).
+
+## Mathemagics
+
+*2nd-level Mathemagician feature (3rd level for the Alternate Wizard)*
+
+You can use your mathemagical talents to alter an aspect of a wizard spell you cast in one of the following ways. You can use only one Mathemagics effect per turn.
+
+You can use Mathemagics a number of times equal to your Intelligence modifier (minimum of once), and you regain all expended uses when you finish a long rest. When you use Arcane Recovery (Studious Recovery for the Alternate Wizard), you can also regain expended uses, up to half your maximum number of uses (rounded up).
+
+<div class="ab-traits">
+
+***Fractalize.*** When you roll damage for a spell and roll a 1 on any of the damage dice, you can use Mathemagics to roll another die of the same type for each 1 and add it to the damage. This repeats if those dice also roll 1s, and so on.
+
+***Shift Origin.*** When you cast a spell, you can use Mathemagics to move its point of origin to a point you can see within a number of feet of you equal to 10 times your Intelligence modifier (minimum of 10 feet). If the spell lasts more than 1 round and would normally move with you, its point of origin snaps back to your position at the start of your next turn.
+
+</div>
+
+## Advanced Mathemagics
+
+*6th-level Mathemagician feature*
+
+The following options are added to your [Mathemagics](#mathemagics) feature.
+
+<div class="ab-traits">
+
+***Alter Geometry.*** When you create a cone, cube, line, or sphere with a spell, you can use Mathemagics to change that area's shape to one of the others. Use the Alter Geometry table to determine the new area's range and size. For the purposes of the table, treat a cube's side length as twice a sphere's radius (its diameter). Round the new size down to a multiple of 5 feet (minimum of 5 feet).
+
+</div>
+
+<p class="ab-table-title">Alter Geometry</p>
+
+| Original Shape | New Shape | New Range | New Size |
+|:--|:--|:--|:--|
+| Cone | Cube/sphere | Original size | Radius = ¼ original size |
+| Cone | Line | Self | 5 ft. wide; length = 2 × original size |
+| Cube/sphere | Cone | Self | Size = 4 × original radius |
+| Cube/sphere | Line | Self | 5 ft. wide; length = 4 × original radius |
+| Line | Cone | Self | Size = ½ original length |
+| Line | Cube/sphere | Original length | Radius = ¼ original length |
+
+<p class="ab-table-title">Common Spells, Reshaped</p>
+
+<div class="ab-scroll">
+<table class="ab-table ab-stack ab-geometry">
+<thead><tr><th>Spell</th><th>As a cone</th><th>As a line</th><th>As a cube or sphere</th></tr></thead>
+<tbody>
+<tr><td><i>Burning hands</i><small>1st level, 15-foot cone</small></td><td data-l="As a cone">—</td><td data-l="As a line">30 feet long</td><td data-l="As a cube or sphere">5-foot radius (10-foot cube), within 15 feet</td></tr>
+<tr><td><i>Thunderwave</i><small>1st level, 15-foot cube</small></td><td data-l="As a cone">30 feet</td><td data-l="As a line">30 feet long</td><td data-l="As a cube or sphere">—</td></tr>
+<tr><td><i>Shatter</i><small>2nd level, 10-foot-radius sphere</small></td><td data-l="As a cone">40 feet</td><td data-l="As a line">40 feet long</td><td data-l="As a cube or sphere">—</td></tr>
+<tr><td><i>Fireball</i><small>3rd level, 20-foot-radius sphere</small></td><td data-l="As a cone">80 feet</td><td data-l="As a line">80 feet long</td><td data-l="As a cube or sphere">—</td></tr>
+<tr><td><i>Lightning bolt</i><small>3rd level, 100-foot line</small></td><td data-l="As a cone">50 feet</td><td data-l="As a line">—</td><td data-l="As a cube or sphere">25-foot radius (50-foot cube), within 100 feet</td></tr>
+<tr><td><i>Cone of cold</i><small>5th level, 60-foot cone</small></td><td data-l="As a cone">—</td><td data-l="As a line">120 feet long</td><td data-l="As a cube or sphere">15-foot radius (30-foot cube), within 60 feet</td></tr>
+<tr><td><i>Circle of death</i><small>6th level, 60-foot-radius sphere</small></td><td data-l="As a cone">240 feet</td><td data-l="As a line">240 feet long</td><td data-l="As a cube or sphere">—</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="ab-table-note">Worked out from the Alter Geometry table, rounded down to a multiple of 5 feet. A new cone or line comes out from you, and a new line is 5 feet wide. A new cube or sphere is centered on a point within the distance shown. A cube and a sphere count as the same shape here, so neither turns into the other.</p>
+
+<div class="ab-traits">
+
+***Infinitesimal Spell.*** When you cast a spell with a duration of instantaneous that calls for a saving throw from creatures in an area, you can use Mathemagics to condense the spell's effects into an infinitely small iota and fire it at a single target instead of creating the area. Make a ranged spell attack against one creature that would have been in the spell's area. On a hit, the target is affected by the spell and is treated as having failed its saving throw (though features such as Legendary Resistance can still change the outcome). On a critical hit, roll the spell's damage dice again and add them to the damage total, as normal for a critical hit. After the initial impact, the target is affected by the spell normally.
+
+</div>
+
+## Equation Vision
+
+*10th-level Mathemagician feature*
+
+As a bonus action, you can open your mind to see the world as a mess of arcane and mathematical equations. You gain the following benefits for 10 minutes, or until you end the effect (no action required).
+
+<div class="ab-traits">
+
+***Truesight.*** You have truesight out to a range of 60 feet.
+
+***Equation Reading.*** When you fail an ability check, attack roll, or saving throw, you can use your reaction to focus on the relevant equations and reroll it. You must use the new roll.
+
+</div>
+
+Once you use this feature, you can't use it again until you finish a short or long rest.
+
+## Mathemagical Laureate
+
+*14th-level Mathemagician feature*
+
+You're no longer limited in the number of [Mathemagics](#mathemagics) effects you can use on a turn.
+
+In addition, you gain two special Mathemagics options. They're more complex and thus more taxing to use: using one doesn't expend a use of Mathemagics, but once you use either option, you can't use either again until you finish a long rest. You can regain the use by expending a spell slot of 5th level or higher (no action required).
+
+<div class="ab-traits">
+
+***Complex Function.*** When you cast a spell, you can use Mathemagics to extend its effect into the imaginary domain for that casting, causing it to manifest through space in strange and unexpected ways. The spell can affect creatures on the Ethereal Plane, and you don't need a clear path to the spell's targets, allowing the spell to ignore cover (including total cover) and any requirement to see a target. In addition, you add 1d6 to attack rolls made with the spell, and its targets subtract 1d6 from saving throws they make to avoid or end its effects.
+
+***Compound Function.*** You can break down a complex spell into two simpler ones. When you cast a spell using a spell slot of 3rd level or higher, you can use Mathemagics to produce the effects of two other wizard spells you have prepared instead of that spell's effects. The new spells must be similar to the original: they must be of the same school and have the same casting time, and their combined levels can't exceed the level of the spell slot you expended. If both spells require concentration, you can concentrate on only one of them.
+
+</div>
+
+## Mathemagics at a Glance
+
+Every Mathemagics option. You have a number of uses equal to your Intelligence modifier (at least one). You regain all of them when you finish a long rest, and up to half of them (rounded up) when you use Arcane Recovery (Studious Recovery for the Alternate Wizard).
+
+<div class="ab-scroll">
+<table class="ab-table ab-stack ab-mathemagics">
+<thead><tr><th>Option</th><th>When</th><th>What it does</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td><a href="#mathemagics">Fractalize</a><small>2nd level (3rd for the Alternate Wizard)</small></td><td data-l="When">You roll damage for a spell and a die shows a 1</td><td data-l="What it does">Roll another die of that type for each 1 and add it; new 1s roll again</td><td data-l="Cost">1 use</td></tr>
+<tr><td><a href="#mathemagics">Shift Origin</a><small>2nd level (3rd for the Alternate Wizard)</small></td><td data-l="When">You cast a spell</td><td data-l="What it does">Move its point of origin to a point you can see within 10 feet × your Intelligence modifier (at least 10 feet); if it moves with you, it snaps back to you at the start of your next turn</td><td data-l="Cost">1 use</td></tr>
+<tr><td><a href="#advanced-mathemagics">Alter Geometry</a><small>6th level</small></td><td data-l="When">A spell creates a cone, cube, line, or sphere</td><td data-l="What it does">Turn the area into one of the other shapes, sized by the Alter Geometry table</td><td data-l="Cost">1 use</td></tr>
+<tr><td><a href="#advanced-mathemagics">Infinitesimal Spell</a><small>6th level</small></td><td data-l="When">You cast an instantaneous spell that calls for a saving throw from creatures in an area</td><td data-l="What it does">Make a ranged spell attack against one creature in the area instead; on a hit it counts as failing the save, and a critical hit rolls the damage dice again</td><td data-l="Cost">1 use</td></tr>
+<tr><td><a href="#mathemagical-laureate">Complex Function</a><small>14th level</small></td><td data-l="When">You cast a spell</td><td data-l="What it does">It reaches the Ethereal Plane and ignores cover and the need to see its targets; add 1d6 to its attack rolls, and its targets subtract 1d6 from saves against it</td><td data-l="Cost">No use; then neither this nor Compound Function until a long rest or a spell slot of 5th level or higher</td></tr>
+<tr><td><a href="#mathemagical-laureate">Compound Function</a><small>14th level</small></td><td data-l="When">You cast a spell with a slot of 3rd level or higher</td><td data-l="What it does">Produce two other prepared wizard spells of the same school and casting time instead, their levels adding up to no more than the slot's; you concentrate on only one</td><td data-l="Cost">No use; then neither this nor Complex Function until a long rest or a spell slot of 5th level or higher</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="ab-table-note">Until 14th level, you can use only one Mathemagics effect per turn. From 14th, Mathemagical Laureate lifts that limit.</p>

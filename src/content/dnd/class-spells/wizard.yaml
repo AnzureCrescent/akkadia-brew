@@ -1,0 +1,10 @@
+# The wizard's spell list page (/dnd/classes/wizard/spell-list/) shows every spell in the Spells
+# compendium whose classes: include Wizard, up to max_level (its highest spell slot level).
+# The official books' wizard spells aren't listed for now (the user, 2026-12-09: "just our
+# homebrew spells"). To add spells that have no card on this site, list them under spells:
+# with name, level, school and source (a tag added under books:), as voyager.yaml does.
+
+class: Wizard
+max_level: 9
+books: {}
+spells: []
