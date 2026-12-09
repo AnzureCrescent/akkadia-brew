@@ -1,0 +1,117 @@
+---
+/**
+ * The filters over a class's spell tables (the Voyager Spell List): search, level, where a spell
+ * comes from, and the group picker (Your spirits). Put it once, above the tables:
+ *   <ClassSpellTools class="Voyager" />
+ * then one <ClassSpellTable class="Voyager" level={0} /> under each level's heading.
+ * The spells come from src/content/dnd/class-spells/<class>.yaml and the Spells compendium
+ * (see src/lib/dnd/class-spells.ts).
+ */
+import { getClassSpells } from '../../lib/dnd/class-spells';
+import { ordinal } from '../../lib/dnd/feats';
+import SpiritPicker from './SpiritPicker.astro';
+
+interface Props {
+	class: string;
+}
+const data = await getClassSpells(Astro.props.class);
+const { group } = data;
+// Picking spirits hides the rows only the other spirits give (tr[data-only]); one rule per spirit.
+const hideRules = (group?.items ?? [])
+	.map((g) => `html[data-ab-spirits]:not([data-ab-spirits~='${g.key}']) .ab-cspells tr[data-only='${g.key}'] { display: none; }`)
+	.join('\n');
+const fromChips: [string, string][] = [
+	['', 'From anywhere'],
+	['list', `${data.className} list`],
+	...(group ? ([['group', group.chip]] as [string, string][]) : []),
+	['access', 'Expanded Access'],
+];
+---
+
+<div class="ab-cspell-tools" data-ab-cspell-tools data-total={data.total} data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input class="ab-input" type="search" data-q placeholder="Filter spells, e.g. charm or fire" aria-label="Filter spells" />
+		<span class="ab-count" data-count aria-live="polite">{data.total} spells</span>
+	</div>
+	<div class="ab-chips" role="group" aria-label="Spell level">
+		<button type="button" class="ab-chip" data-level="" aria-pressed="true">All levels</button>
+		{
+			data.levels.map((l) => (
+				<button type="button" class="ab-chip" data-level={l.level} aria-pressed="false">
+					{l.level === 0 ? 'Cantrips' : ordinal(l.level)}
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-chips" role="group" aria-label="Where the spell comes from">
+		{
+			fromChips.map(([v, label], i) => (
+				<button type="button" class="ab-chip" data-from={v} aria-pressed={String(i === 0)}>
+					{label}
+				</button>
+			))
+		}
+	</div>
+	{group && <style is:inline set:html={hideRules} />}
+	{group && <SpiritPicker label={group.label} items={group.items} storage={group.storage} />}
+	<p class="ab-cspell-tools__empty" data-empty hidden>No spell fits all of that. Try fewer filters.</p>
+</div>
+
+<script>
+	const tools = document.querySelector<HTMLElement>('[data-ab-cspell-tools]');
+	if (tools) {
+		const sections = [...document.querySelectorAll<HTMLElement>('.ab-cspells')];
+		const rows = sections.flatMap((s) => [...s.querySelectorAll<HTMLTableRowElement>('tbody tr')]);
+		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
+		const count = tools.querySelector<HTMLElement>('[data-count]')!;
+		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
+		let level = '';
+		let from = '';
+
+		// A level's heading sits right before its table; hide both when nothing in it is left.
+		const headingOf = (s: HTMLElement) => {
+			const prev = s.previousElementSibling as HTMLElement | null;
+			return prev && (prev.matches('.sl-heading-wrapper') || /^H[2-6]$/.test(prev.tagName)) ? prev : null;
+		};
+
+		function draw() {
+			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+			// With some spirits picked, the Spirits chip shows only theirs.
+			const picked = (document.documentElement.dataset.abSpirits ?? '').split(' ').filter(Boolean);
+			for (const row of rows) {
+				const d = row.dataset;
+				const groups = (d.groups ?? '').split(' ').filter(Boolean);
+				row.hidden = !(
+					(!from || (d.from ?? '').split(' ').includes(from)) &&
+					(from !== 'group' || !picked.length || groups.some((g) => picked.includes(g))) &&
+					words.every((w) => (d.text ?? '').includes(w))
+				);
+			}
+			let shown = 0;
+			for (const s of sections) {
+				const visible = (!level || s.dataset.level === level)
+					? [...s.querySelectorAll<HTMLTableRowElement>('tbody tr')].filter((r) => getComputedStyle(r).display !== 'none').length
+					: 0;
+				shown += visible;
+				s.hidden = visible === 0;
+				const h = headingOf(s);
+				if (h) h.style.display = visible === 0 ? 'none' : '';
+			}
+			empty.hidden = shown > 0;
+			count.textContent = `${shown} of ${tools!.dataset.total} spells`;
+		}
+
+		tools.addEventListener('click', (e) => {
+			const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-level], button[data-from]');
+			if (!chip) return;
+			const attr = chip.hasAttribute('data-level') ? 'data-level' : 'data-from';
+			if (attr === 'data-level') level = chip.dataset.level ?? '';
+			else from = chip.dataset.from ?? '';
+			for (const b of tools.querySelectorAll(`button[${attr}]`)) b.setAttribute('aria-pressed', String(b === chip));
+			draw();
+		});
+		q.addEventListener('input', draw);
+		document.addEventListener('ab-spirits-change', draw);
+		draw();
+	}
+</script>

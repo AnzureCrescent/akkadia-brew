@@ -1,0 +1,231 @@
+# The voyager's own spell list, as in its brew (plus Beckon Air, which the user added), and the
+# spells its Harmonic Spirits add. Shown on /dnd/classes/voyager/spell-list/ with every spell from
+# the Spells compendium the voyager also gets: the ones that list Voyager in their classes, and
+# its Expanded Access (every bard spell) up to max_level.
+#
+#   name, level      always (level 0 is a cantrip)
+#   school, source   only for a spell with no card on this site; source is a tag from books:
+#   card             the site's card it uses, when the name differs (an ALT version)
+# A spell with a card here (same name) takes its school and book from the card.
+# Keep the spirits' spells in step with the Harmonic Spirits page.
+
+class: Voyager
+max_level: 5
+
+books:
+  PHB: Player's Handbook
+  XGE: Xanathar's Guide to Everything
+  TCE: Tasha's Cauldron of Everything
+  FTD: Fizban's Treasury of Dragons
+
+spells:
+  # Cantrips
+  - { name: Barrier, level: 0 }
+  - { name: Beckon Air, level: 0 }
+  - { name: Control Flames, level: 0, card: Control Flame }
+  - { name: Dancing Lights, level: 0, school: Evocation, source: PHB }
+  - { name: Focus, level: 0 }
+  - { name: Friends, level: 0, school: Enchantment, source: PHB }
+  - { name: Guidance, level: 0, school: Divination, source: PHB }
+  - { name: Halt, level: 0 }
+  - { name: Light, level: 0, school: Evocation, source: PHB }
+  - { name: Mage Hand, level: 0, school: Conjuration, source: PHB }
+  - { name: Mending, level: 0, school: Transmutation, source: PHB }
+  - { name: Message, level: 0, school: Transmutation, source: PHB }
+  - { name: Mind Sliver, level: 0, school: Enchantment, source: TCE }
+  - { name: Minor Illusion, level: 0, school: Illusion, source: PHB }
+  - { name: Mold Earth, level: 0 }
+  - { name: Prestidigitation, level: 0, school: Transmutation, source: PHB }
+  - { name: Shape Water, level: 0 }
+  - { name: Spare the Dying, level: 0, school: Necromancy, source: PHB }
+  - { name: Thaumaturgy, level: 0, school: Transmutation, source: PHB }
+  - { name: Vicious Mockery, level: 0, school: Enchantment, source: PHB }
+  # 1st level
+  - { name: Absorb Elements, level: 1, school: Abjuration, source: XGE }
+  - { name: Bane, level: 1, school: Enchantment, source: PHB }
+  - { name: Bless, level: 1, school: Enchantment, source: PHB }
+  - { name: Cause Fear, level: 1, school: Necromancy, source: XGE }
+  - { name: Charm Person, level: 1, school: Enchantment, source: PHB }
+  - { name: Command, level: 1, school: Enchantment, source: PHB }
+  - { name: Cure Wounds, level: 1, school: Evocation, source: PHB }
+  - { name: Detect Magic, level: 1, school: Divination, source: PHB }
+  - { name: Disguise Self, level: 1, school: Illusion, source: PHB }
+  - { name: Dissonant Whispers, level: 1, school: Enchantment, source: PHB }
+  - { name: Expeditious Retreat, level: 1, school: Transmutation, source: PHB }
+  - { name: Faerie Fire, level: 1, school: Evocation, source: PHB }
+  - { name: Feather Fall, level: 1, school: Transmutation, source: PHB }
+  - { name: Fog Cloud, level: 1, school: Conjuration, source: PHB }
+  - { name: Identify, level: 1, school: Divination, source: PHB }
+  - { name: Illusory Script, level: 1, school: Illusion, source: PHB }
+  - { name: Mage Armor, level: 1, school: Abjuration, source: PHB }
+  - { name: Shield, level: 1, school: Abjuration, source: PHB }
+  - { name: Silent Image, level: 1, school: Illusion, source: PHB }
+  - { name: Sleep, level: 1, school: Enchantment, source: PHB }
+  - { name: "Tasha's Hideous Laughter", level: 1, school: Enchantment, source: PHB }
+  # 2nd level
+  - { name: Aid, level: 2, school: Abjuration, source: PHB }
+  - { name: Alter Self, level: 2, school: Transmutation, source: PHB }
+  - { name: Augury, level: 2, school: Divination, source: PHB }
+  - { name: Blindness/Deafness, level: 2, school: Necromancy, source: PHB }
+  - { name: Blur, level: 2, school: Illusion, source: PHB }
+  - { name: Calm Emotions, level: 2, school: Enchantment, source: PHB }
+  - { name: Detect Thoughts, level: 2, school: Divination, source: PHB }
+  - { name: Enthrall, level: 2, school: Enchantment, source: PHB }
+  - { name: Hold Person, level: 2, school: Enchantment, source: PHB }
+  - { name: Invisibility, level: 2, school: Illusion, source: PHB }
+  - { name: Knock, level: 2, school: Transmutation, source: PHB }
+  - { name: Locate Object, level: 2, school: Divination, source: PHB }
+  - { name: Mind Spike, level: 2, school: Divination, source: XGE }
+  - { name: Misty Step, level: 2, school: Conjuration, source: PHB }
+  - { name: Phantasmal Force, level: 2, school: Illusion, source: PHB }
+  - { name: Ray of Enfeeblement, level: 2, school: Necromancy, source: PHB }
+  - { name: Rope Trick, level: 2, school: Transmutation, source: PHB }
+  - { name: See Invisibility, level: 2, school: Divination, source: PHB }
+  - { name: Silence, level: 2, school: Illusion, source: PHB }
+  - { name: Suggestion, level: 2, school: Enchantment, source: PHB }
+  - { name: Summon Beast, level: 2, school: Conjuration, source: TCE }
+  - { name: "Tasha's Mind Whip", level: 2, school: Enchantment, source: TCE }
+  # 3rd level
+  - { name: Blink, level: 3, school: Transmutation, source: PHB }
+  - { name: Clairvoyance, level: 3, school: Divination, source: PHB }
+  - { name: Counterspell, level: 3, school: Abjuration, source: PHB }
+  - { name: Create Food and Water, level: 3, school: Conjuration, source: PHB }
+  - { name: Dispel Magic, level: 3, school: Abjuration, source: PHB }
+  - { name: Enemies Abound, level: 3, school: Enchantment, source: XGE }
+  - { name: Fear, level: 3, school: Illusion, source: PHB }
+  - { name: Fly, level: 3, school: Transmutation, source: PHB }
+  - { name: Haste, level: 3, school: Transmutation, source: PHB }
+  - { name: Hypnotic Pattern, level: 3, school: Illusion, source: PHB }
+  - { name: Intellect Fortress, level: 3, school: Abjuration, source: TCE }
+  - { name: Major Image, level: 3, school: Illusion, source: PHB }
+  - { name: Slow, level: 3, school: Transmutation, source: PHB }
+  - { name: Tiny Servant, level: 3, school: Transmutation, source: XGE }
+  - { name: Water Breathing, level: 3, school: Transmutation, source: PHB }
+  - { name: Water Walk, level: 3, school: Transmutation, source: PHB }
+  # 4th level
+  - { name: Arcane Eye, level: 4, school: Divination, source: PHB }
+  - { name: Banishment, level: 4, school: Abjuration, source: PHB }
+  - { name: Charm Monster, level: 4, school: Enchantment, source: XGE }
+  - { name: Compulsion, level: 4, school: Enchantment, source: PHB }
+  - { name: Confusion, level: 4, school: Enchantment, source: PHB }
+  - { name: Dimension Door, level: 4, school: Conjuration, source: PHB }
+  - { name: Fabricate, level: 4, school: Transmutation, source: PHB }
+  - { name: Greater Invisibility, level: 4, school: Illusion, source: PHB }
+  - { name: Hallucinatory Terrain, level: 4, school: Illusion, source: PHB }
+  - { name: Locate Creature, level: 4, school: Divination, source: PHB }
+  - { name: "Otiluke's Resilient Sphere", level: 4, school: Evocation, source: PHB }
+  - { name: Phantasmal Killer, level: 4, school: Illusion, source: PHB }
+  - { name: Polymorph, level: 4, school: Transmutation, source: PHB }
+  - { name: Summon Elemental, level: 4, school: Conjuration, source: TCE }
+  # 5th level
+  - { name: Contact Other Plane, level: 5, school: Divination, source: PHB }
+  - { name: Creation, level: 5, school: Illusion, source: PHB }
+  - { name: Dominate Person, level: 5, school: Enchantment, source: PHB }
+  - { name: Dream, level: 5, school: Illusion, source: PHB }
+  - { name: Geas, level: 5, school: Enchantment, source: PHB }
+  - { name: Hold Monster, level: 5, school: Enchantment, source: PHB }
+  - { name: Legend Lore, level: 5, school: Divination, source: PHB }
+  - { name: Mass Cure Wounds, level: 5, school: Conjuration, source: PHB }
+  - { name: Mislead, level: 5, school: Illusion, source: PHB }
+  - { name: Modify Memory, level: 5, school: Enchantment, source: PHB }
+  - { name: "Rary's Telepathic Bond", level: 5, school: Divination, source: PHB }
+  - { name: Scrying, level: 5, school: Divination, source: PHB }
+  - { name: Seeming, level: 5, school: Illusion, source: PHB }
+  - { name: Skill Empowerment, level: 5, school: Transmutation, source: XGE }
+  - { name: Synaptic Static, level: 5, school: Enchantment, source: XGE }
+
+groups:
+  label: Your spirits
+  chip: Spirits
+  storage: akkadia-dnd-voyager-spirits
+  items:
+    - name: Astral
+      href: /dnd/classes/voyager/harmonic-spirits/#the-astral
+      spells:
+        - { name: Sword Burst, level: 0, school: Conjuration, source: TCE }
+        - { name: Magic Missile, level: 1, school: Evocation, source: PHB }
+        - { name: Knock, level: 2, school: Transmutation, source: PHB }
+        - { name: Counterspell, level: 3, school: Abjuration, source: PHB }
+        - { name: "Otiluke's Resilient Sphere", level: 4, school: Evocation, source: PHB }
+        - { name: Wall of Force, level: 5, school: Evocation, source: PHB }
+    - name: Empyrean
+      href: /dnd/classes/voyager/harmonic-spirits/#the-empyrean
+      spells:
+        - { name: Sacred Flame, level: 0, school: Evocation, source: PHB }
+        - { name: Healing Word, level: 1, school: Evocation, source: PHB }
+        - { name: Prayer of Healing, level: 2, school: Evocation, source: PHB }
+        - { name: Mass Healing Word, level: 3, school: Evocation, source: PHB }
+        - { name: Aura of Life, level: 4, school: Abjuration, source: PHB }
+        - { name: Summon Celestial, level: 5, school: Conjuration, source: TCE }
+    - name: Fallen
+      href: /dnd/classes/voyager/harmonic-spirits/#the-fallen
+      spells:
+        - { name: Chill Touch, level: 0, school: Necromancy, source: PHB }
+        - { name: Inflict Wounds, level: 1, school: Necromancy, source: PHB }
+        - { name: Ray of Enfeeblement, level: 2, school: Necromancy, source: PHB }
+        - { name: Summon Undead, level: 3, school: Necromancy, source: TCE }
+        - { name: Death Ward, level: 4, school: Abjuration, source: PHB }
+        - { name: Contagion, level: 5, school: Necromancy, source: PHB }
+    - name: Hellion
+      href: /dnd/classes/voyager/harmonic-spirits/#the-hellion
+      spells:
+        - { name: Poison Spray, level: 0, school: Conjuration, source: PHB }
+        - { name: Hellish Rebuke, level: 1, school: Evocation, source: PHB }
+        - { name: Crown of Madness, level: 2, school: Enchantment, source: PHB }
+        - { name: Stinking Cloud, level: 3, school: Conjuration, source: PHB }
+        - { name: Summon Greater Demon, level: 4, school: Conjuration, source: XGE }
+        - { name: Cloudkill, level: 5, school: Conjuration, source: PHB }
+    - name: Tectonic
+      href: /dnd/classes/voyager/harmonic-spirits/#the-tectonic
+      spells:
+        - { name: Blade Ward, level: 0, school: Abjuration, source: PHB }
+        - { name: Earth Tremor, level: 1, school: Evocation, source: XGE }
+        - { name: Earthbind, level: 2, school: Transmutation, source: XGE }
+        - { name: Erupting Earth, level: 3, school: Transmutation, source: XGE }
+        - { name: Stoneskin, level: 4, school: Abjuration, source: PHB }
+        - { name: Wall of Stone, level: 5, school: Evocation, source: PHB }
+    - name: Torrent
+      href: /dnd/classes/voyager/harmonic-spirits/#the-torrent
+      spells:
+        - { name: Soak, level: 0 }
+        - { name: Create or Destroy Water, level: 1, school: Transmutation, source: PHB }
+        - { name: Moonbeam, level: 2, school: Evocation, source: PHB }
+        - { name: Tidal Wave, level: 3, school: Conjuration, source: XGE }
+        - { name: Watery Sphere, level: 4, school: Conjuration, source: XGE }
+        - { name: Maelstrom, level: 5, school: Evocation, source: XGE }
+    - name: Verdant
+      href: /dnd/classes/voyager/harmonic-spirits/#the-verdant
+      spells:
+        - { name: Thorn Whip, level: 0, school: Transmutation, source: PHB }
+        - { name: Entangle, level: 1, school: Conjuration, source: PHB }
+        - { name: Spike Growth, level: 2, school: Transmutation, source: PHB }
+        - { name: Summon Fey, level: 3, school: Conjuration, source: TCE }
+        - { name: Dominate Beast, level: 4, school: Enchantment, source: PHB }
+        - { name: Circle of Power, level: 5, school: Abjuration, source: PHB }
+    - name: Wildfire
+      href: /dnd/classes/voyager/harmonic-spirits/#the-wildfire
+      spells:
+        - { name: Fire Bolt, level: 0, school: Evocation, source: PHB }
+        - { name: Burning Hands, level: 1, school: Evocation, source: PHB }
+        - { name: Pyrotechnics, level: 2, school: Transmutation, source: XGE }
+        - { name: Fireball, level: 3, school: Evocation, source: PHB }
+        - { name: Wall of Fire, level: 4, school: Evocation, source: PHB }
+        - { name: Immolation, level: 5, school: Evocation, source: XGE }
+    - name: Wyrm
+      href: /dnd/classes/voyager/harmonic-spirits/#the-wyrm
+      spells:
+        - { name: Resistance, level: 0, school: Abjuration, source: PHB }
+        - { name: Chromatic Orb, level: 1, school: Evocation, source: PHB }
+        - { name: "Dragon's Breath", level: 2, school: Transmutation, source: XGE }
+        - { name: Protection from Energy, level: 3, school: Abjuration, source: PHB }
+        - { name: Fire Shield, level: 4, school: Evocation, source: PHB }
+        - { name: Summon Draconic Spirit, level: 5, school: Conjuration, source: FTD }
+    - name: Zephyr
+      href: /dnd/classes/voyager/harmonic-spirits/#the-zephyr
+      spells:
+        - { name: Beckon Air, level: 0 }
+        - { name: Longstrider, level: 1, school: Transmutation, source: PHB }
+        - { name: Gust of Wind, level: 2, school: Evocation, source: PHB }
+        - { name: Wind Wall, level: 3, school: Evocation, source: PHB }
+        - { name: Freedom of Movement, level: 4, school: Abjuration, source: PHB }
+        - { name: Control Winds, level: 5, school: Transmutation, source: XGE }

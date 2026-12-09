@@ -1,210 +1,46 @@
 ---
 title: Voyager Spell List
-description: Every spell a voyager can learn, from cantrips to 5th level, with the books the spells come from and your spirits' spells added in.
+description: Every spell a voyager can get, cantrips to 5th level, from its own list, its spirits and Expanded Access, with each spell's school and book.
 sidebar:
   label: Spell List
   order: 3
 ---
 
-import SpiritPicker from '~/components/dnd/SpiritPicker.astro';
+import ClassSpellTools from '~/components/dnd/ClassSpellTools.astro';
+import ClassSpellTable from '~/components/dnd/ClassSpellTable.astro';
 
-These are the spells you can learn as a voyager, sorted by level. Spells are from the *Player's Handbook* unless tagged: <sup>XGE</sup> *Xanathar's Guide to Everything*, <sup>TCE</sup> *Tasha's Cauldron of Everything*, <sup>FTD</sup> *Fizban's Treasury of Dragons*, <sup>LL</sup> *Laserllama*, and <sup>HB</sup> Torre de Akkadia homebrew, written up in the [Spells compendium](/dnd/spells/).
+{/* The spells are in src/content/dnd/class-spells/voyager.yaml (the voyager's own list and its
+spirits' spells) plus the Spells compendium (spells that list Voyager, and the bard spells it gets
+through Expanded Access). Add or change a spell there, not here. */}
+
+These are the spells you can learn as a voyager, sorted by level.
 
 ***Expanded Access.*** You can also learn the bard spells added in the Torre de Akkadia [Spells compendium](/dnd/spells/) (see "[Expanded Access](/dnd/spells/rules/#expanded-access)" there).
 
-Your spirits add more spells to this list: see each spirit's Expanded Spells table on [Harmonic Spirits](/dnd/classes/voyager/harmonic-spirits/).
+The tables below hold all of them. **From** says where a spell comes from: the voyager list, one of the [Harmonic Spirits](/dnd/classes/voyager/harmonic-spirits/) (its bonus cantrip and expanded spells), or Expanded Access, up to 5th level, the highest your spell slots go. A spell with a card in the Spells compendium links to it; the others are from the core books, as the **Source** column shows: PHB is the *Player's Handbook*, XGE *Xanathar's Guide to Everything*, TCE *Tasha's Cauldron of Everything* and FTD *Fizban's Treasury of Dragons*.
 
-<SpiritPicker />
+<ClassSpellTools class="Voyager" />
 
 ## Cantrips (0 Level)
 
-<ul class="ab-spell-columns">
-	<li>[Barrier](/dnd/spells/cantrips/barrier/)<sup>HB</sup></li>
-	<li>[Beckon Air](/dnd/spells/cantrips/beckon-air/)<sup>LL</sup> <span class="ab-spirit-tag" data-spirit="zephyr">Zephyr</span></li>
-	<li data-spirit="tectonic">Blade Ward <span class="ab-spirit-tag">Tectonic</span></li>
-	<li data-spirit="fallen">Chill Touch <span class="ab-spirit-tag">Fallen</span></li>
-	<li>[Control Flames](/dnd/spells/cantrips/control-flame/)<sup>XGE</sup></li>
-	<li>Dancing Lights</li>
-	<li data-spirit="wildfire">Fire Bolt <span class="ab-spirit-tag">Wildfire</span></li>
-	<li>[Focus](/dnd/spells/cantrips/focus/)<sup>HB</sup></li>
-	<li>Friends</li>
-	<li>Guidance</li>
-	<li>[Halt](/dnd/spells/cantrips/halt/)<sup>HB</sup></li>
-	<li>Light</li>
-	<li>Mage Hand</li>
-	<li>Mending</li>
-	<li>Message</li>
-	<li>Mind Sliver<sup>TCE</sup></li>
-	<li>Minor Illusion</li>
-	<li>[Mold Earth](/dnd/spells/cantrips/mold-earth/)<sup>XGE</sup></li>
-	<li data-spirit="hellion">Poison Spray <span class="ab-spirit-tag">Hellion</span></li>
-	<li>Prestidigitation</li>
-	<li data-spirit="wyrm">Resistance <span class="ab-spirit-tag">Wyrm</span></li>
-	<li data-spirit="empyrean">Sacred Flame <span class="ab-spirit-tag">Empyrean</span></li>
-	<li>[Shape Water](/dnd/spells/cantrips/shape-water/)<sup>XGE</sup></li>
-	<li data-spirit="torrent">[Soak](/dnd/spells/cantrips/soak/)<sup>HB</sup> <span class="ab-spirit-tag">Torrent</span></li>
-	<li>Spare the Dying</li>
-	<li data-spirit="astral">Sword Burst<sup>TCE</sup> <span class="ab-spirit-tag">Astral</span></li>
-	<li>Thaumaturgy</li>
-	<li data-spirit="verdant">Thorn Whip <span class="ab-spirit-tag">Verdant</span></li>
-	<li>Vicious Mockery</li>
-</ul>
+<ClassSpellTable class="Voyager" level={0} />
 
 ## 1st Level
 
-<ul class="ab-spell-columns">
-	<li>Absorb Elements<sup>XGE</sup></li>
-	<li>Bane</li>
-	<li>Bless</li>
-	<li data-spirit="wildfire">Burning Hands <span class="ab-spirit-tag">Wildfire</span></li>
-	<li>Cause Fear<sup>XGE</sup></li>
-	<li>Charm Person</li>
-	<li data-spirit="wyrm">Chromatic Orb <span class="ab-spirit-tag">Wyrm</span></li>
-	<li>Command</li>
-	<li data-spirit="torrent">Create or Destroy Water <span class="ab-spirit-tag">Torrent</span></li>
-	<li>Cure Wounds</li>
-	<li>Detect Magic</li>
-	<li>Disguise Self</li>
-	<li>Dissonant Whispers</li>
-	<li data-spirit="tectonic">Earth Tremor<sup>XGE</sup> <span class="ab-spirit-tag">Tectonic</span></li>
-	<li data-spirit="verdant">Entangle <span class="ab-spirit-tag">Verdant</span></li>
-	<li>Expeditious Retreat</li>
-	<li>Faerie Fire</li>
-	<li>Feather Fall</li>
-	<li>Fog Cloud</li>
-	<li data-spirit="empyrean">Healing Word <span class="ab-spirit-tag">Empyrean</span></li>
-	<li data-spirit="hellion">Hellish Rebuke <span class="ab-spirit-tag">Hellion</span></li>
-	<li>Identify</li>
-	<li>Illusory Script</li>
-	<li data-spirit="fallen">Inflict Wounds <span class="ab-spirit-tag">Fallen</span></li>
-	<li data-spirit="zephyr">Longstrider <span class="ab-spirit-tag">Zephyr</span></li>
-	<li>Mage Armor</li>
-	<li data-spirit="astral">Magic Missile <span class="ab-spirit-tag">Astral</span></li>
-	<li>Shield</li>
-	<li>Silent Image</li>
-	<li>Sleep</li>
-	<li>Tasha's Hideous Laughter</li>
-</ul>
+<ClassSpellTable class="Voyager" level={1} />
 
 ## 2nd Level
 
-<ul class="ab-spell-columns">
-	<li>Aid</li>
-	<li>Alter Self</li>
-	<li>Augury</li>
-	<li>Blindness/Deafness</li>
-	<li>Blur</li>
-	<li>Calm Emotions</li>
-	<li data-spirit="hellion">Crown of Madness <span class="ab-spirit-tag">Hellion</span></li>
-	<li>Detect Thoughts</li>
-	<li data-spirit="wyrm">Dragon's Breath<sup>XGE</sup> <span class="ab-spirit-tag">Wyrm</span></li>
-	<li data-spirit="tectonic">Earthbind<sup>XGE</sup> <span class="ab-spirit-tag">Tectonic</span></li>
-	<li>Enthrall</li>
-	<li data-spirit="zephyr">Gust of Wind <span class="ab-spirit-tag">Zephyr</span></li>
-	<li>Hold Person</li>
-	<li>Invisibility</li>
-	<li>Knock <span class="ab-spirit-tag" data-spirit="astral">Astral</span></li>
-	<li>Locate Object</li>
-	<li>Mind Spike<sup>XGE</sup></li>
-	<li>Misty Step</li>
-	<li data-spirit="torrent">Moonbeam <span class="ab-spirit-tag">Torrent</span></li>
-	<li>Phantasmal Force</li>
-	<li data-spirit="empyrean">Prayer of Healing <span class="ab-spirit-tag">Empyrean</span></li>
-	<li data-spirit="wildfire">Pyrotechnics<sup>XGE</sup> <span class="ab-spirit-tag">Wildfire</span></li>
-	<li>Ray of Enfeeblement <span class="ab-spirit-tag" data-spirit="fallen">Fallen</span></li>
-	<li>Rope Trick</li>
-	<li>See Invisibility</li>
-	<li>Silence</li>
-	<li data-spirit="verdant">Spike Growth <span class="ab-spirit-tag">Verdant</span></li>
-	<li>Suggestion</li>
-	<li>Summon Beast<sup>TCE</sup></li>
-	<li>Tasha's Mind Whip<sup>TCE</sup></li>
-</ul>
+<ClassSpellTable class="Voyager" level={2} />
 
 ## 3rd Level
 
-<ul class="ab-spell-columns">
-	<li>Blink</li>
-	<li>Clairvoyance</li>
-	<li>Counterspell <span class="ab-spirit-tag" data-spirit="astral">Astral</span></li>
-	<li>Create Food and Water</li>
-	<li>Dispel Magic</li>
-	<li>Enemies Abound<sup>XGE</sup></li>
-	<li data-spirit="tectonic">Erupting Earth<sup>XGE</sup> <span class="ab-spirit-tag">Tectonic</span></li>
-	<li>Fear</li>
-	<li data-spirit="wildfire">Fireball <span class="ab-spirit-tag">Wildfire</span></li>
-	<li>Fly</li>
-	<li>Haste</li>
-	<li>Hypnotic Pattern</li>
-	<li>Intellect Fortress<sup>TCE</sup></li>
-	<li>Major Image</li>
-	<li data-spirit="empyrean">Mass Healing Word <span class="ab-spirit-tag">Empyrean</span></li>
-	<li data-spirit="wyrm">Protection from Energy <span class="ab-spirit-tag">Wyrm</span></li>
-	<li>Slow</li>
-	<li data-spirit="hellion">Stinking Cloud <span class="ab-spirit-tag">Hellion</span></li>
-	<li data-spirit="verdant">Summon Fey<sup>TCE</sup> <span class="ab-spirit-tag">Verdant</span></li>
-	<li data-spirit="fallen">Summon Undead<sup>TCE</sup> <span class="ab-spirit-tag">Fallen</span></li>
-	<li data-spirit="torrent">Tidal Wave<sup>XGE</sup> <span class="ab-spirit-tag">Torrent</span></li>
-	<li>Tiny Servant<sup>XGE</sup></li>
-	<li>Water Breathing</li>
-	<li>Water Walk</li>
-	<li data-spirit="zephyr">Wind Wall <span class="ab-spirit-tag">Zephyr</span></li>
-</ul>
+<ClassSpellTable class="Voyager" level={3} />
 
 ## 4th Level
 
-<ul class="ab-spell-columns">
-	<li>Arcane Eye</li>
-	<li data-spirit="empyrean">Aura of Life <span class="ab-spirit-tag">Empyrean</span></li>
-	<li>Banishment</li>
-	<li>Charm Monster<sup>XGE</sup></li>
-	<li>Compulsion</li>
-	<li>Confusion</li>
-	<li data-spirit="fallen">Death Ward <span class="ab-spirit-tag">Fallen</span></li>
-	<li>Dimension Door</li>
-	<li data-spirit="verdant">Dominate Beast <span class="ab-spirit-tag">Verdant</span></li>
-	<li>Fabricate</li>
-	<li data-spirit="wyrm">Fire Shield <span class="ab-spirit-tag">Wyrm</span></li>
-	<li data-spirit="zephyr">Freedom of Movement <span class="ab-spirit-tag">Zephyr</span></li>
-	<li>Greater Invisibility</li>
-	<li>Hallucinatory Terrain</li>
-	<li>Locate Creature</li>
-	<li>Otiluke's Resilient Sphere <span class="ab-spirit-tag" data-spirit="astral">Astral</span></li>
-	<li>Phantasmal Killer</li>
-	<li>Polymorph</li>
-	<li data-spirit="tectonic">Stoneskin <span class="ab-spirit-tag">Tectonic</span></li>
-	<li>Summon Elemental<sup>TCE</sup></li>
-	<li data-spirit="hellion">Summon Greater Demon<sup>XGE</sup> <span class="ab-spirit-tag">Hellion</span></li>
-	<li data-spirit="wildfire">Wall of Fire <span class="ab-spirit-tag">Wildfire</span></li>
-	<li data-spirit="torrent">Watery Sphere<sup>XGE</sup> <span class="ab-spirit-tag">Torrent</span></li>
-</ul>
+<ClassSpellTable class="Voyager" level={4} />
 
 ## 5th Level
 
-<ul class="ab-spell-columns">
-	<li data-spirit="verdant">Circle of Power <span class="ab-spirit-tag">Verdant</span></li>
-	<li data-spirit="hellion">Cloudkill <span class="ab-spirit-tag">Hellion</span></li>
-	<li>Contact Other Plane</li>
-	<li data-spirit="fallen">Contagion <span class="ab-spirit-tag">Fallen</span></li>
-	<li data-spirit="zephyr">Control Winds<sup>XGE</sup> <span class="ab-spirit-tag">Zephyr</span></li>
-	<li>Creation</li>
-	<li>Dominate Person</li>
-	<li>Dream</li>
-	<li>Geas</li>
-	<li>Hold Monster</li>
-	<li data-spirit="wildfire">Immolation<sup>XGE</sup> <span class="ab-spirit-tag">Wildfire</span></li>
-	<li>Legend Lore</li>
-	<li data-spirit="torrent">Maelstrom<sup>XGE</sup> <span class="ab-spirit-tag">Torrent</span></li>
-	<li>Mass Cure Wounds</li>
-	<li>Mislead</li>
-	<li>Modify Memory</li>
-	<li>Rary's Telepathic Bond</li>
-	<li>Scrying</li>
-	<li>Seeming</li>
-	<li>Skill Empowerment<sup>XGE</sup></li>
-	<li data-spirit="empyrean">Summon Celestial<sup>TCE</sup> <span class="ab-spirit-tag">Empyrean</span></li>
-	<li data-spirit="wyrm">Summon Draconic Spirit<sup>FTD</sup> <span class="ab-spirit-tag">Wyrm</span></li>
-	<li>Synaptic Static<sup>XGE</sup></li>
-	<li data-spirit="astral">Wall of Force <span class="ab-spirit-tag">Astral</span></li>
-	<li data-spirit="tectonic">Wall of Stone <span class="ab-spirit-tag">Tectonic</span></li>
-</ul>
+<ClassSpellTable class="Voyager" level={5} />

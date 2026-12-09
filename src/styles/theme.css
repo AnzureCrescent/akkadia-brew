@@ -3563,48 +3563,52 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 	}
 }
 
-/* Voyager: the Voyager Spell List's spells, each level's list in columns (three on wide
-   screens, fewer as the page narrows). The class table reuses the Spellseeker's .ab-slots.
-   "Your spirits" (SpiritPicker.astro) sets html[data-ab-spirits] to the chosen spirits,
-   e.g. "astral fallen": each spirit's spells (li[data-spirit]) show only when it's chosen, and
-   so do the spirit tags on spells already on the list (span.ab-spirit-tag[data-spirit]). */
-.sl-markdown-content .ab-spell-columns {
-	columns: 3 10rem;
-	column-gap: 2rem;
-	margin: 1rem 0 0;
-	padding-inline-start: 1.1rem;
+/* Voyager: the Voyager Spell List (ClassSpellTools.astro and ClassSpellTable.astro): the filters
+   above the tables, a table per level, and "Your spirits" (SpiritPicker.astro), which sets
+   html[data-ab-spirits] to the chosen spirits, e.g. "astral fallen". The rules that hide the
+   other spirits' rows are written by ClassSpellTools, one per spirit. The class table reuses the
+   Spellseeker's .ab-slots. */
+.sl-markdown-content .ab-cspell-tools {
+	margin-block: 1.5rem 0.5rem;
 }
-.sl-markdown-content .ab-spell-columns li,
-.sl-markdown-content .ab-spell-columns li + li {
-	margin: 0 0 0.3rem;
-	break-inside: avoid;
+.sl-markdown-content .ab-cspell-tools > * {
+	margin: 0;
 }
-.sl-markdown-content .ab-spell-columns sup {
-	line-height: 0;
+.sl-markdown-content .ab-cspell-tools > * + * {
+	margin-top: 0.75rem;
 }
-.sl-markdown-content .ab-spirit-tag {
-	margin-inline-start: 0.3rem;
-	padding: 0 0.4rem;
-	border: 1px solid var(--ab-line);
-	border-radius: 999px;
+.sl-markdown-content .ab-cspell-tools .ab-chips {
+	margin-top: 0.6rem;
+}
+.sl-markdown-content .ab-cspell-tools__empty {
 	color: var(--ab-muted);
-	font-size: 0.75rem;
-	white-space: nowrap;
 }
-.sl-markdown-content .ab-spell-columns [data-spirit] {
+.sl-markdown-content .ab-cspell-tools__empty[hidden],
+.sl-markdown-content .ab-cspells[hidden] {
 	display: none;
 }
-html[data-ab-spirits~='astral'] .ab-spell-columns [data-spirit='astral'],
-html[data-ab-spirits~='empyrean'] .ab-spell-columns [data-spirit='empyrean'],
-html[data-ab-spirits~='fallen'] .ab-spell-columns [data-spirit='fallen'],
-html[data-ab-spirits~='hellion'] .ab-spell-columns [data-spirit='hellion'],
-html[data-ab-spirits~='tectonic'] .ab-spell-columns [data-spirit='tectonic'],
-html[data-ab-spirits~='torrent'] .ab-spell-columns [data-spirit='torrent'],
-html[data-ab-spirits~='verdant'] .ab-spell-columns [data-spirit='verdant'],
-html[data-ab-spirits~='wildfire'] .ab-spell-columns [data-spirit='wildfire'],
-html[data-ab-spirits~='wyrm'] .ab-spell-columns [data-spirit='wyrm'],
-html[data-ab-spirits~='zephyr'] .ab-spell-columns [data-spirit='zephyr'] {
-	display: revert;
+.sl-markdown-content .ab-cspells .ab-table {
+	display: table;
+	width: 100%;
+}
+.sl-markdown-content .ab-cspells td {
+	vertical-align: top;
+}
+.sl-markdown-content .ab-cspells td:first-child {
+	width: 38%;
+}
+.sl-markdown-content .ab-cspells__trad {
+	display: block;
+	margin-top: 0.2rem;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-cspells td:first-child {
+		width: auto;
+	}
+	.sl-markdown-content .ab-cspells__trad {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
 }
 .sl-markdown-content .ab-spirit-picker {
 	margin-block: 1.25rem 1.75rem;
@@ -3669,7 +3673,4 @@ html[data-ab-spirits~='zephyr'] .ab-spell-columns [data-spirit='zephyr'] {
 }
 .sl-markdown-content .ab-spirit-spells :is(th, td) {
 	padding-inline: 0.55rem;
-}
-.sl-markdown-content :is(.ab-spirit-spells, .ab-slots) sup {
-	line-height: 0;
 }

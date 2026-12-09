@@ -1,45 +1,44 @@
 ---
 /**
- * "Your spirits" on the Voyager Spell List. Picking spirits adds their bonus cantrips and
- * expanded spells to the lists on the page, each marked with its spirit; "Clear" takes them
- * all off again. Any number can be picked.
- *   <SpiritPicker />
+ * "Your spirits" on the Voyager Spell List (rendered by ClassSpellTools.astro, from the groups:
+ * in src/content/dnd/class-spells/voyager.yaml). Any number can be picked. Picking some hides the
+ * spells that only the other spirits give; with none picked, every spirit's spells show.
  *
- * What it shows (CSS in theme.css section 15, after the Titan's rules):
- *   - li[data-spirit="astral"] etc.: a spirit's spell that isn't on the voyager list itself,
- *   - span.ab-spirit-tag[data-spirit="astral"] etc.: the tag on a spell that is (Beckon Air, Knock,
- *     Counterspell...), saying the spirit has it too.
- * Both are written into spell-list.mdx; keep them, and SPIRITS here, in step with Harmonic Spirits.
- *
- * The choice is kept on this device (localStorage akkadia-dnd-voyager-spirits, the keys joined
- * by spaces). The script is inline and sits right after the buttons, so it sets
- * html[data-ab-spirits] before the lists are drawn and a saved choice doesn't flash.
- * Without JavaScript the picker stays hidden and the page shows the voyager list alone.
+ * The choice is kept on this device (localStorage, the key from the YAML; the keys joined by
+ * spaces). The script is inline and sits right after the buttons, so it sets
+ * html[data-ab-spirits] before the tables are drawn and a saved choice doesn't flash. The hiding
+ * rules come from ClassSpellTools (one per spirit). Each change fires "ab-spirits-change" on
+ * document, so the filters can recount. Without JavaScript the picker stays hidden.
  */
-const SPIRITS = ['Astral', 'Empyrean', 'Fallen', 'Hellion', 'Tectonic', 'Torrent', 'Verdant', 'Wildfire', 'Wyrm', 'Zephyr'];
+interface Props {
+	label: string;
+	items: { key: string; name: string }[];
+	storage: string;
+}
+const { label, items, storage } = Astro.props;
 ---
 
-<div class="ab-spirit-picker" data-ab-spirit-picker hidden data-pagefind-ignore>
-	<p class="ab-spirit-picker__label" id="ab-spirit-picker-label">Your spirits</p>
+<div class="ab-spirit-picker" data-ab-spirit-picker data-storage={storage} hidden data-pagefind-ignore>
+	<p class="ab-spirit-picker__label" id="ab-spirit-picker-label">{label}</p>
 	<div class="ab-chips" role="group" aria-labelledby="ab-spirit-picker-label">
 		{
-			SPIRITS.map((s) => (
-				<button type="button" class="ab-chip" data-pick={s.toLowerCase()} aria-pressed="false">
-					{s}
+			items.map((s) => (
+				<button type="button" class="ab-chip" data-pick={s.key} aria-pressed="false">
+					{s.name}
 				</button>
 			))
 		}
 		<button type="button" class="ab-chip ab-chip--quiet" data-clear>Clear</button>
 	</div>
 	<p class="ab-spirit-picker__note" data-spirit-note aria-live="polite">
-		Pick your spirits to add their bonus cantrips and expanded spells to the lists below, each marked with its spirit. Your choice is saved on this device.
+		Pick yours to show only their spells. Until you do, every spirit's spells are in the tables. Your choice is saved on this device.
 	</p>
 </div>
 <script is:inline>
 	(() => {
-		const KEY = 'akkadia-dnd-voyager-spirits';
 		const box = document.currentScript && document.currentScript.previousElementSibling;
 		if (!box || !box.matches('[data-ab-spirit-picker]')) return;
+		const KEY = box.dataset.storage;
 		const buttons = [...box.querySelectorAll('[data-pick]')];
 		const ALL = buttons.map((b) => b.dataset.pick);
 		const NAMES = Object.fromEntries(buttons.map((b) => [b.dataset.pick, b.textContent.trim()]));
@@ -68,8 +67,9 @@ const SPIRITS = ['Astral', 'Empyrean', 'Fallen', 'Hellion', 'Tectonic', 'Torrent
 			for (const b of buttons) b.setAttribute('aria-pressed', String(list.includes(b.dataset.pick)));
 			const names = list.map((k) => NAMES[k]);
 			note.textContent = names.length
-				? `Showing the spells of ${names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0]}, each marked with its spirit. Pick a spirit again to take its spells off.`
+				? `Showing the spells of ${names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0]} among the spirits'. Pick a spirit again to take it off, or Clear to show every spirit's spells.`
 				: noneNote;
+			document.dispatchEvent(new Event('ab-spirits-change'));
 		};
 		box.addEventListener('click', (e) => {
 			if (e.target.closest('[data-clear]')) {
@@ -79,9 +79,8 @@ const SPIRITS = ['Astral', 'Empyrean', 'Fallen', 'Hellion', 'Tectonic', 'Torrent
 			}
 			const b = e.target.closest('[data-pick]');
 			if (!b) return;
-			const now = current;
 			const k = b.dataset.pick;
-			const next = now.includes(k) ? now.filter((x) => x !== k) : ALL.filter((x) => x === k || now.includes(x));
+			const next = current.includes(k) ? current.filter((x) => x !== k) : ALL.filter((x) => x === k || current.includes(x));
 			save(next);
 			apply(next);
 		});

@@ -163,6 +163,20 @@ const SCHOOLS = [
 	'Transmutation',
 ] as const;
 
+/**
+ * A spell on a class's own list (src/content/dnd/class-spells/). One with a card on this site
+ * (same name, or the card: it names) takes its school and book from the card; the others need both.
+ */
+const classSpell = z.strictObject({
+	name: text,
+	level: z.number().int().min(0).max(9),
+	/** The site's card it uses, when the name differs: an ALT version, e.g. Control Flame. */
+	card: text.optional(),
+	school: z.enum(SCHOOLS).optional(),
+	/** A tag from the file's books:. */
+	source: text.optional(),
+});
+
 /** What a spell can have, homebrew or from a book. Unknown field names are an error. */
 const spellFields = z.strictObject({
 	name: text,
@@ -380,6 +394,35 @@ export const collections = {
 			ritual: z.boolean().optional(),
 			max_level: z.number().int().min(0).max(9).optional(),
 			except_sources: z.array(text).optional(),
+		}),
+	}),
+
+	/**
+	 * src/content/dnd/class-spells/<class>.yaml: a class's own spell list, for a class whose brew
+	 * has one (the Voyager). Shown by <ClassSpellTools /> and <ClassSpellTable /> on the class's
+	 * spell list page, together with the compendium spells it gets (see the file's header).
+	 */
+	dndClassSpells: defineCollection({
+		loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/dnd/class-spells' }),
+		schema: z.strictObject({
+			class: text,
+			/** Expanded Access spells from the compendium show up to this level (its highest spell slot). */
+			max_level: z.number().int().min(0).max(9),
+			/** The books of the spells that have no card on this site: tag and full name. */
+			books: z.record(text, text),
+			spells: z.array(classSpell).min(1),
+			/** Spells some characters of the class get, with a "pick yours" filter (the voyager's spirits). */
+			groups: z
+				.strictObject({
+					/** The picker's label: "Your spirits". */
+					label: text,
+					/** The filter chip for all of them: "Spirits". */
+					chip: text,
+					/** Where the choice is kept on a device (localStorage). */
+					storage: text,
+					items: z.array(z.strictObject({ name: text, href: text, spells: z.array(classSpell).min(1) })).min(1),
+				})
+				.optional(),
 		}),
 	}),
 

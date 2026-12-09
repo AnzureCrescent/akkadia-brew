@@ -1,0 +1,85 @@
+---
+/**
+ * One level of a class's spell list (the Voyager Spell List): every spell of that level the class
+ * can get, A to Z, with its school, book and where it comes from. Put it under the level's heading:
+ *   <ClassSpellTable class="Voyager" level={1} />
+ * A spell with a card in the Spells compendium links to it (with its ALT tag, tradition and
+ * summary, as on the compendium's own tables). The filters are in ClassSpellTools.astro.
+ */
+import { failOnProblems } from '../../lib/checks';
+import { getClassSpells } from '../../lib/dnd/class-spells';
+import SpellName from './SpellName.astro';
+import SpellSource from './SpellSource.astro';
+import SpellTradition from './SpellTradition.astro';
+
+interface Props {
+	class: string;
+	level: number;
+}
+const { class: className, level } = Astro.props;
+const data = await getClassSpells(className);
+const found = data.levels.find((l) => l.level === level);
+if (!found) failOnProblems(Astro.url.pathname, [`<ClassSpellTable class="${className}" level={${level}} /> has no spells.`]);
+const rows = found!.rows;
+---
+
+<div class="ab-cspells" data-level={level}>
+	<div class="ab-scroll">
+		<table class="ab-table ab-stack">
+			<thead>
+				<tr>
+					<th>Spell</th>
+					<th>School</th>
+					<th>Source</th>
+					<th>From</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					rows.map((r) => {
+						const groups = r.from.filter((f) => f.kind === 'group');
+						const only = groups.length === r.from.length && groups.length === 1 ? groups[0].key : undefined;
+						return (
+							<tr
+								data-from={[...new Set(r.from.map((f) => f.kind))].join(' ')}
+								data-groups={groups.length ? groups.map((g) => g.key).join(' ') : undefined}
+								data-only={only}
+								data-text={r.text}
+							>
+								<td data-l="Spell">{r.spell ? <SpellName spell={r.spell} /> : <span class="ab-cspells__name">{r.name}</span>}</td>
+								<td data-l="School">
+									{r.school ?? '—'}
+									{r.spell?.tradition && (
+										<span class="ab-cspells__trad">
+											<SpellTradition spell={r.spell} />
+										</span>
+									)}
+								</td>
+								<td data-l="Source">
+									{r.spell ? (
+										<SpellSource spell={r.spell} />
+									) : (
+										<>
+											<span class="ab-badge ab-badge--quiet ab-src" title={r.book!.name}>
+												{r.book!.tag}
+											</span>
+											<small class="ab-src__name">{r.book!.name}</small>
+										</>
+									)}
+								</td>
+								<td data-l="From">
+									{r.from.map((f, i) => (
+										<>
+											{i > 0 && ', '}
+											{f.href ? <a href={f.href}>{f.label}</a> : f.label}
+										</>
+									))}
+								</td>
+							</tr>
+						);
+					})
+				}
+			</tbody>
+		</table>
+	</div>
+</div>
