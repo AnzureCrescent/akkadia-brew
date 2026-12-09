@@ -1,0 +1,122 @@
+---
+title: Spirited Conclave
+description: A Ranger Conclave for rangers bound to the unseen, who channel the echoes of the dead to mark their prey, step through walls and shield themselves with ghosts.
+sidebar:
+  order: 1
+# Its card and column on the Ranger overview. The features come from the headings below:
+# every ## heading followed by a line like *3rd-level Spirited feature* is a feature.
+# "also" adds the levels where Soul Speech and Spirit Marking give more, which have no heading of their own.
+subclass:
+  class: Ranger
+  summary: Marks its prey with random spirit effects, traps souls to question them, slips through walls as a spirit, and answers blows with spectral shields and bursts of force.
+  also:
+    - feature: Soul Speech
+      level: 5
+      label: Soul Speech (speak with spirits)
+    - feature: Spirit Marking
+      level: 9
+      label: Spirit Marking (roll twice, two effects)
+    - feature: Spirit Marking
+      level: 17
+      label: Spirit Marking (three effects, mark on a kill)
+---
+
+Bound to the unseen, rangers of the Spirited Conclave draw power from the lingering echoes of the departed. They act as mediators between the living and the dead, channeling spectral forces to aid their hunt and protect the world of the living. Most Spirited rangers take up roles as Soul Slayers.
+
+## Spirited Spells
+
+*3rd-level Spirited feature*
+
+| Ranger Level | Spell |
+|:------------:|:------|
+| 3rd  | *guiding bolt* |
+| 5th  | *spiritual weapon* |
+| 9th  | *phantom steed* |
+| 13th | *guardian of faith* |
+| 17th | *planar binding* |
+
+<p class="ab-table-note">These work like other conclaves' spells: you gain each one at the ranger level shown, and it doesn't count against the ranger spells you know or prepare (an Alternate Ranger always has them prepared).</p>
+
+## Spirit Marking
+
+*3rd-level Spirited feature*
+
+You can call on spirits to aid you in combat. When you hit or mark a creature targeted by your Favored Enemy or Favored Foe feature, friendly spirits imbue your strike. The target takes extra damage equal to your Wisdom modifier, and the spirit within your strike applies a random effect: roll a d6 on the Spirit Effects table. You can have only one spirit effect at a time: a new one ends the one you have. If you roll an effect you already have, reroll.
+
+<p class="ab-table-title">Spirit Effects</p>
+
+| d6 | Effect | Lasts |
+|:--:|:-------|:------|
+| 1 | ***Wailing Curse.*** The target has disadvantage on the next attack roll or saving throw it makes. | Until it makes an attack roll or a saving throw |
+| 2 | ***Ethereal Chains.*** The target's speed is reduced by 10 feet until the end of your next turn. | Until the end of your next turn |
+| 3 | ***Weeping Rot.*** At the start of its next turn, the target takes necrotic damage equal to a roll of your Favored Foe die. | Until the start of its next turn |
+| 4 | ***Guiding Light.*** The next attack roll against the target has advantage. | Until an attack roll is made against it |
+| 5 | ***Phantom Drain.*** You regain hit points equal to half the extra damage the attack dealt. | Instant |
+| 6 | ***Restless Echo.*** A ghostly vision distracts the target. It can't take reactions until the start of your next turn. | Until the start of your next turn |
+
+Starting at 9th level, whenever you roll on the Spirit Effects table, you can roll twice and choose which effect applies. In addition, you can have up to two spirit effects active at a time, and up to three starting at 17th level. If you roll the same effect twice, reroll. When a new effect would put you over your limit, your oldest one ends.
+
+At 17th level, when a creature affected by your Spirit Marking dies, you can use your reaction to mark another creature within 30 feet of you without expending a use of Favored Foe or of *hunter's mark*.
+
+<p class="ab-table-note">A ranger who doesn't have Favored Foe uses the creature marked by its *hunter's mark*, and Weeping Rot rolls a d6, the die of *hunter's mark*. An Alternate Ranger, which has neither, uses its Ranger's Quarry: Spirit Marking works on its Quarry, Weeping Rot rolls its Quarry Die, and at 17th level the new mark makes the creature your Quarry without expending a use of Ranger's Quarry.</p>
+
+## Soul Speech
+
+*3rd-level Spirited feature*
+
+You learn to speak, if only in part, with the spirits of the dead. You learn the *soul cage* spell, and you can cast it without expending a spell slot a number of times equal to your Wisdom modifier. You regain all expended uses when you finish a long rest. When you cast it this way, Query Soul is the only way you can use the trapped soul. When you use Query Soul, you can gain proficiency in one skill of your choice for 10 minutes instead of asking a question.
+
+Starting at 5th level, you can speak with any spirit you encounter, as long as you share a language with it.
+
+<div class="ab-note ab-note--box ab-soul-cage">
+<p class="ab-note__title">Soul cage in brief</p>
+<p>A 6th-level spell from <em>Xanathar's Guide to Everything</em>. You cast it as a reaction when a humanoid you can see dies within 60 feet of you, and you trap its soul in a tiny silver cage worth 100 gp, the spell's material component. The soul stays there for 8 hours, or until the cage is destroyed, and while it's trapped the dead creature can't be brought back to life.</p>
+<p>You can use the soul up to six times; the sixth use frees it and ends the spell. Query Soul takes no action: you ask the soul a question, and it answers telepathically in a sentence or two, in a way you understand whatever its language. It answers truthfully, but it knows only what it knew in life, and the answer can be cryptic.</p>
+</div>
+
+## Step of the Veil
+
+*7th-level Spirited feature*
+
+As an action, you can dip into the veil between the living and the dead for 1 minute. While you're in this state, the following effects apply:
+
+- For 1 minute, you take the form of spiritual essence, and you have resistance to all nonmagical damage.
+- You can move through creatures, objects, and walls, and you hover a few inches above the ground, ignoring difficult terrain. If the state ends while you're inside a creature or an object, you're shunted to the nearest unoccupied space and take 1d6 force damage for every 5 feet you're moved.
+- You can't take the Attack action or cast spells.
+
+You can end this state early as a bonus action. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+## Spectered Protection
+
+*11th-level Spirited feature*
+
+Ghostly apparitions shield you from harm. When you're hit by an attack, you can use your reaction to draw on spectral energy and gain temporary hit points equal to half your ranger level (rounded down) + your Wisdom modifier.
+
+In addition, while your hit points are below half your hit point maximum, spiritual radiance surrounds you like armor, granting you a bonus to AC equal to half your Wisdom modifier (rounded down).
+
+## Focused Vengeance
+
+*15th-level Spirited feature*
+
+When you take damage from a creature within 30 feet of you, or when you use Spectered Protection, you can use your reaction to release a burst of focused spectral energy. When you use Spectered Protection, the burst is part of that same reaction. Choose one hostile creature within 30 feet of you. It must make a Wisdom saving throw against your spell save DC. On a failed save, it takes 6d8 force damage and is frightened of you until the end of its next turn. If it's affected by your Spirit Marking, it takes an extra 1d8 force damage. On a successful save, it takes half as much damage and isn't frightened.
+
+You can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a long rest.
+
+## Uses at a Glance
+
+The Spirited Conclave's limited uses, and what brings them back.
+
+<div class="ab-scroll">
+<table class="ab-table ab-stack ab-uses">
+<thead><tr><th>Feature</th><th>Uses</th><th>Back on</th></tr></thead>
+<tbody>
+<tr><td><a href="#soul-speech">Soul Speech</a><small>free <i>soul cage</i>, no spell slot</small></td><td data-l="Uses">Your Wisdom modifier</td><td data-l="Back on">Long rest</td></tr>
+<tr><td><a href="#step-of-the-veil">Step of the Veil</a><small>7th level</small></td><td data-l="Uses">Your proficiency bonus</td><td data-l="Back on">Long rest</td></tr>
+<tr><td><a href="#spectered-protection">Spectered Protection</a><small>11th level</small></td><td data-l="Uses">No limit: your reaction</td><td data-l="Back on">—</td></tr>
+<tr><td><a href="#focused-vengeance">Focused Vengeance</a><small>15th level</small></td><td data-l="Uses">Your Wisdom modifier (minimum of once)</td><td data-l="Back on">Long rest</td></tr>
+<tr><td><a href="#spirit-marking">Spirit Marking</a><small>17th level: mark another creature</small></td><td data-l="Uses">No limit: your reaction</td><td data-l="Back on">—</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="ab-table-note">Spectered Protection, Focused Vengeance and the 17th-level mark all use your reaction, so you get one of them per round, except that Focused Vengeance can come with Spectered Protection as part of the same reaction. Spirit Marking's extra damage and spirit effects have no limit: they come with every hit or mark on your target.</p>

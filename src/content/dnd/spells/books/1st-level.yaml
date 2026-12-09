@@ -67,6 +67,25 @@ spells:
     attack_save: CHA save
     damage_effect: Frightened, forgets the corpse
     summary: Enchants a fresh corpse so whoever finds it is frightened and keeps forgetting it.
+  - name: Bad Blood
+    school: Necromancy
+    tradition: hemomancy
+    hemomancy: tagged
+    source: KCC
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S, M (a piece of rotten meat)
+    duration: Concentration, up to 1 minute
+    classes: [Druid, Warlock, Wizard]
+    attack_save: CON save
+    damage_effect: 1d12 poison, poisoned, 1d4 poison each turn
+    summary: Corrupts a creature's blood, poisoning it and hurting it every turn it fails to shake it off.
+    text: |
+      Targeting a creature you can see within range, you attempt to corrupt its blood. Creatures without blood are immune to this effect. The target must make a Constitution saving throw. On failure, they take 1d12 poison damage and become poisoned for the duration.
+
+      At the end of each of its turns, the target can make another Constitution saving throw. On a success, the spell ends on the target; on failure, they take an additional 1d4 poison damage as the poison continues to ravage them.
+
+      ***At Higher Levels.*** When you cast this spell using a spell slot of 2nd level or higher, you can target one additional target for each slot level above 1st. The targets must be within 30 feet of each other when you target them.
   - name: Beluud's Corrosive Caress
     source: TEaB
   - name: Black Lotus Assault
@@ -517,6 +536,20 @@ spells:
     attack_save: Melee weapon attack + DEX save
     damage_effect: 1d8 cold, 1d8 piercing
     summary: Coats your weapon in brittle ice for extra damage on your next hit.
+  - name: Rotting Curse
+    school: Necromancy
+    source: KCC
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S, M (something from the target creature, such as blood, hair, or scales, which the spell consumes)
+    duration: Concentration, up to 1 minute
+    attack_save: None
+    damage_effect: +1d4 necrotic per hit, half healing
+    summary: Makes a creature rot, so every hit deals extra necrotic damage and healing does half.
+    text: |
+      You inflict a rotting decay on a creature, causing it to begin to rot. For the duration of the spell, every time the creature takes damage, it takes an additional 1d4 necrotic damage, and the effect of all healing on the creature is reduced by half.
+
+      The target creature has disadvantage on any Charisma checks for social interaction during the effect of the spell.
   - name: Rumbling Charge
     school: Transmutation
     source: VSS

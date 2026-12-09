@@ -98,6 +98,21 @@ spells:
     attack_save: CHA save
     damage_effect: 5d10 necrotic, paralyzed
     summary: "Traps a doorway: the first creature through without the right word or action takes necrotic damage and is paralyzed."
+  - name: Dimension Cutter
+    school: Conjuration
+    source: KCC
+    casting_time: 1 action
+    range: Self (15-foot cone)
+    components: V, M (a melee weapon you are proficient with worth at least 1 cp)
+    duration: Instantaneous
+    classes: [Ranger, Wizard]
+    attack_save: None
+    damage_effect: 6d6 force
+    summary: A weapon sweep that cuts through space, hitting a cone through total cover and into the Ethereal Plane.
+    text: |
+      You flourish a weapon you are proficient with used in the casting and sweep through the air, slashing apart the dimensional space. Each creature in a 15-foot cone takes 6d6 force damage. This passes through total cover and strikes creatures in the ethereal plane as well as the material plane.
+
+      ***At Higher Levels.*** When you cast this spell using a spell slot of 5th Level or higher, it deals an additional 1d6 damage to each target on hit for each slot level above 4th.
   - name: Dire Warning
     school: Divination
     tradition: chronomancy

@@ -4,6 +4,18 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-09
+  system: dnd
+  title: Ranger
+  link: /dnd/classes/ranger/
+  note: A new Ranger Conclave, the Spirited Conclave, for the book ranger and the Alternate Ranger. Its rangers call a random spirit effect onto their marked prey with every hit, trap souls to question them, slip through walls as spirits, and answer blows with ghostly shields and bursts of force.
+
+- date: 2026-12-09
+  system: dnd
+  title: New spells
+  link: /dnd/spells/
+  note: Twelve new spell cards. Nine come from Kibbles' Casting Compendium, now one of the spell sources, with bad blood as a hemomancy spell; grasp of the departed, scattered retreat and spectral procession are the server's own. Both paladin oaths now link every oath spell that has a card, and black flame glaive replaces spirit of death on the Death Horseman's list.
+
 - date: 2026-12-08
   system: dnd
   title: Paladin

@@ -47,6 +47,7 @@
 - name: Ranger
   role: Half Caster
   summary: A warrior who uses martial prowess and nature magic to combat threats on the edges of civilization, played from the books or as the Alternate Ranger.
+  href: /dnd/classes/ranger/
 
 - name: Rogue
   role: Martial

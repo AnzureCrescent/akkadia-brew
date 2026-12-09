@@ -59,6 +59,18 @@ spells:
     attack_save: Melee spell attack + STR save
     damage_effect: 5d10 bludgeoning, grappled, restrained
     summary: Your body turns serpentine so you can grab and crush a creature.
+  - name: Curse of Impotence
+    school: Enchantment
+    source: KCC
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S, M (something from the target creature, such as blood, hair, or scales, which the spell consumes)
+    duration: Concentration, up to 1 minute
+    attack_save: WIS save
+    damage_effect: Cursed (its damage can fail)
+    summary: Curses a creature so its attacks and damaging spells can do no damage at all.
+    text: |
+      You curse a target creature, causing an overwhelming sense of powerlessness to wash over it. Any time the target creature attempts to attack, cast a spell that deals damage, or use an action that deals damage, it must make a Wisdom saving throw. On success, they take their action as normal. On failure, they complete their action, but their action does no damage to any target.
   - name: Falling Star
     school: Evocation
     source: CoFS:A
@@ -142,6 +154,22 @@ spells:
     attack_save: Melee weapon attack
     damage_effect: Extra attack
     summary: Gives your weapon a bloodthirsty mind that grants an extra attack against the same target.
+  - name: Killing Curse
+    school: Necromancy
+    source: KCC
+    casting_time: 1 action
+    range: 60 feet
+    components: V, S, M (something from the target creature, such as blood, hair, or scales, which the spell consumes)
+    duration: Concentration, up to 1 minute
+    attack_save: CHA save
+    damage_effect: −(3d10 + 10) current and maximum hit points, more each turn
+    summary: Cuts a creature's current and maximum hit points, and keeps cutting until it shakes off the curse.
+    text: |
+      You curse a target to die. The target's current and maximum hit points are reduced by 3d10 + 10. If this causes a creature to have zero hit points, the creature dies.
+
+      For the duration of the spell, the target cannot regain hit points unless from a spell cast using a spell slot of higher level than the spell slot this curse was cast with, and any death saving throw they roll is automatically considered a 1.
+
+      At the start of a creature's turn while they are under the effect of this spell, they make a Charisma saving throw. On failure, their current and maximum hit points are reduced by 1d10 + 10. On a successful save, the spell ends. A creature's maximum hit points are restored when it takes a long rest.
   - name: Molten Upheaval
     source: TEaB
   - name: Nemesis
@@ -295,6 +323,20 @@ spells:
   - name: Vorpal Blade
     tradition: graviturgy
     source: LL
+  - name: Vorpal Weapon
+    school: Transmutation
+    source: KCC
+    casting_time: 1 action
+    range: Touch
+    components: V, S, M (a weapon worth at least 1 cp)
+    duration: Concentration, up to 1 hour
+    attack_save: None
+    damage_effect: Buff (weapon +3, ignores slashing resistance)
+    summary: Makes a weapon impossibly sharp, at least +3 and ignoring slashing resistance, and lets it behead on a critical hit.
+    text: |
+      You touch a weapon and imbue it with power. Until the spell ends, the weapon becomes indescribably sharp, ignoring resistance to slashing damage, and gains the Siege property, dealing double damage to inanimate objects such as structures. If a weapon has a modifier of less than +3 to attack and damage rolls, its modifier becomes +3 to attack and damage rolls for the duration of the spell.
+
+      Additionally, if a critical strike of this weapon would leave a creature with less than 50 hit points, the target creature is decapitated, killing it.
   - name: Wall of Ooze
     school: Conjuration
     source: CoFS:A

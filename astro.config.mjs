@@ -34,6 +34,9 @@ export default defineConfig({
 			title: 'Akkadia Brew',
 			description: 'House rules for every table we run: D&D 5e, Cyberpunk and Final Fantasy RPG.',
 			favicon: '/favicon.svg',
+			// Keeps the site out of Google and other search engines. Anyone with the link can still open it.
+			// Don't block the site in a robots.txt too: search engines must load a page to see this tag.
+			head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, follow' } }],
 			customCss: [
 				'@fontsource-variable/inter/wght.css',
 				'@fontsource/archivo-black/400.css',
@@ -136,6 +139,11 @@ export default defineConfig({
 											label: 'Paladin',
 											collapsed: true,
 											items: [{ autogenerate: { directory: 'dnd/classes/paladin' } }],
+										},
+										{
+											label: 'Ranger',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/ranger' } }],
 										},
 									],
 								},

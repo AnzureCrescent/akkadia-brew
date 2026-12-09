@@ -3354,3 +3354,37 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 		background: none;
 	}
 }
+
+/* Spirited Conclave (Ranger): Soul cage in brief, and Uses at a Glance. */
+.sl-markdown-content .ab-soul-cage {
+	max-width: 40rem;
+}
+.sl-markdown-content .ab-uses {
+	display: table;
+	width: 100%;
+	font-size: 0.9rem;
+}
+.sl-markdown-content .ab-uses td {
+	vertical-align: top;
+}
+.sl-markdown-content .ab-uses td:first-child {
+	font-weight: 700;
+}
+.sl-markdown-content .ab-uses td small {
+	display: block;
+	font-weight: 400;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-uses td:last-child {
+	white-space: nowrap;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-uses td + td {
+		margin-top: 0.4rem;
+	}
+	.sl-markdown-content .ab-uses td:first-child small {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+}
