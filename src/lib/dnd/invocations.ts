@@ -73,28 +73,27 @@ export const WORKS_WITH: { key: string; label: string; damage?: boolean }[] = [
 ];
 
 /**
- * The "Patron type" filter: the patrons and patron themes that invocation prerequisites ask for
- * (an invocation's patrons: field), A to Z. For now these are the words the prerequisites use
- * ("Any water themed patron", "Fiend Patron"); add one here when a prerequisite names a new one.
+ * Patron types, like Pokémon types: each patron has one or two, and an invocation's prerequisite
+ * asks for a type ("Water patron", "Air or Storm patron") instead of a named patron. These are the
+ * "Patron type" filter's options (an invocation's patrons: field), A to Z. Settled with the user on
+ * 2026-12-10; add a type here only when the user adds one.
  */
 export const PATRON_TYPES: { key: string; label: string }[] = [
-	['air', 'Air'],
-	['archfey', 'Archfey'],
-	['draconic', 'Draconic'],
-	['earth', 'Earth'],
-	['eldritch', 'Eldritch'],
-	['elemental', 'Elemental'],
-	['fathomless', 'Fathomless'],
-	['fiend', 'Fiend'],
-	['fire', 'Fire'],
-	['grave', 'Grave'],
-	['great-old-one', 'Great Old One'],
-	['plant', 'Plant'],
-	['storm', 'Storm'],
-	['tech', 'Tech'],
-	['water', 'Water'],
-	['weapon', 'Weapon'],
-].map(([key, label]) => ({ key, label }));
+	'Air',
+	'Chromatic',
+	'Earth',
+	'Eldritch',
+	'Fey',
+	'Fiend',
+	'Fire',
+	'Grave',
+	'Metallic',
+	'Plant',
+	'Storm',
+	'Tech',
+	'Water',
+	'Weapon',
+].map((label) => ({ key: label.toLowerCase(), label }));
 
 export interface Invocation {
 	id: string;
@@ -217,6 +216,12 @@ async function load() {
 			}
 			if (patrons.length && !/patron/i.test(e.data.prerequisite ?? '')) {
 				problems.push(`${e.data.name}: patrons: is set, but its prerequisite doesn't ask for a patron.`);
+			}
+			for (const t of patrons) {
+				const label = PATRON_TYPES.find((x) => x.key === t)?.label;
+				if (label && !new RegExp(`\\b${label}\\b`).test(e.data.prerequisite ?? '')) {
+					problems.push(`${e.data.name}: patrons: has ${label}, but its prerequisite doesn't name that type.`);
+				}
 			}
 			const anchor = slugify(e.data.name);
 			return {

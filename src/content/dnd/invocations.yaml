@@ -13,9 +13,10 @@
 #   affects:       optional, for the "Works with" filter: any of cantrips, free-spells, mystic-arcanum,
 #                  skills, or a damage type (acid, cold, fire, force, lightning, necrotic, poison,
 #                  psychic, radiant, thunder). See WORKS_WITH in src/lib/dnd/invocations.ts.
-#   patrons:       only when the prerequisite asks for a patron: the patrons or patron themes it
-#                  names, for the "Patron type" filter (any one of them is enough). See PATRON_TYPES
-#                  in src/lib/dnd/invocations.ts.
+#   patrons:       only when the prerequisite asks for a patron type ("Water patron", "Air or Storm
+#                  patron"): those types, for the "Patron type" filter (any one of them is enough).
+#                  The types are PATRON_TYPES in src/lib/dnd/invocations.ts; each patron has one or
+#                  two of them.
 #   text:          the rules, as in the brew (Markdown: paragraphs, "- " lists, *italics*, **bold**,
 #                  [links](/dnd/...), and HTML such as <div class="ab-traits"> and stat blocks).
 #
@@ -604,9 +605,10 @@
     When you are subjected to an effect that would move you at least 5 feet or knock you prone, you can steady yourself (no reaction required). You are then neither moved nor knocked prone. Once you use this invocation, you must finish a short or long rest before you can use it again.
 
 - name: "Breath of Bahamut"
-  prerequisite: "9th level, Any Draconic-Themed Patron (Any Metallic)"
+  prerequisite: "9th level, Metallic patron"
+  # The brew: "9th level, Any Draconic-Themed Patron (Any Metallic)". Patron types since 2026-12-10.
   summary: "Spend a slot for a 30-foot cone of breath whose effect depends on your metallic dragon patron."
-  patrons: [draconic]
+  patrons: [metallic]
   text: |
     You can use an action to expend a warlock spell slot to exhale a secondary breath weapon in a 30-foot cone. Each creature in the area suffers the following effects, determined by your dragon patron's kind. These effects end instantly if you lose your concentration (as if you were concentrating on a spell). Any saving throws are made against your warlock spell save DC.
 
@@ -685,10 +687,11 @@
 
 - name: "Tiamat's Bargain"
   # The brew: "When you use a breath style feature". Reworded at the user's request (2026-12-10).
-  prerequisite: "9th level, Any Draconic-Themed Patron (Any Chromatic)"
+  prerequisite: "9th level, Chromatic patron"
+  # The brew: "9th level, Any Draconic-Themed Patron (Any Chromatic)". Patron types since 2026-12-10.
   summary: "Your breath weapon can copy any chromatic dragon's, and your patron's resistance can change after each long rest."
   affects: [acid, cold, fire, lightning, poison]
-  patrons: [draconic]
+  patrons: [chromatic]
   text: |
     When you use a breath weapon from any source, you can choose to use the breath weapon and damage type of any of the chromatic dragons from the list, instead of using the entry for your patron. When you finish a long rest, you can choose to change the damage type your draconic patron grants you resistance to. Choose one from acid, cold, fire, lightning, or poison damage.
 
@@ -845,7 +848,8 @@
     When you hit a creature with your Pact Weapon, the creature takes extra necrotic damage equal to your Charisma modifier (minimum 1).
 
 - name: "Open the Gate Below"
-  prerequisite: "12th level, any water themed patron or [hydromancer](/dnd/feats/spellcasting/#hydromancer) feat"
+  prerequisite: "12th level, Water patron or [hydromancer](/dnd/feats/spellcasting/#hydromancer) feat"
+  # The brew: "12th level, any water themed patron or [hydromancer](/dnd/feats/spellcasting/#hydromancer) feat". Patron types since 2026-12-10.
   summary: "Once per long rest, cast *dark lagoon* with a warlock slot, needing only gestures."
   patrons: [water]
   text: |
@@ -864,9 +868,10 @@
     Performing this ritual again removes the previous proficiencies or expertise you received from this invocation.
 
 - name: "Tentacle Growth"
-  prerequisite: "12th level, Fathomless patron or Great Old One Patron or any Eldritch themed Patron"
+  prerequisite: "12th level, Eldritch patron"
+  # The brew: "12th level, Fathomless patron or Great Old One Patron or any Eldritch themed Patron". Patron types since 2026-12-10.
   summary: "Grow a tentacle arm with 10-foot reach that helps you grapple and grows back."
-  patrons: [fathomless, great-old-one, eldritch]
+  patrons: [eldritch]
   text: |
     You have an additional extremely flexible arm (a tentacle) that has reach 10 feet. Melee weapons wielded using this arm and no other arms have an additional 5 feet of reach, but the arm cannot wear shields. You also have advantage on ability checks made to grapple using this arm. If the arm is cut off or destroyed, it regrows with no apparent damage when you finish a long rest.
 
@@ -893,15 +898,16 @@
     Your Pact Tome has become filled with secrets forgotten by even the most ancient of beings. Your number of Pact Magic spell slots increases by one, and at the end of each long rest, you can replace 1d4 Warlock spells you know with other Warlock spells of the same level. Alternatively, if you roll a 4 on the d4, you can choose to switch one of your Eldritch Invocations for another (aside from this one). If the new invocation you are choosing has a level prerequisite, then the invocation you are losing must be of an equal prerequisite level or higher. Once you switch invocations this way, you cannot do so again until you finish seven long rests. However, you may still replace Warlock spells.
 
 - name: "Gift of the Treant"
-  prerequisite: "15th level, Archfey Patron or any Plant themed patron"
+  prerequisite: "15th level, Fey or Plant patron"
+  # The brew: "15th level, Archfey Patron or any Plant themed patron". Patron types since 2026-12-10.
   summary: "Your 8th-level Mystic Arcanum can cast *animate tree*."
   affects: [mystic-arcanum]
-  patrons: [archfey, plant]
+  patrons: [fey, plant]
   text: |
     You can expend the 8th-level use of your Mystic Arcanum to cast the *animate tree* spell.
 
 - name: "Hellish Blood"
-  prerequisite: "15th level, Fiend Patron or [Pyromancer](/dnd/feats/spellcasting/#pyromancer) feat"
+  prerequisite: "15th level, Fiend patron or [Pyromancer](/dnd/feats/spellcasting/#pyromancer) feat"
   summary: "You always have a weak warm *fire shield*, and a slot makes it stronger."
   affects: [fire]
   patrons: [fiend]
@@ -1015,10 +1021,11 @@
     </div>
 
 - name: "Pull of the Dark"
-  prerequisite: "15th level, Fathomless Patron, *eldritch blast* cantrip"
+  prerequisite: "15th level, Eldritch patron, *eldritch blast* cantrip"
+  # The brew: "15th level, Fathomless Patron, *eldritch blast* cantrip". Patron types since 2026-12-10.
   summary: "When *eldritch blast* hits a creature twice in a turn, knock it prone or pull it 10 feet (Strength save)."
   affects: [cantrips]
-  patrons: [fathomless]
+  patrons: [eldritch]
   text: |
     When you hit a creature with *eldritch blast* more than once in a turn, you can have it make a Strength saving throw. On a failed saving throw, the creature is knocked prone or pulled up to 10 feet toward you (your choice).
 
@@ -1058,7 +1065,8 @@
     Whenever a spell is cast that targets you, you can choose to have it also affect your familiar if your familiar is within 30 feet of you.
 
 - name: "Wave Caller"
-  prerequisite: "15th level, Any water themed patron or [hydromancer](/dnd/feats/spellcasting/#hydromancer) feat"
+  prerequisite: "15th level, Water patron or [hydromancer](/dnd/feats/spellcasting/#hydromancer) feat"
+  # The brew: "15th level, Any water themed patron or [hydromancer](/dnd/feats/spellcasting/#hydromancer) feat". Patron types since 2026-12-10.
   summary: "Cast *control water* at will, without a slot and with only words."
   affects: [free-spells]
   patrons: [water]
@@ -1066,7 +1074,8 @@
     You can cast *control water* at-will expending no spell slots and requiring only verbal components.
 
 - name: "Consign to the Earth"
-  prerequisite: "18th level, Any earth themed or Grave themed patron"
+  prerequisite: "18th level, Earth or Grave patron"
+  # The brew: "18th level, Any earth themed or Grave themed patron". Patron types since 2026-12-10.
   summary: "Your 9th-level Mystic Arcanum can cast *earth whelm*."
   affects: [mystic-arcanum]
   patrons: [earth, grave]
@@ -1074,7 +1083,8 @@
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*earth whelm*](/dnd/spells/9th-level/earth-whelm/) spell.
 
 - name: "Fog Form"
-  prerequisite: "18th level, Any water themed patron"
+  prerequisite: "18th level, Water patron"
+  # The brew: "18th level, Any water themed patron". Patron types since 2026-12-10.
   # The brew has ordainment of lava here and ordainment of mist under Magma Form; swapped at the user's request (2026-12-10).
   summary: "Your 9th-level Mystic Arcanum can cast *ordainment of mist*."
   affects: [mystic-arcanum]
@@ -1083,7 +1093,8 @@
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*ordainment of mist*](/dnd/spells/9th-level/ordainment-of-mist/) spell.
 
 - name: "Magma Form"
-  prerequisite: "18th level, Any fire themed patron"
+  prerequisite: "18th level, Fire patron"
+  # The brew: "18th level, Any fire themed patron". Patron types since 2026-12-10.
   # Swapped with Fog Form's spell at the user's request (2026-12-10).
   summary: "Your 9th-level Mystic Arcanum can cast *ordainment of lava*."
   affects: [mystic-arcanum]
@@ -1092,10 +1103,12 @@
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*ordainment of lava*](/dnd/spells/9th-level/ordainment-of-lava/) spell.
 
 - name: "Peers of the Patron"
-  prerequisite: "18th level, Archfey patron or elemental themed patron"
+  prerequisite: "18th level, Fey, Air, Earth, Fire or Water patron"
+  # The brew: "18th level, Archfey patron or elemental themed patron". Patron types since 2026-12-10
+  # (summon primal spirit calls an elemental or fey spirit, so the four element types count).
   summary: "Your 9th-level Mystic Arcanum can cast *summon primal spirit*."
   affects: [mystic-arcanum]
-  patrons: [archfey, elemental]
+  patrons: [fey, air, earth, fire, water]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*summon primal spirit*](/dnd/spells/9th-level/summon-primal-spirit/) spell.
 
@@ -1106,7 +1119,8 @@
     You have kept your pact, and your eldritch power overflows. You gain a single 9th-level Pact Magic spell slot. This spell slot cannot be used to cast spells acquired via your Mystic Arcanum feature. Once this spell slot is expended, you only regain it when you finish a long rest.
 
 - name: "Steel Form"
-  prerequisite: "18th level, Any tech themed patron or weapon themed patron"
+  prerequisite: "18th level, Tech or Weapon patron"
+  # The brew: "18th level, Any tech themed patron or weapon themed patron". Patron types since 2026-12-10.
   summary: "Your 9th-level Mystic Arcanum can cast *ordainment of metal*."
   affects: [mystic-arcanum]
   patrons: [tech, weapon]
@@ -1114,7 +1128,8 @@
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*ordainment of metal*](/dnd/spells/9th-level/ordainment-of-metal/) spell.
 
 - name: "Tame the Wind"
-  prerequisite: "18th level, Any Air-themed or Storm-themed Patron"
+  prerequisite: "18th level, Air or Storm patron"
+  # The brew: "18th level, Any Air-themed or Storm-themed Patron". Patron types since 2026-12-10.
   summary: "Your 9th-level Mystic Arcanum can cast *wind wake*."
   affects: [mystic-arcanum]
   patrons: [air, storm]
@@ -1122,7 +1137,8 @@
     You can expend the 9th-level use of your Mystic Arcanum to cast the *wind wake* spell.
 
 - name: "Thousand-Year Flood"
-  prerequisite: "18th level, Any Water-themed Patron"
+  prerequisite: "18th level, Water patron"
+  # The brew: "18th level, Any Water-themed Patron". Patron types since 2026-12-10.
   summary: "Your 9th-level Mystic Arcanum can cast *grand flood*."
   affects: [mystic-arcanum]
   patrons: [water]
@@ -1136,7 +1152,8 @@
     You can have two pact summons at once instead of one (two dolls or two familiars). Both must have a challenge rating of 1 or lower. You can change both their forms with a single casting of *find familiar*. You can only see through one of your familiar's senses at a time. You can command both familiars using one action on your turn.
 
 - name: "Volcanic Herald"
-  prerequisite: "18th level, Any Fire-themed Patron"
+  prerequisite: "18th level, Fire patron"
+  # The brew: "18th level, Any Fire-themed Patron". Patron types since 2026-12-10.
   summary: "Your 9th-level Mystic Arcanum can cast *caldera*."
   affects: [mystic-arcanum]
   patrons: [fire]
