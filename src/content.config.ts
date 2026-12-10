@@ -142,21 +142,6 @@ const pageFields = z.object({
 				.optional(),
 		})
 		.optional(),
-	/**
-	 * The finder lines on an infusions page (dnd/classes/artificer/infusions.mdx). Each name must
-	 * match a ### heading on the page.
-	 */
-	infusions: z
-		.array(
-			z.strictObject({
-				name: text,
-				/** The finder's item chip. */
-				kind: z.enum(['Armor', 'Weapons', 'Worn gear', 'Gadgets']),
-				/** One line for the finder, as in the brew's tables. *Italics* work. */
-				effect: text,
-			}),
-		)
-		.optional(),
 });
 
 /** The schools of magic a spell can belong to. */
@@ -221,9 +206,10 @@ const spellFields = z.strictObject({
 });
 
 /**
- * Loads a YAML list whose entries each have a Markdown `text:` (src/content/dnd/invocations.yaml),
- * and renders each text with the site's Markdown processor, so it gets the same condition links,
- * base-path links and HTML as a Markdown page. Each entry's id is its position in the list.
+ * Loads a YAML list whose entries each have a Markdown `text:` (src/content/dnd/invocations.yaml and
+ * src/content/dnd/infusions.yaml), and renders each text with the site's Markdown processor, so it
+ * gets the same condition links, base-path links and HTML as a Markdown page. Each entry's id is its
+ * position in the list.
  */
 function markdownListLoader(path: string): Loader {
 	return {
@@ -632,6 +618,23 @@ export const collections = {
 			affects: z.array(text).optional(),
 			/** For the "Patron type" filter: keys of PATRON_TYPES in src/lib/dnd/invocations.ts. */
 			patrons: z.array(text).optional(),
+			/** The rules, in Markdown. */
+			text: text,
+		}),
+	}),
+
+	dndInfusions: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/infusions.yaml'),
+		schema: z.strictObject({
+			name: text,
+			/** The artificer level it needs (the brew's "Nth-Level Infusions" heading). */
+			level: z.number().int().min(2).max(20),
+			/** The brew's Item line, without "Item:". */
+			item: text,
+			/** For the Item filter: INFUSION_KINDS in src/lib/dnd/infusions.ts. */
+			kind: z.enum(['Armor', 'Weapons', 'Worn gear', 'Gadgets']),
+			/** One line for the table, as in the brew's tables. *Italics* work. */
+			effect: text,
 			/** The rules, in Markdown. */
 			text: text,
 		}),

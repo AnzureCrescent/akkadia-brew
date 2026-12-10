@@ -1,23 +1,51 @@
 ---
 /**
- * The finder on an infusions page: every infusion on the page, filtered by level, by the kind of
- * item, by attunement and by any words in its name, item or effect.
+ * The Expanded Infusions page: the filters, then one table of every infusion, by level and then by
+ * name. Each row shows an infusion's name, prerequisite (its level), item and one-line effect;
+ * clicking it opens its full rules below. It looks and works like the Eldritch Invocations table
+ * (InvocationList.astro) and uses the same ab-inv styles.
  *   <InfusionFinder />
- * The lines come from the page's `infusions:` frontmatter; the level and item from the page itself.
+ * The infusions are src/content/dnd/infusions.yaml (see src/lib/dnd/infusions.ts).
+ *
+ * Each row is a <details>, so it opens without JavaScript too. A link to #<infusion> opens that
+ * row, even if the filters hide it.
+ *
+ * Filters: a search box (name, item and rules), "Item" (armor, weapons, worn gear, gadgets: each
+ * infusion's kind:), "Attunement" and "Your artificer level" (hides what needs a higher level).
+ * The level is kept on this device (localStorage); the rest isn't. The inline script sits right
+ * after the controls, so it sets html[data-ab-alevel] before the rows are drawn and a saved level
+ * doesn't flash; the hiding rules are written below, one per level.
  */
-import { infusionsOf } from '../../lib/dnd/classes';
-import { inlineMarkdown, ordinal } from '../../lib/dnd/feats';
+import { getInfusions, INFUSION_KINDS } from '../../lib/dnd/infusions';
+import { ordinal } from '../../lib/dnd/feats';
+import { slugify } from '../../lib/slug';
 
-const { entry, headings } = Astro.locals.starlightRoute;
-const infusions = infusionsOf(entry, headings);
-const levels = [...new Set(infusions.map((i) => i.level))].sort((a, b) => a - b);
-const KINDS = ['Armor', 'Weapons', 'Worn gear', 'Gadgets'];
-const searchText = (i: (typeof infusions)[number]) => [i.name, i.item, i.kind, i.effect].join(' ').toLowerCase();
+const rows = await getInfusions();
+const kinds = INFUSION_KINDS.filter((k) => rows.some((i) => i.kind === k));
+// Artificers infuse items from 2nd level on.
+const LEVELS = Array.from({ length: 19 }, (_, i) => i + 2);
+
+const levelRules = LEVELS.map((l) => `html[data-ab-alevel='${l}'] .ab-inv[data-over~='${l}'] { display: none; }`).join('\n');
+
+const plain = (html: string) =>
+	html
+		.replace(/<[^>]+>/g, ' ')
+		.replace(/&[a-z#0-9]+;/gi, ' ')
+		.replace(/[’‘]/g, "'")
+		.replace(/\s+/g, ' ')
+		.toLowerCase();
 ---
 
-<div class="ab-ifinder" data-pagefind-ignore>
+<div class="ab-inv-tools" data-ab-inf-tools hidden data-pagefind-ignore>
 	<div class="ab-finder__tools">
-		<input class="ab-input" type="search" data-q placeholder="Filter infusions, e.g. belt or fire" aria-label="Filter infusions" />
+		<input class="ab-input" type="search" data-q placeholder="Search infusions, e.g. belt or fire" aria-label="Search infusions" />
+		<label class="ab-select">
+			<span>Item</span>
+			<select data-kind aria-label="Item">
+				<option value="">Any item</option>
+				{kinds.map((k) => <option value={slugify(k)}>{k}</option>)}
+			</select>
+		</label>
 		<label class="ab-select">
 			<span>Attunement</span>
 			<select data-attune aria-label="Attunement">
@@ -26,102 +54,124 @@ const searchText = (i: (typeof infusions)[number]) => [i.name, i.item, i.kind, i
 				<option value="no">No attunement</option>
 			</select>
 		</label>
+		<label class="ab-select">
+			<span>Your artificer level</span>
+			<select data-alevel aria-label="Your artificer level">
+				<option value="">Not set</option>
+				{LEVELS.map((l) => <option value={l}>{ordinal(l)}</option>)}
+			</select>
+		</label>
 		<span class="ab-count" data-count aria-live="polite"></span>
 	</div>
-	<div class="ab-chips" role="group" aria-label="Level">
-		<button type="button" class="ab-chip" data-level="" aria-pressed="true">All levels</button>
-		{
-			levels.map((l) => (
-				<button type="button" class="ab-chip" data-level={l} aria-pressed="false">
-					{ordinal(l)}
-				</button>
-			))
-		}
+	<p class="ab-inv-tools__empty" data-empty hidden>No infusion fits all of that. Try fewer filters.</p>
+</div>
+<script is:inline>
+	(() => {
+		const box = document.currentScript && document.currentScript.previousElementSibling;
+		if (!box || !box.matches('[data-ab-inf-tools]')) return;
+		const LEVEL = 'akkadia-artificer-level';
+		const root = document.documentElement;
+		const select = box.querySelector('[data-alevel]');
+		const apply = (level) => {
+			if (level) root.dataset.abAlevel = level;
+			else delete root.dataset.abAlevel;
+			select.value = level;
+			document.dispatchEvent(new CustomEvent('ab-inf-change'));
+		};
+		let saved = '';
+		try {
+			saved = localStorage.getItem(LEVEL) || '';
+		} catch {}
+		apply(/^([2-9]|1\d|20)$/.test(saved) ? saved : '');
+		box.hidden = false;
+		select.addEventListener('change', () => {
+			try {
+				if (select.value) localStorage.setItem(LEVEL, select.value);
+				else localStorage.removeItem(LEVEL);
+			} catch {}
+			apply(select.value);
+		});
+	})();
+</script>
+<style is:inline set:html={levelRules} />
+
+<div class="ab-inv-table ab-inv-table--infusions" data-ab-inf-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Infusion</span>
+		<span>Prerequisite</span>
+		<span>Item</span>
+		<span>What it does</span>
 	</div>
-	<div class="ab-chips" role="group" aria-label="Kind of item">
-		<button type="button" class="ab-chip" data-kind="" aria-pressed="true">All items</button>
-		{
-			KINDS.map((k) => (
-				<button type="button" class="ab-chip" data-kind={k} aria-pressed="false">
-					{k}
-				</button>
-			))
-		}
-	</div>
-	<div class="ab-scroll">
-		<table class="ab-table ab-stack">
-			<thead>
-				<tr>
-					<th>Infusion</th>
-					<th>Level</th>
-					<th>Item</th>
-					<th class="ab-c">Attune.</th>
-					<th>What it does</th>
-				</tr>
-			</thead>
-			<tbody>
-				{
-					infusions.map((i) => (
-						<tr data-level={i.level} data-kind={i.kind} data-attune={i.attunement ? 'yes' : 'no'} data-text={searchText(i)}>
-							<td data-l="Infusion">
-								<a class="ab-weapon-link" href={`#${i.anchor}`}>
-									{i.name}
-								</a>
-								<small>{i.kind}</small>
-							</td>
-							<td data-l="Level">{ordinal(i.level)}</td>
-							<td data-l="Item">{i.item}</td>
-							<td data-l="Attunement" class="ab-c">
-								{i.attunement ? 'Yes' : '—'}
-							</td>
-							<td data-l="Does" set:html={inlineMarkdown(i.effect)} />
-						</tr>
-					))
-				}
-				<tr class="ab-empty" hidden>
-					<td colspan="5">No infusion fits all of that. Try fewer filters.</td>
-				</tr>
-			</tbody>
-		</table>
-	</div>
+	{
+		rows.map((i) => (
+			<details
+				class="ab-inv"
+				id={i.anchor}
+				data-over={Array.from({ length: i.level - 1 }, (_, n) => n + 1).join(' ')}
+				data-kind={slugify(i.kind)}
+				data-attune={i.attunement ? 'yes' : 'no'}
+				data-text={plain(`${i.name} ${i.item} ${i.attunement ? 'requires attunement' : ''} ${i.effectHtml} ${i.html}`)}
+			>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">{i.name}</span>
+					<span class={i.level > 2 ? 'ab-inv__pre' : 'ab-inv__pre ab-inv__pre--none'}>{i.level > 2 ? `${ordinal(i.level)} level` : '—'}</span>
+					<span class="ab-inv__item">
+						{i.item}
+						{i.attunement && <small class="ab-inv__attune">Requires attunement</small>}
+					</span>
+					<span class="ab-inv__sum" set:html={i.effectHtml} />
+				</summary>
+				<div class="ab-inv__body" set:html={i.html} />
+			</details>
+		))
+	}
 </div>
 
 <script>
-	for (const root of document.querySelectorAll<HTMLElement>('.ab-ifinder')) {
-		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr:not(.ab-empty)')];
-		const empty = root.querySelector<HTMLTableRowElement>('.ab-empty')!;
-		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
-		const attune = root.querySelector<HTMLSelectElement>('[data-attune]')!;
-		const count = root.querySelector<HTMLElement>('[data-count]')!;
-		const pick = { level: '', kind: '' };
+	const tools = document.querySelector<HTMLElement>('[data-ab-inf-tools]');
+	if (tools) {
+		const table = document.querySelector<HTMLElement>('[data-ab-inf-table]')!;
+		const items = [...table.querySelectorAll<HTMLDetailsElement>('details.ab-inv')];
+		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
+		const kind = tools.querySelector<HTMLSelectElement>('[data-kind]')!;
+		const attune = tools.querySelector<HTMLSelectElement>('[data-attune]')!;
+		const count = tools.querySelector<HTMLElement>('[data-count]')!;
+		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
+		const total = items.length;
 
 		function draw() {
-			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-			let shown = 0;
-			for (const row of rows) {
-				const text = row.dataset.text ?? '';
-				const ok =
-					(!pick.level || row.dataset.level === pick.level) &&
-					(!pick.kind || row.dataset.kind === pick.kind) &&
-					(!attune.value || row.dataset.attune === attune.value) &&
-					words.every((w) => text.includes(w));
-				row.hidden = !ok;
-				if (ok) shown++;
+			const words = q.value.toLowerCase().replace(/[’‘]/g, "'").split(/\s+/).filter(Boolean);
+			for (const item of items) {
+				const fits =
+					words.every((word) => (item.dataset.text ?? '').includes(word)) &&
+					(!kind.value || item.dataset.kind === kind.value) &&
+					(!attune.value || item.dataset.attune === attune.value);
+				// A row opened from a link stays, whatever the filters say.
+				item.hidden = !fits && !item.hasAttribute('data-pinned');
 			}
+			const shown = items.filter((i) => getComputedStyle(i).display !== 'none').length;
+			table.hidden = shown === 0;
 			empty.hidden = shown > 0;
-			count.textContent = `${shown} of ${rows.length}`;
+			count.textContent = shown === total ? `${total} infusions` : `${shown} of ${total} shown`;
 		}
 
-		root.addEventListener('click', (e) => {
-			const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-level], button[data-kind]');
-			if (!chip) return;
-			const key = 'level' in chip.dataset ? 'level' : 'kind';
-			pick[key] = chip.dataset[key] ?? '';
-			for (const b of root.querySelectorAll(`button[data-${key}]`)) b.setAttribute('aria-pressed', String(b === chip));
+		/** Opens the row a #link points at, and keeps it shown even if the filters hide it. */
+		function openFromHash() {
+			const id = decodeURIComponent(location.hash.slice(1));
+			const target = id ? document.getElementById(id) : null;
+			for (const i of items) if (i !== target) i.removeAttribute('data-pinned');
+			if (!(target instanceof HTMLDetailsElement) || !items.includes(target)) return draw();
+			target.setAttribute('data-pinned', '');
+			target.open = true;
 			draw();
-		});
+			target.scrollIntoView({ block: 'start' });
+		}
+
 		q.addEventListener('input', draw);
+		kind.addEventListener('change', draw);
 		attune.addEventListener('change', draw);
-		draw();
+		document.addEventListener('ab-inf-change', draw);
+		window.addEventListener('hashchange', openFromHash);
+		openFromHash();
 	}
 </script>

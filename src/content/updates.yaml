@@ -6,9 +6,15 @@
 
 - date: 2026-12-10
   system: dnd
+  title: Expanded Infusions
+  link: /dnd/classes/artificer/infusions/
+  note: "The artificer's 30 expanded infusions are now in one table like the eldritch invocations, by level and then by name: each row gives the prerequisite, the item and what it does, and opens to the full rules. Filter by the kind of item and by attunement, or set your artificer level to hide what you can't learn yet; this device remembers it. The rules haven't changed."
+
+- date: 2026-12-10
+  system: dnd
   title: Eldritch Invocations
   link: /dnd/classes/warlock/invocations/
-  note: "All the invocations are now in one table, by level and then by name: each row gives the prerequisite (its level included) and a one-line summary, and opens to the full rules. Two new filters: Works with finds the ones for cantrips, spells you cast without a slot, your Mystic Arcanum, skills or a damage type, and Patron type finds the ones that ask for a type of patron. Invocations now ask for patron types instead of named patrons: Air, Chromatic, Earth, Eldritch, Fey, Fiend, Fire, Grave, Metallic, Plant, Storm, Tech, Water and Weapon (Pull of the Dark and Tentacle Growth want an Eldritch patron, Gift of the Treant a Fey or Plant one, and Peers of the Patron a Fey, Air, Earth, Fire or Water one). Rule changes: Loyal Steed and Swift Steed now require Hero's Steed; Steely Negotiator and Superb Athleticism give a d4 bonus die (d6 at 9th level) on skills you already have, like Sight of Distant Truths; Noble Phantasm uses your pact weapon, and its Single Target form splits the damage between your pact weapon's type and your Favored Servant type; Tiamat's Bargain works with a breath weapon from any source. The Archseed's 10th-level feature is now called The Seed Is Strong, and the drake from Hero's Mighty Steed shows its average bite and claw damage."
+  note: "All the invocations are now in one table, by level and then by name: each row gives the prerequisite (its level included) and a one-line summary, and opens to the full rules. Picking one or more of your pacts now shows only the invocations for those pacts. Two new filters: Works with finds the ones for cantrips, spells you cast without a slot, your Mystic Arcanum, skills or a damage type, and Patron type finds the ones that ask for a type of patron. Invocations now ask for patron types instead of named patrons: Air, Chromatic, Earth, Eldritch, Fey, Fiend, Fire, Grave, Metallic, Plant, Storm, Tech, Water and Weapon (Pull of the Dark and Tentacle Growth want an Eldritch patron, Gift of the Treant a Fey or Plant one, and Peers of the Patron a Fey, Air, Earth, Fire or Water one). Rule changes: Loyal Steed and Swift Steed now require Hero's Steed; Steely Negotiator and Superb Athleticism give a d4 bonus die (d6 at 9th level) on skills you already have, like Sight of Distant Truths; Noble Phantasm uses your pact weapon, and its Single Target form splits the damage between your pact weapon's type and your Favored Servant type; Tiamat's Bargain works with a breath weapon from any source. The Archseed's 10th-level feature is now called The Seed Is Strong, and the drake from Hero's Mighty Steed shows its average bite and claw damage."
 
 - date: 2026-12-10
   system: dnd

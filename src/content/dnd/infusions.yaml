@@ -1,0 +1,293 @@
+# The artificer's expanded infusions, added to the infusion list of the artificer from the books
+# and of the Alternate Artificer. Shown on /dnd/classes/artificer/infusions/ in one table whose rows
+# open (see src/lib/dnd/infusions.ts and src/components/dnd/InfusionFinder.astro).
+#
+# Each infusion:
+#   name:    as in the brew. Names must be different from each other; a link to
+#            /dnd/classes/artificer/infusions/#<name in lower case, spaces as dashes> opens its row.
+#   level:   the artificer level it needs: 2, 6, 10 or 14 (the brew's "Nth-Level Infusions"
+#            headings). Above 2nd, the table shows it as the prerequisite ("6th level"), like the
+#            brew's "Prerequisite: 6th-level artificer" line.
+#   item:    the brew's Item line, without "Item:". "(requires attunement)" at the end is read for
+#            the Attunement filter.
+#   kind:    for the Item filter: Armor, Weapons, Worn gear or Gadgets.
+#   effect:  its one line in the table, as in the brew's tables; *italics* work.
+#   text:    the rules, as in the brew (Markdown: paragraphs, "- " lists, *italics*, **bold** and
+#            [links](/dnd/...)).
+#
+# Kept in the page's order: by level, then by name.
+
+- name: "Burrowing Piton"
+  level: 2
+  item: "A piton (requires attunement)"
+  kind: "Gadgets"
+  effect: "Bonus action: the piton walks 30 ft. and pins a creature's foot (DC 12 Dex, 1d4 piercing, speed 0)"
+  text: |
+    If the piton is within 100 feet of you, you can verbally command it as a bonus action to walk or climb up to 30 feet and try to burrow into rock, or through the foot of a creature you can see. The target must make a DC 12 Dexterity saving throw. On a failed save, it takes 1d4 piercing damage, and its speed becomes 0. A creature that can reach the piton can use its action to remove it, dealing another 1d4 piercing damage to the target.
+
+- name: "Clicker Coins"
+  level: 2
+  item: "A pair of coins"
+  kind: "Gadgets"
+  effect: "Tap one coin to make the other click, audible within 15 ft."
+  text: |
+    When one of these coins is tapped, the other coin produces a click that is audible within 15 feet. You can use your action to tap a coin up to ten times.
+
+- name: "Dog Bag"
+  level: 2
+  item: "A backpack (requires attunement)"
+  kind: "Worn gear"
+  effect: "A walking backpack (30 ft.) that stays, goes, or follows on command; carries 150 lb."
+  text: |
+    This backpack has a walking speed of 30 feet. You can command it (no action required) to stay in place, walk to an unoccupied space within 100 feet of you, or follow you. It can carry up to 150 pounds and has a capacity of 5 cubic feet.
+
+    While it isn't being worn, the bag has AC 10 and 5 hit points. When it's reduced to 0 hit points, it de-animates and becomes inactive. If the *mending* spell is cast on it, it regains all its hit points and becomes active again.
+
+- name: "Gearbox"
+  level: 2
+  item: "Any bow or crossbow"
+  kind: "Weapons"
+  effect: "Normal and long ranges increase by 30 ft."
+  text: |
+    This weapon's normal and long ranges increase by 30 feet.
+
+- name: "Instant Armor"
+  level: 2
+  item: "A suit of armor"
+  kind: "Armor"
+  effect: "Action: the armor turns into a ring and back; don it as part of the action"
+  text: |
+    While wearing this armor, you can use an action to transform it into a ring on your finger. While wearing the ring, you can use your action to turn it back into a suit of armor. If you aren't already wearing armor, you can don the armor as part of this action.
+
+- name: "Safety Belt"
+  level: 2
+  item: "A belt (requires attunement)"
+  kind: "Worn gear"
+  effect: "2 charges; a dial sets it to float you, slow your fall, put out fires, or stabilize you"
+  text: |
+    This belt has 2 charges and regains 2 charges daily at dawn.
+
+    The belt has a dial with four icons: a water drop, a cat, a flame, and a skull. You can use your action to turn the dial to any of the four icons. While it has at least 1 charge, the belt has a function determined by the selected icon:
+
+    - **Water Drop.** When you're submerged in water, the belt expends 1 charge and inflates, causing you to float to the surface. The belt stays inflated for 1 hour. You can also deflate it as an action.
+    - **Cat.** When you start falling, the belt expends 1 charge and deploys a parachute, slowing your fall to 30 feet per round. When you land, the parachute retracts into the belt. You can also retract it as an action.
+    - **Flame.** When you take fire damage, the belt expends 1 charge and fires a blast of dust that suppresses flames. You have resistance to that instance of fire damage, and any fires within 10 feet of you are extinguished.
+    - **Skull.** When you fail a death saving throw, the belt expends 1 charge and you become stable.
+
+- name: "Scuttling Caltrops"
+  level: 2
+  item: "Caltrops (requires attunement)"
+  kind: "Gadgets"
+  effect: "Bonus action: the caltrops walk 20 ft. and scatter (DC 12 Dex, 1d6 piercing, −10 ft. speed)"
+  text: |
+    If these caltrops are within 100 feet of you, you can verbally command them as a bonus action to move with a walking speed of 20 feet. The caltrops can scatter in an unoccupied 10-foot square, or enter or leave their bag as part of this movement. Any creature that enters the caltrops' area must succeed on a DC 12 Dexterity saving throw or take 1d6 piercing damage and have its walking speed reduced by 10 feet until the end of its next turn.
+
+- name: "Spotlight Lantern"
+  level: 2
+  item: "A lantern (requires attunement)"
+  kind: "Gadgets"
+  effect: "Floating lantern (60-ft. cone or 100-ft. line); reaction: flash blinds (DC 12 Con)"
+  text: |
+    This animated lantern floats over your shoulder. You can command it (no action required) to shine in any direction, to switch between illuminating a 60-foot cone or a 100-foot-long, 5-foot-wide line with bright light, or to extinguish its flame. You can also use your bonus action to command it to track a creature you can see, shining the line or cone of light in that creature's direction as it moves.
+
+    When a creature you're tracking with the lantern moves within 5 feet of you, you can use your reaction to flash it with the lantern. The creature must succeed on a DC 12 Constitution saving throw or be blinded until the end of the turn.
+
+- name: "Extending Weapon"
+  level: 6
+  item: "A weapon"
+  kind: "Weapons"
+  effect: "Bonus action: +5 ft. reach for one attack"
+  text: |
+    When you make an attack with this weapon, you can use a bonus action to increase your reach by 5 feet for that attack.
+
+- name: "Hook Belt"
+  level: 6
+  item: "A belt"
+  kind: "Worn gear"
+  effect: "Bonus action: a 30-ft. cable grabs a Tiny object or anchors you to a surface"
+  text: |
+    You can use your bonus action to fire a cable from this belt, choosing one of the following options:
+
+    - **Grab.** The cable fires up to 30 feet, attaching to a Tiny object within range that isn't being worn or carried and pulling it to you.
+    - **Attach.** The cable fires at a solid surface up to 30 feet away and anchors you to it. You can use your movement to ride the cable to the surface, and you can hang from it while it's attached. You can detach the cable as a bonus action.
+
+- name: "Lifesaver Armor"
+  level: 6
+  item: "A suit of armor"
+  kind: "Armor"
+  effect: "When you're knocked unconscious, the armor drags you toward its paired ring"
+  text: |
+    This armor comes with a paired brass ring, which can be given to another creature for safekeeping. When you're knocked unconscious, the armor animates and drags you toward the brass ring with a walking speed of 30 feet, as long as the ring is within 200 feet.
+
+- name: "Mandible Helm"
+  level: 6
+  item: "A helmet"
+  kind: "Worn gear"
+  effect: "Grapple and climb without hands; squeeze a grappled creature for 3d6 piercing"
+  text: |
+    This helmet has large, insect-like pincers. You can grapple creatures and climb without using your hands, and you can use the pincers to hold objects. While you have a creature grappled with this helmet, you can replace an attack with a squeeze from the pincers, dealing 3d6 piercing damage to the grappled creature.
+
+- name: "Rod of Instant Bridge"
+  level: 6
+  item: "A rod"
+  kind: "Gadgets"
+  effect: "Action: becomes a 90-ft. iron bridge (AC 16, 100 hp); bonus action to turn it back"
+  text: |
+    As an action, you can transform this rod into a 5-foot-wide iron bridge that spans a gap of up to 90 feet. As a bonus action, you can touch the bridge and transform it back into the rod, which appears in your hand. The bridge has AC 16 and 100 hit points, and it can support up to 5,000 pounds. If it's destroyed, the rod is also destroyed.
+
+- name: "Targeting Monocle"
+  level: 6
+  item: "A monocle"
+  kind: "Worn gear"
+  effect: "4 charges; bonus action: advantage on your next attack against a creature this turn"
+  text: |
+    This eyepiece has 4 charges and regains 1d4 expended charges daily at dawn. As a bonus action, you can expend 1 charge to target a creature within 30 feet of you, gaining advantage on the next attack roll you make against it this turn.
+
+- name: "Yank-Trap"
+  level: 6
+  item: "A hunting trap"
+  kind: "Gadgets"
+  effect: "A walking trap (DC 13 Dex, 1d4 piercing) drags its victim to its stake and holds it there"
+  text: |
+    When you use your action to set this trap, it drills a stake into the ground in an unoccupied space within 5 feet of you, then walks up to 30 feet in a direction of your choice and sets itself in an unoccupied space. When a creature enters the trap's space, it must make a DC 13 Dexterity saving throw. On a failed save, it takes 1d4 piercing damage and is dragged by the trap to its stake.
+
+    Until the creature breaks free of the trap, it can't move more than 5 feet away from the stake. A creature can use its action to make a DC 13 Strength check, freeing itself or another creature within its reach on a success. Each failed check deals 1 piercing damage to the trapped creature.
+
+- name: "Heat-Ray Lens"
+  level: 10
+  item: "A set of eyeglasses (requires attunement)"
+  kind: "Worn gear"
+  effect: "3 charges; action: DC 14 Dex or 4d10 fire, 90 ft."
+  text: |
+    This eyepiece has 3 charges and regains 1d4 − 1 expended charges daily at dawn. As an action, you can expend 1 charge and force a creature you can see within 90 feet of you to make a DC 14 Dexterity saving throw. On a failed save, it takes 4d10 fire damage.
+
+- name: "Lightning Rider Armor"
+  level: 10
+  item: "A suit of armor"
+  kind: "Armor"
+  effect: "Lightning resistance; reaction: teleport 50 ft. toward the source"
+  text: |
+    While wearing this armor, you have resistance to lightning damage. When you take lightning damage, you can use your reaction to teleport up to 50 feet toward the source of the damage.
+
+- name: "Riveting Boots"
+  level: 10
+  item: "A pair of boots"
+  kind: "Worn gear"
+  effect: "Bonus action: bolt yourself down (advantage vs. being moved, can't fall); walk on walls at 5 ft."
+  text: |
+    You can activate these boots as a bonus action, causing tiny screws to attach the boots to a solid surface you're standing on. While the boots are attached, you have advantage on saving throws made to resist being pushed, knocked prone, or moved against your will, and you can't fall. When you move, the screws detach from the surface automatically.
+
+    You can also use your bonus action to walk along vertical or upside-down solid surfaces at a speed of 5 feet.
+
+- name: "Rocket Booster"
+  level: 10
+  item: "Any melee weapon (requires attunement)"
+  kind: "Weapons"
+  effect: "Thrown (60/90); take disadvantage for +5 damage and a 5-ft. push"
+  text: |
+    This weapon gains the [thrown](/dnd/weapons/properties/#thrown) property, with a normal range of 60 feet and a long range of 90 feet.
+
+    Once per turn when you make an attack with this weapon, you can impose disadvantage on the attack. On a hit, you deal an extra 5 damage, and you can push the target 5 feet away from you if it's your size or smaller.
+
+- name: "Rod of Recall"
+  level: 10
+  item: "A rod (requires attunement)"
+  kind: "Gadgets"
+  effect: "3 charges; action: teleport to the rod, or the rod to your hand (100 ft.)"
+  text: |
+    This rod has 3 charges and regains 1d4 − 1 expended charges daily at dawn. As an action, you can expend 1 charge to teleport to the rod, or to teleport it to your hand, as long as the rod is within 100 feet of you.
+
+- name: "Seeker Net"
+  level: 10
+  item: "A net (requires attunement)"
+  kind: "Weapons"
+  effect: "Advantage with the net; on a miss, it chases the target (DC 14 Dex or restrained)"
+  text: |
+    You have advantage on attack rolls made with this net.
+
+    If you miss an attack with this net, it animates for 1 minute and acts after your turn in initiative. While animated, it moves 20 feet toward the original target of your attack on each of its turns. If it ends its movement within 5 feet of that creature, it tries to snare it: the target must succeed on a DC 14 Dexterity saving throw or be restrained in the net, and the net de-animates.
+
+    Unlike a normal net, this item can't be damaged or destroyed to free a restrained creature.
+
+- name: "Shock Manacles"
+  level: 10
+  item: "A set of manacles"
+  kind: "Gadgets"
+  effect: "DC 20 to slip or break; each failed escape or lockpick deals 2d10 lightning"
+  text: |
+    You can use an action to place these manacles on an incapacitated creature. A creature restrained by them can use its action to make a DC 20 Dexterity check to slip free or a DC 20 Strength check to break them. When a creature fails a check to escape or break the manacles, it takes 2d10 lightning damage. The manacles come with one key.
+
+    A creature proficient with thieves' tools can pick the lock with a successful DC 15 Dexterity check using thieves' tools. On a failed check, it takes 2d10 lightning damage.
+
+- name: "Steam Gauntlet"
+  level: 10
+  item: "A set of gauntlets"
+  kind: "Worn gear"
+  effect: "Strength 16; *fog cloud* (self) every 10 minutes; works as a prosthetic arm"
+  text: |
+    Your Strength score becomes 16 if it isn't already higher. You can cast the *fog cloud* spell with a range of self. Once you cast *fog cloud* with this feature, you can't do so again until 10 minutes have passed.
+
+    One or both of these gauntlets can replace a lost arm as a prosthetic.
+
+- name: "Armature Armor"
+  level: 14
+  item: "A suit of armor"
+  kind: "Armor"
+  effect: "Two mechanical arms you can use as your own"
+  text: |
+    Two mechanical limbs are built into this armor, and the wearer can use them as though they were their own arms. For example, these arms can wield weapons or shields, or activate a magic item.
+
+- name: "Auto-Quiver"
+  level: 14
+  item: "A quiver (requires attunement)"
+  kind: "Weapons"
+  effect: "After the Attack action with an ammunition weapon, one more attack as a bonus action"
+  text: |
+    When you take the Attack action and attack with a ranged weapon that has the ammunition property, you can make one additional attack with that weapon as a bonus action.
+
+- name: "Brainguard Goggles"
+  level: 14
+  item: "A set of goggles (requires attunement)"
+  kind: "Worn gear"
+  effect: "Can't be charmed or possessed; Int, Wis, and Cha can't be reduced"
+  text: |
+    While wearing these goggles, you can't be charmed or possessed, and your Intelligence, Wisdom, and Charisma scores can't be reduced.
+
+- name: "Flying Shovel"
+  level: 14
+  item: "A shovel"
+  kind: "Gadgets"
+  effect: "A flying shovel that digs, buries a creature (DC 15 Str), or blinds with dirt (DC 15 Dex)"
+  text: |
+    This shovel is animated, has a flying speed of 30 feet (hover), and follows you if it isn't given commands. You can give it one command on your turn (no action required), choosing one of the following options:
+
+    - **Dig.** The shovel moves up to 30 feet and excavates a 5-foot cube of soil or loose rocks.
+    - **Bury.** The shovel moves a 5-foot cube of loose material up to 20 feet, depositing it onto a Medium or smaller creature. The target must succeed on a DC 15 Strength saving throw or be buried underneath the material. The buried creature, or another creature that can reach it, can use its action to dig the creature out.
+    - **Toss.** The shovel moves up to 30 feet and throws dirt or loose rocks at a creature within 30 feet of it. The creature must succeed on a DC 15 Dexterity saving throw or be blinded until the end of its next turn.
+
+- name: "Inertia Weapon"
+  level: 14
+  item: "A melee weapon (requires attunement)"
+  kind: "Weapons"
+  effect: "6 charges: auto-succeed vs. being moved, or push 20 ft. / knock prone on a hit"
+  text: |
+    This weapon has 6 charges and regains 1d6 expended charges daily at dawn. You can expend 1 charge to automatically succeed on a saving throw made to resist being moved. When you hit a creature, you can expend 1 charge to push it up to 20 feet away from you or knock it prone.
+
+- name: "Rocket Arrow"
+  level: 14
+  item: "An arrow"
+  kind: "Weapons"
+  effect: "+90 ft. range and +4d10 piercing; usable again after 10 minutes"
+  text: |
+    When you fire this arrow, its normal and long ranges increase by 90 feet, and it deals an extra 4d10 piercing damage to its target on a hit. Once the arrow is fired, it can't be used again until 10 minutes have passed.
+
+- name: "Spellsink Armor"
+  level: 14
+  item: "A suit of armor (requires attunement)"
+  kind: "Armor"
+  effect: "6 charges: Int save vs. magical effects, or +20 ft. speed after magical damage"
+  text: |
+    This armor has 6 charges and regains 1d6 expended charges daily at dawn. While wearing it, you can expend 1 charge to use one of the following features:
+
+    - **Bolster.** When you're forced to make a saving throw to resist a magical effect, you can make an Intelligence saving throw to resist the effect instead.
+    - **Energize.** When you take damage from a magical effect, you can use your reaction to increase your walking speed by 20 feet until the end of your next turn.

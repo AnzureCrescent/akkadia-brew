@@ -4,7 +4,8 @@ import { slugify } from '../slug';
 import { ordinal } from './feats';
 
 /**
- * Class pages: the subclasses of a class (read from their own pages) and an infusions page's finder.
+ * Class pages: the subclasses of a class (read from their own pages). The artificer's infusions are
+ * in src/lib/dnd/infusions.ts.
  *
  * A subclass page has `subclass: { class, summary }` in its frontmatter. Its features are its
  * ## headings followed by a line like
@@ -182,89 +183,4 @@ export function beastGrowth(page: Page, beast: string): BeastGrowth[] {
 		]);
 	}
 	return out;
-}
-
-export interface Infusion {
-	name: string;
-	anchor: string;
-	level: number;
-	/** As its *Item:* line says, without "(requires attunement)": "A piton". */
-	item: string;
-	attunement: boolean;
-	kind: string;
-	effect: string;
-}
-
-const LEVEL_HEADING = /^(\d+)(?:st|nd|rd|th)-Level Infusions$/;
-const ITEM_LINE = /\*Item: (.+?)\*\s*$/;
-const ATTUNE = /\s*\(requires attunement\)$/;
-
-/**
- * The infusions on an infusions page, in page order: its `infusions:` frontmatter, plus the level
- * (from the ## heading above each infusion) and the item (from its *Item:* line).
- */
-export function infusionsOf(
-	page: Page,
-	headings: Heading[],
-): Infusion[] {
-	const problems: string[] = [];
-	const lines = (page.body ?? '').split(/\r?\n/);
-	const found: { name: string; level?: number; item?: string }[] = [];
-	let level: number | undefined;
-	for (const line of lines) {
-		const h2 = /^## (.+?)\s*$/.exec(line);
-		if (h2) {
-			const m = LEVEL_HEADING.exec(h2[1]);
-			level = m ? Number(m[1]) : undefined;
-			continue;
-		}
-		const h3 = /^### (.+?)\s*$/.exec(line);
-		if (h3) {
-			if (level !== undefined) found.push({ name: h3[1], level });
-			continue;
-		}
-		const item = ITEM_LINE.exec(line);
-		const current = found.at(-1);
-		if (item && current && current.item === undefined) current.item = item[1];
-	}
-
-	const listed = page.data.infusions ?? [];
-	problems.push(
-		...findDuplicates(
-			listed.map((i) => ({ name: i.name, where: `infusions: in the frontmatter (${i.name})` })),
-			'infusion',
-			'Each infusion gets one line.',
-		),
-	);
-	const infusions: Infusion[] = [];
-	for (const f of found) {
-		const data = listed.find((i) => slugify(i.name) === slugify(f.name));
-		if (!data) {
-			problems.push(`"${f.name}" has a heading but no line in infusions: at the top of the page, so the finder can't show it.`);
-			continue;
-		}
-		if (!f.item) {
-			problems.push(`"${f.name}" has no *Item: ...* line under its heading.`);
-			continue;
-		}
-		const heading = headings.find((h) => h.depth === 3 && slugify(h.text) === slugify(f.name));
-		infusions.push({
-			name: heading?.text ?? f.name,
-			anchor: heading?.slug ?? slugify(f.name),
-			level: f.level!,
-			item: f.item.replace(ATTUNE, ''),
-			attunement: ATTUNE.test(f.item),
-			kind: data.kind,
-			effect: data.effect,
-		});
-	}
-	for (const i of listed) {
-		if (!found.some((f) => slugify(f.name) === slugify(i.name))) {
-			problems.push(
-				`"${i.name}" is in infusions: at the top of the page, but has no ### heading under a "Nth-Level Infusions" heading.`,
-			);
-		}
-	}
-	failOnProblems(fileOf(page), problems);
-	return infusions;
 }

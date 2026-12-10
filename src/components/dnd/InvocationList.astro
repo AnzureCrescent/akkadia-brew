@@ -12,7 +12,7 @@
  * Filters: a search box (name, prerequisite, summary and rules), "Works with" (cantrips, damage
  * types… from each invocation's affects:), "Patron type" (the patrons and themes prerequisites ask
  * for, from patrons:), "Your warlock level" (hides what needs a higher level) and "Your pacts" (with
- * any picked, hides what needs a pact you didn't pick). Level and pacts are kept on this device
+ * any picked, shows only the invocations that need one of them). Level and pacts are kept on this device
  * (localStorage); search, "Works with" and "Patron type" aren't. The inline script sits right
  * after the controls, so it sets html[data-ab-wlevel] and html[data-ab-wpacts] before the rows are
  * drawn and a saved choice doesn't flash; the hiding rules are written below, one per level and one
@@ -35,10 +35,15 @@ const patronTypes = PATRON_TYPES.filter((t) => usedPatrons.has(t.key));
 const levelRules = Array.from({ length: 20 }, (_, i) => i + 1)
 	.map((l) => `html[data-ab-wlevel='${l}'] .ab-inv[data-over~='${l}'] { display: none; }`)
 	.join('\n');
+// With any pact picked, only invocations that need one of the picked pacts show: the ones that need
+// no pact are hidden, and so is each set of pacts none of whose pacts is picked.
 const pactSets = [...new Set(invocations.map((i) => pactsOf(i.pacts).join(' ')).filter(Boolean))];
-const pactRules = pactSets
-	.map((set) => `html[data-ab-wpacts]${set.split(' ').map((k) => `:not([data-ab-wpacts~='${k}'])`).join('')} .ab-inv[data-pacts='${set}'] { display: none; }`)
-	.join('\n');
+const pactRules = [
+	`html[data-ab-wpacts] .ab-inv:not([data-pacts]) { display: none; }`,
+	...pactSets.map(
+		(set) => `html[data-ab-wpacts]${set.split(' ').map((k) => `:not([data-ab-wpacts~='${k}'])`).join('')} .ab-inv[data-pacts='${set}'] { display: none; }`,
+	),
+].join('\n');
 
 const plain = (html: string) =>
 	html

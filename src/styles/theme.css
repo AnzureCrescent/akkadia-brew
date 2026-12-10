@@ -2915,18 +2915,6 @@ a.ab-cond {
 	margin-top: 0.5rem;
 }
 
-/* The infusion finder. */
-.sl-markdown-content .ab-ifinder .ab-chips + .ab-chips {
-	margin-top: 0.5rem;
-}
-.ab-ifinder .ab-empty td {
-	padding: 1.5rem 0.75rem;
-	color: var(--ab-muted);
-}
-.sl-markdown-content .ab-ifinder td:nth-child(2) {
-	white-space: nowrap;
-}
-
 /* The Banshee's Screams at a Glance table and the line under it. */
 .sl-markdown-content .ab-screams td small {
 	color: var(--ab-muted);
@@ -3716,7 +3704,8 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 
 /* Warlock: the Eldritch Invocations page (filters, then one table whose rows open to the full
    rules; it gets the wide page), the Pact Boons page (the Cloak's gear list, "Invocations for this
-   pact") and the Doll Maker's Fate-Tied Dolls by Level. */
+   pact") and the Doll Maker's Fate-Tied Dolls by Level. The Artificer's Expanded Infusions page
+   uses the same table (the ab-inv classes), with an Item column. */
 :root:has(.ab-inv-table) {
 	--sl-content-width: 68rem;
 }
@@ -3750,7 +3739,7 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 	font-weight: 700;
 	color: var(--ab-ink);
 }
-.sl-markdown-content .ab-inv-tools__pacts .ab-count {
+.sl-markdown-content :is(.ab-inv-tools__pacts, .ab-inv-tools .ab-finder__tools) .ab-count {
 	margin-inline-start: auto;
 }
 .sl-markdown-content .ab-inv-tools__empty {
@@ -3850,6 +3839,16 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 .sl-markdown-content .ab-inv__pre {
 	color: var(--ab-muted);
 }
+/* Expanded Infusions: an Item column, with "Requires attunement" under the item. */
+.sl-markdown-content .ab-inv-table--infusions .ab-inv-row {
+	grid-template-columns: minmax(10rem, 1fr) minmax(6rem, 0.55fr) minmax(9rem, 1fr) minmax(0, 2.3fr);
+}
+.sl-markdown-content .ab-inv__attune {
+	display: block;
+	margin-top: 0.1rem;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
 .sl-markdown-content .ab-inv__body {
 	padding: 0.25rem 1.25rem 1.1rem 1.85rem;
 	font-size: 1rem;
@@ -3925,7 +3924,7 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 	.sl-markdown-content :is(.ab-pupil, .ab-dolls) td + td {
 		min-height: 2.4rem;
 	}
-	/* Invocation rows stack: name, then prerequisite, then what it does. */
+	/* Invocation and infusion rows stack: name, then prerequisite (and item), then what it does. */
 	.sl-markdown-content .ab-inv-row.ab-inv-row--head {
 		display: none;
 	}
@@ -3943,6 +3942,30 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 	}
 	.sl-markdown-content .ab-inv__pre--none {
 		display: none;
+	}
+	.sl-markdown-content .ab-inv__item {
+		margin-top: 0.15rem;
+		padding-inline-start: 1.1rem;
+		color: var(--ab-muted);
+		font-size: 0.875rem;
+	}
+	.sl-markdown-content .ab-inv__attune {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+	.sl-markdown-content .ab-inv__attune::before {
+		content: '· ';
+	}
+	/* An infusion's level and item share a line: "6th level · A weapon". */
+	.sl-markdown-content .ab-inv-table--infusions .ab-inv__pre:not(.ab-inv__pre--none) {
+		display: inline;
+	}
+	.sl-markdown-content .ab-inv-table--infusions .ab-inv__pre:not(.ab-inv__pre--none) + .ab-inv__item {
+		display: inline;
+		padding-inline-start: 0.35rem;
+	}
+	.sl-markdown-content .ab-inv-table--infusions .ab-inv__pre:not(.ab-inv__pre--none) + .ab-inv__item::before {
+		content: '· ';
 	}
 	.sl-markdown-content .ab-inv__sum {
 		margin-top: 0.2rem;
