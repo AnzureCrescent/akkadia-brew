@@ -4,6 +4,9 @@ import { file, glob } from 'astro/loaders';
 import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
 import { parse } from 'yaml';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import type { Loader } from 'astro/loaders';
 
 const text = z.string().trim().min(1);
 // A cell can be written as a dash (—) to mean "none", just like in the brew.
@@ -216,6 +219,39 @@ const spellFields = z.strictObject({
 	/** One line for the finder table, in our own words. *Italics* work. */
 	summary: text.optional(),
 });
+
+/**
+ * Loads a YAML list whose entries each have a Markdown `text:` (src/content/dnd/invocations.yaml),
+ * and renders each text with the site's Markdown processor, so it gets the same condition links,
+ * base-path links and HTML as a Markdown page. Each entry's id is its position in the list.
+ */
+function markdownListLoader(path: string): Loader {
+	return {
+		name: 'akkadia-markdown-list',
+		load: async ({ store, parseData, renderMarkdown, generateDigest, watcher, config }) => {
+			const url = new URL(path, config.root);
+			const sync = async () => {
+				const raw = await readFile(url, 'utf-8');
+				const list: Record<string, unknown>[] = parse(raw) ?? [];
+				store.clear();
+				for (const [i, entry] of list.entries()) {
+					const id = String(i);
+					const data = await parseData({ id, data: entry });
+					const body = String(entry.text ?? '');
+					// The #name keeps each entry its own document for the condition links (first mention each).
+					const rendered = await renderMarkdown(body, { fileURL: new URL(`#${encodeURIComponent(String(entry.name))}`, url) });
+					store.set({ id, data, body, rendered, digest: generateDigest({ entry, i }) });
+				}
+			};
+			await sync();
+			const file = fileURLToPath(url);
+			watcher?.add(file);
+			watcher?.on('change', (changed) => {
+				if (changed === file) void sync();
+			});
+		},
+	};
+}
 
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema({ extend: pageFields }) }),
@@ -577,6 +613,21 @@ export const collections = {
 			name: text,
 			group: z.enum(['Server', 'Core']),
 			order: z.number().optional(),
+		}),
+	}),
+
+	/**
+	 * src/content/dnd/invocations.yaml: the eldritch invocations for the warlock (see the file's
+	 * header). Shown on /dnd/classes/warlock/invocations/ and under each pact on the Pact Boons page.
+	 */
+	dndInvocations: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/invocations.yaml'),
+		schema: z.strictObject({
+			name: text,
+			/** The brew's prerequisite line, without "Prerequisite:". */
+			prerequisite: text.optional(),
+			/** The rules, in Markdown. */
+			text: text,
 		}),
 	}),
 

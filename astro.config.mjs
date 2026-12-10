@@ -166,6 +166,11 @@ export default defineConfig({
 											items: [{ autogenerate: { directory: 'dnd/classes/voyager' } }],
 										},
 										{
+											label: 'Warlock',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/warlock' } }],
+										},
+										{
 											label: 'Wizard',
 											collapsed: true,
 											items: [{ autogenerate: { directory: 'dnd/classes/wizard' } }],

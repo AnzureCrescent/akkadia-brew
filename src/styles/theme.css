@@ -3713,3 +3713,117 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 		white-space: normal;
 	}
 }
+
+/* Warlock: the Eldritch Invocations page (filters, then each level's invocations), the Pact Boons
+   page (the Cloak's gear list, "Invocations for this pact"), the Doll Maker's Fate-Tied Dolls by
+   Level and the invocations' Damage Types at a Glance. */
+.sl-markdown-content .ab-inv-tools {
+	margin-block: 1.25rem 0.5rem;
+	padding: 0.85rem 1rem 1rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-radius: 12px;
+}
+.sl-markdown-content .ab-inv-tools[hidden],
+.sl-markdown-content .ab-inv-tools__empty[hidden],
+.sl-markdown-content .ab-inv-level[hidden],
+.sl-markdown-content .ab-inv[hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-inv-tools > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-inv-tools__label {
+	margin-top: 0.85rem;
+	font-weight: 700;
+	color: var(--ab-ink);
+}
+.sl-markdown-content .ab-inv-tools .ab-chips {
+	margin-top: 0.5rem;
+}
+.sl-markdown-content .ab-inv-tools__empty {
+	margin-top: 0.85rem;
+	color: var(--ab-muted);
+}
+/* Each level's heading looks like a Markdown h2, as on the class spell lists. */
+.sl-markdown-content .ab-inv-level {
+	margin-top: 3.25rem;
+}
+.sl-markdown-content .ab-inv-level > h2 {
+	display: inline-block;
+	margin: 0;
+}
+.sl-markdown-content .ab-inv {
+	margin-top: 2rem;
+}
+.sl-markdown-content .ab-inv > h3 {
+	margin: 0;
+}
+.sl-markdown-content .ab-cloak-gear ul {
+	columns: 2 14rem;
+	column-gap: 2rem;
+}
+.sl-markdown-content .ab-cloak-gear li {
+	break-inside: avoid;
+}
+.sl-markdown-content .ab-pact-invs {
+	margin-top: 1.5rem;
+}
+.sl-markdown-content .ab-pact-invs ul {
+	margin-top: 0.4rem;
+	columns: 2 15rem;
+	column-gap: 2rem;
+}
+.sl-markdown-content .ab-pact-invs li {
+	break-inside: avoid;
+}
+.sl-markdown-content .ab-pact-invs li small {
+	margin-inline-start: 0.4rem;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content :is(.ab-dolls, .ab-dmg-types) {
+	display: table;
+	width: 100%;
+	font-size: 0.9rem;
+}
+.sl-markdown-content :is(.ab-dolls, .ab-dmg-types) td {
+	vertical-align: top;
+}
+.sl-markdown-content :is(.ab-dolls, .ab-dmg-types) td:first-child {
+	font-weight: 700;
+}
+.sl-markdown-content :is(.ab-dolls, .ab-dmg-types) td small {
+	display: block;
+	margin-top: 0.1rem;
+	font-weight: 400;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-dolls td:first-child {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-dolls td:is(:nth-child(2), :nth-child(3)) {
+	text-align: center;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content :is(.ab-dolls, .ab-dmg-types) td + td {
+		margin-top: 0.2rem;
+		text-align: start;
+	}
+	.sl-markdown-content .ab-dolls td:first-child small {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+	.sl-markdown-content .ab-dolls td:first-child {
+		white-space: normal;
+	}
+	/* The number cells: left-aligned like the rest, and tall enough for their two-line labels
+	   (the Magister's Your Pupil by Level had the same overlap). */
+	.sl-markdown-content :is(.ab-pupil, .ab-dolls) td:is(:nth-child(2), :nth-child(3)) {
+		text-align: start;
+	}
+	.sl-markdown-content :is(.ab-pupil, .ab-dolls) td + td {
+		min-height: 2.4rem;
+	}
+}

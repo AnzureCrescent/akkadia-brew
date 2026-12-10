@@ -1,0 +1,173 @@
+---
+/**
+ * The Eldritch Invocations page: the filters, then every invocation under its level heading.
+ *   <InvocationList />
+ * The invocations are src/content/dnd/invocations.yaml (see src/lib/dnd/invocations.ts). The
+ * levels show in "On this page" (src/route-middleware.ts).
+ *
+ * Filters: a search box, "Your warlock level" (hides what needs a higher level) and "Your pacts"
+ * (with any picked, hides what needs a pact you didn't pick). Level and pacts are kept on this
+ * device (localStorage). The inline script sits right after the controls, so it sets
+ * html[data-ab-wlevel] and html[data-ab-wpacts] before the invocations are drawn and a saved
+ * choice doesn't flash; the hiding rules are written below, one per level and one per set of pacts.
+ */
+import { getInvocations, PACTS } from '../../lib/dnd/invocations';
+import { ordinal } from '../../lib/dnd/feats';
+
+const { invocations, levels } = await getInvocations();
+const chipKeys = new Set(PACTS.map((p) => p.key));
+const pactsOf = (pacts: string[]) => pacts.filter((p) => chipKeys.has(p));
+
+const levelRules = Array.from({ length: 20 }, (_, i) => i + 1)
+	.map((l) => `html[data-ab-wlevel='${l}'] .ab-inv[data-over~='${l}'] { display: none; }`)
+	.join('\n');
+const pactSets = [...new Set(invocations.map((i) => pactsOf(i.pacts).join(' ')).filter(Boolean))];
+const pactRules = pactSets
+	.map((set) => `html[data-ab-wpacts]${set.split(' ').map((k) => `:not([data-ab-wpacts~='${k}'])`).join('')} .ab-inv[data-pacts='${set}'] { display: none; }`)
+	.join('\n');
+
+const plain = (html: string) =>
+	html
+		.replace(/<[^>]+>/g, ' ')
+		.replace(/&[a-z#0-9]+;/gi, ' ')
+		.replace(/\s+/g, ' ')
+		.toLowerCase();
+---
+
+<div class="ab-inv-tools" data-ab-inv-tools hidden data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input class="ab-input" type="search" data-q placeholder="Filter invocations, e.g. steed or cold" aria-label="Filter invocations" />
+		<label class="ab-select">
+			<span>Your warlock level</span>
+			<select data-wlevel aria-label="Your warlock level">
+				<option value="">Not set</option>
+				{Array.from({ length: 20 }, (_, i) => <option value={i + 1}>{ordinal(i + 1)}</option>)}
+			</select>
+		</label>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<p class="ab-inv-tools__label" id="ab-inv-pacts-label">Your pacts</p>
+	<div class="ab-chips" role="group" aria-labelledby="ab-inv-pacts-label">
+		{
+			PACTS.map((p) => (
+				<button type="button" class="ab-chip" data-pact={p.key} aria-pressed="false">
+					{p.name}
+				</button>
+			))
+		}
+		<button type="button" class="ab-chip ab-chip--quiet" data-clear>Clear</button>
+	</div>
+	<p class="ab-inv-tools__empty" data-empty hidden>No invocation fits all of that. Try fewer filters.</p>
+</div>
+<script is:inline>
+	(() => {
+		const box = document.currentScript && document.currentScript.previousElementSibling;
+		if (!box || !box.matches('[data-ab-inv-tools]')) return;
+		const LEVEL = 'akkadia-warlock-level';
+		const PACTS = 'akkadia-warlock-pacts';
+		const root = document.documentElement;
+		const read = (k) => {
+			try {
+				return localStorage.getItem(k) || '';
+			} catch {
+				return '';
+			}
+		};
+		const write = (k, v) => {
+			try {
+				if (v) localStorage.setItem(k, v);
+				else localStorage.removeItem(k);
+			} catch {}
+		};
+		const select = box.querySelector('[data-wlevel]');
+		const chips = [...box.querySelectorAll('[data-pact]')];
+		const known = chips.map((c) => c.dataset.pact);
+		const apply = (level, pacts) => {
+			if (level) root.dataset.abWlevel = level;
+			else delete root.dataset.abWlevel;
+			if (pacts.length) root.dataset.abWpacts = pacts.join(' ');
+			else delete root.dataset.abWpacts;
+			select.value = level;
+			for (const c of chips) c.setAttribute('aria-pressed', String(pacts.includes(c.dataset.pact)));
+			document.dispatchEvent(new CustomEvent('ab-inv-change'));
+		};
+		let level = /^([1-9]|1\d|20)$/.test(read(LEVEL)) ? read(LEVEL) : '';
+		let pacts = read(PACTS).split(' ').filter((p) => known.includes(p));
+		apply(level, pacts);
+		box.hidden = false;
+		select.addEventListener('change', () => {
+			level = select.value;
+			write(LEVEL, level);
+			apply(level, pacts);
+		});
+		box.addEventListener('click', (e) => {
+			const b = e.target.closest('button');
+			if (!b) return;
+			if (b.hasAttribute('data-clear')) pacts = [];
+			else if (b.dataset.pact) {
+				const k = b.dataset.pact;
+				pacts = pacts.includes(k) ? pacts.filter((p) => p !== k) : [...pacts, k];
+				pacts.sort((a, z) => known.indexOf(a) - known.indexOf(z));
+			} else return;
+			write(PACTS, pacts.join(' '));
+			apply(level, pacts);
+		});
+	})();
+</script>
+<style is:inline set:html={`${levelRules}\n${pactRules}`} />
+
+{
+	levels.map((l) => (
+		<section class="ab-inv-level" data-level={l.level}>
+			<h2 id={l.slug}>{l.heading}</h2>
+			{l.invocations.map((i) => (
+				<article
+					class="ab-inv"
+					data-over={i.level > 1 ? Array.from({ length: i.level - 1 }, (_, n) => n + 1).join(' ') : undefined}
+					data-pacts={pactsOf(i.pacts).join(' ') || undefined}
+					data-text={plain(`${i.name} ${i.prerequisite ?? ''} ${i.html}`)}
+				>
+					<h3 id={i.anchor}>{i.name}</h3>
+					{i.prerequisiteHtml && (
+						<p class="ab-feat__pre">
+							<em>
+								Prerequisite: <Fragment set:html={i.prerequisiteHtml} />
+							</em>
+						</p>
+					)}
+					<Fragment set:html={i.html} />
+				</article>
+			))}
+		</section>
+	))
+}
+
+<script>
+	const tools = document.querySelector<HTMLElement>('[data-ab-inv-tools]');
+	if (tools) {
+		const sections = [...document.querySelectorAll<HTMLElement>('.ab-inv-level')];
+		const items = [...document.querySelectorAll<HTMLElement>('.ab-inv')];
+		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
+		const count = tools.querySelector<HTMLElement>('[data-count]')!;
+		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
+		const total = items.length;
+
+		function draw() {
+			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+			for (const item of items) item.hidden = !words.every((w) => (item.dataset.text ?? '').includes(w));
+			let shown = 0;
+			for (const s of sections) {
+				const visible = [...s.querySelectorAll<HTMLElement>('.ab-inv')].filter((i) => getComputedStyle(i).display !== 'none').length;
+				shown += visible;
+				// A level with nothing left hides, heading and all.
+				s.hidden = visible === 0;
+			}
+			empty.hidden = shown > 0;
+			count.textContent = shown === total ? `${total} invocations` : `${shown} of ${total} invocations`;
+		}
+
+		q.addEventListener('input', draw);
+		document.addEventListener('ab-inv-change', draw);
+		draw();
+	}
+</script>

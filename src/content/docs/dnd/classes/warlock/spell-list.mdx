@@ -1,0 +1,18 @@
+---
+title: Warlock Spell List
+description: The warlock spells in the Spells compendium, cantrips to 9th level, with each spell's school and book.
+sidebar:
+  label: Spell List
+  order: 0.5
+classSpells:
+  class: Warlock
+---
+
+import ClassSpellList from '~/components/dnd/ClassSpellList.astro';
+
+{/* The spells come from the Spells compendium: every spell whose classes: include Warlock.
+src/content/dnd/class-spells/warlock.yaml says how far up they go and can add spells of its own. */}
+
+Only spells in the [Spells compendium](/dnd/spells/) are listed here, not the warlock spells from the official books.
+
+<ClassSpellList />

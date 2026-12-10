@@ -1,0 +1,38 @@
+---
+/**
+ * The invocations a pact opens, on the Pact Boons page, from src/content/dnd/invocations.yaml.
+ * Each links to its place on the Eldritch Invocations page.
+ *   <PactInvocations pact="doll" />
+ * An invocation that any of several pacts opens is listed under each of them.
+ */
+import { failOnProblems } from '../../lib/checks';
+import { getInvocations, PACTS } from '../../lib/dnd/invocations';
+import { ordinal } from '../../lib/dnd/feats';
+
+interface Props {
+	/** A key of PACTS in src/lib/dnd/invocations.ts: "doll". */
+	pact: string;
+}
+const { pact } = Astro.props;
+if (!PACTS.some((p) => p.key === pact)) {
+	failOnProblems(Astro.locals.starlightRoute.entry.filePath ?? 'Pact Boons', [`<PactInvocations pact="${pact}" /> names a pact that isn't in PACTS in src/lib/dnd/invocations.ts.`]);
+}
+const { levels } = await getInvocations();
+const list = levels.flatMap((l) => l.invocations).filter((i) => i.pacts.includes(pact));
+---
+
+{
+	list.length > 0 && (
+		<div class="ab-pact-invs">
+			<p class="ab-pact-invs__title">Invocations for this pact</p>
+			<ul>
+				{list.map((i) => (
+					<li>
+						<a href={i.href}>{i.name}</a>
+						<small>{i.level ? `${ordinal(i.level)} level` : 'any level'}</small>
+					</li>
+				))}
+			</ul>
+		</div>
+	)
+}

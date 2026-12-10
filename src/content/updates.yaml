@@ -4,6 +4,12 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-10
+  system: dnd
+  title: Warlock
+  link: /dnd/classes/warlock/
+  note: Two new Otherworldly Patrons, the Archseed and the Doll Maker, for the book warlock and the Alternate Warlock, plus the warlock's spell list. For the warlock from the books, four new pact boons (the Cloak, the Doll, the Shield and the Steed) and 120 eldritch invocations on one page, with filters for your warlock level and your pacts that this device remembers. Archseed warlocks grow bark and vines from a seed inside them; Doll Maker warlocks bind their enemies to handmade effigies that share the damage they take.
+
 - date: 2026-12-09
   system: dnd
   title: Wizard

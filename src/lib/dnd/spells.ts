@@ -23,7 +23,7 @@ export const HEMOMANCY_COSTS: Record<number, [number, number]> = {
 };
 
 /** Spellcasting classes from the core rules that spells can list. The server's own classes come from classes.yaml. */
-export const CORE_CASTERS = ['Bard', 'Sorcerer', 'Warlock'];
+export const CORE_CASTERS = ['Bard', 'Sorcerer'];
 /**
  * Other classes played on the server whose spell lists come from the books. Add one here if the
  * build says a class is unknown. (Valda's warmage isn't played, so its lists were left out.)

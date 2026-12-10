@@ -69,6 +69,11 @@
   summary: A Charisma caster trailed by drifting spirits, sending them to allies to share their boons while weaving charms, illusions, and support magic.
   href: /dnd/classes/voyager/
 
+- name: Warlock
+  role: Full Caster
+  summary: A wielder of magic granted by a pact with an extraplanar entity, played from the books or as the Alternate Warlock.
+  href: /dnd/classes/warlock/
+
 - name: Wizard
   role: Full Caster
   summary: A scholarly magic-user capable of manipulating the structures of reality, played from the books or as the Alternate Wizard.

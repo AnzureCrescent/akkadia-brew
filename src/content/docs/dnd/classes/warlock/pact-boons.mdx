@@ -1,0 +1,130 @@
+---
+title: Pact Boons
+description: Four new pact boons for the warlock (the Cloak, the Doll, the Shield and the Steed) and the eldritch invocations each pact opens.
+sidebar:
+  order: 3
+---
+
+import PactInvocations from '~/components/dnd/PactInvocations.astro';
+
+{/* The "Invocations for this pact" lists come from src/content/dnd/invocations.yaml: an invocation
+appears under every pact its prerequisite names. */}
+
+These pact boons are added to the choices of the Pact Boon feature, for the warlock from the books.
+
+## Pact of the Cloak
+
+Your patron ties a metal necklace inlaid with a small gem worth 100 gp to you. As an action, you can press this gem to conjure a black cloak that wraps around your body and gives off wisps of shadow as it moves. Choose an armor that you are proficient with and that is worth less than the gem. The cloak has the same statistics as that armor, but it weighs half as much and never imposes disadvantage on Dexterity (Stealth) checks. The cloak remains until you dismiss it as an action.
+
+Using a 1-hour ritual, you can replace the inlaid gem with a more valuable one, allowing you to emulate more valuable armor.
+
+Magical armor cannot be replicated with the gem. While wearing other armor, you can conjure a weightless cloak that isn't considered armor, but grants the cloak's other benefits.
+
+While you wear the cloak, you can use a bonus action to pull mundane equipment, reconstructed with shadow magic, out from the cloak. You can summon any one of the following:
+
+<div class="ab-cloak-gear">
+
+- 20 pieces of ammunition of any type, in case or quiver.
+- ball bearings (bag of 1000)
+- block and tackle
+- caltrops (bag of 20)
+- 10 feet of chain
+- climber's kit
+- fishing tackle
+- hunting trap
+- lamp or lantern (with oil)
+- magnifying glass
+- manacles
+- mess kit
+- 50 feet of rope
+- spyglass
+- tinderbox
+- torches (3)
+- any type of artisan's tools
+- disguise kit
+- forgery kit
+- navigator's tools
+- thieves' tools
+
+</div>
+
+The DM might allow you to summon other equipment of similar usefulness. The equipment lasts until you dismiss it (no action required), or until you use this bonus action again. The equipment is visibly magical due to the wisps of shadow that emanate from the summoned objects.
+
+<PactInvocations pact="cloak" />
+
+## Pact of the Doll
+
+Your patron gifts you a doll or effigy infused with a fragment of their power. This eerie creation serves as an extension of your will.
+
+The doll is a Tiny construct with AC 13, hit points equal to your warlock level, and the ability to move on its own up to 30 feet on your turn. It shares your initiative count and can take the Dodge action on its turn unless you command it otherwise (no action required). The doll takes on an appearance of your choosing but is always somewhat unnerving.
+
+- While the doll is within 5 feet of you, you can use it as a spellcasting focus for your warlock spells.
+- As a bonus action, you can see and hear through the doll until the start of your next turn.
+- You can cast *hex* through the doll, using it as the point of origin.
+- If the doll is destroyed, you can perform a 1-hour ritual to rebuild or replace it.
+
+<div class="ab-note ab-note--box ab-spell-brief">
+<p class="ab-note__title">Hex in brief</p>
+<p>A 1st-level enchantment spell from the <em>Player's Handbook</em>, on the warlock's spell list. It takes a bonus action, a spoken word, a gesture, and the <span class="ab-plain">petrified</span> eye of a newt; its range is 90 feet, and it lasts up to 1 hour with concentration.</p>
+<p>You curse a creature you can see. Each time you hit it with an attack, it takes an extra 1d6 necrotic damage, and it has disadvantage on ability checks with one ability of your choice. If it drops to 0 hit points before the spell ends, you can use a bonus action on a later turn to curse another creature.</p>
+<p>Cast with a 3rd- or 4th-level slot, it lasts up to 8 hours; with a 5th-level slot or higher, up to 24 hours.</p>
+</div>
+
+<PactInvocations pact="doll" />
+
+## Pact of the Shield
+
+You can use your action to create a pact shield in your empty hand. You can choose the exact form that it takes each time you create it. You are proficient with it while you wield it.
+
+Your pact shield disappears if it is more than 5 feet away from you for 1 minute or more. It also disappears if you use this feature again, if you dismiss the shield (no action required), or if you die.
+
+You can transform one magic shield into your pact shield by performing a special ritual while you hold the shield. You perform the ritual over the course of 1 hour, which can be done during a short rest.
+
+You can then dismiss the shield, shunting it into an extradimensional space, and it appears whenever you create your pact shield thereafter. You can't affect an artifact or a sentient shield in this way. The shield ceases being your pact shield if you die, if you perform the 1-hour ritual on a different shield, or if you use a 1-hour ritual to break your bond to it. The shield appears at your feet if it is in the extradimensional space when the bond breaks.
+
+<PactInvocations pact="shield" />
+
+## Pact of the Steed
+
+Your Patron bestows upon you a reliable steed. You learn the *find steed* spell, and can cast it as a Ritual. When cast this way, it has the following changes:
+
+- Dismissing the steed doesn't cost an action, and doing so is only temporary.
+- You can resummon the same steed as a Bonus Action, causing it to appear in a space within 5 feet of you with the same HP and conditions it had when dismissed.
+- Its type can match that of your patron, if different from the listed options.
+- If you start your turn mounted on your steed, your steed gains Temp HP equal to your Charisma modifier.
+- It only costs you 5 feet of movement to mount or dismount this steed.
+- Invocations that affect only you, like One with Shadows, also apply to your Steed.
+
+<div class="ab-note ab-note--box ab-spell-brief">
+<p class="ab-note__title">Find steed in brief</p>
+<p>A 2nd-level conjuration spell from the <em>Player's Handbook</em>, a paladin spell. Casting it takes 10 minutes, a spoken word and a gesture; as a Ritual, it takes 10 minutes longer. The steed appears within 30 feet.</p>
+<p>It's a spirit in the form you choose, such as a warhorse, a pony, a camel, an elk, or a mastiff (the DM may allow others). It has that animal's statistics, but its type is celestial, fey, or fiend, your choice. If its Intelligence is 5 or lower, it becomes 6, and it understands one language you speak.</p>
+<p>It serves as your mount in combat and out of it. While you ride it, a spell you cast that targets only you can also target your steed. You can speak with it telepathically within 1 mile, and you can have only one such steed at a time.</p>
+<p>At 0 hit points it disappears; casting the spell again brings back the same steed at full hit points. Normally you dismiss it with an action and it vanishes; this pact makes that free and lets you bring it back as a bonus action, as it was.</p>
+</div>
+
+<PactInvocations pact="steed" />
+
+## Other Pacts
+
+The other pacts these invocations name. Their rules aren't on this site.
+
+### Pact of the Blade
+
+<PactInvocations pact="blade" />
+
+### Pact of the Chain
+
+<PactInvocations pact="chain" />
+
+### Pact of the Talisman
+
+<PactInvocations pact="talisman" />
+
+### Pact of the Tome
+
+<PactInvocations pact="tome" />
+
+### Pact of the Trigger
+
+<PactInvocations pact="trigger" />
