@@ -72,6 +72,30 @@ export const WORKS_WITH: { key: string; label: string; damage?: boolean }[] = [
 	})),
 ];
 
+/**
+ * The "Patron type" filter: the patrons and patron themes that invocation prerequisites ask for
+ * (an invocation's patrons: field), A to Z. For now these are the words the prerequisites use
+ * ("Any water themed patron", "Fiend Patron"); add one here when a prerequisite names a new one.
+ */
+export const PATRON_TYPES: { key: string; label: string }[] = [
+	['air', 'Air'],
+	['archfey', 'Archfey'],
+	['draconic', 'Draconic'],
+	['earth', 'Earth'],
+	['eldritch', 'Eldritch'],
+	['elemental', 'Elemental'],
+	['fathomless', 'Fathomless'],
+	['fiend', 'Fiend'],
+	['fire', 'Fire'],
+	['grave', 'Grave'],
+	['great-old-one', 'Great Old One'],
+	['plant', 'Plant'],
+	['storm', 'Storm'],
+	['tech', 'Tech'],
+	['water', 'Water'],
+	['weapon', 'Weapon'],
+].map(([key, label]) => ({ key, label }));
+
 export interface Invocation {
 	id: string;
 	name: string;
@@ -80,13 +104,14 @@ export interface Invocation {
 	prerequisite?: string;
 	/** The prerequisite as HTML: italics, links, pacts and invocations it names linked. */
 	prerequisiteHtml?: string;
-	/** The prerequisite for the table: without its level (the heading says it) and without the words
-	 * "feature" and "invocation"; empty if nothing is left. */
+	/** The prerequisite for the table: without the words "feature" and "invocation"; empty if none. */
 	shortPrerequisite: string;
 	/** The one-line summary as HTML. */
 	summaryHtml: string;
 	/** Keys of WORKS_WITH. */
 	affects: string[];
+	/** Keys of PATRON_TYPES. */
+	patrons: string[];
 	/** The warlock level it needs; 0 if none. */
 	level: number;
 	/** The pacts it needs, any one of them (keys of PACTS and ALTERNATE_FOCI). Empty if none. */
@@ -112,10 +137,10 @@ export function invocationLevelHeading(level: number): { text: string; slug: str
 }
 
 /** A prerequisite for the table: "7th level, Pact of the Steed feature, Hero's Steed invocation" →
- * "Pact of the Steed, Hero's Steed". */
+ * "7th level, Pact of the Steed, Hero's Steed". */
 function shortPrerequisite(plain: string): string {
 	return plain
-		.replace(/^\s*\d+(?:st|nd|rd|th) level,?\s*/i, '')
+		.replace(/^(\s*\d+(?:st|nd|rd|th)) Level\b/, '$1 level')
 		.replace(/ (feature|invocation)\b/gi, '')
 		.replace(/'/g, '’')
 		.trim();
@@ -169,6 +194,7 @@ async function load() {
 	);
 	const known = new Set([...PACTS.map((p) => p.key), ...ALTERNATE_FOCI]);
 	const worksWith = new Set(WORKS_WITH.map((w) => w.key));
+	const patronTypes = new Set(PATRON_TYPES.map((t) => t.key));
 	const invocations: Invocation[] = entries
 		.sort((a, b) => Number(a.id) - Number(b.id))
 		.map((e) => {
@@ -185,6 +211,13 @@ async function load() {
 			for (const a of affects) {
 				if (!worksWith.has(a)) problems.push(`${e.data.name}: affects: names "${a}", which isn't in WORKS_WITH in src/lib/dnd/invocations.ts.`);
 			}
+			const patrons = e.data.patrons ?? [];
+			for (const t of patrons) {
+				if (!patronTypes.has(t)) problems.push(`${e.data.name}: patrons: names "${t}", which isn't in PATRON_TYPES in src/lib/dnd/invocations.ts.`);
+			}
+			if (patrons.length && !/patron/i.test(e.data.prerequisite ?? '')) {
+				problems.push(`${e.data.name}: patrons: is set, but its prerequisite doesn't ask for a patron.`);
+			}
 			const anchor = slugify(e.data.name);
 			return {
 				id: e.id,
@@ -195,6 +228,7 @@ async function load() {
 				shortPrerequisite: pre ? shortPrerequisite(pre) : '',
 				summaryHtml: inlineHtml(e.data.summary),
 				affects,
+				patrons,
 				level: lv ? Number(lv[1]) : 0,
 				pacts,
 				requires: [],

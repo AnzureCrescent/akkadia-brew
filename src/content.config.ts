@@ -630,6 +630,8 @@ export const collections = {
 			summary: text,
 			/** For the "Works with" filter: keys of WORKS_WITH in src/lib/dnd/invocations.ts. */
 			affects: z.array(text).optional(),
+			/** For the "Patron type" filter: keys of PATRON_TYPES in src/lib/dnd/invocations.ts. */
+			patrons: z.array(text).optional(),
 			/** The rules, in Markdown. */
 			text: text,
 		}),

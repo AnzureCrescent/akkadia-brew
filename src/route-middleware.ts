@@ -5,7 +5,6 @@ import { getCombatOptions } from './lib/dnd/combat';
 import { getConditions } from './lib/dnd/conditions';
 import { getDnd } from './lib/dnd/data';
 import { getFeats } from './lib/dnd/feats';
-import { getInvocations } from './lib/dnd/invocations';
 import { getItems } from './lib/dnd/items';
 import { getSpells } from './lib/dnd/spells';
 import { slugify } from './lib/slug';
@@ -25,8 +24,7 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  * 1. Shows only the sidebar of the game the page belongs to.
  * 2. Turns each weapon group link (Axes, Blades...) into a folder listing its weapons.
  * 3. Adds the weapon tables, bombs, properties, combat options, feats, armor tables, armor
- *    properties, mundane items, conditions, a class spell list's levels and the warlock's
- *    invocation levels to "On this page".
+ *    properties, mundane items, conditions and a class spell list's levels to "On this page".
  * 4. On a spell card, marks its level page in the sidebar. On an echo's page, marks its tier page.
  *    On an armor piece's page, marks Armor tables. On a graft's page, marks the Grafts overview.
  * The Previous/Next links at the bottom of pages are turned off in astro.config.mjs (pagination: false).
@@ -178,10 +176,6 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 				const h = levelHeading(l.level);
 				toc.items.push({ depth: 2, slug: h.slug, text: h.text, children: [] });
 			}
-		}
-		if (toc && rel === 'dnd/classes/warlock/invocations') {
-			// The level headings come from <InvocationList />.
-			for (const l of (await getInvocations()).levels) toc.items.push({ depth: 2, slug: l.slug, text: l.heading, children: [] });
 		}
 		if (toc && rel === 'dnd/weapons/properties') {
 			const parent = toc.items.find((i) => i.slug === 'all-properties') ?? toc.items.at(-1)!;

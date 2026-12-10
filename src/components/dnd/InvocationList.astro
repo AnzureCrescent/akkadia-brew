@@ -1,31 +1,36 @@
 ---
 /**
- * The Eldritch Invocations page: the filters, then one table per level. Each row shows an
- * invocation's name, prerequisite and one-line summary; clicking it opens its full rules below.
+ * The Eldritch Invocations page: the filters, then one table of every invocation, by level and
+ * then by name. Each row shows an invocation's name, prerequisite (its level included) and
+ * one-line summary; clicking it opens its full rules below.
  *   <InvocationList />
- * The invocations are src/content/dnd/invocations.yaml (see src/lib/dnd/invocations.ts). The
- * levels show in "On this page" (src/route-middleware.ts).
+ * The invocations are src/content/dnd/invocations.yaml (see src/lib/dnd/invocations.ts).
  *
  * Each row is a <details>, so it opens without JavaScript too. A link to #<invocation> (from a
  * prerequisite, the Pact Boons page or anywhere else) opens that row, even if the filters hide it.
  *
  * Filters: a search box (name, prerequisite, summary and rules), "Works with" (cantrips, damage
- * types… from each invocation's affects:), "Your warlock level" (hides what needs a higher level)
- * and "Your pacts" (with any picked, hides what needs a pact you didn't pick). Level and pacts are
- * kept on this device (localStorage); search and "Works with" aren't. The inline script sits right
+ * types… from each invocation's affects:), "Patron type" (the patrons and themes prerequisites ask
+ * for, from patrons:), "Your warlock level" (hides what needs a higher level) and "Your pacts" (with
+ * any picked, hides what needs a pact you didn't pick). Level and pacts are kept on this device
+ * (localStorage); search, "Works with" and "Patron type" aren't. The inline script sits right
  * after the controls, so it sets html[data-ab-wlevel] and html[data-ab-wpacts] before the rows are
  * drawn and a saved choice doesn't flash; the hiding rules are written below, one per level and one
  * per set of pacts.
  */
-import { getInvocations, PACTS, WORKS_WITH } from '../../lib/dnd/invocations';
+import { getInvocations, PACTS, PATRON_TYPES, WORKS_WITH } from '../../lib/dnd/invocations';
 import { ordinal } from '../../lib/dnd/feats';
 
 const { invocations, levels } = await getInvocations();
+// By level, then by name.
+const rows = levels.flatMap((l) => l.invocations);
 const chipKeys = new Set(PACTS.map((p) => p.key));
 const pactsOf = (pacts: string[]) => pacts.filter((p) => chipKeys.has(p));
 // Only what at least one invocation works with.
 const used = new Set(invocations.flatMap((i) => i.affects));
 const worksWith = WORKS_WITH.filter((w) => used.has(w.key));
+const usedPatrons = new Set(invocations.flatMap((i) => i.patrons));
+const patronTypes = PATRON_TYPES.filter((t) => usedPatrons.has(t.key));
 
 const levelRules = Array.from({ length: 20 }, (_, i) => i + 1)
 	.map((l) => `html[data-ab-wlevel='${l}'] .ab-inv[data-over~='${l}'] { display: none; }`)
@@ -55,6 +60,13 @@ const plain = (html: string) =>
 				<optgroup label="Damage">
 					{worksWith.filter((w) => w.damage).map((w) => <option value={w.key}>{w.label}</option>)}
 				</optgroup>
+			</select>
+		</label>
+		<label class="ab-select">
+			<span>Patron type</span>
+			<select data-patron aria-label="Patron type">
+				<option value="">Any patron</option>
+				{patronTypes.map((t) => <option value={t.key}>{t.label}</option>)}
 			</select>
 		</label>
 		<label class="ab-select">
@@ -138,54 +150,51 @@ const plain = (html: string) =>
 </script>
 <style is:inline set:html={`${levelRules}\n${pactRules}`} />
 
-{
-	levels.map((l) => (
-		<section class="ab-inv-level" data-level={l.level}>
-			<h2 id={l.slug}>{l.heading}</h2>
-			<div class="ab-inv-table">
-				<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
-					<span>Invocation</span>
-					<span>Prerequisite</span>
-					<span>What it does</span>
+<div class="ab-inv-table" data-ab-inv-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Invocation</span>
+		<span>Prerequisite</span>
+		<span>What it does</span>
+	</div>
+	{
+		rows.map((i) => (
+			<details
+				class="ab-inv"
+				id={i.anchor}
+				data-over={i.level > 1 ? Array.from({ length: i.level - 1 }, (_, n) => n + 1).join(' ') : undefined}
+				data-pacts={pactsOf(i.pacts).join(' ') || undefined}
+				data-affects={i.affects.join(' ') || undefined}
+				data-patrons={i.patrons.join(' ') || undefined}
+				data-text={plain(`${i.name} ${i.prerequisite ?? ''} ${i.summaryHtml} ${i.html}`)}
+			>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">{i.name}</span>
+					<span class={i.shortPrerequisite ? 'ab-inv__pre' : 'ab-inv__pre ab-inv__pre--none'}>{i.shortPrerequisite || '—'}</span>
+					<span class="ab-inv__sum" set:html={i.summaryHtml} />
+				</summary>
+				<div class="ab-inv__body">
+					{i.prerequisiteHtml && (
+						<p class="ab-feat__pre">
+							<em>
+								Prerequisite: <Fragment set:html={i.prerequisiteHtml} />
+							</em>
+						</p>
+					)}
+					<Fragment set:html={i.html} />
 				</div>
-				{l.invocations.map((i) => (
-					<details
-						class="ab-inv"
-						id={i.anchor}
-						data-over={i.level > 1 ? Array.from({ length: i.level - 1 }, (_, n) => n + 1).join(' ') : undefined}
-						data-pacts={pactsOf(i.pacts).join(' ') || undefined}
-						data-affects={i.affects.join(' ') || undefined}
-						data-text={plain(`${i.name} ${i.prerequisite ?? ''} ${i.summaryHtml} ${i.html}`)}
-					>
-						<summary class="ab-inv-row">
-							<span class="ab-inv__name">{i.name}</span>
-							<span class={i.shortPrerequisite ? 'ab-inv__pre' : 'ab-inv__pre ab-inv__pre--none'}>{i.shortPrerequisite || '—'}</span>
-							<span class="ab-inv__sum" set:html={i.summaryHtml} />
-						</summary>
-						<div class="ab-inv__body">
-							{i.prerequisiteHtml && (
-								<p class="ab-feat__pre">
-									<em>
-										Prerequisite: <Fragment set:html={i.prerequisiteHtml} />
-									</em>
-								</p>
-							)}
-							<Fragment set:html={i.html} />
-						</div>
-					</details>
-				))}
-			</div>
-		</section>
-	))
-}
+			</details>
+		))
+	}
+</div>
 
 <script>
 	const tools = document.querySelector<HTMLElement>('[data-ab-inv-tools]');
 	if (tools) {
-		const sections = [...document.querySelectorAll<HTMLElement>('.ab-inv-level')];
+		const table = document.querySelector<HTMLElement>('[data-ab-inv-table]')!;
 		const items = [...document.querySelectorAll<HTMLDetailsElement>('details.ab-inv')];
 		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
 		const works = tools.querySelector<HTMLSelectElement>('[data-works]')!;
+		const patron = tools.querySelector<HTMLSelectElement>('[data-patron]')!;
 		const count = tools.querySelector<HTMLElement>('[data-count]')!;
 		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
 		const total = items.length;
@@ -193,20 +202,17 @@ const plain = (html: string) =>
 		function draw() {
 			const words = q.value.toLowerCase().replace(/[’‘]/g, "'").split(/\s+/).filter(Boolean);
 			const w = works.value;
+			const pt = patron.value;
 			for (const item of items) {
 				const fits =
 					words.every((word) => (item.dataset.text ?? '').includes(word)) &&
-					(!w || (item.dataset.affects ?? '').split(' ').includes(w));
+					(!w || (item.dataset.affects ?? '').split(' ').includes(w)) &&
+					(!pt || (item.dataset.patrons ?? '').split(' ').includes(pt));
 				// A row opened from a link stays, whatever the filters say.
 				item.hidden = !fits && !item.hasAttribute('data-pinned');
 			}
-			let shown = 0;
-			for (const s of sections) {
-				const visible = [...s.querySelectorAll<HTMLElement>('details.ab-inv')].filter((i) => getComputedStyle(i).display !== 'none').length;
-				shown += visible;
-				// A level with nothing left hides, heading and all.
-				s.hidden = visible === 0;
-			}
+			const shown = items.filter((i) => getComputedStyle(i).display !== 'none').length;
+			table.hidden = shown === 0;
 			empty.hidden = shown > 0;
 			count.textContent = shown === total ? `${total} invocations` : `${shown} of ${total} shown`;
 		}
@@ -225,6 +231,7 @@ const plain = (html: string) =>
 
 		q.addEventListener('input', draw);
 		works.addEventListener('change', draw);
+		patron.addEventListener('change', draw);
 		document.addEventListener('ab-inv-change', draw);
 		window.addEventListener('hashchange', openFromHash);
 		openFromHash();

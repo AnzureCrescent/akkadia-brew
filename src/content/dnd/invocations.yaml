@@ -1,5 +1,5 @@
 # Eldritch invocations for the warlock from the books (not the Alternate Warlock, which has its own
-# on GMBinder). Shown on /dnd/classes/warlock/invocations/ under level headings, and listed under each
+# on GMBinder). Shown on /dnd/classes/warlock/invocations/ in one table, and listed under each
 # pact on /dnd/classes/warlock/pact-boons/ (see src/lib/dnd/invocations.ts).
 #
 # Each invocation:
@@ -13,6 +13,9 @@
 #   affects:       optional, for the "Works with" filter: any of cantrips, free-spells, mystic-arcanum,
 #                  skills, or a damage type (acid, cold, fire, force, lightning, necrotic, poison,
 #                  psychic, radiant, thunder). See WORKS_WITH in src/lib/dnd/invocations.ts.
+#   patrons:       only when the prerequisite asks for a patron: the patrons or patron themes it
+#                  names, for the "Patron type" filter (any one of them is enough). See PATRON_TYPES
+#                  in src/lib/dnd/invocations.ts.
 #   text:          the rules, as in the brew (Markdown: paragraphs, "- " lists, *italics*, **bold**,
 #                  [links](/dnd/...), and HTML such as <div class="ab-traits"> and stat blocks).
 #
@@ -603,6 +606,7 @@
 - name: "Breath of Bahamut"
   prerequisite: "9th level, Any Draconic-Themed Patron (Any Metallic)"
   summary: "Spend a slot for a 30-foot cone of breath whose effect depends on your metallic dragon patron."
+  patrons: [draconic]
   text: |
     You can use an action to expend a warlock spell slot to exhale a secondary breath weapon in a 30-foot cone. Each creature in the area suffers the following effects, determined by your dragon patron's kind. These effects end instantly if you lose your concentration (as if you were concentrating on a spell). Any saving throws are made against your warlock spell save DC.
 
@@ -684,6 +688,7 @@
   prerequisite: "9th level, Any Draconic-Themed Patron (Any Chromatic)"
   summary: "Your breath weapon can copy any chromatic dragon's, and your patron's resistance can change after each long rest."
   affects: [acid, cold, fire, lightning, poison]
+  patrons: [draconic]
   text: |
     When you use a breath weapon from any source, you can choose to use the breath weapon and damage type of any of the chromatic dragons from the list, instead of using the entry for your patron. When you finish a long rest, you can choose to change the damage type your draconic patron grants you resistance to. Choose one from acid, cold, fire, lightning, or poison damage.
 
@@ -842,6 +847,7 @@
 - name: "Open the Gate Below"
   prerequisite: "12th level, any water themed patron or [hydromancer](/dnd/feats/spellcasting/#hydromancer) feat"
   summary: "Once per long rest, cast *dark lagoon* with a warlock slot, needing only gestures."
+  patrons: [water]
   text: |
     You can expend a warlock spell slot to cast the [*dark lagoon*](/dnd/spells/6th-level/dark-lagoon/) spell requiring only somatic components. Once you do so, you can't do so again until you finish a long rest.
 
@@ -860,6 +866,7 @@
 - name: "Tentacle Growth"
   prerequisite: "12th level, Fathomless patron or Great Old One Patron or any Eldritch themed Patron"
   summary: "Grow a tentacle arm with 10-foot reach that helps you grapple and grows back."
+  patrons: [fathomless, great-old-one, eldritch]
   text: |
     You have an additional extremely flexible arm (a tentacle) that has reach 10 feet. Melee weapons wielded using this arm and no other arms have an additional 5 feet of reach, but the arm cannot wear shields. You also have advantage on ability checks made to grapple using this arm. If the arm is cut off or destroyed, it regrows with no apparent damage when you finish a long rest.
 
@@ -889,6 +896,7 @@
   prerequisite: "15th level, Archfey Patron or any Plant themed patron"
   summary: "Your 8th-level Mystic Arcanum can cast *animate tree*."
   affects: [mystic-arcanum]
+  patrons: [archfey, plant]
   text: |
     You can expend the 8th-level use of your Mystic Arcanum to cast the *animate tree* spell.
 
@@ -896,6 +904,7 @@
   prerequisite: "15th level, Fiend Patron or [Pyromancer](/dnd/feats/spellcasting/#pyromancer) feat"
   summary: "You always have a weak warm *fire shield*, and a slot makes it stronger."
   affects: [fire]
+  patrons: [fiend]
   text: |
     You are constantly affected by a lesser form of *fire shield* (warm option) that deals only 1d6 damage. You can also expend a warlock spell slot to cast *fire shield* (as warm option only) on yourself as a bonus action, to increase the effect to that of a *fire shield* that deals 2d8 + 1d6 fire damage for the normal duration.
 
@@ -1009,6 +1018,7 @@
   prerequisite: "15th level, Fathomless Patron, *eldritch blast* cantrip"
   summary: "When *eldritch blast* hits a creature twice in a turn, knock it prone or pull it 10 feet (Strength save)."
   affects: [cantrips]
+  patrons: [fathomless]
   text: |
     When you hit a creature with *eldritch blast* more than once in a turn, you can have it make a Strength saving throw. On a failed saving throw, the creature is knocked prone or pulled up to 10 feet toward you (your choice).
 
@@ -1051,6 +1061,7 @@
   prerequisite: "15th level, Any water themed patron or [hydromancer](/dnd/feats/spellcasting/#hydromancer) feat"
   summary: "Cast *control water* at will, without a slot and with only words."
   affects: [free-spells]
+  patrons: [water]
   text: |
     You can cast *control water* at-will expending no spell slots and requiring only verbal components.
 
@@ -1058,6 +1069,7 @@
   prerequisite: "18th level, Any earth themed or Grave themed patron"
   summary: "Your 9th-level Mystic Arcanum can cast *earth whelm*."
   affects: [mystic-arcanum]
+  patrons: [earth, grave]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*earth whelm*](/dnd/spells/9th-level/earth-whelm/) spell.
 
@@ -1066,6 +1078,7 @@
   # The brew has ordainment of lava here and ordainment of mist under Magma Form; swapped at the user's request (2026-12-10).
   summary: "Your 9th-level Mystic Arcanum can cast *ordainment of mist*."
   affects: [mystic-arcanum]
+  patrons: [water]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*ordainment of mist*](/dnd/spells/9th-level/ordainment-of-mist/) spell.
 
@@ -1074,6 +1087,7 @@
   # Swapped with Fog Form's spell at the user's request (2026-12-10).
   summary: "Your 9th-level Mystic Arcanum can cast *ordainment of lava*."
   affects: [mystic-arcanum]
+  patrons: [fire]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*ordainment of lava*](/dnd/spells/9th-level/ordainment-of-lava/) spell.
 
@@ -1081,6 +1095,7 @@
   prerequisite: "18th level, Archfey patron or elemental themed patron"
   summary: "Your 9th-level Mystic Arcanum can cast *summon primal spirit*."
   affects: [mystic-arcanum]
+  patrons: [archfey, elemental]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*summon primal spirit*](/dnd/spells/9th-level/summon-primal-spirit/) spell.
 
@@ -1094,6 +1109,7 @@
   prerequisite: "18th level, Any tech themed patron or weapon themed patron"
   summary: "Your 9th-level Mystic Arcanum can cast *ordainment of metal*."
   affects: [mystic-arcanum]
+  patrons: [tech, weapon]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*ordainment of metal*](/dnd/spells/9th-level/ordainment-of-metal/) spell.
 
@@ -1101,6 +1117,7 @@
   prerequisite: "18th level, Any Air-themed or Storm-themed Patron"
   summary: "Your 9th-level Mystic Arcanum can cast *wind wake*."
   affects: [mystic-arcanum]
+  patrons: [air, storm]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the *wind wake* spell.
 
@@ -1108,6 +1125,7 @@
   prerequisite: "18th level, Any Water-themed Patron"
   summary: "Your 9th-level Mystic Arcanum can cast *grand flood*."
   affects: [mystic-arcanum]
+  patrons: [water]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*grand flood*](/dnd/spells/9th-level/grand-flood/) spell.
 
@@ -1121,6 +1139,7 @@
   prerequisite: "18th level, Any Fire-themed Patron"
   summary: "Your 9th-level Mystic Arcanum can cast *caldera*."
   affects: [mystic-arcanum]
+  patrons: [fire]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*caldera*](/dnd/spells/9th-level/caldera/) spell.
 
