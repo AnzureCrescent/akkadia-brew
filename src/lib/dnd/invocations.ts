@@ -7,13 +7,12 @@ import { ordinal } from './feats';
 /**
  * The warlock's eldritch invocations, from src/content/dnd/invocations.yaml. Each one's level and
  * pacts are read from its prerequisite line, for the filters on the Eldritch Invocations page and
- * the invocation tables on the pact boon pages.
+ * the tables and lists on the Pact Boons page.
  */
 
-/** Where the invocations live. */
+/** Where the invocations and the pact boons live. */
 export const INVOCATIONS_PAGE = 'dnd/classes/warlock/invocations/';
-/** The page of each pact boon the brew adds: dnd/classes/warlock/pact-of-the-doll/. */
-export const pactBoonPage = (key: string) => `dnd/classes/warlock/pact-of-the-${key}/`;
+export const PACT_BOONS_PAGE = 'dnd/classes/warlock/pact-boons/';
 
 export interface Pact {
 	/** The word after "Pact of the", lower case: "doll". */
@@ -22,7 +21,7 @@ export interface Pact {
 	name: string;
 	/** "Pact of the Doll". */
 	title: string;
-	/** Its own page, for the four the brew adds. The book pacts aren't on the site. */
+	/** Its rules on the Pact Boons page, for the four the brew adds. The book pacts aren't on the site. */
 	href?: string;
 }
 
@@ -30,12 +29,12 @@ const pact = (name: string, onSite = false): Pact => ({
 	key: name.toLowerCase(),
 	name,
 	title: `Pact of the ${name}`,
-	href: onSite ? withBase(pactBoonPage(name.toLowerCase())) : undefined,
+	href: onSite ? withBase(`${PACT_BOONS_PAGE}#pact-of-the-${name.toLowerCase()}`) : undefined,
 });
 
 /**
- * The pacts a warlock from the books can have, A to Z: the books' four, the brew's four (each on
- * its own page) and the Trigger, a homebrew pact some prerequisites name. These get a chip in
+ * The pacts a warlock from the books can have, A to Z: the books' four, the brew's four (on the
+ * Pact Boons page) and the Trigger, a homebrew pact some prerequisites name. These get a chip in
  * "Your pacts". Add one here if a new prerequisite names another pact a book warlock can take.
  */
 export const PACTS: Pact[] = [

@@ -1,19 +1,27 @@
 ---
 /**
  * A table of eldritch invocations whose rows open to their full rules: the one on the Eldritch
- * Invocations page (InvocationList.astro, with its filters) and the one on each pact boon's page
- * (PactInvocations.astro, without filters).
+ * Invocations page (InvocationList.astro, with its filters) and the one under each pact boon on the
+ * Pact Boons page (PactInvocations.astro, without filters).
  *   <InvocationTable rows={invocations} />
  * Each row is a <details> with the invocation's name as its id, so a link to #<invocation> can
- * open it. The data-* attributes are what InvocationList's filters read.
+ * open it; ids={false} leaves the ids out, for a page where an invocation can be in two tables.
+ * The data-* attributes are what InvocationList's filters read.
  */
 import type { Invocation } from '../../lib/dnd/invocations';
-import { PACTS } from '../../lib/dnd/invocations';
+import { INVOCATIONS_PAGE, PACTS } from '../../lib/dnd/invocations';
+import { withBase } from '../../lib/url';
 
 interface Props {
 	rows: Invocation[];
+	/** Give each row its invocation's name as an id (default true). */
+	ids?: boolean;
 }
-const { rows } = Astro.props;
+const { rows, ids = true } = Astro.props;
+// Without ids, a link to another invocation (#hero-s-steed in a prerequisite, #favored-servant in a
+// text) goes to its row on the Eldritch Invocations page instead.
+const toPage = withBase(INVOCATIONS_PAGE);
+const links = (html: string) => (ids ? html : html.replace(/href="#/g, `href="${toPage}#`));
 
 const chipKeys = new Set(PACTS.map((p) => p.key));
 const pactsOf = (pacts: string[]) => pacts.filter((p) => chipKeys.has(p));
@@ -36,7 +44,7 @@ const plain = (html: string) =>
 		rows.map((i) => (
 			<details
 				class="ab-inv"
-				id={i.anchor}
+				id={ids ? i.anchor : undefined}
 				data-over={i.level > 1 ? Array.from({ length: i.level - 1 }, (_, n) => n + 1).join(' ') : undefined}
 				data-pacts={pactsOf(i.pacts).join(' ') || undefined}
 				data-affects={i.affects.join(' ') || undefined}
@@ -52,11 +60,11 @@ const plain = (html: string) =>
 					{i.prerequisiteHtml && (
 						<p class="ab-feat__pre">
 							<em>
-								Prerequisite: <Fragment set:html={i.prerequisiteHtml} />
+								Prerequisite: <Fragment set:html={links(i.prerequisiteHtml)} />
 							</em>
 						</p>
 					)}
-					<Fragment set:html={i.html} />
+					<Fragment set:html={links(i.html)} />
 				</div>
 			</details>
 		))

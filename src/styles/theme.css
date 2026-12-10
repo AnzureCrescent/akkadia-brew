@@ -3712,8 +3712,9 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 }
 
 /* Warlock: the Eldritch Invocations table (filters, then one table whose rows open to the full
-   rules; it gets the wide page, and so does each pact boon page, which has the same table for its
-   pact), the Cloak's gear list, the pact boon cards and the Doll Maker's Fate-Tied Dolls by Level. The Artificer's Expanded Infusions page
+   rules; it gets the wide page, and so does the Pact Boons page, which has the same table under
+   each pact), the Cloak's gear list, the pact boon buttons and the Doll Maker's Fate-Tied Dolls by
+   Level. The Artificer's Expanded Infusions page
    uses the same table (the ab-inv classes), with an Item column. */
 :root:has(.ab-inv-table) {
 	--sl-content-width: 68rem;
@@ -3873,11 +3874,16 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 .sl-markdown-content .ab-cloak-gear li {
 	break-inside: avoid;
 }
-/* Warlock: the pact boon cards on the overview. Each has its pact's colour (section 1) on its top
-   edge and a small animation behind the text, chosen by the user from three each (2026-12-10):
-   the Cloak's shadow wisps rise from the bottom, the Doll's thread stitches itself along the
-   bottom, the Shield's ward rings ripple out, and the Steed's glow beats like hooves (four beats,
-   then a rest). Movement only plays when the device doesn't ask for reduced motion. */
+/* Warlock: the pact boon buttons at the top of the Pact Boons page (<PactBoons />). Each card has
+   its pact's colour (section 1) on its top edge and a small animation behind the text, chosen by
+   the user from three each (2026-12-10): the Cloak's shadow wisps rise from the bottom, the Doll's
+   thread stitches itself along the bottom, the Shield's ward rings ripple out, and the Steed's glow
+   beats like hooves (four beats, then a rest). The picked card (aria-current="true") gets its
+   colour all round and a tint; the others fade back a little. Movement only plays when the device
+   doesn't ask for reduced motion. */
+.sl-markdown-content .ab-pact-cards {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
 .sl-markdown-content .ab-pact-card--cloak {
 	--t: var(--ab-pact-cloak);
 }
@@ -3890,14 +3896,62 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 .sl-markdown-content .ab-pact-card--steed {
 	--t: var(--ab-pact-steed);
 }
-.sl-markdown-content .ab-subclass-cards .ab-pact-card {
+.sl-markdown-content .ab-pact-card {
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
-	border-top-color: var(--t, var(--ab-acc));
+	border-top: 3px solid var(--t, var(--ab-acc));
+	transition:
+		opacity 0.15s,
+		background-color 0.15s;
 }
 .sl-markdown-content a.ab-pact-card:hover {
 	border-color: var(--t, var(--ab-acc));
+	opacity: 1;
+}
+.sl-markdown-content .ab-pact-card[aria-current='true'] {
+	border-color: var(--t);
+	background-color: color-mix(in srgb, var(--t) 9%, var(--ab-panel));
+	box-shadow: inset 0 0 0 1px var(--t);
+}
+html[data-ab-pact] .sl-markdown-content .ab-pact-card:not([aria-current='true']) {
+	opacity: 0.68;
+}
+/* A size down from other cards' titles, so "Pact of the Shield" fits one line four across. */
+.sl-markdown-content .ab-pact-card b {
+	font-size: 1.05rem;
+}
+.sl-markdown-content a.ab-pact-card:focus-visible {
+	outline: 2px solid var(--t);
+	outline-offset: 2px;
+}
+/* Each pact's part of the page, and the invocations under it (a table for the four, a list of
+   links for the Other Pacts). */
+.sl-markdown-content .ab-pact-panel > h2:first-child,
+.sl-markdown-content .ab-pact-panel > .sl-heading-wrapper:first-child {
+	margin-top: 2rem;
+}
+.sl-markdown-content .ab-pact-invs {
+	margin-top: 1.5rem;
+}
+.sl-markdown-content .ab-pact-invs--table {
+	margin-top: 2rem;
+}
+.sl-markdown-content .ab-pact-invs--table .ab-inv-table {
+	margin-top: 0.75rem;
+}
+.sl-markdown-content .ab-pact-invs ul {
+	margin-top: 0.4rem;
+	columns: 2 15rem;
+	column-gap: 2rem;
+}
+.sl-markdown-content .ab-pact-invs li {
+	break-inside: avoid;
+}
+.sl-markdown-content .ab-pact-invs li small {
+	margin-inline-start: 0.4rem;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
 }
 .sl-markdown-content .ab-pact-card :is(b, span) {
 	position: relative;

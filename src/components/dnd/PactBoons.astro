@@ -1,39 +1,77 @@
 ---
 /**
- * The pact boon cards on the Warlock overview, one per pact boon page (pages with
- * `pactBoon: { pact, summary }` in their frontmatter, in sidebar order). Each card has its pact's
- * colour and a small animation (theme.css, "Warlock: the pact boon cards").
+ * The buttons at the top of the Pact Boons page: one card per pact boon (the page's `pactBoons:`
+ * frontmatter, in order), each in its pact's colour with a small animation (theme.css, "the pact
+ * boon buttons"). Picking one shows only that pact's part of the page:
+ *   <div class="ab-pact-panel" data-pact="doll"> … ## Pact of the Doll … </div>
  *   <PactBoons />
+ * Each card links to #pact-of-the-<key>, so without JavaScript it jumps to that part and every part
+ * shows. With it, the inline script right after the cards picks the pact the address names (a link
+ * like /pact-boons/#pact-of-the-doll) or else the first one, by setting html[data-ab-pact] before the
+ * parts are drawn; the rules below hide the other parts, and the picked card gets
+ * aria-current="true" (its look is in theme.css). A click picks a pact and puts its
+ * #pact-of-the-<key> in the address without scrolling. Nothing is saved on the device.
  */
-import { getCollection } from 'astro:content';
-import { failOnProblems, findDuplicates } from '../../lib/checks';
+import { failOnProblems } from '../../lib/checks';
 import { PACTS } from '../../lib/dnd/invocations';
-import { withBase } from '../../lib/url';
 
-const pages = (await getCollection('docs', (p) => Boolean(p.data.pactBoon))).sort(
-	(a, b) => (a.data.sidebar.order ?? 0) - (b.data.sidebar.order ?? 0) || a.data.title.localeCompare(b.data.title),
-);
-const problems = findDuplicates(
-	pages.map((p) => ({ name: p.data.pactBoon!.pact, where: p.filePath ?? p.id })),
-	'pact boon page',
-	'Each pact gets one page.',
-);
-for (const p of pages) {
-	const key = p.data.pactBoon!.pact;
-	const pact = PACTS.find((x) => x.key === key);
-	if (!pact) problems.push(`${p.filePath}: pactBoon.pact is "${key}", which isn't a key of PACTS in src/lib/dnd/invocations.ts.`);
-	else if (pact.title !== p.data.title) problems.push(`${p.filePath}: the title should be "${pact.title}", to match its pact.`);
+const { entry } = Astro.locals.starlightRoute;
+const boons = entry.data.pactBoons ?? [];
+const body = entry.body ?? '';
+const problems: string[] = [];
+const panels = [...body.matchAll(/class="ab-pact-panel" data-pact="(\w+)"/g)].map((m) => m[1]);
+for (const b of boons) {
+	const pact = PACTS.find((p) => p.key === b.pact);
+	if (!pact?.href) problems.push(`pactBoons: names "${b.pact}", which isn't one of the brew's pacts in PACTS (src/lib/dnd/invocations.ts).`);
+	if (!panels.includes(b.pact)) problems.push(`pactBoons: names "${b.pact}", but no <div class="ab-pact-panel" data-pact="${b.pact}"> holds its rules.`);
 }
-failOnProblems('the pact boon pages', problems);
+for (const key of panels) {
+	if (!boons.some((b) => b.pact === key)) problems.push(`<div class="ab-pact-panel" data-pact="${key}"> has no button: add it to pactBoons: at the top.`);
+}
+if (boons.length === 0) problems.push('<PactBoons /> needs pactBoons: in the frontmatter.');
+failOnProblems(entry.filePath ?? 'the Pact Boons page', problems);
+
+const keys = boons.map((b) => b.pact);
+const rules = keys.map((k) => `html[data-ab-pact='${k}'] .ab-pact-panel:not([data-pact='${k}']) { display: none; }`).join('\n');
 ---
 
-<div class="ab-cards ab-subclass-cards ab-pact-cards">
+<div class="ab-cards ab-pact-cards" data-ab-pact-cards data-keys={keys.join(' ')} role="group" aria-label="Pact boons">
 	{
-		pages.map((p) => (
-			<a class={`ab-card ab-pact-card ab-pact-card--${p.data.pactBoon!.pact}`} href={withBase(`/${p.id}/`)}>
-				<b>{p.data.title}</b>
-				<span>{p.data.pactBoon!.summary}</span>
+		boons.map((b) => (
+			<a class={`ab-card ab-pact-card ab-pact-card--${b.pact}`} href={`#pact-of-the-${b.pact}`} data-pact={b.pact}>
+				<b>{PACTS.find((p) => p.key === b.pact)?.title}</b>
+				<span>{b.summary}</span>
 			</a>
 		))
 	}
 </div>
+<script is:inline>
+	(() => {
+		const box = document.currentScript && document.currentScript.previousElementSibling;
+		if (!box || !box.matches('[data-ab-pact-cards]')) return;
+		const root = document.documentElement;
+		const keys = box.dataset.keys.split(' ');
+		const cards = [...box.querySelectorAll('[data-pact]')];
+		const fromHash = () => {
+			const m = /^#pact-of-the-(\w+)$/.exec(decodeURIComponent(location.hash));
+			return m && keys.includes(m[1]) ? m[1] : '';
+		};
+		const pick = (key) => {
+			root.dataset.abPact = key;
+			for (const c of cards) c.setAttribute('aria-current', String(c.dataset.pact === key));
+		};
+		pick(fromHash() || keys[0]);
+		box.addEventListener('click', (e) => {
+			const card = e.target.closest('[data-pact]');
+			if (!card) return;
+			e.preventDefault();
+			pick(card.dataset.pact);
+			history.replaceState(null, '', `#pact-of-the-${card.dataset.pact}`);
+		});
+		window.addEventListener('hashchange', () => {
+			const key = fromHash();
+			if (key) pick(key);
+		});
+	})();
+</script>
+<style is:inline set:html={rules} />

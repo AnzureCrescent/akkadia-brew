@@ -1,43 +1,51 @@
 ---
 /**
- * The invocations a pact can use, on that pact boon's page: the Eldritch Invocations table
- * (InvocationTable.astro) with only the invocations whose prerequisite names the pact, by level and
- * then by name, and no filters.
- *   <PactInvocations />
- * The pact is the page's pactBoon.pact; <PactInvocations pact="doll" /> names one instead. An
- * invocation that any of several pacts can use is in the table of each of them. A link to
- * #<invocation> on the page opens its row.
+ * The invocations a pact can use, on the Pact Boons page, from src/content/dnd/invocations.yaml: an
+ * invocation is listed under every pact its prerequisite names.
+ *   <PactInvocations pact="doll" />            the Eldritch Invocations table, only that pact's
+ *                                              invocations, no filters (the brew's four pacts)
+ *   <PactInvocations pact="blade" as="list" />  a short list of links to the Eldritch Invocations
+ *                                              page (the Other Pacts)
+ * The table's rows have no ids, since one invocation can be under several pacts on the page.
  */
 import { failOnProblems } from '../../lib/checks';
 import { getInvocations, PACTS } from '../../lib/dnd/invocations';
+import { ordinal } from '../../lib/dnd/feats';
 import InvocationTable from './InvocationTable.astro';
 
 interface Props {
 	/** A key of PACTS in src/lib/dnd/invocations.ts: "doll". */
-	pact?: string;
+	pact: string;
+	as?: 'table' | 'list';
 }
-const { entry } = Astro.locals.starlightRoute;
-const pact = Astro.props.pact ?? entry.data.pactBoon?.pact ?? '';
+const { pact, as = 'table' } = Astro.props;
 if (!PACTS.some((p) => p.key === pact)) {
-	failOnProblems(entry.filePath ?? 'a pact boon page', [
-		`<PactInvocations /> needs a pact: "${pact}" isn't a key of PACTS in src/lib/dnd/invocations.ts.`,
+	failOnProblems(Astro.locals.starlightRoute.entry.filePath ?? 'Pact Boons', [
+		`<PactInvocations pact="${pact}" /> names a pact that isn't in PACTS in src/lib/dnd/invocations.ts.`,
 	]);
 }
 const { levels } = await getInvocations();
 const rows = levels.flatMap((l) => l.invocations).filter((i) => i.pacts.includes(pact));
 ---
 
-<InvocationTable rows={rows} />
-
-<script>
-	/** Opens the row a #link points at. */
-	function openFromHash() {
-		const id = decodeURIComponent(location.hash.slice(1));
-		const target = id ? document.getElementById(id) : null;
-		if (!(target instanceof HTMLDetailsElement) || !target.classList.contains('ab-inv')) return;
-		target.open = true;
-		target.scrollIntoView({ block: 'start' });
-	}
-	window.addEventListener('hashchange', openFromHash);
-	openFromHash();
-</script>
+{
+	rows.length > 0 &&
+		(as === 'list' ? (
+			<div class="ab-pact-invs">
+				<p class="ab-pact-invs__title">Invocations for this pact</p>
+				<ul>
+					{rows.map((i) => (
+						<li>
+							<a href={i.href}>{i.name}</a>
+							<small>{i.level ? `${ordinal(i.level)} level` : 'any level'}</small>
+						</li>
+					))}
+				</ul>
+			</div>
+		) : (
+			<div class="ab-pact-invs ab-pact-invs--table">
+				<p class="ab-table-title">Invocations for This Pact</p>
+				<InvocationTable rows={rows} ids={false} />
+			</div>
+		))
+}
