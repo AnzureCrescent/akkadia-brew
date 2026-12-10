@@ -3714,9 +3714,9 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 	}
 }
 
-/* Warlock: the Eldritch Invocations page (filters, then each level's invocations), the Pact Boons
-   page (the Cloak's gear list, "Invocations for this pact"), the Doll Maker's Fate-Tied Dolls by
-   Level and the invocations' Damage Types at a Glance. */
+/* Warlock: the Eldritch Invocations page (filters, then a table per level whose rows open to the
+   full rules), the Pact Boons page (the Cloak's gear list, "Invocations for this pact") and the
+   Doll Maker's Fate-Tied Dolls by Level. */
 .sl-markdown-content .ab-inv-tools {
 	margin-block: 1.25rem 0.5rem;
 	padding: 0.85rem 1rem 1rem;
@@ -3733,13 +3733,22 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 .sl-markdown-content .ab-inv-tools > * {
 	margin: 0;
 }
-.sl-markdown-content .ab-inv-tools__label {
+.sl-markdown-content .ab-inv-tools__pacts {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 0.75rem;
 	margin-top: 0.85rem;
+}
+.sl-markdown-content .ab-inv-tools__pacts > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-inv-tools__label {
 	font-weight: 700;
 	color: var(--ab-ink);
 }
-.sl-markdown-content .ab-inv-tools .ab-chips {
-	margin-top: 0.5rem;
+.sl-markdown-content .ab-inv-tools__pacts .ab-count {
+	margin-inline-start: auto;
 }
 .sl-markdown-content .ab-inv-tools__empty {
 	margin-top: 0.85rem;
@@ -3753,11 +3762,106 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 	display: inline-block;
 	margin: 0;
 }
-.sl-markdown-content .ab-inv {
-	margin-top: 2rem;
+/* The table: a header row, then one <details> per invocation whose <summary> is the row. */
+.sl-markdown-content .ab-inv-table {
+	margin-top: 1rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 10px;
+	overflow: hidden;
+	font-size: 0.9375rem;
+	line-height: 1.45;
 }
-.sl-markdown-content .ab-inv > h3 {
+.sl-markdown-content .ab-inv-table > *,
+.sl-markdown-content .ab-inv-row > * {
 	margin: 0;
+}
+.sl-markdown-content .ab-inv-row {
+	display: grid;
+	grid-template-columns: minmax(10rem, 1.15fr) minmax(8rem, 1fr) minmax(0, 2.3fr);
+	gap: 0 1rem;
+	padding: 0.6rem 0.75rem;
+}
+.sl-markdown-content .ab-inv-row--head {
+	background: var(--ab-panel);
+	color: var(--ab-acc);
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+/* Starlight styles every <details> as an indented block with its own arrow; these rows aren't. */
+.sl-markdown-content details.ab-inv {
+	padding: 0;
+	border: 0;
+	border-top: 1px solid var(--ab-line);
+}
+.sl-markdown-content details.ab-inv > summary.ab-inv-row {
+	display: grid;
+	margin: 0;
+	padding: 0.6rem 0.75rem;
+	color: var(--ab-ink);
+	font-weight: 400;
+}
+.sl-markdown-content details.ab-inv > summary::before {
+	content: none;
+	display: none;
+}
+.sl-markdown-content details.ab-inv:nth-of-type(even) {
+	background: var(--ab-row);
+}
+/* A row opened from a link stays shown whatever the filters say. */
+.sl-markdown-content details.ab-inv[data-pinned] {
+	display: block !important;
+}
+.sl-markdown-content details.ab-inv > summary {
+	cursor: pointer;
+	list-style: none;
+}
+.sl-markdown-content details.ab-inv > summary::-webkit-details-marker {
+	display: none;
+}
+.sl-markdown-content details.ab-inv > summary:hover,
+.sl-markdown-content details.ab-inv[open] > summary {
+	background: color-mix(in srgb, var(--ab-acc) 7%, transparent);
+}
+.sl-markdown-content details.ab-inv > summary:focus-visible {
+	outline: 2px solid var(--ab-acc);
+	outline-offset: -2px;
+}
+.sl-markdown-content .ab-inv__name {
+	position: relative;
+	padding-inline-start: 1.1rem;
+	font-weight: 600;
+	color: var(--ab-ink);
+}
+/* The arrow before each name: points right when closed, down when open. */
+.sl-markdown-content .ab-inv__name::before {
+	content: '';
+	position: absolute;
+	inset-inline-start: 0.1rem;
+	top: 0.45em;
+	width: 0.4em;
+	height: 0.4em;
+	border-right: 2px solid var(--ab-muted);
+	border-bottom: 2px solid var(--ab-muted);
+	transform: rotate(-45deg);
+	transition: transform 0.15s;
+}
+.sl-markdown-content details.ab-inv[open] .ab-inv__name::before {
+	transform: rotate(45deg);
+	border-color: var(--ab-acc);
+}
+.sl-markdown-content details.ab-inv > summary:hover .ab-inv__name {
+	color: var(--ab-link);
+}
+.sl-markdown-content .ab-inv__pre {
+	color: var(--ab-muted);
+}
+.sl-markdown-content .ab-inv__body {
+	padding: 0.25rem 1.25rem 1.1rem 1.85rem;
+	font-size: 1rem;
+	line-height: 1.6;
+}
+.sl-markdown-content .ab-inv__body > :first-child {
+	margin-top: 0.75rem;
 }
 .sl-markdown-content .ab-cloak-gear ul {
 	columns: 2 14rem;
@@ -3782,18 +3886,18 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 	color: var(--ab-muted);
 	font-size: 0.8125rem;
 }
-.sl-markdown-content :is(.ab-dolls, .ab-dmg-types) {
+.sl-markdown-content .ab-dolls {
 	display: table;
 	width: 100%;
 	font-size: 0.9rem;
 }
-.sl-markdown-content :is(.ab-dolls, .ab-dmg-types) td {
+.sl-markdown-content .ab-dolls td {
 	vertical-align: top;
 }
-.sl-markdown-content :is(.ab-dolls, .ab-dmg-types) td:first-child {
+.sl-markdown-content .ab-dolls td:first-child {
 	font-weight: 700;
 }
-.sl-markdown-content :is(.ab-dolls, .ab-dmg-types) td small {
+.sl-markdown-content .ab-dolls td small {
 	display: block;
 	margin-top: 0.1rem;
 	font-weight: 400;
@@ -3807,7 +3911,7 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 	text-align: center;
 }
 @media (max-width: 40rem) {
-	.sl-markdown-content :is(.ab-dolls, .ab-dmg-types) td + td {
+	.sl-markdown-content .ab-dolls td + td {
 		margin-top: 0.2rem;
 		text-align: start;
 	}
@@ -3825,5 +3929,31 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 	}
 	.sl-markdown-content :is(.ab-pupil, .ab-dolls) td + td {
 		min-height: 2.4rem;
+	}
+	/* Invocation rows stack: name, then prerequisite, then what it does. */
+	.sl-markdown-content .ab-inv-row.ab-inv-row--head {
+		display: none;
+	}
+	.sl-markdown-content .ab-inv-row,
+	.sl-markdown-content details.ab-inv > summary.ab-inv-row {
+		display: block;
+	}
+	.sl-markdown-content .ab-inv-row > * {
+		display: block;
+	}
+	.sl-markdown-content .ab-inv__pre {
+		margin-top: 0.15rem;
+		padding-inline-start: 1.1rem;
+		font-size: 0.875rem;
+	}
+	.sl-markdown-content .ab-inv__pre--none {
+		display: none;
+	}
+	.sl-markdown-content .ab-inv__sum {
+		margin-top: 0.2rem;
+		padding-inline-start: 1.1rem;
+	}
+	.sl-markdown-content .ab-inv__body {
+		padding-inline: 1rem;
 	}
 }

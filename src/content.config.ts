@@ -626,6 +626,10 @@ export const collections = {
 			name: text,
 			/** The brew's prerequisite line, without "Prerequisite:". */
 			prerequisite: text.optional(),
+			/** One line for the table (Claude's words). */
+			summary: text,
+			/** For the "Works with" filter: keys of WORKS_WITH in src/lib/dnd/invocations.ts. */
+			affects: z.array(text).optional(),
 			/** The rules, in Markdown. */
 			text: text,
 		}),

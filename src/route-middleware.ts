@@ -180,10 +180,8 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 			}
 		}
 		if (toc && rel === 'dnd/classes/warlock/invocations') {
-			// The level headings come from <InvocationList />, before the page's own Damage Types at a Glance.
-			const at = toc.items.findIndex((i) => i.slug === 'damage-types-at-a-glance');
-			const items = (await getInvocations()).levels.map((l) => ({ depth: 2, slug: l.slug, text: l.heading, children: [] }));
-			toc.items.splice(at === -1 ? toc.items.length : at, 0, ...items);
+			// The level headings come from <InvocationList />.
+			for (const l of (await getInvocations()).levels) toc.items.push({ depth: 2, slug: l.slug, text: l.heading, children: [] });
 		}
 		if (toc && rel === 'dnd/weapons/properties') {
 			const parent = toc.items.find((i) => i.slug === 'all-properties') ?? toc.items.at(-1)!;

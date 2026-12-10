@@ -9,6 +9,10 @@
 #                  filters, and an invocation named in it ("Hero's Steed invocation") is linked.
 #                  Pacts joined by "or" or a comma mean any one of them.
 #                  [label](/dnd/...) links and *italics* work.
+#   summary:       one line for the table (Claude's words); *italics* work.
+#   affects:       optional, for the "Works with" filter: any of cantrips, free-spells, mystic-arcanum,
+#                  skills, or a damage type (acid, cold, fire, force, lightning, necrotic, poison,
+#                  psychic, radiant, thunder). See WORKS_WITH in src/lib/dnd/invocations.ts.
 #   text:          the rules, as in the brew (Markdown: paragraphs, "- " lists, *italics*, **bold**,
 #                  [links](/dnd/...), and HTML such as <div class="ab-traits"> and stat blocks).
 #
@@ -17,23 +21,31 @@
 
 - name: "Blessing of Eku"
   prerequisite: "Pact of the Talisman feature"
+  summary: "Once per short rest, the talisman's wearer can heal twice your warlock level as a bonus action."
   text: |
     The wearer of the Talisman can use a bonus action to regain a number of hit points equal to twice your Warlock level. Once this bonus action is used, it can't be used again until you finish a short or long rest.
 
 - name: "Deathly Chills"
+  summary: "Your cold damage ignores resistance, unless the creature also resists necrotic damage."
+  affects: [cold]
   text: |
     When you deal cold damage to a creature using a warlock spell or feature, you ignore resistance to cold damage unless the creature also has resistance or immunity to necrotic damage, and you treat vulnerability to necrotic damage as vulnerability to both damage types.
 
 - name: "Dollmaker's Curse"
   prerequisite: "Pact of the Doll feature"
+  summary: "When a creature under your *hex* dies, your doll gains temporary hit points equal to your warlock level."
   text: |
     When a creature under your *hex* dies, your doll absorbs a fragment of its essence, gaining temporary hit points equal to your warlock level.
 
 - name: "Eldritch Digestion"
+  summary: "Your acid damage ignores resistance, unless the creature also resists force damage."
+  affects: [acid]
   text: |
     When you deal acid damage to a creature using a warlock spell or feature, you ignore resistance to acid damage unless the creature also has resistance or immunity to force damage, and you treat vulnerability to force damage as vulnerability to both damage types.
 
 - name: "Elemental Attunement"
+  summary: "Attune to air, earth, fire or water after each long rest for a free cantrip and a small perk."
+  affects: [cantrips]
   text: |
     When you finish a long rest, you choose one of four elements below to attune to. While attuned to an element, you know an associated cantrip (each is from *Xanathar's Guide to Everything*) as a warlock spell and it doesn't count against the number of cantrips you can know as a warlock. You gain the following benefits while attuned to each element:
 
@@ -51,30 +63,40 @@
 
 - name: "Elemental Shield"
   prerequisite: "Pact of the Shield feature or Pact of the Cloak feature"
+  summary: "You know *absorb elements*, and you can cast it once per long rest without a slot."
+  affects: [free-spells]
   text: |
     You know the *absorb elements* spell. For you, it is a warlock spell, and it doesn't count against the number of spells you know. You can cast it once without using a spell slot. Once you do so, you must finish a long rest before you can cast it again this way.
 
 - name: "Favored Servant"
+  summary: "Your damaging cantrips and 1st-level spells can deal a damage type tied to your patron."
+  affects: [cantrips]
   text: |
     Choose one type of damage associated with your patron other than bludgeoning, piercing, or slashing. When you cast a warlock cantrip or a 1st level warlock spell (even one cast at a higher level) which deals damage, you can change the damage type to that type of damage.
 
 - name: "Fulminating Blast"
   prerequisite: "*eldritch blast* cantrip"
+  summary: "Once per turn, as a bonus action after an *eldritch blast* hit, creatures next to the target take force damage."
+  affects: [cantrips, force]
   text: |
     When you damage a creature with *eldritch blast*, you can use your bonus action to cause other creatures within 5 feet of the target to take force damage equal to your Charisma modifier. This can only occur once per turn.
 
 - name: "Go On, Git"
   prerequisite: "Pact of the Steed feature"
+  summary: "When your steed would drop to 0 hit points, it drops to 1 and vanishes instead, and you land safely."
   text: |
     If your steed would drop to 0 HP, you can instead use your reaction to have it drop to 1 instead, and immediately dismiss it. If you were mounted on the steed when Dismissing this way, you can land on your feet, ignoring the first 30 feet of fall damage. You will be unable to summon your steed for a minute after dismissing this way, but when that minute is complete, your steed regains HP equal to your Warlock level when you next summon it with a Bonus Action.
 
 - name: "Harbinger"
   prerequisite: "Pact of the Tome feature"
+  summary: "Once per short rest, cast *augury* by writing in your Tome, with no slot or materials."
+  affects: [free-spells]
   text: |
     You can cast *augury* without expending a spell slot or material components, by writing the question in your Tome: the answer appears in the Tome. Once you cast the spell in this way, you can't do so again until you finish a short or long rest.
 
 - name: "Hasty Escape"
   prerequisite: "Pact of the Steed feature"
+  summary: "Once per short rest, if you start your turn grappled, restrained, stunned or paralyzed, summon your steed and ride off."
   text: |
     While not mounted, if you start your turn under any of the following conditions: Stunned, Paralyzed, Restrained, Grappled; you can summon your steed in a space within 5 feet and immediately mount them. You can then move up to your Mount's speed.
 
@@ -83,25 +105,32 @@
     You must have an active mount from *find steed* or *find greater steed*. You can do this once, regain the ability to do so after you complete a short rest.
 
 - name: "Heavenly Bolts"
+  summary: "Your lightning damage ignores resistance, unless the creature also resists radiant damage."
+  affects: [lightning]
   text: |
     When you deal lightning damage to a creature using a warlock spell or feature, you ignore resistance to lightning damage unless the creature also has resistance or immunity to radiant damage, and you treat vulnerability to radiant damage as vulnerability to both damage types.
 
 - name: "Heavy Weapon"
   prerequisite: "Pact of the Blade feature, Pact of the Trigger feature or Pact of the Shield feature"
+  summary: "Your pact weapon can be a two-handed weapon, and it scores a critical hit on a 19 or 20."
   text: |
     When you summon your Pact weapon, you can summon a weapon which can only be wielded with two hands. It scores a critical hit on a 19 or 20.
 
 - name: "Heroic Guardian"
   prerequisite: "*heroism* spell"
+  summary: "Your *heroism* reaches 30 feet, gives temporary hit points at once, and can be cast as a reaction."
   text: |
     When you cast *heroism*, it has a range of 30 feet, and the target immediately gains temporary hit points equal to your spellcasting modifier. You also can cast it as a reaction when you or a creature you can see within 30 feet of you would take damage or become frightened.
 
 - name: "Hexbound Effigy"
   prerequisite: "Pact of the Doll feature"
+  summary: "Your *hex* can curse a second creature, if it's within 30 feet of your doll."
   text: |
     Your connection to the doll deepens, allowing it to channel your curses. When you cast *hex*, you can target two creatures instead of one, provided the second target is within 30 feet of your doll.
 
 - name: "Hush of Winter"
+  summary: "Once per long rest, cold damage can leave a creature deafened and unable to speak (Wisdom save)."
+  affects: [cold]
   text: |
     When you deal cold damage to a creature using a warlock spell or feature, you can force the target to make a Wisdom saving throw. On a failed save, the target is deafened and can't speak until the end of your next turn.
 
@@ -109,6 +138,7 @@
 
 - name: "Improved Pact Armor"
   prerequisite: "Pact of the Shield feature or Pact of the Cloak feature"
+  summary: "Your pact shield or cloak armor is a spellcasting focus and gets +1 AC."
   text: |
     You can use any shield or armor you summon with your Pact of the Shield or Pact of the Cloak feature as a spellcasting focus for your warlock spells.
 
@@ -116,16 +146,19 @@
 
 - name: "Mantle of the Everlasting"
   prerequisite: "Pact of the Cloak feature"
+  summary: "You gain proficiency with medium and heavy armor."
   text: |
     You gain proficiency with medium and heavy armor.
 
 - name: "Mirror Blade"
   prerequisite: "Pact of the Blade feature"
+  summary: "Conjure a shadowy copy of your one-handed pact weapon and fight with both."
   text: |
     When you conjure a one-handed weapon as your pact weapon and have nothing in your other hand, you can conjure a shadowy copy of the weapon in your other hand. You can perform two-weapon fighting with these weapons, even if the weapons aren't light, and you can perform the somatic components of spells while both your hands are wielding your pact weapons. While the second weapon counts as magical, it does not inherit any magical properties from the weapon it was copied from.
 
 - name: "Monstrous Summons"
   prerequisite: "Pact of the Chain feature"
+  summary: "Your familiar can take a monster's form (CR up to a quarter of your warlock level) and attack on its own turn."
   text: |
     When you cast *find familiar*, your familiar can take on new forms to assist you in combat. Casting the spell takes 1 hour and 100 GP worth of materials per CR of the monster (1 or more). You can choose from the list of suggested monsters below, or pick one using the guidelines presented here. Your familiar can have a CR no greater than 1/4 of your warlock level rounded down, it can never be larger than "large", and it cannot cast spells. Additionally, until you can use CR 2 familiars, your familiar cannot be larger than "medium" and cannot have a flying speed unless it is "small" or smaller. If you choose a beast (not listed) as your familiar's form, its type becomes celestial, fey, or fiend (your choice). **Always consult staff before choosing a new familiar form.**
 
@@ -150,18 +183,24 @@
     **CR 5:** barbed devil, catoblepas, flesh golem, kruthik hive lord, otyugh, shambling mound, tanarukk, wood woad, xorn
 
 - name: "Noxious Fumes"
+  summary: "Once per long rest, acid damage can poison a creature until the end of its next turn (Constitution save)."
+  affects: [acid]
   text: |
     When you deal acid damage to a creature using a warlock spell or feature, you can force the target to make a Constitution saving throw. On a failed save, the target is poisoned until the end of its next turn.
 
     Once you use this invocation, you must finish a long rest before you can use it again.
 
 - name: "Prismatic Blaze"
+  summary: "Once per long rest, fire damage can leave a creature charmed, incapacitated and unable to move (Wisdom save)."
+  affects: [fire]
   text: |
     When you deal fire damage to a creature that isn't blinded using a warlock spell or feature, you can force the target to make a Wisdom saving throw. On a failed save, the target becomes charmed until the end of its next turn. While charmed in this way, the target is incapacitated and has a speed of 0. The effect ends if the target takes any additional damage or if someone else uses an action to shake it out of its stupor.
 
     Once you use this invocation, you must finish a long rest before you can use it again.
 
 - name: "Rotting Grasp"
+  summary: "Once per long rest, cast *inflict wounds* without a slot, and keep trying on later turns until it hits."
+  affects: [free-spells]
   text: |
     You can cast *inflict wounds* once without expending a spell slot. You can't do so again until you finish a long rest.
 
@@ -169,14 +208,20 @@
 
 - name: "Sanguine Seeker"
   prerequisite: "*eldritch blast* cantrip"
+  summary: "When *eldritch blast* drops a creature, the beam carries on to a new target with the leftover damage."
+  affects: [cantrips, force, necrotic]
   text: |
     When you reduce a creature to 0 hit points with *eldritch blast*, you can cause the beam to continue through the creature, taking on a crimson hue. Select a new target within range and make a ranged spell attack against it. That creature takes force damage equal to any excess damage left over from the previous attack, plus an additional 1d4 necrotic damage.
 
 - name: "Scorching Radiance"
+  summary: "Your radiant damage ignores resistance, unless the creature also resists fire damage."
+  affects: [radiant]
   text: |
     When you deal radiant damage to a creature using a warlock spell or feature, you ignore resistance to radiant damage unless the creature also has resistance or immunity to fire damage, and you treat vulnerability to fire damage as vulnerability to both damage types.
 
 - name: "Sight of Distant Truths"
+  summary: "Proficiency in Perception and Insight, or a bonus die on the ones you already have."
+  affects: [skills]
   text: |
     You gain proficiency in the Perception and Insight skills. If you already have proficiency in one of these skills when taking this invocation, then you can add a d4 bonus die to the skill's rolls instead.
 
@@ -185,6 +230,8 @@
 - name: "Signature Move"
   prerequisite: "Pact of the Blade feature or Pact of the Trigger feature"
   # The brew: "Pact of the Blade invocation or Pact of the Trigger invocation"; "feature" at the user's request (2026-12-10).
+  summary: "Once per short rest, an area or lunging attack with your pact weapon (Dexterity save); a slot adds damage."
+  affects: [mystic-arcanum]
   text: |
     As an action while wielding your pact weapon, you can perform a special attack. When you first gain this invocation, choose what form this attack takes. You can choose this invocation multiple times. If you do, using one special attack does not expend the use of any others.
 
@@ -209,33 +256,54 @@
     Once you use this invocation, you must finish a short or long rest before you can use it again.
 
 - name: "Steely Negotiator"
+  # The brew: "If you already have proficiency you instead add 1d6 bonus to the check". The bonus is
+  # Sight of Distant Truths' at the user's request (2026-12-10).
+  summary: "Proficiency in Insight and Persuasion, or a bonus die on the ones you already have."
+  affects: [skills]
   text: |
-    You gain proficiency in the Insight and Persuasion skills. If you already have proficiency you instead add 1d6 bonus to the check.
+    You gain proficiency in the Insight and Persuasion skills. If you already have proficiency in one of these skills when taking this invocation, then you can add a d4 bonus die to the skill's rolls instead.
+
+    The bonus die increases to a d6 at 9th level.
 
 - name: "Superb Athleticism"
+  # The brew: "If you already have proficiency you instead add 1d6 bonus to the check". The bonus is
+  # Sight of Distant Truths' at the user's request (2026-12-10).
+  summary: "Proficiency in Acrobatics and Athletics, or a bonus die on the ones you already have."
+  affects: [skills]
   text: |
-    You gain proficiency in the Acrobatics and Athletics skills. If you already have proficiency you instead add 1d6 bonus to the check.
+    You gain proficiency in the Acrobatics and Athletics skills. If you already have proficiency in one of these skills when taking this invocation, then you can add a d4 bonus die to the skill's rolls instead.
+
+    The bonus die increases to a d6 at 9th level.
 
 - name: "Umbra Flame"
+  summary: "Your fire damage ignores resistance, unless the creature also resists necrotic damage."
+  affects: [fire]
   text: |
     When you deal fire damage to a creature using a warlock spell or feature, you ignore resistance to fire damage unless the creature also has resistance or immunity to necrotic damage, and you treat vulnerability to necrotic damage as vulnerability to both damage types.
 
 - name: "Uncanny Mimicry"
   prerequisite: "Pact of the Doll feature"
+  summary: "Your doll can copy the voice of any creature it has heard in the last 24 hours."
   text: |
     Your doll can momentarily take on the voice and mannerisms of others. As an action, you can have it perfectly replicate the voice and speech patterns of any creature it has heard in the past 24 hours. This effect lasts for up to 1 hour or until you dismiss it as a bonus action. A creature that hears the voice can tell they are imitations with a successful Wisdom (Insight) check against your warlock spell save DC.
 
 - name: "Voice from Beyond"
+  summary: "Your thunder damage ignores resistance, unless the creature also resists psychic damage."
+  affects: [thunder]
   text: |
     When you deal thunder damage to a creature using a warlock spell or feature, you ignore resistance to thunder damage unless the creature also has resistance or immunity to psychic damage, and you treat vulnerability to psychic damage as vulnerability to both damage types.
 
 - name: "Welcoming Light"
+  summary: "Once per long rest, radiant damage can charm a creature into seeing you as a friend (Wisdom save)."
+  affects: [radiant]
   text: |
     When you deal radiant damage to a creature using a warlock spell or feature, you can force the target to make a Wisdom saving throw. On a failed save, the target becomes charmed by you until the end of your next turn. While charmed in this way, the target regards you as a friendly acquaintance.
 
     Once you use this invocation, you must finish a long rest before you can use it again.
 
 - name: "Whisper the Dread Wind"
+  summary: "Once per long rest, thunder damage can frighten a creature of you (Wisdom save)."
+  affects: [thunder]
   text: |
     When you deal thunder damage to a creature using a warlock spell or feature, you can force the target to make a Wisdom saving throw. On a failed save, the target is frightened of you until the end of its next turn.
 
@@ -243,10 +311,13 @@
 
 - name: "Whispers Through Porcelain"
   prerequisite: "Pact of the Doll feature"
+  summary: "Speak telepathically with anyone touching your doll within 100 feet, and make it repeat short phrases."
   text: |
     Your doll carries messages like a vessel of your will. As long as the doll is within 100 feet of you, you can communicate telepathically with any creature touching it, as if using the *message* cantrip. Additionally, you can use an action to have the doll softly repeat a short phrase (up to six words) in your voice or another voice it has heard before.
 
 - name: "Withering Lightning"
+  summary: "Once per long rest, lightning damage can also lower a creature's hit point maximum for 1 minute (Constitution save)."
+  affects: [lightning]
   text: |
     When you deal lightning damage to a creature using a warlock spell or feature, you can force the target to make a Constitution saving throw. On a failed save, the target's hit point maximum is reduced for 1 minute by an amount equal to the lightning damage it took. Any effect that removes a disease allows the target's hit point maximum to return to normal before that time passes.
 
@@ -254,6 +325,7 @@
 
 - name: "Covenant of the Boon"
   prerequisite: "3rd level"
+  summary: "Gain another pact boon. This is permanent: you can never swap it or the boon out."
   text: |
     You invest a portion of your deepest magic in your patron to receive a new catalyst of their power. You gain an additional Pact Boon from the list of Warlock Pact Boons. If a class feature or invocation has prerequisites that involve a selected Pact Boon, then you now meet those requirements. You cannot gain a Pact Boon that you already have.
 
@@ -263,6 +335,7 @@
 
 - name: "Eldritch Warrior I"
   prerequisite: "3rd level, Pact of the Blade feature"
+  summary: "Learn two 1st-degree Exploits from the Alternate classes, with two d4 Exploit Dice."
   text: |
     Your Patron has magically infused your body with technical knowledge and martial skill. You gain the following features:
 
@@ -286,11 +359,14 @@
 
 - name: "Ambassador of the Depths"
   prerequisite: "5th level"
+  summary: "Cast *dive* at will, with no slot or components; its target also gets 120-foot darkvision."
+  affects: [free-spells]
   text: |
     You can cast the [*dive*](/dnd/spells/2nd-level/dive/) spell at will without expending a spell slot or requiring components. While the spell affects a target, that target also has darkvision that extends out to a range of 120 feet.
 
 - name: "Chainbound Fortitude"
   prerequisite: "5th level, Pact of the Chain feature or Pact of the Doll feature"
+  summary: "After each long rest, pick a saving throw: you have advantage on it while within 5 feet of your familiar."
   text: |
     At the end of each long rest, you can perform a minute-long ritual with your Pact Familiar to gain protection through your pact. At the end of this ritual, choose one statistic. You gain advantage on associated saving throws while within 5 feet of your familiar.
 
@@ -298,11 +374,14 @@
 
 - name: "Desert Roamer"
   prerequisite: "5th level"
+  summary: "You're adapted to hot and cold climates, and you don't need to drink water."
   text: |
     You are adapted to both hot climates and cold climates, as described in the *Dungeon Master's Guide*, and you don't need to drink water to survive.
 
 - name: "Devilish Steed"
   prerequisite: "5th level, Pact of the Steed feature"
+  summary: "A fiend steed resists fire and cold and can leave a burning or freezing trail."
+  affects: [fire, cold]
   text: |
     When you cast *find steed* or *find greater steed* as a Ritual, and choose the creature type "Fiend", your steed gets the following features:
 
@@ -311,11 +390,14 @@
 
 - name: "Eldritch Reserve"
   prerequisite: "5th level, Pact of the Tome feature"
+  summary: "You get one extra Pact Magic slot, always 1st level."
   text: |
     You gain one additional Pact Magic spell slot. This spell slot is always of 1st level, but otherwise functions the same as your other Pact Magic slots.
 
 - name: "Elemental Eye"
   prerequisite: "5th level, Pact of the Talisman feature or Pact of the Shroud feature"
+  summary: "The talisman's wearer can react to elemental damage by resisting that type for 1 hour."
+  affects: [acid, cold, fire, lightning, poison, thunder]
   text: |
     The boon of your patron hungers for elemental essence. As a reaction to receiving cold, fire, lightning, thunder, poison, or acid damage, the wearer of your Pact boon can gain resistance to the triggering damage type. This resistance lasts for 1 hour, or until the wearer uses this reaction again.
 
@@ -323,16 +405,20 @@
 
 - name: "Flame Walker"
   prerequisite: "5th level"
+  summary: "Nonmagical fire can't hurt you or your gear, and smoke, ash and *stinking cloud* don't affect you."
+  affects: [fire]
   text: |
     You and any equipment you are wearing or carrying are immune to the damage dealt by nonmagical fire, and you can breathe ashes, smoke, and the *stinking cloud* spell without any negative effects. This can't prevent damage dealt by traps or creatures, such as the breath weapon of a red dragon or the blast of a fire cannon.
 
 - name: "Ghost-Iron Chain"
   prerequisite: "5th level, Pact of the Chain feature, Pact of the Doll feature or Pact of the Steed feature"
+  summary: "Your familiar can turn incorporeal and pass through creatures and objects."
   text: |
     Your familiar becomes ghostly in appearance, and gains the ability to become incorporeal. Your familiar can move through other creatures and objects as if they were difficult terrain, but if it ends its turn inside an object it is immediately dismissed to its pocket dimension.
 
 - name: "Haunted Steed"
   prerequisite: "5th level, Pact of the Steed feature"
+  summary: "An undead steed resists turning, can be healed normally, and may cling on at 1 hit point."
   text: |
     When you cast *find steed* or *find greater steed* as a Ritual, and choose the creature type "Undead", your steed gets the following features:
 
@@ -342,11 +428,14 @@
 
 - name: "Hero's Steed"
   prerequisite: "5th level, Pact of the Steed feature"
+  summary: "Once per long rest, cast *find steed* without a slot; the steed gets extra hit points and +2 to its ability scores."
+  affects: [free-spells]
   text: |
     You can cast *find steed* once. Casting it does not expend a spell slot. The summoned creature has additional hit points equal to your warlock level and a +2 bonus to all its ability scores. Once you use this invocation, you must finish a long rest before you can do so again.
 
 - name: "Illusive Steed"
   prerequisite: "5th level, Pact of the Steed feature"
+  summary: "A fey steed helps you resist being charmed and can leave an illusory copy to take a hit."
   text: |
     When you cast *find steed* or *find greater steed* as a Ritual, and choose the creature type "Fey", your steed gets the following features:
 
@@ -355,16 +444,21 @@
 
 - name: "March of the Restless"
   prerequisite: "5th level"
+  summary: "Cast *animate dead* with a warlock spell slot, twice per long rest."
   text: |
     You can cast *animate dead* using a warlock spell slot. You can do so twice, and regain both uses when you complete a long rest.
 
 - name: "Mount of the Rein Master"
   prerequisite: "5th level, Pact of the Chain feature"
+  summary: "Once per long rest, turn your familiar into a *find steed* mount for 8 hours, no slot needed."
+  affects: [free-spells]
   text: |
     You can cast *find steed* once without expending a spell slot. Instead of summoning a spirit, you must target the familiar you gained from casting *find familiar*, transforming it into a steed described in the *find steed* spell. The creature has the features of both *find familiar* and *find steed* for 8 hours, before reverting back to being just your familiar. After casting *find steed* in this way, you can't do so again until you finish a long rest.
 
 - name: "Pony Show Tricks"
   prerequisite: "5th level, Pact of the Steed feature"
+  summary: "Your steed can cast your cantrips at will, though damaging ones deal no damage."
+  affects: [cantrips]
   text: |
     When you cast *find steed* or *find greater steed* as a Ritual, your steed gains access to your cantrips. It can cast them At-Will, and they're added to the action list it can take as a controlled mount.
 
@@ -372,6 +466,8 @@
 
 - name: "Radiant Steed"
   prerequisite: "5th level, Pact of the Steed feature"
+  summary: "A celestial steed resists radiant damage, heals for the most it can, and sheds light that pierces magical darkness."
+  affects: [radiant]
   text: |
     When you cast *find steed* or *find greater steed* as a Ritual, and choose the creature type "Celestial", your steed gets the following features:
 
@@ -382,11 +478,13 @@
 - name: "Reach of the Infinite"
   prerequisite: "5th level, Pact of the Chain feature or Pact of the Doll feature"
   # The brew joins these pacts with a comma; "or" at the user's request (2026-12-10).
+  summary: "Cast your spells from your familiar while you can see it, up to 60 feet away."
   text: |
     As long as your familiar is within your sight, you can cast spells originating from it to a range of 60 feet. Your familiar must use its reaction to deliver the spell when you cast it. If the spell requires an attack roll, you use your attack modifier for the roll.
 
 - name: "Shield Bash"
   prerequisite: "5th level, Pact of the Shield feature"
+  summary: "Your pact shield is a 1d4 weapon that uses Charisma, and you can shove with Charisma (Athletics)."
   text: |
     Your pact shield is a simple one-handed melee weapon that deals 1d4 bludgeoning damage on a hit. You can use your Charisma modifier instead of Strength for the attack and damage rolls. While wielding it, you can make a Charisma (Athletics) check to shove.
 
@@ -394,6 +492,7 @@
 
 - name: "Stolen Prayer"
   prerequisite: "5th level, Pact of the Tome feature"
+  summary: "Your Tome holds one cleric Channel Divinity option, usable once per short rest."
   text: |
     A new page appears in your Pact Tome detailing a single Channel Divinity option of your choice from those available to any Cleric Divine Domain at 2nd level. You use your Warlock level and spell save DC for the Cleric level or spell save DC.
 
@@ -401,16 +500,21 @@
 
 - name: "Weightlessness"
   prerequisite: "5th level"
+  summary: "Cast *feather fall* on yourself at will, with no slot or components."
+  affects: [free-spells]
   text: |
     You can cast *feather fall* targeting only yourself at will without expending a spell slot or requiring components.
 
 - name: "Wellspring of Magic"
   prerequisite: "5th level, Pact of the Talisman feature or Pact of the Chalice feature"
+  summary: "Once per long rest, the talisman's wearer or the chalice's drinker gets back spell slots up to one of your slot levels."
   text: |
     Your gift can briefly become a river of pure magic. As an action, the wearer of your Pact Talisman or someone who drinks from your Pact of the Chalice can recover one or multiple expended spell slots. The regained spell slots must have a combined total equal to or less than the level of one of your Pact Magic spell slots. Once this invocation is used, it cannot be used again until you finish a long rest.
 
 - name: "Explosive Vengeance"
   prerequisite: "7th level, Pact of the Chain feature, Pact of the Doll feature or Pact of the Steed feature, *fireball* known as a warlock spell"
+  summary: "When your familiar drops to 0 hit points, cast *fireball* from it as a reaction, at the cost of exhaustion."
+  affects: [fire]
   text: |
     When another creature deals damage to your familiar and reduces it to 0 hit points, you can choose to use your reaction to cast *fireball* using a warlock spell slot centered at the location of your familiar, even if it is outside your normal range or line of sight for the spell. The spell originates from your familiar. After you do this, you gain one level of [exhaustion](/dnd/exhaust-and-stress/#exhaust) and you can't cast any spells of 1st-level or higher on your next turn.
 
@@ -418,37 +522,48 @@
 
 - name: "Far-Sight Sentinel"
   prerequisite: "7th level"
+  summary: "Once per long rest, cast *arcane eye* without a slot."
+  affects: [free-spells]
   text: |
     You can cast *arcane eye* without expending a spell slot. Once you do so, you can't cast it in this way again until you finish a long rest.
 
 - name: "Glass Eyes, Empty Heart"
   prerequisite: "7th level, Pact of the Doll feature"
+  summary: "Move your mind into your doll and control it for up to 10 minutes."
   text: |
     Your doll becomes an extension of your very soul. As an action, you can transfer your consciousness into the doll, controlling it as if it were your own body for up to 10 minutes. While doing so, your true body is incapacitated. If the doll is destroyed while you are possessing it, you are forcibly returned to your body and take 4d6 psychic damage.
 
 - name: "Loyal Steed"
-  prerequisite: "7th level, Pact of the Steed feature"
+  prerequisite: "7th level, Pact of the Steed feature, Hero's Steed invocation"
+  # Hero's Steed added to the brew's prerequisite at the user's request (2026-12-10): it only works with it.
+  summary: "Your Hero's Steed is immune to being charmed and frightened and has advantage on Wisdom saves."
   text: |
     When you activate your Hero's Steed invocation, the summoned creature is immune to the charmed and frightened conditions and has advantage on Wisdom saving throws.
 
 - name: "Loyal Transposition"
   prerequisite: "7th level, Pact of the Chain feature or Pact of the Doll feature"
   # The brew joins these pacts with a comma; "or" at the user's request (2026-12-10).
+  summary: "Swap places with your familiar within 100 feet, as an action or when you take damage."
   text: |
     As long as your familiar is within 100 feet of you, you can switch places with it as an action on your turn or as a reaction when you take damage. You can use this feature a number of times equal to your Charisma modifier (minimum of 1). You regain all expended uses when you finish a long rest.
 
 - name: "Metamorphosis"
   prerequisite: "7th level, Pact of the Chain feature"
+  summary: "Cast *enlarge/reduce* on your familiar without a slot."
+  affects: [free-spells]
   text: |
     You can cast *enlarge/reduce* without expending a spell slot, but you can only target your Pact Familiar when doing so.
 
 - name: "Pact of Blood"
   prerequisite: "7th level"
+  summary: "Cast *blood seal* at will as a 2nd-level spell, paying only its hemomancy cost."
+  affects: [free-spells]
   text: |
     You can cast [*blood seal*](/dnd/spells/2nd-level/blood-seal/) at will as a 2nd-level spell, without expending a spell slot or material components. You still need to pay the hemomancy cost as normal.
 
 - name: "Shield Toss"
   prerequisite: "7th level, Pact of the Shield feature"
+  summary: "Throw your pact shield at two targets within 30 feet; a 19 or 20 can knock them prone."
   text: |
     As an action, you can hurl your pact shield like a boomerang. Make a ranged spell attack against up to two targets you can see within 30 feet of you. If it hits, it deals three times its damage + your Charisma modifier bludgeoning damage. If you roll a 19 or 20 on the d20, and the target is size Large or smaller, it must succeed on a Strength saving throw against your spell DC or be knocked prone.
 
@@ -456,6 +571,7 @@
 
 - name: "Sturdy Ride"
   prerequisite: "7th level, Pact of the Steed feature"
+  summary: "Your ritual steed gets better AC, saves and hit points, and heals when you do."
   text: |
     When you cast *find steed* or *find greater steed* as a Ritual, your summon gains the following features.
 
@@ -466,22 +582,27 @@
     Whenever you receive healing, your Steed heals for half as much.
 
 - name: "Swift Steed"
-  prerequisite: "7th level, Pact of the Steed feature"
+  prerequisite: "7th level, Pact of the Steed feature, Hero's Steed invocation"
+  # Hero's Steed added to the brew's prerequisite at the user's request (2026-12-10): it only works with it.
+  summary: "Your Hero's Steed moves 5 feet faster and has advantage on Dexterity checks and saves."
   text: |
     When you activate your Hero's Steed invocation, the summoned creature's movement speeds are increased by 5 feet, and it has advantage on Dexterity checks and Dexterity saving throws.
 
 - name: "Talisman's Haven"
   prerequisite: "7th level, Pact of the Talisman feature"
+  summary: "The talisman's wearer always has the benefit of the *resistance* cantrip."
   text: |
     The wearer of the Talisman gains the benefits of a permanent *resistance* spell cast on it for as long as it wears the Talisman.
 
 - name: "Bastion"
   prerequisite: "9th level, Pact of the Shield feature or Pact of the Cloak feature"
+  summary: "Once per short rest, an effect can't move you or knock you prone."
   text: |
     When you are subjected to an effect that would move you at least 5 feet or knock you prone, you can steady yourself (no reaction required). You are then neither moved nor knocked prone. Once you use this invocation, you must finish a short or long rest before you can use it again.
 
 - name: "Breath of Bahamut"
   prerequisite: "9th level, Any Draconic-Themed Patron (Any Metallic)"
+  summary: "Spend a slot for a 30-foot cone of breath whose effect depends on your metallic dragon patron."
   text: |
     You can use an action to expend a warlock spell slot to exhale a secondary breath weapon in a 30-foot cone. Each creature in the area suffers the following effects, determined by your dragon patron's kind. These effects end instantly if you lose your concentration (as if you were concentrating on a spell). Any saving throws are made against your warlock spell save DC.
 
@@ -501,11 +622,14 @@
 
 - name: "Bulwark"
   prerequisite: "9th level, Pact of the Shield feature or Pact of the Cloak feature"
+  summary: "Once per short rest, as a reaction, you and allies within 10 feet get +2 to AC and to Dexterity and Constitution saves."
   text: |
     As a reaction when you or an ally within 10 feet of you is attacked or forced to make a Dexterity or Constitution saving throw for half or no damage, you can project a broad shield. Until the end of your next turn, you and your allies receive a +2 bonus on such saving throws and to AC as long as they remain within 10 feet of you. Once you use this invocation, you must finish a short or long rest before you can use it again.
 
 - name: "Communion of the Pact"
   prerequisite: "9th level"
+  summary: "Once per long rest, contact your patron with *contact other plane*, no slot and no risky save."
+  affects: [free-spells]
   text: |
     Your pact advances, allowing you to communicate directly with your patron. You learn *contact other plane*. You can cast it without expending a spell slot to contact your patron, and you automatically succeed on the spell's saving throw.
 
@@ -513,16 +637,20 @@
 
 - name: "Dread Companion"
   prerequisite: "9th level, Pact of the Doll feature"
+  summary: "Once per short rest, your doll frightens creatures that start their turn near it, for 1 minute."
   text: |
     As an action, your doll radiates an unsettling aura for 1 minute. Creatures of your choice that start their turn within 10 feet of the doll must make a Wisdom saving throw against your warlock spell save DC or become frightened of it for 1 minute. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on a success. You can use this feature once per short or long rest.
 
 - name: "Favor of the Master"
   prerequisite: "9th level, Pact of the Chain feature, Pact of the Doll feature or Pact of the Steed feature"
+  summary: "After each long rest, your familiar can cast one of your warlock spells once, without a slot."
+  affects: [free-spells]
   text: |
     You grant your Pact Familiar a measure of your power. At the end of a long rest, choose one Warlock spell you know of 1st level or higher. Your familiar can cast it once at a level equal to your Pact Magic spell slots without expending a spell slot.
 
 - name: "Greater Pact Steed"
   prerequisite: "9th level, Pact of the Steed feature"
+  summary: "Learn *find greater steed* as a ritual, with the perks of your Pact of the Steed."
   text: |
     You learn the *find greater steed* spell, and can cast it as a Ritual. When cast this way, it has the following changes:
 
@@ -534,11 +662,14 @@
 
 - name: "Ring of Broken Lies"
   prerequisite: "9th level"
+  summary: "Cast *zone of truth* at will, without a slot."
+  affects: [free-spells]
   text: |
     You can cast *zone of truth* at will, without expending a spell slot.
 
 - name: "Sword of the Scholars"
   prerequisite: "9th level, Pact of the Blade feature or Pact of the Trigger feature"
+  summary: "Store a spell in your pact weapon and cast it later, even in place of an attack."
   text: |
     You bind your magic within the eldritch steel of your Pact Weapon. As an action when wielding your Pact Weapon, you can cast a spell using one of your Pact Magic spell slots and bind the spell within your weapon. The spell cast must cost an action or a bonus action, and when the spell is cast this way, the spell has no immediate effect but the spell slot is expended. The spell still requires any verbal, somatic, or material components when casting the spell into your weapon.
 
@@ -549,28 +680,35 @@
     Once you cast the spell from your Pact Weapon, the bound spell is expended and you must bind a spell into your weapon again. When a spell is cast from your weapon using this invocation, it always costs an action (or one of your attacks), even if cost an action or bonus action before. Additionally, if you choose to bind a new spell within your Pact Weapon while it is already bound with spell, the previous spell is wasted.
 
 - name: "Tiamat's Bargain"
+  # The brew: "When you use a breath style feature". Reworded at the user's request (2026-12-10).
   prerequisite: "9th level, Any Draconic-Themed Patron (Any Chromatic)"
+  summary: "Your breath weapon can copy any chromatic dragon's, and your patron's resistance can change after each long rest."
+  affects: [acid, cold, fire, lightning, poison]
   text: |
-    When you use a breath style feature, you can choose to use the breath weapon and damage type of any of the chromatic dragons from the list, instead of using the entry for your patron. When you finish a long rest, you can choose to change the damage type your draconic patron grants you resistance to. Choose one from acid, cold, fire, lightning, or poison damage.
+    When you use a breath weapon from any source, you can choose to use the breath weapon and damage type of any of the chromatic dragons from the list, instead of using the entry for your patron. When you finish a long rest, you can choose to change the damage type your draconic patron grants you resistance to. Choose one from acid, cold, fire, lightning, or poison damage.
 
 - name: "Veil of the Night"
   prerequisite: "9th Level, Pact of the Cloak feature"
+  summary: "While wearing your pact cloak, turn invisible until the start of your next turn."
   text: |
     When you are wearing your pact cloak, you can use your action to turn invisible until the start of your next turn. Once you use this feature, you can't use it again until the end of your next turn.
 
 - name: "Wingman"
   prerequisite: "9th Level, Pact of the Chain feature or Pact of the Doll feature"
+  summary: "Your familiar can take the Help action as a bonus action."
   text: |
     Your Pact Familiar can take the Help action as a bonus action.
 
 - name: "Witchblade"
   prerequisite: "9th Level, Pact of the Blade feature or Pact of the Trigger feature"
   # The brew joins these pacts with a comma; "or" at the user's request (2026-12-10).
+  summary: "After you cast a warlock spell or score a critical hit with your pact weapon, attack again as a bonus action."
   text: |
     If you cast a Warlock spell or score a critical hit with your Pact Weapon during your turn, you can use your bonus action to make one additional attack with your Pact Weapon.
 
 - name: "Eldritch Warrior II"
   prerequisite: "10th level, Pact of the Blade feature, Eldritch Warrior I"
+  summary: "One more Exploit Die, all d6, and two more Exploits of up to 2nd degree."
   text: |
     The skill granted to you by your Patron grows. You gain another exploit die and your Exploit Dice all become d6s, unless they are higher. You also learn two additional Exploits of your choice from those available to the Alternate Classes.
 
@@ -578,6 +716,7 @@
 
 - name: "Tether of the Talisman"
   prerequisite: "11th level, Pact of the Talisman feature"
+  summary: "Bond creatures to the talisman: once per long rest, its wearer can teleport to one or call them all."
   text: |
     At the end of a long rest, if the Talisman is on your person, you can touch a number of willing creatures up to your proficiency bonus, and create a bond that lasts until you die or use this feature again.
 
@@ -590,26 +729,33 @@
 
 - name: "X mark the Spot"
   prerequisite: "11th Level, Pact of the Tome feature"
+  summary: "Once per long rest, cast *find the path* without a slot; your Tome draws the map."
+  affects: [free-spells]
   text: |
     You can cast *find the path* once without expending a spell slot: if the spell doesn't fail, one page in your Tome turns into a map that guides you to your destination. Once you cast the spell in this way, you can't do so again until you finish a long rest.
 
 - name: "Claw of the Titan"
   prerequisite: "12th Level"
+  summary: "Cast *bones of the earth* without a slot, as many times as your proficiency bonus per long rest."
+  affects: [free-spells]
   text: |
     You can cast *bones of the earth* a number of times equal to your proficiency bonus, without expending a spell slot. Once this invocation's uses are expended, you can't use it again until you finish a long rest.
 
 - name: "Dread Steed"
   prerequisite: "12th level, Pact of the Chain feature, Pact of the Steed feature or Pact of the Doll feature"
+  summary: "Your pact summon gets a *saddle of the cavalier*, and attacks or moves with its reaction when you act."
   text: |
     If your pact summon has a suitable form to be a mount, you can summon a magical saddle for your pact summon that functions as a *saddle of the cavalier* (DMG p. 199). The saddle disappears if it is taken off your familiar and can be summoned again as an action on your turn. Additionally, when you make an attack or cast a spell on your turn, your familiar can use its reaction to make an attack or move up to its speed.
 
 - name: "Hero's Legendary Steed"
   prerequisite: "12th level, Pact of the Steed feature, Hero's Steed invocation"
+  summary: "Your Hero's Steed gets another +2 to its scores, regains hit points each turn, and can be Huge."
   text: |
     When you activate your Hero's Steed invocation, the summoned creature has an additional +2 bonus to all its ability scores, regains 1 hit point at the start of its turn, and can be size Huge. Huge creatures have a reach of 10 feet with their attacks.
 
 - name: "Hero's Mighty Steed"
   prerequisite: "12th level, Pact of the Steed feature, Hero's Steed invocation"
+  summary: "Your Hero's Steed can be a *find greater steed* mount, even a drake, and its attacks are magical."
   text: |
     When you activate your Hero's Steed invocation, instead of casting *find steed*, you can cast *find greater steed*.
 
@@ -659,19 +805,21 @@
 
     If you have the Hero's Legendary Steed invocation and the drake is Huge, the line becomes 60 feet long, and it deals 23 (5d8) damage on a failed save, or half on a success.
 
-    ***Bite.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* (1d6 + 4) piercing damage.
+    ***Bite.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 4) piercing damage.
 
-    ***Claws.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* (2d4 + 4) slashing damage.
+    ***Claws.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 9 (2d4 + 4) slashing damage.
 
     </div>
 
 - name: "Hollow Sentinel"
   prerequisite: "12th level, Pact of the Doll feature"
+  summary: "Your doll gets 30-foot blindsight, and you can't be surprised while it's near you."
   text: |
     Your doll acts as your eternal watchful guardian. It gains blindsight out to 30 feet and can telepathically alert you if it detects movement within that range. While the doll is within 10 feet of you, you cannot be surprised.
 
 - name: "Infusion of Elder Might"
   prerequisite: "12th level, Pact of the Chain feature, Pact of the Doll feature or Pact of the Steed feature"
+  summary: "Once per long rest, turn your familiar into a 6th-level summoned spirit for 1 minute."
   text: |
     As an action you can infuse your Pact Familiar with the full power of your pact. It transforms, as if by the *polymorph* spell, but it must use the stat block from the corresponding spell most associated with your patron or your familiar's form on the table below. Refer to your DM on what form is most suitable. The stat block your Pact Familiar receives from one of the following spells is as if the spell was cast using a 6th level spell slot, regardless of the original level of the spell.
 
@@ -686,17 +834,22 @@
 - name: "Lifedrinker"
   prerequisite: "12th level, Pact of the Blade feature or Pact of the Trigger feature"
   # The brew joins these pacts with a comma; "or" at the user's request (2026-12-10).
+  summary: "Your pact weapon deals extra necrotic damage equal to your Charisma modifier."
+  affects: [necrotic]
   text: |
     When you hit a creature with your Pact Weapon, the creature takes extra necrotic damage equal to your Charisma modifier (minimum 1).
 
 - name: "Open the Gate Below"
   prerequisite: "12th level, any water themed patron or [hydromancer](/dnd/feats/spellcasting/#hydromancer) feat"
+  summary: "Once per long rest, cast *dark lagoon* with a warlock slot, needing only gestures."
   text: |
     You can expend a warlock spell slot to cast the [*dark lagoon*](/dnd/spells/6th-level/dark-lagoon/) spell requiring only somatic components. Once you do so, you can't do so again until you finish a long rest.
 
 - name: "Secrets of the Pact Keeper"
   prerequisite: "12th level, Pact of the Tome feature or Pact of the Hourglass feature"
   # The brew joins these pacts with a comma; "or" at the user's request (2026-12-10).
+  summary: "After each long rest, gain three skill or tool proficiencies, or expertise in one."
+  affects: [skills]
   text: |
     At the end of each long rest, you can perform a minute-long ritual to gain proficiency in three skills or tools of your choice.
 
@@ -706,6 +859,7 @@
 
 - name: "Tentacle Growth"
   prerequisite: "12th level, Fathomless patron or Great Old One Patron or any Eldritch themed Patron"
+  summary: "Grow a tentacle arm with 10-foot reach that helps you grapple and grows back."
   text: |
     You have an additional extremely flexible arm (a tentacle) that has reach 10 feet. Melee weapons wielded using this arm and no other arms have an additional 5 feet of reach, but the arm cannot wear shields. You also have advantage on ability checks made to grapple using this arm. If the arm is cut off or destroyed, it regrows with no apparent damage when you finish a long rest.
 
@@ -713,39 +867,53 @@
 
 - name: "Nihal's Favour"
   prerequisite: "14th level, Pact of the Chain feature"
+  summary: "Once per short rest, cast *haste* on your familiar without a slot."
+  affects: [free-spells]
   text: |
     You can cast *haste*, targeting your Pact Familiar, without expending a spell slot. Once you do, you can't cast it in this way again until you finish a short or long rest.
 
 - name: "Cloak of the Raven"
   prerequisite: "15th level, Pact of the Cloak feature"
+  summary: "Your pact cloak grows wings that give you a flying speed."
   text: |
     You can use a bonus action on your turn to cause large, raven-like wings to sprout out of your cloak. While you wear the winged cloak, you gain a flying speed equal to your current speed. You can dismiss the wings using another bonus action.
 
 - name: "Esoterica Pansophical"
   prerequisite: "15th level, Pact of the Tome feature"
   # The brew: "until 7 days have passed". Seven long rests at the user's request (2026-12-10).
+  summary: "One more Pact Magic slot, and swap warlock spells (sometimes an invocation) after each long rest."
   text: |
     Your Pact Tome has become filled with secrets forgotten by even the most ancient of beings. Your number of Pact Magic spell slots increases by one, and at the end of each long rest, you can replace 1d4 Warlock spells you know with other Warlock spells of the same level. Alternatively, if you roll a 4 on the d4, you can choose to switch one of your Eldritch Invocations for another (aside from this one). If the new invocation you are choosing has a level prerequisite, then the invocation you are losing must be of an equal prerequisite level or higher. Once you switch invocations this way, you cannot do so again until you finish seven long rests. However, you may still replace Warlock spells.
 
 - name: "Gift of the Treant"
   prerequisite: "15th level, Archfey Patron or any Plant themed patron"
+  summary: "Your 8th-level Mystic Arcanum can cast *animate tree*."
+  affects: [mystic-arcanum]
   text: |
     You can expend the 8th-level use of your Mystic Arcanum to cast the *animate tree* spell.
 
 - name: "Hellish Blood"
   prerequisite: "15th level, Fiend Patron or [Pyromancer](/dnd/feats/spellcasting/#pyromancer) feat"
+  summary: "You always have a weak warm *fire shield*, and a slot makes it stronger."
+  affects: [fire]
   text: |
     You are constantly affected by a lesser form of *fire shield* (warm option) that deals only 1d6 damage. You can also expend a warlock spell slot to cast *fire shield* (as warm option only) on yourself as a bonus action, to increase the effect to that of a *fire shield* that deals 2d8 + 1d6 fire damage for the normal duration.
 
 - name: "Lost to the Cosmos"
   prerequisite: "15th level"
+  summary: "Cast *nondetection* on yourself at will, with no slot or components."
+  affects: [free-spells]
   text: |
     You can cast *nondetection* at will without expending a spell slot or requiring components, but you can only target yourself when you do so.
 
 - name: "Noble Phantasm"
+  # The brew names laserllama's Eldritch Blade and an Enchanted Blade invocation the server removed. At the user's
+  # request (2026-12-10): "your pact weapon", and Single Target's second half is Favored Servant's type.
   prerequisite: "15th level, Pact of the Blade or Pact of the Trigger feature"
+  summary: "Gather power with your pact weapon, then spend a Mystic Arcanum on a huge attack of 10d6 or more."
+  affects: [mystic-arcanum]
   text: |
-    You can unleash an exceptionally powerful attack. To use this invocation, you must first spend an action to gather power while wielding the weapon you have from *Eldritch Blade*. This is obvious to onlookers, even if you are invisible. While gathering power, you are treated as if you are concentrating on a spell, and you cannot move or use your bonus action or reaction. If you lose concentration, this invocation fails.
+    You can unleash an exceptionally powerful attack. To use this invocation, you must first spend an action to gather power while wielding your pact weapon. This is obvious to onlookers, even if you are invisible. While gathering power, you are treated as if you are concentrating on a spell, and you cannot move or use your bonus action or reaction. If you lose concentration, this invocation fails.
 
     On your next turn, if you still maintain concentration, you can spend a Mystic Arcanum of at least 7th level to release the attack as an action. Alternatively, you can continue to gather power by spending your action. You can continue gathering power for up to 1 minute. At the end of the minute, you must either use your action to release the attack, or this invocation fails.
 
@@ -763,7 +931,7 @@
 
     ***Line.*** The attack affects all creatures and objects in a line 100 feet long and 10 feet wide emanating from you.
 
-    ***Single Target.*** The attack affects one creature or object you can see within 150 feet of you. You can move without provoking opportunity attacks to an unoccupied space putting the target within your reach when you unleash this attack. If you do so, the damage is half the type that your *Eldritch Blade* does and half the type that you deal with your Enchanted Blade invocation.
+    ***Single Target.*** The attack affects one creature or object you can see within 150 feet of you. You can move without provoking opportunity attacks to an unoccupied space putting the target within your reach when you unleash this attack. If you do so, the damage is half the type that your pact weapon does and half the type you chose for your [Favored Servant](#favored-servant) invocation. Without Favored Servant, all of it is the type your pact weapon does.
 
     </div>
 
@@ -771,6 +939,7 @@
 
 - name: "Possessed Plaything"
   prerequisite: "15th level, Pact of the Doll feature"
+  summary: "Once per long rest, your doll becomes a Possessed Doll for 1 minute."
   text: |
     Your doll becomes an unholy extension of your will. Once per long rest, you can cause the doll to animate fully for 1 minute, gaining the abilities of a Possessed Doll. It follows your verbal commands and acts on your initiative. When the effect ends, the doll reverts to its normal state.
 
@@ -838,16 +1007,21 @@
 
 - name: "Pull of the Dark"
   prerequisite: "15th level, Fathomless Patron, *eldritch blast* cantrip"
+  summary: "When *eldritch blast* hits a creature twice in a turn, knock it prone or pull it 10 feet (Strength save)."
+  affects: [cantrips]
   text: |
     When you hit a creature with *eldritch blast* more than once in a turn, you can have it make a Strength saving throw. On a failed saving throw, the creature is knocked prone or pulled up to 10 feet toward you (your choice).
 
 - name: "Ravening Blade"
   prerequisite: "15th level, Pact of the Blade feature or Pact of the Trigger feature"
+  summary: "Make a third attack when you attack twice with your pact weapon."
   text: |
     Your Pact Weapon overflows with the hunger for enemies yet slain. If you take the attack action with your Pact Weapon and make two attacks, you can make a third attack as a part of that action.
 
 - name: "Second Chance"
   prerequisite: "15th level"
+  summary: "Once per long rest, cast *raise dead* without a slot, keeping a deadly hold on the creature you bring back."
+  affects: [free-spells]
   text: |
     You can cast *raise dead* once without expending a spell slot or material components. A creature returned to life when you cast the spell in this way is charmed by you, you know if it ever dies, and at any point while it lives you can use your action to cause the creature to die instantly. The creature's soul is aware of the nature of this effect before it chooses to return. Additionally, when you cast the spell, you can offer the creature your choice of one of the following benefits, which it gains if it returns to life:
 
@@ -861,6 +1035,7 @@
 
 - name: "Spark of Yore"
   prerequisite: "15th level, Pact of the Talisman feature or Pact of the Hourglass feature"
+  summary: "The talisman's wearer treats d20 rolls of 7 or lower as 8, and once per long rest a natural 1 can succeed."
   text: |
     Your Pact Talisman has captured a mote of the power which existed before creation. If the wearer of your talisman rolls a 7 or lower on a d20, treat the result as if they rolled an 8 on the die.
 
@@ -868,68 +1043,90 @@
 
 - name: "Unbreakable Chain"
   prerequisite: "15th level, Pact of the Chain feature"
+  summary: "A spell that targets you can also affect your familiar within 30 feet."
   text: |
     Whenever a spell is cast that targets you, you can choose to have it also affect your familiar if your familiar is within 30 feet of you.
 
 - name: "Wave Caller"
   prerequisite: "15th level, Any water themed patron or [hydromancer](/dnd/feats/spellcasting/#hydromancer) feat"
+  summary: "Cast *control water* at will, without a slot and with only words."
+  affects: [free-spells]
   text: |
     You can cast *control water* at-will expending no spell slots and requiring only verbal components.
 
 - name: "Consign to the Earth"
   prerequisite: "18th level, Any earth themed or Grave themed patron"
+  summary: "Your 9th-level Mystic Arcanum can cast *earth whelm*."
+  affects: [mystic-arcanum]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*earth whelm*](/dnd/spells/9th-level/earth-whelm/) spell.
 
 - name: "Fog Form"
   prerequisite: "18th level, Any water themed patron"
   # The brew has ordainment of lava here and ordainment of mist under Magma Form; swapped at the user's request (2026-12-10).
+  summary: "Your 9th-level Mystic Arcanum can cast *ordainment of mist*."
+  affects: [mystic-arcanum]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*ordainment of mist*](/dnd/spells/9th-level/ordainment-of-mist/) spell.
 
 - name: "Magma Form"
   prerequisite: "18th level, Any fire themed patron"
   # Swapped with Fog Form's spell at the user's request (2026-12-10).
+  summary: "Your 9th-level Mystic Arcanum can cast *ordainment of lava*."
+  affects: [mystic-arcanum]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*ordainment of lava*](/dnd/spells/9th-level/ordainment-of-lava/) spell.
 
 - name: "Peers of the Patron"
   prerequisite: "18th level, Archfey patron or elemental themed patron"
+  summary: "Your 9th-level Mystic Arcanum can cast *summon primal spirit*."
+  affects: [mystic-arcanum]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*summon primal spirit*](/dnd/spells/9th-level/summon-primal-spirit/) spell.
 
 - name: "Power Overwhelming"
   prerequisite: "18th level"
+  summary: "You get a 9th-level Pact Magic slot, regained on a long rest."
   text: |
     You have kept your pact, and your eldritch power overflows. You gain a single 9th-level Pact Magic spell slot. This spell slot cannot be used to cast spells acquired via your Mystic Arcanum feature. Once this spell slot is expended, you only regain it when you finish a long rest.
 
 - name: "Steel Form"
   prerequisite: "18th level, Any tech themed patron or weapon themed patron"
+  summary: "Your 9th-level Mystic Arcanum can cast *ordainment of metal*."
+  affects: [mystic-arcanum]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*ordainment of metal*](/dnd/spells/9th-level/ordainment-of-metal/) spell.
 
 - name: "Tame the Wind"
   prerequisite: "18th level, Any Air-themed or Storm-themed Patron"
+  summary: "Your 9th-level Mystic Arcanum can cast *wind wake*."
+  affects: [mystic-arcanum]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the *wind wake* spell.
 
 - name: "Thousand-Year Flood"
   prerequisite: "18th level, Any Water-themed Patron"
+  summary: "Your 9th-level Mystic Arcanum can cast *grand flood*."
+  affects: [mystic-arcanum]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*grand flood*](/dnd/spells/9th-level/grand-flood/) spell.
 
 - name: "Twin Souls"
   prerequisite: "18th level, Pact of the Chain feature or Pact of the Doll feature"
+  summary: "Keep two pact summons of CR 1 or lower at once, commanded with one action."
   text: |
     You can have two pact summons at once instead of one (two dolls or two familiars). Both must have a challenge rating of 1 or lower. You can change both their forms with a single casting of *find familiar*. You can only see through one of your familiar's senses at a time. You can command both familiars using one action on your turn.
 
 - name: "Volcanic Herald"
   prerequisite: "18th level, Any Fire-themed Patron"
+  summary: "Your 9th-level Mystic Arcanum can cast *caldera*."
+  affects: [mystic-arcanum]
   text: |
     You can expend the 9th-level use of your Mystic Arcanum to cast the [*caldera*](/dnd/spells/9th-level/caldera/) spell.
 
 - name: "Eldritch Warrior III"
   prerequisite: "19th level, Pact of the Blade feature, Eldritch Warrior I, II"
+  summary: "One more Exploit Die, all d8, and two more Exploits of up to 3rd degree."
   text: |
     Your Eldritch martial skill reaches its pinnacle. You gain one final Exploit Die, and all of your Exploit Dice become d8s, unless they are higher.
 

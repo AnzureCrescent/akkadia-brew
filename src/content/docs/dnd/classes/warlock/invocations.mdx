@@ -1,6 +1,6 @@
 ---
 title: Eldritch Invocations
-description: 120 eldritch invocations for the warlock from the books, by level, with filters for your warlock level and your pacts.
+description: 120 eldritch invocations for the warlock from the books, by level, with filters for your warlock level, your pacts and what they work with.
 sidebar:
   order: 4
 ---
@@ -8,26 +8,8 @@ sidebar:
 import InvocationList from '~/components/dnd/InvocationList.astro';
 
 {/* The invocations come from src/content/dnd/invocations.yaml; <InvocationList /> draws the
-filters and the level headings. The table at the end is written here. */}
+filters and a table per level. */}
 
-These invocations are added to the ones the warlock from the books can learn. Set your warlock level and your pacts to see only what you can take; this device remembers both.
+These invocations are added to the ones the warlock from the books can learn. Open a row to read its full rules. Your warlock level and your pacts hide what you can't take, and this device remembers both.
 
 <InvocationList />
-
-## Damage Types at a Glance
-
-Twelve of these invocations work with the damage your warlock spells and features deal, two for each damage type. The first ignores resistance to that type unless the creature also has resistance or immunity to its paired type, and a creature vulnerable to the paired type is vulnerable to both. The second, once per long rest, makes the creature you damage roll a save.
-
-<div class="ab-scroll">
-<table class="ab-table ab-stack ab-dmg-types">
-<thead><tr><th>Damage</th><th>Ignores resistance</th><th>Once per long rest</th></tr></thead>
-<tbody>
-<tr><td>Acid</td><td data-l="Ignores resistance"><a href="#eldritch-digestion">Eldritch Digestion</a><small>paired with force</small></td><td data-l="Once per long rest"><a href="#noxious-fumes">Noxious Fumes</a><small>Constitution save: poisoned until the end of its next turn</small></td></tr>
-<tr><td>Cold</td><td data-l="Ignores resistance"><a href="#deathly-chills">Deathly Chills</a><small>paired with necrotic</small></td><td data-l="Once per long rest"><a href="#hush-of-winter">Hush of Winter</a><small>Wisdom save: deafened and can't speak until the end of your next turn</small></td></tr>
-<tr><td>Fire</td><td data-l="Ignores resistance"><a href="#umbra-flame">Umbra Flame</a><small>paired with necrotic</small></td><td data-l="Once per long rest"><a href="#prismatic-blaze">Prismatic Blaze</a><small>Wisdom save (not if it's blinded): charmed, incapacitated and speed 0 until the end of its next turn, or until it takes damage or is shaken out of it</small></td></tr>
-<tr><td>Lightning</td><td data-l="Ignores resistance"><a href="#heavenly-bolts">Heavenly Bolts</a><small>paired with radiant</small></td><td data-l="Once per long rest"><a href="#withering-lightning">Withering Lightning</a><small>Constitution save: its hit point maximum drops by the lightning damage it took, for 1 minute</small></td></tr>
-<tr><td>Radiant</td><td data-l="Ignores resistance"><a href="#scorching-radiance">Scorching Radiance</a><small>paired with fire</small></td><td data-l="Once per long rest"><a href="#welcoming-light">Welcoming Light</a><small>Wisdom save: charmed by you, seeing you as a friendly acquaintance, until the end of your next turn</small></td></tr>
-<tr><td>Thunder</td><td data-l="Ignores resistance"><a href="#voice-from-beyond">Voice from Beyond</a><small>paired with psychic</small></td><td data-l="Once per long rest"><a href="#whisper-the-dread-wind">Whisper the Dread Wind</a><small>Wisdom save: frightened of you until the end of its next turn</small></td></tr>
-</tbody>
-</table>
-</div>

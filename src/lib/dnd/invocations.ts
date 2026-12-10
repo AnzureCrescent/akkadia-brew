@@ -56,6 +56,22 @@ export const PACTS: Pact[] = [
  */
 export const ALTERNATE_FOCI = ['chalice', 'hourglass', 'shroud'];
 
+/**
+ * The "Works with" filter on the Eldritch Invocations page: what an invocation's affects: field can
+ * name, in the order the select lists them. Damage types are listed under their own heading.
+ */
+export const WORKS_WITH: { key: string; label: string; damage?: boolean }[] = [
+	{ key: 'cantrips', label: 'Cantrips' },
+	{ key: 'free-spells', label: 'Spells without a slot' },
+	{ key: 'mystic-arcanum', label: 'Mystic Arcanum' },
+	{ key: 'skills', label: 'Skills' },
+	...['acid', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'poison', 'psychic', 'radiant', 'thunder'].map((t) => ({
+		key: t,
+		label: `${t[0].toUpperCase()}${t.slice(1)} damage`,
+		damage: true,
+	})),
+];
+
 export interface Invocation {
 	id: string;
 	name: string;
@@ -64,6 +80,13 @@ export interface Invocation {
 	prerequisite?: string;
 	/** The prerequisite as HTML: italics, links, pacts and invocations it names linked. */
 	prerequisiteHtml?: string;
+	/** The prerequisite for the table: without its level (the heading says it) and without the words
+	 * "feature" and "invocation"; empty if nothing is left. */
+	shortPrerequisite: string;
+	/** The one-line summary as HTML. */
+	summaryHtml: string;
+	/** Keys of WORKS_WITH. */
+	affects: string[];
 	/** The warlock level it needs; 0 if none. */
 	level: number;
 	/** The pacts it needs, any one of them (keys of PACTS and ALTERNATE_FOCI). Empty if none. */
@@ -88,7 +111,24 @@ export function invocationLevelHeading(level: number): { text: string; slug: str
 	return { text, slug: slugify(text) };
 }
 
+/** A prerequisite for the table: "7th level, Pact of the Steed feature, Hero's Steed invocation" →
+ * "Pact of the Steed, Hero's Steed". */
+function shortPrerequisite(plain: string): string {
+	return plain
+		.replace(/^\s*\d+(?:st|nd|rd|th) level,?\s*/i, '')
+		.replace(/ (feature|invocation)\b/gi, '')
+		.replace(/'/g, '’')
+		.trim();
+}
+
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** One line of text as HTML: *italics* and curly apostrophes. */
+function inlineHtml(text: string): string {
+	return escape(text)
+		.replace(/\*([^*]+)\*/g, '<em>$1</em>')
+		.replace(/'/g, '’');
+}
 
 /** A prerequisite as HTML. Writes [label](/dnd/...) links and *italics*, and links what it names. */
 function prerequisiteHtml(text: string, byName: Map<string, Invocation>, names: string[]): string {
@@ -128,6 +168,7 @@ async function load() {
 		),
 	);
 	const known = new Set([...PACTS.map((p) => p.key), ...ALTERNATE_FOCI]);
+	const worksWith = new Set(WORKS_WITH.map((w) => w.key));
 	const invocations: Invocation[] = entries
 		.sort((a, b) => Number(a.id) - Number(b.id))
 		.map((e) => {
@@ -140,6 +181,10 @@ async function load() {
 			for (const p of pacts) {
 				if (!known.has(p)) problems.push(`${e.data.name}: its prerequisite names the Pact of the ${p}, which isn't in PACTS or ALTERNATE_FOCI in src/lib/dnd/invocations.ts.`);
 			}
+			const affects = e.data.affects ?? [];
+			for (const a of affects) {
+				if (!worksWith.has(a)) problems.push(`${e.data.name}: affects: names "${a}", which isn't in WORKS_WITH in src/lib/dnd/invocations.ts.`);
+			}
 			const anchor = slugify(e.data.name);
 			return {
 				id: e.id,
@@ -147,6 +192,9 @@ async function load() {
 				anchor,
 				href: withBase(`${INVOCATIONS_PAGE}#${anchor}`),
 				prerequisite: e.data.prerequisite,
+				shortPrerequisite: pre ? shortPrerequisite(pre) : '',
+				summaryHtml: inlineHtml(e.data.summary),
+				affects,
 				level: lv ? Number(lv[1]) : 0,
 				pacts,
 				requires: [],
