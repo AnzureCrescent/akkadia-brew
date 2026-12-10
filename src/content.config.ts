@@ -124,6 +124,17 @@ const pageFields = z.object({
 	 * also: a feature that gives more at a level with no heading of its own, shown in Features by Level
 	 * (the Seven Beasts' Animal Styles at 6th and 11th): { feature, level, label?, alt? }.
 	 */
+	/**
+	 * A warlock pact boon's own page (dnd/classes/warlock/pact-of-the-*.mdx): pact is its key in PACTS
+	 * (src/lib/dnd/invocations.ts), which picks its card colour and animation and the invocations
+	 * listed on the page; summary is its line on the Warlock overview's card.
+	 */
+	pactBoon: z
+		.strictObject({
+			pact: text,
+			summary: text,
+		})
+		.optional(),
 	subclass: z
 		.strictObject({
 			class: text,

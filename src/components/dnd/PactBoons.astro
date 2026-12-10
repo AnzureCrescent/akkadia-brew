@@ -1,0 +1,39 @@
+---
+/**
+ * The pact boon cards on the Warlock overview, one per pact boon page (pages with
+ * `pactBoon: { pact, summary }` in their frontmatter, in sidebar order). Each card has its pact's
+ * colour and a small animation (theme.css, "Warlock: the pact boon cards").
+ *   <PactBoons />
+ */
+import { getCollection } from 'astro:content';
+import { failOnProblems, findDuplicates } from '../../lib/checks';
+import { PACTS } from '../../lib/dnd/invocations';
+import { withBase } from '../../lib/url';
+
+const pages = (await getCollection('docs', (p) => Boolean(p.data.pactBoon))).sort(
+	(a, b) => (a.data.sidebar.order ?? 0) - (b.data.sidebar.order ?? 0) || a.data.title.localeCompare(b.data.title),
+);
+const problems = findDuplicates(
+	pages.map((p) => ({ name: p.data.pactBoon!.pact, where: p.filePath ?? p.id })),
+	'pact boon page',
+	'Each pact gets one page.',
+);
+for (const p of pages) {
+	const key = p.data.pactBoon!.pact;
+	const pact = PACTS.find((x) => x.key === key);
+	if (!pact) problems.push(`${p.filePath}: pactBoon.pact is "${key}", which isn't a key of PACTS in src/lib/dnd/invocations.ts.`);
+	else if (pact.title !== p.data.title) problems.push(`${p.filePath}: the title should be "${pact.title}", to match its pact.`);
+}
+failOnProblems('the pact boon pages', problems);
+---
+
+<div class="ab-cards ab-subclass-cards ab-pact-cards">
+	{
+		pages.map((p) => (
+			<a class={`ab-card ab-pact-card ab-pact-card--${p.data.pactBoon!.pact}`} href={withBase(`/${p.id}/`)}>
+				<b>{p.data.title}</b>
+				<span>{p.data.pactBoon!.summary}</span>
+			</a>
+		))
+	}
+</div>

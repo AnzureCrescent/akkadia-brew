@@ -8,6 +8,7 @@ sidebar:
 
 import SectionCards from '~/components/SectionCards.astro';
 import Subclasses from '~/components/dnd/Subclasses.astro';
+import PactBoons from '~/components/dnd/PactBoons.astro';
 
 There are two ways to play a warlock on the server: the warlock from the books, or the Alternate Warlock, a different version of the class, linked below.
 
@@ -36,15 +37,16 @@ The Alternate Warlock makes its pact with an Otherworldly Patron at 2nd level an
 
 <Subclasses class="Warlock" />
 
-## Pact Boons and Invocations
+## Pact Boons
+
+These pact boons are added to the choices of the Pact Boon feature, for the warlock from the books.
+
+<PactBoons />
+
+## Eldritch Invocations
 
 <SectionCards
 	cards={[
-		{
-			title: 'Pact Boons',
-			text: 'The Cloak, the Doll, the Shield and the Steed, and the invocations each one opens.',
-			href: '/dnd/classes/warlock/pact-boons/',
-		},
 		{
 			title: 'Eldritch Invocations',
 			text: '120 invocations, with filters for your level and your pacts.',

@@ -1,0 +1,64 @@
+---
+/**
+ * A table of eldritch invocations whose rows open to their full rules: the one on the Eldritch
+ * Invocations page (InvocationList.astro, with its filters) and the one on each pact boon's page
+ * (PactInvocations.astro, without filters).
+ *   <InvocationTable rows={invocations} />
+ * Each row is a <details> with the invocation's name as its id, so a link to #<invocation> can
+ * open it. The data-* attributes are what InvocationList's filters read.
+ */
+import type { Invocation } from '../../lib/dnd/invocations';
+import { PACTS } from '../../lib/dnd/invocations';
+
+interface Props {
+	rows: Invocation[];
+}
+const { rows } = Astro.props;
+
+const chipKeys = new Set(PACTS.map((p) => p.key));
+const pactsOf = (pacts: string[]) => pacts.filter((p) => chipKeys.has(p));
+const plain = (html: string) =>
+	html
+		.replace(/<[^>]+>/g, ' ')
+		.replace(/&[a-z#0-9]+;/gi, ' ')
+		.replace(/[’‘]/g, "'")
+		.replace(/\s+/g, ' ')
+		.toLowerCase();
+---
+
+<div class="ab-inv-table" data-ab-inv-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Invocation</span>
+		<span>Prerequisite</span>
+		<span>What it does</span>
+	</div>
+	{
+		rows.map((i) => (
+			<details
+				class="ab-inv"
+				id={i.anchor}
+				data-over={i.level > 1 ? Array.from({ length: i.level - 1 }, (_, n) => n + 1).join(' ') : undefined}
+				data-pacts={pactsOf(i.pacts).join(' ') || undefined}
+				data-affects={i.affects.join(' ') || undefined}
+				data-patrons={i.patrons.join(' ') || undefined}
+				data-text={plain(`${i.name} ${i.prerequisite ?? ''} ${i.summaryHtml} ${i.html}`)}
+			>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">{i.name}</span>
+					<span class={i.shortPrerequisite ? 'ab-inv__pre' : 'ab-inv__pre ab-inv__pre--none'}>{i.shortPrerequisite || '—'}</span>
+					<span class="ab-inv__sum" set:html={i.summaryHtml} />
+				</summary>
+				<div class="ab-inv__body">
+					{i.prerequisiteHtml && (
+						<p class="ab-feat__pre">
+							<em>
+								Prerequisite: <Fragment set:html={i.prerequisiteHtml} />
+							</em>
+						</p>
+					)}
+					<Fragment set:html={i.html} />
+				</div>
+			</details>
+		))
+	}
+</div>

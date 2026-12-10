@@ -74,6 +74,11 @@
 	--ab-glint: #087a8c; /* glintstone */
 	--ab-blood: #a10d24; /* hemomancy */
 	--ab-grav: #5a3fc0; /* graviturgy */
+	/* The warlock's pact boon cards (section 15). */
+	--ab-pact-cloak: #5e3e9e;
+	--ab-pact-doll: #b0305a;
+	--ab-pact-shield: #2c66ab;
+	--ab-pact-steed: #a3600e;
 	--ab-row: #fbf7f1; /* every other table row */
 	--ab-current: #8c1c2b; /* the current page in the sidebar */
 
@@ -108,6 +113,10 @@
 		--ab-glint: #6fe6ff;
 		--ab-blood: #ff4058;
 		--ab-grav: #ad94ff;
+		--ab-pact-cloak: #a98be6;
+		--ab-pact-doll: #f0708f;
+		--ab-pact-shield: #7fb2ff;
+		--ab-pact-steed: #ffb35c;
 		--ab-row: #171a1f;
 		--ab-current: #9a2536;
 
@@ -3702,9 +3711,9 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 	}
 }
 
-/* Warlock: the Eldritch Invocations page (filters, then one table whose rows open to the full
-   rules; it gets the wide page), the Pact Boons page (the Cloak's gear list, "Invocations for this
-   pact") and the Doll Maker's Fate-Tied Dolls by Level. The Artificer's Expanded Infusions page
+/* Warlock: the Eldritch Invocations table (filters, then one table whose rows open to the full
+   rules; it gets the wide page, and so does each pact boon page, which has the same table for its
+   pact), the Cloak's gear list, the pact boon cards and the Doll Maker's Fate-Tied Dolls by Level. The Artificer's Expanded Infusions page
    uses the same table (the ab-inv classes), with an Item column. */
 :root:has(.ab-inv-table) {
 	--sl-content-width: 68rem;
@@ -3864,21 +3873,163 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 .sl-markdown-content .ab-cloak-gear li {
 	break-inside: avoid;
 }
-.sl-markdown-content .ab-pact-invs {
-	margin-top: 1.5rem;
+/* Warlock: the pact boon cards on the overview. Each has its pact's colour (section 1) on its top
+   edge and a small animation behind the text, chosen by the user from three each (2026-12-10):
+   the Cloak's shadow wisps rise from the bottom, the Doll's thread stitches itself along the
+   bottom, the Shield's ward rings ripple out, and the Steed's glow beats like hooves (four beats,
+   then a rest). Movement only plays when the device doesn't ask for reduced motion. */
+.sl-markdown-content .ab-pact-card--cloak {
+	--t: var(--ab-pact-cloak);
 }
-.sl-markdown-content .ab-pact-invs ul {
-	margin-top: 0.4rem;
-	columns: 2 15rem;
-	column-gap: 2rem;
+.sl-markdown-content .ab-pact-card--doll {
+	--t: var(--ab-pact-doll);
 }
-.sl-markdown-content .ab-pact-invs li {
-	break-inside: avoid;
+.sl-markdown-content .ab-pact-card--shield {
+	--t: var(--ab-pact-shield);
 }
-.sl-markdown-content .ab-pact-invs li small {
-	margin-inline-start: 0.4rem;
-	color: var(--ab-muted);
-	font-size: 0.8125rem;
+.sl-markdown-content .ab-pact-card--steed {
+	--t: var(--ab-pact-steed);
+}
+.sl-markdown-content .ab-subclass-cards .ab-pact-card {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	border-top-color: var(--t, var(--ab-acc));
+}
+.sl-markdown-content a.ab-pact-card:hover {
+	border-color: var(--t, var(--ab-acc));
+}
+.sl-markdown-content .ab-pact-card :is(b, span) {
+	position: relative;
+}
+.sl-markdown-content .ab-pact-card::before,
+.sl-markdown-content .ab-pact-card::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+/* Cloak: blurred wisps of shadow, two sets taking turns. */
+.sl-markdown-content .ab-pact-card--cloak::before,
+.sl-markdown-content .ab-pact-card--cloak::after {
+	inset: auto -10% -30% -10%;
+	height: 120%;
+	filter: blur(5px);
+	opacity: 0.5;
+}
+.sl-markdown-content .ab-pact-card--cloak::before {
+	background:
+		radial-gradient(30% 22% at 20% 80%, color-mix(in srgb, var(--t) 45%, transparent), transparent 70%),
+		radial-gradient(26% 20% at 55% 90%, color-mix(in srgb, var(--t) 38%, transparent), transparent 70%),
+		radial-gradient(28% 22% at 85% 85%, color-mix(in srgb, var(--t) 42%, transparent), transparent 70%);
+}
+.sl-markdown-content .ab-pact-card--cloak::after {
+	background:
+		radial-gradient(24% 18% at 35% 85%, color-mix(in srgb, var(--t) 40%, transparent), transparent 70%),
+		radial-gradient(26% 20% at 72% 92%, color-mix(in srgb, var(--t) 35%, transparent), transparent 70%);
+	filter: blur(6px);
+}
+/* Doll: a stitched thread along the bottom, over a faint glow. */
+.sl-markdown-content .ab-pact-card--doll::before {
+	background: radial-gradient(90% 60% at 50% 100%, color-mix(in srgb, var(--t) 16%, transparent), transparent 70%);
+}
+.sl-markdown-content .ab-pact-card--doll::after {
+	inset: auto 1.125rem 0.55rem;
+	height: 2px;
+	background: repeating-linear-gradient(90deg, var(--t) 0 7px, transparent 7px 12px);
+}
+/* Shield: two ward rings, half a beat apart. */
+.sl-markdown-content .ab-pact-card--shield::before,
+.sl-markdown-content .ab-pact-card--shield::after {
+	background: radial-gradient(
+		circle at 50% 55%,
+		transparent 38%,
+		color-mix(in srgb, var(--t) 70%, transparent) 40%,
+		transparent 44%
+	);
+	opacity: 0;
+}
+/* Steed: a glow under the bottom edge. */
+.sl-markdown-content .ab-pact-card--steed::before {
+	background: radial-gradient(70% 45% at 50% 105%, color-mix(in srgb, var(--t) 55%, transparent), transparent 70%);
+	opacity: 0.4;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.sl-markdown-content .ab-pact-card--cloak::before {
+		animation: ab-pact-rise 6s ease-in infinite;
+	}
+	.sl-markdown-content .ab-pact-card--cloak::after {
+		animation: ab-pact-rise 6s ease-in 3s infinite backwards;
+	}
+	.sl-markdown-content .ab-pact-card--doll::after {
+		animation: ab-pact-sew 4.5s steps(18) infinite;
+	}
+	.sl-markdown-content .ab-pact-card--shield::before {
+		animation: ab-pact-ripple 3s ease-out infinite;
+	}
+	.sl-markdown-content .ab-pact-card--shield::after {
+		animation: ab-pact-ripple 3s ease-out 1.5s infinite backwards;
+	}
+	.sl-markdown-content .ab-pact-card--steed::before {
+		animation: ab-pact-hooves 2s linear infinite;
+	}
+}
+@keyframes ab-pact-rise {
+	0% {
+		transform: translateY(30%);
+		opacity: 0;
+	}
+	35% {
+		opacity: 0.9;
+	}
+	100% {
+		transform: translateY(-45%);
+		opacity: 0;
+	}
+}
+@keyframes ab-pact-sew {
+	0% {
+		clip-path: inset(0 100% 0 0);
+		opacity: 1;
+	}
+	75% {
+		clip-path: inset(0 0 0 0);
+		opacity: 1;
+	}
+	100% {
+		clip-path: inset(0 0 0 0);
+		opacity: 0;
+	}
+}
+@keyframes ab-pact-ripple {
+	0% {
+		transform: scale(0.3);
+		opacity: 0;
+	}
+	15% {
+		opacity: 1;
+	}
+	100% {
+		transform: scale(2.2);
+		opacity: 0;
+	}
+}
+@keyframes ab-pact-hooves {
+	0%,
+	6%,
+	12%,
+	18%,
+	30%,
+	100% {
+		opacity: 0.25;
+	}
+	3%,
+	9%,
+	15%,
+	21% {
+		opacity: 1;
+	}
 }
 .sl-markdown-content .ab-dolls {
 	display: table;

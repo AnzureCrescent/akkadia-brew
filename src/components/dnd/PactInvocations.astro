@@ -1,38 +1,43 @@
 ---
 /**
- * The invocations a pact opens, on the Pact Boons page, from src/content/dnd/invocations.yaml.
- * Each links to its place on the Eldritch Invocations page.
- *   <PactInvocations pact="doll" />
- * An invocation that any of several pacts opens is listed under each of them.
+ * The invocations a pact can use, on that pact boon's page: the Eldritch Invocations table
+ * (InvocationTable.astro) with only the invocations whose prerequisite names the pact, by level and
+ * then by name, and no filters.
+ *   <PactInvocations />
+ * The pact is the page's pactBoon.pact; <PactInvocations pact="doll" /> names one instead. An
+ * invocation that any of several pacts can use is in the table of each of them. A link to
+ * #<invocation> on the page opens its row.
  */
 import { failOnProblems } from '../../lib/checks';
 import { getInvocations, PACTS } from '../../lib/dnd/invocations';
-import { ordinal } from '../../lib/dnd/feats';
+import InvocationTable from './InvocationTable.astro';
 
 interface Props {
 	/** A key of PACTS in src/lib/dnd/invocations.ts: "doll". */
-	pact: string;
+	pact?: string;
 }
-const { pact } = Astro.props;
+const { entry } = Astro.locals.starlightRoute;
+const pact = Astro.props.pact ?? entry.data.pactBoon?.pact ?? '';
 if (!PACTS.some((p) => p.key === pact)) {
-	failOnProblems(Astro.locals.starlightRoute.entry.filePath ?? 'Pact Boons', [`<PactInvocations pact="${pact}" /> names a pact that isn't in PACTS in src/lib/dnd/invocations.ts.`]);
+	failOnProblems(entry.filePath ?? 'a pact boon page', [
+		`<PactInvocations /> needs a pact: "${pact}" isn't a key of PACTS in src/lib/dnd/invocations.ts.`,
+	]);
 }
 const { levels } = await getInvocations();
-const list = levels.flatMap((l) => l.invocations).filter((i) => i.pacts.includes(pact));
+const rows = levels.flatMap((l) => l.invocations).filter((i) => i.pacts.includes(pact));
 ---
 
-{
-	list.length > 0 && (
-		<div class="ab-pact-invs">
-			<p class="ab-pact-invs__title">Invocations for this pact</p>
-			<ul>
-				{list.map((i) => (
-					<li>
-						<a href={i.href}>{i.name}</a>
-						<small>{i.level ? `${ordinal(i.level)} level` : 'any level'}</small>
-					</li>
-				))}
-			</ul>
-		</div>
-	)
-}
+<InvocationTable rows={rows} />
+
+<script>
+	/** Opens the row a #link points at. */
+	function openFromHash() {
+		const id = decodeURIComponent(location.hash.slice(1));
+		const target = id ? document.getElementById(id) : null;
+		if (!(target instanceof HTMLDetailsElement) || !target.classList.contains('ab-inv')) return;
+		target.open = true;
+		target.scrollIntoView({ block: 'start' });
+	}
+	window.addEventListener('hashchange', openFromHash);
+	openFromHash();
+</script>

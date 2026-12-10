@@ -6,6 +6,12 @@
 
 - date: 2026-12-10
   system: dnd
+  title: Pact Boons
+  link: /dnd/classes/warlock/#pact-boons
+  note: "The Cloak, the Doll, the Shield and the Steed now each have their own page, with a card for each on the Warlock overview. At the bottom of each page is the table of every invocation that pact can use: Cloak 7, Doll 18, Shield 7, Steed 19. Open a row to read its rules. On Eldritch Invocations, the Clear button is gone: click a picked pact again to drop it."
+
+- date: 2026-12-10
+  system: dnd
   title: Expanded Infusions
   link: /dnd/classes/artificer/infusions/
   note: "The artificer's 30 expanded infusions are now in one table like the eldritch invocations, by level and then by name: each row gives the prerequisite, the item and what it does, and opens to the full rules. Filter by the kind of item and by attunement, or set your artificer level to hide what you can't learn yet; this device remembers it. The rules haven't changed."

@@ -4,21 +4,24 @@
  * then by name. Each row shows an invocation's name, prerequisite (its level included) and
  * one-line summary; clicking it opens its full rules below.
  *   <InvocationList />
- * The invocations are src/content/dnd/invocations.yaml (see src/lib/dnd/invocations.ts).
+ * The invocations are src/content/dnd/invocations.yaml (see src/lib/dnd/invocations.ts); the table
+ * itself is InvocationTable.astro, also used on the pact boon pages.
  *
  * Each row is a <details>, so it opens without JavaScript too. A link to #<invocation> (from a
- * prerequisite, the Pact Boons page or anywhere else) opens that row, even if the filters hide it.
+ * prerequisite or anywhere else) opens that row, even if the filters hide it.
  *
  * Filters: a search box (name, prerequisite, summary and rules), "Works with" (cantrips, damage
  * types… from each invocation's affects:), "Patron type" (the patrons and themes prerequisites ask
  * for, from patrons:), "Your warlock level" (hides what needs a higher level) and "Your pacts" (with
- * any picked, shows only the invocations that need one of them). Level and pacts are kept on this device
- * (localStorage); search, "Works with" and "Patron type" aren't. The inline script sits right
+ * any picked, shows only the invocations that need one of them; clicking a picked one drops it).
+ * Level and pacts are kept on this device (localStorage); search, "Works with" and "Patron type"
+ * aren't. The inline script sits right
  * after the controls, so it sets html[data-ab-wlevel] and html[data-ab-wpacts] before the rows are
  * drawn and a saved choice doesn't flash; the hiding rules are written below, one per level and one
  * per set of pacts.
  */
 import { getInvocations, PACTS, PATRON_TYPES, WORKS_WITH } from '../../lib/dnd/invocations';
+import InvocationTable from './InvocationTable.astro';
 import { ordinal } from '../../lib/dnd/feats';
 
 const { invocations, levels } = await getInvocations();
@@ -45,13 +48,6 @@ const pactRules = [
 	),
 ].join('\n');
 
-const plain = (html: string) =>
-	html
-		.replace(/<[^>]+>/g, ' ')
-		.replace(/&[a-z#0-9]+;/gi, ' ')
-		.replace(/[’‘]/g, "'")
-		.replace(/\s+/g, ' ')
-		.toLowerCase();
 ---
 
 <div class="ab-inv-tools" data-ab-inv-tools hidden data-pagefind-ignore>
@@ -92,7 +88,6 @@ const plain = (html: string) =>
 					</button>
 				))
 			}
-			<button type="button" class="ab-chip ab-chip--quiet" data-clear>Clear</button>
 		</div>
 		<span class="ab-count" data-count aria-live="polite"></span>
 	</div>
@@ -141,13 +136,10 @@ const plain = (html: string) =>
 		});
 		box.addEventListener('click', (e) => {
 			const b = e.target.closest('button');
-			if (!b) return;
-			if (b.hasAttribute('data-clear')) pacts = [];
-			else if (b.dataset.pact) {
-				const k = b.dataset.pact;
-				pacts = pacts.includes(k) ? pacts.filter((p) => p !== k) : [...pacts, k];
-				pacts.sort((a, z) => known.indexOf(a) - known.indexOf(z));
-			} else return;
+			if (!b || !b.dataset.pact) return;
+			const k = b.dataset.pact;
+			pacts = pacts.includes(k) ? pacts.filter((p) => p !== k) : [...pacts, k];
+			pacts.sort((a, z) => known.indexOf(a) - known.indexOf(z));
 			write(PACTS, pacts.join(' '));
 			apply(level, pacts);
 		});
@@ -155,42 +147,7 @@ const plain = (html: string) =>
 </script>
 <style is:inline set:html={`${levelRules}\n${pactRules}`} />
 
-<div class="ab-inv-table" data-ab-inv-table>
-	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
-		<span>Invocation</span>
-		<span>Prerequisite</span>
-		<span>What it does</span>
-	</div>
-	{
-		rows.map((i) => (
-			<details
-				class="ab-inv"
-				id={i.anchor}
-				data-over={i.level > 1 ? Array.from({ length: i.level - 1 }, (_, n) => n + 1).join(' ') : undefined}
-				data-pacts={pactsOf(i.pacts).join(' ') || undefined}
-				data-affects={i.affects.join(' ') || undefined}
-				data-patrons={i.patrons.join(' ') || undefined}
-				data-text={plain(`${i.name} ${i.prerequisite ?? ''} ${i.summaryHtml} ${i.html}`)}
-			>
-				<summary class="ab-inv-row">
-					<span class="ab-inv__name">{i.name}</span>
-					<span class={i.shortPrerequisite ? 'ab-inv__pre' : 'ab-inv__pre ab-inv__pre--none'}>{i.shortPrerequisite || '—'}</span>
-					<span class="ab-inv__sum" set:html={i.summaryHtml} />
-				</summary>
-				<div class="ab-inv__body">
-					{i.prerequisiteHtml && (
-						<p class="ab-feat__pre">
-							<em>
-								Prerequisite: <Fragment set:html={i.prerequisiteHtml} />
-							</em>
-						</p>
-					)}
-					<Fragment set:html={i.html} />
-				</div>
-			</details>
-		))
-	}
-</div>
+<InvocationTable rows={rows} />
 
 <script>
 	const tools = document.querySelector<HTMLElement>('[data-ab-inv-tools]');

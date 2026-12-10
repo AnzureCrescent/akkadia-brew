@@ -1,6 +1,7 @@
 # Eldritch invocations for the warlock from the books (not the Alternate Warlock, which has its own
-# on GMBinder). Shown on /dnd/classes/warlock/invocations/ in one table, and listed under each
-# pact on /dnd/classes/warlock/pact-boons/ (see src/lib/dnd/invocations.ts).
+# on GMBinder). Shown on /dnd/classes/warlock/invocations/ in one table, and on the page of each
+# pact boon the brew adds (/dnd/classes/warlock/pact-of-the-doll/…), the ones that pact can use
+# (see src/lib/dnd/invocations.ts).
 #
 # Each invocation:
 #   name:          as in the brew. Names must be different from each other.
