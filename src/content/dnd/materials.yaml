@@ -75,3 +75,82 @@
   dc: 6
   cost: 2
   time: 2
+
+# Catalysts ---------------------------------------------------------------------
+# One per sin (the seven of Limbus Company, plus Madness and Angst), named as humors.
+#   sin, color   the sin it carries and its color
+#   keywords     a few short traits
+#   lore         how the sin feels, as a state of mind (Claude's words; edit freely)
+#   corruption   how a creature that gives in too far starts to look or act (flavor only)
+
+- name: Choler
+  type: Catalysts
+  sin: Wrath
+  color: red
+  keywords: [Indiscriminate, Spreading, Boiling over, Frenzy]
+  lore: Feeling that rushes outward before reason can catch it. Wrath doesn't choose its targets with care; once it catches, it spreads like a grass fire to whoever is near, and it often starts where someone felt wronged or made small.
+  corruption: Heat that never leaves the skin, a temper that flares at the slightest thing, and blows that land on whoever happens to be closest.
+
+- name: Ardor
+  type: Catalysts
+  sin: Lust
+  color: orange
+  keywords: [Bonds, Kinship, Contagion, Two-way]
+  lore: More than desire of the flesh, lust is the urge to bind and to spread. It forges blood ties and families, and it carries ideas from one mind into the next like an infection. It runs both ways, holding the one who wants as tightly as the one who is wanted.
+  corruption: An inability to let go of anything they think of as theirs, a growing circle of kin, followers or copies, and habits of theirs that start turning up in the people around them.
+
+- name: Torpor
+  type: Catalysts
+  sin: Sloth
+  color: yellow
+  keywords: [Inertia, Stubbornness, Weight, Idleness]
+  lore: The weight that keeps things as they are. Sloth is inertia and a stubbornness that won't be moved, and the hollow pastimes that fill the hours instead of changing anything. From the outside, it can look a lot like steadfastness.
+  corruption: Routines and places that harden around them, and a refusal to change course even when staying put will kill them.
+
+- name: Avidity
+  type: Catalysts
+  sin: Gluttony
+  color: green
+  keywords: [Craving, Greed, Reaching, Never enough]
+  lore: Reaching for more for its own sake. Gluttony is a hand that is always seeking, a hunger for food, for things, or for growth that never arrives at enough, spreading like roots in search of the next thing to take in.
+  corruption: Eating past hunger and taking past need, hoards that keep growing, and nothing they own ever seeming to be enough.
+
+- name: Melancholy
+  type: Catalysts
+  sin: Gloom
+  color: cyan
+  keywords: [Adrift, Stagnation, Self-pity, Sorrow]
+  lore: Feeling that turns inward and sinks. Gloom is drifting without direction, still water that never moves, sorrow and self-pity that ask nothing of the world except to be left to their weight.
+  corruption: Color draining from them, a slow stop to trying, and a heaviness that others feel settle on them just by standing close.
+
+- name: Hubris
+  type: Catalysts
+  sin: Pride
+  color: blue
+  keywords: [Primacy, Self-importance, Confidence, At any cost]
+  lore: The need to stand above. Pride begins as confidence and swells into self-importance, and it will climb past every obstacle to come out on top, whatever that costs anyone else, itself included.
+  corruption: Never admitting fault, demanding deference, and a readiness to break rather than bow.
+
+- name: Rancor
+  type: Catalysts
+  sin: Envy
+  color: purple
+  keywords: [Resentment, Comparison, Self-dissatisfaction, Grudges]
+  lore: "A lowered sense of self that needs something outside to wake it: another's light, another's slight. Envy is resentment and dissatisfaction with who you are, the wish to have what others have or to be someone else, and grudges that are personal even when they run one way. It is pride's opposite face, and yet the two can live in the same heart."
+  corruption: Keeping score, fixing on a rival, and slowly taking on the manner and even the look of the one they envy, until less and less of who they were is left.
+
+- name: Lunacy
+  type: Catalysts
+  sin: Madness
+  color: white
+  keywords: [Unmoored, Obsession, Fracture, Revelation]
+  lore: The mind coming loose from the world it shares with everyone else. Madness sees patterns no one else can, holds to them past all reason, and treats every crack in reality as a door.
+  corruption: Talking to what isn't there, finding signs in everything, and laughter at all the wrong moments.
+
+- name: Dread
+  type: Catalysts
+  sin: Angst
+  color: black
+  keywords: [Foreboding, Anxiety, Helplessness, The void]
+  lore: Fear with no object, braced for a blow that hasn't come yet. Angst is the certainty that something is wrong and the helplessness of not knowing what, a dark that is felt more than seen.
+  corruption: Sleepless watchfulness, threats seen in every shadow, and a paralysis that keeps them from acting for fear of what comes next.

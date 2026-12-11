@@ -1,7 +1,16 @@
 import { getCollection } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
+import { withBase } from '../url';
 import { inlineMarkdown } from './feats';
+
+/** inlineMarkdown, plus [links](/dnd/…/), which get the base path (a recipe's materials link catalysts). */
+function inlineWithLinks(text: string): string {
+	return inlineMarkdown(text).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label: string, href: string) => {
+		const url = href.startsWith('/') ? withBase(href.slice(1)) : href;
+		return `<a href="${url}">${label}</a>`;
+	});
+}
 
 /** The cooking recipes, from src/content/dnd/recipes.yaml, for the Recipes page (RecipeFinder.astro). */
 
@@ -54,7 +63,7 @@ async function load(): Promise<Recipe[]> {
 		kind: e.data.kind,
 		tier: e.data.tier,
 		makes: e.data.makes,
-		materialsHtml: e.data.materials.map(inlineMarkdown),
+		materialsHtml: e.data.materials.map(inlineWithLinks),
 		needs: e.data.needs,
 		hours: e.data.hours,
 		dc: e.data.dc,

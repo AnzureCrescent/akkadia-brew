@@ -6,6 +6,12 @@
 
 - date: 2026-12-10
   system: dnd
+  title: Catalysts and Essences
+  link: /dnd/crafting/materials/#essences
+  note: "The Materials page now has the four essences, one for each force of magic (arcane, divine, primal and eldritch), and the nine catalysts, alchemical reagents that each carry a sin: Choler (Wrath, red), Ardor (Lust, orange), Torpor (Sloth, yellow), Avidity (Gluttony, green), Melancholy (Gloom, cyan), Hubris (Pride, blue), Rancor (Envy, purple), Lunacy (Madness, white) and Dread (Angst, black). Each catalyst has keywords, what the sin feels like, and the signs that a creature is giving in to it. Every recipe now names the catalyst that fits what it does (Rancor for the Meat Feasts, Choler for Flame Breathing Jerky, Hubris for Heroes' Feast…) and links to it, and Cooking lists essences and catalysts among its ingredient categories."
+
+- date: 2026-12-10
+  system: dnd
   title: Cooking and Recipes
   link: /dnd/crafting/recipes/
   note: "Cooking now has its full rules (tools, the quick reference, fresh ingredients and staples, expiration, satiety, the cooking check, exotic meals and camp meals), and a new Recipes page lists all 20 feasts, rations and snacks in one table: materials, time and DC, and what each one does, with each feast's own numbers written in. Filter by kind, or pick the ingredients you have to see what you can cook. The Meat Feasts' creature gifts and the spells some recipes use are summed up on the page, and the Chef feats now link to the recipes. Also in Crafting: a new Silvered weapon property; the Fragile weapon modification gives Fragile (2) and can't be combined with Masterwork; armor Masterwork's damage reduction uses the armor's own type (or one you choose); and Aerodynamic armor halves falling damage."

@@ -733,7 +733,7 @@ export const collections = {
 	 * /dnd/crafting/materials/.
 	 */
 	dndMaterials: defineCollection({
-		loader: markdownListLoader('./src/content/dnd/materials.yaml', ['lore', 'weapons', 'armor']),
+		loader: markdownListLoader('./src/content/dnd/materials.yaml', ['lore', 'weapons', 'armor', 'corruption']),
 		schema: z.strictObject({
 			name: text,
 			/** Its type: MATERIAL_TYPES in src/lib/dnd/materials.ts, each a table on the Materials page. */
@@ -749,7 +749,13 @@ export const collections = {
 			/** ...and the multipliers for the cost and the time. Leave all three out if it has none. */
 			cost: z.number().positive().optional(),
 			time: z.number().positive().optional(),
-			/** Filled in by the loader: lore, weapons and armor as HTML. */
+			/** Catalysts: the sin it carries ("Wrath"), its color, a few keywords, and how a creature
+			 * that gives in too far starts to look or act (Markdown). Its lore: is how the sin feels. */
+			sin: text.optional(),
+			color: z.enum(['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple', 'white', 'black']).optional(),
+			keywords: z.array(text).optional(),
+			corruption: text.optional(),
+			/** Filled in by the loader: lore, weapons, armor and corruption as HTML. */
 			html: z.record(z.string(), z.string()),
 		}),
 	}),

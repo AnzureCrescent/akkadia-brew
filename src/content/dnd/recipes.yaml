@@ -3,7 +3,7 @@
 #   kind       Feast, Ration or Snack
 #   tier       the recipe's Tier (1 to 4)
 #   makes      how many it makes (rations and snacks; leave it out for a feast)
-#   materials  one line per material, as in the brew's Materials column (Markdown)
+#   materials  one line per material, as in the brew's Materials column (Markdown; [links](/dnd/…/) work)
 #   needs      for "What can I cook?": the main ingredients it needs, from fresh, meat, fish,
 #              catalyst, essence and ration ("material" lines don't count: any ingredient will do)
 #   hours, dc  its crafting time and DC
@@ -80,7 +80,7 @@
   tier: 1
   materials:
     - "1 meat from a creature that deals poison damage (Tier 1)"
-    - "2 catalysts (black) (Tier 1)"
+    - "2 [Torpor](/dnd/crafting/materials/#torpor) (Tier 1)"
     - "1 material (Tier 1)"
     - "2 rations"
   needs: [meat, catalyst, ration]
@@ -113,7 +113,7 @@
   tier: 2
   materials:
     - "1 meat (Tier 2)"
-    - "1 catalyst (Tier 1)"
+    - "1 [Ardor](/dnd/crafting/materials/#ardor) (Tier 1)"
     - "1 material (Tier 2)"
     - "1 material (Tier 1)"
     - "2 rations"
@@ -137,7 +137,7 @@
   tier: 2
   materials:
     - "1 meat (Tier 2)"
-    - "1 catalyst (Tier 1)"
+    - "1 [Rancor](/dnd/crafting/materials/#rancor) (Tier 1)"
     - "1 material (Tier 2)"
     - "1 material (Tier 1)"
     - "2 rations"
@@ -164,8 +164,8 @@
   tier: 2
   materials:
     - "1 meat from a creature with elemental resistance or immunity (Tier 2)"
-    - "2 catalysts (Tier 1)"
-    - "1 primal essence (Tier 1)"
+    - "2 [Rancor](/dnd/crafting/materials/#rancor) (Tier 1)"
+    - "1 [primal essence](/dnd/crafting/materials/#essences) (Tier 1)"
     - "2 materials (Tier 2)"
     - "2 materials (Tier 1)"
     - "2 rations"
@@ -180,8 +180,8 @@
   kind: Feast
   tier: 2
   materials:
-    - "4 catalysts (white) (Tier 2)"
-    - "2 divine essences (Tier 1)"
+    - "4 [Hubris](/dnd/crafting/materials/#hubris) (Tier 2)"
+    - "2 [divine essences](/dnd/crafting/materials/#essences) (Tier 1)"
     - "4 materials (Tier 2)"
     - "4 rations"
   needs: [catalyst, essence, ration]
@@ -196,7 +196,7 @@
   tier: 3
   materials:
     - "1 fresh ingredient (Tier 3)"
-    - "1 catalyst (Tier 2)"
+    - "1 [Ardor](/dnd/crafting/materials/#ardor) (Tier 2)"
     - "2 materials (Tier 2)"
     - "2 materials (Tier 1)"
     - "2 rations"
@@ -220,7 +220,7 @@
   tier: 3
   materials:
     - "1 meat (Tier 3)"
-    - "1 catalyst (Tier 2)"
+    - "1 [Rancor](/dnd/crafting/materials/#rancor) (Tier 2)"
     - "2 materials (Tier 2)"
     - "2 materials (Tier 1)"
     - "2 rations"
@@ -248,7 +248,7 @@
   tier: 4
   materials:
     - "1 meat (Tier 4)"
-    - "1 catalyst (Tier 3)"
+    - "1 [Rancor](/dnd/crafting/materials/#rancor) (Tier 3)"
     - "3 materials (Tier 2)"
     - "3 materials (Tier 1)"
     - "1 ration"
@@ -277,7 +277,7 @@
   tier: 4
   materials:
     - "1 fresh ingredient (Tier 4)"
-    - "1 catalyst (Tier 3)"
+    - "1 [Ardor](/dnd/crafting/materials/#ardor) (Tier 3)"
     - "3 materials (Tier 2)"
     - "3 materials (Tier 1)"
     - "1 ration"
@@ -301,7 +301,7 @@
   tier: 1
   makes: 10
   materials:
-    - "1 catalyst (green) (Tier 1)"
+    - "1 [Avidity](/dnd/crafting/materials/#avidity) (Tier 1)"
     - "1 material (Tier 1)"
     - "1 ration"
   needs: [catalyst, ration]
@@ -330,7 +330,7 @@
   makes: 5
   materials:
     - "1 meat from a creature immune to fire damage (Tier 1)"
-    - "2 catalysts (Tier 1)"
+    - "2 [Choler](/dnd/crafting/materials/#choler) (Tier 1)"
     - "1 material (Tier 1)"
   needs: [meat, catalyst]
   hours: 6
@@ -351,7 +351,7 @@
   tier: 1
   makes: 5
   materials:
-    - "2 catalysts (green) (Tier 1)"
+    - "2 [Dread](/dnd/crafting/materials/#dread) (Tier 1)"
     - "2 materials (Tier 1)"
     - "1 ration"
   needs: [catalyst, ration]
@@ -386,7 +386,7 @@
   makes: 5
   materials:
     - "1 ingredient from a creature with blindsight or tremorsense"
-    - "1 catalyst (Tier 1)"
+    - "1 [Lunacy](/dnd/crafting/materials/#lunacy) (Tier 1)"
     - "1 material (Tier 1)"
     - "1 ration (optional, +1 DC)"
   needs: [fresh, catalyst]

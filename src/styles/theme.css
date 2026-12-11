@@ -4414,3 +4414,76 @@ html[data-ab-pact] .sl-markdown-content .ab-pact-card:not([aria-current='true'])
 		content: ' · ';
 	}
 }
+
+/* Catalysts (CatalystList.astro): dictionary-style entries, a swatch of each sin's color.
+   The sin colors are the same in light and dark mode; the swatch's border keeps white and black visible. */
+:root[data-sys='dnd'] {
+	--ab-sin-red: #e0241b;
+	--ab-sin-orange: #f07818;
+	--ab-sin-yellow: #f2d20a;
+	--ab-sin-green: #2fbf2f;
+	--ab-sin-cyan: #22d3d3;
+	--ab-sin-blue: #2a3fd6;
+	--ab-sin-purple: #8a2be2;
+	--ab-sin-white: #ffffff;
+	--ab-sin-black: #111111;
+}
+.sl-markdown-content .ab-cats {
+	margin-top: 1.25rem;
+}
+.sl-markdown-content .ab-cat {
+	padding-block: 1rem 0.25rem;
+	border-top: 1px solid var(--ab-line);
+}
+.sl-markdown-content .ab-cat:first-child {
+	border-top: 0;
+	padding-top: 0;
+}
+.sl-markdown-content .ab-cat > * {
+	margin-top: 0.5rem;
+}
+.sl-markdown-content .ab-cat__name {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25rem 0.75rem;
+	margin: 0;
+}
+.sl-markdown-content .ab-cat__sin {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	color: var(--ab-muted);
+	font-family: var(--sl-font);
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+.sl-markdown-content .ab-cat__swatch {
+	display: inline-block;
+	width: 0.85rem;
+	height: 0.85rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 50%;
+}
+.ab-cat__swatch[data-color='red'] { background: var(--ab-sin-red); }
+.ab-cat__swatch[data-color='orange'] { background: var(--ab-sin-orange); }
+.ab-cat__swatch[data-color='yellow'] { background: var(--ab-sin-yellow); }
+.ab-cat__swatch[data-color='green'] { background: var(--ab-sin-green); }
+.ab-cat__swatch[data-color='cyan'] { background: var(--ab-sin-cyan); }
+.ab-cat__swatch[data-color='blue'] { background: var(--ab-sin-blue); }
+.ab-cat__swatch[data-color='purple'] { background: var(--ab-sin-purple); }
+.ab-cat__swatch[data-color='white'] { background: var(--ab-sin-white); }
+.ab-cat__swatch[data-color='black'] { background: var(--ab-sin-black); }
+.sl-markdown-content .ab-cat__keys {
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+	font-style: italic;
+}
+.sl-markdown-content .ab-cat__corruption p {
+	font-size: 0.9375rem;
+}
+.sl-markdown-content .ab-cat__swatch:is([data-color='white'], [data-color='black']) {
+	border-color: var(--ab-muted);
+}

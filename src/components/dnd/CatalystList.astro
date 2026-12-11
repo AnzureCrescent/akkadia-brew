@@ -1,0 +1,38 @@
+---
+/**
+ * The Catalysts section of the Materials page: one entry per catalyst, like a dictionary entry.
+ * Its name, the sin it carries with a swatch of the sin's color, its keywords, how the sin feels,
+ * and its signs of corruption. Each entry's id is the catalyst's name (#choler), which the recipes
+ * link to.
+ *   <CatalystList />
+ * Data: the type: Catalysts entries in src/content/dnd/materials.yaml, in file order.
+ */
+import { getMaterials } from '../../lib/dnd/materials';
+
+const catalysts = (await getMaterials()).filter((m) => m.type === 'Catalysts');
+---
+
+<div class="ab-cats">
+	{
+		catalysts.map((c) => (
+			<section class="ab-cat" id={c.anchor}>
+				<h3 class="ab-cat__name">
+					{c.name}
+					<span class="ab-cat__sin">
+						<span class="ab-cat__swatch" data-color={c.color} aria-hidden="true" />
+						{c.sin} · {c.color}
+					</span>
+				</h3>
+				{c.keywords && <p class="ab-cat__keys">{c.keywords.join(' · ')}</p>}
+				<Fragment set:html={c.loreHtml} />
+				{c.corruptionHtml && (
+					<div class="ab-cat__corruption">
+						<p>
+							<strong>Signs of corruption.</strong> <Fragment set:html={c.corruptionHtml.replace(/^<p>|<\/p>\s*$/g, '')} />
+						</p>
+					</div>
+				)}
+			</section>
+		))
+	}
+</div>

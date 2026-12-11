@@ -1,13 +1,14 @@
 ---
 title: Materials
-description: The named materials, and what each one does to the weapons and armor made from it.
+description: The named materials, what each one does to the weapons and armor made from it, the four essences, and the nine sin catalysts.
 sidebar:
   order: 1
 ---
 
+import CatalystList from '~/components/dnd/CatalystList.astro';
 import MaterialTable from '~/components/dnd/MaterialTable.astro';
 
-A named material does more than a plain material of its type: it changes the weapon or armor made from it. They're listed here by type. The line under each name is what it does to the job of [making weapons and armor](/dnd/crafting/weapons-and-armor/#material-modifiers): its DC modifier, and what the cost and time are multiplied by. For Tiers, value, and gathering, see the [Crafting overview](/dnd/crafting/).
+A named material does more than a plain material of its type: named metals and woods change the weapon or armor made from them, each essence holds one of the four forces of magic, and each catalyst carries a sin. They're listed here by type. The line under each name is what it does to the job of [making weapons and armor](/dnd/crafting/weapons-and-armor/#material-modifiers): its DC modifier, and what the cost and time are multiplied by. For Tiers, value, and gathering, see the [Crafting overview](/dnd/crafting/).
 
 ## Metals
 
@@ -21,6 +22,20 @@ You gather wood with Athletics.
 
 <MaterialTable type="Wood" />
 
+## Essences
+
+You gather essences with Arcana.
+
+Essences are magic in material form. There are four, one for each force of magic: **arcane**, **divine**, **primal**, and **eldritch**. Like any material, an essence you gather has a Tier. Arcanists work with them, and some [recipes](/dnd/crafting/recipes/) call for a particular one.
+
+## Catalysts
+
+You gather catalysts with Nature or an herbalism kit.
+
+Catalysts are alchemical reagents, and each one carries a state of mind: one of the seven sins, or Madness or Angst. Each takes its sin's color, and, like any material, a catalyst you gather has a Tier. Alchemists and poisoners work with them, and cooks use them in [recipes](/dnd/crafting/recipes/).
+
+<CatalystList />
+
 ## Other Types
 
-Cloth, gems, essences, and catalysts have no named materials yet. Cooking ingredients don't go by name: a recipe asks for a category and a Tier (see [Cooking](/dnd/crafting/cooking/)).
+Cloth and gems have no named materials yet. Cooking ingredients don't go by name: a recipe asks for a category and a Tier (see [Cooking](/dnd/crafting/cooking/)).
