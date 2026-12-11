@@ -4487,3 +4487,56 @@ html[data-ab-pact] .sl-markdown-content .ab-pact-card:not([aria-current='true'])
 .sl-markdown-content .ab-cat__swatch:is([data-color='white'], [data-color='black']) {
 	border-color: var(--ab-muted);
 }
+
+/* The Forge Planner's damage line, and the damage line on Weapon Modifications rows (Fits your weapon). */
+.sl-markdown-content .ab-forge__dmg {
+	margin-block: 0 0.75rem;
+	color: var(--ab-muted);
+	font-size: 0.9375rem;
+}
+.sl-markdown-content .ab-mod__dmg {
+	display: block;
+	margin-top: 0.25rem;
+	color: var(--ab-ink);
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+.sl-markdown-content .ab-mod__dmg[hidden] {
+	display: none;
+}
+
+/* Smithing's Damage Scaling: each scale as a row of steps with arrows between them. */
+.sl-markdown-content ol.ab-scale {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem 0.5rem;
+	margin: 0.75rem 0 1rem;
+	padding: 0;
+	list-style: none;
+}
+.sl-markdown-content ol.ab-scale > li {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+}
+.sl-markdown-content ol.ab-scale > li b {
+	margin: 0;
+	padding: 0.2rem 0.6rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-radius: 999px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.sl-markdown-content ol.ab-scale > li:last-child b {
+	border-color: var(--ab-gold);
+}
+.sl-markdown-content ol.ab-scale > li:not(:last-child)::after {
+	content: '→';
+	color: var(--ab-muted);
+	font-family: system-ui, sans-serif;
+	line-height: 1;
+}

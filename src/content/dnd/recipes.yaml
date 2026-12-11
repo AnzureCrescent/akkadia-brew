@@ -113,7 +113,7 @@
   tier: 2
   materials:
     - "1 meat (Tier 2)"
-    - "1 [Ardor](/dnd/crafting/materials/#ardor) (Tier 1)"
+    - "1 [catalyst](/dnd/crafting/materials/#catalysts) (Tier 1)"
     - "1 material (Tier 2)"
     - "1 material (Tier 1)"
     - "2 rations"
@@ -137,7 +137,7 @@
   tier: 2
   materials:
     - "1 meat (Tier 2)"
-    - "1 [Rancor](/dnd/crafting/materials/#rancor) (Tier 1)"
+    - "1 [catalyst](/dnd/crafting/materials/#catalysts) (Tier 1)"
     - "1 material (Tier 2)"
     - "1 material (Tier 1)"
     - "2 rations"
@@ -164,7 +164,7 @@
   tier: 2
   materials:
     - "1 meat from a creature with elemental resistance or immunity (Tier 2)"
-    - "2 [Rancor](/dnd/crafting/materials/#rancor) (Tier 1)"
+    - "2 [catalysts](/dnd/crafting/materials/#catalysts) (Tier 1)"
     - "1 [primal essence](/dnd/crafting/materials/#essences) (Tier 1)"
     - "2 materials (Tier 2)"
     - "2 materials (Tier 1)"
@@ -180,7 +180,7 @@
   kind: Feast
   tier: 2
   materials:
-    - "4 [Hubris](/dnd/crafting/materials/#hubris) (Tier 2)"
+    - "4 [Lunacy](/dnd/crafting/materials/#lunacy) (Tier 2)"
     - "2 [divine essences](/dnd/crafting/materials/#essences) (Tier 1)"
     - "4 materials (Tier 2)"
     - "4 rations"
@@ -196,7 +196,7 @@
   tier: 3
   materials:
     - "1 fresh ingredient (Tier 3)"
-    - "1 [Ardor](/dnd/crafting/materials/#ardor) (Tier 2)"
+    - "1 [catalyst](/dnd/crafting/materials/#catalysts) (Tier 2)"
     - "2 materials (Tier 2)"
     - "2 materials (Tier 1)"
     - "2 rations"
@@ -220,7 +220,7 @@
   tier: 3
   materials:
     - "1 meat (Tier 3)"
-    - "1 [Rancor](/dnd/crafting/materials/#rancor) (Tier 2)"
+    - "1 [catalyst](/dnd/crafting/materials/#catalysts) (Tier 2)"
     - "2 materials (Tier 2)"
     - "2 materials (Tier 1)"
     - "2 rations"
@@ -248,7 +248,7 @@
   tier: 4
   materials:
     - "1 meat (Tier 4)"
-    - "1 [Rancor](/dnd/crafting/materials/#rancor) (Tier 3)"
+    - "1 [catalyst](/dnd/crafting/materials/#catalysts) (Tier 3)"
     - "3 materials (Tier 2)"
     - "3 materials (Tier 1)"
     - "1 ration"
@@ -277,7 +277,7 @@
   tier: 4
   materials:
     - "1 fresh ingredient (Tier 4)"
-    - "1 [Ardor](/dnd/crafting/materials/#ardor) (Tier 3)"
+    - "1 [catalyst](/dnd/crafting/materials/#catalysts) (Tier 3)"
     - "3 materials (Tier 2)"
     - "3 materials (Tier 1)"
     - "1 ration"
@@ -330,7 +330,7 @@
   makes: 5
   materials:
     - "1 meat from a creature immune to fire damage (Tier 1)"
-    - "2 [Choler](/dnd/crafting/materials/#choler) (Tier 1)"
+    - "2 [catalysts](/dnd/crafting/materials/#catalysts) (Tier 1)"
     - "1 material (Tier 1)"
   needs: [meat, catalyst]
   hours: 6
@@ -386,7 +386,7 @@
   makes: 5
   materials:
     - "1 ingredient from a creature with blindsight or tremorsense"
-    - "1 [Lunacy](/dnd/crafting/materials/#lunacy) (Tier 1)"
+    - "1 [catalyst](/dnd/crafting/materials/#catalysts) (Tier 1)"
     - "1 material (Tier 1)"
     - "1 ration (optional, +1 DC)"
   needs: [fresh, catalyst]

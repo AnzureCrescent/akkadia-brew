@@ -6,9 +6,15 @@
 
 - date: 2026-12-10
   system: dnd
+  title: Smithing
+  link: /dnd/crafting/smithing/
+  note: "A new Smithing page in Crafting: how smithing works (tools, the quick reference and the smithing check), the smith's small jobs (maintaining gear for a Quality Die, quick changes to a weapon such as making it heavy or silvering it, and repairs, which also fix Fragile wear), and the Damage Scaling that every modification raising or lowering a weapon's damage follows. The Forge Planner now shows a weapon's damage after its modifications, and picking your weapon on Weapon Modifications shows what each one does to its damage. Crafting's pages are grouped in the sidebar by profession, Smithing and Cooking. Whetblades on Mundane Items have their full rules: applying an affinity takes an hour and a DC 15 smithing check, and a magic item can't take one unless its only magic is a +1, +2 or +3 bonus."
+
+- date: 2026-12-10
+  system: dnd
   title: Catalysts and Essences
   link: /dnd/crafting/materials/#essences
-  note: "The Materials page now has the four essences, one for each force of magic (arcane, divine, primal and eldritch), and the nine catalysts, alchemical reagents that each carry a sin: Choler (Wrath, red), Ardor (Lust, orange), Torpor (Sloth, yellow), Avidity (Gluttony, green), Melancholy (Gloom, cyan), Hubris (Pride, blue), Rancor (Envy, purple), Lunacy (Madness, white) and Dread (Angst, black). Each catalyst has keywords, what the sin feels like, and the signs that a creature is giving in to it. Every recipe now names the catalyst that fits what it does (Rancor for the Meat Feasts, Choler for Flame Breathing Jerky, Hubris for Heroes' Feast…) and links to it, and Cooking lists essences and catalysts among its ingredient categories."
+  note: "The Materials page now has the four essences, one for each force of magic (arcane, divine, primal and eldritch), and the nine catalysts, alchemical reagents that each carry a sin: Choler (Wrath, red), Ardor (Lust, orange), Torpor (Sloth, yellow), Avidity (Gluttony, green), Melancholy (Gloom, cyan), Hubris (Pride, blue), Rancor (Envy, purple), Lunacy (Madness, white) and Dread (Angst, black). Each catalyst has keywords, what the sin feels like, and the signs that a creature is giving in to it. Recipes that need a particular catalyst or essence now name it and link to it, and Cooking lists essences and catalysts among its ingredient categories."
 
 - date: 2026-12-10
   system: dnd

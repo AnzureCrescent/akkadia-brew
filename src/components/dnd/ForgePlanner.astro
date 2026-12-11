@@ -11,12 +11,15 @@
  * (Masterwork makes an item masterwork, Exotic makes it exotic, Elegant gives it elegant…); the
  * checks are src/lib/dnd/forge-fit.ts. A picked one that stops fitting is unticked.
  * Weapons whose group has no Weapon Creation row yet can be picked, but get no numbers.
+ * For a weapon, the modifications that change the damage die add up to a net number of steps, and
+ * the Damage box shows the result on the Damage Scaling (Smithing page; damageChange() in forge-fit.ts).
  */
 import { getArmor } from '../../lib/dnd/armor';
 import { getDnd } from '../../lib/dnd/data';
-import { armorRow, armorState, getForging, halfPrice, weaponRow, weaponState } from '../../lib/dnd/forging';
+import { armorRow, armorState, getForging, halfPrice, SCALING_PAGE, weaponDice, weaponRow, weaponState } from '../../lib/dnd/forging';
 import { RANKS, signed } from '../../lib/dnd/forge-fit';
 import { getMaterials } from '../../lib/dnd/materials';
+import { withBase } from '../../lib/url';
 
 const [dnd, armor, forging, materials] = await Promise.all([getDnd(), getArmor(), getForging(), getMaterials()]);
 
@@ -36,6 +39,7 @@ const weaponItems = [...dnd.groups]
 					row: row ? { name: row.name, hours: row.hours, dc: row.dc } : null,
 					missing: row ? undefined : g.name,
 					state: weaponState(w),
+					...weaponDice(w),
 				};
 			}),
 	}));
@@ -68,6 +72,7 @@ const toMod = (m: (typeof forging.weaponMods)[number]) => ({
 	hours: m.hours,
 	fits: m.fits,
 	gives: m.gives,
+	dieSteps: m.dieSteps,
 });
 const byRank = <T extends { rank: string; name: string }>(list: T[]) =>
 	list.slice().sort((a, b) => RANKS.indexOf(a.rank as never) - RANKS.indexOf(b.rank as never) || a.name.localeCompare(b.name));
@@ -79,6 +84,7 @@ const data = {
 	items: Object.fromEntries([...weaponItems, ...armorItems].flatMap((g) => g.items.map((i) => [i.id, i]))),
 	mods: { weapon: weaponMods.map(toMod), armor: armorMods.map(toMod) },
 	materials: mats.map((m) => ({ name: m.name, dc: m.dc!, cost: m.cost!, time: m.time! })),
+	scaling: withBase(SCALING_PAGE),
 };
 const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.costLabel].filter(Boolean).join(' · ');
 ---
@@ -152,7 +158,9 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 				<div class="ab-stat"><b>Cost</b><span data-total-cost></span></div>
 				<div class="ab-stat"><b>DC</b><span data-total-dc></span></div>
 				<div class="ab-stat"><b>Time</b><span data-total-time></span></div>
+				<div class="ab-stat" data-dmg-stat hidden><b>Damage</b><span data-total-dmg></span></div>
 			</div>
+			<p class="ab-forge__dmg" data-dmg-note hidden></p>
 			<div class="ab-scroll">
 				<table class="ab-table ab-stack ab-forge__steps">
 					<thead>
@@ -167,7 +175,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 </div>
 
 <script>
-	import { apply, fits, gp, signed, times, type ForgeState, type ModCondition, type ModGives } from '../../lib/dnd/forge-fit';
+	import { apply, damageChange, fits, gp, signed, times, type ForgeState, type ModCondition, type ModGives } from '../../lib/dnd/forge-fit';
 
 	interface Item {
 		id: string;
@@ -177,6 +185,8 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 		row: { name: string; hours: number; dc: number } | null;
 		missing?: string;
 		state: ForgeState;
+		dice?: string;
+		versatile?: string;
 	}
 	interface ModData {
 		name: string;
@@ -187,11 +197,13 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 		hours: number;
 		fits?: ModCondition[];
 		gives?: ModGives;
+		dieSteps: number;
 	}
 	interface Data {
 		items: Record<string, Item>;
 		mods: { weapon: ModData[]; armor: ModData[] };
 		materials: { name: string; dc: number; cost: number; time: number }[];
+		scaling: string;
 	}
 
 	const box = document.querySelector<HTMLElement>('[data-ab-forge]');
@@ -329,6 +341,30 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			$('[data-total-cost]').textContent = `${gp(cost)} gp`;
 			$('[data-total-dc]').textContent = String(dc);
 			$('[data-total-time]').textContent = `${days} DT`;
+			drawDamage(item, picked);
+		}
+
+		/** The Damage box: the weapon's damage after its modifications, on the Damage Scaling. */
+		function drawDamage(item: Item, picked: ModData[]) {
+			const stat = $<HTMLElement>('[data-dmg-stat]');
+			const note = $<HTMLElement>('[data-dmg-note]');
+			const steps = picked.reduce((n, m) => n + m.dieSteps, 0);
+			const change = item.state.kind === 'weapon' ? damageChange(item, steps) : null;
+			stat.hidden = !change;
+			note.hidden = true;
+			note.replaceChildren();
+			if (change) $('[data-total-dmg]').textContent = change.to;
+			if (item.state.kind !== 'weapon' || !picked.some((m) => m.dieSteps)) return;
+			const link = document.createElement('a');
+			link.href = data.scaling;
+			link.textContent = 'Damage Scaling';
+			const moved = steps === 0 ? 'The changes cancel out' : `${steps > 0 ? 'Up' : 'Down'} ${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'step' : 'steps'}`;
+			if (change) {
+				note.append(`Damage: ${change.from} → ${change.to}. ${moved} on the `, link, '.');
+			} else {
+				note.append(`Damage: ${item.dice ?? 'this weapon’s damage'} isn’t on the `, link, ', so ask your DM what the modifications do to it.');
+			}
+			note.hidden = false;
 		}
 
 		box.addEventListener('change', draw);

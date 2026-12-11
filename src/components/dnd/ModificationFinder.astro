@@ -11,11 +11,12 @@
  *
  * Filters: a search box, the rank, and for weapons "Fits your weapon": pick one of the site's
  * weapons, and only the modifications it can take stay (checked by src/lib/dnd/forge-fit.ts against
- * the weapon as it is; "masterwork" counts as met). Nothing is kept on the device. A link to
- * #<modification> opens that row, even if the filters hide it.
+ * the weapon as it is; "masterwork" counts as met). With a weapon picked, each row that changes the
+ * damage die also shows that weapon's damage after it, on the Damage Scaling (Smithing page).
+ * Nothing is kept on the device. A link to #<modification> opens that row, even if the filters hide it.
  */
 import { getDnd } from '../../lib/dnd/data';
-import { getForging, modCostParts, weaponState } from '../../lib/dnd/forging';
+import { getForging, modCostParts, weaponDice, weaponState } from '../../lib/dnd/forging';
 import { fits, RANKS } from '../../lib/dnd/forge-fit';
 
 interface Props {
@@ -31,10 +32,15 @@ const noun = kind === 'weapon' ? 'weapon' : 'armor';
 // Fits your weapon: for each weapon, the rows (by position) of the modifications it can take.
 const dnd = kind === 'weapon' ? await getDnd() : undefined;
 const groups = dnd ? [...dnd.groups].sort((a, b) => a.order - b.order) : [];
-const fitMap: Record<string, number[]> = {};
+// Also each weapon's name and damage dice, for the damage line on rows that change the die.
+const fitMap: Record<string, { fits: number[]; name: string; dice?: string; versatile?: string }> = {};
 for (const w of dnd?.weapons ?? []) {
 	const state = weaponState(w);
-	fitMap[`${w.group.id}/${w.slug}`] = mods.flatMap((m, i) => (fits(state, m.fits, true) ? [i] : []));
+	fitMap[`${w.group.id}/${w.slug}`] = {
+		fits: mods.flatMap((m, i) => (fits(state, m.fits, true) ? [i] : [])),
+		name: w.title,
+		...weaponDice(w),
+	};
 }
 
 const plain = (html: string) =>
@@ -101,6 +107,7 @@ const plain = (html: string) =>
 				id={m.anchor}
 				data-i={i}
 				data-rank={m.rank}
+				data-steps={m.dieSteps || undefined}
 				data-text={plain(`${m.name} ${m.rank} ${m.requiresHtml ?? ''} ${m.costLabel ?? ''} ${m.summaryHtml} ${m.html}`)}
 			>
 				<summary class="ab-inv-row">
@@ -117,7 +124,10 @@ const plain = (html: string) =>
 							</>
 						))}
 					</span>
-					<span class="ab-inv__sum" set:html={m.summaryHtml} />
+					<span class="ab-inv__sum">
+						<Fragment set:html={m.summaryHtml} />
+						{m.dieSteps !== 0 && <small class="ab-mod__dmg" data-dmg hidden />}
+					</span>
 				</summary>
 				<div class="ab-inv__body" set:html={m.html} />
 			</details>
@@ -126,6 +136,15 @@ const plain = (html: string) =>
 </div>
 
 <script>
+	import { damageChange } from '../../lib/dnd/forge-fit';
+
+	interface Fit {
+		fits: number[];
+		name: string;
+		dice?: string;
+		versatile?: string;
+	}
+
 	const tools = document.querySelector<HTMLElement>('[data-ab-mod-tools]');
 	if (tools) {
 		const table = document.querySelector<HTMLElement>('[data-ab-mod-table]')!;
@@ -134,14 +153,15 @@ const plain = (html: string) =>
 		const rank = tools.querySelector<HTMLSelectElement>('[data-rank]')!;
 		const weapon = tools.querySelector<HTMLSelectElement>('[data-weapon]');
 		const fitData = tools.querySelector<HTMLScriptElement>('[data-fits]');
-		const fitMap: Record<string, number[]> = fitData ? JSON.parse(fitData.textContent || '{}') : {};
+		const fitMap: Record<string, Fit> = fitData ? JSON.parse(fitData.textContent || '{}') : {};
 		const count = tools.querySelector<HTMLElement>('[data-count]')!;
 		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
 		const total = items.length;
 
 		function draw() {
 			const words = q.value.toLowerCase().replace(/[’‘]/g, "'").split(/\s+/).filter(Boolean);
-			const allowed = weapon?.value ? new Set(fitMap[weapon.value] ?? []) : null;
+			const picked = weapon?.value ? fitMap[weapon.value] : undefined;
+			const allowed = weapon?.value ? new Set(picked?.fits ?? []) : null;
 			for (const item of items) {
 				const ok =
 					words.every((word) => (item.dataset.text ?? '').includes(word)) &&
@@ -149,6 +169,16 @@ const plain = (html: string) =>
 					(!allowed || allowed.has(Number(item.dataset.i)));
 				// A row opened from a link stays, whatever the filters say.
 				item.hidden = !ok && !item.hasAttribute('data-pinned');
+				const dmg = item.querySelector<HTMLElement>('[data-dmg]');
+				if (dmg) {
+					const change = picked ? damageChange(picked, Number(item.dataset.steps)) : null;
+					dmg.hidden = !picked;
+					dmg.textContent = !picked
+						? ''
+						: change
+							? `${picked.name}: ${change.from} → ${change.to}`
+							: `${picked.name}: its damage isn't on the Damage Scaling`;
+				}
 			}
 			const shown = items.filter((i) => !i.hidden).length;
 			table.hidden = shown === 0;

@@ -275,9 +275,30 @@ export default defineConfig({
 						},
 						{
 							label: 'Crafting',
-							// Crafting overview, Materials and Cooking, from src/content/docs/dnd/crafting/,
-							// in the order set by `sidebar: order:` in each page.
-							items: [{ autogenerate: { directory: 'dnd/crafting' } }],
+							// The pages in src/content/docs/dnd/crafting/, with a group per profession that has
+							// pages of its own. A new page there has to be added here by hand.
+							items: [
+								{ label: 'Crafting overview', slug: 'dnd/crafting' },
+								{ label: 'Materials', slug: 'dnd/crafting/materials' },
+								{
+									label: 'Smithing',
+									collapsed: true,
+									items: [
+										{ label: 'Smithing rules', slug: 'dnd/crafting/smithing' },
+										{ label: 'Weapons and Armor', slug: 'dnd/crafting/weapons-and-armor' },
+										{ label: 'Weapon Modifications', slug: 'dnd/crafting/weapon-modifications' },
+										{ label: 'Armor Modifications', slug: 'dnd/crafting/armor-modifications' },
+									],
+								},
+								{
+									label: 'Cooking',
+									collapsed: true,
+									items: [
+										{ label: 'Cooking rules', slug: 'dnd/crafting/cooking' },
+										{ label: 'Recipes', slug: 'dnd/crafting/recipes' },
+									],
+								},
+							],
 						},
 					],
 				},

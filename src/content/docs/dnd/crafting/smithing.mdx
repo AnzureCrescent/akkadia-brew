@@ -1,0 +1,140 @@
+---
+title: Smithing
+description: How smithing works, the smithing check, keeping gear in shape, quick changes to weapons, repairs, and the Damage Scaling that weapon modifications follow.
+sidebar:
+  label: Smithing rules
+  order: 1.5
+---
+
+import SectionCards from '~/components/SectionCards.astro';
+
+{/* The smithing rules: the English rewrite of the server's Spanish documents WIP-13 (Herrería) and
+    WIP-15 (Mantenimiento y modificaciones). The creation tables and modifications are on their own
+    pages; whetblades are on Mundane Items. See the Project doc "Akkadia Brew - D&D crafting". */}
+
+Smithing is a popular professional interest for two kinds of adventurers: those who want to hit things with heavy metal objects, and those who want a heavy metal object between them and the thing hitting them.
+
+While relying on the village smith to do the work is often a fine choice, rolling up your sleeves and doing it yourself lets you express your creativity… and might save you a few coins along the way.
+
+Smithing is slow, grueling work, but it tolerates failure better than most crafts, and it depends more on knowing your material, since the templates you work with tend to be shared by many materials.
+
+## Tools and Ability
+
+Smithing is done with smith's tools. Trying to make an item without smith's tools will often be impossible. Proficiency with smith's tools lets you add your proficiency bonus to any smithing check.
+
+While smiths can benefit from their skills in small ways, such as [sharpening their weapons](/dnd/mundane-items/#whetblades) and [adapting their gear on the go](#maintenance-and-modifications), many of their crafting options need a fully equipped forge, which includes a hearth, an anvil, and smith's tools.
+
+## Quick Reference
+
+Each step is covered in more detail below, but the quick reference lets you follow the steps to make a smithing item in its most basic form:
+
+1. Choose the item you want to make from any of the smithing creation tables (see [Weapons and Armor](/dnd/crafting/weapons-and-armor/)).
+2. Get enough materials to cover the item's base cost (half its price). Each material counts for its Tier's value in gold: 25 gp at Tier 1 (see [Material Value](/dnd/crafting/#material-value)).
+3. Use your smith's tools to make it over the number of hours listed in its Time column. 1 DT equals 8 hours.
+4. At the end of that time, make a smithing check: 1d20 + your Strength modifier + your proficiency bonus with smith's tools.
+5. If it succeeds, the item is finished.
+6. If it fails, the crafting fails, and all the materials are lost.
+
+## The Smith's Work
+
+<SectionCards
+	cards={[
+		{
+			title: 'Weapons and Armor',
+			text: 'Make weapons and armor: the creation tables, materials, blueprints, and the Forge Planner.',
+			href: '/dnd/crafting/weapons-and-armor/',
+		},
+		{ title: 'Weapon Modifications', text: 'Everything a smith can add to a weapon as it’s made.', href: '/dnd/crafting/weapon-modifications/' },
+		{ title: 'Armor Modifications', text: 'Everything a smith can add to armor as it’s made.', href: '/dnd/crafting/armor-modifications/' },
+		{
+			title: 'Maintenance and Modifications',
+			text: 'Basic smithing to modify or repair weapons and armor.',
+			href: '/dnd/crafting/smithing/#maintenance-and-modifications',
+		},
+		{ title: 'Whetblades', text: 'Give a weapon an affinity with a whetblade.', href: '/dnd/mundane-items/#whetblades' },
+		{ title: 'Crafting', text: 'Materials, Tiers, gathering, helpers, and every profession.', href: '/dnd/crafting/' },
+		{ title: 'Advanced Smithing', text: 'Learn new upgrades you can apply to both weapons and armor. Coming later.' },
+		{ title: 'Hobbies' },
+	]}
+/>
+
+## The Smithing Check
+
+When you want to forge an item, your smithing check is as follows:
+
+**Smithing modifier** = your proficiency bonus with smith's tools + your Strength modifier
+
+### Success and Failure
+
+You make only one smithing check, once the materials and the total crafting time have been paid. For smithing, the DT doesn't have to be consecutive: you can pay it in parts, but the item isn't finished until the total DT has been paid.
+
+If the check fails, the materials and the DT are lost.
+
+## Maintenance and Modifications
+
+While the main purpose of smithing is to forge metal armor and weapons, for an adventurer these are milestones that usually won't happen every day. The following tasks need proficiency with smith's tools and give that proficiency more everyday use, offering minor ways to improve or adapt your gear.
+
+These are small jobs that can be finished in 2 hours for 5 gp of materials. They can be done as part of a long rest, but they have limits that crafted items usually don't.
+
+These are the smith's minor crafting options.
+
+### Equipment Maintenance
+
+One of the perks of having a smith in the field is their ability to keep gear in its best condition, giving you an edge (sometimes literally) in the quality of your gear and weapons.
+
+Over 2 hours, a smith can maintain a number of weapons or sets of armor equal to their proficiency bonus, giving each one they maintain a special d6 Quality Die.
+
+For a weapon, this die can be rolled and added to an attack roll or a damage roll, representing a time when the gear's perfect condition turned a miss into a hit or dealt a little extra damage. For a set of armor, the die can be rolled when you're hit by an attack, and the damage you take from that attack is reduced by the number rolled.
+
+Rolling this die takes no action, but once rolled, it's spent, and it can't be regained until the smith maintains that armor or weapon again.
+
+### Quick Weapon Modifications
+
+Every adventurer has slightly different preferences in their gear, and your skills let you make small modifications to nonmagical weapons made of metal. These modifications take 2 hours, need a heat source, and need you to pass a DC 14 smith's tools check (on a failure, the weapon is damaged and takes a −1 penalty to its attack rolls until it's [repaired](#equipment-repair)).
+
+You can make one of the following modifications:
+
+- You can add weight to a weapon without the [light](/dnd/weapons/properties/#finesse-heavy-and-light) property, giving it the heavy property. If it didn't have the [two-handed](/dnd/weapons/properties/#two-handed-and-versatile) property, it gains it.
+- You can remove the heavy property from a weapon, reducing its damage dice by [one step](#damage-scaling).
+- You can add the light property to a weapon without the heavy property, reducing its damage dice by one step.
+- You can [silver](/dnd/weapons/properties/#silvered) the weapon (this needs silver ingots worth the weapon's cost).
+
+***Imperfect Results.*** Using this method will make some… lacking weapons. This is largely on purpose. If you want a more functional weapon, you can make it from scratch with the [weapon creation rules](/dnd/crafting/weapons-and-armor/). This method exists to make quick modifications to an existing weapon.
+
+### Equipment Repair
+
+Over the course of an adventure, weapons or armor can be badly damaged, taking a penalty to their attack rolls or AC. Over 2 hours, you can repair this damage. This also restores the damage a [Fragile weapon](/dnd/weapons/properties/#fragile) or the AC a [Fragile armor](/dnd/armor/properties/#fragile) has lost as it wore down.
+
+Weapons that are completely broken (such as a snapped sword) are generally beyond a simple repair, and so is a Fragile item that broke.
+
+## Damage Scaling
+
+If a modification raises or lowers a weapon's damage, it moves one step up or down the following scale, to a minimum of 1d4:
+
+<ol class="ab-scale" aria-label="Damage Scaling for one die">
+	<li><b>1d4</b></li>
+	<li><b>1d6</b></li>
+	<li><b>1d8</b></li>
+	<li><b>1d10</b></li>
+	<li><b>1d12 or 2d6</b></li>
+</ol>
+
+Further increases give a +1 bonus to the weapon's damage roll.
+
+If the modified weapon has 2 damage dice (such as an [earthbreaker](/dnd/weapons/bludgeoning/earthbreaker/) or a firearm), the scale is as follows:
+
+<ol class="ab-scale" aria-label="Damage Scaling for two dice">
+	<li><b>2d4</b></li>
+	<li><b>2d4 + 1</b></li>
+	<li><b>2d6</b></li>
+	<li><b>2d6 + 1</b></li>
+	<li><b>2d8</b></li>
+	<li><b>2d8 + 1</b></li>
+	<li><b>2d10</b></li>
+	<li><b>2d10 + 1</b></li>
+	<li><b>2d12</b></li>
+</ol>
+
+When a one-die weapon reaches the top of its scale, whoever makes it chooses 1d12 or 2d6. Past 2d12, each further increase also gives a +1 bonus to the damage roll, and a weapon with two dice can't go below 2d4. When a weapon gets several modifications, add up their steps up and down, then move it by the total.
+
+The [Forge Planner](/dnd/crafting/weapons-and-armor/#forge-planner) and the Fits your weapon filter on [Weapon Modifications](/dnd/crafting/weapon-modifications/) work this out for you.

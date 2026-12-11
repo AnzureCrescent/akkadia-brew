@@ -5,7 +5,7 @@ import { withBase } from '../url';
 import type { ArmorPiece } from './armor';
 import { firesAmmunition, getDnd, type Weapon } from './data';
 import { inlineMarkdown } from './feats';
-import { gp, RANK_HOURS, signed, type ForgeState, type ModCondition, type ModGives, type Rank } from './forge-fit';
+import { diceOf, dieStepsOf, gp, RANK_HOURS, signed, type ForgeState, type ModCondition, type ModGives, type Rank } from './forge-fit';
 import { costInGp } from './parse';
 
 /**
@@ -16,6 +16,7 @@ import { costInGp } from './parse';
  */
 
 export const FORGE_PAGE = 'dnd/crafting/weapons-and-armor/';
+export const SCALING_PAGE = 'dnd/crafting/smithing/#damage-scaling';
 export const MOD_PAGES = { weapon: 'dnd/crafting/weapon-modifications/', armor: 'dnd/crafting/armor-modifications/' };
 
 export interface ForgeRow {
@@ -43,6 +44,8 @@ export interface Mod {
 	hours: number;
 	fits?: ModCondition[];
 	gives?: ModGives;
+	/** How many sizes it moves the damage die (Damage Scaling): +1, −1, +2, or 0. Read from its text. */
+	dieSteps: number;
 	summaryHtml: string;
 	html: string;
 }
@@ -83,6 +86,12 @@ export function armorRow(piece: ArmorPiece, rows: ForgeRow[]): ForgeRow | undefi
 }
 
 const DAMAGE = /\b(bludgeoning|piercing|slashing)\b/g;
+
+/** A weapon's damage dice for Damage Scaling: "1d8", and its versatile die ("1d10") if it has one. */
+export function weaponDice(weapon: Weapon): { dice?: string; versatile?: string } {
+	const tags = [...weapon.properties, ...weapon.table.grants, ...weapon.group.grants];
+	return { dice: diceOf(weapon.damage), versatile: diceOf(tags.find((t) => t.key === 'versatile')?.value) };
+}
 
 export function weaponState(weapon: Weapon): ForgeState {
 	const props = [...weapon.properties, ...weapon.table.grants, ...weapon.group.grants].map((t) => t.key);
@@ -173,6 +182,13 @@ async function load(): Promise<Forging> {
 					}
 				}
 				const anchor = slugify(d.name);
+				const html = e.rendered?.html ?? '';
+				const dieSteps = dieStepsOf(html);
+				if (dieSteps === null) {
+					problems.push(
+						`${d.name} (${file}) mentions the damage die, but not as "its damage die increases by one size" or "is reduced by two sizes", so the Forge Planner can't tell how it changes the damage. Write it that way.`,
+					);
+				}
 				return {
 					kind,
 					name: d.name,
@@ -186,8 +202,9 @@ async function load(): Promise<Forging> {
 					hours: RANK_HOURS[d.rank],
 					fits: d.fits,
 					gives: d.gives,
+					dieSteps: dieSteps ?? 0,
 					summaryHtml: inlineMarkdown(d.summary),
-					html: e.rendered?.html ?? '',
+					html,
 				};
 			});
 	};

@@ -116,3 +116,65 @@ export function gp(n: number): string {
 export function times(n: number): string {
 	return `×${n}`;
 }
+
+/*
+ * Damage Scaling (the Smithing page): a modification that raises or lowers a weapon's damage moves
+ * it one step up or down a scale. One die: 1d4 → 1d6 → 1d8 → 1d10 → 1d12 or 2d6 (the smith picks),
+ * then +1 per step. Two dice: 2d4 → 2d4 + 1 → 2d6 → … → 2d12, then +1 per step. Nothing goes below
+ * the bottom of its scale. Several modifications add up to one net number of steps.
+ */
+const ONE_DIE = ['1d4', '1d6', '1d8', '1d10', '1d12'];
+const TWO_DICE = ['2d4', '2d4+1', '2d6', '2d6+1', '2d8', '2d8+1', '2d10', '2d10+1', '2d12'];
+
+const spaced = (d: string) => d.replace('+', ' + ');
+
+/** "1d8" from "1d8 slashing"; undefined when the damage doesn't start with dice ("—", "+1 slashing"). */
+export function diceOf(damage: string | undefined): string | undefined {
+	return damage?.match(/^\s*(\d+d\d+)\b/)?.[1];
+}
+
+/** True when a die is on one of the two scales. */
+export function onScale(die: string): boolean {
+	return ONE_DIE.includes(die) || TWO_DICE.includes(die);
+}
+
+/** A die moved a number of steps along the Damage Scaling, or null when the scale doesn't cover it (3d8, 4d6…). */
+export function scaleDie(die: string, steps: number): string | null {
+	const one = ONE_DIE.indexOf(die);
+	if (one >= 0) {
+		if (steps === 0) return die;
+		const top = ONE_DIE.length - 1;
+		const at = Math.max(0, one + steps);
+		if (at < top) return ONE_DIE[at];
+		const plus = at - top;
+		// A weapon that reaches the top from below can be 1d12 or 2d6; one that started at 1d12 stays 1d12.
+		const tops = one === top ? ['1d12'] : ['1d12', '2d6'];
+		return tops.map((t) => (plus ? `${t} + ${plus}` : t)).join(' or ');
+	}
+	const two = TWO_DICE.indexOf(die);
+	if (two >= 0) {
+		if (steps === 0) return die;
+		const top = TWO_DICE.length - 1;
+		const at = Math.max(0, two + steps);
+		return at <= top ? spaced(TWO_DICE[at]) : `2d12 + ${at - top}`;
+	}
+	return null;
+}
+
+/** How a modification's text says it changes the damage die: +1, −2, or 0. Null when it mentions the die but can't be read. */
+export function dieStepsOf(text: string): number | null {
+	const plain = text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+	const m = plain.match(/damage die (increases|is reduced) by (one|two) sizes?/i);
+	if (m) return (m[1].toLowerCase() === 'increases' ? 1 : -1) * (m[2].toLowerCase() === 'one' ? 1 : 2);
+	return /damage die/i.test(plain) ? null : 0;
+}
+
+/** "1d8 → 1d10", with the versatile die in brackets when the weapon has one. */
+export function damageChange(base: { dice?: string; versatile?: string }, steps: number): { from: string; to: string } | null {
+	if (!base.dice) return null;
+	const to = scaleDie(base.dice, steps);
+	if (to === null) return null;
+	const vTo = base.versatile ? scaleDie(base.versatile, steps) : null;
+	const fmt = (d: string, v: string | null | undefined) => (v ? `${d} (versatile ${v})` : d);
+	return { from: fmt(base.dice, base.versatile), to: fmt(to, base.versatile ? (vTo ?? base.versatile) : undefined) };
+}
