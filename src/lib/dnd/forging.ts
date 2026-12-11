@@ -112,7 +112,8 @@ export function armorState(piece: ArmorPiece): ForgeState {
 }
 
 // Property names a requirement can ask for that aren't weapon properties on the site.
-const EXTRA_KEYS = ['ammunition', 'keen'];
+// fragile-mod marks the Fragile modification (not the property), which Masterwork can't be combined with.
+const EXTRA_KEYS = ['ammunition', 'keen', 'fragile-mod'];
 
 async function load(): Promise<Forging> {
 	const [rowEntries, weaponEntries, armorEntries, dnd] = await Promise.all([

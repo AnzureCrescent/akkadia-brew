@@ -1,0 +1,413 @@
+# The cooking recipes, shown on /dnd/crafting/recipes/ in one table, in this order.
+#   name       the recipe
+#   kind       Feast, Ration or Snack
+#   tier       the recipe's Tier (1 to 4)
+#   makes      how many it makes (rations and snacks; leave it out for a feast)
+#   materials  one line per material, as in the brew's Materials column (Markdown)
+#   needs      for "What can I cook?": the main ingredients it needs, from fresh, meat, fish,
+#              catalyst, essence and ration ("material" lines don't count: any ingredient will do)
+#   hours, dc  its crafting time and DC
+#   summary    one line for the table (Claude's words)
+#   text       what it does, in Markdown. The Uncommon Feasts (Empowering, Wondrous, Superb,
+#              Legendary) and the Meat Feasts share one text in the brew, with each one's numbers
+#              written in here.
+# The rules are Claude's English rewrite of the server's Spanish documents; see the Project doc
+# "Akkadia Brew - D&D crafting".
+
+- name: "Common Feast (Quality Meal)"
+  kind: Feast
+  tier: 1
+  materials:
+    - "1 fresh ingredient (Tier 1)"
+    - "1 ration"
+  needs: [fresh, ration]
+  hours: 1
+  dc: 8
+  summary: "Each creature regains one extra Hit Die on its next long rest (more if the cook is proficient)."
+  text: |-
+    Up to 5 creatures can eat this feast within an hour of its being prepared. After eating this hearty meal, you're satiated for the next 24 hours. This is a hearty meal that far exceeds the benefits of normal meals or rations, and each creature that eats it regains one extra Hit Die during its next long rest.
+
+    If a creature proficient with cook's utensils cooks it, the creatures that eat this feast instead regain extra Hit Dice equal to the cook's proficiency bonus during their next long rest.
+
+- name: "Empowering Feast"
+  kind: Feast
+  tier: 1
+  materials:
+    - "1 fresh ingredient (Tier 1)"
+    - "1 material (Tier 1)"
+    - "2 rations"
+  needs: [fresh, ration]
+  hours: 2
+  dc: 14
+  summary: "A Common Feast, plus trade Hit Dice for d4 temporary hit points, a 1st-level slot, or Inspiration."
+  text: |-
+    Up to 5 creatures can eat this feast within an hour of its being prepared. After eating this hearty meal, you're satiated for the next 24 hours. You gain the benefits of a [Common Feast](#common-feast-quality-meal), and you can gain more by trading Hit Dice you would regain on your next long rest after eating this meal. These Hit Dice are spent after working out how many you'd have after the rest (counting the feast's benefits), and you can trade this way Hit Dice you would normally lose for having more than your maximum.
+
+    You can trade up to a number of Hit Dice equal to your proficiency bonus, for these benefits:
+
+    - Roll a d4 for each Hit Die traded, and gain temporary hit points equal to the total.
+    - Trade three Hit Dice for one extra 1st-level spell slot.
+    - Gain one point you can spend as Inspiration for every 5 Hit Dice you trade.
+
+    Any benefit of a feast fades after 24 hours.
+
+- name: "Meat Feast"
+  kind: Feast
+  tier: 1
+  materials:
+    - "1 meat (Tier 1)"
+    - "1 material (Tier 1)"
+    - "2 rations"
+  needs: [meat, ration]
+  hours: 2
+  dc: 14
+  summary: "+1 to checks and saves with the creature's best ability, or one of its Tier 1 gifts."
+  text: |-
+    Up to 5 creatures can eat this feast within an hour of its being prepared. After eating this hearty meal, you're satiated for the next 24 hours. Eating the essence of a powerful creature, properly prepared, gives you some of its power while you're satiated by the feast.
+
+    You can add +1 to ability checks and saving throws that use the prepared creature's highest ability score (if several are tied, the cook chooses which when preparing the meal).
+
+    Alternatively, the cook can draw out the creature's exotic properties, giving a trait of the cooked creature to those who eat it, from the table below (this replaces the bonus to ability checks and saving throws):
+
+    | Lowest Tier | Creature's gift |
+    | :-- | :-- |
+    | 1 | [Hold Breath](#hold-breath), [Keen Senses](#keen-senses), [Pounce](#pounce), [Stone Camouflage](#stone-camouflage) |
+
+    The details of the creature's gift are in its stat block (see [Creature Gifts](#creature-gifts) for each one in brief). The cook must know about the creature's property for the meal to carry it.
+
+- name: "\"What Doesn't Kill You…\" Feast"
+  kind: Feast
+  tier: 1
+  materials:
+    - "1 meat from a creature that deals poison damage (Tier 1)"
+    - "2 catalysts (black) (Tier 1)"
+    - "1 material (Tier 1)"
+    - "2 rations"
+  needs: [meat, catalyst, ration]
+  hours: 2
+  dc: 16
+  summary: "Resistance to poison damage and advantage against being poisoned for 24 hours."
+  text: |-
+    Up to 5 creatures can eat this feast within an hour of its being prepared. After eating this questionable meal, you gain resistance to poison damage and advantage on saving throws against being poisoned for 24 hours.
+
+    If the source of a saving throw against poison is the same as the source of the meat or the poisonous reagent used to make the feast, the advantage against being poisoned by that creature or effect lasts a week.
+
+- name: "Seafarer's Bouillabaisse"
+  kind: Feast
+  tier: 1
+  materials:
+    - "1 fish (Tier 1)"
+    - "2 materials (Tier 1)"
+    - "2 rations"
+  needs: [fish, ration]
+  hours: 2
+  dc: 12
+  summary: "Immunity to seasickness, advantage on saves against a ship's movement, and help with water vehicles."
+  text: |-
+    Up to 5 creatures can eat this feast within an hour of its being prepared. After eating this hearty meal, you're satiated for the next 24 hours. The meal's magical properties give you immunity to seasickness, as well as advantage on Dexterity or Constitution saving throws related to the movement of seagoing vessels.
+
+    In addition, if you aren't proficient with water vehicles, you can add half your proficiency bonus (rounded down) to any check involving them for the duration.
+
+- name: "Wondrous Feast"
+  kind: Feast
+  tier: 2
+  materials:
+    - "1 meat (Tier 2)"
+    - "1 catalyst (Tier 1)"
+    - "1 material (Tier 2)"
+    - "1 material (Tier 1)"
+    - "2 rations"
+  needs: [meat, catalyst, ration]
+  hours: 2
+  dc: 16
+  summary: "A Common Feast, plus trade Hit Dice for d6 temporary hit points, a 2nd-level slot, or Inspiration."
+  text: |-
+    Up to 5 creatures can eat this feast within an hour of its being prepared. After eating this hearty meal, you're satiated for the next 24 hours. You gain the benefits of a [Common Feast](#common-feast-quality-meal), and you can gain more by trading Hit Dice you would regain on your next long rest after eating this meal. These Hit Dice are spent after working out how many you'd have after the rest (counting the feast's benefits), and you can trade this way Hit Dice you would normally lose for having more than your maximum.
+
+    You can trade up to a number of Hit Dice equal to your proficiency bonus, for these benefits:
+
+    - Roll a d6 for each Hit Die traded, and gain temporary hit points equal to the total.
+    - Trade three Hit Dice for one extra 2nd-level spell slot.
+    - Gain one point you can spend as Inspiration for every 4 Hit Dice you trade.
+
+    Any benefit of a feast fades after 24 hours.
+
+- name: "Hearty Meat Feast"
+  kind: Feast
+  tier: 2
+  materials:
+    - "1 meat (Tier 2)"
+    - "1 catalyst (Tier 1)"
+    - "1 material (Tier 2)"
+    - "1 material (Tier 1)"
+    - "2 rations"
+  needs: [meat, catalyst, ration]
+  hours: 2
+  dc: 16
+  summary: "+2 to checks and saves with the creature's best ability, or one of its gifts up to Tier 2."
+  text: |-
+    Up to 5 creatures can eat this feast within an hour of its being prepared. After eating this hearty meal, you're satiated for the next 24 hours. Eating the essence of a powerful creature, properly prepared, gives you some of its power while you're satiated by the feast.
+
+    You can add +2 to ability checks and saving throws that use the prepared creature's highest ability score (if several are tied, the cook chooses which when preparing the meal).
+
+    Alternatively, the cook can draw out the creature's exotic properties, giving a trait of the cooked creature to those who eat it, from the table below (this replaces the bonus to ability checks and saving throws):
+
+    | Lowest Tier | Creature's gift |
+    | :-- | :-- |
+    | 1 | [Hold Breath](#hold-breath), [Keen Senses](#keen-senses), [Pounce](#pounce), [Stone Camouflage](#stone-camouflage) |
+    | 2 | [Amphibious/Water Breathing](#amphibious-water-breathing), [Web Walker](#web-walker) |
+
+    The details of the creature's gift are in its stat block (see [Creature Gifts](#creature-gifts) for each one in brief). The cook must know about the creature's property for the meal to carry it.
+
+- name: "Elemental Fortifying Feast"
+  kind: Feast
+  tier: 2
+  materials:
+    - "1 meat from a creature with elemental resistance or immunity (Tier 2)"
+    - "2 catalysts (Tier 1)"
+    - "1 primal essence (Tier 1)"
+    - "2 materials (Tier 2)"
+    - "2 materials (Tier 1)"
+    - "2 rations"
+  needs: [meat, catalyst, essence, ration]
+  hours: 2
+  dc: 16
+  summary: "Resistance for 24 hours to a damage type the creature resisted or was immune to."
+  text: |-
+    Up to 5 creatures can eat this feast within an hour of its being prepared. After eating this hearty meal, you're satiated for the next 24 hours. For those 24 hours, you also have resistance to one damage type that the creature whose meat was used had resistance or immunity to (the cook chooses, if it had more than one).
+
+- name: "Heroes' Feast"
+  kind: Feast
+  tier: 2
+  materials:
+    - "4 catalysts (white) (Tier 2)"
+    - "2 divine essences (Tier 1)"
+    - "4 materials (Tier 2)"
+    - "4 rations"
+  needs: [catalyst, essence, ration]
+  hours: 4
+  dc: 18
+  summary: "Works like the *heroes' feast* spell, made of real food."
+  text: |-
+    A magnificent banquet. Cooking it has the effect of casting the *heroes' feast* spell, except that it's made of real food and isn't conjured out of nothing by strange magic. (See [*Heroes' feast* in brief](#heroes-feast-in-brief).)
+
+- name: "Superb Feast"
+  kind: Feast
+  tier: 3
+  materials:
+    - "1 fresh ingredient (Tier 3)"
+    - "1 catalyst (Tier 2)"
+    - "2 materials (Tier 2)"
+    - "2 materials (Tier 1)"
+    - "2 rations"
+  needs: [fresh, catalyst, ration]
+  hours: 4
+  dc: 18
+  summary: "A Common Feast, plus trade Hit Dice for d8 temporary hit points, a 3rd-level slot, or Inspiration."
+  text: |-
+    Up to 5 creatures can eat this feast within an hour of its being prepared. After eating this hearty meal, you're satiated for the next 24 hours. You gain the benefits of a [Common Feast](#common-feast-quality-meal), and you can gain more by trading Hit Dice you would regain on your next long rest after eating this meal. These Hit Dice are spent after working out how many you'd have after the rest (counting the feast's benefits), and you can trade this way Hit Dice you would normally lose for having more than your maximum.
+
+    You can trade up to a number of Hit Dice equal to your proficiency bonus, for these benefits:
+
+    - Roll a d8 for each Hit Die traded, and gain temporary hit points equal to the total.
+    - Trade three Hit Dice for one extra 3rd-level spell slot.
+    - Gain one point you can spend as Inspiration for every 3 Hit Dice you trade.
+
+    Any benefit of a feast fades after 24 hours.
+
+- name: "Superb Meat Feast"
+  kind: Feast
+  tier: 3
+  materials:
+    - "1 meat (Tier 3)"
+    - "1 catalyst (Tier 2)"
+    - "2 materials (Tier 2)"
+    - "2 materials (Tier 1)"
+    - "2 rations"
+  needs: [meat, catalyst, ration]
+  hours: 4
+  dc: 18
+  summary: "+3 to checks and saves with the creature's best ability, or one of its gifts up to Tier 3."
+  text: |-
+    Up to 5 creatures can eat this feast within an hour of its being prepared. After eating this hearty meal, you're satiated for the next 24 hours. Eating the essence of a powerful creature, properly prepared, gives you some of its power while you're satiated by the feast.
+
+    You can add +3 to ability checks and saving throws that use the prepared creature's highest ability score (if several are tied, the cook chooses which when preparing the meal).
+
+    Alternatively, the cook can draw out the creature's exotic properties, giving a trait of the cooked creature to those who eat it, from the table below (this replaces the bonus to ability checks and saving throws):
+
+    | Lowest Tier | Creature's gift |
+    | :-- | :-- |
+    | 1 | [Hold Breath](#hold-breath), [Keen Senses](#keen-senses), [Pounce](#pounce), [Stone Camouflage](#stone-camouflage) |
+    | 2 | [Amphibious/Water Breathing](#amphibious-water-breathing), [Web Walker](#web-walker) |
+    | 3 | [Pack Tactics](#pack-tactics), [Spider Climb](#spider-climb) |
+
+    The details of the creature's gift are in its stat block (see [Creature Gifts](#creature-gifts) for each one in brief). The cook must know about the creature's property for the meal to carry it.
+
+- name: "Legendary Meat Feast"
+  kind: Feast
+  tier: 4
+  materials:
+    - "1 meat (Tier 4)"
+    - "1 catalyst (Tier 3)"
+    - "3 materials (Tier 2)"
+    - "3 materials (Tier 1)"
+    - "1 ration"
+  needs: [meat, catalyst, ration]
+  hours: 6
+  dc: 20
+  summary: "+4 to checks and saves with the creature's best ability, or any of its gifts."
+  text: |-
+    Up to 5 creatures can eat this feast within an hour of its being prepared. After eating this hearty meal, you're satiated for the next 24 hours. Eating the essence of a powerful creature, properly prepared, gives you some of its power while you're satiated by the feast.
+
+    You can add +4 to ability checks and saving throws that use the prepared creature's highest ability score (if several are tied, the cook chooses which when preparing the meal).
+
+    Alternatively, the cook can draw out the creature's exotic properties, giving a trait of the cooked creature to those who eat it, from the table below (this replaces the bonus to ability checks and saving throws):
+
+    | Lowest Tier | Creature's gift |
+    | :-- | :-- |
+    | 1 | [Hold Breath](#hold-breath), [Keen Senses](#keen-senses), [Pounce](#pounce), [Stone Camouflage](#stone-camouflage) |
+    | 2 | [Amphibious/Water Breathing](#amphibious-water-breathing), [Web Walker](#web-walker) |
+    | 3 | [Pack Tactics](#pack-tactics), [Spider Climb](#spider-climb) |
+    | 4 | [Magic Resistance](#magic-resistance), [Regeneration](#regeneration), [Shapechanger (Mimic)](#shapechanger-mimic) |
+
+    The details of the creature's gift are in its stat block (see [Creature Gifts](#creature-gifts) for each one in brief). The cook must know about the creature's property for the meal to carry it.
+
+- name: "Legendary Feast"
+  kind: Feast
+  tier: 4
+  materials:
+    - "1 fresh ingredient (Tier 4)"
+    - "1 catalyst (Tier 3)"
+    - "3 materials (Tier 2)"
+    - "3 materials (Tier 1)"
+    - "1 ration"
+  needs: [fresh, catalyst, ration]
+  hours: 6
+  dc: 20
+  summary: "A Common Feast, plus trade Hit Dice for d12 temporary hit points, a 4th-level slot, or Inspiration."
+  text: |-
+    Up to 5 creatures can eat this feast within an hour of its being prepared. After eating this hearty meal, you're satiated for the next 24 hours. You gain the benefits of a [Common Feast](#common-feast-quality-meal), and you can gain more by trading Hit Dice you would regain on your next long rest after eating this meal. These Hit Dice are spent after working out how many you'd have after the rest (counting the feast's benefits), and you can trade this way Hit Dice you would normally lose for having more than your maximum.
+
+    You can trade up to a number of Hit Dice equal to your proficiency bonus, for these benefits:
+
+    - Roll a d12 for each Hit Die traded, and gain temporary hit points equal to the total.
+    - Trade three Hit Dice for one extra 4th-level spell slot.
+    - Gain one point you can spend as Inspiration for every 2 Hit Dice you trade.
+
+    Any benefit of a feast fades after 24 hours.
+
+- name: "Elvish Bread"
+  kind: Ration
+  tier: 1
+  makes: 10
+  materials:
+    - "1 catalyst (green) (Tier 1)"
+    - "1 material (Tier 1)"
+    - "1 ration"
+  needs: [catalyst, ration]
+  hours: 6
+  dc: 15
+  summary: "Eat a bite as an action to regain 1 hit point; a piece feeds you for a day."
+  text: |-
+    A creature can use its action to eat a bite of this bread (1 ration of it). Eating a piece restores 1 hit point, and the bread provides enough nourishment to sustain a creature for one day.
+
+- name: "Rations"
+  kind: Ration
+  tier: 1
+  makes: 10
+  materials:
+    - "2 materials (Tier 1)"
+  needs: []
+  hours: 1
+  dc: 8
+  summary: "Dried, preserved field food that keeps you from starving for a day."
+  text: |-
+    Rations are field rations of dried, preserved food. A ration is a basic meal that keeps you from starving for a day after you eat it. The most common side effect is a craving for real food after eating them for a long time.
+
+- name: "Flame Breathing Jerky"
+  kind: Snack
+  tier: 1
+  makes: 5
+  materials:
+    - "1 meat from a creature immune to fire damage (Tier 1)"
+    - "2 catalysts (Tier 1)"
+    - "1 material (Tier 1)"
+  needs: [meat, catalyst]
+  hours: 6
+  dc: 15
+  summary: "For 10 minutes, breathe fire as a bonus action and resist magical sleep, at a cost to Wisdom."
+  text: |-
+    A tough jerky with an exotic flavoring. Very spicy, uncomfortably spicy. After a creature eats this snack as an action, it gains the following benefits for the next 10 minutes:
+
+    - You can't be put to sleep by magical means.
+    - You have disadvantage on Wisdom checks.
+    - You have disadvantage on Constitution saving throws to maintain concentration on a spell.
+    - You can use a bonus action to breathe fire at a target within 10 feet of you. The target must make a DC 13 Dexterity saving throw, taking 2d6 fire damage on a failed save, or half as much damage on a successful one.
+
+    You can eat a number of pieces of this jerky per day equal to your Constitution modifier.
+
+- name: "Mint Chew"
+  kind: Snack
+  tier: 1
+  makes: 5
+  materials:
+    - "2 catalysts (green) (Tier 1)"
+    - "2 materials (Tier 1)"
+    - "1 ration"
+  needs: [catalyst, ration]
+  hours: 4
+  dc: 14
+  summary: "For up to 10 minutes, ignore up to 3 points of Exhaust and resist magical sleep; once a day."
+  text: |-
+    A minty, chewy candy. You can pop one in your mouth as a bonus action. While you chew it (up to 10 minutes), you feel energized: you can ignore the effects of up to 3 points of [Exhaust](/dnd/exhaust-and-stress/#exhaust) for that time, and you can't be put to sleep by magical means.
+
+    You can gain this benefit only once per day; after that, eating more pieces of the candy has no effect until you finish a long rest.
+
+- name: "Morph Cookies"
+  kind: Snack
+  tier: 1
+  makes: 5
+  materials:
+    - "1 material from a shapeshifter (Tier 1)"
+    - "2 materials (Tier 1)"
+    - "1 ration"
+  needs: [fresh, ration]
+  hours: 2
+  dc: 15
+  summary: "Works like *alter self*, without concentration; mimic cookies can change your shape too."
+  text: |-
+    Eating one of these cookies has the effects of casting *alter self* (see [*Alter self* in brief](#alter-self-in-brief)); however, you can't change the adaptation unless you eat another cookie. This effect doesn't require concentration, and you can extend it by eating another morph cookie.
+
+    If the ingredient came from a mimic, you can also change your appearance into that of creatures with a different basic shape from yours, though they keep the same size.
+
+- name: "Seeing Sticks"
+  kind: Snack
+  tier: 1
+  makes: 5
+  materials:
+    - "1 ingredient from a creature with blindsight or tremorsense"
+    - "1 catalyst (Tier 1)"
+    - "1 material (Tier 1)"
+    - "1 ration (optional, +1 DC)"
+  needs: [fresh, catalyst]
+  hours: 4
+  dc: 15
+  summary: "For up to 10 minutes, advantage on Perception and against illusions, while you concentrate."
+  text: |-
+    A stick of a hard, sticky substance. You can pop one in your mouth as a bonus action. While you dissolve it in your mouth (for up to 10 minutes), your senses sharpen, and you have advantage on Wisdom (Perception) checks, on saving throws against illusion spells, and on Intelligence (Investigation) checks to see through illusions. However, because of the formula's natural bad taste, keeping the stick dissolving requires concentration, as if you were concentrating on a spell.
+
+    If the optional ration ingredient is added, they can be sweetened, which gives you advantage on Constitution saving throws to maintain your concentration and not spit them out; this raises the recipe's DC by 1.
+
+- name: "Quickening Candies"
+  kind: Snack
+  tier: 2
+  makes: 5
+  materials:
+    - "1 material (Tier 2)"
+    - "3 materials (Tier 1)"
+  needs: []
+  hours: 4
+  dc: 18
+  summary: "You're under the effect of *haste* for 1d4 rounds."
+  text: |-
+    A small ball of hard candy with extremely caffeinated properties. When you pop one in your mouth as a bonus action, you're under the effect of *haste* for 1d4 rounds (see [*Haste* in brief](#haste-in-brief)). You still suffer the normal effects of *haste* ending when the effect ends.

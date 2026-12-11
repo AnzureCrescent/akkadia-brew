@@ -4370,3 +4370,47 @@ html[data-ab-pact] .sl-markdown-content .ab-pact-card:not([aria-current='true'])
 		padding: 0;
 	}
 }
+
+/* Recipes (RecipeFinder.astro): the ab-inv table with materials in the row. */
+.sl-markdown-content .ab-inv-table--recipes .ab-inv-row {
+	grid-template-columns: minmax(10rem, 1fr) minmax(11rem, 1.3fr) minmax(6.5rem, 0.6fr) minmax(0, 1.8fr);
+}
+.sl-markdown-content .ab-recipe__meta {
+	display: block;
+	margin-top: 0.1rem;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	font-weight: 400;
+}
+.sl-markdown-content .ab-recipe__mats {
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+}
+.sl-markdown-content .ab-recipe__mats > span {
+	display: block;
+}
+.sl-markdown-content .ab-recipe-have {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 0.75rem;
+	margin-top: 0.85rem;
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+}
+.sl-markdown-content .ab-recipe-have > * {
+	margin: 0;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-inv-table--recipes .ab-recipe__mats,
+	.sl-markdown-content .ab-inv-table--recipes .ab-mod__cost {
+		margin-top: 0.15rem;
+		padding-inline-start: 1.1rem;
+	}
+	.sl-markdown-content .ab-recipe__mats > span {
+		display: inline;
+	}
+	.sl-markdown-content .ab-recipe__mats > span + span::before {
+		content: ' · ';
+	}
+}

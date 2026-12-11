@@ -55,17 +55,21 @@
 
 - name: Fragile
   rank: Basic
+  requires: A weapon without the Masterwork modification
   dc: -5
-  gives: { add: [fragile] }
-  summary: Gains Fragile, which makes it easier to make.
-  text: The weapon gains the [Fragile](/dnd/weapons/properties/#fragile) property.
+  fits: [{ masterwork: false }]
+  gives: { add: [fragile, fragile-mod] }
+  summary: Gains Fragile (2), which makes it easier to make; not with Masterwork.
+  text: The weapon gains the [Fragile](/dnd/weapons/properties/#fragile) (2) property. A weapon can't have both this modification and Masterwork.
 
 - name: Masterwork
   rank: Basic
+  requires: A weapon without the Fragile modification
   dc: 3
+  fits: [{ none: [fragile-mod] }]
   gives: { masterwork: true, remove: [fragile] }
-  summary: +1 to attack rolls; removes Fragile.
-  text: A weapon with the Masterwork property gains a +1 bonus to attack rolls. It loses the [Fragile](/dnd/weapons/properties/#fragile) property if it has it.
+  summary: +1 to attack rolls; removes Fragile; not with the Fragile modification.
+  text: A weapon with the Masterwork property gains a +1 bonus to attack rolls. It loses the [Fragile](/dnd/weapons/properties/#fragile) property if it has it. A weapon can't have both this modification and the Fragile modification.
 
 - name: Spiked
   rank: Basic
@@ -80,7 +84,7 @@
   cost_text: 1 Tier 1 silver ingot
   dc: 2
   summary: Gains Silvered.
-  text: The weapon gains the Silvered property.
+  text: The weapon gains the [Silvered](/dnd/weapons/properties/#silvered) property.
 
 # Apprentice --------------------------------------------------------------------
 

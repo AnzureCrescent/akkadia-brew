@@ -6,6 +6,12 @@
 
 - date: 2026-12-10
   system: dnd
+  title: Cooking and Recipes
+  link: /dnd/crafting/recipes/
+  note: "Cooking now has its full rules (tools, the quick reference, fresh ingredients and staples, expiration, satiety, the cooking check, exotic meals and camp meals), and a new Recipes page lists all 20 feasts, rations and snacks in one table: materials, time and DC, and what each one does, with each feast's own numbers written in. Filter by kind, or pick the ingredients you have to see what you can cook. The Meat Feasts' creature gifts and the spells some recipes use are summed up on the page, and the Chef feats now link to the recipes. Also in Crafting: a new Silvered weapon property; the Fragile weapon modification gives Fragile (2) and can't be combined with Masterwork; armor Masterwork's damage reduction uses the armor's own type (or one you choose); and Aerodynamic armor halves falling damage."
+
+- date: 2026-12-10
+  system: dnd
   title: Weapons and Armor (Crafting)
   link: /dnd/crafting/weapons-and-armor/
   note: "Three new Crafting pages. Weapons and Armor covers the three steps to forge an item, the creation tables (time and DC by weapon group and tier, and by armor structure), every material's DC, cost and time modifiers, and blueprints, plus a Forge Planner: pick an item, a material and modifications, and it adds up the cost, DC and time. Weapon Modifications (50) and Armor Modifications (38) list everything a smith can add, from Basic to Legendary, and you can pick your weapon to see only what it can take. Every weapon and armor page now ends with what it takes to make it. The Crafting overview has the rules for helpers, and Materials shows each material's crafting numbers, with Cold Iron added. Firearms now count as exotic weapons."

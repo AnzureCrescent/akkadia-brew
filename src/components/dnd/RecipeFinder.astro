@@ -1,0 +1,159 @@
+---
+/**
+ * The Recipes page: the filters, then one table of every recipe (feasts, rations, snacks). Each row
+ * shows the name (with its kind, Tier and how many it makes), the materials, the time and DC, and a
+ * one-line summary; clicking it opens what the food does. It uses the same ab-inv styles as the
+ * modification tables.
+ *   <RecipeFinder />
+ * Data: src/content/dnd/recipes.yaml (src/lib/dnd/recipes.ts).
+ *
+ * Filters: a search box, the kind (All, Feasts, Rations, Snacks; ?kind=feast in the address picks
+ * one, as the cooking feats' links do) and "What can I cook?": toggle the main ingredients you have,
+ * and only recipes whose needs: are all among them stay. Nothing is kept on the device. A link to
+ * #<recipe> opens that row, even if the filters hide it.
+ */
+import { getRecipes, INGREDIENTS, RECIPE_KINDS } from '../../lib/dnd/recipes';
+
+const recipes = await getRecipes();
+const plural: Record<string, string> = { Feast: 'Feasts', Ration: 'Rations', Snack: 'Snacks' };
+const meta = (r: (typeof recipes)[number]) =>
+	[r.kind, `Tier ${r.tier}`, r.makes ? `makes ${r.makes}` : undefined].filter(Boolean).join(' · ');
+const plain = (html: string) =>
+	html
+		.replace(/<[^>]+>/g, ' ')
+		.replace(/&[a-z#0-9]+;/gi, ' ')
+		.replace(/[’‘]/g, "'")
+		.replace(/\s+/g, ' ')
+		.toLowerCase();
+---
+
+<div class="ab-inv-tools" data-ab-recipe-tools data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input class="ab-input" type="search" data-q placeholder="Search, e.g. meat or haste" aria-label="Search recipes" />
+		<div class="ab-chips" role="group" aria-label="Kind">
+			{
+				['All', ...RECIPE_KINDS].map((k) => (
+					<button type="button" class="ab-chip" data-kind={k === 'All' ? '' : k.toLowerCase()} aria-pressed={String(k === 'All')}>
+						{k === 'All' ? 'All' : plural[k]}
+					</button>
+				))
+			}
+		</div>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<div class="ab-recipe-have">
+		<span>What can I cook? I have:</span>
+		<div class="ab-chips" role="group" aria-label="Ingredients you have">
+			{
+				INGREDIENTS.map(([key, label]) => (
+					<button type="button" class="ab-chip" data-have={key} aria-pressed="false">
+						{label}
+					</button>
+				))
+			}
+		</div>
+	</div>
+	<p class="ab-inv-tools__empty" data-empty hidden>Nothing to cook with all of that. Try fewer filters.</p>
+</div>
+
+<div class="ab-inv-table ab-inv-table--recipes" data-ab-recipe-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Recipe</span>
+		<span>Materials</span>
+		<span>To cook</span>
+		<span>What it does</span>
+	</div>
+	{
+		recipes.map((r) => (
+			<details
+				class="ab-inv"
+				id={r.anchor}
+				data-kind={r.kind.toLowerCase()}
+				data-needs={r.needs.join(' ')}
+				data-text={plain(`${r.name} ${r.kind} ${r.materialsHtml.join(' ')} ${r.summaryHtml} ${r.html}`)}
+			>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">
+						{r.name}
+						<small class="ab-recipe__meta">{meta(r)}</small>
+					</span>
+					<span class="ab-recipe__mats">
+						{r.materialsHtml.map((m) => (
+							<span set:html={m} />
+						))}
+					</span>
+					<span class="ab-mod__cost">
+						<span>{r.hours === 1 ? '1 hour' : `${r.hours} hours`}</span> · <span>DC {r.dc}</span>
+					</span>
+					<span class="ab-inv__sum" set:html={r.summaryHtml} />
+				</summary>
+				<div class="ab-inv__body" set:html={r.html} />
+			</details>
+		))
+	}
+</div>
+
+<script>
+	const tools = document.querySelector<HTMLElement>('[data-ab-recipe-tools]');
+	if (tools) {
+		const table = document.querySelector<HTMLElement>('[data-ab-recipe-table]')!;
+		const items = [...table.querySelectorAll<HTMLDetailsElement>('details.ab-inv')];
+		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
+		const kindChips = [...tools.querySelectorAll<HTMLButtonElement>('[data-kind]')];
+		const haveChips = [...tools.querySelectorAll<HTMLButtonElement>('[data-have]')];
+		const count = tools.querySelector<HTMLElement>('[data-count]')!;
+		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
+		const total = items.length;
+		let kind = '';
+
+		function draw() {
+			const words = q.value.toLowerCase().replace(/[’‘]/g, "'").split(/\s+/).filter(Boolean);
+			const have = haveChips.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset.have!);
+			for (const item of items) {
+				const needs = (item.dataset.needs ?? '').split(' ').filter(Boolean);
+				const ok =
+					words.every((word) => (item.dataset.text ?? '').includes(word)) &&
+					(!kind || item.dataset.kind === kind) &&
+					(have.length === 0 || needs.every((n) => have.includes(n)));
+				// A row opened from a link stays, whatever the filters say.
+				item.hidden = !ok && !item.hasAttribute('data-pinned');
+			}
+			const shown = items.filter((i) => !i.hidden).length;
+			table.hidden = shown === 0;
+			empty.hidden = shown > 0;
+			count.textContent = shown === total ? `${total} recipes` : `${shown} of ${total} shown`;
+		}
+
+		function setKind(value: string) {
+			kind = value;
+			for (const c of kindChips) c.setAttribute('aria-pressed', String(c.dataset.kind === value));
+			draw();
+		}
+
+		/** Opens the row a #link points at, and keeps it shown even if the filters hide it. */
+		function openFromHash() {
+			const id = decodeURIComponent(location.hash.slice(1));
+			const target = id ? document.getElementById(id) : null;
+			for (const i of items) if (i !== target) i.removeAttribute('data-pinned');
+			if (!(target instanceof HTMLDetailsElement) || !items.includes(target)) return draw();
+			target.setAttribute('data-pinned', '');
+			target.open = true;
+			draw();
+			target.scrollIntoView({ block: 'start' });
+		}
+
+		q.addEventListener('input', draw);
+		for (const c of kindChips) c.addEventListener('click', () => setKind(c.dataset.kind ?? ''));
+		for (const c of haveChips) {
+			c.addEventListener('click', () => {
+				c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'));
+				draw();
+			});
+		}
+		window.addEventListener('hashchange', openFromHash);
+		const wanted = new URLSearchParams(location.search).get('kind');
+		if (wanted && kindChips.some((c) => c.dataset.kind === wanted)) kind = wanted;
+		for (const c of kindChips) c.setAttribute('aria-pressed', String(c.dataset.kind === kind));
+		openFromHash();
+	}
+</script>

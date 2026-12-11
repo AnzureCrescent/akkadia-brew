@@ -239,7 +239,7 @@ const modCondition = z.strictObject({
 	damage: z.enum(['bludgeoning', 'piercing', 'slashing']).optional(),
 	/** Weapons: true for firearms only, false for anything but a firearm. */
 	firearm: z.boolean().optional(),
-	/** It has to be masterwork first (the Masterwork modification). */
+	/** true: it has to be masterwork first (the Masterwork modification); false: it mustn't be. */
 	masterwork: z.boolean().optional(),
 	/** Armor: its structure is one of these. */
 	structure: z.array(z.enum(['Light', 'Medium', 'Heavy'])).optional(),
@@ -779,6 +779,23 @@ export const collections = {
 	dndArmorMods: defineCollection({
 		loader: markdownListLoader('./src/content/dnd/armor-modifications.yaml'),
 		schema: modification,
+	}),
+
+	/** src/content/dnd/recipes.yaml: the cooking recipes (see its header), on /dnd/crafting/recipes/. */
+	dndRecipes: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/recipes.yaml'),
+		schema: z.strictObject({
+			name: text,
+			kind: z.enum(['Feast', 'Ration', 'Snack']),
+			tier: z.number().int().min(1).max(4),
+			makes: z.number().int().positive().optional(),
+			materials: z.array(text).min(1),
+			needs: z.array(z.enum(['fresh', 'meat', 'fish', 'catalyst', 'essence', 'ration'])),
+			hours: z.number().positive(),
+			dc: z.number().int(),
+			summary: text,
+			text: text,
+		}),
 	}),
 
 	updates: defineCollection({

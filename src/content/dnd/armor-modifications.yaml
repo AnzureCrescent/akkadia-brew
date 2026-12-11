@@ -11,8 +11,8 @@
 - name: Aerodynamic
   rank: Basic
   dc: 3
-  summary: Your falling speed increases to 520 feet per round.
-  text: Your falling speed increases to 520 feet per round while you wear this armor.
+  summary: You take half damage from falling.
+  text: You take half damage from falling while you wear this armor.
 
 - name: Weighted (Dwarven)
   rank: Basic
@@ -30,8 +30,8 @@
   rank: Basic
   dc: 5
   gives: { masterwork: true, remove: [fragile] }
-  summary: Gains Damage Reduction 2; removes Fragile.
-  text: Armor with the Masterwork property gains a [Damage Reduction](/dnd/armor/properties/#damage-reduction) (DR) value of 2. It loses the [Fragile](/dnd/armor/properties/#fragile) property if it has it.
+  summary: Gains Damage Reduction 2 of its own type (or one you choose); removes Fragile.
+  text: Armor with the Masterwork property gains a [Damage Reduction](/dnd/armor/properties/#damage-reduction) (DR) value of 2, against the damage type of the damage reduction it already has (if it has more than one, choose one of them). If it has no damage reduction, choose bludgeoning, piercing, or slashing when you apply this property. It loses the [Fragile](/dnd/armor/properties/#fragile) property if it has it.
 
 - name: Segmented
   rank: Basic

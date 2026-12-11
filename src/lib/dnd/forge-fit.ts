@@ -62,7 +62,8 @@ function meets(s: ForgeState, c: ModCondition, assumeMasterwork: boolean): boole
 	if (c.none && c.none.some(has)) return false;
 	if (c.damage && !s.damage.includes(c.damage)) return false;
 	if (c.firearm !== undefined && s.firearm !== c.firearm) return false;
-	if (c.masterwork && !s.masterwork && !assumeMasterwork) return false;
+	if (c.masterwork === true && !s.masterwork && !assumeMasterwork) return false;
+	if (c.masterwork === false && s.masterwork) return false;
 	if (c.structure && !(s.structure && c.structure.includes(s.structure))) return false;
 	if (c.exotic !== undefined && s.exotic !== c.exotic) return false;
 	return true;

@@ -11,7 +11,7 @@ You gain the following benefits.
 
 ***Ability Score Increase.*** Increase your Constitution or Wisdom score by 1, to a maximum of 20.
 
-***Quick Treat.*** You can make one Snack whenever you finish a short rest, if you have ingredients and cook's utensils on hand.
+***Quick Treat.*** You can make one [Snack](/dnd/crafting/recipes/?kind=snack) whenever you finish a short rest, if you have ingredients and cook's utensils on hand.
 
 ***Sugar Rush.*** When a creature eats one of your Snacks, it gains an additional action on its current turn. That action can be used to take only the Attack (one attack only), Dash, Disengage, Hide, or Utilize action.
 

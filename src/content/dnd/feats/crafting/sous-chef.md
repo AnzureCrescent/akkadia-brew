@@ -13,6 +13,6 @@ You gain the following benefits.
 
 ***Chef's Fingers.*** Whenever you take acid, cold, or fire damage, reduce the damage by an amount equal to your proficiency bonus, to a minimum of 0.
 
-***Inspired Taste.*** Each creature that partakes in your Feasts gains Inspiration.
+***Inspired Taste.*** Each creature that partakes in your [Feasts](/dnd/crafting/recipes/?kind=feast) gains Inspiration.
 
 ***Bake into a Pie.*** When you take the Attack action, you can forgo one attack to throw a sheet of flaky thin crust at a Large or smaller creature you can see within 20 feet of you. The target must make a Dexterity saving throw (DC 8 + your Wisdom modifier + your proficiency bonus) or be grappled by the dough (escape DC as above). The dough has an AC of 16, resistance to piercing damage, immunity to bludgeoning damage, and 20 hit points. If the entangled creature takes fire damage from any source, it takes an additional 2d6 fire damage. When you have used this action a number of times equal to your proficiency bonus, you can't use it again until you finish a long rest.
