@@ -36,6 +36,7 @@ const cells: [string, string][] = race
 			['Speed', race.speed],
 			['Languages', race.languages],
 			...(race.more ?? []).map((m): [string, string] => [m.label, m.value]),
+			...(race.book ? [['Source', race.book] as [string, string]] : []),
 		]
 	: [];
 ---

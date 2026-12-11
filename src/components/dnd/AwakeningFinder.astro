@@ -1,7 +1,7 @@
 ---
 /**
  * Awakenings: "Your race", the group chips and one table of every awakening, by group and then by
- * name. Each row shows an awakening's name, group and one-line summary; clicking it opens its full
+ * name. Each row shows an awakening's name, prerequisite and one-line summary; clicking it opens its full
  * rules below.
  *   <AwakeningFinder />
  * The data is src/content/dnd/awakening-groups.yaml and src/content/dnd/awakenings.yaml (see
@@ -16,12 +16,18 @@
  * adds its group, and they're kept too. A chip for a group the race already has hides. The chips
  * above the table (one per group that has awakenings) narrow it to one group and aren't kept. Each row is a <details>, so it opens without JavaScript too, and a link
  * to #<awakening> opens it even if the filters hide it.
+ *
+ * An opened row's prerequisite links the awakenings it names (requires:), and an awakening in a
+ * chain (Celestial Calling → Deva's Resolve → …) shows the whole path, with itself marked.
+ * An awakening in several groups (Guardian: Cursed or Outsiders) has them all in data-awk-group,
+ * space-separated; it hides only when the race has none of them, and every one of its group chips
+ * shows it.
  */
 import { getAwakenings } from '../../lib/dnd/awakenings';
 
 const { groups, races, awakenings } = await getAwakenings();
 const names = Object.fromEntries(groups.map((g) => [g.key, g.name]));
-const withAwakenings = groups.filter((g) => awakenings.some((a) => a.group === g.key));
+const withAwakenings = groups.filter((g) => awakenings.some((a) => a.groups.includes(g.key)));
 // The groups every race is in (General) aren't listed next to each race in the search.
 const forEveryone = new Set(groups.filter((g) => g.everyone).map((g) => g.key));
 const grants = awakenings.filter((a) => a.countsAs);
@@ -36,7 +42,9 @@ const plain = (html: string) =>
 
 // With a race picked, the other groups' rows and chips hide, and its groups' rows in the Groups
 // table are highlighted (each cell; on phones, where a row is a card, the whole card): one set of
-// rules per group.
+// rules per group, and one rule per set of groups an awakening shares (hidden only when the race
+// has none of them).
+const shared = [...new Set(awakenings.filter((a) => a.groups.length > 1).map((a) => a.groups.join(' ')))];
 const gold = 'background: color-mix(in srgb, var(--ab-gold) 16%, transparent);';
 const yours = (g: string) => `html[data-ab-awk~='${g}'] .sl-markdown-content .ab-awk-groups tr[data-group='${g}']`;
 const rules = [
@@ -44,6 +52,13 @@ const rules = [
 		`html[data-ab-awk]:not([data-ab-awk~='${g.key}']) .sl-markdown-content [data-awk-group='${g.key}'] { display: none; }`,
 		`${yours(g.key)} > * { ${gold} }`,
 	]),
+	...shared.map(
+		(set) =>
+			`html[data-ab-awk]${set
+				.split(' ')
+				.map((g) => `:not([data-ab-awk~='${g}'])`)
+				.join('')} .sl-markdown-content [data-awk-group='${set}'] { display: none; }`,
+	),
 	`@media (max-width: 40rem) {`,
 	`${groups.map((g) => yours(g.key)).join(',\n')} { ${gold} }`,
 	`${groups.map((g) => `${yours(g.key)} > *`).join(',\n')} { background: none; }`,
@@ -224,7 +239,7 @@ const rules = [
 					<span>What it does</span>
 				</div>
 				{awakenings.map((a) => (
-					<details class="ab-inv" id={a.anchor} data-awk-group={a.group} data-text={plain(`${a.name} ${a.summaryHtml} ${a.html}`)}>
+					<details class="ab-inv" id={a.anchor} data-awk-group={a.groups.join(' ')} data-text={plain(`${a.name} ${a.summaryHtml} ${a.html}`)}>
 						<summary class="ab-inv-row">
 							<span class="ab-inv__name">{a.name}</span>
 							<span class="ab-inv__pre">{a.prerequisite}</span>
@@ -232,8 +247,45 @@ const rules = [
 						</summary>
 						<div class="ab-inv__body">
 							<p class="ab-feat__pre">
-								<em>Prerequisite: {a.prerequisite}</em>
+								<em>
+									Prerequisite:{' '}
+									{a.prerequisiteParts.map((p) =>
+										p.anchor ? (
+											<a class="ab-prop" href={`#${p.anchor}`}>
+												{p.text}
+											</a>
+										) : (
+											p.text
+										),
+									)}
+								</em>
 							</p>
+							{a.path && (
+								<div class="ab-awk-path">
+									<span class="ab-awk-path__label" id={`${a.anchor}-path`}>
+										Path:
+									</span>
+									<ol aria-labelledby={`${a.anchor}-path`}>
+										{a.path.map((step) => (
+											<li>
+												{step.map((x, i) => (
+													<>
+														{i > 0 && ' / '}
+														{x.anchor === a.anchor ? (
+															<strong aria-current="step">{x.name}</strong>
+														) : (
+															<a class="ab-prop" href={`#${x.anchor}`}>
+																{x.name}
+															</a>
+														)}
+														{x.level && <small>({x.level})</small>}
+													</>
+												))}
+											</li>
+										))}
+									</ol>
+								</div>
+							)}
 							<Fragment set:html={a.html} />
 						</div>
 					</details>
@@ -370,7 +422,8 @@ const rules = [
 			const current = chips.find((c) => c.dataset.chip === chip);
 			if (current && getComputedStyle(current).display === 'none') chip = '';
 			for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.chip === chip));
-			for (const r of rows) r.hidden = Boolean(chip) && r.dataset.awkGroup !== chip && !r.hasAttribute('data-pinned');
+			for (const r of rows)
+				r.hidden = Boolean(chip) && !(r.dataset.awkGroup ?? '').split(' ').includes(chip) && !r.hasAttribute('data-pinned');
 			const yours = rows.filter((r) => getComputedStyle(r).display !== 'none').length;
 			table.hidden = yours === 0;
 			empty.hidden = yours > 0;

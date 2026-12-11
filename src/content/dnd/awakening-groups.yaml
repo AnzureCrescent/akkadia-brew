@@ -13,7 +13,7 @@
   everyone: true
 
 - name: Common Folk
-  races: [Aasimar, Changeling, Dwarf, Elf, Halfling, Human, Kalashtar, Shifter, Yuan-Ti, Dwarf (Deep One), Animal Yokai]
+  races: [Aasimar, Changeling, Dwarf, Elf, Halfling, Human, Kalashtar, Shifter, Yuan-Ti, Dwarf (Deep One), Animal Yokai, Simic Hybrid]
 
 - name: Fey
   races: [Bugbear, Centaur, Changeling, Gnome, Elf, Fairy, Firbolg, Goblin, Hexblood, Harengon, Hobgoblin, Owlin, Satyr, Animal Yokai, Wildhost (Dryad)]
@@ -58,7 +58,7 @@
   races: [Dhampir, Reborn, Cursed-Blood, Mummy, Wight]
 
 - name: Cursed
-  races: [Dhampir, Hexblood, Kalashtar, Kenku, Minotaur, Reborn, Shifter, Simic Hybrid, Tiefling, Tiefling (Accursed), Cursed-Blood, Crystalkin (Shardmind), Shadar-kai, Mummy, Wight]
+  races: [Dhampir, Hexblood, Kalashtar, Kenku, Minotaur, Reborn, Shifter, Simic Hybrid, Tiefling, Tiefling (Accursed), Cursed-Blood, Crystalkin (Shardmind), Elf (Shadar-kai), Mummy, Wight]
 
 - name: Draconic
   races: [Dragonborn, Kobold]
@@ -70,7 +70,7 @@
   races: [Gnome, Fairy, Goblin, Halfling, Kobold, Owlin (Small), Satyr, Cursed-Blood, Geppettin, Mousefolk, Animal Yokai, Ratfolk, Lil]
 
 - name: Shadowfell
-  races: [Hexblood, Shadar-kai]
+  races: [Hexblood, Elf (Shadar-kai)]
 
 - name: Insectoid
   races: [Thri-kreen, Scourgeborne (Aranea)]

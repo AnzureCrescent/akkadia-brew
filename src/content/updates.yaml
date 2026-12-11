@@ -4,6 +4,36 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-11
+  system: dnd
+  title: Simic Hybrid
+  link: /dnd/races/simic-hybrid/
+  note: "The Simic hybrid has its own page, under a new Official Races section of the Races overview: its traits and the six animal enhancements, three from 1st level and three from 5th. Guardian, the awakening for Cursed and Outsiders races, links to them. Simic hybrids are made from humans and elves, so they now count as Common Folk too, along with Outsiders, Bestial and Cursed."
+
+- date: 2026-12-11
+  system: dnd
+  title: Cursed awakenings
+  link: /dnd/awakenings/
+  note: "Six Cursed awakenings, from Beguiler to Mind Thrust: a vampire's charming stare and careful bite, freedom from the thirst for blood, death magic from the Raven Queen, a kalashtar's mind spike, and Guardian, a mutation that Outsiders can take too. An awakening can now belong to more than one group."
+
+- date: 2026-12-11
+  system: dnd
+  title: Construct awakenings
+  link: /dnd/awakenings/
+  note: "Twenty-two Construct awakenings, from Advanced Receiver to Upgrade: armor, weapons, tools and a second pair of arms built into your body, flight and jump engines, built-in spells, an overclock that buys an extra action with your own hit points, and a construct familiar (Fabricated Familiar) that five more awakenings build on, from spying through it from far away to storing it inside you."
+
+- date: 2026-12-11
+  system: dnd
+  title: Common Folk awakenings
+  link: /dnd/awakenings/
+  note: "Twelve Common Folk awakenings, from Adaptive Nature to Yuan-Ti Infiltrator: changeling tricks (learning a body's memories, changing someone else's face, borrowing another race's trait), halfling luck for your allies, at-will alter self, a kalashtar's mind sliver, and fighting styles for double-sided weapons and the spiked chain. Shadar-kai now count as elves, so they can take the elf's awakenings too."
+
+- date: 2026-12-11
+  system: dnd
+  title: Celestial awakenings
+  link: /dnd/awakenings/
+  note: "Twelve Celestial awakenings, from Angelic Ancestry to Solar's Justice: stronger and more frequent Healing Hands (several also work with Lay on Hands), free cleric spells, more and faster aasimar transformations (Celestial Attendant's included), and a chain from Celestial Calling through Deva's Resolve and the wings of Planetar's Duty (8th level) to Solar's Justice (12th level). An awakening that needs another links to it, and opening one in a chain shows the whole path."
+
 - date: 2026-12-10
   system: dnd
   title: Awakenings

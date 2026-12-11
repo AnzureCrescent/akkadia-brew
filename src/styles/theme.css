@@ -4754,6 +4754,44 @@ html[data-ab-pact] .sl-markdown-content .ab-pact-card:not([aria-current='true'])
 .sl-markdown-content .ab-inv-table--awk .ab-inv-row {
 	grid-template-columns: minmax(10rem, 1fr) minmax(7rem, 0.7fr) minmax(0, 2.4fr);
 }
+/* An opened awakening in a chain: "Path" and every step of the chain, this one in bold. */
+.sl-markdown-content .ab-inv__body .ab-awk-path {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25rem 0.4rem;
+	margin-top: 0.35rem;
+	font-size: 0.9375rem;
+}
+.sl-markdown-content .ab-awk-path > *,
+.sl-markdown-content .ab-awk-path li {
+	margin: 0;
+}
+.sl-markdown-content .ab-awk-path__label {
+	color: var(--ab-muted);
+	font-style: italic;
+}
+/* The list's items flow on the label's line, wrapping as one line of text. */
+.sl-markdown-content .ab-awk-path ol {
+	display: contents;
+}
+.sl-markdown-content .ab-awk-path li {
+	list-style: none;
+}
+.sl-markdown-content .ab-awk-path li + li::before {
+	content: '→';
+	content: '→' / '';
+	margin-right: 0.4rem;
+	color: var(--ab-muted);
+}
+.sl-markdown-content .ab-awk-path strong {
+	color: var(--ab-acc);
+}
+.sl-markdown-content .ab-awk-path small {
+	margin-left: 0.25rem;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
 /* The Groups table: the group, then its races in one line that wraps. */
 .sl-markdown-content .ab-awk-groups {
 	display: table;

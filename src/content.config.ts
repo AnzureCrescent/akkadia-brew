@@ -96,6 +96,11 @@ const pageFields = z.object({
 			languages: text,
 			/** Extra boxes for the strip, e.g. - { label: Darkvision, value: 60 ft. } */
 			more: z.array(z.strictObject({ label: text, value: text })).optional(),
+			/**
+			 * For an official race written out here (the Simic Hybrid): its book. The race goes under
+			 * "Official Races" on /dnd/races/ instead of "New Races", and the strip shows the book.
+			 */
+			book: text.optional(),
 		})
 		.optional(),
 	/** New subraces for an official race, like the Aasimar Subraces page: its card on /dnd/races/. */
@@ -822,12 +827,14 @@ export const collections = {
 		loader: markdownListLoader('./src/content/dnd/awakenings.yaml'),
 		schema: z.strictObject({
 			name: text,
-			/** A group's name from awakening-groups.yaml. */
-			group: text,
+			/** A group's name from awakening-groups.yaml, or a list of them for one in several groups (any is enough). */
+			group: z.union([text, z.array(text).min(2)]),
 			/** What it needs besides its group, without "Prerequisite:". */
 			prerequisite: text.optional(),
 			/** A group's name it lets you count as. */
 			counts_as: text.optional(),
+			/** The awakenings its prerequisite names, written there the same way. */
+			requires: z.array(text).min(1).optional(),
 			/** One line for the table. */
 			summary: text,
 			/** The rules, in Markdown. */

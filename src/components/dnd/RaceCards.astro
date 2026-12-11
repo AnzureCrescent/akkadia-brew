@@ -2,22 +2,25 @@
 /**
  * The race cards on /dnd/races/, built from the race pages' frontmatter.
  *   <RaceCards show="races" />     new races (pages with race:)
+ *   <RaceCards show="book" />      official races written out here (race: with a book:)
  *   <RaceCards show="subraces" />  new subraces for official races (pages with subraces_for:)
  * A new page in src/content/docs/dnd/races/ shows up here by itself.
  */
 import { getRaces, raceHref } from '../../lib/dnd/races';
 
 interface Props {
-	show: 'races' | 'subraces';
+	show: 'races' | 'book' | 'subraces';
 }
 const { races, official } = await getRaces();
+const { show } = Astro.props;
+const shown = races.filter((p) => Boolean(p.data.race!.book) === (show === 'book'));
 const names = (subs?: { name: string }[]) => (subs ?? []).map((s) => s.name).join(', ');
 ---
 
 <div class="ab-cards ab-race-cards">
 	{
-		Astro.props.show === 'races'
-			? races.map((p) => {
+		show !== 'subraces'
+			? shown.map((p) => {
 					const r = p.data.race!;
 					return (
 						<a class="ab-card ab-race-card" href={raceHref(p)}>
@@ -29,6 +32,7 @@ const names = (subs?: { name: string }[]) => (subs ?? []).map((s) => s.name).joi
 							{(p.data.subraces?.length ?? 0) > 0 && (
 								<span class="ab-race-card__subs">Subraces: {names(p.data.subraces)}</span>
 							)}
+							{r.book && <span class="ab-race-card__subs">{r.book}</span>}
 							<span class="ab-race-card__stats">
 								{[r.ability, r.size, r.speed].map((part) => (
 									<span>{part}</span>

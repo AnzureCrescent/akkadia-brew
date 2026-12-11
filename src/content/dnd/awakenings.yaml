@@ -2,11 +2,15 @@
 # (src/content/dnd/awakening-groups.yaml). They show on /dnd/awakenings/ in one table, by group
 # (in that file's order) and then by name. Each entry:
 #   name:          the awakening's name
-#   group:         its group, written as in awakening-groups.yaml
+#   group:         its group, written as in awakening-groups.yaml; for one in several groups, a list
+#                  ([Cursed, Outsiders]): any of them is enough, and it's sorted under the first
 #   prerequisite:  optional, anything it needs besides its group, without "Prerequisite:"
 #                  (the page writes the group as the prerequisite: "Prerequisite: General")
 #   counts_as:     optional, a group it lets you count as ("You count as a celestial…"); it gets
 #                  a chip under "Your race", so a player who has it sees that group's awakenings
+#   requires:      optional, the awakenings its prerequisite names ([Celestial Calling]), written
+#                  in the prerequisite the same way. They link to their rows, and every awakening
+#                  in a chain shows the whole path when opened
 #   summary:       one line for the table
 #   text: |        the rules, in Markdown
 
@@ -328,3 +332,473 @@
     - You are unaffected by natural difficult terrain.
     - When you climb, each foot of movement costs you 2 extra feet instead of the normal 4 feet for Centaurs.
     - Once per turn, when you hit a creature with your Hooves, you can attempt to make them prone. The creature must succeed on a DC 8 + your proficiency bonus + your Strength or Dexterity modifier Strength saving throw. If you move at least 30 feet straight towards the target and attack it the same turn, they will make this save with disadvantage.
+
+- name: Angelic Ancestry
+  group: Celestial
+  summary: No need to eat, drink or breathe; advantage on Insight to catch a lie, and you can turn a failed one into a success.
+  text: |
+    Your celestial heritage begins to manifest in otherworldly ways. You gain the following benefits:
+
+    - You don't need to eat, drink, or breathe.
+    - You have advantage on Wisdom (Insight) checks made to determine whether a creature is lying. Whenever you fail such a check, you can choose to succeed instead. You can do so a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+- name: Care of the Divine
+  group: Celestial
+  summary: Healing Hands or another healing touch, like Lay on Hands, also gives temporary hit points equal to your level; while they last, the target resists charm and fear, and you can reach and find it.
+  text: |
+    You have mastered the use of your restorative celestial abilities. You gain the following benefits:
+
+    - When you heal a creature with Healing Hands, or another feature that restores hit points with a touch (such as Lay on Hands), the target additionally gains temporary hit points equal to your level.
+
+    While a creature has these temporary hit points, it gains the following benefits:
+
+    - It has advantage on saving throws against being charmed or frightened.
+    - You can communicate telepathically with the creature so long as you are on the same plane.
+    - You always know the creature's location so long as it is on the same plane as you.
+
+- name: Celestial Calling
+  group: Celestial
+  summary: A Cleric or Bard cantrip, and as many uses of Healing Hands per long rest as your Intelligence, Wisdom or Charisma modifier.
+  text: |
+    You have become aware of a higher calling, granting you the following benefits:
+
+    - You learn one cantrip from the Cleric or Bard spell list. The spellcasting ability for this cantrip is your choice of Wisdom, Intelligence or Charisma.
+    - You can use your Healing Hands feature a number of times equal to your Intelligence, Wisdom or Charisma modifier (minimum of 1). You regain all expended uses after you finish a long rest.
+
+- name: Celestial Conduit
+  group: Celestial
+  prerequisite: 8th level
+  summary: "*Lesser restoration* and two spells you pick (*healing word*, *divine favor* or *shield of faith*; *enhance ability*, *prayer of healing* or *spiritual weapon*), each once per short rest."
+  text: |
+    The celestial energy within you has been strengthened, either through self-improvement or outside intervention. You can now channel your holy energy to greater heights than ever before.
+
+    - Choose between *healing word*, *divine favor*, or *shield of faith*. You learn the chosen spell and can cast it without expending a spell slot once per short or long rest.
+    - Choose between *enhance ability*, *prayer of healing*, or *spiritual weapon*. You learn the chosen spell as well as *lesser restoration*, and can cast each without expending a spell slot once per short or long rest.
+
+    Charisma, Intelligence, or Wisdom is your spellcasting ability for all three spells (choose when you pick this feat).
+
+- name: Celestial High Magic
+  group: Celestial
+  summary: A cleric cantrip, and *find steed* and *spiritual weapon*, each once per short rest.
+  text: |
+    You learn how to use more of the divine light that has settled within your kin. You learn one cleric cantrip of your choice. You also learn the *find steed* and *spiritual weapon* spells, each of which you can cast once without expending a spell slot. You regain the ability to cast these two spells in this way when you finish a short or long rest. Charisma, Intelligence, or Wisdom is your spellcasting ability for all three spells (choose when you pick this feat).
+
+- name: Celestial Legacy
+  group: Celestial
+  summary: "*Detect evil and good* at will, and your Aasimar transformation as a bonus action, back after a short rest."
+  text: |
+    Your divine blood has granted you great power and awareness. You gain the following benefits:
+
+    - You can cast the *detect evil and good* spell at will, without expending a spell slot. Charisma is your spellcasting ability for this spell.
+    - You can use your [Aasimar transformation](/dnd/races/aasimar-subraces/) (from your race or [Celestial Attendant](#celestial-attendant)) as a bonus action instead of an action, and you regain the use of that ability whenever you finish a short or long rest.
+
+- name: Deva's Resolve
+  group: Celestial
+  prerequisite: Celestial Calling feat
+  requires: [Celestial Calling]
+  summary: As many uses of your Aasimar transformation per long rest as your Intelligence, Wisdom or Charisma modifier.
+  text: |
+    Your connection to the higher planes fills your mind and body with radiant resolve, granting you the following benefits:
+
+    - You can use your [Aasimar transformation](/dnd/races/aasimar-subraces/) (from your race or [Celestial Attendant](#celestial-attendant)) a number of times equal to your Intelligence, Wisdom or Charisma modifier (minimum of 1). You regain all expended uses after you finish a long rest.
+
+- name: Empowered Healing
+  group: Celestial
+  summary: Healing Hands or another healing touch, like Lay on Hands, reaches 30 feet and grants resistance to necrotic or radiant damage; Healing Hands also rolls d6s and can spend a die to end a disease or poison.
+  text: |
+    You are able to use your powers to heal others more effectively. You gain the following benefits when using Healing Hands, or another feature that restores hit points with a touch (such as Lay on Hands):
+
+    - You can target one creature you can see within 30 feet of you.
+    - You roll d6s instead of d4s when restoring hit points, and you can expend one die to cure one disease or neutralise one poison affecting a creature.
+    - When you restore a creature's hit points, you can also give it resistance to necrotic or radiant damage (your choice) for 1 minute.
+
+- name: Fury of the Celestials
+  group: Celestial
+  summary: "*Sacred flame* and *word of radiance*; when you transform, temporary hit points for you and allies near you, and a weapon attack after either cantrip."
+  text: |
+    You have tapped into the celestial fire in your soul and can harness it when you transform. You learn the *sacred flame* and *word of radiance* cantrips. Charisma is your spellcasting ability for them. When you use your [Aasimar transformation](/dnd/races/aasimar-subraces/) (from your race or [Celestial Attendant](#celestial-attendant)), you gain the following additional benefits for the duration of your transformation:
+
+    - You and all creatures of your choice within 15 feet of you gain temporary hit points equal to your level.
+    - When you cast either of these cantrips, you can make a melee weapon attack as a bonus action.
+
+- name: Iconoclast
+  group: Celestial
+  summary: Resistance to radiant damage, and a reaction to take no damage when you succeed on a Wisdom save for half.
+  text: |
+    Your people may not deny that the gods exist, but most deny their altruism. You have trained as an iconoclast, learning to hunt down the corrupt servants of these equally corrupt deities. You gain the following benefits:
+
+    - You have resistance to radiant damage.
+    - When you are subjected to an effect that allows you to make a Wisdom saving throw to take only half damage, you can use your reaction to instead take no damage if you succeed on the saving throw, and only half damage if you fail.
+
+- name: Planetar's Duty
+  group: Celestial
+  prerequisite: Deva's Resolve feat, 8th level
+  requires: [Deva's Resolve]
+  summary: Spectral wings as a bonus action, flying at your walking speed; flying speeds from anything else are 10 feet faster.
+  text: |
+    You have fully embraced your celestial calling in this world, granting you the following benefits:
+
+    - As a bonus action, you can sprout two luminous, spectral wings, or dismiss them.
+    - While you have these wings, you gain a flying speed equal to your walking speed.
+    - Whenever you gain a flying speed through another ability or effect, that flying speed increases by 10 feet for the duration.
+
+- name: Solar's Justice
+  group: Celestial
+  prerequisite: Planetar's Duty feat, 12th level
+  requires: [Planetar's Duty]
+  summary: You become a celestial, use Healing Hands or another healing touch as a bonus action (or at 30 feet), and stay under one Celestial Revelation for good, alongside another.
+  text: |
+    You have become a true beacon of divinity, granting you the following benefits:
+
+    - Your creature type becomes Celestial.
+    - You can now use a bonus action to activate Healing Hands, or another feature that restores hit points with a touch (such as Lay on Hands). If you use an action to activate it, its range becomes 30 feet.
+    - Choose one Celestial Revelation. You are permanently under the effect of that Celestial Revelation. You may suppress any part or all of it as a bonus action and reactivate anything you suppressed at will.
+    - You can be under the effect of two different Celestial Revelations simultaneously. If the Celestial Revelation you chose with this feat is the same as your [Aasimar transformation](/dnd/races/aasimar-subraces/) (from your race or [Celestial Attendant](#celestial-attendant)), you may choose a second Celestial Revelation.
+
+- name: Adaptive Nature
+  group: Common Folk
+  prerequisite: 12th level
+  summary: "*Alter self* and *Nystul's magic aura* on yourself at will, and two proficiencies of your choice after each long rest."
+  text: |
+    You come to terms with your fluid nature, allowing you greater control over your being. You gain the following benefits:
+
+    - You can cast the *alter self* and *Nystul's magic aura* spells on yourself at will, without expending a spell slot or material components. Charisma is your spellcasting ability for these spells.
+    - Whenever you finish a long rest, you can gain two proficiencies that you don't have, each one with a skill, weapon or tool of your choice selected from the *Player's Handbook*. You retain them until you finish your next long rest.
+
+- name: Assail the Mind
+  group: Common Folk
+  summary: "*Mind sliver*, and from 3rd level *detect thoughts* once per long rest, with no components and as far as your telepathy reaches, if that's farther."
+  text: |
+    Your intuition and connection to other creatures' thoughts and dreams are strong, even amongst your kind. You gain the following benefits:
+
+    - You can cast the *mind sliver* cantrip, and once you reach 3rd level, you can cast *detect thoughts*. These spells require no components, and their range is equal to the range of your Mind Link feature, or of another telepathy you have, if that's longer than the spell's. Wisdom is your spellcasting ability for these spells. After you cast *detect thoughts* in this way, you can't do so again until you complete a long rest.
+
+- name: Bountiful Luck
+  group: Common Folk
+  summary: Your reaction lets an ally within 30 feet reroll a 1 on a d20; you then can't use Lucky until the end of your next turn.
+  text: |
+    Your people have extraordinary luck, which you have learned to mystically lend to your companions when you see them falter. You're not sure how you do it; you just wish it, and it happens. Surely a sign of fortune's favor!
+
+    When an ally you can see within 30 feet of you rolls a 1 on the d20 for an attack roll, an ability check, or a saving throw, you can use your reaction to let the ally reroll the die. The ally must use the new roll.
+
+    When you use this ability, you can't use your Lucky racial trait before the end of your next turn.
+
+- name: Changeling of Many Faces
+  group: Common Folk
+  summary: "*Disguise self* at will, *Nystul's magic aura* and *major image* once per long rest, and a free *disguise self* for your clothes when you change shape with Shapechanger or *alter self*."
+  text: |
+    You learn illusion magic typical for changelings and can weave it into your disguises. You gain the following benefits:
+
+    - You can cast *disguise self* at will, without expending a spell slot. You also learn *Nystul's magic aura* and *major image*, each of which you can cast once without expending a spell slot. You regain the ability to cast those two spells in this way when you finish a long rest. Charisma is your spellcasting ability for all three spells.
+    - When you use your Shapechanger racial trait, or another trait or spell that physically changes your appearance (such as *alter self*), you can cast *disguise self* without verbal or somatic components as a part of the same action. When you do so, you can only change the appearance of your clothing and equipment with the spell.
+
+- name: Lingering Memories
+  group: Common Folk
+  summary: "Touch a helpless or dead humanoid for a minute, then copy it with Shapechanger or *alter self* to learn what it would tell an acquaintance, once per long rest."
+  text: |
+    Your ability to adopt another creature's appearance is more pronounced with access to that creature's body. You gain the following benefits:
+
+    - If you touch an incapacitated or dead Medium or Small-sized humanoid for 1 minute and then use your Shapechanger feature, or another trait or spell that physically changes your appearance (such as *alter self*), to copy their appearance, you learn about their personality and all information they would freely share with a casual acquaintance. This information allows you to pass yourself off as the creature to most observers. When you target a creature of a different size in this way (Small or Medium), you can change your size to match the target creature. If you do so, you return to your normal size when that appearance ends. Once you have adopted a creature's appearance in this way, you can't do so again until you complete a long rest.
+
+- name: Revenant Blade
+  group: Common Folk
+  summary: +1 AC while holding a double-sided weapon in two hands, and double-sided weapons are finesse for you.
+  text: |
+    You are descended from a master of the double-bladed scimitar, and some of that mastery has passed on to you. You gain the following benefits:
+
+    - While you are holding a [double-sided](/dnd/weapons/properties/#double-sided) weapon with two hands, you gain a +1 bonus to Armor Class.
+    - A double-sided weapon has the finesse property when you wield it.
+
+- name: Second Chance
+  group: Common Folk
+  summary: Your reaction makes a creature that hits you reroll the attack, once per combat or short rest.
+  text: |
+    Fortune favors you when someone tries to strike you. You gain the following benefits:
+
+    - When a creature you can see hits you with an attack roll, you can use your reaction to force that creature to reroll. Once you use this ability, you can't use it again until you roll initiative at the start of combat or until you finish a short or long rest.
+
+- name: Shadow Dancer
+  group: Common Folk
+  summary: Spiked chain proficiency; in your hands it has ongoing (2d4) instead of (1), and beatdown (1d6).
+  text: |
+    You learn an ancient fighting style of your people, attacking your enemies from all angles with a flurry of spiked chains. You gain the following benefits:
+
+    - You gain proficiency with the [spiked chain](/dnd/weapons/flexible/chain-spiked/) if you don't already have it.
+    - A spiked chain has the [ongoing](/dnd/weapons/properties/#ongoing) (2d4) and [beatdown](/dnd/weapons/properties/#beatdown) (1d6) properties when you wield it.
+
+- name: Shared Change
+  group: Common Folk
+  summary: "When you change shape with Shapechanger or *alter self* while touching a willing or helpless creature, you can change its appearance too, once per long rest."
+  text: |
+    You instinctively know how to extend your powers to change your appearance to another creature, for a time. You gain the following benefits:
+
+    - When you use your Shapechanger feature, or another trait or spell that physically changes your appearance (such as *alter self*), while touching another willing or incapacitated creature, you can cause that creature's appearance to change as well. You decide its appearance, with the same restrictions as normal. This change in appearance lasts until your own change in appearance ends or the changed creature completes a long rest. Once you change a creature's appearance in this way, you cannot do so again until you complete a long rest.
+
+- name: Squat Nimbleness
+  group: Common Folk
+  summary: +5 feet of walking speed, Acrobatics or Athletics, and advantage on checks to escape a grapple.
+  text: |
+    You are uncommonly nimble for your race. You gain the following benefits:
+
+    - Increase your walking speed by 5 feet.
+    - You gain proficiency in the Acrobatics or Athletics skill (your choice).
+    - You have advantage on any Strength (Athletics) or Dexterity (Acrobatics) check you make to escape from being grappled.
+
+- name: True Mimicry
+  group: Common Folk
+  prerequisite: 8th level
+  summary: "After imitating a humanoid with Shapechanger or *alter self*, spend 10 minutes near one of its race to gain one of its racial traits while that look lasts, up to a long rest."
+  text: |
+    You have learned to mimic the inherent traits of other creatures, further improving your ruse. After you use your Shapechanger trait, or another trait or spell that physically changes your appearance (such as *alter self*), to imitate a humanoid, you can spend 10 minutes improving your transformation, further altering your anatomy. During this time, you must remain within 60 feet of a creature of the race you are mimicking.
+
+    When the transformation is complete, you gain the benefits of one of the mimicked creature's racial traits of your choice. You cannot mimic the creature's Ability Score Increase or Age traits. If the mimicked trait requires you to select an option (such as the High Elf's Cantrip trait), you must select the same option as the mimicked creature. If the trait has level requirements, you must fulfill the level requirements to gain that benefit.
+
+    You benefit from the mimicked racial trait until that appearance ends, you mimic another trait using this feat, or until you finish a long rest.
+
+- name: Yuan-Ti Infiltrator
+  group: Common Folk
+  summary: Deception and disguise kits, *disguise self* once per long rest, and never below 7 on Deception or disguise kit checks against creatures that don't know your true race.
+  text: |
+    You are adept at learning social conventions, and you find it easy to fit in despite your reptilian ancestry. You gain the following benefits:
+
+    - You gain proficiency with the Deception skill and disguise kits.
+    - You can cast *disguise self* without expending a spell slot. Charisma is your spellcasting ability for it. After you cast this spell in this way, you can't do so again until you complete a long rest.
+    - You cannot roll lower than a 7 on Charisma (Deception) and disguise kit checks against any creatures that don't know your true race.
+
+- name: Advanced Receiver
+  group: Construct
+  prerequisite: Fabricated Familiar
+  requires: [Fabricated Familiar]
+  summary: Share your familiar's senses from 500 × your proficiency bonus feet away, or from twice as far with disadvantage on Perception that relies on sight.
+  text: |
+    The distance from which you can share your familiar's senses increases to a number of feet equaling 500 × your proficiency bonus. You can attempt to share your familiar's senses up to twice this distance away, but when you do the vision is blurry: you have disadvantage on Wisdom (Perception) checks that rely on sight.
+
+    The distance you can telepathically communicate with your familiar is not affected by this trait.
+
+- name: Ancient Warrior
+  group: Construct
+  summary: Proficiency with simple weapons, light armor and shields.
+  text: |
+    Considering the investment of time and resources put into preserving your body, it only makes sense that time and effort was also put into training it.
+
+    You gain proficiency in simple weapons, light armor and shields.
+
+- name: Animated Assistant
+  group: Construct
+  prerequisite: Fabricated Familiar
+  requires: [Fabricated Familiar]
+  summary: Your familiar can Help others with checks using your skill and tool proficiencies.
+  text: |
+    When your familiar takes the Help action and chooses the Assist an Ability Check option, it can assist on checks using your skill and tool proficiencies in addition to its own. It cannot assist you on those checks unless it independently has that proficiency.
+
+- name: Arcane Sight
+  group: Construct
+  summary: "*Detect magic* and *detect evil and good*, each once per long rest without a slot."
+  text: |
+    Your vision has been modified to detect dangerous materials and creatures. You can cast the *detect magic* and *detect evil and good* spells with this trait. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a long rest. You can also cast these spells using any spell slots you have.
+
+    Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells when you cast them with this trait (choose when you select this feat).
+
+- name: Dangerous Captive
+  group: Construct
+  summary: Two hidden compartments in your body for a simple weapon, an arcane focus or another tiny object, opened as a bonus action.
+  text: |
+    You have been designed to never be disarmed. Somewhere in your form you have two small compartments large enough to hold a simple weapon, an arcane focus, or another tiny object. You can open them and retrieve their contents as a Bonus Action.
+
+- name: Fabricated Familiar
+  group: Construct
+  summary: "*Find familiar* as a ritual for 10 gp of scrap and gems, and any familiar you summon is a construct with twice your level in extra hit points that can't disappear or be dismissed."
+  text: |
+    You gain the following benefits:
+
+    - You can cast the *find familiar* spell as a ritual. When you do, its material components are 10 gp worth of metal scraps and gems, which are consumed.
+    - Any familiar you summon with *find familiar* is a Construct, and its hit point maximum increases by twice your character level.
+    - The *find familiar* spell loses its "Disappearance of the Familiar" feature.
+
+- name: Forcefield
+  group: Construct
+  summary: "*Mage armor* and *shield*, each once per long rest without a slot."
+  text: |
+    You can cast the *mage armor* and *shield* spells with this trait. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a long rest. You can also cast these spells using any spell slots you have.
+
+    Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells when you cast them with this trait (choose when you select this feat).
+
+- name: Improved Integration
+  group: Construct
+  summary: After each long rest, build a weapon or focus and a tool, gaming set or instrument into your body, ready to use and impossible to disarm.
+  text: |
+    You have learned to adapt and modify your body even more than other warforged, and can integrate weapons and tools, in addition to integrating armor. You gain the following benefits:
+
+    - When you complete a long rest, you can choose a weapon which you are proficient with or a spellcasting focus and integrate it into your body in such a way that it is always ready for use. A weapon or focus integrated into your body in this way can be produced from within as easily as you would draw a weapon from its scabbard.
+    - When you complete a long rest, you can integrate one tool set, one gaming set, or one musical instrument you are proficient with into your body. You can produce this tool for use at any time, no action required.
+
+    Integrated objects can't be disarmed or otherwise separated from you while you are alive, unless you choose to remove it at the end of a long rest. You can have up to one weapon or spellcasting focus and up to one tool set, gaming set, or instrument integrated into your body at one time.
+
+- name: Integrated Armor
+  group: Construct
+  summary: Build armor into your body over an hour for +1 AC (not with other racial AC bonuses) and no Stealth disadvantage, and take it off as an action.
+  text: |
+    Your body was designed to enhance armor. You can integrate a set of armor into your form over the course of an hour. You gain an **additional +1 bonus to AC** while wearing integrated armor (this bonus doesn't stack with other racial AC bonuses), and the armor no longer imposes disadvantage on Stealth checks if it normally would. You can doff this armor as an action.
+
+- name: Integrated Toolkit
+  group: Construct
+  summary: An extra pair of arms that handle objects and light weapons, and let you use a tool as a bonus action.
+  text: |
+    You have an extra pair of arms. These secondary arms can manipulate an object, open or close a door or container, pick up or set down a Tiny object, or wield a weapon that has the [light](/dnd/weapons/properties/#finesse-heavy-and-light) property. These arms allow you to take the Utilize action of a tool kit you're proficient with as a Bonus Action.
+
+- name: Magical Assistant
+  group: Construct
+  summary: "*Comprehend languages* and *identify*, each once per long rest without a slot, or as rituals."
+  text: |
+    You can cast the *comprehend languages* and *identify* spells with this trait. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a long rest. You can also cast these spells using any spell slots you have, or as ritual spells.
+
+- name: Mechanical Symbiosis
+  group: Construct
+  prerequisite: Fabricated Familiar
+  requires: [Fabricated Familiar]
+  summary: Your familiar is destroyed at 0 hit points until you cast the spell again, and you can store it inside your body, where it can't be targeted.
+  text: |
+    When your familiar drops to 0 hit points, it is destroyed. It can be recreated if you cast *find familiar* again. Additionally, you can integrate or extricate the familiar from your body while it is within five feet of you (no action required). While integrated the familiar cannot be targeted and cannot take any actions.
+
+- name: Miniature Mechanic
+  group: Construct
+  prerequisite: Fabricated Familiar
+  requires: [Fabricated Familiar]
+  summary: Your familiar knows tinker's tools, and while it's inside you, it can repair you for a Hit Point Die as a bonus action, once per short rest.
+  text: |
+    Your familiar has proficiency in tinker's tools. While your familiar is integrated into your form, you can use your Bonus Action to let it perform emergency maintenance. Expend one of your Hit Point Dice and regain hit points equal to the roll + your Constitution modifier. Once you use this trait, you can't do so again until you finish a short or long rest.
+
+- name: Overcharged
+  group: Construct
+  prerequisite: 4th level
+  summary: "*Shocking grasp*, and *witch bolt* and, from 8th level, *lightning bolt*, each once per long rest without a slot."
+  text: |
+    ***Shocker.*** You learn the *shocking grasp* cantrip, and you can cast the *witch bolt* spell with this feature. Starting at 8th level, you can also cast the *lightning bolt* spell with it. Once you cast any of these spells with this feature, you can't cast that spell with it again until you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level.
+
+    Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select this feat).
+
+- name: Pneumatic Springs
+  group: Construct
+  summary: Jump 10 × your proficiency bonus feet as a bonus action, as many times per long rest as your proficiency bonus.
+  text: |
+    As a bonus action, you can jump a number of feet equal to 10 × your Proficiency Bonus. You can use this trait only if your speed is greater than 0. You can use it a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+- name: Propulsion Engines
+  group: Construct
+  summary: A swimming speed equal to your walking speed, and from 5th level, 10 minutes of flight as a bonus action, as many times per long rest as your proficiency bonus.
+  text: |
+    You have a swimming speed equal to your walking speed. When you reach character level 5, your internal engine has advanced enough to allow you temporary flight. As a Bonus Action, you initiate flight mode for 10 minutes or until you turn it off (no action required) or have the Incapacitated condition. During that time, you have a Fly Speed equal to your Speed, and your swimming speed increases by 10 feet. You can initiate flight mode a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+- name: Psionic Biochip
+  group: Construct
+  summary: "*Friends*, and from 3rd level *animal friendship* and from 5th *suggestion*, each once per long rest without a slot."
+  text: |
+    You have received an experimental node to enhance your interactions with other sentient species. You know the *friends* cantrip. Starting at 3rd level, you can cast the *animal friendship* spell with this trait, without requiring a material component. Starting at 5th level, you can also cast the *suggestion* spell with this trait. Once you cast one of these spells with this trait, you can't cast that spell with it again until you finish a long rest. You can also cast either of those spells using any spell slots you have of the appropriate level.
+
+    Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells when you cast them with this trait (choose when you select this feat).
+
+- name: Superior Design
+  group: Construct
+  prerequisite: 8th level
+  summary: +1 AC, immunity to poison, and an overclock that gives you an extra action every turn but eats your hit points and maximum, which come back slowly.
+  text: |
+    Your materials, internals, and overall design have been improved. You are harder, faster, better, stronger.
+
+    - You gain a +1 bonus to your AC. (*This bonus doesn't stack with other racial AC bonuses*)
+    - You have immunity to poison and the poisoned condition.
+    - As a Bonus Action, you can begin to overclock yourself. This ends if your Hit Points fall to 0, if you get the paralyzed, petrified, stunned, or unconscious conditions, or if you use your Bonus Action to end it. Overclocking grants you a +1 bonus to AC, advantage on Dexterity saving throws, and you gain an additional action on each of your turns. This action can be used only to take the Attack (one weapon attack only), Cast a Spell (cantrip only), Dash, Disengage, Hide, or Use an Object action. When you start your turn while overclocked, you reduce both your maximum and current hit points by your level. When your overclock ends, you can't move or take actions until after your next turn, as your gears lock up from strenuous use.
+    - At the end of a long rest, you regain up to 5 times your level of the hit point maximum you lost to overclocking (the rest comes back over later long rests), and you regain hit points up to your new maximum.
+
+- name: Surveillance Device
+  group: Construct
+  prerequisite: Fabricated Familiar
+  requires: [Fabricated Familiar]
+  summary: Your familiar records up to a minute of what it sees and hears, replays or projects it, and keeps up to an hour of footage.
+  text: |
+    Your familiar can record up to a minute of its sight and hearing. The quality of the recording is determined by a Perception check made by the familiar, but if you are looking through its eyes and it is within 100 feet of you while it records you can give it advantage.
+
+    Once this footage has been recorded, it can replay it for you while you are sharing its senses, or it can project the video to a point in space within 20 feet of it.
+
+    Your familiar can save this recording to its long term memory by taking a long rest. If the familiar uses this trait again before taking a long rest, it overwrites the previous footage. A familiar can hold up to an hour of footage in its long term memory.
+
+- name: Trained Technician
+  group: Construct
+  summary: Two tools of your choice, and items you've made before take 1 DT less to craft per point of your proficiency bonus.
+  text: |
+    You have proficiency in two sets of tools of your choice. Thanks to your training, when you [craft](/dnd/crafting/) an item that you have made before, the time it takes for you to craft it is reduced by 1 DT (8 hours) for each point of your proficiency bonus, to a minimum of 1 hour.
+
+- name: Ultimate Camouflage
+  group: Construct
+  summary: Turn invisible until your next turn as a bonus action, as many times per long rest as your proficiency bonus.
+  text: |
+    As a bonus action, you can turn invisible until the start of your next turn or until you attack, make a damage roll, or force someone to make a saving throw.
+
+    You can use this trait a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+- name: Upgrade
+  group: Construct
+  summary: "One upgrade: Envoy (a built-in tool with double proficiency), Juggernaut (double Strength bonus once per short rest, and carry as one size larger) or Skirmisher (+5 feet of speed, and Disengage as a bonus action)."
+  text: |
+    Your frame has been updated to fulfill a particular function, improving your operating efficiency for a given subset of tasks.
+
+    Choose one of the following upgrades:
+
+    ***Envoy.*** You gain proficiency with one tool of your choice. Additionally, choose one tool you're proficient with. This tool is integrated into your body, and you double your proficiency bonus for any ability checks you make with it. You must have at least one free hand to use this integrated tool.
+
+    ***Juggernaut.*** You may double your Strength bonus when you make a Strength-based attack roll, a Strength check, or a Strength saving throw (minimum bonus of +2). Once you use this ability, you can't use it again until you finish a short or long rest. Additionally, you count as one size larger when determining your carrying capacity and the weight you can push, drag, or lift.
+
+    ***Skirmisher.*** Your walking speed increases by 5 feet. Additionally, you can take the Disengage action as a bonus action on your turn. Once you use this ability, you can't use it again until you move 0 feet on one of your turns.
+
+- name: Beguiler
+  group: Cursed
+  summary: "*Friends*, and *charm person* from 3rd level and *enthrall* from 5th, each once per long rest without a slot."
+  text: |
+    Your eyes mimic those of higher vampire lords with a mesmeric stare.
+
+    You learn the *friends* cantrip. Starting at 3rd level, you can cast the *charm person* spell with this feature. Starting at 5th level, you can also cast the *enthrall* spell with it.
+
+    Once you cast either of these spells with this feature, you can't cast that spell with it again until you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level.
+
+    Intelligence, Wisdom or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select this feat).
+
+- name: Careful Sips
+  group: Cursed
+  prerequisite: 4th level
+  summary: Your bite always hits a willing or charmed creature, and can give it a level of exhaustion instead of damage, once per creature per long rest.
+  text: |
+    ***Kiss of Death.*** You have learned how to sip carefully from your victims when sating your blood lust. When you attack a willing creature, or a creature charmed by you, with your bite (such as a dhampir's Vampiric Bite), the attack hits automatically. You can choose to deal no damage and gain no benefit from the bite. If you do, the creature gains 1 level of exhaustion instead. A creature can't gain exhaustion from this feat again until it finishes a long rest.
+
+- name: Daywalker
+  group: Cursed
+  summary: Going without blood doesn't exhaust you, and your first attack against an undead after initiative has advantage.
+  text: |
+    ***Resist Darkness.*** You reject the vampiric curse, fighting your vile instincts at every turn.
+
+    You do not become exhausted from neglecting to drink blood. After rolling initiative, the first attack you make against an undead creature is made at advantage.
+
+- name: Guardian
+  group: [Cursed, Outsiders]
+  summary: "One more Animal Enhancement, or at-will *barkskin*, *protection from poison*, *speak with animals* or *spider climb* on yourself."
+  text: |
+    Your body has developed a seemingly spontaneous mutation, likely brought upon by your body's genetic alterations. You gain the following benefits:
+
+    - You gain an additional [Animal Enhancement](/dnd/races/simic-hybrid/#animal-enhancements) of your choice (one marked 5th level needs 5th level). Alternatively, you may instead choose one of the following spells: *barkskin*, *protection from poison*, *speak with animals*, or *spider climb*. You may cast the chosen spell on yourself at will, without expending a spell slot or material components. Constitution is your spellcasting ability for this spell.
+
+- name: Harbinger of Death
+  group: Cursed
+  summary: "Darkvision to 120 feet, advantage against curses and mind reading, no magical aging, and the *spare the dying* and *toll the dead* cantrips."
+  text: |
+    You have been touched by the magic of death itself, whether by ancient lineage or eldritch accident, and the Raven Queen's power flows through you like blood. Instead of growing mad, your mind has become accustomed to the dark beyond death. You gain the following benefits:
+
+    - Your darkvision has a range of 120 feet, instead of 60.
+    - You have advantage on saving throws made to resist curses or to resist having your mind read, and you can't be aged magically.
+    - You learn both the *spare the dying* and *toll the dead* cantrips, and can cast them at-will. Intelligence, Wisdom or Charisma is your spellcasting ability for these spells (choose the ability when you select this feat).
+
+- name: Mind Thrust
+  group: Cursed
+  summary: "Creatures you let speak to you telepathically, through Mind Link or another way, resist psychic damage, and *mind spike* once per long rest without a slot."
+  text: |
+    Your quori spirit teaches you the different ways to assault—and protect—the minds of others. You gain the following benefits:
+
+    - When you use your Mind Link trait, or another trait, feature or spell (such as *Rary's telepathic bond*), to grant a creature the ability to speak telepathically with you, it has resistance to psychic damage for the duration.
+    - You can cast the *mind spike* spell (found in *Xanathar's Guide to Everything*) without expending a spell slot, and you must finish a long rest before you can cast it this way again. You can also cast this spell using any spell slots you have of the appropriate level. Wisdom is your spellcasting ability for this spell.
