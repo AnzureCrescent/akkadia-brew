@@ -6,6 +6,18 @@
 
 - date: 2026-12-11
   system: dnd
+  title: Breath Weapons
+  link: /dnd/breath-weapons/
+  note: "A new house rule: every breath weapon is read the same way, whatever gives it to you (a dragonborn's, the dragon's breath spell, a graft, an invocation), by its uses, area, breath dice and save DC, with a Breath Area ladder from a 15-foot cone to a 120-foot one. The Draconic awakenings Potent Breath, Intensified Dragon's Breath, Dragon Fear and Frightful Presence are written on it, so they work with any breath weapon."
+
+- date: 2026-12-11
+  system: dnd
+  title: Draconic awakenings
+  link: /dnd/awakenings/
+  note: "Fifteen Draconic awakenings for dragonborn and kobolds, from Draconic Might to Wings of the Dragon: harder scales and claws, a dragon's senses and resolve, a roar that frightens and grows into a frightful presence, ways to get more out of any breath weapon, sorcerer cantrips and an extra resistance, and wings at 17th level. Dragonblood Curse opens them to any race."
+
+- date: 2026-12-11
+  system: dnd
   title: Fey Knight
   link: /dnd/classes/fighter/fey-knight/
   note: "A new Martial Archetype for fighters: the Fey Knight, a champion of the Autumn, Spring, Star, Summer or Winter Court. You cast your Court's spells with Charisma (each once per long rest, and Second Wind brings some back), invoke its blessing as a bonus action for a minute of poison, healing, starlight, fire or fear, take spells from other Courts and a fey steed at 10th level, teleport with the blessing at 15th, and unleash your Court's magic with every Action Surge at 18th. Pick your Court at the top of the page to hide the other four; Courts at a Glance compares them all."

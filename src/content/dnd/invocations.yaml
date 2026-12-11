@@ -611,7 +611,7 @@
   summary: "Spend a slot for a 30-foot cone of breath whose effect depends on your metallic dragon patron."
   patrons: [metallic]
   text: |
-    You can use an action to expend a warlock spell slot to exhale a secondary breath weapon in a 30-foot cone. Each creature in the area suffers the following effects, determined by your dragon patron's kind. These effects end instantly if you lose your concentration (as if you were concentrating on a spell). Any saving throws are made against your warlock spell save DC.
+    You can use an action to expend a warlock spell slot to exhale a secondary [breath weapon](/dnd/breath-weapons/) in a 30-foot cone. Each creature in the area suffers the following effects, determined by your dragon patron's kind. These effects end instantly if you lose your concentration (as if you were concentrating on a spell). Any saving throws are made against your warlock spell save DC.
 
     <div class="ab-traits">
 
@@ -694,7 +694,7 @@
   affects: [acid, cold, fire, lightning, poison]
   patrons: [chromatic]
   text: |
-    When you use a breath weapon from any source, you can choose to use the breath weapon and damage type of any of the chromatic dragons from the list, instead of using the entry for your patron. When you finish a long rest, you can choose to change the damage type your draconic patron grants you resistance to. Choose one from acid, cold, fire, lightning, or poison damage.
+    When you use a [breath weapon](/dnd/breath-weapons/) from any source, you can choose to use the breath weapon and damage type of any of the chromatic dragons from the list, instead of using the entry for your patron. When you finish a long rest, you can choose to change the damage type your draconic patron grants you resistance to. Choose one from acid, cold, fire, lightning, or poison damage.
 
 - name: "Veil of the Night"
   prerequisite: "9th Level, Pact of the Cloak feature"

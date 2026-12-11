@@ -78,6 +78,7 @@ export default defineConfig({
 								{ label: 'Standard Actions', slug: 'dnd/standard-actions' },
 								{ label: 'Combat Options', slug: 'dnd/combat-options' },
 								{ label: 'Conditions', slug: 'dnd/conditions' },
+								{ label: 'Breath Weapons', slug: 'dnd/breath-weapons' },
 								{ label: 'Exhaust and Stress', slug: 'dnd/exhaust-and-stress' },
 								{ label: 'Checkpoints and Downtime', slug: 'dnd/checkpoints-and-downtime' },
 							],

@@ -887,3 +887,137 @@
     - You gain darkvision out to 60 feet.
     - You can perfectly recall any path you have traveled.
     - When you reach 5th level, you can use your action to attempt to discover the shortest route to a location by rolling percentile dice. If you roll a number equal to or lower than your level, you immediately cast the *find the path* spell without expending a spell slot or material components. If you fail to cast this spell, you suffer from an effect from the short-term madness table for 1 minute, using the number you rolled on the percentile dice to determine the effect, and you can't use this ability again until you finish a long rest. If you successfully cast this spell, you can't use this ability again for 1d6 days.
+
+- name: Draconic Resilience
+  group: Draconic
+  summary: "+1 AC out of heavy armor (not with other racial AC bonuses), resistance to poison damage, and advantage on saves against being poisoned."
+  text: |
+    Your scales harden and become more resilient. You gain the following benefits:
+
+    - Your AC increases by 1 when you aren't wearing heavy armor (this bonus doesn't stack with other racial AC bonuses).
+    - You gain resistance to poison damage and advantage on saving throws against being poisoned.
+
+- name: Draconic Resolve
+  group: Draconic
+  summary: "Advantage on saving throws against being charmed, frightened or paralyzed."
+  text: |
+    The indomitable spirit of dragons flows within you.
+
+    You have advantage on saving throws against being charmed, frightened, or paralyzed.
+
+- name: Draconic Senses
+  group: Draconic
+  prerequisite: 12th level
+  summary: "Blindsight out to 10 feet."
+  text: |
+    Sharpening your senses, you develop perception akin to that of true dragons. You gain blindsight up to a range of 10 feet.
+
+- name: Draconic Might
+  group: Draconic
+  prerequisite: 4th level
+  summary: "Once per long rest, when you're reduced to 0 hit points, drop to 1 instead."
+  text: |
+    When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. Once you use this feature, you can't use it again until you finish a long rest.
+
+- name: Dragon Fear
+  group: Draconic
+  summary: "As an action, spend a use of a breath weapon to roar instead, frightening creatures of your choice within 30 feet for 1 minute."
+  text: |
+    When angered, you radiate menace. As an action, you can expend a use of a [breath weapon](/dnd/breath-weapons/) to roar instead of exhaling. Each creature of your choice within 30 feet of you must succeed on a Wisdom saving throw against that breath weapon's save DC or become frightened of you for 1 minute. A target automatically succeeds on the save if it can't hear or see you. If the frightened target takes any damage, it can repeat the saving throw, ending the effect on itself on a success.
+
+- name: Dragon Hide
+  group: Draconic
+  summary: "An unarmored AC of 13 + your Dexterity modifier, and retractable claws that deal 1d4 slashing damage."
+  text: |
+    You manifest scales and claws reminiscent of your draconic ancestors. You gain the following benefits:
+
+    - Your scales harden. While you aren't wearing armor, you can calculate your AC as 13 + your Dexterity modifier. You can use a shield and still gain this benefit.
+    - You grow retractable claws from the tips of your fingers. Extending or retracting the claws requires no action. The claws are natural weapons, which you can use to make unarmed strikes. If you hit with them, you deal slashing damage equal to 1d4 + your Strength modifier, instead of the normal bludgeoning damage for an unarmed strike.
+
+- name: Dragonblood Decorum
+  group: Draconic
+  summary: "Advantage on Insight checks against creatures you can smell within 15 feet, and the *friends* or *vicious mockery* cantrip."
+  text: |
+    You're able to better utilize your sense of smell, giving you improved impressions of other creatures. Using this information, you know exactly how to manipulate both your allies and your enemies. You gain the following benefits:
+
+    - You have advantage on Wisdom (Insight) checks against creatures you can smell within 15 feet of you.
+    - You learn the *friends* or *vicious mockery* cantrip. If you choose *friends*, you do not require a material component to cast it. Your spellcasting ability for the chosen spell is Charisma.
+
+- name: Elemental Savant
+  group: Draconic
+  summary: "Reroll 1s and 2s on damage of your draconic ancestry's type, or of a type you choose if you have none."
+  text: |
+    The power of your elemental ancestry flows through you.
+
+    When you deal damage of the type associated with your Draconic Ancestry (or your Chromatic, Metallic, or Gem Ancestry), you can choose to reroll any roll of 1 or 2. If you do so you must use the new roll, even if the new roll is a 1 or a 2. If you have none of these ancestries, choose acid, cold, fire, lightning, or poison when you select this feat, and use that type instead.
+
+- name: Eyes of the Ancient
+  group: Draconic
+  prerequisite: 4th level
+  summary: "Darkvision and blindsight (30 and 10 feet, or that much more), +1d4 weapon damage while fighting in darkness or blinded, and a Constitution save after each long rest, or you can't see past your darkvision until the next."
+  text: |
+    You gain the following features.
+
+    ***Dragon's Sight.*** Your eyes change to resemble those of a Dragon. You gain Darkvision for 30 ft. and Blindsight for 10 ft. If you already have Darkvision or Blindsight, it increases by 30 ft. and 10 ft. respectively.
+
+    ***Heightened Senses.*** When you are in darkness or blinded and must rely on your Darkvision or Blindsight to effectively hit your targets, on a successful weapon attack roll you deal an additional 1d4 damage of the weapon's damage type.
+
+    ***Sensitive Sight.*** At the end of each long rest make a Constitution saving throw of DC equal to your Constitution score. On a failure, you can't see beyond the range of your Darkvision until you finish your next long rest.
+
+- name: Frightful Presence
+  group: Draconic
+  prerequisite: Dragon Fear, 8th level
+  requires: [Dragon Fear]
+  summary: "Your Dragon Fear roar reaches 60 feet, and once per short or long rest you can roar for free when you roll initiative."
+  text: |
+    Your draconic heritage manifests in an aura of fear. You gain the following benefits:
+
+    - Your [Dragon Fear](#dragon-fear) roar reaches 60 feet.
+    - When you roll initiative, you can roar without using an action or expending a use. This roar uses the save DC of a [breath weapon](/dnd/breath-weapons/) you have, or DC 8 + your proficiency bonus + your Constitution modifier if you have none at that moment. Once you roar this way, you can't do so again until you finish a short or long rest.
+
+- name: Intensified Dragon's Breath
+  group: Draconic
+  summary: "One use of each breath weapon back on a short rest, and extra uses spent on one breath add two breath dice, +1 to its save DC or a bigger area."
+  text: |
+    Your inner draconic power swells, amplifying the capabilities of your breath weapon. You gain the following benefits:
+
+    - When you finish a short rest, you regain one expended use of each [breath weapon](/dnd/breath-weapons/) you have.
+    - When you use a breath weapon, you can expend additional uses of it. Each additional use adds one of the following to that breath:
+      - Two more [breath dice](/dnd/breath-weapons/#breath-dice). You can add this more than once.
+      - +1 to its save DC. You can add this only once per breath.
+      - One step higher on the [Breath Area ladder](/dnd/breath-weapons/#breath-area-ladder). You can add this only once per breath.
+
+- name: Potent Breath
+  group: Draconic
+  summary: "Every breath weapon you have is one step bigger, has +1 to its save DC, and has one more use."
+  text: |
+    Through deep understanding and mastery over your draconic breath, you unlock its true potential. Every [breath weapon](/dnd/breath-weapons/) you have gains the following benefits:
+
+    - Its area is one step higher on the [Breath Area ladder](/dnd/breath-weapons/#breath-area-ladder).
+    - Its save DC increases by 1.
+    - If it has uses, it has one more.
+
+- name: Ravenite Resilience
+  group: Draconic
+  summary: "From 3rd level, *dragon's breath* once per long rest without a slot, and resistance for 1 hour to the damage type of that spell or of any breath weapon you use."
+  text: |
+    Through intense focus or a traumatic event, you have unlocked a hidden power deep within yourself. You gain the following benefits:
+
+    - When you reach 3rd level, you can cast the *dragon's breath* spell (found in *Xanathar's Guide to Everything*), requiring no spell slot or material component, and you must finish a long rest before you can cast it this way again. You can also cast this spell using any spell slots you have of the appropriate level. Constitution is your spellcasting ability for this spell.
+    - Whenever you cast *dragon's breath* or use a [breath weapon](/dnd/breath-weapons/), you gain resistance to its damage type for 1 hour.
+
+- name: Scaleborn
+  group: Draconic
+  summary: "Two sorcerer cantrips, and resistance to acid, cold, fire, lightning or poison damage (your choice)."
+  text: |
+    Whether as a blessing granted to you at birth or some dormant part of your heritage, you have the magic of dragon's blood within you. You gain the following benefits:
+
+    - You learn two cantrips from the Sorcerer spell list. Charisma is your spellcasting ability for these spells.
+    - Choose one damage type: acid, cold, fire, lightning, or poison. You gain resistance to the chosen damage type.
+
+- name: Wings of the Dragon
+  group: Draconic
+  prerequisite: 17th level
+  summary: "A flying speed equal to your walking speed, or 30 feet more if you can already fly."
+  text: |
+    You grow a pair of draconic wings, or if you already have them, they become stronger and more robust, granting you the gift of flight. You gain a flying speed equal to your walking speed. If you already have a flying speed, it increases by 30 feet instead.

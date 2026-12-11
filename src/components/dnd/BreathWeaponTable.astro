@@ -1,0 +1,176 @@
+---
+/**
+ * Breath Weapons page: the breath weapons on the server, each read by its four parts.
+ *   <BreathWeaponTable show="yours" />       the ones a character exhales
+ *   <BreathWeaponTable show="companions" />  the ones a companion exhales
+ * Each row sums up a rule written elsewhere on the site or in a book. When one of those rules
+ * changes, or the site gains a new breath weapon, change or add its row here.
+ * A cell is [main line, small line under it]. *Text* between asterisks is shown in italics.
+ * Areas are steps of the Breath Area ladder on the page.
+ */
+import { withBase } from '../../lib/url';
+
+interface Props {
+	show: 'yours' | 'companions';
+}
+
+type Cell = [string, string?];
+
+interface Row {
+	name: string;
+	/** A page on the site, starting with /. */
+	href?: string;
+	/** Where it comes from and what exhaling it takes. */
+	note: string;
+	uses: Cell;
+	area: Cell;
+	dice: Cell;
+	save: Cell;
+}
+
+const dragonbornDC = 'DC 8 + proficiency bonus + Constitution modifier';
+
+const yours: Row[] = [
+	{
+		name: 'Dragonborn',
+		note: "*Player's Handbook* · an action",
+		uses: ['1 per short or long rest'],
+		area: ['Step 1', 'cone or line, by ancestry'],
+		dice: ['2d6', '3d6 at 6th level, 4d6 at 11th, 5d6 at 16th'],
+		save: ['Dexterity or Constitution, by ancestry', dragonbornDC],
+	},
+	{
+		name: 'Dragonborn',
+		note: "*Fizban's Treasury of Dragons* · in place of one attack",
+		uses: ['Proficiency bonus per long rest'],
+		area: ['Step 1', 'line (chromatic) or cone (metallic, gem)'],
+		dice: ['1d10', '2d10 at 5th level, 3d10 at 11th, 4d10 at 17th'],
+		save: ['Dexterity', dragonbornDC],
+	},
+	{
+		name: 'Metallic Breath Weapon',
+		note: 'Metallic dragonborn, from 5th level · in place of one attack',
+		uses: ['1 per long rest'],
+		area: ['Step 1', 'cone'],
+		dice: ['None'],
+		save: ['Constitution or Strength, by the breath chosen', dragonbornDC],
+	},
+	{
+		name: "*Dragon's breath*",
+		note: 'Spell · an action',
+		uses: ['Lasting', 'while the spell lasts'],
+		area: ['Step 1', 'cone'],
+		dice: ['3d6', '+1d6 per slot level above 2nd'],
+		save: ['Dexterity', "the caster's spell save DC"],
+	},
+	{
+		name: '*Glacial breath*',
+		href: '/dnd/spells/1st-level/glacial-breath/',
+		note: 'Spell · an action',
+		uses: ['Paid with a spell slot'],
+		area: ['Step 1', 'cone'],
+		dice: ['2d8', '+1d8 per slot level above 1st'],
+		save: ['Constitution', 'your spell save DC'],
+	},
+	{
+		name: 'Breath of Bahamut',
+		href: '/dnd/classes/warlock/invocations/#breath-of-bahamut',
+		note: 'Warlock invocation · an action',
+		uses: ['Paid with a warlock spell slot'],
+		area: ['Step 2', 'cone'],
+		dice: ['None'],
+		save: ['By patron', 'your warlock spell save DC'],
+	},
+	{
+		name: 'Breath of Justice',
+		href: '/dnd/feats/faith/#platinum-aspect',
+		note: 'Platinum Aspect feat · a bonus action',
+		uses: ['1 per long rest', "shared with the feat's other aspects"],
+		area: ['Step 1', 'line'],
+		dice: ['1d6 per point of proficiency bonus'],
+		save: ['Dexterity', 'DC 10 + proficiency bonus + Strength or Charisma modifier'],
+	},
+	{
+		name: 'Draconis Fundamentum',
+		href: '/dnd/grafts/',
+		note: "Graft · *Valda's Spire of Secrets*",
+		uses: ['See the book'],
+		area: ['Step 1', 'cone'],
+		dice: ['1d6 per point of proficiency bonus'],
+		save: ['See the book'],
+	},
+];
+
+const companions: Row[] = [
+	{
+		name: "Dragon knight's dragon",
+		href: '/dnd/classes/dragon-knight/class-features/#breath-weapon',
+		note: "Dragon Knight · the dragon's action",
+		uses: ['1 per short or long rest'],
+		area: ['Steps 1 to 3', 'step 1 at 6th level, 2 at 10th, 3 at 14th; step 4 with Annihilating Breath'],
+		dice: ['4d8', '6d8 at 10th level, 8d8 at 14th'],
+		save: [
+			'Dexterity or Constitution, by color',
+			"DC 8 + your proficiency bonus + the dragon's Constitution modifier",
+		],
+	},
+	{
+		name: 'Drake steed',
+		href: '/dnd/classes/warlock/invocations/#heros-mighty-steed',
+		note: "Hero's Mighty Steed invocation · the drake's action",
+		uses: ['Recharge 5–6'],
+		area: ['Step 1', 'line; 60 feet long for a Huge drake'],
+		dice: ['5d6', '5d8 for a Huge drake'],
+		save: ['Dexterity', 'DC 13'],
+	},
+];
+
+const rows = Astro.props.show === 'companions' ? companions : yours;
+
+/** Escapes the text and turns *text* into italics. */
+const html = (s: string) =>
+	s
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/\*([^*]+)\*/g, '<i>$1</i>');
+
+const cells: [keyof Pick<Row, 'uses' | 'area' | 'dice' | 'save'>, string][] = [
+	['uses', 'Uses'],
+	['area', 'Area'],
+	['dice', 'Breath dice'],
+	['save', 'Save'],
+];
+---
+
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-breath">
+		<thead>
+			<tr>
+				<th>Breath weapon</th>
+				{cells.map(([, label]) => <th>{label}</th>)}
+			</tr>
+		</thead>
+		<tbody>
+			{
+				rows.map((r) => (
+					<tr>
+						<td>
+							{r.href ? (
+								<a class="ab-breath__name" href={withBase(r.href)} set:html={html(r.name)} />
+							) : (
+								<strong class="ab-breath__name" set:html={html(r.name)} />
+							)}
+							<small set:html={html(r.note)} />
+						</td>
+						{cells.map(([key, label]) => (
+							<td data-l={label}>
+								<span set:html={html(r[key][0])} />
+								{r[key][1] && <small set:html={html(r[key][1]!)} />}
+							</td>
+						))}
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>

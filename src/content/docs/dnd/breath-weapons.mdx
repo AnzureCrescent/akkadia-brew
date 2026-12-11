@@ -1,0 +1,55 @@
+---
+title: Breath Weapons
+description: How every breath weapon is read on the server, whatever gives it to you, by its uses, area, breath dice and save DC, with the Breath Area ladder.
+---
+
+import BreathWeaponTable from '~/components/dnd/BreathWeaponTable.astro';
+
+{/* The two tables' rows are in src/components/dnd/BreathWeaponTable.astro. */}
+
+A breath weapon is any trait, feature, spell, graft or other rule that has a creature exhale an effect over an area. A dragonborn has one, the *dragon's breath* spell lends one, and a graft can give one. They come from different books and are written in different ways, so the server reads them all the same way. Rules that change a breath weapon, such as the awakenings [Potent Breath](/dnd/awakenings/#potent-breath) and [Intensified Dragon's Breath](/dnd/awakenings/#intensified-dragons-breath), are written in these terms, so they work with any of them.
+
+When a rule says "your breath weapon", it means any breath weapon you exhale yourself. If you have more than one, you choose which one each time the rule comes up.
+
+## The Four Parts
+
+Every breath weapon has four parts, and a rule that changes a breath weapon changes one of them:
+
+- ***Uses.*** How many times you can exhale it, and when you get them back.
+- ***Area.*** A cone or a line, at one of the steps of the [Breath Area ladder](#breath-area-ladder).
+- ***Breath Dice.*** The dice it rolls for damage.
+- ***Save DC.*** The DC of the saving throw against it.
+
+## Breath Area Ladder
+
+| Step | Cone    | Line          |
+|:----:|:--------|:--------------|
+| 1    | 15 ft.  | 5 by 30 ft.   |
+| 2    | 30 ft.  | 10 by 60 ft.  |
+| 3    | 60 ft.  | 10 by 120 ft. |
+| 4    | 120 ft. | 20 by 240 ft. |
+
+A breath weapon that goes one step higher takes the next row's size and keeps its shape: a 15-foot cone becomes a 30-foot cone, and a 5 by 30 ft. line becomes a 10 by 60 ft. line. An area that falls between two steps counts as the lower one. No breath weapon goes above step 4.
+
+## Breath Dice
+
+A breath weapon's breath dice are the dice it rolls for damage. A rule that adds breath dice adds dice of that same kind: two more breath dice are 2d10 for a breath weapon that rolls d10s, and 2d6 for one that rolls d6s. A breath weapon that deals no damage has no breath dice to add.
+
+## Uses
+
+A rule that has you expend a use of a breath weapon takes it from that breath weapon's own uses. Two kinds of breath weapon don't count uses:
+
+- ***Lasting Breath.*** A breath weapon you can exhale freely for a time, such as the one the *dragon's breath* spell gives, has no uses. When a rule has you expend a use of it, the effect that gives you the breath weapon ends instead, as soon as that use is resolved. You can pay for only one use this way.
+- ***Paid Another Way.*** A breath weapon you pay for with a spell slot or another resource has no uses to expend.
+
+## Breath Weapons on the Server
+
+<BreathWeaponTable show="yours" />
+
+Any other spell or feature that has you exhale its effect over an area counts too.
+
+### Companions' Breath Weapons
+
+A companion's breath weapon is its own. Rules that change your breath weapon don't change it, but it's read the same way.
+
+<BreathWeaponTable show="companions" />
