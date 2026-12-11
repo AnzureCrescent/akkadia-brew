@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import { satteri } from '@astrojs/markdown-satteri';
 import { baseLinks } from './src/lib/base-links.mjs';
 import { conditionLinks } from './src/lib/condition-links.mjs';
+import { elementHeadings } from './src/lib/element-headings.mjs';
 import { featureLines } from './src/lib/feature-lines.mjs';
 
 // On your computer these are empty, so the site runs at http://localhost:4321/.
@@ -26,8 +27,9 @@ export default defineConfig({
 	markdown: {
 		// Lets you write links like /dnd/weapons/properties/#reach in any Markdown file, and links
 		// condition names in the D&D rules (prone, stunned, the Upper Hand...) to the Conditions page,
-		// and marks the "3rd-level ... feature" line under each class feature's heading.
-		processor: satteri({ hastPlugins: [conditionLinks(base), featureLines(), baseLinks(base)] }),
+		// marks the "3rd-level ... feature" line under each class feature's heading, and gives the
+		// headings of each Elemental Knight their element in front (#air-elemental-secrets).
+		processor: satteri({ hastPlugins: [conditionLinks(base), featureLines(), elementHeadings(), baseLinks(base)] }),
 	},
 	integrations: [
 		starlight({

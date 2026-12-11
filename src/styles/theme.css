@@ -81,6 +81,11 @@
 	--ab-pact-doll: #b0305a;
 	--ab-pact-shield: #2c66ab;
 	--ab-pact-steed: #a3600e;
+	/* The Elemental Knights' elements: the picker and the picked knight's accents (section 15). */
+	--ab-el-air: #5a55b0;
+	--ab-el-earth: #55691f;
+	--ab-el-fire: #bf420c;
+	--ab-el-water: #0c6f86;
 	--ab-row: #fbf7f1; /* every other table row */
 	--ab-current: #8c1c2b; /* the current page in the sidebar */
 
@@ -119,6 +124,10 @@
 		--ab-pact-doll: #f0708f;
 		--ab-pact-shield: #7fb2ff;
 		--ab-pact-steed: #ffb35c;
+		--ab-el-air: #b0aaf5;
+		--ab-el-earth: #b3c46f;
+		--ab-el-fire: #ff9a57;
+		--ab-el-water: #66cfe6;
 		--ab-row: #171a1f;
 		--ab-current: #9a2536;
 
@@ -4286,6 +4295,200 @@ html[data-ab-court='winter'] .ab-courts tr[data-court-row='winter'] td {
 	}
 	html[data-ab-court] .ab-courts tr[data-court-row] td {
 		background: none;
+	}
+}
+
+/* Elemental Knights (Fighter): four knights on one page, one showing (ElementPicker.astro).
+   The picker's script sets html[data-ab-element] to "none" (nothing picked yet) or to a knight's
+   key. "none" shows the "Choose your element" cards and hides the knights; a key shows that
+   knight (each is a div.ab-knight) and a bar of buttons that stays under the header. The rules
+   that hide the other knights, in the page and in "On this page", are written by the component.
+   Without JavaScript the attribute is never set: no cards, no bar, all four knights in a row.
+   --ab-el is the element's colour (section 1): each card, button and knight has its own, and
+   Elements at a Glance tints the picked knight's column with it. */
+.sl-markdown-content :is([data-el='air'], [data-element='air']) {
+	--ab-el: var(--ab-el-air);
+}
+.sl-markdown-content :is([data-el='earth'], [data-element='earth']) {
+	--ab-el: var(--ab-el-earth);
+}
+.sl-markdown-content :is([data-el='fire'], [data-element='fire']) {
+	--ab-el: var(--ab-el-fire);
+}
+.sl-markdown-content :is([data-el='water'], [data-element='water']) {
+	--ab-el: var(--ab-el-water);
+}
+html[data-ab-element='air'] .sl-markdown-content .ab-el-bar {
+	--ab-el: var(--ab-el-air);
+}
+html[data-ab-element='earth'] .sl-markdown-content .ab-el-bar {
+	--ab-el: var(--ab-el-earth);
+}
+html[data-ab-element='fire'] .sl-markdown-content .ab-el-bar {
+	--ab-el: var(--ab-el-fire);
+}
+html[data-ab-element='water'] .sl-markdown-content .ab-el-bar {
+	--ab-el: var(--ab-el-water);
+}
+.sl-markdown-content :is(.ab-el-choose, .ab-el-bar) {
+	display: none;
+}
+html[data-ab-element='none'] .sl-markdown-content .ab-el-choose {
+	display: block;
+	margin-top: 1.5rem;
+}
+.sl-markdown-content .ab-el-choose > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-el-choose__label {
+	color: var(--ab-acc);
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+	font-size: 1.05rem;
+	letter-spacing: 0.02em;
+}
+.sl-markdown-content .ab-el-cards {
+	grid-template-columns: repeat(2, 1fr);
+	margin-block: 0.6rem 0;
+}
+.sl-markdown-content .ab-el-card {
+	border-top: 3px solid var(--ab-el, var(--ab-acc));
+	transition: background-color 0.15s;
+}
+.sl-markdown-content .ab-el-card b {
+	color: var(--ab-el, var(--ab-acc));
+}
+.sl-markdown-content a.ab-el-card:hover {
+	border-color: var(--ab-el, var(--ab-acc));
+	background-color: color-mix(in srgb, var(--ab-el, var(--ab-acc)) 9%, var(--ab-panel));
+}
+.sl-markdown-content a.ab-el-card:focus-visible {
+	outline: 2px solid var(--ab-el, var(--ab-acc));
+	outline-offset: 2px;
+}
+/* The bar: sticks under the header (and under "On this page" on phones). */
+html[data-ab-element]:not([data-ab-element='none']) .sl-markdown-content .ab-el-bar {
+	position: sticky;
+	top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height));
+	z-index: 3;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4rem 1rem;
+	margin-top: 1.25rem;
+	padding-block: 0.55rem;
+	background: var(--ab-bg);
+	border-bottom: 2px solid var(--ab-el, var(--ab-line));
+}
+.sl-markdown-content .ab-el-bar > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-el-bar .ab-chips {
+	gap: 0.4rem;
+	margin: 0;
+}
+.sl-markdown-content .ab-el-chip {
+	min-height: 2.25rem;
+	border-color: color-mix(in srgb, var(--ab-el, var(--ab-line)) 55%, var(--ab-line));
+}
+.sl-markdown-content .ab-el-chip[aria-pressed='true'] {
+	background: var(--ab-el, var(--ab-acc));
+	border-color: var(--ab-el, var(--ab-acc));
+	color: var(--ab-on-acc);
+}
+.sl-markdown-content .ab-el-chip:focus-visible {
+	outline: 2px solid var(--ab-el, var(--ab-acc));
+	outline-offset: 2px;
+}
+.sl-markdown-content .ab-el-bar__compare {
+	font-size: 0.875rem;
+}
+/* Anchors land under the bar, not behind it. */
+html[data-ab-element]:not([data-ab-element='none']) {
+	scroll-padding-top: calc(4.75rem + var(--sl-nav-height) + var(--sl-mobile-toc-height));
+}
+/* A knight: its name a size up from its features' headings, in its element's colour, and its
+   features' rules in that colour instead of gold. */
+.sl-markdown-content .ab-knight > .sl-heading-wrapper:first-child {
+	margin-top: 1.75rem;
+}
+:root[data-sys='dnd'] .sl-markdown-content .ab-knight > .sl-heading-wrapper:first-child h2 {
+	border-bottom: 0;
+	padding-bottom: 0;
+	color: var(--ab-el, var(--ab-acc));
+	font-size: var(--sl-text-h1);
+}
+:root[data-sys='dnd'] .sl-markdown-content .ab-knight h2 {
+	border-bottom-color: var(--ab-el, var(--ab-gold));
+}
+/* Elemental Magic by Level (ElementalMagic.astro) and Elements at a Glance. */
+.sl-markdown-content :is(.ab-el-levels, .ab-elements) {
+	display: table;
+	width: 100%;
+	font-size: 0.875rem;
+}
+.sl-markdown-content :is(.ab-el-levels, .ab-elements) td {
+	vertical-align: top;
+}
+.sl-markdown-content :is(.ab-el-levels, .ab-elements) td:first-child {
+	font-weight: 700;
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-elements {
+	table-layout: fixed;
+}
+.sl-markdown-content .ab-elements :is(th, td):first-child {
+	width: 6.75rem;
+	white-space: normal;
+}
+.sl-markdown-content .ab-elements td:first-child small {
+	display: block;
+	margin-top: 0.15rem;
+	font-weight: 400;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	line-height: 1.35;
+}
+:root[data-sys='dnd'] .sl-markdown-content .ab-elements th a {
+	color: var(--ab-el, var(--ab-acc));
+}
+html[data-ab-element='air'] .ab-elements :is(th, td)[data-el='air'],
+html[data-ab-element='earth'] .ab-elements :is(th, td)[data-el='earth'],
+html[data-ab-element='fire'] .ab-elements :is(th, td)[data-el='fire'],
+html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
+	background: color-mix(in srgb, var(--ab-el) 13%, transparent);
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-el-cards {
+		grid-template-columns: 1fr;
+	}
+	.sl-markdown-content .ab-el-bar__compare {
+		display: none;
+	}
+	.sl-markdown-content .ab-el-bar .ab-chips {
+		flex: 1;
+	}
+	.sl-markdown-content .ab-el-chip {
+		flex: 1;
+		padding-inline: 0.5rem;
+	}
+	.sl-markdown-content :is(.ab-el-levels, .ab-elements) td + td {
+		margin-top: 0.4rem;
+	}
+	.sl-markdown-content .ab-elements :is(th, td):first-child {
+		width: auto;
+	}
+	/* A level that teaches no spell only says how many Hit Dice you can spend. */
+	.sl-markdown-content .ab-table.ab-stack.ab-el-levels td[data-empty] {
+		display: none;
+	}
+	.sl-markdown-content .ab-elements td:first-child small {
+		display: inline;
+		margin-inline-start: 0.4rem;
+	}
+	.sl-markdown-content .ab-elements td[data-el]::before {
+		color: var(--ab-el);
 	}
 }
 

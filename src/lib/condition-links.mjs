@@ -4,6 +4,8 @@
  * a combat option, a weapon property...), the word becomes a link: "knocked prone" → prone → #prone.
  * Words inside links, headings, code and table headers are left alone, and so is a word that isn't
  * the condition ("you may have frightened travelers"): write it as <span class="ab-plain">frightened</span>.
+ * On a page that holds several versions of its rules in <div data-element="..."> panels (the
+ * Elemental Knights), each panel counts as its own document, since only one shows at a time.
  * (A hast plugin for Astro's Markdown processor, Sätteri, like base-links.mjs.)
  */
 
@@ -68,17 +70,26 @@ export function conditionLinks(base = '/') {
 		// A condition's own entry doesn't link to itself.
 		const own = /\/src\/content\/dnd\/conditions\/([^/]+)\.md$/.exec(path)?.[1];
 		const linked = new Set();
+		// A page can hold several versions of its rules, each in a <div data-element="..."> with only
+		// one showing at a time (the Elemental Knights). Each version links its own first mentions.
+		const perElement = new Map();
 		return {
 			name: 'akkadia-condition-links',
 			text(node, ctx) {
 				if (!node.value || !CONDITION_WORDS.some(([re]) => re.test(node.value))) return;
+				let seen = linked;
 				for (let p = ctx.parent(node); p && p.type !== 'root'; p = ctx.parent(p)) {
 					const tag = p.tagName ?? p.name;
 					if (tag && SKIP.has(String(tag).toLowerCase())) return;
 					const cls = p.properties?.className ?? p.attributes?.find?.((a) => a.name === 'class')?.value;
 					if (cls && (Array.isArray(cls) ? cls : String(cls).split(/\s+/)).includes('ab-plain')) return;
+					const element = p.properties?.dataElement ?? p.attributes?.find?.((a) => a.name === 'data-element')?.value;
+					if (seen === linked && typeof element === 'string' && element) {
+						if (!perElement.has(element)) perElement.set(element, new Set());
+						seen = perElement.get(element);
+					}
 				}
-				const parts = splitConditions(node.value, linked, own);
+				const parts = splitConditions(node.value, seen, own);
 				if (parts.length === 1 && typeof parts[0] === 'string') return;
 				ctx.replaceNode(
 					node,

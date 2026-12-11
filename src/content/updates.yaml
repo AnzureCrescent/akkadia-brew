@@ -6,6 +6,12 @@
 
 - date: 2026-12-11
   system: dnd
+  title: Elemental Knights
+  link: /dnd/classes/fighter/elemental-knights/
+  note: "Four new Martial Archetypes for fighters, on one page: the Air, Earth, Fire and Water Knights. Each learns its element's cantrip and a spell at 3rd, 7th, 10th, 15th and 18th level, cast once per long rest for free and again by spending Hit Dice, with Wisdom or Charisma. Each fights with two techniques of its element (pushing and lightning, knocking prone, motes of fire, or freezing reactions), gets a boost whenever it uses Action Surge from 10th level and Second Wind from 15th, and a capstone at 18th. Choose your element at the top of the page to read that knight alone; the bar that follows you down the page switches element without losing your place, and Elements at a Glance compares all four."
+
+- date: 2026-12-11
+  system: dnd
   title: Breath Weapons
   link: /dnd/breath-weapons/
   note: "A new house rule: every breath weapon is read the same way, whatever gives it to you (a dragonborn's, the dragon's breath spell, a graft, an invocation), by its uses, area, breath dice and save DC, with a Breath Area ladder from a 15-foot cone to a 120-foot one. The Draconic awakenings Potent Breath, Intensified Dragon's Breath, Dragon Fear and Frightful Presence are written on it, so they work with any breath weapon."

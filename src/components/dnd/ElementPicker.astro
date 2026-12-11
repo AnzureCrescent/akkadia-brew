@@ -1,0 +1,251 @@
+---
+/**
+ * The element picker on the Elemental Knights page (Fighter): four knights on one page, one
+ * showing at a time.
+ *   <div class="ab-elemental">
+ *   <ElementPicker />
+ *   <div class="ab-knight" data-element="air"> … ## Air Knight … </div>      (one per knight)
+ *   ## Elements at a Glance …
+ *   </div>
+ * The knights are the page's `subclass.variants` in its frontmatter (key, name, summary), in order.
+ * Everything goes inside div.ab-elemental: the bar stays on screen for as long as that box does,
+ * and Starlight's "On this page" follows the reader by watching the page's top-level pieces, so a
+ * bar that was one of them would keep pulling the highlight back to "Overview".
+ *
+ * What it does (CSS in theme.css section 15, "Elemental Knights"):
+ *   - Before an element is picked, it shows a card per knight ("Choose your element") and the
+ *     knights stay hidden, so the next thing on the page is Elements at a Glance.
+ *   - Picking one shows that knight alone and swaps the cards for a slim bar of buttons that stays
+ *     at the top of the screen while you scroll. Switching element there keeps you on the same
+ *     feature: on Fire's Elemental Reserve, pressing Water lands on Water's Elemental Reserve.
+ *   - "On this page" lists only the picked knight's headings.
+ *   - The page's accents take the picked element's colour (--ab-el, from --ab-el-air and the rest
+ *     in section 1).
+ *
+ * The pick is kept on this device (localStorage akkadia-dnd-elemental-knight). A link to a knight's
+ * heading (…/elemental-knights/#fire-rise-of-the-phoenix, from search or the Fighter overview)
+ * opens the page on that knight without changing the saved pick. A link to a feature's plain anchor
+ * (#elemental-reserve, from Features by Level) goes to the picked knight's version of it.
+ * Any link on the page with data-pick="fire" picks that knight too (Elements at a Glance's headers).
+ *
+ * The script is inline and sits right after the buttons, so it sets html[data-ab-element] ("none"
+ * or the knight's key) before the knights are drawn and a saved pick doesn't flash the chooser
+ * first. Without JavaScript the picker stays hidden and the page shows all four knights in a row.
+ */
+import { failOnProblems } from '../../lib/checks';
+import { slugify } from '../../lib/slug';
+
+const { entry } = Astro.locals.starlightRoute;
+const variants = entry.data.subclass?.variants ?? [];
+const body = entry.body ?? '';
+const problems: string[] = [];
+if (variants.length === 0) problems.push('<ElementPicker /> needs subclass.variants in the frontmatter: one { key, name, summary } per knight.');
+const panels = [...body.matchAll(/class="ab-knight" data-element="([a-z]+)"/g)].map((m) => m[1]);
+for (const v of variants) {
+	if (!panels.includes(v.key)) problems.push(`subclass.variants names "${v.key}", but no <div class="ab-knight" data-element="${v.key}"> holds its rules.`);
+}
+for (const key of panels) {
+	if (!variants.some((v) => v.key === key)) problems.push(`<div class="ab-knight" data-element="${key}"> has no button: add it to subclass.variants at the top.`);
+}
+const box = body.indexOf('<div class="ab-elemental">');
+if (box === -1 || box > body.indexOf('<ElementPicker')) {
+	problems.push('<ElementPicker /> and the knights go inside <div class="ab-elemental"> … </div> (see the comment at the top of ElementPicker.astro).');
+}
+failOnProblems(entry.filePath ?? 'the Elemental Knights page', problems);
+
+const keys = variants.map((v) => v.key);
+/** The anchor of a knight's own heading: "## Air Knight" in the air panel is #air-knight. */
+const anchor = (v: { key: string; name: string }) => {
+	const slug = slugify(v.name);
+	return slug.startsWith(`${v.key}-`) ? slug : `${v.key}-${slug}`;
+};
+// "Air Knight" → "Air" on the bar's buttons: the names without the words they all end in.
+const words = variants.map((v) => v.name.split(' '));
+let shared = 0;
+while (words.length > 1 && words.every((w) => w.length > shared + 1 && w.at(-1 - shared) === words[0].at(-1 - shared))) shared++;
+const short = (i: number) => words[i].slice(0, words[i].length - shared).join(' ');
+const howMany = ['', '', 'two', 'three', 'four', 'five', 'six'][variants.length] ?? String(variants.length);
+
+// One knight shows at a time, in the page and in "On this page".
+const rules = keys
+	.flatMap((k) => [
+		`html[data-ab-element]:not([data-ab-element='${k}']) .sl-markdown-content .ab-knight[data-element='${k}'] { display: none; }`,
+		`html[data-ab-element]:not([data-ab-element='${k}']) :is(starlight-toc, mobile-starlight-toc) li:has(> a[href^='#${k}-']) { display: none; }`,
+	])
+	.join('\n');
+---
+
+<div class="ab-el-choose" data-ab-el-choose data-pagefind-ignore>
+	<p class="ab-el-choose__label" id="ab-el-label">Choose your element</p>
+	<div class="ab-cards ab-el-cards" role="group" aria-labelledby="ab-el-label">
+		{
+			variants.map((v) => (
+				<a class="ab-card ab-el-card" href={`#${anchor(v)}`} data-pick={v.key} data-el={v.key}>
+					<b>{v.name}</b>
+					<span>{v.summary}</span>
+				</a>
+			))
+		}
+	</div>
+</div>
+<div class="ab-el-bar" data-ab-el-bar data-keys={keys.join(' ')} data-pagefind-ignore>
+	<div class="ab-chips" role="group" aria-label="Element">
+		{
+			variants.map((v, i) => (
+				<button type="button" class="ab-chip ab-el-chip" data-pick={v.key} data-el={v.key} data-anchor={anchor(v)} aria-pressed="false">
+					{short(i)}
+				</button>
+			))
+		}
+	</div>
+	<a class="ab-el-bar__compare" href="#elements-at-a-glance">Compare all {howMany}</a>
+</div>
+<script is:inline>
+	(() => {
+		const KEY = 'akkadia-dnd-elemental-knight';
+		const bar = document.currentScript && document.currentScript.previousElementSibling;
+		if (!bar || !bar.matches('[data-ab-el-bar]')) return;
+		const root = document.documentElement;
+		const keys = bar.dataset.keys.split(' ');
+		const chips = [...bar.querySelectorAll('[data-pick]')];
+		const top = (el) => el.getBoundingClientRect().top;
+
+		const saved = () => {
+			try {
+				const v = localStorage.getItem(KEY) || '';
+				return keys.includes(v) ? v : '';
+			} catch {
+				return '';
+			}
+		};
+		const save = (key) => {
+			try {
+				localStorage.setItem(KEY, key);
+			} catch {}
+		};
+		const hashId = () => decodeURIComponent(location.hash.slice(1));
+		/** The knight an anchor belongs to: "fire-elemental-reserve" → "fire". */
+		const keyOf = (id) => keys.find((k) => id === k || id.startsWith(k + '-')) || '';
+		const current = () => (keys.includes(root.dataset.abElement) ? root.dataset.abElement : '');
+		const panelOf = (key) => document.querySelector(`.ab-knight[data-element="${key}"]`);
+		/** A knight's part of the page and the headings in it, in order: the same in every knight. */
+		const marks = (panel) => [panel, ...panel.querySelectorAll('h2, h3')];
+		/** Just under the bar: what's at this line is what's being read. */
+		const line = () => bar.getBoundingClientRect().bottom + 16;
+
+		const show = (key) => {
+			root.dataset.abElement = key || 'none';
+			for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.pick === key));
+		};
+		const setHash = (id) => history.replaceState(null, '', id ? `#${id}` : location.pathname + location.search);
+		const jump = (el) => el && el.scrollIntoView({ behavior: 'instant', block: 'start' });
+
+		// Before the knights are drawn: the knight the address names, or else the saved one.
+		show(keyOf(hashId()) || saved());
+
+		/** Switch knights and stay on the same feature. */
+		const switchTo = (key) => {
+			const from = current();
+			const old = from && panelOf(from);
+			const home = chips.find((c) => c.dataset.pick === key)?.dataset.anchor;
+			if (!old || from === key) {
+				show(key);
+				// From the chooser, with a feature's plain anchor waiting in the address
+				// (#elemental-reserve, from the Fighter overview): go on to this knight's version.
+				const waiting = hashId();
+				if (waiting && !keyOf(waiting) && !document.getElementById(waiting)) {
+					follow();
+					if (hashId() !== waiting) return;
+				}
+				setHash(home);
+				// The knight starts where the cards were: only come back up if the reader was past them.
+				const next = panelOf(key);
+				if (!old && next && top(next) < 0) jump(next);
+				return;
+			}
+			const y = line();
+			const before = marks(old);
+			// The feature being read: a heading on screen if there is one (it stays where it is),
+			// or else the last one scrolled past (its twin comes back under the bar).
+			let index = before.findIndex((m, i) => i > 0 && top(m) > y && top(m) < innerHeight - 96);
+			const onScreen = index > 0;
+			if (!onScreen) {
+				index = 0;
+				before.forEach((m, i) => {
+					if (top(m) <= y) index = i;
+				});
+			}
+			// Past the last knight (in Elements at a Glance): hold on to what comes after them instead.
+			const after = old.getBoundingClientRect().bottom <= y ? [...document.querySelectorAll('.ab-knight')].at(-1)?.nextElementSibling : null;
+			const was = top(after ?? before[index]);
+			show(key);
+			const next = panelOf(key);
+			if (!next) return;
+			const now = after ?? marks(next)[index] ?? next;
+			const target = after || onScreen || index === 0 ? was : line() - 8;
+			window.scrollBy({ top: top(now) - target, behavior: 'instant' });
+			if (!after) setHash(now.id || home);
+			else if (keyOf(hashId())) setHash('');
+		};
+
+		/** Go where the address points when that isn't a place the browser can find by itself. */
+		const follow = () => {
+			const id = hashId();
+			if (!id) return;
+			const key = keyOf(id);
+			if (key) {
+				// A knight's own anchor: show that knight (the pick stays as saved) and go there.
+				if (key !== current()) {
+					show(key);
+					jump(document.getElementById(id));
+				}
+				return;
+			}
+			if (document.getElementById(id)) return;
+			// A feature's plain anchor (#elemental-reserve): the picked knight's version of it. A
+			// knight that names it differently (Fire's Fiery Movement) has it in the same place.
+			const picked = current();
+			if (!picked) return;
+			for (const k of keys) {
+				const twin = document.getElementById(`${k}-${id}`);
+				const from = twin && panelOf(k);
+				if (!from) continue;
+				const target = marks(panelOf(picked))[marks(from).indexOf(twin)];
+				if (target) {
+					setHash(target.id);
+					jump(target);
+				}
+				return;
+			}
+		};
+
+		document.addEventListener('click', (e) => {
+			const el = e.target.closest && e.target.closest('[data-pick]');
+			if (!el || !keys.includes(el.dataset.pick)) return;
+			const key = el.dataset.pick;
+			save(key);
+			if (bar.contains(el)) {
+				switchTo(key);
+				return;
+			}
+			// A card, or a link elsewhere on the page (Elements at a Glance): open that knight at its top.
+			e.preventDefault();
+			const fromChooser = !current() && el.closest('[data-ab-el-choose]');
+			if (fromChooser) {
+				switchTo(key);
+				return;
+			}
+			show(key);
+			const id = (el.getAttribute('href') || '').slice(1);
+			setHash(id);
+			jump(document.getElementById(id) || panelOf(key));
+		});
+		addEventListener('hashchange', follow);
+		addEventListener('storage', (e) => {
+			if (e.key === KEY && !keyOf(hashId())) show(saved());
+		});
+		if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', follow);
+		else follow();
+	})();
+</script>
+<style is:inline set:html={rules}></style>

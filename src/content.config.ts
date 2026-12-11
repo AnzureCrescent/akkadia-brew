@@ -128,6 +128,11 @@ const pageFields = z.object({
 	 * *3rd-level Bombardier feature*.
 	 * also: a feature that gives more at a level with no heading of its own, shown in Features by Level
 	 * (the Seven Beasts' Animal Styles at 6th and 11th): { feature, level, label?, alt? }.
+	 * variants: for a page that holds several subclasses of the same kind, each in its own
+	 * <div class="ab-knight" data-element="..."> (the Elemental Knights' Air, Earth, Fire and Water
+	 * Knight): { key, name, summary }. key is the div's data-element and the start of its headings'
+	 * anchors (#air-elemental-secrets); name is what its feature lines say (*3rd-level Air Knight
+	 * feature*); summary is its line on the page's chooser cards (<ElementPicker />).
 	 */
 	/**
 	 * The buttons at the top of the warlock's Pact Boons page (dnd/classes/warlock/pact-boons.mdx), in
@@ -157,6 +162,16 @@ const pageFields = z.object({
 						alt: z.strictObject({ level: z.number().int().min(1).max(20), who: text }).optional(),
 					}),
 				)
+				.optional(),
+			variants: z
+				.array(
+					z.strictObject({
+						key: z.string().regex(/^[a-z]+$/, 'A short lowercase word: air, earth, fire…'),
+						name: text,
+						summary: text,
+					}),
+				)
+				.min(2)
 				.optional(),
 		})
 		.optional(),

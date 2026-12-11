@@ -4,8 +4,9 @@
  * (pages with `subclass: { class: ... }` in their frontmatter, in sidebar order).
  *   <Subclasses class="Artificer" />
  */
-import { getSubclasses } from '../../lib/dnd/classes';
+import { getSubclasses, type Subclass } from '../../lib/dnd/classes';
 import { ordinal } from '../../lib/dnd/feats';
+import { slugify } from '../../lib/slug';
 import { withBase } from '../../lib/url';
 
 interface Props {
@@ -23,6 +24,30 @@ const altOf = (level: number) =>
 			),
 		),
 	].join('; ');
+
+/**
+ * What a subclass's cell shows at a level. A page with variants (the Elemental Knights' four
+ * knights) lists a feature several of them share once, linked to its plain anchor
+ * (#elemental-secrets), which the page's picker turns into the picked knight's; a feature only one
+ * of them has is tagged with it: "Rise of the Phoenix (Fire)".
+ */
+function cell(s: Subclass, level: number): { name: string; href: string; tag?: string }[] {
+	const here = s.features.filter((f) => f.level === level);
+	const variants = s.variants ?? [];
+	if (variants.length === 0) return here.map((f) => ({ name: f.name, href: `${s.href}#${f.slug}` }));
+	// "Air Knight", "Earth Knight"… → "Air", "Earth": the names without the words they all end in.
+	const words = variants.map((v) => v.name.split(' '));
+	let shared = 0;
+	while (words.every((w) => w.length > shared + 1 && w.at(-1 - shared) === words[0].at(-1 - shared))) shared++;
+	const short = new Map(variants.map((v, i) => [v.key, words[i].slice(0, words[i].length - shared).join(' ')]));
+	const names = [...new Set(here.map((f) => f.name))];
+	return names.map((name) => {
+		const same = here.filter((f) => f.name === name);
+		return same.length > 1
+			? { name, href: `${s.href}#${slugify(name)}` }
+			: { name, href: `${s.href}#${same[0].slug}`, tag: short.get(same[0].variant ?? '') };
+	});
+}
 ---
 
 <div class="ab-cards ab-subclass-cards">
@@ -54,7 +79,7 @@ const altOf = (level: number) =>
 							{altOf(level) && <small>{altOf(level)}</small>}
 						</td>
 						{subclasses.map((s) => {
-							const here = s.features.filter((f) => f.level === level);
+							const here = cell(s, level);
 							return (
 								<td data-l={s.name}>
 									{here.length === 0
@@ -62,7 +87,8 @@ const altOf = (level: number) =>
 										: here.map((f, i) => (
 												<>
 													{i > 0 && ', '}
-													<a href={withBase(`${s.href}#${f.slug}`)}>{f.name}</a>
+													<a href={withBase(f.href)}>{f.name}</a>
+													{f.tag && ` (${f.tag})`}
 												</>
 											))}
 								</td>

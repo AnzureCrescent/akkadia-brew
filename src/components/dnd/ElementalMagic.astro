@@ -1,0 +1,44 @@
+---
+/**
+ * "Elemental Magic by Level", under each Elemental Knight's Elemental Secrets (Fighter): the spell
+ * a knight learns at each level, what it costs to cast again with Hit Dice, and how many Hit Dice
+ * the knight can spend on spells between long rests (its proficiency bonus).
+ *   ### Elemental Magic by Level
+ *   <ElementalMagic />
+ * The same table for all four knights, so it lives here once. Styles: theme.css section 15,
+ * .ab-el-levels.
+ */
+const ROWS: [level: string, learn: string, cost: string, budget: number][] = [
+	['3rd–4th', 'Your cantrip and a 1st-level spell', '1 Hit Die', 2],
+	['5th–6th', 'None', '', 3],
+	['7th–8th', 'A 2nd-level spell', '2 Hit Dice', 3],
+	['9th', 'None', '', 4],
+	['10th–12th', 'A 3rd-level spell', '3 Hit Dice', 4],
+	['13th–14th', 'None', '', 5],
+	['15th–16th', 'A 4th-level spell', '4 Hit Dice', 5],
+	['17th', 'None', '', 6],
+	['18th–20th', 'A 5th-level spell', '5 Hit Dice', 6],
+];
+---
+
+<p>What you learn at each level, what it costs to cast again with Hit Dice, and how many Hit Dice you can spend on spells between long rests. Each row adds to the ones above it.</p>
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-el-levels">
+		<thead>
+			<tr><th>Level</th><th>You learn</th><th>Casting it again costs</th><th>Hit Dice you can spend</th></tr>
+		</thead>
+		<tbody>
+			{
+				ROWS.map(([level, learn, cost, budget]) => (
+					<tr>
+						<td>{level}</td>
+						<td data-l="You learn" data-empty={cost ? undefined : ''}>{learn}</td>
+						<td data-l="Again costs" data-empty={cost ? undefined : ''}>{cost || '—'}</td>
+						<td data-l="Can spend">{budget}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>
+<p class="ab-table-note">Each spell has one free casting per long rest; Hit Dice pay for more. The limit is your proficiency bonus. Hit Dice spent on spells come back like any others: up to half your total when you finish a long rest.</p>

@@ -1,0 +1,461 @@
+---
+title: Elemental Knights
+description: Four Martial Archetypes on one page, the Air, Earth, Fire and Water Knights, who bond with an element, cast its spells with Hit Dice and fight with its techniques.
+sidebar:
+  order: 3
+# Its card and column on the Fighter overview. The features come from the headings below:
+# every ## heading followed by a line like *3rd-level Air Knight feature* is a feature.
+# This page holds four archetypes, one per element, and <ElementPicker /> shows one at a time.
+# variants lists them: key is the <div class="ab-knight" data-element="..."> that holds the
+# knight's rules, name is what its feature lines say, and summary is its line on the
+# "Choose your element" cards.
+subclass:
+  class: Fighter
+  summary: Four archetypes, one per element. An Air, Earth, Fire or Water Knight casts its element's spells with Hit Dice and fights with its techniques, boosted by Action Surge and Second Wind.
+  variants:
+    - key: air
+      name: Air Knight
+      summary: "Turns arrows aside, pushes foes back or shocks them with lightning, and moves faster, jumps farther and falls softly."
+    - key: earth
+      name: Earth Knight
+      summary: "Knocks foes prone and pins them in place, trades advantage for heavier blows, and ends up impossible to move."
+    - key: fire
+      name: Fire Knight
+      summary: "Scatters motes of fire from its hits onto nearby foes, spoils their next attack, and rises from 0 hit points in a burst of flame."
+    - key: water
+      name: Water Knight
+      summary: "Freezes a foe's reactions with every hit, bursts ice around it, and slips away from the worst blows."
+---
+
+import ElementPicker from '~/components/dnd/ElementPicker.astro';
+import ElementalMagic from '~/components/dnd/ElementalMagic.astro';
+
+{/* Each knight's rules are in its own <div class="ab-knight" data-element="...">, and the picker
+shows one at a time. The four are built the same way: the same headings in the same order, which is
+how switching element keeps your place. Headings inside a knight get its element in front of their
+anchors (#air-elemental-secrets). Elements at a Glance, at the end, always shows.
+The picker, the knights and Elements at a Glance all sit inside <div class="ab-elemental">: the
+picker's bar stays on screen for as long as that box does, and "On this page" needs the box to
+follow the reader past the bar. */}
+
+Four Martial Archetypes, one for each element: the Air Knight, the Earth Knight, the Fire Knight and the Water Knight. A fighter chooses one of them at 3rd level.
+
+<div class="ab-elemental">
+
+<ElementPicker />
+
+<div class="ab-knight" data-element="air">
+
+## Air Knight
+
+You were either born with or developed an affinity to the element of Air, and indeed, to the very storm itself, and have embraced that as a part of yourself.
+
+You've accumulated insight into how you can use this connection to harness power from it to augment your fighting prowess and soar higher and higher.
+
+## Elemental Secrets
+
+*3rd-level Air Knight feature*
+
+When you choose this archetype at 3rd level, you gain a measure of control of the Element of Air, and have learned how to utilize it as magic.
+
+You learn the *gust* cantrip, and the spell from the table corresponding to your class level. If the table lists more than one spell at a particular level, you choose which one to learn.
+
+You can cast each spell learned this way once without spending a spell slot or providing material components. Once you do, you must finish a long rest before you can cast that spell in this way again. Additionally, as an action, you can expend a number of Hit Dice equal to a spell's level to cast it. You can only expend a number of Hit Dice up to or equal to your proficiency bonus between each long rest.
+
+The way you choose to approach Elemental Secrets determines what your spellcasting modifier is. Choose Wisdom or Charisma; you use the chosen ability modifier to determine your spell attack modifier and spell save DC.
+
+<p class="ab-formula">**Spell save DC** = 8 + your proficiency bonus + your spellcasting modifier</p>
+
+<p class="ab-formula">**Spell attack modifier** = your proficiency bonus + your spellcasting modifier</p>
+
+<p class="ab-table-title">Air Spells</p>
+
+| Level | Spell |
+|:-----:|:------|
+| 3rd  | *thunderwave* |
+| 7th  | *gust of wind* or *levitate* |
+| 10th | *lightning bolt* or *wind wall* |
+| 15th | *storm sphere* or *fly* (4th level) |
+| 18th | *conjure elemental* (air only) or *control winds* |
+
+### Elemental Magic by Level
+
+<ElementalMagic />
+
+## Techniques of the Elements
+
+*3rd-level Air Knight feature*
+
+At 3rd level, you learn these techniques that rely on your connection to Air.
+
+<div class="ab-traits">
+
+***Phantom Shield.*** As a reaction to a creature targeting you with a ranged weapon attack, you can connect with the air around you. If you do, the air forms a shield, protecting you from projectiles. Until the end of the turn, you gain a +2 bonus to AC versus ranged weapon attacks.
+
+***Unforgiving Air.*** Whenever you score a critical hit or roll the maximum on a weapon's damage die or dice, you can choose to either push the target 10 feet away from you if it is a creature no more than one size larger than you, or you can add 1d4 + your spellcasting modifier lightning damage to the damage roll.
+
+Starting at 7th level, the damage die increases to 1d8, and at 15th it becomes 1d12.
+
+</div>
+
+## Touched by the Elements
+
+*7th-level Air Knight feature*
+
+Starting at 7th level, the breeze carries you forth of its own volition. Your movement speed increases by 5 feet, and you have advantage on Constitution saving throws to avoid [exhaustion](/dnd/exhaust-and-stress/#exhaust) due to a forced march.
+
+## Elemental Movement
+
+*10th-level Air Knight feature*
+
+Starting at 10th level, whenever you use your Action Surge, you gain a benefit bestowed upon you by the element of Air. Until the end of your turn, you can Dash as a bonus action, and your jump distance is tripled.
+
+Additionally, you learn the following technique.
+
+<div class="ab-traits">
+
+***Hindering Wind.*** Once on each of your turns, when you hit with a weapon attack you have advantage on, you can conjure wind that slows the target down. Until the start of your next turn, its movement speed is reduced by 10 feet. If the target is airborne, its movement speed is instead reduced by 30 feet.
+
+</div>
+
+## Elemental Reserve
+
+*15th-level Air Knight feature*
+
+Starting at 15th level, you use the Air around you to hinder your downfall. You can expend one use of your Second Wind feature as a reaction to falling to cast *feather fall*.
+
+Additionally, until the end of the turn, you can move 5 feet horizontally for every 10 feet you fall.
+
+## The Relentless Wind
+
+*18th-level Air Knight feature*
+
+At 18th level, you've learned both how to defend against the relentless Air, and how to direct it to slip past others' defenses. You have resistance to lightning and thunder damage, and lightning and thunder damage that you deal ignore resistance.
+
+</div>
+
+<div class="ab-knight" data-element="earth">
+
+## Earth Knight
+
+From the day you were born, you've had a connection to the very ground itself, and you've embraced that part of yourself.
+
+You've studied all matters related to the element of Earth, and have gained insight into how you can both emulate it in combat and harness power from it to augment your fighting prowess.
+
+## Elemental Secrets
+
+*3rd-level Earth Knight feature*
+
+When you choose this archetype at 3rd level, your connection to Earth grants you magic to shape and command it.
+
+You learn the *mold earth* cantrip, and the spell from the table corresponding to your class level. If the table lists more than one spell at a particular level, you choose which one to learn.
+
+You can cast each spell learned this way once without spending a spell slot or providing material components. Once you do, you must finish a long rest before you can cast that spell in this way again. Additionally, as an action, you can expend a number of Hit Dice equal to a spell's level to cast it. You can only expend a number of Hit Dice up to or equal to your proficiency bonus between each long rest.
+
+The way you choose to approach Elemental Secrets determines what your spellcasting modifier is. Choose Wisdom or Charisma; you use the chosen ability modifier to determine your spell attack modifier and spell save DC.
+
+<p class="ab-formula">**Spell save DC** = 8 + your proficiency bonus + your spellcasting modifier</p>
+
+<p class="ab-formula">**Spell attack modifier** = your proficiency bonus + your spellcasting modifier</p>
+
+<p class="ab-table-title">Earth Spells</p>
+
+| Level | Spell |
+|:-----:|:------|
+| 3rd  | *earth tremor* |
+| 7th  | *enlarge/reduce* or *earthbind* |
+| 10th | *erupting earth* or *meld into stone* |
+| 15th | *stone shape* or *stoneskin* |
+| 18th | *conjure elemental* (earth only) or *wall of stone* |
+
+### Elemental Magic by Level
+
+<ElementalMagic />
+
+## Techniques of the Elements
+
+*3rd-level Earth Knight feature*
+
+At 3rd level, you learn these techniques that emulate the might of Earth.
+
+<div class="ab-traits">
+
+***Punishing Earth.*** Once on each of your turns, when you make a weapon attack, you can choose to gain disadvantage on the attack. If you hit, the target must make a Strength saving throw against your spell save DC. On a failed save, you knock it prone if it is a creature no more than one size larger than you.
+
+***Brutal Earth.*** Once on each of your turns, when you have advantage on a weapon attack, you can choose to forgo the advantage and attack normally instead. If you hit, you add one additional weapon damage die or dice to the damage roll.
+
+</div>
+
+## Touched by the Elements
+
+*7th-level Earth Knight feature*
+
+Starting at 7th level, your close connection to Earth has left its mark on you, and your metabolism has slowed down. You have advantage on Constitution saves against being poisoned, and you can sustain yourself with half the normal amount of food.
+
+## Elemental Movement
+
+*10th-level Earth Knight feature*
+
+Starting at 10th level, whenever you use your Action Surge, the ground beneath your feet is influenced by the adrenaline surging through you. Until the end of your turn, you ignore difficult terrain.
+
+Additionally, you learn the following technique.
+
+<div class="ab-traits">
+
+***Restraining Earth.*** Once on each of your turns, when you hit a creature with a weapon attack, you can command the ground beneath it to warp and do your bidding. If the target is Large or smaller, and touching the ground, it must make a Strength saving throw against your spell save DC. On a failed save, its movement is reduced to 0 until the start of your next turn.
+
+</div>
+
+## Elemental Reserve
+
+*15th-level Earth Knight feature*
+
+Starting at 15th level, whenever you use your Second Wind, your body and mind become still and unshakable.
+
+The first time you would take non-psychic damage before the end of your next turn, it is reduced by 1d12 + your spellcasting modifier.
+
+## The Mountain
+
+*18th-level Earth Knight feature*
+
+At 18th level, you've become solid and sturdy like a great mountain. You can't be moved or knocked prone against your will, and you count as one size larger in regards to carrying capacity, [grappling](/dnd/standard-actions/#grappling), shoving, and class features.
+
+</div>
+
+<div class="ab-knight" data-element="fire">
+
+## Fire Knight
+
+Whether you were born with it or developed it over time, you have an inner fury and desire stronger than most, and have developed a kinship with the element of Fire.
+
+You've delved into all matters related to Fire, and have gained knowledge of how you can convert your fury and desire to emulate Fire both in and out of combat.
+
+## Elemental Secrets
+
+*3rd-level Fire Knight feature*
+
+When you choose this archetype at 3rd level, you harness Fire, and can use magic related to it.
+
+You learn the *control flames* cantrip, and the spell from the table corresponding to your class level. If the table lists more than one spell at a particular level, you choose which one to learn.
+
+You can cast each spell learned this way once without spending a spell slot or providing material components. Once you do, you must finish a long rest before you can cast that spell in this way again. Additionally, as an action, you can expend a number of Hit Dice equal to a spell's level to cast it. You can only expend a number of Hit Dice up to or equal to your proficiency bonus between each long rest.
+
+The way you choose to approach Elemental Secrets determines what your spellcasting modifier is. Choose Wisdom or Charisma; you use the chosen ability modifier to determine your spell attack modifier and spell save DC.
+
+<p class="ab-formula">**Spell save DC** = 8 + your proficiency bonus + your spellcasting modifier</p>
+
+<p class="ab-formula">**Spell attack modifier** = your proficiency bonus + your spellcasting modifier</p>
+
+<p class="ab-table-title">Fire Spells</p>
+
+| Level | Spell |
+|:-----:|:------|
+| 3rd  | *burning hands* |
+| 7th  | *flaming sphere* or *pyrotechnics* |
+| 10th | *daylight* or *fireball* |
+| 15th | *fire shield* or *wall of fire* |
+| 18th | *conjure elemental* (fire only) or *immolation* |
+
+### Elemental Magic by Level
+
+<ElementalMagic />
+
+## Techniques of the Elements
+
+*3rd-level Fire Knight feature*
+
+At 3rd level, you learn these techniques that exploit your connection to Fire.
+
+<div class="ab-traits">
+
+***Scorching Flame.*** Whenever you score a critical hit or roll the maximum on a weapon's damage die or dice, a mote of fire leaps from the target to a different creature of your choice that you can see within 10 feet of it. The second creature takes fire damage equal to your spellcasting modifier.
+
+Starting at 7th level, this creates two motes of fire, and at 15th it creates three motes of fire. You can direct more than one mote at the same target.
+
+***Searing Heat.*** When you make a weapon attack, you can choose to gain disadvantage on the attack. If you hit, the target must make a Constitution saving throw against your spell save DC. On a failed save, the target has disadvantage on its next weapon attack.
+
+</div>
+
+## Touched by the Elements
+
+*7th-level Fire Knight feature*
+
+Starting at 7th level, your work with tempering your inner fire has left its mark on you, and you have finer control of your body temperature than most. Whenever you take fire damage it is reduced by an amount equal to your spellcasting modifier, and you are naturally adapted to hot climates.
+
+## Fiery Movement
+
+*10th-level Fire Knight feature*
+
+Starting at 10th level, whenever you use your Action Surge, the fire inside you erupts and fuels your body. Until the end of your turn, your movement speed is increased by 15 feet.
+
+Additionally, you learn the following technique.
+
+<div class="ab-traits">
+
+***Focused Fire.*** Starting at 10th level, you can direct one or more of the motes of fire from your [Scorching Flame](#fire-techniques-of-the-elements) feature at the target of your weapon attack instead of a different creature.
+
+</div>
+
+## Elemental Reserve
+
+*15th-level Fire Knight feature*
+
+Starting at 15th level, whenever you use your Second Wind, you enhance the effect of it by tapping into your inner pool of elemental power, causing your inner fire to purge your blood. You can end one effect on yourself that is causing you to be poisoned or diseased.
+
+## Rise of the Phoenix
+
+*18th-level Fire Knight feature*
+
+At 18th level, when you are reduced to 0 hit points but not killed outright, unrefined elemental energy is expelled from your body, dealing fire damage equal to your spellcasting modifier to each other creature in a 15-foot radius. You regain hit points equal to the total damage dealt.
+
+Once this feature is activated, you must finish a long rest before it can be activated again, and you cannot cast spells until you have taken a short or long rest.
+
+</div>
+
+<div class="ab-knight" data-element="water">
+
+## Water Knight
+
+Water has been calling out to you since the day you were born, and the waves that both crush and caress have become a trusted friend and ally.
+
+You utilize all aspects of the unforgiving, yet fair Water, both in and out of combat to keep both you and your hopes afloat.
+
+## Elemental Secrets
+
+*3rd-level Water Knight feature*
+
+When you choose this archetype at 3rd level, Water is at your command, and your magic stems directly from it.
+
+You learn the *shape water* cantrip, and the spell from the table corresponding to your class level. If the table lists more than one spell at a particular level, you choose which one to learn.
+
+You can cast each spell learned this way once without spending a spell slot or providing material components. Once you do, you must finish a long rest before you can cast that spell in this way again. Additionally, as an action, you can expend a number of Hit Dice equal to a spell's level to cast it. You can only expend a number of Hit Dice up to or equal to your proficiency bonus between each long rest.
+
+The way you choose to approach Elemental Secrets determines what your spellcasting modifier is. Choose Wisdom or Charisma; you use the chosen ability modifier to determine your spell attack modifier and spell save DC.
+
+<p class="ab-formula">**Spell save DC** = 8 + your proficiency bonus + your spellcasting modifier</p>
+
+<p class="ab-formula">**Spell attack modifier** = your proficiency bonus + your spellcasting modifier</p>
+
+<p class="ab-table-title">Water Spells</p>
+
+| Level | Spell |
+|:-----:|:------|
+| 3rd  | *ice knife* |
+| 7th  | *blur* or *Snilloc's snowball swarm* |
+| 10th | *tidal wave* or *wall of water* |
+| 15th | *control water* or *watery sphere* |
+| 18th | *conjure elemental* (water only) or *maelstrom* |
+
+### Elemental Magic by Level
+
+<ElementalMagic />
+
+## Techniques of the Elements
+
+*3rd-level Water Knight feature*
+
+At 3rd level, you learn these techniques that incorporate your connection to Water.
+
+<div class="ab-traits">
+
+***Chill to the Bone.*** When you hit with a weapon attack, you can command ice to form on the target, hindering its movements. The target cannot use its reaction until the start of your next turn.
+
+***Brutal Water.*** Once on each of your turns, when you have advantage on a weapon attack, you may add 1d4 + your spellcasting modifier cold damage to the damage roll.
+
+Starting at 7th level, the damage die increases to 1d8, and at 15th it becomes 1d12.
+
+</div>
+
+## Touched by the Elements
+
+*7th-level Water Knight feature*
+
+Starting at 7th level, Water is a sheltering friend, loath to harm you. Whenever you take cold damage it is reduced by an amount equal to your spellcasting modifier, and you are naturally adapted to cold climates.
+
+## Elemental Movement
+
+*10th-level Water Knight feature*
+
+Starting at 10th level, whenever you use your Action Surge, Water itself adjusts to your energy, securing you passage. Until the end of your turn, you gain the ability to move across liquids without falling during the move.
+
+Additionally, you learn the following technique.
+
+<div class="ab-traits">
+
+***Exploding Ice.*** Whenever you score a critical hit or roll the maximum on a weapon's damage die or dice, ice shards explode outwards from the target, dealing cold damage equal to your spellcasting modifier to each other creature within 10 feet, except you.
+
+</div>
+
+## Elemental Reserve
+
+*15th-level Water Knight feature*
+
+Starting at 15th level, whenever you use your Second Wind, your inner pool of elemental power allows you to adopt a fluid grace when moving. You can Disengage as a part of the same bonus action.
+
+## Ebb and Flow
+
+*18th-level Water Knight feature*
+
+At 18th level, your knowledge of Water is as vast as the ocean and you've become as fleeting and elusive as the tide. As a reaction to a creature scoring a critical hit against you, you can halve the damage dealt to you and immediately move up to 30 feet without provoking opportunity attacks. You can use this feature a number of times equal to your spellcasting modifier (minimum of once) before you must finish a short or long rest.
+
+</div>
+
+## Elements at a Glance
+
+What each knight gets at each level, in short. Elemental Movement works when you use Action Surge and brings a new technique; Elemental Reserve works when you use Second Wind. Every knight also learns a spell of its element at 7th, 10th, 15th and 18th level.
+
+<div class="ab-scroll">
+<table class="ab-table ab-stack ab-elements">
+<thead>
+<tr><th>Level</th><th data-el="air"><a href="#air-knight" data-pick="air">Air</a></th><th data-el="earth"><a href="#earth-knight" data-pick="earth">Earth</a></th><th data-el="fire"><a href="#fire-knight" data-pick="fire">Fire</a></th><th data-el="water"><a href="#water-knight" data-pick="water">Water</a></th></tr>
+</thead>
+<tbody>
+<tr>
+<td>3rd<small>Elemental Secrets</small></td>
+<td data-l="Air" data-el="air"><i>gust</i>, <i>thunderwave</i></td>
+<td data-l="Earth" data-el="earth"><i>mold earth</i>, <i>earth tremor</i></td>
+<td data-l="Fire" data-el="fire"><i>control flames</i>, <i>burning hands</i></td>
+<td data-l="Water" data-el="water"><i>shape water</i>, <i>ice knife</i></td>
+</tr>
+<tr>
+<td>3rd<small>Techniques of the Elements</small></td>
+<td data-l="Air" data-el="air">A reaction for +2 AC against ranged weapon attacks. A critical hit or maximum damage roll pushes 10 feet or adds lightning damage.</td>
+<td data-l="Earth" data-el="earth">Attack with disadvantage to knock prone. Give up advantage for an extra damage die.</td>
+<td data-l="Fire" data-el="fire">A critical hit or maximum damage roll burns another creature nearby. Attack with disadvantage to spoil the target's next attack.</td>
+<td data-l="Water" data-el="water">Every hit stops the target's reaction. Advantage adds cold damage.</td>
+</tr>
+<tr>
+<td>7th<small>Touched by the Elements</small></td>
+<td data-l="Air" data-el="air">+5 feet of speed. Advantage against exhaustion from a forced march.</td>
+<td data-l="Earth" data-el="earth">Advantage against being poisoned. Half the food.</td>
+<td data-l="Fire" data-el="fire">Less fire damage. At home in hot climates.</td>
+<td data-l="Water" data-el="water">Less cold damage. At home in cold climates.</td>
+</tr>
+<tr>
+<td>10th<small>Elemental Movement</small></td>
+<td data-l="Air" data-el="air">Dash as a bonus action and triple your jump. Hindering Wind slows a target.</td>
+<td data-l="Earth" data-el="earth">Ignore difficult terrain. Restraining Earth drops a target's speed to 0.</td>
+<td data-l="Fire" data-el="fire">+15 feet of speed. Focused Fire turns your motes on your own target.</td>
+<td data-l="Water" data-el="water">Move across liquids. Exploding Ice bursts cold damage around the target.</td>
+</tr>
+<tr>
+<td>15th<small>Elemental Reserve</small></td>
+<td data-l="Air" data-el="air">Spend a use to cast <i>feather fall</i> as a reaction, and glide as you fall.</td>
+<td data-l="Earth" data-el="earth">Reduces the next damage you take by 1d12 + your spellcasting modifier.</td>
+<td data-l="Fire" data-el="fire">Ends one effect poisoning or diseasing you.</td>
+<td data-l="Water" data-el="water">Lets you Disengage with the same bonus action.</td>
+</tr>
+<tr>
+<td>18th</td>
+<td data-l="Air" data-el="air"><b>The Relentless Wind.</b> Resistance to lightning and thunder damage; yours ignores resistance.</td>
+<td data-l="Earth" data-el="earth"><b>The Mountain.</b> You can't be moved or knocked prone, and you count as one size larger.</td>
+<td data-l="Fire" data-el="fire"><b>Rise of the Phoenix.</b> At 0 hit points, burn those around you and regain hit points equal to the damage dealt.</td>
+<td data-l="Water" data-el="water"><b>Ebb and Flow.</b> A reaction to halve a critical hit and move 30 feet.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="ab-table-note">A maximum damage roll is every one of the weapon's damage dice showing its highest number. Saving throws are made against your spell save DC.</p>
+
+</div>

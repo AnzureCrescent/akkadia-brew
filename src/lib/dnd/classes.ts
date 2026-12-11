@@ -15,6 +15,11 @@ import { ordinal } from './feats';
  * title, its last words or its first words: "*3rd-level Banshee feature*" on the page "Path of the
  * Banshee", "*3rd-level Rider feature*" on the page "Rider Practice". A warlock patron's line adds
  * "Patron", as the brews write it: "*1st-level Archseed Patron feature*" on the page "The Archseed".
+ *
+ * A page can hold several subclasses of the same kind (the Elemental Knights' four knights), listed
+ * as `subclass.variants`. Each one's lines carry its own name ("*3rd-level Air Knight feature*"),
+ * its headings repeat the others' ("## Elemental Secrets" four times), and their anchors start with
+ * its key (#air-elemental-secrets; see src/lib/element-headings.mjs).
  */
 
 type Page = CollectionEntry<'docs'>;
@@ -27,6 +32,14 @@ export interface Feature {
 	level: number;
 	/** Another version of the class that gets it at a different level, e.g. { level: 10, who: 'Alternate Artificer' }. */
 	alt?: { level: number; who: string };
+	/** On a page with variants: the key of the one this feature belongs to ("air"). */
+	variant?: string;
+}
+
+export interface Variant {
+	key: string;
+	name: string;
+	summary: string;
 }
 
 export interface Subclass {
@@ -35,6 +48,8 @@ export interface Subclass {
 	/** Its page, starting with /: "/dnd/classes/artificer/bombardier/". */
 	href: string;
 	features: Feature[];
+	/** The subclasses a page holds side by side, if more than one (the Elemental Knights). */
+	variants?: Variant[];
 }
 
 export const FEATURE_LINE =
@@ -65,28 +80,51 @@ export async function featuresOf(page: Page, pageHeadings?: Heading[]): Promise<
 	const problems: string[] = [];
 	const headings = pageHeadings ?? (await render(page)).headings;
 	const features: Feature[] = [];
+	const variants = page.data.subclass?.variants ?? [];
+	// How many times each heading has come up so far: a page with variants repeats its headings,
+	// and the nth "## Elemental Secrets" in the file is the nth one on the page.
+	const seen = new Map<string, number>();
 	for (const s of sections(page.body ?? '')) {
+		const key = slugify(s.heading);
+		const nth = seen.get(key) ?? 0;
+		seen.set(key, nth + 1);
 		const m = FEATURE_LINE.exec(s.first);
 		if (!m) continue;
 		const title = page.data.title;
 		const name = m[2].replace(/ Patron$/, '');
-		if (name !== title && !title.endsWith(` ${name}`) && !title.startsWith(`${name} `)) {
+		const variant = variants.find((v) => v.name === name);
+		if (variants.length > 0 && !variant) {
+			problems.push(
+				`The feature "${s.heading}" says it's a ${m[2]} feature, but this page's variants are ${variants.map((v) => v.name).join(', ')}.`,
+			);
+		} else if (!variant && name !== title && !title.endsWith(` ${name}`) && !title.startsWith(`${name} `)) {
 			problems.push(
 				`The feature "${s.heading}" says it's a ${m[2]} feature, but the page is ${page.data.title}. ` +
 					`Its line should read *${ordinal(Number(m[1]))}-level ${page.data.title} feature*.`,
 			);
 		}
-		const heading = headings.find((h) => h.depth === 2 && slugify(h.text) === slugify(s.heading));
+		const heading = headings.filter((h) => h.depth === 2 && slugify(h.text) === key)[nth];
 		if (!heading) {
 			problems.push(`Couldn't find the heading "${s.heading}" on the page.`);
 			continue;
+		}
+		if (variant && !heading.slug.startsWith(`${variant.key}-`)) {
+			problems.push(
+				`The ${variant.name} feature "${s.heading}" isn't inside <div class="ab-knight" data-element="${variant.key}">, so its anchor is #${heading.slug} instead of #${variant.key}-….`,
+			);
 		}
 		features.push({
 			name: heading.text,
 			slug: heading.slug,
 			level: Number(m[1]),
 			alt: m[3] ? { level: Number(m[3]), who: m[4] } : undefined,
+			variant: variant?.key,
 		});
+	}
+	for (const v of variants) {
+		if (!features.some((f) => f.variant === v.key)) {
+			problems.push(`subclass.variants names "${v.name}", but no feature line on the page reads *3rd-level ${v.name} feature*.`);
+		}
 	}
 	if (features.length === 0) {
 		problems.push(
@@ -122,7 +160,7 @@ export async function getSubclasses(className: string): Promise<Subclass[]> {
 				features.push({ name: a.label ?? f.name, slug: f.slug, level: a.level, alt: a.alt });
 			}
 			failOnProblems(fileOf(p), problems);
-			return { name: p.data.title, summary: p.data.subclass!.summary, href: `/${p.id}/`, features };
+			return { name: p.data.title, summary: p.data.subclass!.summary, href: `/${p.id}/`, features, variants: p.data.subclass!.variants };
 		}),
 	);
 }
