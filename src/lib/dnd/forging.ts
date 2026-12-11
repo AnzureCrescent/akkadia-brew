@@ -16,6 +16,8 @@ import { costInGp } from './parse';
  */
 
 export const FORGE_PAGE = 'dnd/crafting/weapons-and-armor/';
+/** The Forge Planner's own page, in the Smithing group (like the armor Set builder). */
+export const PLANNER_PAGE = 'dnd/crafting/forge-planner/';
 export const SCALING_PAGE = 'dnd/crafting/smithing/#damage-scaling';
 export const MOD_PAGES = { weapon: 'dnd/crafting/weapon-modifications/', armor: 'dnd/crafting/armor-modifications/' };
 

@@ -1,5 +1,5 @@
 # The weapon modifications, shown on /dnd/crafting/weapon-modifications/ in one table, by rank and
-# then by name, and offered by the Forge Planner (/dnd/crafting/weapons-and-armor/).
+# then by name, and offered by the Forge Planner (/dnd/crafting/forge-planner/).
 #   name       the modification
 #   rank       Basic, Apprentice, Journeyman, Master or Legendary. Journeyman adds 2 hours to the
 #              job, Master 4 and Legendary 8 (the brew's "DT: +N Horas"); Basic and Apprentice add none.

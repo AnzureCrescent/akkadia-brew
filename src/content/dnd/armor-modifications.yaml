@@ -1,5 +1,5 @@
 # The armor modifications, shown on /dnd/crafting/armor-modifications/ in one table, by rank and
-# then by name, and offered by the Forge Planner (/dnd/crafting/weapons-and-armor/).
+# then by name, and offered by the Forge Planner (/dnd/crafting/forge-planner/).
 # The fields are the same as in weapon-modifications.yaml (see its header), except fits:, which
 # uses structure (Light, Medium, Heavy), exotic (true: it has to be exotic armor; false: it
 # mustn't be) and masterwork (true), and gives:, which uses masterwork, exotic and remove.

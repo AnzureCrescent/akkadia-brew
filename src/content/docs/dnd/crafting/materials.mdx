@@ -1,41 +1,47 @@
 ---
 title: Materials
-description: The named materials, what each one does to the weapons and armor made from it, the four essences, and the nine sin catalysts.
+description: Every type of material, each with its own page of named materials and what they do.
+tableOfContents: false
 sidebar:
+  label: Materials overview
   order: 1
 ---
 
-import CatalystList from '~/components/dnd/CatalystList.astro';
-import MaterialTable from '~/components/dnd/MaterialTable.astro';
+import SectionCards from '~/components/SectionCards.astro';
 
-A named material does more than a plain material of its type: named metals and woods change the weapon or armor made from them, each essence holds one of the four forces of magic, and each catalyst carries a sin. They're listed here by type. The line under each name is what it does to the job of [making weapons and armor](/dnd/crafting/weapons-and-armor/#material-modifiers): its DC modifier, and what the cost and time are multiplied by. For Tiers, value, and gathering, see the [Crafting overview](/dnd/crafting/).
+Each type of material has its own page, with its named materials and what each one does. A named material does more than a plain material of its type. For Tiers, value, and gathering, see the [Crafting overview](/dnd/crafting/).
 
-## Metals
+<SectionCards
+	cards={[
+		{ title: 'Metals', text: 'Named metals, and what they do to the weapons and armor forged from them.', href: '/dnd/crafting/materials/metals/' },
+		{ title: 'Woods', text: 'Named woods, and what they do to the weapons and armor made from them.', href: '/dnd/crafting/materials/woods/' },
+		{ title: 'Cloth', text: 'None for now: the server has no named cloth yet.' },
+		{ title: 'Gems', text: 'None for now: the server has no named gems yet.' },
+		{ title: 'Essences', text: 'Magic in material form, one essence for each force of magic.', href: '/dnd/crafting/materials/essences/' },
+		{ title: 'Catalysts', text: 'Alchemical reagents, each one a sin in material form.', href: '/dnd/crafting/materials/catalysts/' },
+		{
+			title: 'Cooking Ingredients',
+			text: 'Gathered by category and Tier rather than by name, on the Cooking page.',
+			href: '/dnd/crafting/cooking/#ingredients',
+		},
+	]}
+/>
 
-You gather metal with Athletics.
-
-<MaterialTable type="Metal" />
-
-## Woods
-
-You gather wood with Athletics.
-
-<MaterialTable type="Wood" />
-
-## Essences
-
-You gather essences with Arcana.
-
-Essences are magic in material form. There are four, one for each force of magic: **arcane**, **divine**, **primal**, and **eldritch**. Like any material, an essence you gather has a Tier. Arcanists work with them, and some [recipes](/dnd/crafting/recipes/) call for a particular one.
-
-## Catalysts
-
-You gather catalysts with Nature or an herbalism kit.
-
-Catalysts are alchemical reagents, and each one carries a state of mind: one of the seven sins, or Madness or Angst. Each takes its sin's color, and, like any material, a catalyst you gather has a Tier. Alchemists and poisoners work with them, and cooks use them in [recipes](/dnd/crafting/recipes/).
-
-<CatalystList />
-
-## Other Types
-
-Cloth and gems have no named materials yet. Cooking ingredients don't go by name: a recipe asks for a category and a Tier (see [Cooking](/dnd/crafting/cooking/)).
+{/* Until 2026-12-10 every material was on this page, so old links point here with the material's
+    name as the #hash (#adamantine, #torpor, #essences…). This sends them to the material's new page. */}
+<script is:inline>{`
+(() => {
+	const pages = {
+		metals: ['adamantine', 'bronze', 'cold-iron', 'dark-steel', 'fire-steel', 'ice-steel', 'mithral', 'metals'],
+		woods: ['gloomwood', 'woods'],
+		essences: ['essences'],
+		catalysts: ['choler', 'ardor', 'torpor', 'avidity', 'melancholy', 'hubris', 'rancor', 'lunacy', 'dread', 'catalysts'],
+	};
+	const hash = location.hash.slice(1);
+	for (const [page, ids] of Object.entries(pages)) {
+		if (!ids.includes(hash)) continue;
+		const own = page === hash ? '' : '#' + hash;
+		location.replace(location.pathname.replace(/\\/?$/, '/') + page + '/' + own);
+	}
+})();
+`}</script>

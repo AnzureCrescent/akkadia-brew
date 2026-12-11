@@ -5,7 +5,7 @@
  *   <ForgeTable kind="armor" />      Armor Creation (the same file)
  *   <ForgeTable kind="materials" />  Material Modifiers (src/content/dnd/materials.yaml: dc, cost, time)
  */
-import { getMaterials, MATERIAL_TYPES } from '../../lib/dnd/materials';
+import { getMaterials, MATERIAL_TYPES, materialHref } from '../../lib/dnd/materials';
 import { getForging } from '../../lib/dnd/forging';
 import { signed, times } from '../../lib/dnd/forge-fit';
 import { withBase } from '../../lib/url';
@@ -43,7 +43,6 @@ const TYPE_LABEL: Record<(typeof MATERIAL_TYPES)[number], string> = {
 	Catalysts: 'Catalyst',
 };
 const materials = (await getMaterials()).filter((m) => m.dc !== undefined);
-const materialsPage = withBase('dnd/crafting/materials/');
 ---
 
 <div class="ab-scroll">
@@ -63,7 +62,7 @@ const materialsPage = withBase('dnd/crafting/materials/');
 					{materials.map((m) => (
 						<tr>
 							<td>
-								<a href={`${materialsPage}#${m.anchor}`}>{m.name}</a>
+								<a href={withBase(materialHref(m))}>{m.name}</a>
 							</td>
 							<td data-l="Type">{TYPE_LABEL[m.type]}</td>
 							<td class="ab-n" data-l="DC">{signed(m.dc!)}</td>

@@ -8,7 +8,7 @@
  */
 import type { ArmorPiece } from '../../lib/dnd/armor';
 import type { Weapon } from '../../lib/dnd/data';
-import { armorRow, FORGE_PAGE, getForging, halfPrice, weaponRow } from '../../lib/dnd/forging';
+import { armorRow, FORGE_PAGE, getForging, halfPrice, PLANNER_PAGE, weaponRow } from '../../lib/dnd/forging';
 import { gp } from '../../lib/dnd/forge-fit';
 import { withBase } from '../../lib/url';
 
@@ -22,7 +22,7 @@ const row = weapon ? weaponRow(weapon, forging.weaponRows) : armorRow(piece!, fo
 const price = weapon ? weapon.cost : piece!.cost;
 const half = halfPrice(price);
 const id = weapon ? `w:${weapon.group.id}/${weapon.slug}` : `a:${piece!.slot.id}/${piece!.slug}`;
-const planner = withBase(`${FORGE_PAGE}?item=${encodeURIComponent(id)}#forge-planner`);
+const planner = withBase(`${PLANNER_PAGE}?item=${encodeURIComponent(id)}`);
 const rules = withBase(FORGE_PAGE);
 const noun = weapon ? 'weapon' : 'component';
 ---

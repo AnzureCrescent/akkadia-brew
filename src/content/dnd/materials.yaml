@@ -1,9 +1,10 @@
-# The named materials, shown on /dnd/crafting/materials/ in one table per type (Metals, Woods…),
-# in the order they're written here.
+# The named materials, shown as boxes on their type's page (/dnd/crafting/materials/metals/,
+# …/woods/, …/catalysts/), in the order they're written here.
 #   name     the material's name
-#   type     Metal, Wood, Cloth, Gems, Essences or Catalysts (a type with no materials yet shows
-#            no table; add its <MaterialTable type="…" /> to the Materials page when it gets one)
-#   lore     optional: a few lines about it, shown under its row
+#   type     Metal, Wood, Cloth, Gems, Essences or Catalysts (cloth and gems have no page yet: when
+#            one gets its first material, give it a page with <MaterialList type="…" />, a sidebar
+#            entry instead of its "none yet" one, and an href on its card on the Materials overview)
+#   lore     optional: a few lines about it, shown in its box
 #   weapons  what it does to a weapon made from it (leave it out for a dash)
 #   armor    what it does to armor made from it (leave it out for a dash)
 #   dc, cost, time   its row on the Material Modifiers table (Weapons and Armor page): dc is added to

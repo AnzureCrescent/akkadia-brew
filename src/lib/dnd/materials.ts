@@ -4,16 +4,30 @@ import { slugify } from '../slug';
 import { signed, times } from './forge-fit';
 
 /**
- * The named materials, from src/content/dnd/materials.yaml, for the tables on the Materials page
- * (src/components/dnd/MaterialTable.astro).
+ * The named materials, from src/content/dnd/materials.yaml. Each type has its own page under
+ * /dnd/crafting/materials/ (Metals, Woods, Catalysts…), where every material is a box
+ * (src/components/dnd/MaterialList.astro).
  */
 
 /** The material types that can have named materials. Keep in step with type: in src/content.config.ts. */
 export const MATERIAL_TYPES = ['Metal', 'Wood', 'Cloth', 'Gems', 'Essences', 'Catalysts'] as const;
 
+/** Each type's page. Cloth and gems have none yet (dashed cards on the Materials overview). */
+export const TYPE_PAGES: Record<(typeof MATERIAL_TYPES)[number], string> = {
+	Metal: 'dnd/crafting/materials/metals/',
+	Wood: 'dnd/crafting/materials/woods/',
+	Cloth: 'dnd/crafting/materials/cloth/',
+	Gems: 'dnd/crafting/materials/gems/',
+	Essences: 'dnd/crafting/materials/essences/',
+	Catalysts: 'dnd/crafting/materials/catalysts/',
+};
+
+/** A material's box on its type's page, without the base path: "dnd/crafting/materials/metals/#adamantine". */
+export const materialHref = (m: Material) => `${TYPE_PAGES[m.type]}#${m.anchor}`;
+
 export interface Material {
 	name: string;
-	/** Its row's id on the Materials page: "dark-steel". */
+	/** Its box's id on its type's page: "dark-steel". */
 	anchor: string;
 	type: (typeof MATERIAL_TYPES)[number];
 	/** As HTML; each can be missing. */
@@ -50,7 +64,7 @@ async function load(): Promise<Material[]> {
 	const problems = findDuplicates(
 		entries.map((e) => ({ name: e.data.name, where: `${where} (${e.data.name})` })),
 		'material',
-		'Each material gets its own row on the Materials page, found by its name.',
+		'Each material gets its own box on its type’s page, found by its name.',
 	);
 	for (const e of entries) {
 		const { dc, cost, time } = e.data;
@@ -63,7 +77,7 @@ async function load(): Promise<Material[]> {
 		}
 		if (!e.data.weapons && !e.data.armor && !e.data.lore && numbers === 0) {
 			problems.push(
-				`${e.data.name} (${where}) has no weapons:, armor: or crafting numbers. Its row would be empty; give it at least one of them.`,
+				`${e.data.name} (${where}) has no weapons:, armor: or crafting numbers. Its box would be empty; give it at least one of them.`,
 			);
 		}
 	}

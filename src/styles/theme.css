@@ -4184,47 +4184,139 @@ html[data-ab-pact] .sl-markdown-content .ab-pact-card:not([aria-current='true'])
 
 /* 16. Crafting --------------------------------------------------------------- */
 
-/* Materials (MaterialTable.astro): one tbody per material, its row and then its lore row,
-   striped per material instead of per row. */
-.sl-markdown-content .ab-mats th:nth-child(n + 2) {
-	width: 42%;
+/* Materials, on each type's page (MaterialList.astro): one box per material, the same for every
+   type. The name and its forging numbers (or a catalyst's sin) in a band on top, then the lore and
+   what it does: On weapons and On armor side by side, stacked on phones. */
+.sl-markdown-content .ab-matlist {
+	display: grid;
+	gap: 1rem;
+	margin-top: 1.5rem;
 }
-.sl-markdown-content .ab-mats .ab-mats__name {
+.sl-markdown-content .ab-matlist > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-mat {
+	background: var(--ab-bg);
+	border: 1px solid var(--ab-line);
+	border-radius: 12px;
+	overflow: hidden;
+}
+.sl-markdown-content .ab-mat > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-mat__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+	padding: 0.7rem 1.125rem;
+	background: var(--ab-panel);
+	border-bottom: 1px solid var(--ab-line);
+}
+.sl-markdown-content .ab-mat__head > * {
+	margin: 0;
+}
+:root[data-sys='dnd'] .sl-markdown-content h2.ab-mat__name {
+	padding: 0;
+	border: 0;
+	font-size: 1.375rem;
+	line-height: 1.25;
+}
+.sl-markdown-content .ab-mat__forge {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+.sl-markdown-content .ab-mat__forge > div {
+	display: flex;
+	align-items: baseline;
+	gap: 0.35rem;
+	margin: 0;
+	padding: 0.1rem 0.65rem;
+	background: var(--ab-bg);
+	border: 1px solid var(--ab-line);
+	border-radius: 999px;
+}
+.sl-markdown-content .ab-mat__forge :is(dt, dd) {
+	margin: 0;
+	padding: 0;
+}
+.sl-markdown-content .ab-mat__forge dt {
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+.sl-markdown-content .ab-mat__forge dd {
+	color: var(--ab-ink);
 	font-weight: 700;
 	white-space: nowrap;
 }
-:root[data-sys='dnd'] .sl-markdown-content .ab-table.ab-mats tbody tr:nth-child(even) {
-	background: transparent;
-}
-:root[data-sys='dnd'] .sl-markdown-content .ab-mats tbody:nth-of-type(even) {
-	background: var(--ab-row);
-}
-.sl-markdown-content .ab-table.ab-mats .ab-mats__lore td {
-	padding-top: 0;
-	border-top: 0;
+.sl-markdown-content .ab-mat__sin {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
 	color: var(--ab-muted);
-	font-size: 0.875rem;
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+.sl-markdown-content .ab-mat__body {
+	padding: 0.85rem 1.125rem 1rem;
+}
+.sl-markdown-content .ab-mat__body > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-mat__body > * + * {
+	margin-top: 0.75rem;
+}
+.sl-markdown-content .ab-mat__lore > * + * {
+	margin-top: 0.5rem;
+}
+.sl-markdown-content .ab-mat__keys {
+	color: var(--ab-muted);
+	font-size: 0.9375rem;
 	font-style: italic;
 }
+.sl-markdown-content .ab-mat__effects {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0 1.5rem;
+}
+.sl-markdown-content .ab-mat__effects > div {
+	margin: 0;
+}
+.sl-markdown-content .ab-mat__effects > div + div {
+	padding-inline-start: 1.5rem;
+	border-inline-start: 1px solid var(--ab-line);
+}
+.sl-markdown-content .ab-mat__effects dt {
+	margin: 0 0 0.2rem;
+	color: var(--ab-acc);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.sl-markdown-content .ab-mat__effects dd {
+	margin: 0;
+	padding: 0;
+}
+.sl-markdown-content .ab-mat__effects dd > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-mat__effects dd > * + * {
+	margin-top: 0.5rem;
+}
 @media (max-width: 40rem) {
-	.sl-markdown-content .ab-mats tbody + tbody {
+	.sl-markdown-content .ab-mat__effects {
+		grid-template-columns: 1fr;
+		gap: 0.75rem;
+	}
+	.sl-markdown-content .ab-mat__effects > div + div {
+		padding: 0.75rem 0 0;
+		border-inline-start: 0;
 		border-top: 1px solid var(--ab-line);
 	}
-	.sl-markdown-content .ab-table.ab-mats .ab-mats__lore {
-		padding-top: 0;
-		border-top: 0;
-	}
-	.sl-markdown-content .ab-table.ab-stack.ab-mats .ab-mats__lore td {
-		padding: 0;
-	}
-}
-
-/* Materials: each material's crafting numbers under its name. */
-.sl-markdown-content .ab-table td small.ab-mats__forge {
-	margin-top: 0.15rem;
-	color: var(--ab-muted);
-	font-size: 0.8125rem;
-	font-weight: 400;
 }
 
 /* Weapon and Armor Modifications (ModificationFinder.astro): the ab-inv table with four columns. */
@@ -4415,7 +4507,7 @@ html[data-ab-pact] .sl-markdown-content .ab-pact-card:not([aria-current='true'])
 	}
 }
 
-/* Catalysts (CatalystList.astro): dictionary-style entries, a swatch of each sin's color.
+/* Catalysts (their boxes in MaterialList.astro): a swatch of each sin's color.
    The sin colors are the same in light and dark mode; the swatch's border keeps white and black visible. */
 :root[data-sys='dnd'] {
 	--ab-sin-red: #e0241b;
@@ -4427,38 +4519,6 @@ html[data-ab-pact] .sl-markdown-content .ab-pact-card:not([aria-current='true'])
 	--ab-sin-purple: #8a2be2;
 	--ab-sin-white: #ffffff;
 	--ab-sin-black: #111111;
-}
-.sl-markdown-content .ab-cats {
-	margin-top: 1.25rem;
-}
-.sl-markdown-content .ab-cat {
-	padding-block: 1rem 0.25rem;
-	border-top: 1px solid var(--ab-line);
-}
-.sl-markdown-content .ab-cat:first-child {
-	border-top: 0;
-	padding-top: 0;
-}
-.sl-markdown-content .ab-cat > * {
-	margin-top: 0.5rem;
-}
-.sl-markdown-content .ab-cat__name {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 0.25rem 0.75rem;
-	margin: 0;
-}
-.sl-markdown-content .ab-cat__sin {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.4rem;
-	color: var(--ab-muted);
-	font-family: var(--sl-font);
-	font-size: 0.875rem;
-	font-weight: 600;
-	letter-spacing: 0;
-	text-transform: none;
 }
 .sl-markdown-content .ab-cat__swatch {
 	display: inline-block;
@@ -4476,14 +4536,6 @@ html[data-ab-pact] .sl-markdown-content .ab-pact-card:not([aria-current='true'])
 .ab-cat__swatch[data-color='purple'] { background: var(--ab-sin-purple); }
 .ab-cat__swatch[data-color='white'] { background: var(--ab-sin-white); }
 .ab-cat__swatch[data-color='black'] { background: var(--ab-sin-black); }
-.sl-markdown-content .ab-cat__keys {
-	color: var(--ab-muted);
-	font-size: 0.875rem;
-	font-style: italic;
-}
-.sl-markdown-content .ab-cat__corruption p {
-	font-size: 0.9375rem;
-}
 .sl-markdown-content .ab-cat__swatch:is([data-color='white'], [data-color='black']) {
 	border-color: var(--ab-muted);
 }

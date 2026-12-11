@@ -729,16 +729,16 @@ export const collections = {
 	}),
 
 	/**
-	 * src/content/dnd/materials.yaml: the named materials (see the file's header), shown by type on
-	 * /dnd/crafting/materials/.
+	 * src/content/dnd/materials.yaml: the named materials (see the file's header), one box each on
+	 * their type's page under /dnd/crafting/materials/.
 	 */
 	dndMaterials: defineCollection({
 		loader: markdownListLoader('./src/content/dnd/materials.yaml', ['lore', 'weapons', 'armor', 'corruption']),
 		schema: z.strictObject({
 			name: text,
-			/** Its type: MATERIAL_TYPES in src/lib/dnd/materials.ts, each a table on the Materials page. */
+			/** Its type: MATERIAL_TYPES in src/lib/dnd/materials.ts, each with its own page (TYPE_PAGES). */
 			type: z.enum(['Metal', 'Wood', 'Cloth', 'Gems', 'Essences', 'Catalysts']),
-			/** A few lines about it, in Markdown, shown under its row. */
+			/** A few lines about it, in Markdown, shown in its box. */
 			lore: text.optional(),
 			/** What it does to a weapon made from it, in Markdown. */
 			weapons: text.optional(),

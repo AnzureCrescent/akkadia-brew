@@ -279,12 +279,26 @@ export default defineConfig({
 							// pages of its own. A new page there has to be added here by hand.
 							items: [
 								{ label: 'Crafting overview', slug: 'dnd/crafting' },
-								{ label: 'Materials', slug: 'dnd/crafting/materials' },
+								{
+									// The overview's cards, then a page per type, in the order of the Material Types table.
+									label: 'Materials',
+									collapsed: true,
+									items: [
+										{ label: 'Materials overview', slug: 'dnd/crafting/materials' },
+										{ label: 'Metals', slug: 'dnd/crafting/materials/metals' },
+										{ label: 'Woods', slug: 'dnd/crafting/materials/woods' },
+										none('Cloth', '/dnd/crafting/materials/'),
+										none('Gems', '/dnd/crafting/materials/'),
+										{ label: 'Essences', slug: 'dnd/crafting/materials/essences' },
+										{ label: 'Catalysts', slug: 'dnd/crafting/materials/catalysts' },
+									],
+								},
 								{
 									label: 'Smithing',
 									collapsed: true,
 									items: [
 										{ label: 'Smithing rules', slug: 'dnd/crafting/smithing' },
+										{ label: 'Forge planner', slug: 'dnd/crafting/forge-planner' },
 										{ label: 'Weapons and Armor', slug: 'dnd/crafting/weapons-and-armor' },
 										{ label: 'Weapon Modifications', slug: 'dnd/crafting/weapon-modifications' },
 										{ label: 'Armor Modifications', slug: 'dnd/crafting/armor-modifications' },

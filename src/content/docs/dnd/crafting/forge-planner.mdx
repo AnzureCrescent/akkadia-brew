@@ -1,0 +1,13 @@
+---
+title: Forge Planner
+description: Pick a weapon or armor, its modifications and a material, and see the total cost, DC, time and damage.
+tableOfContents: false
+sidebar:
+  order: 1.7
+---
+
+import ForgePlanner from '~/components/dnd/ForgePlanner.astro';
+
+Pick an item, a material, and modifications to see the total cost, DC, and time, following the three steps on [Weapons and Armor](/dnd/crafting/weapons-and-armor/). A modification only shows up once the item can take it, so some appear only after another one (Exotic needs Masterwork first, for example). Time is in hours, rounded up to whole DT. For a weapon, it also shows the damage after its modifications, on the [Damage Scaling](/dnd/crafting/smithing/#damage-scaling).
+
+<ForgePlanner />
