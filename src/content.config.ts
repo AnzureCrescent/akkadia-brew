@@ -804,6 +804,37 @@ export const collections = {
 		}),
 	}),
 
+	/** src/content/dnd/awakening-groups.yaml (see its header): the groups races belong to, on /dnd/awakenings/. */
+	dndAwakeningGroups: defineCollection({
+		loader: file('./src/content/dnd/awakening-groups.yaml', { parser: listParser }),
+		schema: z.strictObject({
+			id: z.string(),
+			name: text,
+			/** A group every race is in (General): it has no races list. */
+			everyone: z.literal(true).optional(),
+			/** "Race" or "Race (Subrace)". */
+			races: z.array(text).min(1).optional(),
+		}),
+	}),
+
+	/** src/content/dnd/awakenings.yaml (see its header): each group's awakenings, on /dnd/awakenings/. */
+	dndAwakenings: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/awakenings.yaml'),
+		schema: z.strictObject({
+			name: text,
+			/** A group's name from awakening-groups.yaml. */
+			group: text,
+			/** What it needs besides its group, without "Prerequisite:". */
+			prerequisite: text.optional(),
+			/** A group's name it lets you count as. */
+			counts_as: text.optional(),
+			/** One line for the table. */
+			summary: text,
+			/** The rules, in Markdown. */
+			text: text,
+		}),
+	}),
+
 	updates: defineCollection({
 		loader: file('./src/content/updates.yaml', {
 			parser: (raw) =>

@@ -271,6 +271,7 @@ export default defineConfig({
 									collapsed: true,
 									items: [{ autogenerate: { directory: 'dnd/grafts' } }],
 								},
+								{ label: 'Awakenings', slug: 'dnd/awakenings' },
 							],
 						},
 						{

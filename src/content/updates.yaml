@@ -6,6 +6,18 @@
 
 - date: 2026-12-10
   system: dnd
+  title: Awakenings
+  link: /dnd/awakenings/
+  note: "A new Awakenings page in Upgrades: feats tied to your race. Every race belongs to one or more groups, such as Fey, Underdark, Bestial or Elemental Fire, and can take any awakening from them; a subrace is also in its race's groups, and every race is in General. An awakening costs 12 ACP, 15 PdA and 20 DT, or nothing if you take it in place of a feat when you gain a level. Pick your race to see the awakenings you can take. The first are General's Celestial Attendant and Dragonblood Curse, which let you count as celestial or draconic; nine Avian awakenings, from Aerial Maneuvers to The Raven Ear; and 23 Bestial awakenings, from Ancestral Shifting to Wild Harmony. Checkpoints and Downtime lists awakenings among what ACP, PdA and DT pay for."
+
+- date: 2026-12-10
+  system: dnd
+  title: Smithing Training
+  link: /dnd/crafting/smithing/#smithing-training
+  note: "Smithing now has ranks of training. Anyone can make Basic modifications; Apprentice, Journeyman, Master and Legendary modifications each need that rank, learned in order with a teacher for downtime and gold, and every rank adds +2 to your smithing checks (+8 at Legendary). Training with another player costs no gold, but you both spend the downtime. The Downtime list and both modification pages link to it."
+
+- date: 2026-12-10
+  system: dnd
   title: Materials by type, and the Forge Planner page
   link: /dnd/crafting/materials/
   note: "Materials now has a page per type: Metals, Woods, Essences and Catalysts, with cards on the Materials overview (Cloth and Gems have none yet). Every material is its own box, with its forging DC, cost and time on top and what it does on weapons and on armor side by side. The Forge Planner has its own page in the Smithing group. A maintained weapon's Quality Die is added to an attack roll after the DM says the attack missed."

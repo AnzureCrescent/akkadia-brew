@@ -1,0 +1,330 @@
+# The awakenings: feats a race can take from the groups it belongs to
+# (src/content/dnd/awakening-groups.yaml). They show on /dnd/awakenings/ in one table, by group
+# (in that file's order) and then by name. Each entry:
+#   name:          the awakening's name
+#   group:         its group, written as in awakening-groups.yaml
+#   prerequisite:  optional, anything it needs besides its group, without "Prerequisite:"
+#                  (the page writes the group as the prerequisite: "Prerequisite: General")
+#   counts_as:     optional, a group it lets you count as ("You count as a celestial…"); it gets
+#                  a chip under "Your race", so a player who has it sees that group's awakenings
+#   summary:       one line for the table
+#   text: |        the rules, in Markdown
+
+- name: Celestial Attendant
+  group: General
+  counts_as: Celestial
+  summary: Count as celestial, heal with a touch, and use an aasimar revelation once per long rest.
+  text: |
+    You have been blessed by celestial forces or forged a pact with a divine being, granting you flickers of their holy power. You gain the following benefits:
+
+    - You count as a [celestial](#group-celestial) for feat prerequisites.
+    - ***Healing Hands.*** As an action, you can touch a creature and roll a number of d4s equal to your proficiency bonus. The creature regains a number of hit points equal to the total rolled. Once you use this trait, you can't use it again until you finish a long rest.
+    - ***Celestial Revelation.*** Choose one of the [Aasimar transformations](/dnd/races/aasimar-subraces/). You can cast this revelation as an action, gaining its benefits for 1 minute. Once used, you can't do so again until you finish a long rest. If you are already an Aasimar, you gain a second use of your racial Celestial Revelation feature, but you can only use one revelation at a time.
+
+- name: Dragonblood Curse
+  group: General
+  counts_as: Draconic
+  summary: Count as draconic and sense poison near you, at −1 to Strength and Dexterity skill checks and Constitution checks and saves.
+  text: |
+    You gain the following features:
+
+    - You count as a [draconic](#group-draconic) for feat prerequisites.
+    - ***Bound Knowledge.*** The Dragonblood shields you from outside interference. You immediately know if you are about to consume Poison, if you are within 5 ft. of any poisonous substances or creatures who can deal Poison damage or inflict the Poisoned condition.
+    - ***Poison Remnants.*** The effects of Dragonblood still take a toll on your health. You gain a −1 on all Strength and Dexterity skill checks and Constitution ability checks, as well as Constitution saving throws.
+
+- name: Aerial Maneuvers
+  group: Avian
+  summary: No opportunity attacks while you fly, an extra 1d8 after a 30-foot flying approach, and talon strikes as a bonus action.
+  text: |
+    You have mastered flying in the air. You don't provoke opportunity attacks while flying, and if you flew at least 30 feet toward a target immediately before hitting it with a weapon attack, the target takes an extra 1d8 damage of the weapon's type. Additionally, you can use your talons to make an unarmed strike as a bonus action.
+
+- name: Ambush Avian
+  group: Avian
+  summary: +1 Strength or Dexterity; Dash as a bonus action while flying unarmored, grapple from a dive, and carry a creature as one size larger.
+  text: |
+    Your feathers were made for grabbing foes by surprise. Your grip and speed are difficult to counter.
+
+    - Increase your Strength or Dexterity score by 1, to a maximum of 20.
+    - If you aren't wearing armor, you can Dash as a Bonus Action while flying.
+    - If you take the Dash action and fly at a creature from at least 15 feet above them, you can grapple as part of the Dash action. You make this Athletics check with advantage.
+    - You count as one size larger when determining your carrying capacity when carrying a creature. You count as such for a number of turns equal to your Strength modifier (minimum 1).
+
+- name: Dreams of Flight
+  group: Avian
+  summary: Cast *levitate* on yourself as a bonus action, a number of times per long rest equal to your proficiency bonus.
+  text: |
+    Your never ending pursuit of wanting to fly has given you the limited ability to do so. You can cast the *levitate* spell as a bonus action without needing a spell slot or components, but you can only target yourself. You can do so a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest. If you have spell slots of 2nd level or higher, you can cast this spell with them. The spell's spellcasting ability is Intelligence, Wisdom, or Charisma when you cast it with this feat (choose when you gain the feat).
+
+- name: Eagle Eye
+  group: Avian
+  summary: No disadvantage at long range, and you see fine details up to a mile away.
+  text: |
+    Your eyesight is as keen as your distant, avian kin. You gain the following benefits:
+
+    - Attacking at long range doesn't impose disadvantage on your ranged attack rolls.
+    - You can see up to 1 mile away with no difficulty, able to discern even fine details as though looking at something no more than 100 feet away from you.
+
+- name: Eyes of the Scavenger
+  group: Avian
+  summary: Proficiency with disguise, forgery or poisoner's kits or thieves' tools, and *identify* once per long rest.
+  text: |
+    You embody the most ravenous aspects of a kenku's avian nature. You gain the following benefits:
+
+    - You gain proficiency in your choice of disguise kits, forgery kits, poisoner's kits, or thieves' tools.
+    - You can cast the *identify* spell without material components as an action. You regain the ability to cast it in this way when you finish a long rest. Intelligence is your spellcasting ability for this spell.
+
+- name: Forgery Master
+  group: Avian
+  summary: +1 Dexterity or Intelligence, Expert Duplication in half the time, and a d4 on artisan's tool checks.
+  text: |
+    Copying the works of others is second nature to you. You gain the following benefits:
+
+    - Increase your Dexterity or Intelligence by 1, to a maximum of 20.
+    - When you use your Expert Duplication trait to remake a duplicate, you can do so in half the time required.
+    - Whenever you make an ability check using artisans' tools, you can roll a d4 and add the number to the check. You can do so a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+- name: Gusting Wings
+  group: Avian
+  summary: More *gust of wind* through Wind Caller, and a tornado that restrains creatures until they save, once per long rest.
+  text: |
+    You use your wings to whip up terribly strong winds. You can use your Wind Caller trait to cast the *gust of wind* spell a number of times equal to your proficiency bonus, regaining spent uses at the end of a long rest.
+
+    In addition, you can use an action and flap your wings to stir up a miniature tornado; choose a point you can see on the ground within 60 feet of you. You create a 5-foot-radius, 40-foot tall cylinder of air. Each creature inside the cylinder must succeed on a Strength saving throw or be restrained. A restrained creature can repeat the saving throw at the end of each of its turns, freeing itself on a success. You are immune to this effect. A creature that is restrained in the air stays there, rather than falling to the ground. This tornado lasts for 1 minute (as if you're concentrating on a spell), and it ends early as a bonus action or if the tornado is more than 60 feet away from you. Also as a bonus action, you can move the tornado up to 30 feet in any direction. When you do so, creatures trapped inside the tornado move with it. Once you use this action, you can't do so again until you finish a long rest. You use the spellcasting ability from your Wind Caller trait to determine the DC of this action.
+
+- name: Kenku Know-How
+  group: Avian
+  summary: Help as a bonus action, and the creature you help adds your Intelligence modifier to a check you're proficient in.
+  text: |
+    Your desire to fly pushes you to elevate yourself and your allies, albeit in different ways. You gain the following benefits:
+
+    - You can take the Help action as a bonus action.
+    - When you take the Help action to assist a creature with an ability check that uses a skill or tool you are proficient with, the creature may add your Intelligence modifier to the check (minimum +1).
+
+- name: The Raven Ear
+  group: Avian
+  summary: Advantage on Investigation and Perception checks that rely on hearing, and you can mimic sounds and voices.
+  text: |
+    You have the hearing and mimicry capabilities of the raven, an extension of the corvian talent for memory and observation. You gain the following benefits:
+
+    - You have advantage on Intelligence (Investigation) and Wisdom (Perception) checks that rely on hearing.
+    - You can mimic sounds you have heard, including voices. A creature that hears the sounds you make can tell they are imitations with a successful Wisdom (Insight) check opposed by your Charisma (Deception) check.
+
+- name: Ancestral Shifting
+  group: Bestial
+  summary: Shifting back on a short rest, and while shifted, claws, less bludgeoning, piercing and slashing damage, and an ability for your shifter type.
+  text: |
+    The blood within you carries the power of beasts. You have learned how to empower those traits to new heights. You regain a use of shifting once you finish a short rest.
+
+    When shifted, you can extract or retract claws as a free action. This unarmed attack deals 1d6 + your Strength modifier slashing damage. You also reduce damage from bludgeoning, slashing, or piercing damage by your proficiency bonus. You gain a new ability whenever you are shifted according to your Shifter option.
+
+    - ***Beasthide.*** As a Bonus Action while you're shifted, you can roll a 1d6 and add that number to your temporary hit points. You gain a +1 to your Strength, Dexterity, and Constitution saving throws while shifted.
+    - ***Longtooth.*** When you use your Bonus Action to attack with your fangs, you can make an additional attack with your fangs or claws as a part of that Bonus Action. Your claws and fangs deal an additional 1d4 damage.
+    - ***Swiftstride.*** If you move at least 15 feet straight toward a creature and then hit it with a claw attack on the same turn, that target must succeed on a DC 8 + your proficiency bonus + your Strength modifier Strength saving throw or be knocked prone. If the target is prone, you can make one claw attack against it as a bonus action.
+    - ***Wildhunt.*** Once per turn when you hit a creature with an attack roll, you can deal a bonus 1d6 damage, so long as one of these conditions are met: you have advantage on your attack roll **or** an enemy of your target (other than you) is within 5 feet of your target, and the other enemy isn't incapacitated. You don't gain this benefit if you have disadvantage on your attack roll, even if the other conditions are met. This damage increases at 5th level (2d6), 11th level (3d6), and 17th level (4d6).
+
+- name: Animal Kinship
+  group: Bestial
+  summary: Unlimited *animal friendship* on forest and grassland beasts, and from 5th level, *conjure animals* once per long rest without a slot.
+  text: |
+    As guardians of the primaeval forests, you're able to call upon their spirits to aid you when needed. You gain the following benefits:
+
+    - You can cast the *animal friendship* spell an unlimited number of times with this feat, but you can target only Beast creatures that reside in forest or grassland environments. You ignore the Intelligence score restriction when casting the spell in this way. At 5th level, you can cast the *conjure animals* spell without using a spell slot, choosing animals that live in the aforementioned environments, and you must finish a long rest before you can cast it this way again. You can also cast these spells using spell slots you have of the appropriate level. The spells' spellcasting ability is Wisdom.
+
+- name: Barrelling Charger
+  group: Bestial
+  summary: +10 feet of speed, and a hooves attack after Charge has advantage and can knock the target prone.
+  text: |
+    You gallop with ferocity and pace. Your movement speed increases by 10 feet. Additionally, when you use your Charge trait and proceed to use a bonus action to make an attack with your hooves, you can make the attack roll with advantage. If you hit, the target must succeed on a Strength saving throw (DC equal to 8 + your proficiency bonus + your Strength modifier) or fall prone.
+
+- name: Bestial Connection
+  group: Bestial
+  summary: While shifted you're a Beast, with one more benefit by shifter type, from advantage on Constitution saves to blindsight.
+  text: |
+    Your bestial bloodline runs deeper than most of your kind, granting you the following benefits:
+
+    ***Pronounced Shifter.*** Your Creature Type changes to Beast for the duration of your transformation. You also gain additional benefits to the form you choose for your Shifting trait:
+
+    - ***Beasthide.*** You have advantage on Constitution saving throws.
+    - ***Longtooth.*** Once on each of your turns, when you hit a creature with your fangs, you can force it to succeed on a Constitution saving throw (DC equal to 8 + your proficiency bonus + your Strength modifier) or have it suffer a grievous wound; the creature has disadvantage on attack rolls during its next turn.
+    - ***Swiftstride.*** You can use the Disengage action as a bonus action.
+    - ***Wildhunt.*** You gain blindsight out to a range of 10 feet.
+
+- name: Capran Climber
+  group: Bestial
+  summary: An extra d8 on Mirthful Leaps, a climbing speed, standing on slanted walls, and a free bonus-action *jump* per short rest.
+  text: |
+    Satyr excels at bringing joy to others, but you have found that climbing brings the greatest joy for yourself. Your legs are modeled after the greatest climbers in nature and it's time for you to put them to use.
+
+    - You can roll an additional d8 for your Mirthful Leaps trait.
+    - You gain a climbing speed equal to your walking speed.
+    - If you aren't wearing medium or heavy armor, you can stand in place on a slanted wall. While doing so, you can use your arms to make weapon attacks or cast spells.
+    - You learn the *jump* spell and can cast it without expending a spell slot once per short or long rest. When casting *jump* this way, you can cast it as a Bonus Action.
+
+- name: Dedicated Tracker
+  group: Bestial
+  summary: Advantage on Stealth to move quietly indoors, and *hunter's mark* and *locate object* once per long rest each without a slot.
+  text: |
+    Your ability to track others is even stronger than those of your kind. You gain the following benefits:
+
+    - You have advantage on Dexterity (Stealth) checks when trying to move quietly indoors.
+    - You learn the *hunter's mark* and *locate object* spells. You can cast each of these spells without expending a spell slot. Once you cast either of these spells in this way, you can't cast that spell in this way again until you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level. The spell's spellcasting ability is Intelligence, Wisdom, or Charisma when you cast it with this feat (choose when you gain the feat).
+
+- name: Devious Adversary
+  group: Bestial
+  summary: Bite as you Scurry Away, and when a creature you fled misses you, close in and bite it with advantage.
+  text: |
+    You've practiced scurrying in and out of combat and dispatching foes in underhanded ways, granting you the following benefits:
+
+    - When you use your Scurry Away trait on a creature within 5 feet of you, you may choose to make a bite attack with disadvantage against that creature as part of the same action before you move.
+    - When a creature you have been frightened of by your Scurry Away feature since the start of your last turn misses an attack against you, any fear you have of that creature ends. You may then use your reaction to move up to half your speed towards it. If this movement brings you within 5 feet of the creature, or you were already within 5 feet of it, you may make a bite attack against it with advantage as part of your reaction.
+
+- name: Fearsome Bull
+  group: Bestial
+  summary: Strength on Intimidation and Persuasion, 1d8 horns, and Hammering Horns saves at disadvantage for smaller targets.
+  text: |
+    Your imposing stature strikes fear into others. You gain the following benefits:
+
+    - When you make a Charisma (Intimidation) or Charisma (Persuasion) check, you can add your Strength modifier to the roll.
+    - Your horns deal piercing damage equal to 1d8 + your Strength modifier.
+    - When you use your Hammering Horns trait, the target has disadvantage on its saving throw if it is at least one size smaller than you.
+
+- name: Feline Ferocity
+  group: Bestial
+  summary: +5 feet of speed, and claws one step up the Damage Scaling, plus another at 5th, 11th and 17th level.
+  text: |
+    The feline physiology is a mutation amongst your kin.
+
+    - Your movement speed increases by 5 ft.
+    - Your claws move one step up the [Damage Scaling](/dnd/crafting/smithing/#damage-scaling), and one more step at 5th, 11th, and 17th level.
+
+- name: Feline Grace
+  group: Bestial
+  summary: Fall 30 feet less for damage, Feline Agility gives advantage to escape grapples, and your claws are finesse.
+  text: |
+    Over time you've honed and embraced your natural agility. You gain the following benefits:
+
+    - When you fall and are not incapacitated, you can subtract up to 30 feet from your fall when calculating your fall damage. If you take no damage you land on your feet.
+    - When you make a saving throw or ability check to escape being grappled or restrained you can use your Feline Agility trait to give yourself advantage, instead of the normal effect of doubling your speed.
+    - Your Cat's Claws natural weapons gain the finesse property.
+
+- name: Honed Senses
+  group: Bestial
+  summary: Search as a bonus action, and advantage on Perception checks that rely on smell.
+  text: |
+    Your senses are as sharp as any predatory feline. You gain the following benefits:
+
+    - You can use the Search action as a bonus action.
+    - You have advantage on Wisdom (Perception) checks that rely on smell.
+
+- name: Howl
+  group: Bestial
+  prerequisite: 8th level
+  summary: A bonus-action howl that can frighten every creature within 30 feet that hears it, once per short rest.
+  text: |
+    Strength isn't the only lupine quality you can tap into in your human form.
+
+    ***Call of the Wild.*** As a bonus action, you let out a piercing howl. Every creature that can hear you within 30 feet must make a Wisdom saving throw or become frightened of you for one minute, repeating the save at the end of each of their turns to end the effect early.
+
+    The DC for your howl is 8 plus proficiency bonus plus your Charisma modifier. You may howl once before needing a short rest to recharge the effect.
+
+- name: Leporine Limbs
+  group: Bestial
+  summary: +5 feet of speed, +1 initiative, 20-foot long and 10-foot high jumps from a standstill, and Rabbit Hop back on a short rest.
+  text: |
+    Hopping to and fro is a well-known staple of your people. The legs you have are the talk of the town wherever you go.
+
+    - Your movement speed increases by 5 ft.
+    - You gain a +1 bonus to your initiative.
+    - Your long jump is up to 20 feet and your high jump is up to 10 feet, with or without a running start.
+    - You regain a use of your Rabbit Hop trait once you finish a short rest.
+
+- name: Moonspeaker
+  group: Bestial
+  summary: A climbing or swimming speed, and while shifted, a second shifter type's Shifting benefit.
+  text: |
+    Your connection to the sacred moon has blessed you with great power. You gain the following benefits:
+
+    - You gain a climbing speed or a swimming speed equal to your walking speed (your choice).
+    - Choose one other subrace of shifter besides your own. While you are shifted, you gain the benefits of that subrace's Shifting Feature trait in addition to your own.
+
+- name: Pack Warrior
+  group: Bestial
+  summary: When you shift, allies up to your proficiency bonus become packmates who share your shifter benefit within 30 feet.
+  text: |
+    Your primal blood flows strong enough to influence your allies. When you transform with your Shifting feature, you can choose a number of willing creatures up to your proficiency bonus to become your packmates for the duration of the transformation. As long as they remain within 30 feet of you, you and your packmates gain the following benefits:
+
+    - You and your packmates can communicate simple ideas without speaking with one another so long as you can see, hear, or smell each other.
+    - Your packmates gain the same benefit your subrace gains when you shift.
+    - Your packmates also take on bestial qualities depending on your Shifter subrace while you are shifted. Once a creature has been a shifter's packmate, they cannot be one again until they complete a long rest.
+
+- name: Plague Rat
+  group: Bestial
+  summary: Once per turn, your bite can infect a creature with a disease that takes 1d4 off its checks, attacks and saves.
+  text: |
+    Your body is riddled with diseases that perversely grant you vitality while also allowing your bites to inflict debilitating infections, thus granting you the following benefits:
+
+    - Once per turn, when you hit a creature with your bite attack, you can force it to make a Constitution saving throw (DC 8 + your proficiency bonus + your Constitution modifier) or become infected by your disease. While it is diseased, whenever the infected creature makes an ability check, attack roll, or saving throw, it must roll a d4 and subtract the number rolled from the ability check, attack roll, or saving throw. The creature can repeat the saving throw at the end of each of its turns, ending the disease on a success. Once a creature is cured of the disease, or it succeeds on a saving throw against the disease, it can't become infected by this disease again for 24 hours.
+
+- name: Predatory Instincts
+  group: Bestial
+  summary: Finesse and light claws, and a bonus-action claw attack also gives you Disengage.
+  text: |
+    You have practiced using your claws as weapons of precision rather than force. You gain the following benefits:
+
+    - Your claws gain the finesse and light properties.
+    - When you use your claws to make an attack as a bonus action, you also gain the benefits of the Disengage action until the end of your turn.
+
+- name: Quadruped
+  group: Bestial
+  summary: When you transform, you can take the statistics of a CR 1 land beast instead, keeping your transformation's other benefits.
+  text: |
+    Your curse is more developed, having somehow survived it for longer than most. Perhaps you were even born with it and received guidance and care for dealing with life as a wolfman. Whatever the case, your inner beast takes a more literal shape. One much easier to pass off as perfectly natural.
+
+    When you transform, you can choose to use the statistics of a CR 1 beast without a flying or swimming speed instead of your transformation. The beast gains all other additional benefits of your transformation.
+
+- name: Sprightly Reflexes
+  group: Bestial
+  summary: Disengage as a bonus action, standing up costs only 5 feet, and Feline Agility isn't slowed by being prone.
+  text: |
+    Your reflexes are a cut above. You gain the following benefits:
+
+    - You can use the Disengage action as a bonus action.
+    - Getting up from prone only costs 5 feet of movement rather than half your speed. Additionally, when you use your Feline Agility trait while prone, you don't suffer any reduction in movement speed as a result of being prone.
+
+- name: Tail Master
+  group: Bestial
+  summary: Your tail works as a third hand, can wield a light simple weapon, and gives you a second off-hand attack.
+  text: |
+    You've trained your tail coordination to the point where you can use it like a third hand. You may use your tail to perform actions you would normally need a free hand for. Your tail can wield simple weapons with the light property, but no other types of weapons and no shields. When you take the Attack action while wielding a weapon with your tail, you may make an additional off-hand attack, allowing you a maximum of two off-hand attacks.
+
+- name: Totemic Magic
+  group: Bestial
+  summary: A focus that appears when you shift and adds to your spells by shifter type, from temporary hit points to spectral fangs.
+  text: |
+    Your bestial lineage also comes with it the spark of latent magical potential, granting you the following benefits:
+
+    ***Primal Focus.*** When you transform using your Shifting trait, you summon a unique arcane focus that is worn around your neck as a necklace, a ring on your finger, or a bracelet on your wrist or ankle (your choice). You can use this arcane focus for your spells, which gain additional benefits based on the form you choose for your Shifting trait:
+
+    - ***Beasthide.*** When you cast a spell that restores hit points, each target of the spell also gains 1d6 temporary hit points, which lasts for 1 minute.
+    - ***Longtooth.*** When you cast a spell of 1st level or higher on your turn, you can use a bonus action to send spectral fangs at a creature you can see within 30 feet of you. Make a ranged spell attack; you don't roll with disadvantage when choosing a target within 5 feet of you. On a hit, it takes 1d6 poison damage and must succeed on a Constitution saving throw (DC 8 + your proficiency bonus + this attack's spellcasting ability modifier) or be poisoned until the end of its next turn. This attack's spellcasting ability is Intelligence, Wisdom, or Charisma (choose when you gain the feat).
+    - ***Swiftstride.*** When you cast a spell with a range of touch, you can give the target of the spell an additional 5 feet of movement speed, which lasts for the spell's duration.
+    - ***Wildhunt.*** When you cast a spell that forces a creature to make a saving throw, choose one target of the spell. If it fails its saving throw, the next attack roll made against it has advantage.
+
+- name: Under Speaker
+  group: Bestial
+  summary: Ritual *beast sense* and *speak with animals* on rats, and *animal friendship* and *animal messenger* on rats once per long rest each.
+  text: |
+    You've learned how to communicate with your fellow rodents, keeping you well informed by a vast network of verminous spies and granting you the following benefits:
+
+    - You gain the ability to cast the *beast sense* and *speak with animals*, but only as rituals and only targeting rats. The spells' spellcasting ability is Intelligence, Wisdom, or Charisma (choose when you gain the feat).
+    - You can cast *animal friendship* and *animal messenger*, but only targeting rats. Once you cast either of these spells in this way, you can't cast that spell in this way again until you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level. The spells' spellcasting ability is the one you chose for this feat.
+
+- name: Wild Harmony
+  group: Bestial
+  summary: Ignore natural difficult terrain, climb at less cost, and once per turn knock a creature prone with your Hooves, the save at disadvantage after a 30-foot charge.
+  text: |
+    Centaurs have long held an affinity with nature. You have spent time becoming in tune with both your body and the world around it.
+
+    - You are unaffected by natural difficult terrain.
+    - When you climb, each foot of movement costs you 2 extra feet instead of the normal 4 feet for Centaurs.
+    - Once per turn, when you hit a creature with your Hooves, you can attempt to make them prone. The creature must succeed on a DC 8 + your proficiency bonus + your Strength or Dexterity modifier Strength saving throw. If you move at least 30 feet straight towards the target and attack it the same turn, they will make this save with disadvantage.

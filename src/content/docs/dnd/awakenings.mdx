@@ -1,0 +1,23 @@
+---
+title: Awakenings
+description: Feats tied to your race, from the groups it belongs to, bought with ACP, PdA and DT.
+---
+
+import AwakeningFinder from '~/components/dnd/AwakeningFinder.astro';
+import AwakeningGroups from '~/components/dnd/AwakeningGroups.astro';
+
+{/* The groups and their races are src/content/dnd/awakening-groups.yaml; the awakenings are src/content/dnd/awakenings.yaml. */}
+
+Awakenings are feats tied to your race. Every race belongs to one or more [groups](#groups), and you can take any awakening from your race's groups, as many as you like. A subrace also belongs to its race's groups: a wood elf is Common Folk, Fey and Elemental Plant.
+
+An awakening costs 12 [ACP](/dnd/checkpoints-and-downtime/#adventure-checkpoints-acp), 15 [PdA](/dnd/checkpoints-and-downtime/#soul-stones-pda) and 20 [DT](/dnd/checkpoints-and-downtime/#downtime-dt), all three. You can also take one when you gain a level, in place of a feat or an Ability Score Improvement, and then it costs nothing, though it's usually better not to.
+
+An awakening gives you only what it says. It doesn't give you wings, a shell, the ability to heal or anything else another rule asks for, unless it says so.
+
+## Find an Awakening
+
+<AwakeningFinder />
+
+## Groups
+
+<AwakeningGroups />

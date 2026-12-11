@@ -7,6 +7,10 @@
  * The address can pick the item: ?item=w:<group>/<weapon> or ?item=a:<slot>/<piece> (the crafting
  * line on each weapon and armor page links this way).
  *
+ * The item is picked from a search box (a combobox, like the modification finders' search): every
+ * word typed must appear in the item's name, group or slot, tier, structure, properties or damage
+ * type, so "reach" lists the reach weapons. The pick is kept in the hidden input [data-item].
+ *
  * Modifications are offered only when they fit the item, counting the other modifications picked
  * (Masterwork makes an item masterwork, Exotic makes it exotic, Elegant gives it elegant…); the
  * checks are src/lib/dnd/forge-fit.ts. A picked one that stops fitting is unticked.
@@ -23,6 +27,10 @@ import { withBase } from '../../lib/url';
 
 const [dnd, armor, forging, materials] = await Promise.all([getDnd(), getArmor(), getForging(), getMaterials()]);
 
+/** What the item search looks in, lowercased: every typed word must appear in it. */
+const searchText = (parts: (string | undefined)[]) =>
+	parts.filter(Boolean).join(' ').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').toLowerCase();
+
 const weaponItems = [...dnd.groups]
 	.sort((a, b) => a.order - b.order)
 	.map((g) => ({
@@ -34,6 +42,15 @@ const weaponItems = [...dnd.groups]
 				return {
 					id: `w:${g.id}/${w.slug}`,
 					name: w.title,
+					text: searchText([
+						w.title,
+						w.name,
+						g.name,
+						w.tier,
+						'weapon',
+						w.damage,
+						...[...w.properties, ...w.table.grants, ...g.grants].map((t) => t.name),
+					]),
 					price: w.cost,
 					half: halfPrice(w.cost),
 					row: row ? { name: row.name, hours: row.hours, dc: row.dc } : null,
@@ -55,6 +72,7 @@ const armorItems = [...armor.slots]
 				return {
 					id: `a:${s.id}/${p.slug}`,
 					name: p.name,
+					text: searchText([p.name, s.name, s.label, 'armor', p.structure.name, ...p.properties.map((t) => t.name)]),
 					price: p.cost,
 					half: halfPrice(p.cost),
 					row: row ? { name: row.name, hours: row.hours, dc: row.dc } : null,
@@ -81,7 +99,9 @@ const armorMods = byRank(forging.armorMods);
 const mats = materials.filter((m) => m.dc !== undefined);
 
 const data = {
-	items: Object.fromEntries([...weaponItems, ...armorItems].flatMap((g) => g.items.map((i) => [i.id, i]))),
+	items: Object.fromEntries(
+		[...weaponItems, ...armorItems].flatMap((g) => g.items.map(({ text: _text, ...i }) => [i.id, i])),
+	),
 	mods: { weapon: weaponMods.map(toMod), armor: armorMods.map(toMod) },
 	materials: mats.map((m) => ({ name: m.name, dc: m.dc!, cost: m.cost!, time: m.time! })),
 	scaling: withBase(SCALING_PAGE),
@@ -91,21 +111,40 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 
 <div class="ab-forge" data-ab-forge data-pagefind-ignore>
 	<div class="ab-finder__tools ab-forge__pick">
-		<label class="ab-select ab-forge__item">
-			<span>Item</span>
-			<select data-item aria-label="Item to make">
-				<option value="">Choose a weapon or armor</option>
-				{
-					[...weaponItems, ...armorItems].map((g) => (
-						<optgroup label={g.label}>
-							{g.items.map((i) => (
-								<option value={i.id}>{i.name}</option>
-							))}
-						</optgroup>
-					))
-				}
-			</select>
-		</label>
+		<div class="ab-select ab-forge__item">
+			<label for="ab-forge-q">Item</label>
+			<div class="ab-combo" data-combo>
+				<input
+					id="ab-forge-q"
+					class="ab-input"
+					type="text"
+					role="combobox"
+					aria-expanded="false"
+					aria-controls="ab-forge-list"
+					aria-autocomplete="list"
+					autocomplete="off"
+					spellcheck="false"
+					placeholder="Search, e.g. glaive or reach"
+					data-q
+				/>
+				<input type="hidden" data-item value="" />
+				<ul class="ab-combo__list" id="ab-forge-list" role="listbox" aria-label="Weapons and armor" data-list hidden>
+					{
+						[...weaponItems, ...armorItems].map((g, gi) => [
+							<li class="ab-combo__group" role="presentation" data-g={gi}>
+								{g.label}
+							</li>,
+							...g.items.map((i, ii) => (
+								<li class="ab-combo__opt" role="option" id={`ab-forge-o-${gi}-${ii}`} aria-selected="false" data-g={gi} data-id={i.id} data-text={i.text}>
+									{i.name}
+								</li>
+							)),
+						])
+					}
+					<li class="ab-combo__none" role="presentation" data-none hidden>No weapon or armor matches.</li>
+				</ul>
+			</div>
+		</div>
 		<label class="ab-select">
 			<span>Material</span>
 			<select data-material aria-label="Material">
@@ -210,7 +249,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 	if (box) {
 		const data: Data = JSON.parse(box.querySelector('[data-forge-data]')!.textContent || '{}');
 		const $ = <T extends Element>(s: string) => box.querySelector<T>(s)!;
-		const itemSel = $<HTMLSelectElement>('[data-item]');
+		const itemSel = $<HTMLInputElement>('[data-item]');
 		const matSel = $<HTMLSelectElement>('[data-material]');
 		const helpSel = $<HTMLSelectElement>('[data-helpers]');
 		const blueprint = $<HTMLInputElement>('[data-blueprint]');
@@ -367,9 +406,113 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			note.hidden = false;
 		}
 
-		box.addEventListener('change', draw);
+		// The item search: a combobox that lists the weapons and armor matching every typed word.
+		const q = $<HTMLInputElement>('[data-q]');
+		const list = $<HTMLUListElement>('[data-list]');
+		const none = $<HTMLElement>('[data-none]');
+		const opts = [...list.querySelectorAll<HTMLLIElement>('.ab-combo__opt')];
+		const heads = [...list.querySelectorAll<HTMLLIElement>('.ab-combo__group')];
+		let active: HTMLLIElement | null = null;
+
+		const pickedName = () => data.items[itemSel.value]?.name ?? '';
+		const shown = () => opts.filter((o) => !o.hidden);
+
+		function setActive(o: HTMLLIElement | null, scroll = true) {
+			active?.classList.remove('is-active');
+			active = o;
+			if (o) {
+				o.classList.add('is-active');
+				q.setAttribute('aria-activedescendant', o.id);
+				if (scroll) o.scrollIntoView({ block: 'nearest' });
+			} else q.removeAttribute('aria-activedescendant');
+		}
+
+		function filter() {
+			// With the picked item's name still in the box, list everything.
+			const text = q.value.trim() === pickedName() ? '' : q.value;
+			const words = text.toLowerCase().replace(/[’‘]/g, "'").split(/\s+/).filter(Boolean);
+			for (const o of opts) o.hidden = !words.every((w) => (o.dataset.text ?? '').includes(w));
+			for (const h of heads) h.hidden = !opts.some((o) => !o.hidden && o.dataset.g === h.dataset.g);
+			none.hidden = shown().length > 0;
+			const current = opts.find((o) => o.dataset.id === itemSel.value && !o.hidden);
+			setActive(words.length ? (shown()[0] ?? null) : (current ?? null));
+		}
+
+		function open() {
+			if (!list.hidden) return;
+			filter();
+			list.hidden = false;
+			q.setAttribute('aria-expanded', 'true');
+			active?.scrollIntoView({ block: 'nearest' });
+		}
+
+		function close() {
+			list.hidden = true;
+			q.setAttribute('aria-expanded', 'false');
+			setActive(null, false);
+		}
+
+		function pick(id: string) {
+			itemSel.value = id;
+			for (const o of opts) o.setAttribute('aria-selected', String(o.dataset.id === id));
+			q.value = pickedName();
+			close();
+			draw();
+		}
+
+		q.addEventListener('focus', () => {
+			q.select();
+			open();
+		});
+		q.addEventListener('click', open);
+		q.addEventListener('input', () => {
+			list.hidden ? open() : filter();
+		});
+		q.addEventListener('keydown', (e) => {
+			const all = shown();
+			const at = active ? all.indexOf(active) : -1;
+			if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+				e.preventDefault();
+				if (list.hidden) return open();
+				const next = e.key === 'ArrowDown' ? Math.min(at + 1, all.length - 1) : Math.max(at - 1, 0);
+				setActive(all[next] ?? null);
+			} else if (e.key === 'Enter') {
+				if (list.hidden) return;
+				e.preventDefault();
+				if (active) pick(active.dataset.id!);
+			} else if (e.key === 'Escape') {
+				if (list.hidden) return;
+				e.preventDefault();
+				q.value = pickedName();
+				close();
+			}
+		});
+		// Leaving the box: an emptied box clears the item; anything else goes back to the picked name.
+		q.addEventListener('blur', () => {
+			close();
+			if (!q.value.trim() && itemSel.value) pick('');
+			else q.value = pickedName();
+		});
+		// The box keeps focus while the list is clicked or scrolled; a click (not a touch that scrolls) picks.
+		list.addEventListener('mousedown', (e) => e.preventDefault());
+		list.addEventListener('click', (e) => {
+			const o = (e.target as Element).closest<HTMLLIElement>('.ab-combo__opt');
+			if (o) pick(o.dataset.id!);
+		});
+		list.addEventListener('pointermove', (e) => {
+			const o = (e.target as Element).closest<HTMLLIElement>('.ab-combo__opt');
+			if (o && o !== active) setActive(o, false);
+		});
+
+		box.addEventListener('change', (e) => {
+			if (e.target !== q) draw();
+		});
 		const wanted = new URLSearchParams(location.search).get('item');
-		if (wanted && data.items[wanted]) itemSel.value = wanted;
+		if (wanted && data.items[wanted]) {
+			itemSel.value = wanted;
+			for (const o of opts) o.setAttribute('aria-selected', String(o.dataset.id === wanted));
+			q.value = pickedName();
+		}
 		draw();
 	}
 </script>

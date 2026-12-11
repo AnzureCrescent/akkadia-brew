@@ -1,6 +1,6 @@
 ---
 title: Smithing
-description: How smithing works, the smithing check, keeping gear in shape, quick changes to weapons, repairs, and the Damage Scaling that weapon modifications follow.
+description: How smithing works, the smithing check, training for higher ranks, keeping gear in shape, quick changes to weapons, repairs, and the Damage Scaling that weapon modifications follow.
 sidebar:
   label: Smithing rules
   order: 1.5
@@ -9,7 +9,7 @@ sidebar:
 import SectionCards from '~/components/SectionCards.astro';
 
 {/* The smithing rules: the English rewrite of the server's Spanish documents WIP-13 (Herrería) and
-    WIP-15 (Mantenimiento y modificaciones). The creation tables and modifications are on their own
+    WIP-15 (Mantenimiento y modificaciones); Smithing Training is the server's "Aprendizaje de herrería". The creation tables and modifications are on their own
     pages; whetblades are on Mundane Items. See the Project doc "Akkadia Brew - D&D crafting". */}
 
 Smithing is a popular professional interest for two kinds of adventurers: those who want to hit things with heavy metal objects, and those who want a heavy metal object between them and the thing hitting them.
@@ -58,7 +58,11 @@ Each step is covered in more detail below, but the quick reference lets you foll
 		},
 		{ title: 'Whetblades', text: 'Give a weapon an affinity with a whetblade.', href: '/dnd/mundane-items/#whetblades' },
 		{ title: 'Crafting', text: 'Materials, Tiers, gathering, helpers, and every profession.', href: '/dnd/crafting/' },
-		{ title: 'Advanced Smithing', text: 'Learn new upgrades you can apply to both weapons and armor. Coming later.' },
+		{
+			title: 'Smithing Training',
+			text: 'Train with a teacher to make modifications above Basic and add to your smithing checks.',
+			href: '/dnd/crafting/smithing/#smithing-training',
+		},
 		{ title: 'Hobbies' },
 	]}
 />
@@ -67,13 +71,28 @@ Each step is covered in more detail below, but the quick reference lets you foll
 
 When you want to forge an item, your smithing check is as follows:
 
-**Smithing modifier** = your proficiency bonus with smith's tools + your Strength modifier
+**Smithing modifier** = your proficiency bonus with smith's tools + your Strength modifier + your bonus from [Smithing Training](#smithing-training), if any
 
 ### Success and Failure
 
 You make only one smithing check, once the materials and the total crafting time have been paid. For smithing, the DT doesn't have to be consecutive: you can pay it in parts, but the item isn't finished until the total DT has been paid.
 
 If the check fails, the materials and the DT are lost.
+
+## Smithing Training
+
+Every character can make Basic modifications to items with smithing, with no training. To make higher-rank [weapon](/dnd/crafting/weapon-modifications/) and [armor modifications](/dnd/crafting/armor-modifications/) (Apprentice, Journeyman, Master, and Legendary), you must train with a teacher. Each rank of training takes the [downtime](/dnd/checkpoints-and-downtime/#downtime-dt) and gold shown on the Smithing Ranks table, and gives you a permanent +2 bonus to smithing checks. You train for the ranks in order, and their bonuses stack, so a Legendary smith has a +8 bonus.
+
+<p class="ab-table-title">Smithing Ranks</p>
+
+| Rank | Downtime | Cost | Total bonus |
+| :-- | :-: | --: | :-: |
+| Apprentice | 2&nbsp;DT | 20&nbsp;gp | +2 |
+| Journeyman | 10&nbsp;DT | 200&nbsp;gp | +4 |
+| Master | 20&nbsp;DT | 2,000&nbsp;gp | +6 |
+| Legendary | 40&nbsp;DT | 20,000&nbsp;gp | +8 |
+
+***Player Teachers.*** If your teacher is another player's character, you don't pay the gold, since it represents payment to an NPC teacher. Instead, the training takes twice the DT between the two of you: you and your teacher each spend the rank's DT (for Journeyman, 10 DT each). Your teacher decides whether to ask you for gold for their time.
 
 ## Maintenance and Modifications
 

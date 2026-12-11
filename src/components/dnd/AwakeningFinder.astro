@@ -1,0 +1,405 @@
+---
+/**
+ * Awakenings: "Your race", the group chips and one table of every awakening, by group and then by
+ * name. Each row shows an awakening's name, group and one-line summary; clicking it opens its full
+ * rules below.
+ *   <AwakeningFinder />
+ * The data is src/content/dnd/awakening-groups.yaml and src/content/dnd/awakenings.yaml (see
+ * src/lib/dnd/awakenings.ts). AwakeningGroups.astro, further down the page, is the Groups table.
+ *
+ * "Your race" is a search box (a combobox, like the Forge Planner's) listing every race and
+ * subrace in the groups, A to Z. The pick is kept on this device (localStorage) and sets
+ * html[data-ab-awk] to its groups, which hides the other groups' rows and chips and highlights its
+ * groups in the Groups table; the inline script sits right after the box, so a saved race shows
+ * from the first paint. Under it, with a race picked, "Awakenings you have" lists the awakenings
+ * that let you count as another group (counts_as:, such as Dragonblood Curse); each one switched on
+ * adds its group, and they're kept too. A chip for a group the race already has hides. The chips
+ * above the table (one per group that has awakenings) narrow it to one group and aren't kept. Each row is a <details>, so it opens without JavaScript too, and a link
+ * to #<awakening> opens it even if the filters hide it.
+ */
+import { getAwakenings } from '../../lib/dnd/awakenings';
+
+const { groups, races, awakenings } = await getAwakenings();
+const names = Object.fromEntries(groups.map((g) => [g.key, g.name]));
+const withAwakenings = groups.filter((g) => awakenings.some((a) => a.group === g.key));
+// The groups every race is in (General) aren't listed next to each race in the search.
+const forEveryone = new Set(groups.filter((g) => g.everyone).map((g) => g.key));
+const grants = awakenings.filter((a) => a.countsAs);
+
+const plain = (html: string) =>
+	html
+		.replace(/<[^>]+>/g, ' ')
+		.replace(/&[a-z#0-9]+;/gi, ' ')
+		.replace(/[’‘]/g, "'")
+		.replace(/\s+/g, ' ')
+		.toLowerCase();
+
+// With a race picked, the other groups' rows and chips hide, and its groups' rows in the Groups
+// table are highlighted (each cell; on phones, where a row is a card, the whole card): one set of
+// rules per group.
+const gold = 'background: color-mix(in srgb, var(--ab-gold) 16%, transparent);';
+const yours = (g: string) => `html[data-ab-awk~='${g}'] .sl-markdown-content .ab-awk-groups tr[data-group='${g}']`;
+const rules = [
+	...groups.flatMap((g) => [
+		`html[data-ab-awk]:not([data-ab-awk~='${g.key}']) .sl-markdown-content [data-awk-group='${g.key}'] { display: none; }`,
+		`${yours(g.key)} > * { ${gold} }`,
+	]),
+	`@media (max-width: 40rem) {`,
+	`${groups.map((g) => yours(g.key)).join(',\n')} { ${gold} }`,
+	`${groups.map((g) => `${yours(g.key)} > *`).join(',\n')} { background: none; }`,
+	`}`,
+].join('\n');
+---
+
+<div class="ab-awk-race" data-ab-awk-race data-names={JSON.stringify(names)} hidden data-pagefind-ignore>
+	<div class="ab-select">
+		<label for="ab-awk-q">Your race</label>
+		<div class="ab-combo" data-combo>
+			<input
+				id="ab-awk-q"
+				class="ab-input"
+				type="text"
+				role="combobox"
+				aria-expanded="false"
+				aria-controls="ab-awk-list"
+				aria-autocomplete="list"
+				autocomplete="off"
+				spellcheck="false"
+				placeholder="Search, e.g. elf or tabaxi"
+				data-q
+			/>
+			<ul class="ab-combo__list" id="ab-awk-list" role="listbox" aria-label="Races" data-list hidden>
+				{
+					races.map((r, i) => (
+						<li
+							class="ab-combo__opt ab-awk-opt"
+							role="option"
+							id={`ab-awk-o-${i}`}
+							aria-selected="false"
+							data-id={r.key}
+							data-name={r.name}
+							data-base={r.baseKey}
+							data-groups={r.groups.join(' ')}
+							data-text={r.name.toLowerCase().replace(/[’‘]/g, "'")}
+						>
+							<span>{r.name}</span>
+							<small>{r.groups.filter((k) => !forEveryone.has(k)).map((k) => names[k]).join(', ')}</small>
+						</li>
+					))
+				}
+				<li class="ab-combo__none" role="presentation" data-none hidden>No race matches.</li>
+			</ul>
+		</div>
+	</div>
+	<p class="ab-awk-race__yours" data-yours aria-live="polite" hidden></p>
+	{
+		grants.length > 0 && (
+			<div class="ab-awk-race__has" data-has hidden>
+				<span class="ab-awk-race__label" id="ab-awk-has-label">
+					Awakenings you have
+				</span>
+				<div class="ab-chips" role="group" aria-labelledby="ab-awk-has-label">
+					{grants.map((a) => (
+						<button type="button" class="ab-chip" data-extra={a.anchor} data-adds={a.countsAs!.key} aria-pressed="false">
+							{a.name}
+						</button>
+					))}
+				</div>
+			</div>
+		)
+	}
+</div>
+<script is:inline>
+	(() => {
+		const box = document.currentScript && document.currentScript.previousElementSibling;
+		if (!box || !box.matches('[data-ab-awk-race]')) return;
+		const KEY = 'akkadia-dnd-awakening-race';
+		const HAS = 'akkadia-dnd-awakening-has';
+		const root = document.documentElement;
+		const names = JSON.parse(box.dataset.names || '{}');
+		const q = box.querySelector('[data-q]');
+		const yours = box.querySelector('[data-yours]');
+		const has = box.querySelector('[data-has]');
+		const opts = [...box.querySelectorAll('[data-id]')];
+		const extras = [...box.querySelectorAll('[data-extra]')];
+		const read = (k) => {
+			try {
+				return localStorage.getItem(k) || '';
+			} catch {
+				return '';
+			}
+		};
+		const write = (k, v) => {
+			try {
+				if (v) localStorage.setItem(k, v);
+				else localStorage.removeItem(k);
+			} catch {}
+		};
+		const link = (g) => {
+			const a = document.createElement('a');
+			a.href = `#group-${g}`;
+			a.textContent = names[g] || g;
+			return a;
+		};
+		let race = '';
+		let taken = [];
+		const apply = () => {
+			const o = opts.find((x) => x.dataset.id === race);
+			const own = o ? o.dataset.groups.split(' ') : [];
+			// Awakenings you have: only for a group the race doesn't already have.
+			const added = [];
+			for (const c of extras) {
+				c.hidden = !o || own.includes(c.dataset.adds);
+				const on = !c.hidden && taken.includes(c.dataset.extra);
+				c.setAttribute('aria-pressed', String(on));
+				if (on && !added.some((x) => x.g === c.dataset.adds)) added.push({ g: c.dataset.adds, from: c.textContent.trim() });
+			}
+			const groups = [...own, ...added.map((x) => x.g)];
+			if (o) root.dataset.abAwk = groups.join(' ');
+			else delete root.dataset.abAwk;
+			for (const x of opts) x.setAttribute('aria-selected', String(x === o));
+			q.value = o ? o.dataset.name : '';
+			yours.replaceChildren();
+			if (o) {
+				yours.append(groups.length === 1 ? 'Your group: ' : 'Your groups: ');
+				own.forEach((g, i) => {
+					if (i) yours.append(', ');
+					yours.append(link(g));
+				});
+				for (const x of added) yours.append(', ', link(x.g), ` (${x.from})`);
+			}
+			yours.hidden = !o;
+			if (has) has.hidden = !o || extras.every((c) => c.hidden);
+			document.dispatchEvent(new CustomEvent('ab-awk-change'));
+		};
+		race = read(KEY);
+		taken = read(HAS).split(' ').filter((k) => extras.some((c) => c.dataset.extra === k));
+		apply();
+		box.hidden = false;
+		box.addEventListener('ab-awk-pick', (e) => {
+			race = opts.some((x) => x.dataset.id === e.detail) ? e.detail : '';
+			write(KEY, race);
+			apply();
+		});
+		box.addEventListener('click', (e) => {
+			const c = e.target.closest('[data-extra]');
+			if (!c) return;
+			const k = c.dataset.extra;
+			taken = taken.includes(k) ? taken.filter((x) => x !== k) : [...taken, k];
+			write(HAS, taken.join(' '));
+			apply();
+		});
+		window.addEventListener('storage', (e) => {
+			if (e.key === KEY) race = e.newValue || '';
+			else if (e.key === HAS) taken = (e.newValue || '').split(' ');
+			else return;
+			apply();
+		});
+	})();
+</script>
+<style is:inline set:html={rules} />
+
+{
+	awakenings.length === 0 ? (
+		<p class="ab-awk-none">None for now: the awakenings for each group are still being written.</p>
+	) : (
+		<>
+			<div class="ab-awk-tools" data-ab-awk-tools data-pagefind-ignore>
+				<div class="ab-chips" role="group" aria-label="Group">
+					<button type="button" class="ab-chip" data-chip="" aria-pressed="true">
+						All
+					</button>
+					{withAwakenings.map((g) => (
+						<button type="button" class="ab-chip" data-chip={g.key} data-awk-group={g.key} aria-pressed="false">
+							{g.name}
+						</button>
+					))}
+				</div>
+				<span class="ab-count" data-count aria-live="polite" />
+			</div>
+			<div class="ab-inv-table ab-inv-table--awk" data-ab-awk-table>
+				<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+					<span>Awakening</span>
+					<span>Prerequisite</span>
+					<span>What it does</span>
+				</div>
+				{awakenings.map((a) => (
+					<details class="ab-inv" id={a.anchor} data-awk-group={a.group} data-text={plain(`${a.name} ${a.summaryHtml} ${a.html}`)}>
+						<summary class="ab-inv-row">
+							<span class="ab-inv__name">{a.name}</span>
+							<span class="ab-inv__pre">{a.prerequisite}</span>
+							<span class="ab-inv__sum" set:html={a.summaryHtml} />
+						</summary>
+						<div class="ab-inv__body">
+							<p class="ab-feat__pre">
+								<em>Prerequisite: {a.prerequisite}</em>
+							</p>
+							<Fragment set:html={a.html} />
+						</div>
+					</details>
+				))}
+			</div>
+			<p class="ab-awk-none" data-empty hidden>
+				Your groups have no awakenings yet.
+			</p>
+		</>
+	)
+}
+
+<script>
+	// With the class, so the selector can never match <html> (which carries data-ab-awk).
+	const box = document.querySelector<HTMLElement>('.ab-awk-race[data-ab-awk-race]');
+	if (box) {
+		// "Your race": a combobox listing the races matching every typed word.
+		const q = box.querySelector<HTMLInputElement>('[data-q]')!;
+		const list = box.querySelector<HTMLUListElement>('[data-list]')!;
+		const none = box.querySelector<HTMLElement>('[data-none]')!;
+		const opts = [...list.querySelectorAll<HTMLLIElement>('.ab-combo__opt')];
+		let active: HTMLLIElement | null = null;
+
+		const picked = () => opts.find((o) => o.getAttribute('aria-selected') === 'true');
+		const shown = () => opts.filter((o) => !o.hidden);
+
+		function setActive(o: HTMLLIElement | null, scroll = true) {
+			active?.classList.remove('is-active');
+			active = o;
+			if (o) {
+				o.classList.add('is-active');
+				q.setAttribute('aria-activedescendant', o.id);
+				if (scroll) o.scrollIntoView({ block: 'nearest' });
+			} else q.removeAttribute('aria-activedescendant');
+		}
+
+		function filter() {
+			// With the picked race's name still in the box, list everything.
+			const text = q.value.trim() === (picked()?.dataset.name ?? '') ? '' : q.value;
+			const words = text.toLowerCase().replace(/[’‘]/g, "'").split(/\s+/).filter(Boolean);
+			for (const o of opts) o.hidden = !words.every((w) => (o.dataset.text ?? '').includes(w));
+			none.hidden = shown().length > 0;
+			const current = picked();
+			// The first race whose name starts with what was typed ("dwarf": Dwarf, not Deep One Dwarf).
+			const typed = words.join(' ');
+			const first = shown().find((o) => (o.dataset.text ?? '').startsWith(typed)) ?? shown()[0] ?? null;
+			setActive(words.length ? first : current && !current.hidden ? current : null);
+		}
+
+		function open() {
+			if (!list.hidden) return;
+			filter();
+			list.hidden = false;
+			q.setAttribute('aria-expanded', 'true');
+			active?.scrollIntoView({ block: 'nearest' });
+		}
+
+		function close() {
+			list.hidden = true;
+			q.setAttribute('aria-expanded', 'false');
+			setActive(null, false);
+		}
+
+		function pick(id: string) {
+			close();
+			box!.dispatchEvent(new CustomEvent('ab-awk-pick', { detail: id }));
+		}
+
+		q.addEventListener('focus', () => {
+			q.select();
+			open();
+		});
+		q.addEventListener('click', open);
+		q.addEventListener('input', () => {
+			list.hidden ? open() : filter();
+		});
+		q.addEventListener('keydown', (e) => {
+			const all = shown();
+			const at = active ? all.indexOf(active) : -1;
+			if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+				e.preventDefault();
+				if (list.hidden) return open();
+				const next = e.key === 'ArrowDown' ? Math.min(at + 1, all.length - 1) : Math.max(at - 1, 0);
+				setActive(all[next] ?? null);
+			} else if (e.key === 'Enter') {
+				if (list.hidden) return;
+				e.preventDefault();
+				if (active) pick(active.dataset.id!);
+			} else if (e.key === 'Escape') {
+				if (list.hidden) return;
+				e.preventDefault();
+				q.value = picked()?.dataset.name ?? '';
+				close();
+			}
+		});
+		// Leaving the box: an emptied box clears the race; anything else goes back to the picked name.
+		q.addEventListener('blur', () => {
+			close();
+			if (!q.value.trim() && picked()) pick('');
+			else q.value = picked()?.dataset.name ?? '';
+		});
+		// The box keeps focus while the list is clicked or scrolled; a click (not a touch that scrolls) picks.
+		list.addEventListener('mousedown', (e) => e.preventDefault());
+		list.addEventListener('click', (e) => {
+			const o = (e.target as Element).closest<HTMLLIElement>('.ab-combo__opt');
+			if (o) pick(o.dataset.id!);
+		});
+		list.addEventListener('pointermove', (e) => {
+			const o = (e.target as Element).closest<HTMLLIElement>('.ab-combo__opt');
+			if (o && o !== active) setActive(o, false);
+		});
+
+		// In the Groups table, mark the picked race (and, for a subrace, its race) in every group.
+		const marks = [...document.querySelectorAll<HTMLElement>('.ab-awk-groups [data-race]')];
+		function mark() {
+			const o = picked();
+			const keys = o ? [o.dataset.id, o.dataset.base].filter(Boolean) : [];
+			for (const m of marks) m.classList.toggle('is-yours', keys.includes(m.dataset.race));
+		}
+
+		// The chips and the table, if there are awakenings.
+		const tools = document.querySelector<HTMLElement>('[data-ab-awk-tools]');
+		const table = document.querySelector<HTMLElement>('[data-ab-awk-table]');
+		const empty = document.querySelector<HTMLElement>('.ab-awk-none[data-empty]');
+		const rows = [...document.querySelectorAll<HTMLDetailsElement>('details.ab-inv[data-awk-group]')];
+		const chips = [...(tools?.querySelectorAll<HTMLButtonElement>('[data-chip]') ?? [])];
+		const count = tools?.querySelector<HTMLElement>('[data-count]');
+		let chip = '';
+
+		function draw() {
+			mark();
+			if (!tools || !table || !empty || !count) return;
+			// A chip hidden by the race (another group's) falls back to All.
+			const current = chips.find((c) => c.dataset.chip === chip);
+			if (current && getComputedStyle(current).display === 'none') chip = '';
+			for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.chip === chip));
+			for (const r of rows) r.hidden = Boolean(chip) && r.dataset.awkGroup !== chip && !r.hasAttribute('data-pinned');
+			const yours = rows.filter((r) => getComputedStyle(r).display !== 'none').length;
+			table.hidden = yours === 0;
+			empty.hidden = yours > 0;
+			const n = rows.length;
+			count.textContent = yours === n ? `${n} awakening${n === 1 ? '' : 's'}` : `${yours} of ${n} shown`;
+		}
+
+		tools?.addEventListener('click', (e) => {
+			const b = (e.target as Element).closest<HTMLButtonElement>('[data-chip]');
+			if (!b) return;
+			chip = b.dataset.chip ?? '';
+			draw();
+		});
+
+		/** Opens the row a #link points at, and keeps it shown even if the filters hide it. */
+		function openFromHash() {
+			const id = decodeURIComponent(location.hash.slice(1));
+			const target = id ? document.getElementById(id) : null;
+			for (const r of rows) if (r !== target) r.removeAttribute('data-pinned');
+			if (target instanceof HTMLDetailsElement && rows.includes(target)) {
+				target.setAttribute('data-pinned', '');
+				target.open = true;
+				draw();
+				target.scrollIntoView({ block: 'start' });
+			} else draw();
+		}
+
+		document.addEventListener('ab-awk-change', draw);
+		window.addEventListener('hashchange', openFromHash);
+		openFromHash();
+	}
+</script>

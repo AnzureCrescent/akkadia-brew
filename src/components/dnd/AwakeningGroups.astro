@@ -1,0 +1,48 @@
+---
+/**
+ * Awakenings: the Groups table, every group with the races in it, in the order of
+ * src/content/dnd/awakening-groups.yaml.
+ *   <AwakeningGroups />
+ * Each row's id is group-<group> ("Your groups" links to it). A race with a page on the site links
+ * to it. With a race picked in AwakeningFinder, its groups' rows are highlighted (rules written
+ * there) and the race is marked in each of them (.is-yours, set by AwakeningFinder's script).
+ */
+import { getAwakenings } from '../../lib/dnd/awakenings';
+
+const { groups } = await getAwakenings();
+---
+
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-awk-groups">
+		<thead>
+			<tr>
+				<th>Group</th>
+				<th>Races</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				groups.map((g) => (
+					<tr id={g.anchor} data-group={g.key}>
+						<td>{g.name}</td>
+						<td data-l="Races">
+							{g.everyone && <span class="ab-awk-groups__all">Every race</span>}
+							{g.races.map((r, i) => (
+								<>
+									{i > 0 && ', '}
+									{r.href ? (
+										<a href={r.href} data-race={r.key}>
+											{r.name}
+										</a>
+									) : (
+										<span data-race={r.key}>{r.name}</span>
+									)}
+								</>
+							))}
+						</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>

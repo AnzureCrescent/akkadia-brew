@@ -1,0 +1,82 @@
+# The groups races belong to, for Awakenings (/dnd/awakenings/), in the order the page lists them.
+# A race can take the awakenings of every group it's in (src/content/dnd/awakenings.yaml).
+#   name:     the group's name; an awakening's group: must match it
+#   everyone: true for a group every race is in (General); it has no races: list
+#   races:    the races in it. Write a subrace as "Race (Subrace)": it also belongs to every group
+#             its race is in (a wood elf, "Elf (Wood)", is Common Folk and Fey through "Elf").
+#             A race with its own page on the site is written as the page's title (Ratfolk,
+#             Wildhost, Lil, Parasite) and gets a link; so does a subrace written as on its race
+#             page (Wildhost (Dryad)), and Aasimar, which has a subraces page.
+# The "Your race" search lists every race and subrace written here, A to Z.
+
+- name: General
+  everyone: true
+
+- name: Common Folk
+  races: [Aasimar, Changeling, Dwarf, Elf, Halfling, Human, Kalashtar, Shifter, Yuan-Ti, Dwarf (Deep One), Animal Yokai]
+
+- name: Fey
+  races: [Bugbear, Centaur, Changeling, Gnome, Elf, Fairy, Firbolg, Goblin, Hexblood, Harengon, Hobgoblin, Owlin, Satyr, Animal Yokai, Wildhost (Dryad)]
+
+- name: Underdark
+  races: [Duergar, Drow, Gnome (Deep), Ratfolk, Deepling]
+
+- name: Demoniac
+  races: [Aasimar (Fallen), Minotaur, Tiefling, Orc]
+
+- name: Celestial
+  races: [Aasimar, Leonin, Demidritch (Oculare), Crystalkin (Glassheart)]
+
+- name: Outsiders
+  races: [Gith, Plasmoid, Simic Hybrid, Thri-kreen, Vedalken, Verdan, Tiefling (Accursed), Dwarf (Deep One), Demidritch, Parasite, Duergar, Crystalkin]
+
+- name: Elemental Fire
+  races: [Elf (Eladrin), Genasi (Fire), Genasi (Ash), Genasi (Storm), Tiefling, Dwarf (Ember)]
+
+- name: Elemental Water
+  races: [Elf (Eladrin), Elf (Sea), Genasi (Water), Genasi (Ice), Genasi (Slime), Tortle, Triton, Dwarf (Deep One), Deepling]
+
+- name: Elemental Earth
+  races: [Dwarf, Elf (Eladrin), Genasi (Earth), Genasi (Slime), Genasi (Ash), Gnome (Forest), Goliath, Dwarf (Stone)]
+
+- name: Elemental Air
+  races: [Aarakocra, Elf (Eladrin), Genasi (Air), Genasi (Ice), Genasi (Storm), Owlin]
+
+- name: Elemental Plant
+  races: [Elf (Wood), Firbolg, Halfling (Lotusden), Wildhost, Lil]
+
+- name: Elemental Metal
+  races: [Warforged]
+
+- name: Bestial
+  races: [Bugbear, Centaur, Harengon, Leonin, Loxodon, Minotaur, Satyr, Shifter, Simic Hybrid, Tabaxi, Mousefolk, Scourgeborne, Animal Yokai, Ratfolk]
+
+- name: Avian
+  races: [Aarakocra, Kenku, Owlin, Animal Yokai, Scourgeborne]
+
+- name: Undead
+  races: [Dhampir, Reborn, Cursed-Blood, Mummy, Wight]
+
+- name: Cursed
+  races: [Dhampir, Hexblood, Kalashtar, Kenku, Minotaur, Reborn, Shifter, Simic Hybrid, Tiefling, Tiefling (Accursed), Cursed-Blood, Crystalkin (Shardmind), Shadar-kai, Mummy, Wight]
+
+- name: Draconic
+  races: [Dragonborn, Kobold]
+
+- name: Warborn
+  races: [Centaur, Dragonborn, Gith, Goliath, Hobgoblin, Lizardfolk, Loxodon, Minotaur, Orc, Reborn, Thri-kreen, Warforged, Manikin, Ratfolk, Wildhost (Treant), Wight]
+
+- name: Small
+  races: [Gnome, Fairy, Goblin, Halfling, Kobold, Owlin (Small), Satyr, Cursed-Blood, Geppettin, Mousefolk, Animal Yokai, Ratfolk, Lil]
+
+- name: Shadowfell
+  races: [Hexblood, Shadar-kai]
+
+- name: Insectoid
+  races: [Thri-kreen, Scourgeborne (Aranea)]
+
+- name: Reptilian
+  races: [Dragonborn, Kobold, Lizardfolk, Tortle, Yuan-Ti]
+
+- name: Construct
+  races: [Warforged, Geppettin, Manikin, Wildhost, Crystalkin, Mummy]
