@@ -6,6 +6,18 @@
 
 - date: 2026-12-10
   system: dnd
+  title: Weapons and Armor (Crafting)
+  link: /dnd/crafting/weapons-and-armor/
+  note: "Three new Crafting pages. Weapons and Armor covers the three steps to forge an item, the creation tables (time and DC by weapon group and tier, and by armor structure), every material's DC, cost and time modifiers, and blueprints, plus a Forge Planner: pick an item, a material and modifications, and it adds up the cost, DC and time. Weapon Modifications (50) and Armor Modifications (38) list everything a smith can add, from Basic to Legendary, and you can pick your weapon to see only what it can take. Every weapon and armor page now ends with what it takes to make it. The Crafting overview has the rules for helpers, and Materials shows each material's crafting numbers, with Cold Iron added. Firearms now count as exotic weapons."
+
+- date: 2026-12-10
+  system: dnd
+  title: Crafting
+  link: /dnd/crafting/
+  note: "A new Crafting section with three pages. Crafting overview covers material types and Tiers, what materials are worth, gathering in a session or with DT, and the twelve professions with the tool, ability and materials each one uses. Materials covers the named metals (Adamantine, Bronze, Dark Steel, Fire Steel, Ice Steel and Mithral) and woods (Gloomwood) and what each does to weapons and armor. Cooking covers the ingredient categories and how to gather each one. Rule change: Fragile no longer breaks a weapon at once. Each time it triggers, the weapon takes a cumulative −1 to its damage rolls, and it breaks when a damage roll comes to 0 or less. Armor gets its own Fragile, used by bronze armor: it loses 1 AC whenever an attack against you rolls a 20, and breaks when it no longer adds to your AC."
+
+- date: 2026-12-10
+  system: dnd
   title: Pact Boons
   link: /dnd/classes/warlock/pact-boons/
   note: "The Pact Boons page now opens with a button for each of the four pact boons (the Cloak, the Doll, the Shield and the Steed): pick one to see its rules and, under them, a table of every invocation that pact can use (Cloak 7, Doll 18, Shield 7, Steed 19), whose rows open to their full rules. A link to a pact (like the ones in invocation prerequisites) opens the page on that pact. On Eldritch Invocations, the Clear button is gone: click a picked pact again to drop it."

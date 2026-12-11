@@ -20,7 +20,7 @@ export interface SystemInfo {
 
 /** The order here is the order of the tiles on the landing page. */
 export const SYSTEMS: SystemInfo[] = [
-	{ id: 'dnd', name: 'D&D 5e', subtitle: 'House Rules · Character Options · Equipment · Upgrades', theme: 'switchable' },
+	{ id: 'dnd', name: 'D&D 5e', subtitle: 'House Rules · Character Options · Equipment · Upgrades · Crafting', theme: 'switchable' },
 	{ id: 'cyberpunk', name: 'Cyberpunk', subtitle: 'Coming soon', theme: 'dark' },
 	{ id: 'ffrpg', name: 'Final Fantasy RPG', subtitle: '3rd edition · Coming soon', theme: 'dark' },
 ];

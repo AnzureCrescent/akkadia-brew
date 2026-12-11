@@ -1,0 +1,177 @@
+---
+/**
+ * The Weapon Modifications and Armor Modifications pages: the filters, then one table of every
+ * modification, by rank (Basic to Legendary) and then by name. Each row shows the name, the rank
+ * and requirement, what it adds to the job (DC, cost, time) and a one-line summary; clicking it
+ * opens its full rules below. It looks and works like the Eldritch Invocations table and uses the
+ * same ab-inv styles.
+ *   <ModificationFinder kind="weapon" />
+ *   <ModificationFinder kind="armor" />
+ * Data: src/content/dnd/weapon-modifications.yaml and armor-modifications.yaml (src/lib/dnd/forging.ts).
+ *
+ * Filters: a search box, the rank, and for weapons "Fits your weapon": pick one of the site's
+ * weapons, and only the modifications it can take stay (checked by src/lib/dnd/forge-fit.ts against
+ * the weapon as it is; "masterwork" counts as met). Nothing is kept on the device. A link to
+ * #<modification> opens that row, even if the filters hide it.
+ */
+import { getDnd } from '../../lib/dnd/data';
+import { getForging, modCostParts, weaponState } from '../../lib/dnd/forging';
+import { fits, RANKS } from '../../lib/dnd/forge-fit';
+
+interface Props {
+	kind: 'weapon' | 'armor';
+}
+const { kind } = Astro.props;
+const forging = await getForging();
+const mods = (kind === "weapon" ? forging.weaponMods : forging.armorMods).slice().sort(
+	(a, b) => RANKS.indexOf(a.rank) - RANKS.indexOf(b.rank) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }),
+);
+const noun = kind === 'weapon' ? 'weapon' : 'armor';
+
+// Fits your weapon: for each weapon, the rows (by position) of the modifications it can take.
+const dnd = kind === 'weapon' ? await getDnd() : undefined;
+const groups = dnd ? [...dnd.groups].sort((a, b) => a.order - b.order) : [];
+const fitMap: Record<string, number[]> = {};
+for (const w of dnd?.weapons ?? []) {
+	const state = weaponState(w);
+	fitMap[`${w.group.id}/${w.slug}`] = mods.flatMap((m, i) => (fits(state, m.fits, true) ? [i] : []));
+}
+
+const plain = (html: string) =>
+	html
+		.replace(/<[^>]+>/g, ' ')
+		.replace(/&[a-z#0-9]+;/gi, ' ')
+		.replace(/[’‘]/g, "'")
+		.replace(/\s+/g, ' ')
+		.toLowerCase();
+---
+
+<div class="ab-inv-tools" data-ab-mod-tools data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input
+			class="ab-input"
+			type="search"
+			data-q
+			placeholder={kind === 'weapon' ? 'Search, e.g. thrown or exotic' : 'Search, e.g. heavy or fire'}
+			aria-label={`Search ${noun} modifications`}
+		/>
+		<label class="ab-select">
+			<span>Rank</span>
+			<select data-rank aria-label="Rank">
+				<option value="">Any rank</option>
+				{RANKS.map((r) => <option value={r}>{r}</option>)}
+			</select>
+		</label>
+		{
+			kind === 'weapon' && (
+				<label class="ab-select">
+					<span>Fits your weapon</span>
+					<select data-weapon aria-label="Fits your weapon">
+						<option value="">Any weapon</option>
+						{groups.map((g) => (
+							<optgroup label={g.name}>
+								{[...g.weapons]
+									.sort((a, b) => a.title.localeCompare(b.title))
+									.map((w) => (
+										<option value={`${w.group.id}/${w.slug}`}>{w.title}</option>
+									))}
+							</optgroup>
+						))}
+					</select>
+				</label>
+			)
+		}
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<p class="ab-inv-tools__empty" data-empty hidden>No modification fits all of that. Try fewer filters.</p>
+	{kind === 'weapon' && <script type="application/json" data-fits set:html={JSON.stringify(fitMap)} />}
+</div>
+
+<div class="ab-inv-table ab-inv-table--mods" data-ab-mod-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Modification</span>
+		<span>Requires</span>
+		<span>To craft</span>
+		<span>What it does</span>
+	</div>
+	{
+		mods.map((m, i) => (
+			<details
+				class="ab-inv"
+				id={m.anchor}
+				data-i={i}
+				data-rank={m.rank}
+				data-text={plain(`${m.name} ${m.rank} ${m.requiresHtml ?? ''} ${m.costLabel ?? ''} ${m.summaryHtml} ${m.html}`)}
+			>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">{m.name}</span>
+					<span class="ab-inv__pre">
+						<b class="ab-mod__rank">{m.rank}</b>
+						{m.requiresHtml && <span class="ab-mod__req" set:html={` · ${m.requiresHtml}`} />}
+					</span>
+					<span class="ab-mod__cost">
+						{modCostParts(m).map((part, j) => (
+							<>
+								{j > 0 && ' · '}
+								<span>{part}</span>
+							</>
+						))}
+					</span>
+					<span class="ab-inv__sum" set:html={m.summaryHtml} />
+				</summary>
+				<div class="ab-inv__body" set:html={m.html} />
+			</details>
+		))
+	}
+</div>
+
+<script>
+	const tools = document.querySelector<HTMLElement>('[data-ab-mod-tools]');
+	if (tools) {
+		const table = document.querySelector<HTMLElement>('[data-ab-mod-table]')!;
+		const items = [...table.querySelectorAll<HTMLDetailsElement>('details.ab-inv')];
+		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
+		const rank = tools.querySelector<HTMLSelectElement>('[data-rank]')!;
+		const weapon = tools.querySelector<HTMLSelectElement>('[data-weapon]');
+		const fitData = tools.querySelector<HTMLScriptElement>('[data-fits]');
+		const fitMap: Record<string, number[]> = fitData ? JSON.parse(fitData.textContent || '{}') : {};
+		const count = tools.querySelector<HTMLElement>('[data-count]')!;
+		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
+		const total = items.length;
+
+		function draw() {
+			const words = q.value.toLowerCase().replace(/[’‘]/g, "'").split(/\s+/).filter(Boolean);
+			const allowed = weapon?.value ? new Set(fitMap[weapon.value] ?? []) : null;
+			for (const item of items) {
+				const ok =
+					words.every((word) => (item.dataset.text ?? '').includes(word)) &&
+					(!rank.value || item.dataset.rank === rank.value) &&
+					(!allowed || allowed.has(Number(item.dataset.i)));
+				// A row opened from a link stays, whatever the filters say.
+				item.hidden = !ok && !item.hasAttribute('data-pinned');
+			}
+			const shown = items.filter((i) => !i.hidden).length;
+			table.hidden = shown === 0;
+			empty.hidden = shown > 0;
+			count.textContent = shown === total ? `${total} modifications` : `${shown} of ${total} shown`;
+		}
+
+		/** Opens the row a #link points at, and keeps it shown even if the filters hide it. */
+		function openFromHash() {
+			const id = decodeURIComponent(location.hash.slice(1));
+			const target = id ? document.getElementById(id) : null;
+			for (const i of items) if (i !== target) i.removeAttribute('data-pinned');
+			if (!(target instanceof HTMLDetailsElement) || !items.includes(target)) return draw();
+			target.setAttribute('data-pinned', '');
+			target.open = true;
+			draw();
+			target.scrollIntoView({ block: 'start' });
+		}
+
+		q.addEventListener('input', draw);
+		rank.addEventListener('change', draw);
+		weapon?.addEventListener('change', draw);
+		window.addEventListener('hashchange', openFromHash);
+		openFromHash();
+	}
+</script>

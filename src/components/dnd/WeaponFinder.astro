@@ -10,8 +10,9 @@ const usedProps = dnd.properties.filter((p) =>
 	dnd.weapons.some((w) => allTags(w).some((t) => dnd.propertyByKey.get(t.key) === p)),
 );
 const num = (n: number | null) => (n === null ? '' : String(n));
+// Firearms are exotic, and show their era too: "Exotic · Medieval".
 const tierOf = (w: (typeof weapons)[number]) =>
-	w.tier ?? (w.group.id === 'firearms' ? w.table.heading.replace(/ Firearms$/, '') : '—');
+	w.group.id === 'firearms' ? `Exotic · ${w.table.heading.replace(/ Firearms$/, '')}` : (w.tier ?? '—');
 const searchText = (w: (typeof weapons)[number]) =>
 	[w.title, w.name, w.group.name, w.table.heading, w.damage, w.cost, w.properties.map((t) => t.raw).join(' ')]
 		.join(' ')

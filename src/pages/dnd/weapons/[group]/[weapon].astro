@@ -6,6 +6,7 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { render } from 'astro:content';
 import PropertyTags from '../../../../components/dnd/PropertyTags.astro';
+import ItemCrafting from '../../../../components/dnd/ItemCrafting.astro';
 import WeaponCombatOptions from '../../../../components/dnd/WeaponCombatOptions.astro';
 import { firesAmmunition, getDnd, propertyUses, tierLabel } from '../../../../lib/dnd/data';
 import { capitalize } from '../../../../lib/dnd/parse';
@@ -42,6 +43,7 @@ const headings = [
 	...(isSwitch ? [] : [{ depth: 2, slug: 'combat-options', text: 'Combat options' }]),
 	...(ammo ? [{ depth: 2, slug: 'ammunition', text: 'Ammunition' }] : []),
 	...(partOf.length ? [{ depth: 2, slug: 'switch-weapons', text: 'Switch weapons' }] : []),
+	{ depth: 2, slug: 'crafting', text: 'Crafting' },
 ];
 
 const stats: [string, string][] = isSwitch
@@ -178,4 +180,6 @@ const description = isSwitch
 			</>
 		)
 	}
+
+	<ItemCrafting weapon={weapon} />
 </StarlightPage>

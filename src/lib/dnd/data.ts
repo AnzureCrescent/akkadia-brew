@@ -303,7 +303,7 @@ export function firesAmmunition(weapon: Weapon): boolean {
 export function tierLabel(weapon: Pick<Weapon, 'tier' | 'group' | 'table'>): string {
 	if (weapon.group.type === 'Switch') return 'Exotic switch weapon';
 	const kind = weapon.group.type === 'Ranged' ? 'ranged' : 'melee';
-	if (weapon.group.id === 'firearms') return `${weapon.table.heading.replace(/s$/, '')}`;
+	if (weapon.group.id === 'firearms') return `Exotic ${weapon.table.heading.replace(/s$/, '').toLowerCase()}`;
 	if (weapon.group.id === 'unarmed') return 'Unarmed gear';
 	return weapon.tier ? `${weapon.tier} ${kind} weapon` : `${kind[0].toUpperCase()}${kind.slice(1)} weapon`;
 }

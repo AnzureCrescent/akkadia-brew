@@ -7,6 +7,7 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { render } from 'astro:content';
 import ArmorPropertyTags from '../../../../components/dnd/ArmorPropertyTags.astro';
+import ItemCrafting from '../../../../components/dnd/ItemCrafting.astro';
 import { getArmor, MAGIC_KIND, pieceProperties, prose } from '../../../../lib/dnd/armor';
 import { capitalize } from '../../../../lib/dnd/parse';
 import { withBase } from '../../../../lib/url';
@@ -34,6 +35,7 @@ const headings = [
 	...uses.map((u) => ({ depth: 3, slug: u.property.anchor, text: capitalize(u.tag.raw) })),
 	...(magic ? [{ depth: 2, slug: 'magic', text: 'Magic' }] : []),
 	{ depth: 2, slug: 'try-it', text: 'Try it on' },
+	{ depth: 2, slug: 'crafting', text: 'Crafting' },
 ];
 
 const stats: [string, string][] = [
@@ -131,4 +133,6 @@ const description = `${piece.name}: ${structure.name.toLowerCase()} ${slot.label
 		The <a href={builder}>set builder</a> opens with this piece already picked, and shows your AC and everything else
 		the full set does.
 	</p>
+
+	<ItemCrafting piece={piece} />
 </StarlightPage>

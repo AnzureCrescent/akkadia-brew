@@ -1,0 +1,77 @@
+# The named materials, shown on /dnd/crafting/materials/ in one table per type (Metals, Woods…),
+# in the order they're written here.
+#   name     the material's name
+#   type     Metal, Wood, Cloth, Gems, Essences or Catalysts (a type with no materials yet shows
+#            no table; add its <MaterialTable type="…" /> to the Materials page when it gets one)
+#   lore     optional: a few lines about it, shown under its row
+#   weapons  what it does to a weapon made from it (leave it out for a dash)
+#   armor    what it does to armor made from it (leave it out for a dash)
+#   dc, cost, time   its row on the Material Modifiers table (Weapons and Armor page): dc is added to
+#            the crafting DC, cost and time multiply them (2 for ×2, 0.5 for ×0.5)
+# lore, weapons and armor are Markdown: *italics*, **bold** and [links](/dnd/…/) work.
+
+# Metals ----------------------------------------------------------------------
+
+- name: Adamantine
+  type: Metal
+  weapons: It gains the [Wounding](/dnd/weapons/properties/#wounding) property.
+  armor: While you wear it, any critical hit against you becomes a normal hit.
+  dc: 7
+  cost: 2
+  time: 2
+
+- name: Bronze
+  type: Metal
+  weapons: Weapons forged from bronze are inferior, with a −1 penalty to attack and damage rolls. They gain the [Fragile](/dnd/weapons/properties/#fragile) (1) property.
+  armor: Armor forged from bronze is inferior, with a −1 penalty to its AC. It gains the [Fragile](/dnd/armor/properties/#fragile) property.
+  dc: -3
+  cost: 0.5
+  time: 0.5
+
+- name: Cold Iron
+  type: Metal
+  dc: -2
+  cost: 1
+  time: 1
+
+- name: Dark Steel
+  type: Metal
+  weapons: You have advantage on attack rolls while you wield a Dark Steel weapon in darkness.
+  armor: While you wear this armor and are in dim light or darkness, Wisdom (Perception) checks that rely on sight have disadvantage against you.
+  dc: 6
+  cost: 2
+  time: 2
+
+- name: Fire Steel
+  type: Metal
+  weapons: A weapon forged from Fire Steel deals an extra 1d4 fire damage when it hits.
+  armor: Wearing armor forged from Fire Steel gives you resistance to cold damage.
+  dc: 6
+  cost: 2
+  time: 2
+
+- name: Ice Steel
+  type: Metal
+  weapons: A weapon forged from Ice Steel deals an extra 1d4 cold damage when it hits.
+  armor: Wearing armor forged from Ice Steel gives you resistance to fire damage.
+  dc: 6
+  cost: 2
+  time: 2
+
+- name: Mithral
+  type: Metal
+  weapons: A weapon with the [heavy](/dnd/weapons/properties/#finesse-heavy-and-light), [superheavy](/dnd/weapons/properties/#superheavy), or [slow](/dnd/weapons/properties/#slow) property that's forged from Mithral loses that property. If the weapon didn't have the heavy, superheavy, or slow property, it gains the light property. An enchanter's DC to apply enchantments to the item is reduced by 4.
+  armor: If the armor normally imposes disadvantage on Dexterity (Stealth) checks, has the [Cumbersome](/dnd/armor/properties/#cumbersome) property, or has a [Strength requirement](/dnd/armor/properties/#bulky), its Mithral version doesn't.
+  dc: 5
+  cost: 2
+  time: 2
+
+# Woods -----------------------------------------------------------------------
+
+- name: Gloomwood
+  type: Wood
+  lore: Corrupted by malevolent necrotic energy, it has an unsettling, coal-black look. Drained of its once-vibrant essence, this sinister wood gives off a chilling aura, and when it's used in crafting, it carries a spectral essence that can fill the finished item with a sense of dread or darkness.
+  weapons: A weapon made of Gloomwood deals an extra 1d4 necrotic damage.
+  dc: 6
+  cost: 2
+  time: 2

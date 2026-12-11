@@ -273,6 +273,12 @@ export default defineConfig({
 								},
 							],
 						},
+						{
+							label: 'Crafting',
+							// Crafting overview, Materials and Cooking, from src/content/docs/dnd/crafting/,
+							// in the order set by `sidebar: order:` in each page.
+							items: [{ autogenerate: { directory: 'dnd/crafting' } }],
+						},
 					],
 				},
 				{

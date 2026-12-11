@@ -5,6 +5,7 @@ type: Ranged
 order: 10
 tables:
   - heading: Medieval Firearms
+    tier: Exotic
     grants: Misfire (2), Sundering (3)
     weapons:
       - name: Handgonne
@@ -28,6 +29,7 @@ tables:
         range: 150/600
         properties: Heavy, loading (8), mag (2), two-handed
   - heading: Renaissance Firearms
+    tier: Exotic
     grants: Misfire (1), Velocity
     weapons:
       - name: Arquebus
@@ -191,6 +193,7 @@ tables:
         range: 150/600
         properties: Loading (27), mag (3), two-handed
   - heading: Industrial Firearms
+    tier: Exotic
     grants: Velocity
     weapons:
       - name: Cartridge rifle
@@ -235,6 +238,7 @@ tables:
         range: 2000/6000
         properties: Caliber (2), loading (2), two-handed
   - heading: Modern Firearms
+    tier: Exotic
     grants: Velocity
     weapons:
       - name: Anti-material rifle

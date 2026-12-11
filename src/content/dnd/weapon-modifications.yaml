@@ -1,0 +1,519 @@
+# The weapon modifications, shown on /dnd/crafting/weapon-modifications/ in one table, by rank and
+# then by name, and offered by the Forge Planner (/dnd/crafting/weapons-and-armor/).
+#   name       the modification
+#   rank       Basic, Apprentice, Journeyman, Master or Legendary. Journeyman adds 2 hours to the
+#              job, Master 4 and Legendary 8 (the brew's "DT: +N Horas"); Basic and Apprentice add none.
+#   requires   the brew's Componente line (leave it out when it's "–")
+#   cost       its cost in gp, paid in materials (leave it out when it has none)
+#   cost_text  shown instead of "<cost> gp" when the brew names what it's paid in
+#   dc         its difficulty modifier, added to the crafting DC
+#   fits       the same requirement, for the "Fits your weapon" filter and the planner: a list of
+#              options, and a weapon has to meet everything in one of them. Fields: tier (Simple,
+#              Martial, Exotic), type (Melee, Ranged), all / any / none (property names as on the
+#              weapons; "ammunition" = fires ammunition), damage, firearm (true or false),
+#              masterwork (true). Leave it out when anything fits.
+#   gives      what it changes that another modification's requirement looks at (for the planner):
+#              tier, add / remove (properties), masterwork, damage { from, to }, weighted
+#   summary    one line for the table (Claude's words)
+#   text       the rules, in Markdown
+# The rules are Claude's English rewrite of the server's Spanish document; see the Project doc
+# "Akkadia Brew - D&D crafting".
+
+# Basic -------------------------------------------------------------------------
+
+- name: Aerodynamic
+  rank: Basic
+  requires: A weapon without the two-handed or heavy property
+  dc: 2
+  fits: [{ none: [two-handed, heavy] }]
+  gives: { add: [thrown] }
+  summary: Gains thrown (10/30), or 10/30 more feet of range if it's already thrown.
+  text: The weapon gains the [thrown](/dnd/weapons/properties/#thrown) property (10/30) if it didn't have it. If it already had the thrown property, its range increases by 10/30 feet instead.
+
+- name: Double-sided
+  rank: Basic
+  dc: 5
+  gives: { add: [double-sided] }
+  summary: Gains Double-sided; its damage die is one size smaller.
+  text: The weapon's damage die is reduced by one size. It gains the [Double-sided](/dnd/weapons/properties/#double-sided) property.
+
+- name: Weighted (Dwarven)
+  rank: Basic
+  dc: 2
+  gives: { weighted: true }
+  summary: Loses light, or gains heavy if it wasn't light.
+  text: A weapon with the light property forged this way loses the light property. If the weapon didn't have the light property, it gains the [heavy](/dnd/weapons/properties/#finesse-heavy-and-light) property.
+
+- name: Elven
+  rank: Basic
+  requires: A weapon without the heavy property
+  dc: 3
+  fits: [{ none: [heavy] }]
+  gives: { add: [finesse] }
+  summary: Gains finesse.
+  text: The weapon gains the [Finesse](/dnd/weapons/properties/#finesse-heavy-and-light) property.
+
+- name: Fragile
+  rank: Basic
+  dc: -5
+  gives: { add: [fragile] }
+  summary: Gains Fragile, which makes it easier to make.
+  text: The weapon gains the [Fragile](/dnd/weapons/properties/#fragile) property.
+
+- name: Masterwork
+  rank: Basic
+  dc: 3
+  gives: { masterwork: true, remove: [fragile] }
+  summary: +1 to attack rolls; removes Fragile.
+  text: A weapon with the Masterwork property gains a +1 bonus to attack rolls. It loses the [Fragile](/dnd/weapons/properties/#fragile) property if it has it.
+
+- name: Spiked
+  rank: Basic
+  dc: 2
+  gives: { damage: { from: [bludgeoning], to: piercing } }
+  summary: Bludgeoning damage becomes piercing.
+  text: If the weapon deals bludgeoning damage, it now deals piercing damage instead.
+
+- name: Silvered
+  rank: Basic
+  cost: 25
+  cost_text: 1 Tier 1 silver ingot
+  dc: 2
+  summary: Gains Silvered.
+  text: The weapon gains the Silvered property.
+
+# Apprentice --------------------------------------------------------------------
+
+- name: Automatic
+  rank: Apprentice
+  requires: A ranged weapon with the Loading property
+  cost: 25
+  dc: 3
+  fits: [{ type: Ranged, all: [loading] }]
+  gives: { add: [automatic] }
+  summary: Gains Automatic; one size smaller die and 20 feet less range.
+  text: The weapon gains the [Automatic](/dnd/weapons/properties/#automatic) property, and its damage die is reduced by one size. The weapon's normal and long range each decrease by 20 feet.
+
+- name: Concealable
+  rank: Apprentice
+  requires: A weapon with the Light property
+  cost: 15
+  dc: 1
+  fits: [{ all: [light] }]
+  gives: { add: [concealed] }
+  summary: Gains Concealed.
+  text: The weapon gains the [Concealed](/dnd/weapons/properties/#concealed) property.
+
+- name: Elegant
+  rank: Apprentice
+  requires: An exotic melee weapon with the Light property, or an exotic ranged weapon with the Light and Thrown properties
+  cost: 50
+  dc: 3
+  fits:
+    - { tier: [Exotic], type: Melee, all: [light] }
+    - { tier: [Exotic], type: Ranged, all: [light, thrown] }
+  gives: { add: [elegant] }
+  summary: Gains Elegant; its damage die is one size larger.
+  text: The weapon gains the [Elegant](/dnd/weapons/properties/#elegant) property, and its damage die increases by one size.
+
+- name: Exotic
+  rank: Apprentice
+  requires: A masterwork martial weapon
+  cost: 50
+  dc: 3
+  fits: [{ tier: [Martial], masterwork: true }]
+  gives: { tier: Exotic }
+  summary: Becomes an exotic weapon; its damage die is one size larger.
+  text: The weapon gains the Exotic property, and its damage die increases by one size.
+
+- name: Extended Magazine
+  rank: Apprentice
+  requires: A weapon with the Loading property
+  cost: 30
+  dc: 2
+  fits: [{ all: [loading] }]
+  gives: { add: [mag] }
+  summary: Doubles its Mag, or gains Mag (3, 6 or 10 by tier).
+  text: "Double the number in parentheses of the weapon's [Mag](/dnd/weapons/properties/#mag) property. If the weapon doesn't have Mag, it gains the Mag property depending on its type: Mag (3) for simple weapons, Mag (6) for martial weapons, and Mag (10) for exotic weapons."
+
+- name: Fist
+  rank: Apprentice
+  requires: A weapon with the Light property
+  cost: 15
+  dc: 1
+  fits: [{ all: [light] }]
+  gives: { add: [free-handed, beatdown] }
+  summary: Gains Free-handed and Beatdown (1d4).
+  text: The weapon gains the [Free-handed](/dnd/weapons/properties/#free-handed) and [Beatdown](/dnd/weapons/properties/#beatdown) (1d4) properties.
+
+- name: Foregrip
+  rank: Apprentice
+  requires: A ranged weapon with the Ammunition property
+  cost: 30
+  dc: 2
+  fits: [{ type: Ranged, all: [ammunition] }]
+  gives: { add: [foregrip] }
+  summary: "Gains Foregrip: 50 feet more range when you fire it two-handed."
+  text: |-
+    The weapon gains the Foregrip property.
+
+    ***Foregrip.*** This weapon can be used with one or two hands. When you use it with two hands, its normal and long range increase by 50 feet.
+
+- name: Light
+  rank: Apprentice
+  requires: A weapon without the Two-Handed or Versatile property
+  cost: -10
+  cost_text: −10 gp
+  dc: -1
+  fits: [{ none: [two-handed, versatile] }]
+  gives: { add: [light] }
+  summary: Gains light; its damage die is one size smaller.
+  text: The weapon gains the [Light](/dnd/weapons/properties/#finesse-heavy-and-light) property, and its damage die is reduced by one size.
+
+- name: Martial
+  rank: Apprentice
+  requires: A simple weapon
+  cost: 25
+  dc: 2
+  fits: [{ tier: [Simple] }]
+  gives: { tier: Martial }
+  summary: Becomes a martial weapon; its damage die is one size larger.
+  text: The weapon becomes a martial weapon, and its damage die increases by one size.
+
+- name: Parrying
+  rank: Apprentice
+  requires: An exotic weapon with the Finesse or Light property
+  cost: 25
+  dc: 3
+  fits: [{ tier: [Exotic], any: [finesse, light] }]
+  gives: { add: [parry] }
+  summary: Gains Parry; its damage die is one size smaller.
+  text: The weapon gains the [Parry](/dnd/weapons/properties/#parry) property, and its damage die is reduced by one size.
+
+- name: Reach
+  rank: Apprentice
+  requires: A weapon with the Finesse or Two-Handed property
+  cost: 30
+  dc: 2
+  fits: [{ any: [finesse, two-handed] }]
+  gives: { add: [reach] }
+  summary: Gains reach; its damage die is one size smaller.
+  text: The weapon gains the [Reach](/dnd/weapons/properties/#reach) property, and its damage die is reduced by one size.
+
+- name: Returning
+  rank: Apprentice
+  requires: A weapon with the Light and Thrown properties
+  cost: 10
+  dc: 1
+  fits: [{ all: [light, thrown] }]
+  gives: { add: [returning] }
+  summary: Gains Returning.
+  text: The weapon gains the [Returning](/dnd/weapons/properties/#returning) property.
+
+- name: Superheavy
+  rank: Apprentice
+  requires: An exotic weapon with the Heavy property
+  cost: 50
+  dc: 3
+  fits: [{ tier: [Exotic], all: [heavy] }]
+  gives: { add: [superheavy] }
+  summary: Gains Superheavy; its damage die is one size larger.
+  text: The weapon gains the [Superheavy](/dnd/weapons/properties/#superheavy) property, and its damage die increases by one size.
+
+- name: Switch
+  rank: Apprentice
+  requires: Two exotic weapons
+  cost: 10
+  dc: 2
+  fits: [{ tier: [Exotic] }]
+  gives: { add: [switch] }
+  summary: Gains Switch, so two such weapons can be joined into one switch weapon.
+  text: The weapon gains the [Switch](/dnd/weapons/properties/#switch) property, and its damage die is reduced by one size. You can join two weapons with the Switch property into a single unit, where each weapon is one of the unit's two forms. For one of the forms, you can use two identical weapons with the Light property.
+
+- name: Thrown
+  rank: Apprentice
+  requires: A weapon without the Two-Handed property
+  cost: 15
+  dc: 1
+  fits: [{ none: [two-handed] }]
+  gives: { add: [thrown] }
+  summary: Gains thrown (20/60).
+  text: The weapon gains the [Thrown](/dnd/weapons/properties/#thrown) property, with a normal range of 20 feet and a long range of 60 feet.
+
+- name: Trip
+  rank: Apprentice
+  requires: A weapon without the Two-Handed property
+  cost: 30
+  dc: 2
+  fits: [{ none: [two-handed] }]
+  gives: { add: [tripping] }
+  summary: Gains Tripping.
+  text: The weapon gains the [Tripping](/dnd/weapons/properties/#tripping) property.
+
+- name: Two-Handed
+  rank: Apprentice
+  requires: A weapon without the Finesse, Light, Thrown, or Versatile property
+  cost: 50
+  dc: 3
+  fits: [{ none: [finesse, light, thrown, versatile] }]
+  gives: { add: [two-handed] }
+  summary: Gains two-handed; one size larger die, and 50 feet more range if it has one.
+  text: The weapon gains the [Two-Handed](/dnd/weapons/properties/#two-handed-and-versatile) property, and its damage die increases by one size. In addition, if the weapon has a range, its normal and long range increase by 50 feet.
+
+- name: Versatile
+  rank: Apprentice
+  requires: A melee weapon without the Light or Two-Handed property
+  cost: 30
+  dc: 2
+  fits: [{ type: Melee, none: [light, two-handed] }]
+  gives: { add: [versatile] }
+  summary: Gains versatile; one size larger die, and 50 feet more range if it has one.
+  text: The weapon gains the [Versatile](/dnd/weapons/properties/#two-handed-and-versatile) property, and its damage die increases by one size. In addition, if the weapon has a range, its normal and long range increase by 50 feet.
+
+# Journeyman (+2 hours) ---------------------------------------------------------
+
+- name: Counterweighted
+  rank: Journeyman
+  requires: An exotic weapon with the Two-Handed property
+  cost: 100
+  dc: 4
+  fits: [{ tier: [Exotic], all: [two-handed] }]
+  summary: Wield it in one hand while your other hand holds no weapon.
+  text: You can wield this weapon in one hand as long as you aren't holding a weapon in your other hand.
+
+- name: Double
+  rank: Journeyman
+  requires: An exotic weapon without the Two-Handed property
+  cost: 90
+  dc: 4
+  fits: [{ tier: [Exotic], none: [two-handed] }]
+  gives: { add: [double-sided] }
+  summary: Gains Double-sided; its damage die is one size smaller.
+  text: This weapon gains the [Double-sided](/dnd/weapons/properties/#double-sided) property, and its damage die is reduced by one size.
+
+- name: Explosive
+  rank: Journeyman
+  requires: An exotic melee weapon
+  cost: 120
+  cost_text: 120 gp (Fire Steel)
+  dc: 5
+  fits: [{ tier: [Exotic], type: Melee }]
+  gives: { damage: { from: [bludgeoning, piercing, slashing], to: fire }, add: [explosive] }
+  summary: "Gains Explosive: its hits blow up on creatures next to the target, and its damage becomes fire."
+  text: |-
+    This weapon gains the Explosive property, and its damage die is reduced by one size. If the weapon dealt bludgeoning, piercing, or slashing damage, its damage becomes fire damage.
+
+    ***Explosive.*** When this weapon hits a target, it explodes in a 15-foot diameter. Each creature in that area other than the target must make a Dexterity saving throw (DC 8 + your proficiency bonus + the ability modifier you made the attack with). On a failed save, it takes half the damage rolled, and on a successful one, it takes no damage.
+
+- name: Massive
+  rank: Journeyman
+  requires: A weapon with the Superheavy property
+  cost: 140
+  dc: 5
+  fits: [{ all: [superheavy] }]
+  gives: { add: [massive] }
+  summary: Gains Massive; its damage die is two sizes larger.
+  text: This weapon gains the [Massive](/dnd/weapons/properties/#massive) property, and its damage die increases by two sizes.
+
+- name: Mounted
+  rank: Journeyman
+  requires: A martial melee weapon, or an exotic ranged weapon with the Heavy property
+  cost: 140
+  dc: 5
+  fits:
+    - { tier: [Martial], type: Melee }
+    - { tier: [Exotic], type: Ranged, all: [heavy] }
+  gives: { add: [limit] }
+  summary: Gains Limit (Mount) or Limit (Tripod); its damage die is two sizes larger.
+  text: This weapon gains the [Limit](/dnd/weapons/properties/#limit) (Mount) or Limit (Tripod) property, and its damage die increases by two sizes.
+
+- name: Precision
+  rank: Journeyman
+  requires: A weapon with the Elegant property
+  cost: 100
+  dc: 4
+  fits: [{ all: [elegant] }]
+  gives: { add: [precision] }
+  summary: "Gains Precision: once per turn, an extra 1d6 damage when you hit with advantage."
+  text: |-
+    This weapon gains the Precision property.
+
+    ***Precision.*** Once per turn, you can deal an extra 1d6 damage to a creature you hit with this weapon, as long as you had advantage on the attack roll.
+
+- name: Sniper
+  rank: Journeyman
+  requires: An exotic weapon with the Ammunition property
+  cost: 120
+  dc: 4
+  fits: [{ tier: [Exotic], all: [ammunition] }]
+  summary: Its long range becomes 8 times its normal range.
+  text: This weapon's long range becomes 8 times its normal range.
+
+- name: Tension
+  rank: Journeyman
+  requires: An exotic ranged weapon that isn't a firearm
+  cost: 90
+  dc: 3
+  fits: [{ tier: [Exotic], type: Ranged, firearm: false }]
+  summary: Use Strength or Dexterity for its attack and damage rolls.
+  text: When you make a ranged attack with this weapon, you can use your Strength or Dexterity modifier for both its attack and damage rolls.
+
+- name: Twinshot
+  rank: Journeyman
+  requires: An exotic ranged weapon
+  cost: 100
+  dc: 4
+  fits: [{ tier: [Exotic], type: Ranged }]
+  gives: { add: [twinshot] }
+  summary: "Gains Twinshot: once per turn, a second attack against a creature next to your target."
+  text: |-
+    This weapon gains the Twinshot property.
+
+    ***Twinshot.*** Once on each of your turns when you make an attack with this weapon, you can make another attack with it against a different creature that is within 5 feet of the original target and within this weapon's range.
+
+# Master (+4 hours) -------------------------------------------------------------
+
+- name: Earthshatter
+  rank: Master
+  requires: An exotic weapon with the Massive property
+  cost: 400
+  dc: 8
+  fits: [{ tier: [Exotic], all: [massive] }]
+  summary: Two sizes larger die, and a hit can knock the target prone or push it 10 feet.
+  text: |-
+    The damage die increases by two sizes.
+
+    When this weapon hits, the target must make a Strength saving throw (DC 8 + your proficiency bonus + the ability modifier you made the attack with). On a failed save, the target falls prone or is pushed 10 feet away from you (your choice).
+
+- name: Elemental
+  rank: Master
+  requires: An exotic weapon
+  cost: 350
+  cost_text: 350 gp (proper ingot)
+  dc: 6
+  fits: [{ tier: [Exotic] }]
+  summary: An extra 1d6 acid, cold, fire, lightning, or thunder damage.
+  text: When you apply this property, choose acid, cold, fire, lightning, or thunder. This weapon deals an extra 1d6 damage of the chosen type.
+
+- name: Keen
+  rank: Master
+  requires: An exotic weapon with the Finesse or Exotic property
+  cost: 400
+  dc: 7
+  fits: [{ tier: [Exotic] }]
+  gives: { add: [keen] }
+  summary: Its critical hit range increases by 1.
+  text: The weapon's critical hit range increases by 1.
+
+- name: Serrated
+  rank: Master
+  requires: An exotic weapon that deals slashing damage
+  cost: 350
+  dc: 6
+  fits: [{ tier: [Exotic], damage: slashing }]
+  summary: An extra 1d8 slashing damage to a creature it damages twice or more in one turn.
+  text: When a creature takes damage from a Serrated weapon two or more times in one turn, it also takes an extra 1d8 slashing damage.
+
+- name: Slaying
+  rank: Master
+  requires: An exotic weapon
+  cost: 400
+  dc: 8
+  fits: [{ tier: [Exotic] }]
+  summary: An extra 1d12 damage to one creature type other than Humanoid.
+  text: When you apply this property, choose a creature type other than Humanoid. This weapon deals an extra 1d12 damage to creatures of the chosen type.
+
+- name: Vampiric
+  rank: Master
+  requires: An exotic weapon
+  cost: 350
+  dc: 7
+  fits: [{ tier: [Exotic] }]
+  summary: An extra 1d4 necrotic damage, and you regain that many hit points.
+  text: This weapon deals an extra 1d4 necrotic damage when it hits. When you hit a hostile creature with this weapon, you regain hit points equal to the extra necrotic damage this property dealt.
+
+# Legendary (+8 hours) ----------------------------------------------------------
+
+- name: Burst Fire
+  rank: Legendary
+  requires: An exotic firearm
+  cost: 1800
+  dc: 12
+  fits: [{ firearm: true }]
+  summary: When you attack with it, one more attack with it as a bonus action.
+  text: When you take the Attack action to attack with this weapon, you can use your bonus action to make one additional attack with it.
+
+- name: Crushing
+  rank: Legendary
+  requires: An exotic weapon that deals bludgeoning damage
+  cost: 1700
+  dc: 12
+  fits: [{ tier: [Exotic], damage: bludgeoning }]
+  summary: Each hit lowers the AC of the target's armor by 1, until it breaks at 10.
+  text: When you hit a creature that has natural armor or is wearing armor, the AC its armor gives takes a cumulative −1 penalty. If the armor is reduced to an AC of 10 this way, it's destroyed. A creature can repair its armor, or heal the damage to its natural armor, over the course of a long rest.
+
+- name: Deadly
+  rank: Legendary
+  requires: An exotic firearm
+  cost: 1500
+  dc: 10
+  fits: [{ firearm: true }]
+  summary: Add your ability modifier to its damage rolls too when you take the Attack action.
+  text: When you take the Attack action with this weapon, you can add your ability modifier to the attack and damage rolls of the attacks made as part of that action, instead of only to the attack rolls.
+
+- name: Devastating
+  rank: Legendary
+  requires: An exotic weapon without the Keen property
+  cost: 1800
+  dc: 13
+  fits: [{ tier: [Exotic], none: [keen] }]
+  summary: Its critical hit range increases by 2.
+  text: This weapon's critical hit range increases by 2.
+
+- name: Penetrating
+  rank: Legendary
+  requires: An exotic weapon with the Ammunition or Thrown property that deals piercing damage
+  cost: 1800
+  dc: 12
+  fits: [{ tier: [Exotic], any: [ammunition, thrown], damage: piercing }]
+  summary: Shoot through a line of creatures, each making a Dexterity save instead.
+  text: This weapon passes through its targets. When you make a ranged attack with this weapon and don't have disadvantage, you can target every creature in a straight line within the weapon's normal range. You don't make an attack roll for this attack. Instead, each creature in the line must succeed on a Dexterity saving throw or take damage as if it had been hit by the weapon.
+
+- name: Seeking
+  rank: Legendary
+  requires: An exotic ranged weapon
+  cost: 1500
+  dc: 10
+  fits: [{ tier: [Exotic], type: Ranged }]
+  summary: A miss without disadvantage still hits for 5 damage.
+  text: When you make an attack roll with this weapon without disadvantage and miss, you hit the target instead and deal 5 damage of the weapon's type to it. This damage can't be increased in any way, and no other effect can apply to the hit.
+
+- name: Threatening
+  rank: Legendary
+  requires: An exotic melee weapon
+  cost: 1500
+  dc: 10
+  fits: [{ tier: [Exotic], type: Melee }]
+  summary: Make opportunity attacks with it without using your reaction.
+  text: When a creature provokes an opportunity attack from you while you're holding this weapon, you can use the weapon to make an opportunity attack against that creature without using your reaction.
+
+- name: Vorpal
+  rank: Legendary
+  requires: An exotic weapon that deals slashing damage
+  cost: 2000
+  dc: 15
+  fits: [{ tier: [Exotic], damage: slashing }]
+  summary: Critical hits deal 4d8 more slashing damage, and on a second 20 you cut off a head.
+  text: |-
+    When you make an attack against a creature with this weapon and score a critical hit, the target takes an extra 4d8 slashing damage. Then roll another d20. If you roll a 20, you cut off one of the creature's heads. The creature dies if it can't survive without the lost head.
+
+    A creature is immune to this effect if it's immune to slashing damage, doesn't have or need a head, has legendary actions, or the DM decides that the creature is too big for its head to be cut off with this weapon. Such a creature instead takes an extra 6d8 slashing damage from the hit.
+
+- name: Whirlwind
+  rank: Legendary
+  requires: An exotic melee weapon with the Elegant property
+  cost: 1800
+  dc: 12
+  fits: [{ tier: [Exotic], type: Melee, all: [elegant] }]
+  summary: Fighting with two such weapons, a bonus-action attack against every creature within 5 feet.
+  text: When you engage in two-weapon fighting using two weapons with this property, you can make an extra attack as a bonus action against any number of creatures within 5 feet of you, with a separate attack roll for each target. You can't move between these extra attacks.

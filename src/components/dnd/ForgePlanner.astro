@@ -1,0 +1,339 @@
+---
+/**
+ * The Forge Planner on the Weapons and Armor page: pick a weapon or an armor component from the
+ * site, a material and modifications, and it adds up the cost, the DC and the time through the
+ * page's three steps, then the blueprint and the helpers (Crafting overview).
+ *   <ForgePlanner />
+ * The address can pick the item: ?item=w:<group>/<weapon> or ?item=a:<slot>/<piece> (the crafting
+ * line on each weapon and armor page links this way).
+ *
+ * Modifications are offered only when they fit the item, counting the other modifications picked
+ * (Masterwork makes an item masterwork, Exotic makes it exotic, Elegant gives it elegant…); the
+ * checks are src/lib/dnd/forge-fit.ts. A picked one that stops fitting is unticked.
+ * Weapons whose group has no Weapon Creation row yet can be picked, but get no numbers.
+ */
+import { getArmor } from '../../lib/dnd/armor';
+import { getDnd } from '../../lib/dnd/data';
+import { armorRow, armorState, getForging, halfPrice, weaponRow, weaponState } from '../../lib/dnd/forging';
+import { RANKS, signed } from '../../lib/dnd/forge-fit';
+import { getMaterials } from '../../lib/dnd/materials';
+
+const [dnd, armor, forging, materials] = await Promise.all([getDnd(), getArmor(), getForging(), getMaterials()]);
+
+const weaponItems = [...dnd.groups]
+	.sort((a, b) => a.order - b.order)
+	.map((g) => ({
+		label: g.name,
+		items: [...g.weapons]
+			.sort((a, b) => a.title.localeCompare(b.title))
+			.map((w) => {
+				const row = weaponRow(w, forging.weaponRows);
+				return {
+					id: `w:${g.id}/${w.slug}`,
+					name: w.title,
+					price: w.cost,
+					half: halfPrice(w.cost),
+					row: row ? { name: row.name, hours: row.hours, dc: row.dc } : null,
+					missing: row ? undefined : g.name,
+					state: weaponState(w),
+				};
+			}),
+	}));
+const armorItems = [...armor.slots]
+	.sort((a, b) => a.order - b.order)
+	.map((s) => ({
+		label: `Armor: ${s.name}`,
+		items: armor.pieces
+			.filter((p) => p.slot === s)
+			.sort((a, b) => a.name.localeCompare(b.name))
+			.map((p) => {
+				const row = armorRow(p, forging.armorRows);
+				return {
+					id: `a:${s.id}/${p.slug}`,
+					name: p.name,
+					price: p.cost,
+					half: halfPrice(p.cost),
+					row: row ? { name: row.name, hours: row.hours, dc: row.dc } : null,
+					missing: row ? undefined : s.name,
+					state: armorState(p),
+				};
+			}),
+	}));
+const toMod = (m: (typeof forging.weaponMods)[number]) => ({
+	name: m.name,
+	rank: m.rank,
+	dc: m.dc,
+	cost: m.cost,
+	costLabel: m.costLabel,
+	hours: m.hours,
+	fits: m.fits,
+	gives: m.gives,
+});
+const byRank = <T extends { rank: string; name: string }>(list: T[]) =>
+	list.slice().sort((a, b) => RANKS.indexOf(a.rank as never) - RANKS.indexOf(b.rank as never) || a.name.localeCompare(b.name));
+const weaponMods = byRank(forging.weaponMods);
+const armorMods = byRank(forging.armorMods);
+const mats = materials.filter((m) => m.dc !== undefined);
+
+const data = {
+	items: Object.fromEntries([...weaponItems, ...armorItems].flatMap((g) => g.items.map((i) => [i.id, i]))),
+	mods: { weapon: weaponMods.map(toMod), armor: armorMods.map(toMod) },
+	materials: mats.map((m) => ({ name: m.name, dc: m.dc!, cost: m.cost!, time: m.time! })),
+};
+const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.costLabel].filter(Boolean).join(' · ');
+---
+
+<div class="ab-forge" data-ab-forge data-pagefind-ignore>
+	<div class="ab-finder__tools ab-forge__pick">
+		<label class="ab-select ab-forge__item">
+			<span>Item</span>
+			<select data-item aria-label="Item to make">
+				<option value="">Choose a weapon or armor</option>
+				{
+					[...weaponItems, ...armorItems].map((g) => (
+						<optgroup label={g.label}>
+							{g.items.map((i) => (
+								<option value={i.id}>{i.name}</option>
+							))}
+						</optgroup>
+					))
+				}
+			</select>
+		</label>
+		<label class="ab-select">
+			<span>Material</span>
+			<select data-material aria-label="Material">
+				<option value="">No named material</option>
+				{mats.map((m, i) => <option value={i}>{m.name}</option>)}
+			</select>
+		</label>
+		<label class="ab-select">
+			<span>Helpers</span>
+			<select data-helpers aria-label="Helpers">
+				<option value="0">None</option>
+				<option value="1">One</option>
+				<option value="2">Two</option>
+			</select>
+		</label>
+		<label class="ab-forge__check"><input type="checkbox" data-blueprint /> From a blueprint</label>
+	</div>
+
+	<fieldset class="ab-forge__mods" data-mods hidden>
+		<legend>Modifications <span data-mods-note></span></legend>
+		{
+			(['weapon', 'armor'] as const).map((kind) =>
+				RANKS.map((rank) => {
+					const list = (kind === 'weapon' ? weaponMods : armorMods).filter((m) => m.rank === rank);
+					return (
+						<div class="ab-forge__rank" data-kind={kind} data-rank={rank} hidden>
+							<b>{rank}</b>
+							<div class="ab-forge__list">
+							{list.map((m) => (
+								<label class="ab-forge__mod" data-kind={kind} data-i={(kind === 'weapon' ? weaponMods : armorMods).indexOf(m)}>
+									<input type="checkbox" />
+									<a href={m.href} target="_blank" rel="noopener">
+										{m.name}
+									</a>
+									<small>{modLabel(m)}</small>
+								</label>
+							))}
+							</div>
+						</div>
+					);
+				}),
+			)
+		}
+	</fieldset>
+
+	<div class="ab-forge__result" data-result aria-live="polite">
+		<p class="ab-forge__hint" data-hint>Choose an item to see what it takes to make.</p>
+		<div data-out hidden>
+			<div class="ab-stats">
+				<div class="ab-stat"><b>Cost</b><span data-total-cost></span></div>
+				<div class="ab-stat"><b>DC</b><span data-total-dc></span></div>
+				<div class="ab-stat"><b>Time</b><span data-total-time></span></div>
+			</div>
+			<div class="ab-scroll">
+				<table class="ab-table ab-stack ab-forge__steps">
+					<thead>
+						<tr><th>Step</th><th class="ab-n">Cost</th><th class="ab-n">DC</th><th class="ab-n">Time</th></tr>
+					</thead>
+					<tbody data-steps></tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+	<script type="application/json" data-forge-data set:html={JSON.stringify(data)} />
+</div>
+
+<script>
+	import { apply, fits, gp, signed, times, type ForgeState, type ModCondition, type ModGives } from '../../lib/dnd/forge-fit';
+
+	interface Item {
+		id: string;
+		name: string;
+		price: string;
+		half: number | null;
+		row: { name: string; hours: number; dc: number } | null;
+		missing?: string;
+		state: ForgeState;
+	}
+	interface ModData {
+		name: string;
+		rank: string;
+		dc: number;
+		cost: number;
+		costLabel?: string;
+		hours: number;
+		fits?: ModCondition[];
+		gives?: ModGives;
+	}
+	interface Data {
+		items: Record<string, Item>;
+		mods: { weapon: ModData[]; armor: ModData[] };
+		materials: { name: string; dc: number; cost: number; time: number }[];
+	}
+
+	const box = document.querySelector<HTMLElement>('[data-ab-forge]');
+	if (box) {
+		const data: Data = JSON.parse(box.querySelector('[data-forge-data]')!.textContent || '{}');
+		const $ = <T extends Element>(s: string) => box.querySelector<T>(s)!;
+		const itemSel = $<HTMLSelectElement>('[data-item]');
+		const matSel = $<HTMLSelectElement>('[data-material]');
+		const helpSel = $<HTMLSelectElement>('[data-helpers]');
+		const blueprint = $<HTMLInputElement>('[data-blueprint]');
+		const modsBox = $<HTMLFieldSetElement>('[data-mods]');
+		const modsNote = $<HTMLElement>('[data-mods-note]');
+		const hint = $<HTMLElement>('[data-hint]');
+		const out = $<HTMLElement>('[data-out]');
+		const steps = $<HTMLElement>('[data-steps]');
+		const labels = [...box.querySelectorAll<HTMLLabelElement>('.ab-forge__mod')];
+		const ranks = [...box.querySelectorAll<HTMLElement>('.ab-forge__rank')];
+
+		const hours = (h: number) => `${Math.round(h * 10) / 10} hours`;
+		const dt = (h: number) => Math.ceil(h / 8);
+
+		/** Unticks picked modifications that don't fit with the others, then shows only the ones that fit. */
+		function refreshMods(item: Item) {
+			const kind = item.state.kind;
+			const list = data.mods[kind];
+			const mine = labels.filter((l) => l.dataset.kind === kind);
+			const tick = (l: HTMLLabelElement) => l.querySelector('input')!;
+			const stateWith = (picked: HTMLLabelElement[]) =>
+				picked.reduce((s, l) => apply(s, list[Number(l.dataset.i)].gives), item.state);
+			for (let changed = true; changed; ) {
+				changed = false;
+				const picked = mine.filter((l) => tick(l).checked);
+				for (const l of picked) {
+					const others = picked.filter((o) => o !== l);
+					if (!fits(stateWith(others), list[Number(l.dataset.i)].fits)) {
+						tick(l).checked = false;
+						changed = true;
+					}
+				}
+			}
+			const picked = mine.filter((l) => tick(l).checked);
+			const now = stateWith(picked);
+			let hiddenCount = 0;
+			for (const l of labels) {
+				const ok = l.dataset.kind === kind && (tick(l).checked || fits(now, list[Number(l.dataset.i)].fits));
+				if (l.dataset.kind !== kind) tick(l).checked = false;
+				l.hidden = !ok;
+				if (!ok && l.dataset.kind === kind) hiddenCount++;
+			}
+			for (const r of ranks) r.hidden = r.dataset.kind !== kind || ![...r.querySelectorAll('label')].some((l) => !l.hidden);
+			modsNote.textContent = hiddenCount ? `(${hiddenCount} more need a different item or another modification first)` : '';
+			return picked.map((l) => list[Number(l.dataset.i)]);
+		}
+
+		/** One row of the steps table; a single cell is a note across the whole row. */
+		function row(cells: string[], cls?: string) {
+			const tr = document.createElement('tr');
+			if (cls) tr.className = cls;
+			const heads = ['Step', 'Cost', 'DC', 'Time'];
+			cells.forEach((c, i) => {
+				const td = document.createElement('td');
+				td.textContent = c;
+				if (cells.length === 1) td.colSpan = 4;
+				else if (i > 0) {
+					td.className = 'ab-n';
+					td.dataset.l = heads[i];
+				}
+				tr.append(td);
+			});
+			steps.append(tr);
+		}
+
+		function draw() {
+			const item = data.items[itemSel.value];
+			modsBox.hidden = !item;
+			if (!item) {
+				hint.hidden = false;
+				hint.textContent = 'Choose an item to see what it takes to make.';
+				out.hidden = true;
+				return;
+			}
+			const picked = refreshMods(item);
+			if (!item.row || item.half === null) {
+				hint.hidden = false;
+				hint.textContent = item.row
+					? `${item.name} has no price to work from.`
+					: `${item.missing} aren't in the Weapon Creation table yet, so there's no time or DC to work from.`;
+				out.hidden = true;
+				return;
+			}
+			hint.hidden = true;
+			out.hidden = false;
+			steps.replaceChildren();
+
+			let cost = item.half;
+			let dc = item.row.dc;
+			let time = item.row.hours;
+			row([`1. ${item.name}`, `${gp(item.half)} gp`, String(item.row.dc), hours(item.row.hours)]);
+			row([`Half its price of ${item.price}; time and DC for ${item.row.name.toLowerCase()}.`], 'ab-forge__note');
+			picked.forEach((m, i) => {
+				cost += m.cost;
+				dc += m.dc;
+				time += m.hours;
+				row([
+					`${i === 0 ? '2. ' : ''}${m.name} (${m.rank})`,
+					m.costLabel ?? '—',
+					signed(m.dc),
+					m.hours ? `+${m.hours} hours` : '—',
+				]);
+			});
+			const mat = matSel.value === '' ? undefined : data.materials[Number(matSel.value)];
+			if (mat) {
+				cost *= mat.cost;
+				time *= mat.time;
+				dc += mat.dc;
+				row([`3. ${mat.name}`, times(mat.cost), signed(mat.dc), times(mat.time)]);
+			}
+			let studyDt = 0;
+			if (blueprint.checked) {
+				dc -= 1;
+				studyDt = 1;
+				row(['From a blueprint', '—', '−1', '+1 DT to study it']);
+			}
+			const helpers = Number(helpSel.value);
+			if (helpers) {
+				time /= helpers + 1;
+				row([helpers === 1 ? 'One helper' : 'Two helpers', '—', '—', helpers === 1 ? '½ the time' : '⅓ of the time']);
+			}
+			cost = Math.max(0, cost);
+			const days = dt(time) + studyDt;
+			const timeText = studyDt
+				? `${hours(time)} (${dt(time)} DT) + 1 DT to study: ${days} DT`
+				: `${hours(time)}: ${days} DT`;
+			row(['Total', `${gp(cost)} gp`, String(dc), timeText], 'ab-forge__total');
+			$('[data-total-cost]').textContent = `${gp(cost)} gp`;
+			$('[data-total-dc]').textContent = String(dc);
+			$('[data-total-time]').textContent = `${days} DT`;
+		}
+
+		box.addEventListener('change', draw);
+		const wanted = new URLSearchParams(location.search).get('item');
+		if (wanted && data.items[wanted]) itemSel.value = wanted;
+		draw();
+	}
+</script>

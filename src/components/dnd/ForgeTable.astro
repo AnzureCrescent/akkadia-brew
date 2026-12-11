@@ -1,0 +1,126 @@
+---
+/**
+ * The tables on the Weapons and Armor page (src/content/docs/dnd/crafting/weapons-and-armor.mdx):
+ *   <ForgeTable kind="weapon" />     Weapon Creation (src/content/dnd/forging.yaml)
+ *   <ForgeTable kind="armor" />      Armor Creation (the same file)
+ *   <ForgeTable kind="materials" />  Material Modifiers (src/content/dnd/materials.yaml: dc, cost, time)
+ */
+import { getMaterials, MATERIAL_TYPES } from '../../lib/dnd/materials';
+import { getForging } from '../../lib/dnd/forging';
+import { signed, times } from '../../lib/dnd/forge-fit';
+import { withBase } from '../../lib/url';
+
+interface Props {
+	kind: 'weapon' | 'armor' | 'materials';
+}
+const { kind } = Astro.props;
+const forging = await getForging();
+const rows = kind === 'weapon' ? forging.weaponRows : forging.armorRows;
+
+// Weapon Creation as a grid: one line per group, a column per tier. A row with no tier (Unarmed
+// gear, Other) spans the three columns.
+const TIERS = ['Simple', 'Martial', 'Exotic'] as const;
+const weaponLines: { label: string; cells: Partial<Record<(typeof TIERS)[number], (typeof rows)[number]>>; all?: (typeof rows)[number] }[] = [];
+if (kind === 'weapon') {
+	for (const r of rows) {
+		const label = r.tier ? r.name.slice(r.tier.length + 1) : r.name;
+		let line = weaponLines.find((l) => l.label.toLowerCase() === label.toLowerCase());
+		if (!line) {
+			line = { label: label[0].toUpperCase() + label.slice(1), cells: {} };
+			weaponLines.push(line);
+		}
+		if (r.tier) line.cells[r.tier] = r;
+		else line.all = r;
+	}
+}
+const cell = (r: (typeof rows)[number]) => `${r.hours} hours · DC ${r.dc}`;
+const TYPE_LABEL: Record<(typeof MATERIAL_TYPES)[number], string> = {
+	Metal: 'Metal',
+	Wood: 'Wood',
+	Cloth: 'Cloth',
+	Gems: 'Gem',
+	Essences: 'Essence',
+	Catalysts: 'Catalyst',
+};
+const materials = (await getMaterials()).filter((m) => m.dc !== undefined);
+const materialsPage = withBase('dnd/crafting/materials/');
+---
+
+<div class="ab-scroll">
+	{
+		kind === 'materials' ? (
+			<table class="ab-table ab-stack ab-forge-table">
+				<thead>
+					<tr>
+						<th>Material</th>
+						<th>Type</th>
+						<th class="ab-n">DC</th>
+						<th class="ab-n">Cost</th>
+						<th class="ab-n">Time</th>
+					</tr>
+				</thead>
+				<tbody>
+					{materials.map((m) => (
+						<tr>
+							<td>
+								<a href={`${materialsPage}#${m.anchor}`}>{m.name}</a>
+							</td>
+							<td data-l="Type">{TYPE_LABEL[m.type]}</td>
+							<td class="ab-n" data-l="DC">{signed(m.dc!)}</td>
+							<td class="ab-n" data-l="Cost">{times(m.cost!)}</td>
+							<td class="ab-n" data-l="Time">{times(m.time!)}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		) : kind === 'weapon' ? (
+			<table class="ab-table ab-stack ab-forge-table">
+				<thead>
+					<tr>
+						<th>Weapon</th>
+						{TIERS.map((t) => (
+							<th>{t}</th>
+						))}
+					</tr>
+				</thead>
+				<tbody>
+					{weaponLines.map((l) => (
+						<tr>
+							<td>{l.label}</td>
+							{l.all ? (
+								<td colspan="3" data-l="Any tier">
+									{cell(l.all)}, any tier
+								</td>
+							) : (
+								TIERS.map((t) => <td data-l={t}>{l.cells[t] ? cell(l.cells[t]!) : '—'}</td>)
+							)}
+						</tr>
+					))}
+				</tbody>
+			</table>
+		) : (
+			<table class="ab-table ab-stack ab-forge-table">
+				<thead>
+					<tr>
+						<th>Armor</th>
+						<th class="ab-n">Time</th>
+						<th class="ab-n">DC</th>
+					</tr>
+				</thead>
+				<tbody>
+					{rows.map((r) => (
+						<tr>
+							<td>{r.name}</td>
+							<td class="ab-n" data-l="Time">
+								{r.hours} hours
+							</td>
+							<td class="ab-n" data-l="DC">
+								{r.dc}
+							</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		)
+	}
+</div>

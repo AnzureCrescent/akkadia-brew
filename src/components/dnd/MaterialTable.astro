@@ -1,0 +1,49 @@
+---
+/**
+ * The named materials of one type, for the Materials page (src/content/docs/dnd/crafting/materials.mdx):
+ *   <MaterialTable type="Metal" />
+ * One row per material (what it does on weapons and on armor), with its lore, if it has any, in a
+ * row under it. Each material is its own tbody, so the two rows stay together and #<material> links
+ * to them. Under each name, its crafting numbers from the Material Modifiers table ("DC +7 · cost ×2
+ * · time ×2"), when it has them. Data: src/content/dnd/materials.yaml.
+ */
+import { getMaterials, MATERIAL_TYPES, modifierLine } from '../../lib/dnd/materials';
+
+interface Props {
+	type: (typeof MATERIAL_TYPES)[number];
+}
+const { type } = Astro.props;
+const rows = (await getMaterials()).filter((m) => m.type === type);
+const dash = '<p>—</p>';
+---
+
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-mats">
+		<thead>
+			<tr>
+				<th>{type}</th>
+				<th>On weapons</th>
+				<th>On armor</th>
+			</tr>
+		</thead>
+		{
+			rows.map((m) => (
+				<tbody id={m.anchor}>
+					<tr>
+						<td class="ab-mats__name">
+							{m.name}
+							{m.dc !== undefined && <small class="ab-mats__forge">{modifierLine(m)}</small>}
+						</td>
+						<td data-l="Weapons" set:html={m.weaponsHtml ?? dash} />
+						<td data-l="Armor" set:html={m.armorHtml ?? dash} />
+					</tr>
+					{m.loreHtml && (
+						<tr class="ab-mats__lore">
+							<td colspan="3" set:html={m.loreHtml} />
+						</tr>
+					)}
+				</tbody>
+			))
+		}
+	</table>
+</div>

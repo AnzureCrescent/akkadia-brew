@@ -1,0 +1,349 @@
+# The armor modifications, shown on /dnd/crafting/armor-modifications/ in one table, by rank and
+# then by name, and offered by the Forge Planner (/dnd/crafting/weapons-and-armor/).
+# The fields are the same as in weapon-modifications.yaml (see its header), except fits:, which
+# uses structure (Light, Medium, Heavy), exotic (true: it has to be exotic armor; false: it
+# mustn't be) and masterwork (true), and gives:, which uses masterwork, exotic and remove.
+# The rules are Claude's English rewrite of the server's Spanish document; see the Project doc
+# "Akkadia Brew - D&D crafting".
+
+# Basic -------------------------------------------------------------------------
+
+- name: Aerodynamic
+  rank: Basic
+  dc: 3
+  summary: Your falling speed increases to 520 feet per round.
+  text: Your falling speed increases to 520 feet per round while you wear this armor.
+
+- name: Weighted (Dwarven)
+  rank: Basic
+  dc: 3
+  summary: Use your reaction to be pushed 10 feet less; the armor weighs 50% more.
+  text: If an effect moves you against your will along the ground while you wear this armor, you can use your reaction to reduce the distance you're moved by up to 10 feet. The armor's weight increases by 50%.
+
+- name: Elven
+  rank: Basic
+  dc: 4
+  summary: You count as proficient with it even if you aren't.
+  text: You count as proficient with this armor even if you lack the proficiency.
+
+- name: Masterwork
+  rank: Basic
+  dc: 5
+  gives: { masterwork: true, remove: [fragile] }
+  summary: Gains Damage Reduction 2; removes Fragile.
+  text: Armor with the Masterwork property gains a [Damage Reduction](/dnd/armor/properties/#damage-reduction) (DR) value of 2. It loses the [Fragile](/dnd/armor/properties/#fragile) property if it has it.
+
+- name: Segmented
+  rank: Basic
+  dc: 3
+  summary: Half the time to put on or take off.
+  text: The time it takes to don or doff the armor is halved.
+
+- name: Spiked
+  rank: Basic
+  dc: 3
+  summary: Creatures that hit you unarmed or grapple you take 1d4 + Strength piercing damage.
+  text: Attackers who hit you with unarmed strikes or natural weapons take piercing damage equal to 1d4 + your Strength modifier. A creature that ends its turn grappling you takes piercing damage equal to 1d4 + your Strength modifier.
+
+- name: Silvered
+  rank: Basic
+  dc: 1
+  summary: The armor is shiny.
+  text: This armor is shiny.
+
+# Apprentice --------------------------------------------------------------------
+
+- name: Cleated
+  rank: Apprentice
+  requires: Medium or heavy armor
+  cost: 15
+  dc: 2
+  fits: [{ structure: [Medium, Heavy] }]
+  summary: Being moved against your will moves you 10 feet less.
+  text: While you wear this armor, when an effect moves you against your will, reduce that movement by 10 feet.
+
+- name: Climbing
+  rank: Apprentice
+  requires: Exotic light armor
+  cost: 15
+  dc: 2
+  fits: [{ structure: [Light], exotic: true }]
+  summary: A climbing speed equal to your speed while you have a free hand.
+  text: |-
+    This armor is fitted with built-in climbing gear.
+
+    While you wear this armor and have a free hand, you have a climbing speed equal to your speed.
+
+- name: Comfortable
+  rank: Apprentice
+  requires: Masterwork armor
+  cost: 10
+  dc: 1
+  fits: [{ masterwork: true }]
+  summary: Sleep in it with no ill effects.
+  text: You can sleep in this armor without suffering any negative effects.
+
+- name: Environmental
+  rank: Apprentice
+  requires: Masterwork armor
+  cost: 15
+  dc: 2
+  fits: [{ masterwork: true }]
+  summary: Endure temperatures from −100 °F to 300 °F.
+  text: While you wear this armor, you can withstand temperatures as cold as −100 degrees Fahrenheit or as hot as 300 degrees Fahrenheit.
+
+- name: Exotic
+  rank: Apprentice
+  requires: Masterwork armor that isn't exotic
+  cost: 20
+  dc: 3
+  fits: [{ masterwork: true, exotic: false }]
+  gives: { exotic: true }
+  summary: Becomes exotic armor with a +1 bonus to AC.
+  text: This armor becomes [exotic](/dnd/armor/properties/#exotic) armor and gives a +1 bonus to AC while you wear it.
+
+- name: Integrated
+  rank: Apprentice
+  requires: Exotic armor
+  cost: 20
+  dc: 3
+  fits: [{ exotic: true }]
+  summary: Build one or two weapons into the armor; they can't be knocked from your hand.
+  text: You can build one weapon into your armor, or up to two weapons (one on each arm) if neither has the Two-Handed property. When you draw an integrated weapon, it locks onto your hand, and you can't be disarmed of it. When you stow it, it retracts back into your armor. You can change which weapons are integrated during a long rest.
+
+- name: Quick-change
+  rank: Apprentice
+  requires: Masterwork armor
+  cost: 15
+  dc: 3
+  fits: [{ masterwork: true }]
+  summary: Put it on or take it off as an action.
+  text: You can don or doff this armor as an action.
+
+- name: Retractable
+  rank: Apprentice
+  requires: Exotic medium or heavy armor
+  cost: 15
+  dc: 2
+  fits: [{ structure: [Medium, Heavy], exotic: true }]
+  summary: A retractable shield in one gauntlet, deployed or stowed as a bonus action.
+  text: One of this armor's gauntlets has a built-in retractable shield. While you wear this armor, you can deploy or stow the shield as a bonus action.
+
+- name: Scaled
+  rank: Apprentice
+  requires: Exotic light armor
+  cost: 15
+  dc: 2
+  fits: [{ structure: [Light], exotic: true }]
+  summary: +3 to the AC it gives, but your Dexterity bonus to AC is capped at +2.
+  text: This armor is covered in thick, hardened scales. The AC it gives increases by 3. However, when you work out your Armor Class while wearing it, you can add no more than +2 from your Dexterity modifier.
+
+# Journeyman (+2 hours) ---------------------------------------------------------
+
+- name: Arcane
+  rank: Journeyman
+  requires: Exotic armor
+  cost: 150
+  dc: 4
+  fits: [{ exotic: true }]
+  summary: Cast two wizard cantrips of your choice, using Intelligence.
+  text: This armor is covered in arcane inscriptions. When you apply this property to armor, choose two cantrips from the wizard spell list. While you wear this armor, you can cast those cantrips. Intelligence is your spellcasting ability for them.
+
+- name: Arrow-Catching
+  rank: Journeyman
+  requires: Exotic medium or heavy armor
+  cost: 150
+  dc: 4
+  fits: [{ structure: [Medium, Heavy], exotic: true }]
+  summary: Use your reaction to become the target of a ranged attack at someone within 5 feet of you.
+  text: Whenever an attacker makes a ranged attack against a target within 5 feet of you, you can use your reaction to become the target of the attack instead.
+
+- name: Diving
+  rank: Journeyman
+  requires: Exotic armor
+  cost: 140
+  dc: 3
+  fits: [{ exotic: true }]
+  summary: A swimming speed, and 8 hours of air to breathe underwater or in a vacuum.
+  text: This armor is fitted with webbed fins, a mask, and an air bladder that holds 8 hours of breathable air. While you wear it, you have a swimming speed equal to your speed. In addition, while you breathe from the air supply, you can breathe normally underwater or in a vacuum, and you ignore the effects of inhaled poisons. The armor's air supply can be refilled during a long rest.
+
+- name: Juggernaut
+  rank: Journeyman
+  requires: Exotic heavy armor
+  cost: 170
+  dc: 5
+  fits: [{ structure: [Heavy], exotic: true }]
+  summary: You give three-quarters cover instead of half; needs Strength 16.
+  text: This armor is fitted with massive plates and a heavy, reinforced helmet. While you wear this armor, you count as an obstacle that gives three-quarters cover instead of half cover. You must have a Strength score of 16 or higher to use this armor with proficiency.
+
+- name: Maneuvering
+  rank: Journeyman
+  requires: Exotic light or medium armor
+  cost: 160
+  dc: 4
+  fits: [{ structure: [Light, Medium], exotic: true }]
+  summary: Grappling hooks that pull you to a spot within your speed; needs Dexterity 16.
+  text: This armor holds a set of spring-loaded grappling hooks that retract on their own, giving you incredible maneuverability. As a reaction when you fall, or as a bonus action on your turn, you can fire a grappling hook at a location you can see within a distance equal to your speed. If the location can hold your weight, you're pulled there, spending movement as normal. This movement doesn't provoke opportunity attacks. You must have a Dexterity score of 16 or higher to use this feature.
+
+- name: Resistance
+  rank: Journeyman
+  requires: Exotic medium or heavy armor
+  cost: 180
+  cost_text: 180 gp (varies, ingots)
+  dc: 5
+  fits: [{ structure: [Medium, Heavy], exotic: true }]
+  summary: Resistance to one damage type other than psychic.
+  text: When you apply this property to armor, choose any damage type other than psychic. While you wear this armor, you have resistance to that damage type.
+
+# Master (+4 hours) -------------------------------------------------------------
+
+- name: Animated
+  rank: Master
+  requires: Exotic heavy armor
+  cost: 850
+  dc: 10
+  fits: [{ structure: [Heavy], exotic: true }]
+  summary: Once per long rest, take it off as an action and it fights for you for 1 minute.
+  text: |-
+    This armor is enchanted with powerful transmutation magic. As an action, you can take off the armor, which animates and becomes a Medium animated object, as described in the *animate objects* spell. The armor's AC equals your AC while you were wearing it. The armor uses your melee attack bonus instead of its own. If you were holding a weapon when the armor animated, it can make an attack with that weapon instead of its normal slam attack.
+
+    The armor stays animated for 1 minute or until it's reduced to 0 hit points, at which point it becomes inanimate. If your animated armor is within 30 feet of you, you can end this effect early by using your action to order your animated armor to return to you, and it puts itself back on you as inanimate armor as part of the action.
+
+    Once you use this feature, you can't use it again until you finish a long rest.
+
+- name: Cloaking
+  rank: Master
+  requires: Exotic light armor
+  cost: 800
+  dc: 9
+  fits: [{ structure: [Light], exotic: true }]
+  summary: Cast *invisibility* without a slot, once per short or long rest.
+  text: This armor can easily hide its wearer when needed. While you wear this armor, you can cast the *invisibility* spell without expending a spell slot or material components. Once you cast the spell this way, you can't do so again until you finish a short or long rest.
+
+- name: Clockwork
+  rank: Master
+  requires: Exotic heavy armor
+  cost: 750
+  dc: 8
+  fits: [{ structure: [Heavy], exotic: true }]
+  summary: Triple jump distance, advantage on Athletics, and AC 22 when you Dodge.
+  text: This armor has dozens of built-in clockwork mechanisms, which give you a number of benefits. While you wear this armor, your jump distance is tripled, and you have advantage on Strength (Athletics) checks (except grapple checks). In addition, your armor locks up when you take the Dodge action, making your AC 22 if it was lower.
+
+- name: Glamoured
+  rank: Master
+  requires: Exotic armor
+  cost: 700
+  dc: 7
+  fits: [{ exotic: true }]
+  summary: No disadvantage on Stealth, and it can look like clothes or other armor.
+  text: This armor doesn't impose disadvantage on Dexterity (Stealth) checks. You can also use a bonus action to make the armor take on the appearance of a normal set of clothing or of another kind of armor. You decide what it looks like, including color, style, and accessories, but the armor keeps its normal bulk and weight. The illusory appearance lasts until you use this feature again or take off the armor.
+
+- name: Trollskin
+  rank: Master
+  requires: Exotic medium armor
+  cost: 850
+  dc: 8
+  fits: [{ structure: [Medium], exotic: true }]
+  summary: Regain 1d10 + your level hit points as a bonus action, once per short or long rest.
+  text: This armor is made from troll hide or lined with it. While you wear this armor, you can use a bonus action to regain hit points equal to 1d10 + your level. Once you use this feature, you can't use it again until you finish a short or long rest.
+
+- name: Winged
+  rank: Master
+  requires: Exotic light armor
+  cost: 850
+  dc: 10
+  fits: [{ structure: [Light], exotic: true }]
+  summary: Wings you spread as a bonus action, for a flying speed equal to your speed.
+  text: This armor has a pair of wings that you can spread or fold back into it as a bonus action. While you wear this armor with the wings spread, you have a flying speed equal to your speed.
+
+# Legendary (+8 hours) ----------------------------------------------------------
+
+- name: Colossal
+  rank: Legendary
+  requires: Exotic heavy armor
+  cost: 1900
+  dc: 12
+  fits: [{ structure: [Heavy], exotic: true }]
+  summary: You're always enlarged, as with *enlarge/reduce*.
+  text: This armor doubles in size when you put it on. While you wear this armor, you gain the effect of the enlarge option of the *enlarge/reduce* spell.
+
+- name: Etherealness
+  rank: Legendary
+  requires: Exotic armor
+  cost: 2000
+  dc: 14
+  fits: [{ exotic: true }]
+  summary: Go ethereal as an action for up to 10 minutes, once per long rest.
+  text: This armor is infused with ectoplasm. While you wear this armor, you can use your action to gain the effect of the *etherealness* spell, which lasts for 10 minutes or until you use an action to end it. Once you use this feature, you can't use it again until you finish a long rest.
+
+- name: Fleet
+  rank: Legendary
+  requires: Exotic light armor
+  cost: 1800
+  dc: 12
+  fits: [{ structure: [Light], exotic: true }]
+  summary: +10 feet of speed, advantage on initiative, and opportunity attacks against you have disadvantage.
+  text: This armor is designed to make its wearer as fast as possible. While you wear this armor, your speed increases by 10 feet, you have advantage on initiative rolls, and opportunity attacks against you are made with disadvantage.
+
+- name: Forge Plate
+  rank: Legendary
+  requires: Exotic heavy armor
+  cost: 2000
+  dc: 14
+  fits: [{ structure: [Heavy], exotic: true }]
+  summary: Immunity to fire, and a trail of *wall of fire* when you Dash, once per short or long rest.
+  text: You've built a small furnace into this armor, along with layers of materials that spread out the heat. While you wear this armor, you have immunity to fire damage. In addition, when you take the Dash action, you can cast the *wall of fire* spell as part of that action, without using a spell slot or material components. The wall appears at the end of your turn. Instead of a straight or ring-shaped wall of fire, the wall follows the path along the ground that you moved along on your turn, up to 60 feet. Once you use this property, you can't use it again until you finish a short or long rest.
+
+- name: Immortal
+  rank: Legendary
+  requires: Exotic medium or heavy armor
+  cost: 2000
+  dc: 15
+  fits: [{ structure: [Medium, Heavy], exotic: true }]
+  summary: Three times per long rest, a DC 13 Constitution save drops you to 1 hit point instead of 0.
+  text: Each time you drop to 0 hit points and don't die outright, you can make a DC 13 Constitution saving throw. On a success, you drop to 1 hit point instead. You can use this feature three times, and you regain all expended uses when you finish a long rest. In addition, you have advantage on death saving throws.
+
+- name: Invincible
+  rank: Legendary
+  requires: Exotic armor
+  cost: 2000
+  dc: 15
+  fits: [{ exotic: true }]
+  summary: Nonmagical bludgeoning, piercing, and slashing damage is reduced by 5.
+  text: While you wear this armor, bludgeoning, piercing, and slashing damage you take from nonmagical attacks is reduced by 5.
+
+- name: Mirrored
+  rank: Legendary
+  requires: Exotic light armor
+  cost: 1800
+  dc: 12
+  fits: [{ structure: [Light], exotic: true }]
+  summary: Cast *mirror image* without a slot, once per short or long rest.
+  text: While you wear this armor, you can cast the *mirror image* spell without expending a spell slot. Once you cast the spell this way, you can't do so again until you finish a short or long rest.
+
+- name: Resonant
+  rank: Legendary
+  requires: Exotic armor
+  cost: 1900
+  dc: 13
+  fits: [{ exotic: true }]
+  summary: Attune up to two magic items to the armor instead of to you.
+  text: By spending a short rest focusing on a magic item while you wear this armor, you can attune the item to the armor itself. You can use the magic item as if you were attuned to it while you wear the armor. You can attune up to two items to the armor, and you can end an item's attunement to the armor by spending another short rest focusing on the item.
+
+- name: Spellguard
+  rank: Legendary
+  requires: Exotic armor
+  cost: 1900
+  dc: 14
+  fits: [{ exotic: true }]
+  summary: Advantage on saving throws against spells.
+  text: This armor is covered in protective sigils and charms. While you wear this armor, you have advantage on saving throws against spells.
+
+- name: Warding
+  rank: Legendary
+  requires: Exotic medium armor
+  cost: 1800
+  dc: 12
+  fits: [{ structure: [Medium], exotic: true }]
+  summary: Gain temporary hit points equal to half your level as a bonus action.
+  text: This armor generates a force field that protects its wearer from harm. As a bonus action on your turn, you can gain temporary hit points equal to half your level.

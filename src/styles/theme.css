@@ -16,6 +16,7 @@
    13. Conditions
    14. Grafts
    15. Classes
+   16. Crafting
    Every page gets data-sys="hub", "dnd", "cyberpunk" or "ffrpg" on <html>.
    D&D pages also get data-mode="light" or "dark" (the sun/moon button in the header).
    ========================================================================== */
@@ -4178,5 +4179,194 @@ html[data-ab-pact] .sl-markdown-content .ab-pact-card:not([aria-current='true'])
 	}
 	.sl-markdown-content .ab-inv__body {
 		padding-inline: 1rem;
+	}
+}
+
+/* 16. Crafting --------------------------------------------------------------- */
+
+/* Materials (MaterialTable.astro): one tbody per material, its row and then its lore row,
+   striped per material instead of per row. */
+.sl-markdown-content .ab-mats th:nth-child(n + 2) {
+	width: 42%;
+}
+.sl-markdown-content .ab-mats .ab-mats__name {
+	font-weight: 700;
+	white-space: nowrap;
+}
+:root[data-sys='dnd'] .sl-markdown-content .ab-table.ab-mats tbody tr:nth-child(even) {
+	background: transparent;
+}
+:root[data-sys='dnd'] .sl-markdown-content .ab-mats tbody:nth-of-type(even) {
+	background: var(--ab-row);
+}
+.sl-markdown-content .ab-table.ab-mats .ab-mats__lore td {
+	padding-top: 0;
+	border-top: 0;
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+	font-style: italic;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-mats tbody + tbody {
+		border-top: 1px solid var(--ab-line);
+	}
+	.sl-markdown-content .ab-table.ab-mats .ab-mats__lore {
+		padding-top: 0;
+		border-top: 0;
+	}
+	.sl-markdown-content .ab-table.ab-stack.ab-mats .ab-mats__lore td {
+		padding: 0;
+	}
+}
+
+/* Materials: each material's crafting numbers under its name. */
+.sl-markdown-content .ab-table td small.ab-mats__forge {
+	margin-top: 0.15rem;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	font-weight: 400;
+}
+
+/* Weapon and Armor Modifications (ModificationFinder.astro): the ab-inv table with four columns. */
+.sl-markdown-content .ab-inv-table--mods .ab-inv-row {
+	grid-template-columns: minmax(9rem, 0.9fr) minmax(9rem, 1.2fr) minmax(7rem, 0.8fr) minmax(0, 2fr);
+}
+.sl-markdown-content .ab-mod__rank {
+	color: var(--ab-ink);
+	font-weight: 600;
+}
+.sl-markdown-content .ab-mod__cost {
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+	font-variant-numeric: tabular-nums;
+}
+.sl-markdown-content .ab-mod__cost > span {
+	white-space: nowrap;
+}
+
+/* Forge Planner (ForgePlanner.astro). */
+.sl-markdown-content .ab-forge {
+	margin-block: 1.25rem;
+	padding: 0.85rem 1rem 1rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-radius: 12px;
+}
+.sl-markdown-content .ab-forge > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-forge__item select {
+	max-width: 16rem;
+}
+.sl-markdown-content .ab-forge__check {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+}
+.sl-markdown-content .ab-forge__mods {
+	margin-top: 0.85rem;
+	padding: 0.6rem 0.75rem 0.75rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 10px;
+	background: var(--ab-bg);
+}
+.sl-markdown-content .ab-forge__mods[hidden],
+.sl-markdown-content .ab-forge__rank[hidden],
+.sl-markdown-content .ab-forge__mod[hidden],
+.sl-markdown-content .ab-forge [hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-forge__mods legend {
+	padding-inline: 0.35rem;
+	color: var(--ab-acc);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+.sl-markdown-content .ab-forge__mods legend span {
+	color: var(--ab-muted);
+	font-weight: 400;
+}
+.sl-markdown-content .ab-forge__rank {
+	display: grid;
+	grid-template-columns: 6.5rem minmax(0, 1fr);
+	align-items: baseline;
+	gap: 0.25rem 0.5rem;
+	margin: 0.5rem 0 0;
+}
+.sl-markdown-content .ab-forge__rank > b {
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+.sl-markdown-content .ab-forge__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3rem 1rem;
+	margin: 0;
+}
+.sl-markdown-content .ab-forge__mod {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.35rem;
+	margin: 0;
+	font-size: 0.9375rem;
+}
+.sl-markdown-content .ab-forge__mod a {
+	color: var(--ab-ink);
+	text-decoration: none;
+}
+.sl-markdown-content .ab-forge__mod a:hover {
+	color: var(--ab-link);
+	text-decoration: underline;
+}
+.sl-markdown-content .ab-forge__mod small {
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-forge__result {
+	margin-top: 0.85rem;
+}
+.sl-markdown-content .ab-forge__hint {
+	color: var(--ab-muted);
+}
+.sl-markdown-content .ab-forge__result .ab-stats {
+	margin-block: 0 0.75rem;
+}
+.sl-markdown-content .ab-forge__result .ab-stat {
+	background: var(--ab-bg);
+}
+.sl-markdown-content .ab-forge__result .ab-scroll {
+	margin-block: 0;
+	background: var(--ab-bg);
+}
+.sl-markdown-content .ab-forge__steps .ab-forge__note td {
+	padding-top: 0;
+	border-top: 0;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-forge__steps .ab-forge__total td {
+	font-weight: 700;
+	border-top: 2px solid var(--ab-line);
+}
+:root[data-sys='dnd'] .sl-markdown-content .ab-table.ab-forge__steps tbody tr:nth-child(even) {
+	background: transparent;
+}
+
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-inv-table--mods .ab-mod__cost {
+		margin-top: 0.1rem;
+		padding-inline-start: 1.1rem;
+	}
+	.sl-markdown-content .ab-forge__item select {
+		max-width: none;
+	}
+	.sl-markdown-content .ab-forge__rank {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.sl-markdown-content .ab-table.ab-stack.ab-forge__steps .ab-forge__note td {
+		padding: 0;
 	}
 }

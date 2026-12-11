@@ -1,0 +1,74 @@
+import { getCollection } from 'astro:content';
+import { failOnProblems, findDuplicates } from '../checks';
+import { slugify } from '../slug';
+import { signed, times } from './forge-fit';
+
+/**
+ * The named materials, from src/content/dnd/materials.yaml, for the tables on the Materials page
+ * (src/components/dnd/MaterialTable.astro).
+ */
+
+/** The material types that can have named materials. Keep in step with type: in src/content.config.ts. */
+export const MATERIAL_TYPES = ['Metal', 'Wood', 'Cloth', 'Gems', 'Essences', 'Catalysts'] as const;
+
+export interface Material {
+	name: string;
+	/** Its row's id on the Materials page: "dark-steel". */
+	anchor: string;
+	type: (typeof MATERIAL_TYPES)[number];
+	/** As HTML; each can be missing. */
+	loreHtml?: string;
+	weaponsHtml?: string;
+	armorHtml?: string;
+	/** Its Material Modifiers row: added to the crafting DC, and the cost and time multipliers. */
+	dc?: number;
+	cost?: number;
+	time?: number;
+}
+
+/** "DC +7 · cost ×2 · time ×2" */
+export function modifierLine(m: Material): string {
+	return `DC ${signed(m.dc ?? 0)} · cost ${times(m.cost ?? 1)} · time ${times(m.time ?? 1)}`;
+}
+
+let cached: Promise<Material[]> | undefined;
+
+/** Every named material, in the order of the file. */
+export function getMaterials() {
+	if (!cached || import.meta.env.DEV) cached = load();
+	return cached;
+}
+
+async function load(): Promise<Material[]> {
+	const entries = (await getCollection('dndMaterials')).sort((a, b) => Number(a.id) - Number(b.id));
+	const where = 'src/content/dnd/materials.yaml';
+	const problems = findDuplicates(
+		entries.map((e) => ({ name: e.data.name, where: `${where} (${e.data.name})` })),
+		'material',
+		'Each material gets its own row on the Materials page, found by its name.',
+	);
+	for (const e of entries) {
+		const { dc, cost, time } = e.data;
+		const numbers = [dc, cost, time].filter((n) => n !== undefined).length;
+		if (numbers !== 0 && numbers !== 3) {
+			problems.push(`${e.data.name} (${where}) has only some of dc:, cost: and time:. Give it all three, or none.`);
+		}
+		if (!e.data.weapons && !e.data.armor && numbers === 0) {
+			problems.push(
+				`${e.data.name} (${where}) has no weapons:, armor: or crafting numbers. Its row would be empty; give it at least one of them.`,
+			);
+		}
+	}
+	failOnProblems(where, problems);
+	return entries.map((e) => ({
+		name: e.data.name,
+		anchor: slugify(e.data.name),
+		type: e.data.type,
+		loreHtml: e.data.html.lore,
+		weaponsHtml: e.data.html.weapons,
+		armorHtml: e.data.html.armor,
+		dc: e.data.dc,
+		cost: e.data.cost,
+		time: e.data.time,
+	}));
+}

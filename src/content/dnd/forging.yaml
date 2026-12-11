@@ -1,0 +1,34 @@
+# The Weapon Creation and Armor Creation tables on /dnd/crafting/weapons-and-armor/, in this order.
+# The same rows give the crafting line on every weapon and armor page, and the Forge Planner's numbers.
+#   kind       weapon or armor
+#   name       the row, as the table shows it
+#   groups     (weapons) the weapon groups it covers: their file names in src/content/dnd/weapons/
+#   tier       (weapons) Simple, Martial or Exotic; leave it out for a row that covers the whole group
+#   structure  (armor) Light, Medium or Heavy: every armor component of that structure uses the row.
+#              Shields has none.
+#   hours, dc  the time it takes and the crafting DC
+# A weapon group with no row here (bows, crossbows, firearms, thrown and switch weapons, for now)
+# shows "not in the creation table yet" on its weapons' pages.
+
+- { kind: weapon, name: Unarmed gear, groups: [unarmed], hours: 2, dc: 10 }
+- { kind: weapon, name: Simple axes, groups: [axes], tier: Simple, hours: 2, dc: 11 }
+- { kind: weapon, name: Martial axes, groups: [axes], tier: Martial, hours: 4, dc: 13 }
+- { kind: weapon, name: Exotic axes, groups: [axes], tier: Exotic, hours: 8, dc: 15 }
+- { kind: weapon, name: Simple blades, groups: [blades], tier: Simple, hours: 2, dc: 10 }
+- { kind: weapon, name: Martial blades, groups: [blades], tier: Martial, hours: 4, dc: 15 }
+- { kind: weapon, name: Exotic blades, groups: [blades], tier: Exotic, hours: 8, dc: 17 }
+- { kind: weapon, name: Simple bludgeoning weapons, groups: [bludgeoning], tier: Simple, hours: 2, dc: 8 }
+- { kind: weapon, name: Martial bludgeoning weapons, groups: [bludgeoning], tier: Martial, hours: 4, dc: 14 }
+- { kind: weapon, name: Exotic bludgeoning weapons, groups: [bludgeoning], tier: Exotic, hours: 8, dc: 16 }
+- { kind: weapon, name: Simple polearms, groups: [polearms], tier: Simple, hours: 2, dc: 8 }
+- { kind: weapon, name: Martial polearms, groups: [polearms], tier: Martial, hours: 4, dc: 16 }
+- { kind: weapon, name: Exotic polearms, groups: [polearms], tier: Exotic, hours: 8, dc: 18 }
+- { kind: weapon, name: Simple flexible weapons, groups: [flexible], tier: Simple, hours: 2, dc: 12 }
+- { kind: weapon, name: Martial flexible weapons, groups: [flexible], tier: Martial, hours: 4, dc: 15 }
+- { kind: weapon, name: Exotic flexible weapons, groups: [flexible], tier: Exotic, hours: 8, dc: 17 }
+- { kind: weapon, name: Other, groups: [other-melee, other-ranged], hours: 2, dc: 10 }
+
+- { kind: armor, name: Light armor, structure: Light, hours: 14, dc: 14 }
+- { kind: armor, name: Medium armor, structure: Medium, hours: 28, dc: 16 }
+- { kind: armor, name: Heavy armor, structure: Heavy, hours: 56, dc: 18 }
+- { kind: armor, name: Shields, hours: 6, dc: 15 }

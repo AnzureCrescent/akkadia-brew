@@ -219,12 +219,80 @@ const spellFields = z.strictObject({
 });
 
 /**
+ * One requirement of a weapon or armor modification, for the "Fits your weapon" filter and the Forge
+ * Planner (src/lib/dnd/forge-fit.ts). A modification's fits: is a list of these, and the item has
+ * to meet every field of at least one of them. Property names are written as on the weapons
+ * ("two-handed", "loading"); "ammunition" means a weapon that fires ammunition.
+ */
+const modCondition = z.strictObject({
+	/** Weapons: its tier is one of these (firearms count as Exotic). */
+	tier: z.array(z.enum(['Simple', 'Martial', 'Exotic'])).optional(),
+	/** Weapons: a melee or a ranged weapon. */
+	type: z.enum(['Melee', 'Ranged']).optional(),
+	/** Weapons: it has every one of these properties... */
+	all: z.array(text).optional(),
+	/** ...at least one of these... */
+	any: z.array(text).optional(),
+	/** ...and none of these. */
+	none: z.array(text).optional(),
+	/** Weapons: it deals this damage type. */
+	damage: z.enum(['bludgeoning', 'piercing', 'slashing']).optional(),
+	/** Weapons: true for firearms only, false for anything but a firearm. */
+	firearm: z.boolean().optional(),
+	/** It has to be masterwork first (the Masterwork modification). */
+	masterwork: z.boolean().optional(),
+	/** Armor: its structure is one of these. */
+	structure: z.array(z.enum(['Light', 'Medium', 'Heavy'])).optional(),
+	/** Armor: true if it has to be exotic, false if it mustn't be. */
+	exotic: z.boolean().optional(),
+});
+
+/** What a modification changes that another modification's requirement can look at (Forge Planner). */
+const modGives = z.strictObject({
+	/** Weapons: its new tier (Martial, Exotic). */
+	tier: z.enum(['Martial', 'Exotic']).optional(),
+	add: z.array(text).optional(),
+	remove: z.array(text).optional(),
+	masterwork: z.boolean().optional(),
+	/** Armor: it becomes exotic. */
+	exotic: z.boolean().optional(),
+	/** Weapons: damage of these types becomes this type (Spiked, Explosive). */
+	damage: z.strictObject({ from: z.array(text), to: text }).optional(),
+	/** Weapons: Weighted (Dwarven): it loses light, or gains heavy if it wasn't light. */
+	weighted: z.boolean().optional(),
+});
+
+/** One weapon or armor modification. See the header of src/content/dnd/weapon-modifications.yaml. */
+const modification = z.strictObject({
+	name: text,
+	rank: z.enum(['Basic', 'Apprentice', 'Journeyman', 'Master', 'Legendary']),
+	/** The brew's Componente line; leave it out when it's "–". */
+	requires: text.optional(),
+	/** Its cost in gp, paid in materials. Leave it out when it has none. */
+	cost: z.number().optional(),
+	/** Shown instead of "<cost> gp" when the brew names what it's paid in. */
+	cost_text: text.optional(),
+	/** Its difficulty modifier: added to the crafting DC. */
+	dc: z.number().int(),
+	fits: z.array(modCondition).optional(),
+	gives: modGives.optional(),
+	/** One line for the table (Claude's words). *Italics* work. */
+	summary: text,
+	/** The rules, in Markdown. */
+	text: text,
+});
+
+/**
  * Loads a YAML list whose entries each have a Markdown `text:` (src/content/dnd/invocations.yaml and
  * src/content/dnd/infusions.yaml), and renders each text with the site's Markdown processor, so it
  * gets the same condition links, base-path links and HTML as a Markdown page. Each entry's id is its
  * position in the list.
+ *
+ * With `fields`, those fields are rendered the same way too (each one that an entry has) and handed
+ * to the entry as html: { <field>: '<p>…</p>' }. src/content/dnd/materials.yaml uses this for a
+ * material's lore and its weapon and armor effects.
  */
-function markdownListLoader(path: string): Loader {
+function markdownListLoader(path: string, fields: string[] = []): Loader {
 	return {
 		name: 'akkadia-markdown-list',
 		load: async ({ store, parseData, renderMarkdown, generateDigest, watcher, config }) => {
@@ -235,10 +303,17 @@ function markdownListLoader(path: string): Loader {
 				store.clear();
 				for (const [i, entry] of list.entries()) {
 					const id = String(i);
-					const data = await parseData({ id, data: entry });
+					const name = encodeURIComponent(String(entry.name));
+					const html: Record<string, string> = {};
+					for (const field of fields) {
+						if (entry[field] == null) continue;
+						const fileURL = new URL(`#${name}-${field}`, url);
+						html[field] = (await renderMarkdown(String(entry[field]), { fileURL })).html;
+					}
+					const data = await parseData({ id, data: fields.length ? { ...entry, html } : entry });
 					const body = String(entry.text ?? '');
 					// The #name keeps each entry its own document for the condition links (first mention each).
-					const rendered = await renderMarkdown(body, { fileURL: new URL(`#${encodeURIComponent(String(entry.name))}`, url) });
+					const rendered = await renderMarkdown(body, { fileURL: new URL(`#${name}`, url) });
 					store.set({ id, data, body, rendered, digest: generateDigest({ entry, i }) });
 				}
 			};
@@ -651,6 +726,59 @@ export const collections = {
 			/** The rules, in Markdown. */
 			text: text,
 		}),
+	}),
+
+	/**
+	 * src/content/dnd/materials.yaml: the named materials (see the file's header), shown by type on
+	 * /dnd/crafting/materials/.
+	 */
+	dndMaterials: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/materials.yaml', ['lore', 'weapons', 'armor']),
+		schema: z.strictObject({
+			name: text,
+			/** Its type: MATERIAL_TYPES in src/lib/dnd/materials.ts, each a table on the Materials page. */
+			type: z.enum(['Metal', 'Wood', 'Cloth', 'Gems', 'Essences', 'Catalysts']),
+			/** A few lines about it, in Markdown, shown under its row. */
+			lore: text.optional(),
+			/** What it does to a weapon made from it, in Markdown. */
+			weapons: text.optional(),
+			/** What it does to armor made from it, in Markdown. */
+			armor: text.optional(),
+			/** Its row on the Material Modifiers table (Weapons and Armor): added to the DC... */
+			dc: z.number().int().optional(),
+			/** ...and the multipliers for the cost and the time. Leave all three out if it has none. */
+			cost: z.number().positive().optional(),
+			time: z.number().positive().optional(),
+			/** Filled in by the loader: lore, weapons and armor as HTML. */
+			html: z.record(z.string(), z.string()),
+		}),
+	}),
+
+	/** src/content/dnd/forging.yaml: the Weapon Creation and Armor Creation tables (see its header). */
+	dndForging: defineCollection({
+		loader: file('./src/content/dnd/forging.yaml', { parser: listParser }),
+		schema: z.strictObject({
+			id: z.string(),
+			kind: z.enum(['weapon', 'armor']),
+			name: text,
+			groups: z.array(text).optional(),
+			tier: z.enum(['Simple', 'Martial', 'Exotic']).optional(),
+			structure: z.enum(['Light', 'Medium', 'Heavy']).optional(),
+			hours: z.number().positive(),
+			dc: z.number().int(),
+		}),
+	}),
+
+	/** src/content/dnd/weapon-modifications.yaml (see its header), on /dnd/crafting/weapon-modifications/. */
+	dndWeaponMods: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/weapon-modifications.yaml'),
+		schema: modification,
+	}),
+
+	/** src/content/dnd/armor-modifications.yaml (see its header), on /dnd/crafting/armor-modifications/. */
+	dndArmorMods: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/armor-modifications.yaml'),
+		schema: modification,
 	}),
 
 	updates: defineCollection({

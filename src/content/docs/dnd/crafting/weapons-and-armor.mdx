@@ -1,0 +1,57 @@
+---
+title: Weapons and Armor
+description: The three steps to make a weapon or armor, the creation tables, material modifiers, blueprints, and a planner that adds it all up.
+sidebar:
+  order: 2
+---
+
+import ForgeTable from '~/components/dnd/ForgeTable.astro';
+import ForgePlanner from '~/components/dnd/ForgePlanner.astro';
+
+Making weapons and armor is the core system of smithing, since weapons and armor can be changed as they're made, both by new properties you give them and by the material they're made from.
+
+So making a weapon or armor takes three steps:
+
+1. **Choose the item.** It costs half the item's price. Look up its time and DC on the [Weapon Creation](#weapon-creation) or [Armor Creation](#armor-creation) table.
+2. **Add modifications.** Add the cost, DC, and extra time of each modification you give it ([weapon modifications](/dnd/crafting/weapon-modifications/), [armor modifications](/dnd/crafting/armor-modifications/)).
+3. **Choose a material.** If you use a material that gives a special property, multiply the result by that material's modifiers (see [Material Modifiers](#material-modifiers)).
+
+The [Forge Planner](#forge-planner) below works it out for you.
+
+## What You Can Make
+
+You can make the weapons and armor in the *Player's Handbook*, as well as the [weapons](/dnd/weapons/) and [advanced armor](/dnd/armor/) on this site, whose pages explain their properties and how they work.
+
+To make an exotic item, you need knowledge of it, a blueprint of it, or proficiency with the exotic weapon or armor you want to make.
+
+## Weapon Creation
+
+<ForgeTable kind="weapon" />
+
+Bows, crossbows, firearms, thrown weapons, and switch weapons aren't in this table yet.
+
+## Armor Creation
+
+<ForgeTable kind="armor" />
+
+For advanced armor, each component takes the time and DC of its own structure, and costs half its own price.
+
+## Material Modifiers
+
+A material's DC modifier is added to the DC, and its cost and time are multiplied. What each material does to the item is on [Materials](/dnd/crafting/materials/).
+
+<ForgeTable kind="materials" />
+
+## Blueprints
+
+A smith can make blueprints to make crafting items easier:
+
+- **Making a Blueprint.** Making a blueprint of a specific item takes 1 DT and ink suited to the item's Tier. An item made from a blueprint has its crafting DC reduced by 1. A blueprint made from another blueprint doesn't reduce the DC.
+- **Using a Blueprint.** Before you make an item from a blueprint, you must spend 1 more DT studying the design and getting ready. This preparation doesn't reduce the DC any further; it's only needed to use the blueprint.
+- **Improving a Blueprint.** If you make a new blueprint from an item that was itself made from a blueprint, the new design can reduce the DC by 1 more, but only if it includes an improvement that raises the item's base DC. In other words, a blueprint has to show real, more demanding progress to justify a further reduction.
+
+## Forge Planner
+
+Pick an item, a material, and modifications to see the total cost, DC, and time. A modification only shows up once the item can take it, so some appear only after another one (Exotic needs Masterwork first, for example). Time is in hours, rounded up to whole DT.
+
+<ForgePlanner />
