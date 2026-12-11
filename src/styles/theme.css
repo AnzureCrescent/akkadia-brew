@@ -4183,6 +4183,112 @@ html[data-ab-pact] .sl-markdown-content .ab-pact-card:not([aria-current='true'])
 	}
 }
 
+/* Fey Knight (Fighter): "Your Court" (CourtPicker.astro), Court Magic by Level and Courts at a
+   Glance. Choosing a Court sets html[data-ab-court], which hides every element marked for
+   another Court and highlights yours in the Court Spells table and in Courts at a Glance. The
+   spells table keeps all five columns, since Expanded Fey Magic picks from the other Courts;
+   on phones, where five don't fit, it shows only yours. */
+.sl-markdown-content .ab-court-pick {
+	margin-block: 1.25rem 1.75rem;
+	padding: 0.75rem 1rem 0.85rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-radius: 12px;
+}
+.sl-markdown-content .ab-court-pick[hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-court-pick > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-court-pick__label {
+	font-weight: 700;
+	color: var(--ab-ink);
+}
+.sl-markdown-content .ab-court-pick .ab-chips {
+	margin-top: 0.5rem;
+}
+.sl-markdown-content .ab-court-pick__note {
+	margin-top: 0.6rem;
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+}
+html[data-ab-court='autumn'] .sl-markdown-content [data-court]:not([data-court='autumn']),
+html[data-ab-court='spring'] .sl-markdown-content [data-court]:not([data-court='spring']),
+html[data-ab-court='star'] .sl-markdown-content [data-court]:not([data-court='star']),
+html[data-ab-court='summer'] .sl-markdown-content [data-court]:not([data-court='summer']),
+html[data-ab-court='winter'] .sl-markdown-content [data-court]:not([data-court='winter']) {
+	display: none;
+}
+/* With one Court left in a box, its first paragraph needs no rule above it. */
+/* (The attribute is doubled to outweigh the rule that draws the line.) */
+html[data-ab-court] .sl-markdown-content .ab-traits > p[data-court][data-court] {
+	border-top: 0;
+}
+html[data-ab-court='summer'] .ab-court-spells :is(th, td):nth-child(2),
+html[data-ab-court='autumn'] .ab-court-spells :is(th, td):nth-child(3),
+html[data-ab-court='winter'] .ab-court-spells :is(th, td):nth-child(4),
+html[data-ab-court='spring'] .ab-court-spells :is(th, td):nth-child(5),
+html[data-ab-court='star'] .ab-court-spells :is(th, td):nth-child(6),
+html[data-ab-court='autumn'] .ab-courts tr[data-court-row='autumn'] td,
+html[data-ab-court='spring'] .ab-courts tr[data-court-row='spring'] td,
+html[data-ab-court='star'] .ab-courts tr[data-court-row='star'] td,
+html[data-ab-court='summer'] .ab-courts tr[data-court-row='summer'] td,
+html[data-ab-court='winter'] .ab-courts tr[data-court-row='winter'] td {
+	background: color-mix(in srgb, var(--ab-gold) 16%, transparent);
+}
+.sl-markdown-content :is(.ab-court-levels, .ab-courts) {
+	display: table;
+	width: 100%;
+	font-size: 0.875rem;
+}
+.sl-markdown-content :is(.ab-court-levels, .ab-courts) td {
+	vertical-align: top;
+}
+.sl-markdown-content :is(.ab-court-levels, .ab-courts) :is(th, td) small {
+	display: block;
+	font-weight: 400;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content :is(.ab-court-levels, .ab-courts) td:first-child {
+	font-weight: 700;
+	white-space: nowrap;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content :is(.ab-court-levels, .ab-courts) td + td {
+		margin-top: 0.4rem;
+	}
+	.sl-markdown-content .ab-court-levels td:first-child small {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+	/* Too narrow for five Courts' spells side by side: with a Court picked, the Court Spells
+	   table shows only its column (All shows every Court again). */
+	html[data-ab-court='summer'] .ab-court-spells :is(th, td):is(:nth-child(3), :nth-child(4), :nth-child(5), :nth-child(6)),
+	html[data-ab-court='autumn'] .ab-court-spells :is(th, td):is(:nth-child(2), :nth-child(4), :nth-child(5), :nth-child(6)),
+	html[data-ab-court='winter'] .ab-court-spells :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(5), :nth-child(6)),
+	html[data-ab-court='spring'] .ab-court-spells :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(6)),
+	html[data-ab-court='star'] .ab-court-spells :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(5)) {
+		display: none;
+	}
+	html[data-ab-court] .sl-markdown-content .ab-court-spells table {
+		display: table;
+		width: 100%;
+	}
+	/* Your Court's row is a card here: highlight the card, not each cell. */
+	html[data-ab-court='autumn'] .ab-courts tr[data-court-row='autumn'],
+	html[data-ab-court='spring'] .ab-courts tr[data-court-row='spring'],
+	html[data-ab-court='star'] .ab-courts tr[data-court-row='star'],
+	html[data-ab-court='summer'] .ab-courts tr[data-court-row='summer'],
+	html[data-ab-court='winter'] .ab-courts tr[data-court-row='winter'] {
+		background: color-mix(in srgb, var(--ab-gold) 16%, transparent);
+	}
+	html[data-ab-court] .ab-courts tr[data-court-row] td {
+		background: none;
+	}
+}
+
 /* 16. Crafting --------------------------------------------------------------- */
 
 /* Materials, on each type's page (MaterialList.astro): one box per material, the same for every

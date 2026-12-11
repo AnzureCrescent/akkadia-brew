@@ -1,0 +1,82 @@
+---
+/**
+ * "Your Court" on the Fey Knight page (Fighter). Choosing a Court hides the other four's
+ * Court's Blessing and Fey Champion entries; "All" shows everything.
+ *   <CourtPicker />
+ *
+ * What it does (CSS in theme.css section 15, .ab-court-pick):
+ *   - hides any element marked data-court="autumn" | "spring" | "star" | "summer" | "winter"
+ *     for another Court,
+ *   - highlights your Court's column in the Court Spells table (div.ab-court-spells; columns by
+ *     position: 2 Summer, 3 Autumn, 4 Winter, 5 Spring, 6 Star). The other columns stay,
+ *     since Expanded Fey Magic picks spells from the other Courts; on phones, where five
+ *     columns don't fit, only yours shows,
+ *   - highlights your row in Courts at a Glance (tr[data-court-row]).
+ *
+ * Same pattern as HorsemanPicker.astro: the choice is kept on this device (localStorage
+ * akkadia-dnd-fey-court), and the inline script right after the buttons sets html[data-ab-court]
+ * before the rest of the page is drawn. Without JavaScript the picker stays hidden.
+ */
+const COURTS = ['Autumn', 'Spring', 'Star', 'Summer', 'Winter'];
+---
+
+<div class="ab-court-pick" data-ab-court-picker hidden data-pagefind-ignore>
+	<p class="ab-court-pick__label" id="ab-court-label">Your Court</p>
+	<div class="ab-chips" role="group" aria-labelledby="ab-court-label">
+		<button type="button" class="ab-chip" data-pick="" aria-pressed="true">All</button>
+		{
+			COURTS.map((c) => (
+				<button type="button" class="ab-chip" data-pick={c.toLowerCase()} aria-pressed="false">
+					{c}
+				</button>
+			))
+		}
+	</div>
+	<p class="ab-court-pick__note" data-court-note aria-live="polite">
+		Choose yours to hide the other four's blessings and Fey Champion flashes. <a href="#courts-at-a-glance">Courts at a Glance</a>, at the end, compares all five.
+	</p>
+</div>
+<script is:inline>
+	(() => {
+		const KEY = 'akkadia-dnd-fey-court';
+		const NAMES = { autumn: 'Autumn', spring: 'Spring', star: 'Star', summer: 'Summer', winter: 'Winter' };
+		const box = document.currentScript && document.currentScript.previousElementSibling;
+		if (!box || !box.matches('[data-ab-court-picker]')) return;
+		const note = box.querySelector('[data-court-note]');
+		const allNote = note.innerHTML;
+		const read = () => {
+			try {
+				const v = localStorage.getItem(KEY) || '';
+				return v in NAMES ? v : '';
+			} catch {
+				return '';
+			}
+		};
+		const apply = (v) => {
+			const root = document.documentElement;
+			if (v) root.dataset.abCourt = v;
+			else delete root.dataset.abCourt;
+			for (const b of box.querySelectorAll('[data-pick]')) {
+				b.setAttribute('aria-pressed', String(b.dataset.pick === v));
+			}
+			note.innerHTML = v
+				? `Showing the ${NAMES[v]} Court only. Choose All to see the others, or compare them in <a href="#courts-at-a-glance">Courts at a Glance</a>.`
+				: allNote;
+		};
+		box.addEventListener('click', (e) => {
+			const b = e.target.closest('[data-pick]');
+			if (!b) return;
+			const v = b.dataset.pick;
+			try {
+				if (v) localStorage.setItem(KEY, v);
+				else localStorage.removeItem(KEY);
+			} catch {}
+			apply(v);
+		});
+		addEventListener('storage', (e) => {
+			if (e.key === KEY) apply(read());
+		});
+		box.hidden = false;
+		apply(read());
+	})();
+</script>

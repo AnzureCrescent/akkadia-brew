@@ -802,3 +802,88 @@
 
     - When you use your Mind Link trait, or another trait, feature or spell (such as *Rary's telepathic bond*), to grant a creature the ability to speak telepathically with you, it has resistance to psychic damage for the duration.
     - You can cast the *mind spike* spell (found in *Xanathar's Guide to Everything*) without expending a spell slot, and you must finish a long rest before you can cast it this way again. You can also cast this spell using any spell slots you have of the appropriate level. Wisdom is your spellcasting ability for this spell.
+
+- name: Fallen Legacy
+  group: Demoniac
+  summary: "*False life* at will, and Necrotic Shroud as a bonus action, back after a short rest."
+  text: |
+    Your corrupted nature has granted you great power and sight. You gain the following benefits:
+
+    - You can cast the *false life* spell at will, without expending a spell slot.
+    - You can use your Necrotic Shroud trait as a bonus action instead of an action, and you regain the use of that ability whenever you finish a short or long rest.
+
+- name: Flames of Phlegethos
+  group: Demoniac
+  summary: Reroll 1s on your spells' fire damage, and after casting one, flames that light the area and burn melee attackers for 1d4.
+  text: |
+    You learn to call on hellfire to serve your commands. You gain the following benefits:
+
+    - When you roll fire damage for a spell you cast, you can reroll any roll of 1 on the fire damage dice, but you must use the new roll, even if it is another 1.
+    - Whenever you cast a spell that deals fire damage, you can cause flames to wreathe you until the end of your next turn. The flames don't harm you or your possessions, and they shed bright light out to 30 feet and dim light for an additional 30 feet. While the flames are present, any creature within 5 feet of you that hits you with a melee attack takes 1d4 fire damage.
+
+- name: "Practitioner of the Old Ways: Gruumsh, the One-Eyed"
+  group: Demoniac
+  summary: Gruumsh's daily blessing, one eye blind. After Aggressive or another bonus-action move, Strength melee attacks crit on 19–20 that turn, and crits roll one damage die more.
+  text: |
+    You know how to practice ancient rites of worship used by the chosen of the orcish deities. When you finish a long rest, you can make an offering to Gruumsh, gaining his blessing until you start your next long rest. If you have more than one Practitioner of the Old Ways awakening, you choose one deity each time, since you can have only one of these blessings at a time. Constitution is your spellcasting ability for any spells these blessings grant.
+
+    You go blind in one eye so long as you have this blessing. You gain the following benefits:
+
+    - After you use your Aggressive trait, or another feature that lets you move as a bonus action (such as Cunning Action or Step of the Wind), you score a critical hit on a roll of 19 or 20 with melee weapon attacks using Strength until the end of your turn.
+    - When you score a critical hit, you can roll one of the damage die an additional time, adding that damage to the total.
+
+- name: "Practitioner of the Old Ways: Ilneval, the Devious"
+  group: Demoniac
+  summary: Ilneval's daily blessing. A bonus action lets an ally attack with its reaction (proficiency bonus times per long rest), and once per long rest allies move toward an enemy when you use Aggressive or another bonus-action move.
+  text: |
+    You know how to practice ancient rites of worship used by the chosen of the orcish deities. When you finish a long rest, you can make an offering to Ilneval, gaining his blessing until you start your next long rest. If you have more than one Practitioner of the Old Ways awakening, you choose one deity each time, since you can have only one of these blessings at a time. Constitution is your spellcasting ability for any spells these blessings grant.
+
+    Your voice takes on a reverberating quality, as if quietly echoing within your own jaws. You gain the following benefits:
+
+    - You can use your bonus action to allow an allied creature that you can see to make a melee weapon attack with their reaction. You can do this a number of times equal to your proficiency bonus. You regain all expended uses when you complete a long rest.
+    - When you use your Aggressive trait, or another feature that lets you move as a bonus action (such as Cunning Action or Step of the Wind), a number of your allies that can see you up to your proficiency bonus can use their reaction to move up to their speed toward an enemy they can see. Once you use this feature, you can't use it again until you complete a long rest.
+
+- name: "Practitioner of the Old Ways: Luthic, the Cave Mother"
+  group: Demoniac
+  summary: "Luthic's daily blessing. *Cure wounds* as many times as your Charisma modifier (at least once), and a clawed left hand that deals 1d8 slashing."
+  text: |
+    You know how to practice ancient rites of worship used by the chosen of the orcish deities. When you finish a long rest, you can make an offering to Luthic, gaining her blessing until you start your next long rest. If you have more than one Practitioner of the Old Ways awakening, you choose one deity each time, since you can have only one of these blessings at a time. Constitution is your spellcasting ability for any spells these blessings grant.
+
+    Your left hand becomes elongated and claw-like. You gain the following benefits:
+
+    - You can cast *cure wounds* a number of times equal to your Charisma modifier (minimum once). You must use your left hand when performing the somatic components.
+    - Your left hand becomes a natural melee weapon. It deals 1d8 slashing damage.
+
+- name: "Practitioner of the Old Ways: Shargaas, of the Deep Darkness"
+  group: Demoniac
+  summary: "Shargaas' daily blessing. Free *darkness* as many times as your Charisma modifier (at least once), darkvision that sees through magical darkness, and advantage on Stealth in dim light or darkness."
+  text: |
+    You know how to practice ancient rites of worship used by the chosen of the orcish deities. When you finish a long rest, you can make an offering to Shargaas, gaining his blessing until you start your next long rest. If you have more than one Practitioner of the Old Ways awakening, you choose one deity each time, since you can have only one of these blessings at a time. Constitution is your spellcasting ability for any spells these blessings grant.
+
+    Your eyes lose all color, becoming white, black or a shade of grey so long as you have this blessing. You gain the following benefits:
+
+    - You can cast *darkness* without components or expending spell slots a number of times equal to your Charisma modifier (minimum once).
+    - Magical darkness doesn't impede your darkvision.
+    - You have advantage on Stealth checks to remain unseen while in dim light or darkness.
+
+- name: "Practitioner of the Old Ways: Yurtus, the White Hand"
+  group: Demoniac
+  summary: Yurtus' daily blessing. Resistance to necrotic damage, advantage on Constitution saves against poison and disease, and once per long rest an action that poisons a creature within 30 feet.
+  text: |
+    You know how to practice ancient rites of worship used by the chosen of the orcish deities. When you finish a long rest, you can make an offering to Yurtus, gaining his blessing until you start your next long rest. If you have more than one Practitioner of the Old Ways awakening, you choose one deity each time, since you can have only one of these blessings at a time. Constitution is your spellcasting ability for any spells these blessings grant.
+
+    Your forearms develop unsightly blemishes, and your hands take on a chalky, white color. You gain the following benefits:
+
+    - You gain resistance to necrotic damage.
+    - You have advantage on Constitution saving throws against poison and disease.
+    - As an action, you can force a creature within 30 feet of you that needs to breathe to make a Constitution saving throw or become poisoned for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on a success. After you use this feature, you can't use it again until you complete a long rest.
+
+- name: Labyrinthine Mind
+  group: Demoniac
+  summary: "Darkvision to 60 feet and perfect recall of paths you've traveled; from 5th level, a d100 roll at or under your level casts *find the path*, a miss brings short-term madness."
+  text: |
+    Your body and mind have adapted to darkness, and you are capable of discovering hidden paths, though you risk the madness of Baphomet in doing so. You gain the following benefits:
+
+    - You gain darkvision out to 60 feet.
+    - You can perfectly recall any path you have traveled.
+    - When you reach 5th level, you can use your action to attempt to discover the shortest route to a location by rolling percentile dice. If you roll a number equal to or lower than your level, you immediately cast the *find the path* spell without expending a spell slot or material components. If you fail to cast this spell, you suffer from an effect from the short-term madness table for 1 minute, using the number you rolled on the percentile dice to determine the effect, and you can't use this ability again until you finish a long rest. If you successfully cast this spell, you can't use this ability again for 1d6 days.

@@ -1,0 +1,231 @@
+---
+title: Fey Knight
+description: A Martial Archetype for oath-bound champions of the Fey Courts, who cast their Court's spells and invoke its blessing in battle.
+sidebar:
+  order: 2
+# Its card and column on the Fighter overview. The features come from the headings below:
+# every ## heading followed by a line like *3rd-level Fey Knight feature* is a feature.
+subclass:
+  class: Fighter
+  summary: Joins the Autumn, Spring, Star, Summer or Winter Court, casts its spells with Charisma, invokes its blessing in battle, and at 18th level unleashes its magic with every Action Surge.
+---
+
+import CourtPicker from '~/components/dnd/CourtPicker.astro';
+
+Champions of the Fey Courts, oath-bound sentinels and acting vessels to their respective Lords and Ladies. Fey Knights train relentlessly for years, harnessing the potent, yet fickle, magic of feykind. They are able to manifest the essence of their respective Court, as well as possess fortified minds. A sight to behold in combat, they demonstrate the grace of the fey in every step.
+
+<CourtPicker />
+
+## Fey Courtier
+
+*3rd-level Fey Knight feature*
+
+When you gain this archetype, choose a Fey Court among Autumn, Spring, Star, Summer and Winter. You become a member of that Court and gain access to certain benefits depending on your chosen court, as described in your class features. In addition, you learn to speak, read, and write Sylvan, and whenever you make a Charisma check when interacting with fey, you have advantage on the roll.
+
+## Court Magic
+
+*3rd-level Fey Knight feature*
+
+You gain the ability to cast a limited number of spells associated with your Court when you reach certain levels in this class, as shown on the Court Spells table.
+
+You can cast each of your Court spells once, without providing material components, and you regain the ability to do so when you finish a long rest. In addition, when you use your Second Wind feature, you can choose to regain the ability to cast some of your Court spells with this feature. The chosen spells can have a combined level that is equal to or less than half your proficiency bonus (rounded up).
+
+Charisma is your spellcasting ability for your Court spells. You use your Charisma whenever a Court spell refers to your spellcasting ability. In addition, you use your Charisma modifier when setting the saving throw DC for a Court spell you cast and when making an attack roll with one. If a feature you gain from this archetype requires a saving throw, you also use your Court Magic save DC for it.
+
+<p class="ab-formula">**Court Magic save DC** = 8 + your proficiency bonus + your Charisma modifier</p>
+
+<p class="ab-formula">**Court Magic attack modifier** = your proficiency bonus + your Charisma modifier</p>
+
+<p class="ab-table-title">Court Spells</p>
+
+<div class="ab-court-spells">
+
+| Fighter Level | Summer Court Spells | Autumn Court Spells | Winter Court Spells | Spring Court Spells | Star Court Spells |
+|:-------------:|:--------------------|:--------------------|:--------------------|:--------------------|:------------------|
+| 3rd  | *burning hands*, *heroism* | *bane*, *charm person* | *fog cloud*, [*glacial breath*](/dnd/spells/1st-level/glacial-breath/) | *bless*, *entangle* | *faerie fire*, *guiding bolt* |
+| 7th  | *branding smite*, *flaming sphere* | *detect thoughts*, *enthrall* | *darkness*, [*ice blast*](/dnd/spells/2nd-level/ice-blast/) | *enlarge/reduce*, *lesser restoration* | *invisibility*, *moonbeam* |
+| 13th | *daylight*, *fireball* | *bestow curse*, *compulsion* | *fear*, *sleet storm* | *plant growth*, *remove curse* | *blink*, *nondetection* |
+| 19th | *wall of fire* | *blight* | *ice storm* | *conjure woodland beings* | *greater invisibility* |
+
+</div>
+
+### Court Magic by Level
+
+How many Court spells you have at each level, and how many spell levels one use of Second Wind can bring back. Each row adds to the ones above it.
+
+<div class="ab-scroll">
+<table class="ab-table ab-stack ab-court-levels">
+<thead>
+<tr><th>Level</th><th>New Court spells</th><th>Second Wind brings back</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>3rd–4th</td>
+<td data-l="New spells">Two 1st-level spells</td>
+<td data-l="Second Wind">1 level: one 1st-level spell</td>
+</tr>
+<tr>
+<td>5th–6th</td>
+<td data-l="New spells">None</td>
+<td data-l="Second Wind">2 levels: both 1st-level spells</td>
+</tr>
+<tr>
+<td>7th–9th</td>
+<td data-l="New spells">Two 2nd-level spells</td>
+<td data-l="Second Wind">2 levels: two 1st-level spells, or one 2nd-level spell</td>
+</tr>
+<tr>
+<td>10th–12th<small><a href="#expanded-fey-magic">Expanded Fey Magic</a></small></td>
+<td data-l="New spells">A 1st-level and a 2nd-level spell from another Court</td>
+<td data-l="Second Wind">2 levels</td>
+</tr>
+<tr>
+<td>13th–14th</td>
+<td data-l="New spells">Two 3rd-level spells</td>
+<td data-l="Second Wind">3 levels: one 3rd-level spell, a 2nd and a 1st, or three 1st-level spells</td>
+</tr>
+<tr>
+<td>15th–18th<small><a href="#expanded-fey-magic">Expanded Fey Magic</a></small></td>
+<td data-l="New spells">A 3rd-level spell from another Court</td>
+<td data-l="Second Wind">3 levels</td>
+</tr>
+<tr>
+<td>19th–20th</td>
+<td data-l="New spells">One 4th-level spell</td>
+<td data-l="Second Wind">3 levels; your 4th-level spell comes back only on a long rest</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="ab-table-note">Half your proficiency bonus, rounded up: 1 while it's +2, 2 while it's +3 or +4, 3 while it's +5 or +6. Second Wind can be used once per short or long rest; the Alternate Fighter gets a second use at 14th level.</p>
+
+## Court's Blessing
+
+*3rd-level Fey Knight feature*
+
+For your service, you've been bestowed with your Court's blessing. As a bonus action, you can invoke the blessing of your Court, gaining certain benefits as detailed below, which last for 1 minute.
+
+<div class="ab-traits">
+
+<p data-court="autumn">***Autumn.*** The first time on a turn a creature targets you with an attack, it must first make a Wisdom saving throw. On a failed save, the creature must choose a new target or lose the attack. When you reach 10th level in this class, you can choose the new target of the attack instead. The new target must be a creature other than the attacker that the attack could reach.</p>
+
+<p data-court="autumn">In addition, when you hit a creature with a weapon attack, you can force it to make a Constitution saving throw. On a failed save, it's poisoned until the start of its next turn.</p>
+
+<p data-court="spring">***Spring.*** You channel the revitalizing energies of the Spring Court. At the start of each of your turns, you gain temporary hit points equal to your Charisma modifier. When you reach 10th level in this class, the temporary hit points increase to twice your Charisma modifier.</p>
+
+<p data-court="spring">In addition, when you hit a creature with a weapon attack, you can force it to make a Dexterity saving throw. On a failed save, its speed is halved until the start of its next turn.</p>
+
+<p data-court="star">***Star.*** You channel the light of the Star Court. You shed bright light in a 10-foot radius around you and dim light for an additional 10 feet. Creatures other than you within the area of bright light can't benefit from being invisible. When you reach 10th level in this class, creatures of your choice that start their turn in the area of bright light must succeed on a Constitution saving throw or become blinded until the start of their next turn.</p>
+
+<p data-court="star">In addition, when you hit a creature with a weapon attack, you can magically mark it with starlight until the start of your next turn. The next attack roll made against the marked target has advantage and consumes the mark. A creature can't be marked more than once during a turn.</p>
+
+<p data-court="summer">***Summer.*** You channel the fiery and fervorous magic of the Summer Court. Your speed increases by 10 feet, your reach increases by 5 feet, and you have advantage on Dexterity (Acrobatics) and Strength (Athletics) checks.</p>
+
+<p data-court="summer">In addition, your weapon attacks can deal an extra 1d4 fire damage to a target on a hit. The extra damage increases to 1d6 when you reach 10th level in this class, and to 1d8 when you reach 15th level in this class.</p>
+
+<p data-court="winter">***Winter.*** You channel the harrowing magics of the Winter Court. When another creature you can see within 60 feet of you makes an attack roll, a saving throw, or an ability check, you can use your reaction to cause the roll to have disadvantage.</p>
+
+<p data-court="winter">In addition, once on each of your turns, when you hit a creature with a weapon attack, you can force it to make a Wisdom saving throw. On a failed save, it takes psychic damage equal to your Charisma modifier and is frightened of you until the end of your next turn. The psychic damage increases to twice your Charisma modifier when you reach 10th level in this class.</p>
+
+</div>
+
+You can invoke the blessing of your Court a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+## Fey Lord
+
+*7th-level Fey Knight feature*
+
+The fey magic alters you. You gain proficiency in Wisdom saving throws. If you already have this proficiency, you instead gain proficiency in Intelligence or Charisma saving throws (your choice).
+
+In addition, you add your Charisma modifier to any Wisdom (Insight) checks you make.
+
+## Expanded Fey Magic
+
+*10th-level Fey Knight feature*
+
+You learn how to harness power from other courts. Choose a 1st-level and a 2nd-level spell associated with a Court other than yours from the Court Spells table. The chosen spells become Court spells for you. When you reach 15th level in this class, you can also choose a 3rd-level spell from a Court other than yours to become a Court spell for you.
+
+In addition, you can cast *find steed* once, and you regain the ability to do so when you finish a long rest. Charisma is your spellcasting ability for this spell, and when you cast it with this feature, the type of the steed you summon is always fey.
+
+<div class="ab-note ab-note--box ab-spell-brief">
+<p class="ab-note__title">Find steed in brief</p>
+<p>A 2nd-level conjuration spell from the <em>Player's Handbook</em>, a paladin spell. Casting it takes 10 minutes, a spoken word and a gesture. The steed appears within 30 feet.</p>
+<p>It's a spirit in the form you choose, such as a warhorse, a pony, a camel, an elk, or a mastiff (the DM may allow others). It has that animal's statistics, and with this feature its type is fey. If its Intelligence is 5 or lower, it becomes 6, and it understands one language you speak.</p>
+<p>It serves as your mount in combat and out of it. While you ride it, a spell you cast that targets only you can also target your steed. You can speak with it telepathically within 1 mile, and you can have only one such steed at a time.</p>
+<p>It stays until it drops to 0 hit points or you dismiss it with an action; casting the spell again brings back the same steed at full hit points.</p>
+</div>
+
+## Greater Blessing of the Court
+
+*15th-level Fey Knight feature*
+
+When you use your bonus action to invoke your blessing with your [Court's Blessing](#courts-blessing) feature, and as a bonus action on subsequent turns while the blessing is active, you can teleport to an unoccupied space you can see within 30 feet of you.
+
+You can teleport this way a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+## Fey Champion
+
+*18th-level Fey Knight feature*
+
+When you use your Action Surge, powerful fey magic flashes out of you before or after the additional action (your choice). The flash of magic manifests in a different way depending on your associated court, as described below.
+
+<div class="ab-traits">
+
+<p data-court="autumn">***Autumn.*** Creatures of your choice within 30 feet of you must make a Constitution saving throw. On a failed save, a creature takes necrotic damage equal to your fighter level and has disadvantage on Strength and Dexterity saving throws until the end of its next turn. On a successful save, a creature takes half as much damage and doesn't suffer disadvantage on Strength and Dexterity saving throws.</p>
+
+<p data-court="spring">***Spring.*** Creatures of your choice within 30 feet of you regain hit points equal to your fighter level + your Charisma modifier. When you restore hit points to a creature this way, you can choose to end one of the following conditions affecting it: blinded, deafened, paralyzed, or poisoned.</p>
+
+<p data-court="star">***Star.*** Creatures of your choice within 30 feet of you must make a Constitution saving throw. On a failed save, a creature takes radiant damage equal to your fighter level and is marked with starlight as described in your [Court's Blessing](#courts-blessing) feature. On a successful save, a creature takes half as much damage and isn't marked.</p>
+
+<p data-court="summer">***Summer.*** Creatures of your choice within 30 feet of you must make a Dexterity saving throw. On a failed save, a creature takes fire damage equal to your fighter level and is stunned until the start of its next turn. On a successful save, a creature takes half as much damage and isn't stunned.</p>
+
+<p data-court="winter">***Winter.*** Creatures of your choice within 30 feet of you must make a Wisdom saving throw. On a failed save, a creature takes psychic damage equal to your fighter level and must immediately use its reaction, if available, to fall prone and drop any items it is holding. On a successful save, a creature takes half as much damage and doesn't fall prone or drop any items it is holding.</p>
+
+</div>
+
+## Courts at a Glance
+
+What each Court gives you, in short. The blessing lasts 1 minute; Fey Champion flashes out each time you use Action Surge, at creatures you choose within 30 feet.
+
+<div class="ab-scroll">
+<table class="ab-table ab-stack ab-courts">
+<thead>
+<tr><th>Court</th><th>Blessing<small>3rd level</small></th><th>On a weapon hit<small>3rd level</small></th><th>Fey Champion<small>18th level</small></th></tr>
+</thead>
+<tbody>
+<tr data-court-row="autumn">
+<td>Autumn</td>
+<td data-l="Blessing">The first creature each turn to target you with an attack must pick a new target or lose the attack (Wisdom). From 10th level, you pick the new target.</td>
+<td data-l="On a hit">Poisoned until the start of its next turn (Constitution).</td>
+<td data-l="Fey Champion">Necrotic damage equal to your fighter level, and disadvantage on Strength and Dexterity saves until the end of its next turn (Constitution, half and no disadvantage on a success).</td>
+</tr>
+<tr data-court-row="spring">
+<td>Spring</td>
+<td data-l="Blessing">Temporary hit points equal to your Charisma modifier at the start of each of your turns, twice that from 10th level.</td>
+<td data-l="On a hit">Speed halved until the start of its next turn (Dexterity).</td>
+<td data-l="Fey Champion">Heals your fighter level + your Charisma modifier, and can end blinded, deafened, paralyzed or poisoned on each creature healed.</td>
+</tr>
+<tr data-court-row="star">
+<td>Star</td>
+<td data-l="Blessing">Bright light in 10 feet, dim for 10 more; no one else in the bright light can benefit from being invisible. From 10th level, creatures you choose that start their turn in it are blinded (Constitution).</td>
+<td data-l="On a hit">A starlight mark: the next attack roll against it has advantage.</td>
+<td data-l="Fey Champion">Radiant damage equal to your fighter level, and a starlight mark (Constitution, half and no mark on a success).</td>
+</tr>
+<tr data-court-row="summer">
+<td>Summer</td>
+<td data-l="Blessing">+10 feet of speed, +5 feet of reach, and advantage on Acrobatics and Athletics checks.</td>
+<td data-l="On a hit">+1d4 fire damage, 1d6 from 10th level and 1d8 from 15th (no save).</td>
+<td data-l="Fey Champion">Fire damage equal to your fighter level, and stunned until the start of its next turn (Dexterity, half and no stun on a success).</td>
+</tr>
+<tr data-court-row="winter">
+<td>Winter</td>
+<td data-l="Blessing">Reaction: a creature you can see within 60 feet has disadvantage on an attack roll, saving throw or ability check.</td>
+<td data-l="On a hit">Once per turn: psychic damage equal to your Charisma modifier (twice that from 10th level), and frightened of you until the end of your next turn (Wisdom).</td>
+<td data-l="Fey Champion">Psychic damage equal to your fighter level, and it uses its reaction to fall prone and drop what it's holding (Wisdom, half and neither on a success).</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="ab-table-note">The ability in parentheses is the saving throw, always against your Court Magic save DC. You can invoke the blessing a number of times equal to your proficiency bonus per long rest, and from 15th level each invocation can teleport you (<a href="#greater-blessing-of-the-court">Greater Blessing of the Court</a>). Your Court's spells are in the <a href="#court-magic">Court Spells</a> table.</p>
