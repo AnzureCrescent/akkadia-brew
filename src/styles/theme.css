@@ -5324,3 +5324,120 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-loadout__kind .ab-prow:first-child {
 	padding-top: 0.3rem;
 }
+
+/* Magic item finder (a kind's list) and the Magic Shop: a row naming each Tier or kind starts its part
+   of the table (hidden when sorted by name or price). Phones: Tier and source go on a small line
+   under the name. */
+.sl-markdown-content .ab-mifinder__group th {
+	padding-block: 0.5rem 0.4rem;
+	background: var(--ab-panel);
+	border-top: 1px solid var(--ab-line);
+	color: var(--ab-acc);
+	font-family: var(--ab-display);
+	font-size: 0.8125rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.sl-markdown-content .ab-mifinder tbody tr.ab-mifinder__group:hover {
+	background: none;
+}
+.ab-mifinder__group[hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-mifinder a.ab-weapon-link {
+	color: var(--ab-link);
+}
+.sl-markdown-content .ab-table td small.ab-mifinder__meta {
+	display: none;
+}
+.ab-mifinder__kind {
+	color: var(--ab-muted);
+}
+.ab-mifinder abbr.ab-tag {
+	text-decoration: none;
+	cursor: help;
+}
+.ab-mifinder__max input {
+	width: 5.5rem;
+}
+.ab-mifinder__max small {
+	color: var(--ab-muted);
+}
+@media (min-width: 40.01rem) {
+	.sl-markdown-content .ab-mifinder__table {
+		display: table;
+		width: 100%;
+	}
+	.sl-markdown-content .ab-mifinder td:first-child {
+		min-width: 10rem;
+	}
+	.sl-markdown-content .ab-mifinder td:nth-child(3) {
+		white-space: nowrap;
+	}
+	.sl-markdown-content .ab-mifinder td:nth-child(4) {
+		min-width: 16rem;
+	}
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-mifinder tr.ab-mifinder__group {
+		padding: 0;
+		border-top: 0;
+	}
+	.sl-markdown-content .ab-mifinder .ab-mifinder__group th {
+		display: block;
+		padding-inline: 0.75rem;
+	}
+	.sl-markdown-content .ab-mifinder td.ab-n small {
+		display: inline;
+		margin-inline-start: 0.4rem;
+	}
+	.sl-markdown-content .ab-mifinder :is(td[data-l='Tier'], td[data-l='Source']) {
+		display: none;
+	}
+	.sl-markdown-content .ab-table td small.ab-mifinder__meta {
+		display: block;
+		margin-top: 0;
+		font-size: 0.8125rem;
+	}
+}
+
+/* A magic item's page: stat boxes, the rules, then what the server adds. */
+.sl-markdown-content .ab-mitem__tags {
+	margin-top: 0.75rem;
+}
+.sl-markdown-content .ab-mitem__text {
+	margin-top: 1.25rem;
+	font-size: 1.0625rem;
+}
+.sl-markdown-content .ab-mitem__text ul {
+	padding-inline-start: 1.4rem;
+}
+.sl-markdown-content .ab-mitem__server {
+	margin-top: 1.75rem;
+}
+.sl-markdown-content .ab-mitem__server > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-mitem__server > * + * {
+	margin-top: 0.4rem;
+}
+/* An item's variants table (the spell scroll's levels): short numbers, so it stays a table on phones.
+   The row a list links to (#3rd…) is marked like the whetblade affinities. */
+.sl-markdown-content .ab-mitem__variants {
+	display: table;
+	width: 100%;
+}
+.sl-markdown-content .ab-mitem__variants tr {
+	scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+}
+.sl-markdown-content .ab-mitem__variants tr:target td {
+	background: color-mix(in srgb, var(--ab-gold) 16%, transparent);
+}
+.sl-markdown-content .ab-mitem__variants td small {
+	white-space: nowrap;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-mitem__variants :is(th, td) {
+		padding-inline: 0.5rem;
+	}
+}

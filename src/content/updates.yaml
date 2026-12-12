@@ -6,6 +6,18 @@
 
 - date: 2026-12-12
   system: dnd
+  title: Spell scrolls in the shop
+  link: /dnd/magic-items/scrolls/
+  note: "Scrolls and Runes has its own list now, starting with the spell scroll, written for the server's rules: any character casts any scroll with no check, needing only the spell's material components that have a cost. Each level is its own row in the Magic Shop with its own Tier and price: a cantrip scroll is Tier 0 for 2 PdA, 1st and 2nd level are Tier 1 for 2 and 4 PdA, 3rd to 5th are Tier 2 for 4 to 8 PdA, 6th and 7th are Tier 3 for 16 PdA, and 8th and 9th are Tier 4 for 24 PdA. Scrolls up to 5th level can also be bought with gold, from 25 gp to 1,000 gp. In the Loadout Planner, pick a scroll and add its spell after the name, like \"Spell Scroll (3rd Level): Fireball\", and it keeps the right Tier."
+
+- date: 2026-12-12
+  system: dnd
+  title: Consumables and the Magic Shop
+  link: /dnd/shops/magic-shop/
+  note: "Magic items are starting to fill in. Consumables has its own list with a filter, and every item gets a page with its Tier, type, price and the book it comes from. The first one is the soul coin, a Tier 0 item from Descent into Avernus: a coin with a soul bound inside it, worth exactly one Soul Stone, so it costs 1 PdA. It has 3 charges, each giving 1d10 temporary hit points or a question the soul must answer truthfully. The new Shops section starts with the Magic Shop, which lists every magic item in the Tower's stock with its price; the temporal shop and the stores of each plane come later. The Loadout Planner now suggests the items on the site as you type and fills in their Tier."
+
+- date: 2026-12-12
+  system: dnd
   title: Spell scrolls for everyone
   link: /dnd/magic-items/rules/#spell-scrolls
   note: "Any character can now read a spell scroll and cast its spell, whatever their class and whatever the spell's level, as long as they can read the scroll. The spell uses the scroll's own save DC and attack bonus, from DC 13 and +5 for a cantrip up to DC 19 and +11 for a 9th-level spell, whoever reads it. Scrolls still need the spell's material components that have a cost. All of it is in the new Spell Scrolls section of Magic Item Rules."

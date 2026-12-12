@@ -1,0 +1,103 @@
+# Scrolls and runes: spell scrolls and spell runes, on /dnd/magic-items/scrolls/, in the Magic Shop, and
+# each on its own page at /dnd/magic-items/<name>/. Order doesn't matter: the site sorts them by Tier,
+# then A to Z (an item's variants keep their order here).
+#
+# The fields are the same as in consumables.yaml (see its header), plus:
+#   variants:      for an item sold in several versions with their own Tier and price (the spell
+#                  scroll's levels). Each variant is its own row in the lists, the Magic Shop and the
+#                  Loadout Planner, and a row in a table on the item's page. An item with variants has no
+#                  tier, price or price_note of its own. Each variant has:
+#                    name:       its cell in the table's first column: "Cantrip", "1st"
+#                    full:       its name in the lists and the planner: "Spell Scroll (1st Level)"
+#                    tier, price, price_note (optional), summary: as for an item
+#                    table:      optional: the table's other columns, in order: { Save DC: 13, Attack Bonus: "+5" }
+#                                (quote "+5", or it reads as the number 5)
+#   variant_label: the heading of the table's first column: "Spell Level"
+#   text:          a line with only {table} on it places the table there; without one it goes after the text
+#   srd:           true when the text is adapted from the SRD 5.1, to show its attribution
+
+- name: Spell Scroll
+  type: Scroll
+  book: DMG
+  srd: true
+  summary: "Holds one spell that any character can cast once, at the scroll's own save DC and attack bonus."
+  text: |
+    A spell scroll bears the words of a single spell, written in a mystical cipher. Any character can read the scroll and cast its spell, whether or not the spell is on their class's spell list, and whatever the spell's level. You still need to meet the basic requirements for using a scroll, such as being able to read its language or arcane symbols, and you need the spell's material components that have a cost, which the scroll consumes if the spell does. Casting the spell by reading the scroll requires the spell's normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.
+
+    The level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's Tier and price, as shown in the Spell Scroll table. The save DC and attack bonus are the scroll's own, whoever reads it.
+
+    {table}
+
+    A [wizard](/dnd/classes/wizard/) spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a spell scroll, the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.
+  server: |
+    This is the server's version of the book's spell scroll. In the book, a scroll is unintelligible unless its spell is on your class's spell list, a spell of a higher level than you can cast needs an ability check, and no material components are needed. Here any character can cast any scroll with no check, but needs the material components that have a cost. The full rules are under [Spell Scrolls](/dnd/magic-items/rules/#spell-scrolls).
+
+    Scrolls of 5th level or lower can also be bought with gold, at the price in the table.
+  variant_label: Spell Level
+  variants:
+    - name: Cantrip
+      full: Spell Scroll (Cantrip)
+      tier: 0
+      price: 2
+      price_note: or 25 gp
+      summary: "Any character casts its cantrip once: save DC 13, +5 to hit."
+      table: { Save DC: 13, Attack Bonus: "+5" }
+    - name: 1st
+      full: Spell Scroll (1st Level)
+      tier: 1
+      price: 2
+      price_note: or 75 gp
+      summary: "Any character casts its 1st-level spell once: save DC 13, +5 to hit."
+      table: { Save DC: 13, Attack Bonus: "+5" }
+    - name: 2nd
+      full: Spell Scroll (2nd Level)
+      tier: 1
+      price: 4
+      price_note: or 150 gp
+      summary: "Any character casts its 2nd-level spell once: save DC 13, +5 to hit."
+      table: { Save DC: 13, Attack Bonus: "+5" }
+    - name: 3rd
+      full: Spell Scroll (3rd Level)
+      tier: 2
+      price: 4
+      price_note: or 300 gp
+      summary: "Any character casts its 3rd-level spell once: save DC 15, +7 to hit."
+      table: { Save DC: 15, Attack Bonus: "+7" }
+    - name: 4th
+      full: Spell Scroll (4th Level)
+      tier: 2
+      price: 8
+      price_note: or 500 gp
+      summary: "Any character casts its 4th-level spell once: save DC 15, +7 to hit."
+      table: { Save DC: 15, Attack Bonus: "+7" }
+    - name: 5th
+      full: Spell Scroll (5th Level)
+      tier: 2
+      price: 8
+      price_note: or 1,000 gp
+      summary: "Any character casts its 5th-level spell once: save DC 17, +9 to hit."
+      table: { Save DC: 17, Attack Bonus: "+9" }
+    - name: 6th
+      full: Spell Scroll (6th Level)
+      tier: 3
+      price: 16
+      summary: "Any character casts its 6th-level spell once: save DC 17, +9 to hit."
+      table: { Save DC: 17, Attack Bonus: "+9" }
+    - name: 7th
+      full: Spell Scroll (7th Level)
+      tier: 3
+      price: 16
+      summary: "Any character casts its 7th-level spell once: save DC 18, +10 to hit."
+      table: { Save DC: 18, Attack Bonus: "+10" }
+    - name: 8th
+      full: Spell Scroll (8th Level)
+      tier: 4
+      price: 24
+      summary: "Any character casts its 8th-level spell once: save DC 18, +10 to hit."
+      table: { Save DC: 18, Attack Bonus: "+10" }
+    - name: 9th
+      full: Spell Scroll (9th Level)
+      tier: 4
+      price: 24
+      summary: "Any character casts its 9th-level spell once: save DC 19, +11 to hit."
+      table: { Save DC: 19, Attack Bonus: "+11" }

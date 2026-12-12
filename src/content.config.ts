@@ -303,6 +303,56 @@ const modification = z.strictObject({
 });
 
 /**
+ * One version of a magic item that comes in several (each level of spell scroll): its own row in the
+ * lists, with its own Tier and price, and a row in the table on the item's page.
+ */
+const magicItemVariant = z.strictObject({
+	/** Its cell in the table's first column: "Cantrip", "1st". */
+	name: text,
+	/** Its name in the lists and the Loadout Planner: "Spell Scroll (1st Level)". */
+	full: text,
+	tier: z.number().int().min(0).max(4),
+	/** In PdA (Soul Stones). */
+	price: z.number().int().min(0),
+	/** Added after the price: "or 25 gp". */
+	price_note: text.optional(),
+	/** One line for the lists. */
+	summary: text,
+	/** The table's other columns, in order: { Save DC: 13, Attack Bonus: '+5' }. */
+	table: z.record(z.string(), z.union([text, z.number()])).optional(),
+});
+
+/** A magic item in one of the kind files (src/content/dnd/consumables.yaml, scrolls.yaml); see their headers. */
+const magicItem = z.strictObject({
+	name: text,
+	/** Not for an item with variants: each variant has its own. */
+	tier: z.number().int().min(0).max(4).optional(),
+	/** In PdA (Soul Stones). Not for an item with variants. */
+	price: z.number().int().min(0).optional(),
+	/** Added after the price: "for 20 arrows". */
+	price_note: text.optional(),
+	/** The heading of the variants table's first column: "Spell Level". */
+	variant_label: text.optional(),
+	variants: z.array(magicItemVariant).optional(),
+	/** true when the text comes from the SRD 5.1: the page shows its attribution. */
+	srd: z.literal(true).optional(),
+	/** The type line without rarity: "Wondrous item", "Potion". */
+	type: text,
+	/** true, or how the book finishes "requires attunement": "by a spellcaster". */
+	attunement: z.union([z.literal(true), text]).optional(),
+	/** HB or a key of BOOKS in src/lib/dnd/magic-items.ts (checked there). */
+	book: text,
+	/** One line for the tables. */
+	summary: text,
+	/** The rules, in Markdown. */
+	text: text,
+	/** What the server adds, in Markdown. */
+	server: text.optional(),
+	/** Filled in by the loader: the fields above rendered as HTML. */
+	html: z.record(z.string(), z.string()).optional(),
+});
+
+/**
  * Loads a YAML list whose entries each have a Markdown `text:` (src/content/dnd/invocations.yaml and
  * src/content/dnd/infusions.yaml), and renders each text with the site's Markdown processor, so it
  * gets the same condition links, base-path links and HTML as a Markdown page. Each entry's id is its
@@ -876,6 +926,18 @@ export const collections = {
 			/** The rules, in Markdown. */
 			text: text,
 		}),
+	}),
+
+	/** src/content/dnd/consumables.yaml (see its header): magic items used up when used, in src/lib/dnd/magic-items.ts. */
+	dndConsumables: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/consumables.yaml', ['server']),
+		schema: magicItem,
+	}),
+
+	/** src/content/dnd/scrolls.yaml (see its header): spell scrolls and runes, in src/lib/dnd/magic-items.ts. */
+	dndScrolls: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/scrolls.yaml', ['server']),
+		schema: magicItem,
 	}),
 
 	updates: defineCollection({

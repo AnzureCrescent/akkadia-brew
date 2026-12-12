@@ -1,0 +1,128 @@
+---
+/**
+ * One page per magic item, built from the kind files (src/content/dnd/consumables.yaml, scrolls.yaml…)
+ * by src/lib/dnd/magic-items.ts. Address: /dnd/magic-items/<item>/. The sidebar marks its kind's list
+ * (src/route-middleware.ts). An item with variants (the spell scroll's levels) shows their Tiers and
+ * prices as ranges and gets a table of them, where its text has a {table} line or else after the text.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getMagicItems, priceText, rangeText, slotsText } from '../../../lib/dnd/magic-items';
+import { slugify } from '../../../lib/slug';
+
+export async function getStaticPaths() {
+	const { pages } = await getMagicItems();
+	return pages.map((i) => ({ params: { item: i.slug } }));
+}
+
+const { pages, kinds, shopHref, loadoutHref } = await getMagicItems();
+const item = pages.find((i) => i.slug === Astro.params.item)!;
+const kind = kinds.find((k) => k.key === item.kind)!;
+const varies = item.variants.length > 0;
+const tiers = rangeText(item.tiers);
+const tableId = slugify(item.name);
+---
+
+<StarlightPage frontmatter={{ title: item.name, description: item.summary, tableOfContents: false }}>
+	<p class="ab-eyebrow">
+		<em>Tier {tiers} {item.kindOne}</em> · <a href={kind.href}>All {kind.label.toLowerCase()}</a> ·{' '}
+		<a href={shopHref}>Magic Shop</a>
+	</p>
+	<div class="ab-mitem">
+		<div class="ab-spell__stats">
+			<div>
+				<b>Tier</b>
+				<span>
+					{
+						varies ? (
+							<>
+								{tiers} · <a href={`#${tableId}`}>by {item.variantLabel.toLowerCase()}</a>
+							</>
+						) : (
+							<>
+								{tiers} · <a href={loadoutHref}>{slotsText(item.tiers[0])}</a>
+							</>
+						)
+					}
+				</span>
+			</div>
+			<div>
+				<b>Type</b>
+				<span>{item.type}</span>
+			</div>
+			<div>
+				<b>Price</b>
+				<span>{varies ? `${rangeText(item.prices)} PdA` : priceText({ price: item.prices[0], priceNote: item.priceNote })}</span>
+			</div>
+			<div>
+				<b>Source</b>
+				<span>{item.bookName}</span>
+			</div>
+		</div>
+		{item.attunement && <p class="ab-mitem__tags"><span class="ab-badge">{item.attunement}</span></p>}
+		<div class="ab-mitem__text" set:html={item.html} />
+		{
+			varies && (
+				<>
+					<p class="ab-table-title" id={tableId}>
+						{item.name}
+					</p>
+					<div class="ab-scroll">
+						<table class="ab-table ab-mitem__variants">
+							<thead>
+								<tr>
+									<th>{item.variantLabel}</th>
+									<th class="ab-c">Tier</th>
+									<th>Price</th>
+									{item.columns.map((c) => (
+										<th class="ab-c">{c}</th>
+									))}
+								</tr>
+							</thead>
+							<tbody>
+								{item.variants.map((v) => (
+									<tr id={v.id}>
+										<td>{v.name}</td>
+										<td data-l="Tier" class="ab-c">
+											{v.tier}
+										</td>
+										<td data-l="Price">
+											{v.price} PdA{v.priceNote && <small>{v.priceNote}</small>}
+										</td>
+										{v.cells.map((c, n) => (
+											<td data-l={item.columns[n]} class="ab-c">
+												{c}
+											</td>
+										))}
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+					<p class="ab-table-note">
+						An item’s Tier sets the <a href={loadoutHref}>loadout slots</a> it takes.
+					</p>
+				</>
+			)
+		}
+		{item.htmlAfter && <div class="ab-mitem__text" set:html={item.htmlAfter} />}
+		{
+			item.serverHtml && (
+				<div class="ab-note ab-mitem__server">
+					<p class="ab-note__title">On the Torre de Akkadia</p>
+					<Fragment set:html={item.serverHtml} />
+				</div>
+			)
+		}
+		{
+			item.srd && (
+				<p class="ab-srd">
+					This item’s rules are adapted from material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of
+					the Coast LLC and available at{' '}
+					<a href="https://dnd.wizards.com/resources/systems-reference-document">https://dnd.wizards.com/resources/systems-reference-document</a>.
+					The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at{' '}
+					<a href="https://creativecommons.org/licenses/by/4.0/legalcode">https://creativecommons.org/licenses/by/4.0/legalcode</a>.
+				</p>
+			)
+		}
+	</div>
+</StarlightPage>

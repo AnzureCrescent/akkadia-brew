@@ -1,0 +1,267 @@
+import { getCollection } from 'astro:content';
+import { failOnProblems, findDuplicates } from '../checks';
+import { slugify } from '../slug';
+import { withBase } from '../url';
+
+/**
+ * The magic item lists: one data file per kind (src/content/dnd/consumables.yaml, scrolls.yaml).
+ * Each item gets a page at /dnd/magic-items/<name>/, a row in its kind's finder, and a row in the
+ * Magic Shop (/dnd/shops/magic-shop/), which sells everything in the Tower's stock. An item with
+ * variants (the spell scroll's levels) gets one page with a table of them, and a row per variant in
+ * the lists and the Loadout Planner, each with its own Tier and price.
+ */
+
+/** Where an item comes from: HB for the server's own, or a book. Add a book here when an item first needs it. */
+export const BOOKS: Record<string, { name: string; short: string }> = {
+	HB: { name: 'This server’s own homebrew', short: 'the server’s own' },
+	'BG:DA': { name: 'Baldur’s Gate: Descent into Avernus', short: 'Descent into Avernus' },
+	DMG: { name: 'Dungeon Master’s Guide', short: 'Dungeon Master’s Guide' },
+	XGE: { name: 'Xanathar’s Guide to Everything', short: 'Xanathar’s' },
+	TCE: { name: 'Tasha’s Cauldron of Everything', short: 'Tasha’s' },
+};
+
+/** The kinds of magic items, as on the overview and in the Loadout Planner. Only kinds with a data file are here. */
+export const KINDS = [
+	{
+		key: 'consumables',
+		collection: 'dndConsumables',
+		label: 'Consumables',
+		one: 'consumable',
+		/** The Loadout Planner's key for the kind. */
+		planner: 'c',
+		/** Words to try in the finder's search box. */
+		example: 'soul or healing',
+	},
+	{
+		key: 'scrolls',
+		collection: 'dndScrolls',
+		label: 'Scrolls and Runes',
+		one: 'scroll',
+		planner: 's',
+		example: '3rd or cantrip',
+	},
+] as const;
+export type KindKey = (typeof KINDS)[number]['key'];
+
+/** The finder's Type chips for consumables, read from the item's type line. */
+export const CATEGORIES = ['Potion', 'Poison', 'Ammunition', 'Other'] as const;
+export type Category = (typeof CATEGORIES)[number];
+const categoryOf = (type: string): Category =>
+	/^potion/i.test(type) ? 'Potion' : /^poison/i.test(type) ? 'Poison' : /^ammunition/i.test(type) ? 'Ammunition' : 'Other';
+
+/**
+ * A row in the lists, the Magic Shop and the Loadout Planner: an item, or one variant of it (then its
+ * name is the variant's full name, and href points at the variant's row on the item's page).
+ */
+export interface MagicItem {
+	name: string;
+	/** The item's page. */
+	slug: string;
+	href: string;
+	/** For sorting by name: variants in their own order, not A to Z. */
+	sortName: string;
+	kind: KindKey;
+	kindLabel: string;
+	/** "consumable" */
+	kindOne: string;
+	tier: number;
+	price: number;
+	priceNote?: string;
+	type: string;
+	category: Category;
+	/** "Requires attunement", "Requires attunement by a spellcaster" */
+	attunement?: string;
+	book: string;
+	bookName: string;
+	summary: string;
+	html: string;
+	serverHtml?: string;
+}
+
+/** One variant on an item's page: a row of its table. */
+export interface MagicItemVariant {
+	name: string;
+	full: string;
+	/** Its row's id on the item's page. */
+	id: string;
+	tier: number;
+	price: number;
+	priceNote?: string;
+	/** The table's other columns, in the order of MagicItemPage.columns. */
+	cells: string[];
+}
+
+/** An item's own page at /dnd/magic-items/<slug>/. */
+export interface MagicItemPage extends Omit<MagicItem, 'tier' | 'price' | 'priceNote' | 'sortName'> {
+	/** Lowest and highest Tier (the same for an item without variants). */
+	tiers: [number, number];
+	/** Lowest and highest price in PdA. */
+	prices: [number, number];
+	priceNote?: string;
+	/** The rules after the variants table, when the text places it with a {table} line. */
+	htmlAfter?: string;
+	srd: boolean;
+	variantLabel: string;
+	columns: string[];
+	variants: MagicItemVariant[];
+}
+
+export interface MagicItemData {
+	/** Every row (items, and each variant of an item that has them), by kind, then Tier, then A to Z. */
+	items: MagicItem[];
+	/** Every item's page. */
+	pages: MagicItemPage[];
+	/** The kinds that have items, with their list pages. */
+	kinds: { key: KindKey; label: string; one: string; planner: string; href: string; count: number }[];
+	overviewHref: string;
+	rulesHref: string;
+	plannerHref: string;
+	shopHref: string;
+	pdaHref: string;
+	loadoutHref: string;
+}
+
+let cached: Promise<MagicItemData> | undefined;
+
+/**
+ * Loads every magic item. Stops the build if a name repeats (two items would share a page, or two
+ * rows a name), an item's page would take the address of a Magic Items page (rules, planner,
+ * consumables…), its book isn't in BOOKS, it has both variants and its own Tier or price (or
+ * neither), or its text has a {table} line with no variants to fill it.
+ */
+export function getMagicItems(): Promise<MagicItemData> {
+	if (import.meta.env.DEV) return load();
+	return (cached ??= load());
+}
+
+/** "1 PdA", "4 PdA for 20 arrows" */
+export const priceText = (i: Pick<MagicItem, 'price' | 'priceNote'>) => `${i.price} PdA${i.priceNote ? ` ${i.priceNote}` : ''}`;
+/** "2" for [2, 2], "2–24" for [2, 24]: an item page's Tiers or prices. */
+export const rangeText = ([a, b]: [number, number]) => (a === b ? String(a) : `${a}–${b}`);
+
+/** "no loadout slots", "1 loadout slot", "3 loadout slots" */
+export const slotsText = (tier: number) =>
+	tier === 0 ? 'no loadout slots' : tier === 1 ? '1 loadout slot' : `${tier} loadout slots`;
+
+async function load(): Promise<MagicItemData> {
+	const problems: string[] = [];
+	const pages = await getCollection('docs', (p) => p.id.startsWith('dnd/magic-items'));
+	const reserved = new Set(pages.map((p) => p.id.slice('dnd/magic-items/'.length)).filter(Boolean));
+	const items: MagicItem[] = [];
+	const itemPages: MagicItemPage[] = [];
+	const TABLE = /<p>\{table\}<\/p>/;
+
+	for (const kind of KINDS) {
+		const where = `src/content/dnd/${kind.key}.yaml`;
+		const list = (await getCollection(kind.collection)).sort((a, b) => Number(a.id) - Number(b.id));
+		for (const { data: d, rendered } of list) {
+			const at = `${where} (${d.name})`;
+			const slug = slugify(d.name);
+			if (reserved.has(slug)) {
+				problems.push(`${at}: its page would have the same address as src/content/docs/dnd/magic-items/${slug}.mdx. Rename one.`);
+			}
+			if (!BOOKS[d.book]) {
+				problems.push(`${at}: the book "${d.book}" isn't in BOOKS in src/lib/dnd/magic-items.ts. Add it there with its full name.`);
+			}
+			const variants = d.variants ?? [];
+			if (variants.length && (d.tier !== undefined || d.price !== undefined || d.price_note !== undefined)) {
+				problems.push(`${at}: it has variants, so its Tier and price go on each variant, not on the item.`);
+			}
+			if (!variants.length && (d.tier === undefined || d.price === undefined)) {
+				problems.push(`${at}: it needs a tier and a price (or variants, each with its own).`);
+			}
+			const html = rendered?.html ?? '';
+			const [before, ...after] = html.split(TABLE);
+			if (!variants.length && after.length) {
+				problems.push(`${at}: its text has a {table} line, but it has no variants to fill the table.`);
+			}
+			const columns = [...new Set(variants.flatMap((v) => Object.keys(v.table ?? {})))];
+			const href = withBase(`dnd/magic-items/${slug}/`);
+			const base = {
+				name: d.name.replace(/'/g, '’'),
+				slug,
+				href,
+				kind: kind.key,
+				kindLabel: kind.label,
+				kindOne: kind.one,
+				type: d.type,
+				category: categoryOf(d.type),
+				attunement:
+					d.attunement === undefined ? undefined : d.attunement === true ? 'Requires attunement' : `Requires attunement ${d.attunement}`,
+				book: d.book,
+				bookName: BOOKS[d.book]?.name ?? d.book,
+				summary: d.summary,
+				html,
+				serverHtml: d.html?.server,
+			};
+			const rows: MagicItem[] = variants.length
+				? variants.map((v, n) => ({
+						...base,
+						name: v.full.replace(/'/g, '’'),
+						href: `${href}#${slugify(v.name)}`,
+						sortName: `${base.name.toLowerCase()} ${String(n).padStart(2, '0')}`,
+						tier: v.tier,
+						price: v.price,
+						priceNote: v.price_note,
+						summary: v.summary,
+					}))
+				: [{ ...base, sortName: base.name.toLowerCase(), tier: d.tier ?? 0, price: d.price ?? 0, priceNote: d.price_note }];
+			items.push(...rows);
+			itemPages.push({
+				...base,
+				html: before,
+				htmlAfter: after.length ? after.join('') : undefined,
+				tiers: [Math.min(...rows.map((r) => r.tier)), Math.max(...rows.map((r) => r.tier))],
+				prices: [Math.min(...rows.map((r) => r.price)), Math.max(...rows.map((r) => r.price))],
+				priceNote: variants.length ? undefined : d.price_note,
+				srd: d.srd === true,
+				variantLabel: d.variant_label ?? 'Version',
+				columns,
+				variants: variants.map((v) => ({
+					name: v.name,
+					full: v.full,
+					id: slugify(v.name),
+					tier: v.tier,
+					price: v.price,
+					priceNote: v.price_note,
+					cells: columns.map((c) => (v.table?.[c] === undefined ? '—' : String(v.table[c]))),
+				})),
+			});
+		}
+	}
+
+	// Every page, and every variant's row, needs a name of its own.
+	const variantRows = items.filter((i) => itemPages.find((p) => p.slug === i.slug)!.variants.length);
+	problems.push(
+		...findDuplicates(
+			[...itemPages, ...variantRows].map((i) => ({ name: i.name, where: `src/content/dnd/${i.kind}.yaml (${i.name})` })),
+			'magic item',
+			'Every magic item has its own page at /dnd/magic-items/<name>/, and each variant (a spell scroll’s level) its own row in the lists.',
+		),
+	);
+	failOnProblems('the magic items (src/content/dnd/)', problems);
+
+	const order = KINDS.map((k) => k.key as string);
+	items.sort(
+		(a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || a.tier - b.tier || a.sortName.localeCompare(b.sortName, 'en'),
+	);
+
+	return {
+		items,
+		pages: itemPages,
+		kinds: KINDS.map((k) => ({
+			key: k.key,
+			label: k.label,
+			one: k.one,
+			planner: k.planner,
+			href: withBase(`dnd/magic-items/${k.key}/`),
+			count: items.filter((i) => i.kind === k.key).length,
+		})).filter((k) => k.count > 0),
+		overviewHref: withBase('dnd/magic-items/'),
+		rulesHref: withBase('dnd/magic-items/rules/'),
+		plannerHref: withBase('dnd/magic-items/planner/'),
+		shopHref: withBase('dnd/shops/magic-shop/'),
+		pdaHref: withBase('dnd/checkpoints-and-downtime/#soul-stones-pda'),
+		loadoutHref: withBase('dnd/magic-items/rules/#your-loadout'),
+	};
+}

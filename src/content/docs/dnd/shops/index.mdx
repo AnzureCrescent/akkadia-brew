@@ -1,0 +1,31 @@
+---
+title: Shops
+description: Where items are bought on the Torre de Akkadia, the magic shop, the temporal shop and the stores of each plane.
+sidebar:
+  label: Shops overview
+  order: 0
+---
+
+import SectionCards from '~/components/SectionCards.astro';
+
+Magic items are bought with [Soul Stones (PdA)](/dnd/checkpoints-and-downtime/#soul-stones-pda) and declared in the server's market channel, as [Buying Magic Items](/dnd/magic-items/rules/#buying-magic-items) describes.
+
+## The Shops
+
+<SectionCards
+	cards={[
+		{
+			title: 'Magic Shop',
+			text: 'Every magic item in the Tower’s stock, with its price in PdA.',
+			href: '/dnd/shops/magic-shop/',
+		},
+		{
+			title: 'Temporal Shop',
+			text: 'Opens only for a limited time, depending on what the players do. Closed for now.',
+		},
+		{
+			title: 'Planar Shops',
+			text: 'The everyday stores of each plane, such as those in Tepest and Barovia. Coming later.',
+		},
+	]}
+/>

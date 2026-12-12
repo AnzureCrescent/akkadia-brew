@@ -1,0 +1,17 @@
+---
+title: Scrolls and Runes
+description: Every spell scroll and spell rune on the server, with its Tier, price and source, and a page for each.
+tableOfContents: false
+sidebar:
+  label: Scrolls and runes
+  order: 4
+---
+
+import MagicItemFinder from '~/components/dnd/MagicItemFinder.astro';
+
+{/* The items are in src/content/dnd/scrolls.yaml. A new item shows up here, in the Magic Shop,
+    and on a page of its own by itself. Each level of spell scroll is its own row. */}
+
+Scrolls and runes hold a spell that [any character can cast](/dnd/magic-items/rules/#spell-scrolls). They're sold at the [Magic Shop](/dnd/shops/magic-shop/), and an item's Tier sets the [loadout slots](/dnd/magic-items/rules/#loadout-slots) it takes; a spell scroll's Tier and price go by its spell's level. Choose a name to read the item's rules.
+
+<MagicItemFinder kind="scrolls" />

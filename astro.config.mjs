@@ -256,14 +256,24 @@ export default defineConfig({
 								{ label: 'Mundane Items', slug: 'dnd/mundane-items' },
 								{
 									label: 'Magic Items',
-									// The overview, Magic item rules and the Loadout planner, from src/content/docs/dnd/magic-items/,
-									// then a greyed entry for each kind of item until its list is on the site.
+									// The overview, Magic item rules, the Loadout planner and each kind's list, from
+									// src/content/docs/dnd/magic-items/, then a greyed entry for each kind of item until its list is
+									// on the site. An item's own page (/dnd/magic-items/<item>/) marks its kind's list.
 									collapsed: true,
 									items: [
 										{ autogenerate: { directory: 'dnd/magic-items' } },
-										soon('Consumables', '/dnd/magic-items/#kinds-of-magic-items'),
-										soon('Scrolls and runes', '/dnd/magic-items/#kinds-of-magic-items'),
 										soon('Permanent items', '/dnd/magic-items/#kinds-of-magic-items'),
+									],
+								},
+								{
+									label: 'Shops',
+									// The overview and the Magic shop, from src/content/docs/dnd/shops/, then the shops that
+									// have nothing on the site yet.
+									collapsed: true,
+									items: [
+										{ autogenerate: { directory: 'dnd/shops' } },
+										none('Temporal shop', '/dnd/shops/#the-shops'),
+										soon('Planar shops', '/dnd/shops/#the-shops'),
 									],
 								},
 							],

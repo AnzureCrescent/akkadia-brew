@@ -6,6 +6,7 @@ import { getConditions } from './lib/dnd/conditions';
 import { getDnd } from './lib/dnd/data';
 import { getFeats } from './lib/dnd/feats';
 import { getItems } from './lib/dnd/items';
+import { getMagicItems } from './lib/dnd/magic-items';
 import { getMaterials, TYPE_PAGES } from './lib/dnd/materials';
 import { getSpells } from './lib/dnd/spells';
 import { slugify } from './lib/slug';
@@ -29,6 +30,7 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  *    materials to "On this page".
  * 4. On a spell card, marks its level page in the sidebar. On an echo's page, marks its tier page.
  *    On an armor piece's page, marks Armor tables. On a graft's page, marks the Grafts overview.
+ *    On a magic item's page, marks its kind's list (Consumables…).
  * The Previous/Next links at the bottom of pages are turned off in astro.config.mjs (pagination: false).
  */
 export const onRequest = defineRouteMiddleware(async (context) => {
@@ -109,6 +111,15 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		const sidebarLinks = links(route.sidebar);
 		if (here.startsWith(graftsRoot) && !sidebarLinks.some((l) => normalizePath(l.href) === here)) {
 			for (const l of sidebarLinks) if (normalizePath(l.href) === graftsRoot) l.isCurrent = true;
+		}
+
+		// On a magic item's page (/dnd/magic-items/<item>/), mark its kind's list so the Magic Items group opens there.
+		const itemsRoot = normalizePath(withBase('dnd/magic-items/'));
+		if (here.startsWith(itemsRoot) && !sidebarLinks.some((l) => normalizePath(l.href) === here)) {
+			const { pages, kinds } = await getMagicItems();
+			const item = pages.find((i) => normalizePath(i.href) === here);
+			const list = kinds.find((k) => k.key === item?.kind);
+			if (list) for (const l of sidebarLinks) if (normalizePath(l.href) === normalizePath(list.href)) l.isCurrent = true;
 		}
 
 		// "On this page" for pages whose headings come from data rather than Markdown.

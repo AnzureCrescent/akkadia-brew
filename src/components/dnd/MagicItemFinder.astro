@@ -1,0 +1,254 @@
+---
+/**
+ * A table of magic items, narrowed by any word, Tier, type, source and a top price.
+ * - With `kind` (the Consumables page): that kind's items, a part of the table per Tier.
+ * - Without it (the Magic Shop): everything the Tower sells, a part per kind.
+ * Chips and selects only show when there's more than one thing to pick between (and the shop names
+ * each item's kind in its row only once there are two kinds, for sorting by name or price). Names link to each
+ * item's page (a variant's name, its row there). Data: src/content/dnd/consumables.yaml, scrolls.yaml,
+ * through src/lib/dnd/magic-items.ts.
+ */
+import { BOOKS, CATEGORIES, KINDS, getMagicItems, priceText, type KindKey } from '../../lib/dnd/magic-items';
+
+interface Props {
+	kind?: KindKey;
+}
+const { kind } = Astro.props;
+const shop = !kind;
+const data = await getMagicItems();
+const items = data.items.filter((i) => !kind || i.kind === kind);
+const kinds = data.kinds.filter((k) => !kind || k.key === kind);
+const tiers = [...new Set(items.map((i) => i.tier))].sort();
+const categories = CATEGORIES.filter((c) => items.some((i) => i.category === c));
+const books = Object.keys(BOOKS).filter((b) => items.some((i) => i.book === b));
+const groups = shop
+	? kinds.map((k) => ({ id: k.key, label: k.label, rows: items.filter((i) => i.kind === k.key) }))
+	: tiers.map((t) => ({ id: String(t), label: `Tier ${t}`, rows: items.filter((i) => i.tier === t) }));
+const what = shop ? 'items' : (kinds[0]?.label.toLowerCase() ?? 'items');
+const searchText = (i: (typeof items)[number]) =>
+	[i.name, i.type, i.category, i.kindLabel, i.summary, i.book, i.bookName, i.html.replace(/<[^>]+>/g, ' ')]
+		.join(' ')
+		.replace(/\s+/g, ' ')
+		.toLowerCase();
+---
+
+<div class="ab-finder ab-mifinder" data-pagefind-ignore data-shop={shop ? '' : undefined}>
+	<div class="ab-finder__tools">
+		<input
+			class="ab-input"
+			type="search"
+			data-q
+			placeholder={shop ? 'Filter the shop, e.g. soul or scroll' : `Filter ${what}, e.g. ${KINDS.find((k) => k.key === kind)?.example}`}
+			aria-label={`Filter ${what}`}
+		/>
+		{
+			books.length > 1 && (
+				<label class="ab-select">
+					<span>Source</span>
+					<select data-book>
+						<option value="">Any</option>
+						{books.map((b) => (
+							<option value={b}>{`${b} (${BOOKS[b].short})`}</option>
+						))}
+					</select>
+				</label>
+			)
+		}
+		<label class="ab-num ab-mifinder__max">
+			<span>Up to</span>
+			<input type="number" inputmode="numeric" min="0" step="1" placeholder="any" data-max aria-label="Highest price in PdA" />
+			<small>PdA</small>
+		</label>
+		<label class="ab-select">
+			<span>Sort by</span>
+			<select data-sort>
+				<option value="group">{shop ? 'Kind' : 'Tier'}</option>
+				<option value="name">Name</option>
+				<option value="price">Price</option>
+			</select>
+		</label>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	{
+		shop && kinds.length > 1 && (
+			<div class="ab-chips" role="group" aria-label="Kind">
+				<button type="button" class="ab-chip" data-kind="" aria-pressed="true">
+					All kinds
+				</button>
+				{kinds.map((k) => (
+					<button type="button" class="ab-chip" data-kind={k.key} aria-pressed="false">
+						{k.label}
+					</button>
+				))}
+			</div>
+		)
+	}
+	{
+		tiers.length > 1 && (
+			<div class="ab-chips" role="group" aria-label="Tier">
+				<button type="button" class="ab-chip" data-tier="" aria-pressed="true">
+					All tiers
+				</button>
+				{tiers.map((t) => (
+					<button type="button" class="ab-chip" data-tier={t} aria-pressed="false">
+						Tier {t}
+					</button>
+				))}
+			</div>
+		)
+	}
+	{
+		!shop && categories.length > 1 && (
+			<div class="ab-chips" role="group" aria-label="Type">
+				<button type="button" class="ab-chip" data-cat="" aria-pressed="true">
+					Any type
+				</button>
+				{categories.map((c) => (
+					<button type="button" class="ab-chip" data-cat={c} aria-pressed="false">
+						{c === 'Ammunition' ? c : `${c}s`}
+					</button>
+				))}
+			</div>
+		)
+	}
+	<div class="ab-scroll">
+		<table class="ab-table ab-stack ab-mifinder__table">
+			<thead>
+				<tr>
+					<th>Item</th>
+					<th class="ab-c">Tier</th>
+					<th class="ab-n">Price</th>
+					<th>What it does</th>
+					<th class="ab-c">Source</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					groups.map((g) => (
+						<>
+							<tr class="ab-mifinder__group" data-group={g.id}>
+								<th colspan="5" scope="colgroup">
+									{g.label}
+								</th>
+							</tr>
+							{g.rows.map((i) => (
+								<tr
+									data-row
+									data-group-of={shop ? i.kind : String(i.tier)}
+									data-kind={i.kind}
+									data-tier={i.tier}
+									data-cat={i.category}
+									data-name={i.sortName}
+									data-price={i.price}
+									data-book={i.book}
+									data-text={searchText(i)}
+								>
+									<td data-l="Item">
+										<a class="ab-weapon-link" href={i.href}>
+											{i.name}
+										</a>
+										<small class="ab-mifinder__meta">
+											Tier {i.tier} · {BOOKS[i.book]?.short ?? i.book}
+										</small>
+									</td>
+									<td data-l="Tier" class="ab-c">
+										{i.tier}
+									</td>
+									<td data-l="Price" class="ab-n">
+										{priceText({ price: i.price })}
+										{i.priceNote && <small>{i.priceNote}</small>}
+									</td>
+									<td data-l="Does">
+										{shop && kinds.length > 1 && <span class="ab-mifinder__kind">{i.kindOne[0].toUpperCase() + i.kindOne.slice(1)}. </span>}
+										{i.summary}
+									</td>
+									<td data-l="Source" class="ab-c">
+										<abbr class="ab-tag" title={i.bookName}>
+											{i.book}
+										</abbr>
+									</td>
+								</tr>
+							))}
+						</>
+					))
+				}
+				<tr class="ab-empty" hidden>
+					<td colspan="5">No item fits all of that. Try fewer filters.</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-mifinder')) {
+		const body = root.querySelector('tbody')!;
+		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tr[data-row]')];
+		const groups = [...root.querySelectorAll<HTMLTableRowElement>('tr[data-group]')];
+		const empty = root.querySelector<HTMLTableRowElement>('.ab-empty')!;
+		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
+		const book = root.querySelector<HTMLSelectElement>('select[data-book]');
+		const max = root.querySelector<HTMLInputElement>('[data-max]')!;
+		const sort = root.querySelector<HTMLSelectElement>('[data-sort]')!;
+		const count = root.querySelector<HTMLElement>('[data-count]')!;
+		const original = [...body.children];
+		const picked: Record<string, string> = { kind: '', tier: '', cat: '' };
+
+		function order() {
+			if (sort.value === 'group') {
+				for (const el of original) body.append(el);
+				return;
+			}
+			const by =
+				sort.value === 'price'
+					? (a: HTMLElement, b: HTMLElement) =>
+							Number(a.dataset.price) - Number(b.dataset.price) || a.dataset.name!.localeCompare(b.dataset.name!)
+					: (a: HTMLElement, b: HTMLElement) => a.dataset.name!.localeCompare(b.dataset.name!);
+			for (const el of [...rows].sort(by)) body.append(el);
+			body.append(empty);
+		}
+
+		function draw() {
+			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+			const top = max.value === '' ? Infinity : Number(max.value);
+			const shownIn = new Set<string>();
+			let shown = 0;
+			for (const row of rows) {
+				const d = row.dataset;
+				const ok =
+					(!picked.kind || d.kind === picked.kind) &&
+					(!picked.tier || d.tier === picked.tier) &&
+					(!picked.cat || d.cat === picked.cat) &&
+					(!book?.value || d.book === book.value) &&
+					Number(d.price) <= top &&
+					words.every((w) => d.text!.includes(w));
+				row.hidden = !ok;
+				if (ok) {
+					shown++;
+					shownIn.add(d.groupOf!);
+				}
+			}
+			for (const g of groups) g.hidden = sort.value !== 'group' || !shownIn.has(g.dataset.group!);
+			empty.hidden = shown > 0;
+			count.textContent = `${shown} of ${rows.length}`;
+		}
+
+		for (const attr of ['kind', 'tier', 'cat']) {
+			const buttons = [...root.querySelectorAll<HTMLButtonElement>(`button[data-${attr}]`)];
+			for (const b of buttons) {
+				b.addEventListener('click', () => {
+					for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
+					picked[attr] = b.getAttribute(`data-${attr}`) ?? '';
+					draw();
+				});
+			}
+		}
+		for (const el of [q, max]) el.addEventListener('input', draw);
+		book?.addEventListener('change', draw);
+		sort.addEventListener('change', () => {
+			order();
+			draw();
+		});
+		draw();
+	}
+</script>
