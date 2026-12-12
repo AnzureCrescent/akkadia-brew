@@ -6,6 +6,12 @@
 
 - date: 2026-12-12
   system: dnd
+  title: Spell scrolls for everyone
+  link: /dnd/magic-items/rules/#spell-scrolls
+  note: "Any character can now read a spell scroll and cast its spell, whatever their class and whatever the spell's level, as long as they can read the scroll. The spell uses the scroll's own save DC and attack bonus, from DC 13 and +5 for a cantrip up to DC 19 and +11 for a 9th-level spell, whoever reads it. Scrolls still need the spell's material components that have a cost. All of it is in the new Spell Scrolls section of Magic Item Rules."
+
+- date: 2026-12-12
+  system: dnd
   title: Magic item rules and loadouts
   link: /dnd/magic-items/rules/
   note: "Magic Items is open, starting with its rules. Magic items are bought with PdA in the market channel, from the server's stock, and sold only between players, never from one of your characters to another. What you bring to a session is your loadout: consumables, scrolls and runes, permanent items and grafts each get their own slots (1, 3, 6 or 10, by your character's tier), and an item takes as many slots as its Tier. Tier 0 items are free, one of each. Grafts installed in you always count, and every graft page now shows what each tier takes. Items your class makes or gives you, smithing and echoes take no slots. Declare your loadout before each session: the new Loadout Planner checks it and copies the list for you. A +1 weapon, armor or shield can be improved to +2 or +3 by paying the difference."
