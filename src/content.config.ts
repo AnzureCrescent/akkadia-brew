@@ -775,8 +775,29 @@ export const collections = {
 			color: z.enum(['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple', 'white', 'black']).optional(),
 			keywords: z.array(text).optional(),
 			corruption: text.optional(),
+			/** Catalysts used as extra catalysts in alchemy: what the dice are ("fire damage when the potion
+			 * breaks (or is consumed)"), and the dice and DC it adds at Tier 1, 2, 3 and 4. */
+			alchemy: z
+				.strictObject({
+					effect: text,
+					dice: z.array(text).length(4),
+					dc: z.array(z.number().int()).length(4),
+				})
+				.optional(),
 			/** Filled in by the loader: lore, weapons, armor and corruption as HTML. */
 			html: z.record(z.string(), z.string()),
+		}),
+	}),
+
+	/** src/content/dnd/alchemy-modifiers.yaml: the Alchemical Modifiers table (see its header). */
+	dndAlchemyModifiers: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/alchemy-modifiers.yaml'),
+		schema: z.strictObject({
+			name: text,
+			dc: z.number().int(),
+			catalysts: z.number().int().positive().optional(),
+			needs: z.strictObject({ catalyst: text, tier: z.number().int().min(1).max(4) }).optional(),
+			text: text,
 		}),
 	}),
 

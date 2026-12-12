@@ -39,6 +39,8 @@ export interface Material {
 	color?: string;
 	keywords?: string[];
 	corruptionHtml?: string;
+	/** Catalysts used as extra catalysts in alchemy (Extra Catalysts on the Alchemy page). */
+	alchemy?: { effect: string; dice: string[]; dc: number[] };
 	/** Its Material Modifiers row: added to the crafting DC, and the cost and time multipliers. */
 	dc?: number;
 	cost?: number;
@@ -72,6 +74,9 @@ async function load(): Promise<Material[]> {
 		if (numbers !== 0 && numbers !== 3) {
 			problems.push(`${e.data.name} (${where}) has only some of dc:, cost: and time:. Give it all three, or none.`);
 		}
+		if (e.data.alchemy && e.data.type !== 'Catalysts') {
+			problems.push(`${e.data.name} (${where}) has alchemy:, but only catalysts are used in alchemy.`);
+		}
 		if (e.data.type === 'Catalysts' && (!e.data.sin || !e.data.color || !e.data.lore)) {
 			problems.push(`${e.data.name} (${where}) is a catalyst, so it needs sin:, color: and lore: (how the sin feels).`);
 		}
@@ -93,6 +98,7 @@ async function load(): Promise<Material[]> {
 		color: e.data.color,
 		keywords: e.data.keywords,
 		corruptionHtml: e.data.html.corruption,
+		alchemy: e.data.alchemy,
 		dc: e.data.dc,
 		cost: e.data.cost,
 		time: e.data.time,

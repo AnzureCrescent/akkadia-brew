@@ -298,6 +298,16 @@ export default defineConfig({
 									],
 								},
 								{
+									// The professions in the order of the Professions table (Crafting overview).
+									label: 'Alchemy',
+									collapsed: true,
+									items: [
+										{ label: 'Alchemy rules', slug: 'dnd/crafting/alchemy' },
+										{ label: 'Brew planner', slug: 'dnd/crafting/brew-planner' },
+										soon('Potions', '/dnd/crafting/alchemy/'),
+									],
+								},
+								{
 									label: 'Smithing',
 									collapsed: true,
 									items: [

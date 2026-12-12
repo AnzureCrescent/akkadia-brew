@@ -1,0 +1,302 @@
+---
+/**
+ * The Brew Planner, on its own page (src/content/docs/dnd/crafting/brew-planner.mdx): pick what you're
+ * making (a potion, elixir, or oil; a magic ink; or a basic potion), its Tier, alchemical modifiers
+ * and extra catalysts, and helpers, and it adds up the DC, the time and the catalysts it takes, by the
+ * rules on the Alchemy page. It also shows the time if you take 10 (Standard Actions).
+ *   <BrewPlanner />
+ * Data: the Tier rows in src/lib/dnd/alchemy-calc.ts (shared with this page's script), the modifiers
+ * and extra catalysts from src/lib/dnd/alchemy.ts. Once the server's potions are listed, a potion
+ * picker can set the Tier here.
+ */
+import { getAlchemy } from '../../lib/dnd/alchemy';
+import { ALCHEMY_TIERS } from '../../lib/dnd/alchemy-calc';
+import { signed } from '../../lib/dnd/forge-fit';
+import { withBase } from '../../lib/url';
+
+const { modifiers, catalysts } = await getAlchemy();
+const many = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const needsLabel = (m: (typeof modifiers)[number]) =>
+	m.needs ? `${m.needs.catalyst}, Tier ${m.needs.tier}+` : m.catalysts ? `${many(m.catalysts, 'more catalyst')}` : '';
+const data = {
+	modifiers: modifiers.map((m) => ({ name: m.name, dc: m.dc, catalysts: m.catalysts ?? 0, needs: m.needs ? { catalyst: m.needs.catalyst, tier: m.needs.tier } : null })),
+	catalysts: catalysts.map((c) => ({ name: c.name, effect: c.effect, dice: c.dice, dc: c.dc })),
+	takeTen: withBase('dnd/standard-actions/#taking-10'),
+};
+---
+
+<div class="ab-forge ab-brew" data-ab-brew data-pagefind-ignore>
+	<div class="ab-finder__tools ab-forge__pick">
+		<label class="ab-select">
+			<span>Making</span>
+			<select data-kind aria-label="What you're making">
+				<option value="potion">Potion, elixir, or oil</option>
+				<option value="ink">Magic ink</option>
+				<option value="basic">Basic potion</option>
+			</select>
+		</label>
+		<label class="ab-select" data-tier-box>
+			<span>Tier</span>
+			<select data-tier aria-label="Tier">
+				{ALCHEMY_TIERS.map((t) => <option value={t.tier}>Tier {t.tier}</option>)}
+			</select>
+		</label>
+		<label class="ab-select">
+			<span>Helpers</span>
+			<select data-helpers aria-label="Helpers">
+				<option value="0">None</option>
+				<option value="1">One</option>
+				<option value="2">Two</option>
+			</select>
+		</label>
+	</div>
+
+	<fieldset class="ab-forge__mods" data-mods>
+		<legend>Alchemical modifiers</legend>
+		<div class="ab-forge__list">
+			{
+				modifiers.map((m, i) => (
+					<label class="ab-forge__mod" data-i={i}>
+						<input type="checkbox" />
+						<a href={withBase(`dnd/crafting/alchemy/#${m.anchor}`)} target="_blank" rel="noopener">
+							{m.name}
+						</a>
+						<small>{[`DC ${signed(m.dc)}`, needsLabel(m)].filter(Boolean).join(' · ')}</small>
+					</label>
+				))
+			}
+		</div>
+	</fieldset>
+
+	<fieldset class="ab-forge__mods ab-brew__cats" data-cats>
+		<legend>Extra catalysts <span data-cats-note></span></legend>
+		{
+			catalysts.map((c, i) => (
+				<div class="ab-brew__cat" data-i={i}>
+					<a href={withBase(c.href)} target="_blank" rel="noopener" class="ab-brew__name">
+						<span class="ab-cat__swatch" data-color={c.color} aria-hidden="true" />
+						{c.name}
+					</a>
+					<label class="ab-select ab-brew__tier">
+						<select data-cat-tier aria-label={`${c.name}: Tier`}>
+							<option value="">None</option>
+							{c.dice.map((d, t) => (
+								<option value={t + 1}>
+									Tier {t + 1}: +{d}, DC {signed(c.dc[t])}
+								</option>
+							))}
+						</select>
+					</label>
+					<label class="ab-brew__count" hidden>
+						<span>×</span>
+						<input type="number" min="1" max="9" value="1" data-cat-count aria-label={`How many ${c.name}`} />
+					</label>
+				</div>
+			))
+		}
+	</fieldset>
+
+	<div class="ab-forge__result" data-result aria-live="polite">
+		<p class="ab-forge__hint" data-hint hidden></p>
+		<div data-out>
+			<div class="ab-stats">
+				<div class="ab-stat"><b>DC</b><span data-total-dc></span></div>
+				<div class="ab-stat"><b>Time</b><span data-total-time></span></div>
+				<div class="ab-stat"><b>Catalysts</b><span data-total-cats></span></div>
+			</div>
+			<p class="ab-forge__dmg" data-effect hidden></p>
+			<p class="ab-forge__dmg" data-t10></p>
+			<div class="ab-scroll">
+				<table class="ab-table ab-stack ab-forge__steps">
+					<thead>
+						<tr><th>Step</th><th class="ab-n">DC</th><th>Catalysts</th><th class="ab-n">Time</th></tr>
+					</thead>
+					<tbody data-steps></tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+	<script type="application/json" data-brew-data set:html={JSON.stringify(data)} />
+</div>
+
+<script>
+	import { ALCHEMY_TIERS, BASIC_CATALYSTS, BASIC_DC, CAMP_HOURS, lowestMaterialTier, takeTenHours, toDt } from '../../lib/dnd/alchemy-calc';
+	import { signed } from '../../lib/dnd/forge-fit';
+
+	interface Data {
+		modifiers: { name: string; dc: number; catalysts: number; needs: { catalyst: string; tier: number } | null }[];
+		catalysts: { name: string; effect: string; dice: string[]; dc: number[] }[];
+		takeTen: string;
+	}
+
+	const box = document.querySelector<HTMLElement>('[data-ab-brew]');
+	if (box) {
+		const data: Data = JSON.parse(box.querySelector('[data-brew-data]')!.textContent || '{}');
+		const $ = <T extends Element>(s: string) => box.querySelector<T>(s)!;
+		const kindSel = $<HTMLSelectElement>('[data-kind]');
+		const tierSel = $<HTMLSelectElement>('[data-tier]');
+		const tierBox = $<HTMLElement>('[data-tier-box]');
+		const helpSel = $<HTMLSelectElement>('[data-helpers]');
+		const modsBox = $<HTMLElement>('[data-mods]');
+		const catsBox = $<HTMLElement>('[data-cats]');
+		const catsNote = $<HTMLElement>('[data-cats-note]');
+		const hint = $<HTMLElement>('[data-hint]');
+		const out = $<HTMLElement>('[data-out]');
+		const steps = $<HTMLElement>('[data-steps]');
+		const modLabels = [...box.querySelectorAll<HTMLLabelElement>('.ab-forge__mod')];
+		const catRows = [...box.querySelectorAll<HTMLElement>('.ab-brew__cat')];
+
+		const hours = (h: number) => `${Math.round(h * 100) / 100} ${h === 1 ? 'hour' : 'hours'}`;
+		const many = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+		/** "2d4" + "1d4" → "3d4" for dice of one size; anything else is joined with " + ". */
+		function addDice(list: string[]): string {
+			const parsed = list.map((d) => d.match(/^(\d+)d(\d+)$/));
+			if (parsed.every((p) => p && p[2] === parsed[0]![2])) {
+				return `${parsed.reduce((n, p) => n + Number(p![1]), 0)}d${parsed[0]![2]}`;
+			}
+			return list.join(' + ');
+		}
+
+		function row(cells: string[], cls?: string) {
+			const tr = document.createElement('tr');
+			if (cls) tr.className = cls;
+			const heads = ['Step', 'DC', 'Catalysts', 'Time'];
+			cells.forEach((c, i) => {
+				const td = document.createElement('td');
+				td.textContent = c;
+				if (cells.length === 1) td.colSpan = 4;
+				else if (i > 0) {
+					if (i !== 2) td.className = 'ab-n';
+					td.dataset.l = heads[i];
+				}
+				tr.append(td);
+			});
+			steps.append(tr);
+		}
+
+		function draw() {
+			const kind = kindSel.value as 'potion' | 'ink' | 'basic';
+			// Inks start at Tier 1 and take no modifiers or extra catalysts.
+			for (const o of tierSel.options) o.disabled = kind === 'ink' && o.value === '0';
+			if (kind === 'ink' && tierSel.value === '0') tierSel.value = '1';
+			tierBox.hidden = kind === 'basic';
+			modsBox.hidden = catsBox.hidden = kind === 'ink';
+
+			const picked = catRows
+				.map((r) => {
+					const tier = Number(r.querySelector<HTMLSelectElement>('[data-cat-tier]')!.value);
+					const countBox = r.querySelector<HTMLElement>('.ab-brew__count')!;
+					countBox.hidden = !tier || kind === 'ink';
+					const input = r.querySelector<HTMLInputElement>('[data-cat-count]')!;
+					const count = Math.min(9, Math.max(1, Math.floor(Number(input.value) || 1)));
+					return { c: data.catalysts[Number(r.dataset.i)], tier, count };
+				})
+				.filter((p) => p.tier && kind !== 'ink');
+			const mods = kind === 'ink' ? [] : modLabels.filter((l) => l.querySelector('input')!.checked).map((l) => data.modifiers[Number(l.dataset.i)]);
+
+			// A basic potion has the Tier of its highest catalyst.
+			const tier = kind === 'basic' ? Math.max(0, ...picked.map((p) => p.tier)) : Number(tierSel.value);
+			if (kind === 'basic' && !picked.length) {
+				catsNote.textContent = '(pick at least one)';
+				hint.hidden = false;
+				hint.textContent = 'A basic potion is made only from extra catalysts: pick at least one to see what it takes.';
+				out.hidden = true;
+				return;
+			}
+			catsNote.textContent = kind === 'basic' ? `(three different kinds make a basic potion)` : '';
+			hint.hidden = true;
+			out.hidden = false;
+			steps.replaceChildren();
+
+			const row0 = ALCHEMY_TIERS.find((t) => t.tier === tier)!;
+			const matTier = lowestMaterialTier(tier);
+			let dc: number;
+			let cats = 0;
+			const time = row0.hours;
+			if (kind === 'basic') {
+				dc = BASIC_DC;
+				row([`Basic potion (Tier ${tier}, from its highest catalyst)`, String(BASIC_DC), '—', hours(time)]);
+			} else {
+				dc = row0.dc;
+				const n = kind === 'ink' ? row0.ink! : row0.potion;
+				cats += n;
+				row([`Tier ${tier} ${kind === 'ink' ? 'magic ink' : 'potion, elixir, or oil'}`, String(row0.dc), `${n} of Tier ${matTier}+`, hours(time)]);
+			}
+			mods.forEach((m) => {
+				dc += m.dc;
+				let need = '—';
+				if (m.needs) {
+					cats += 1;
+					need = `1 ${m.needs.catalyst} of Tier ${m.needs.tier}+`;
+				} else if (m.catalysts) {
+					cats += m.catalysts;
+					need = `${m.catalysts} of any kind, Tier ${matTier}+`;
+				}
+				row([m.name, signed(m.dc), need, '—']);
+			});
+			const endo = mods.some((m) => m.name === 'Endothermic');
+			picked.forEach((p) => {
+				const add = p.c.dc[p.tier - 1] * p.count;
+				dc += add;
+				cats += p.count;
+				row([
+					`${p.c.name}${p.count > 1 ? ` ×${p.count}` : ''} (Tier ${p.tier})`,
+					signed(add),
+					`${p.count} ${p.c.name} of Tier ${p.tier}`,
+					'—',
+				]);
+			});
+			let filler = 0;
+			if (kind === 'basic' && picked.length < BASIC_CATALYSTS) {
+				filler = BASIC_CATALYSTS - picked.length;
+				cats += filler;
+				row([`Other catalysts`, '+0', `${filler} more, each a different kind`, '—']);
+				row(['A catalyst with no row on the Extra Catalysts table adds nothing to the DC or the potion.'], 'ab-forge__note');
+			}
+			const helpers = Number(helpSel.value);
+			let total = time;
+			if (helpers) {
+				total = time / (helpers + 1);
+				row([helpers === 1 ? 'One helper' : 'Two helpers', '—', '—', helpers === 1 ? '½ the time' : '⅓ of the time']);
+			}
+			const camp = total <= CAMP_HOURS ? ', fits in a long rest' : '';
+			row(['Total', String(dc), many(cats, 'catalyst'), `${hours(total)}${camp}`], 'ab-forge__total');
+			$('[data-total-dc]').textContent = String(dc);
+			$('[data-total-time]').textContent = hours(total);
+			$('[data-total-cats]').textContent = String(cats);
+
+			// What the extra catalysts add, with Endothermic's cold in place of fire.
+			const effect = $<HTMLElement>('[data-effect]');
+			const byCat = new Map<string, string[]>();
+			for (const p of picked) {
+				const list = byCat.get(p.c.name) ?? [];
+				for (let k = 0; k < p.count; k++) list.push(p.c.dice[p.tier - 1]);
+				byCat.set(p.c.name, list);
+			}
+			const lines = [...byCat].map(([name, dice]) => {
+				const c = data.catalysts.find((x) => x.name === name)!;
+				const what = endo ? c.effect.replace('fire damage', 'cold damage') : c.effect;
+				return `+${addDice(dice)} ${what}`;
+			});
+			effect.hidden = !lines.length;
+			effect.textContent = lines.length ? `Adds ${lines.join('; ')}.` : '';
+
+			// Taking 10: ten times the time, as DT, and the d20 counts as a 20.
+			const t10 = takeTenHours(total);
+			const p = $<HTMLElement>('[data-t10]');
+			const link = document.createElement('a');
+			link.href = data.takeTen;
+			link.textContent = 'Taking 10';
+			p.replaceChildren(
+				link,
+				`: ${hours(t10)} (${toDt(t10)} DT), and the d20 counts as a 20, ${dc > 20 ? `so an alchemy modifier of ${signed(dc - 20)} or more succeeds` : 'enough for this DC on its own'}.`,
+			);
+		}
+
+		box.addEventListener('change', draw);
+		box.addEventListener('input', (e) => {
+			if ((e.target as HTMLElement).matches('[data-cat-count]')) draw();
+		});
+		draw();
+	}
+</script>

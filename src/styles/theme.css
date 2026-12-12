@@ -4422,21 +4422,19 @@ html[data-ab-element]:not([data-ab-element='none']) {
 :root[data-sys='dnd'] .sl-markdown-content .ab-knight h2 {
 	border-bottom-color: var(--ab-el, var(--ab-gold));
 }
-/* Elemental Magic by Level (ElementalMagic.astro) and Elements at a Glance. */
-.sl-markdown-content :is(.ab-el-levels, .ab-elements) {
+/* Elements at a Glance. */
+.sl-markdown-content .ab-elements {
 	display: table;
 	width: 100%;
+	table-layout: fixed;
 	font-size: 0.875rem;
 }
-.sl-markdown-content :is(.ab-el-levels, .ab-elements) td {
+.sl-markdown-content .ab-elements td {
 	vertical-align: top;
 }
-.sl-markdown-content :is(.ab-el-levels, .ab-elements) td:first-child {
+.sl-markdown-content .ab-elements td:first-child {
 	font-weight: 700;
 	white-space: nowrap;
-}
-.sl-markdown-content .ab-elements {
-	table-layout: fixed;
 }
 .sl-markdown-content .ab-elements :is(th, td):first-child {
 	width: 6.75rem;
@@ -4473,15 +4471,11 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 		flex: 1;
 		padding-inline: 0.5rem;
 	}
-	.sl-markdown-content :is(.ab-el-levels, .ab-elements) td + td {
+	.sl-markdown-content .ab-elements td + td {
 		margin-top: 0.4rem;
 	}
 	.sl-markdown-content .ab-elements :is(th, td):first-child {
 		width: auto;
-	}
-	/* A level that teaches no spell only says how many Hit Dice you can spend. */
-	.sl-markdown-content .ab-table.ab-stack.ab-el-levels td[data-empty] {
-		display: none;
 	}
 	.sl-markdown-content .ab-elements td:first-child small {
 		display: inline;
@@ -4904,6 +4898,76 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	border-color: var(--ab-muted);
 }
 
+/* The Brew Planner (BrewPlanner.astro): the Forge Planner's shapes, plus a row per extra catalyst. */
+.sl-markdown-content .ab-brew__cats {
+	display: grid;
+	gap: 0.4rem;
+}
+.sl-markdown-content .ab-brew__cat {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem 0.75rem;
+	margin: 0;
+}
+.sl-markdown-content .ab-brew__cat > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-brew__name {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-width: 6.5rem;
+	color: var(--ab-ink);
+	text-decoration: none;
+}
+.sl-markdown-content .ab-brew__name:hover {
+	color: var(--ab-link);
+	text-decoration: underline;
+}
+.sl-markdown-content .ab-brew__tier select {
+	min-height: 2.25rem;
+	padding-block: 0.3rem;
+	font-size: 0.9375rem;
+}
+.sl-markdown-content .ab-brew__count {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	color: var(--ab-muted);
+}
+.sl-markdown-content .ab-brew__count[hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-brew__count input {
+	width: 3.5rem;
+	min-height: 2.25rem;
+	padding: 0.3rem 0.5rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 8px;
+	background: var(--ab-panel);
+	color: var(--ab-ink);
+	font: inherit;
+}
+.sl-markdown-content .ab-forge [data-t10] a {
+	font-weight: 600;
+}
+
+/* The Alchemy page's tables (AlchemyTable.astro). The Tier cells of Extra Catalysts put the DC under the dice. */
+.sl-markdown-content .ab-alch-table--cats td small {
+	display: block;
+	margin-top: 0.1rem;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-alch-table td:first-child {
+	white-space: nowrap;
+}
+@media (min-width: 40rem) {
+	.sl-markdown-content .ab-alch-table--mods td:nth-child(3) {
+		min-width: 11rem;
+	}
+}
 /* The Forge Planner's damage line, and the damage line on Weapon Modifications rows (Fits your weapon). */
 .sl-markdown-content .ab-forge__dmg {
 	margin-block: 0 0.75rem;

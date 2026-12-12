@@ -10,6 +10,11 @@
 #   dc, cost, time   its row on the Material Modifiers table (Weapons and Armor page): dc is added to
 #            the crafting DC, cost and time multiply them (2 for ×2, 0.5 for ×0.5)
 # lore, weapons and armor are Markdown: *italics*, **bold** and [links](/dnd/…/) work.
+# Catalysts also have sin, color, keywords and corruption, and those used as extra catalysts in
+# alchemy have an alchemy: block (the Extra Catalysts table on /dnd/crafting/alchemy/):
+#   effect   what the dice are, read after "+1d4": "fire damage when the potion breaks (or is consumed)"
+#   dice     the dice it adds at Tier 1, 2, 3 and 4
+#   dc       what it adds to the DC at Tier 1, 2, 3 and 4
 
 # Metals ----------------------------------------------------------------------
 
@@ -91,6 +96,10 @@
   keywords: [Indiscriminate, Spreading, Boiling over, Frenzy]
   lore: Feeling that rushes outward before reason can catch it. Wrath doesn't choose its targets with care; once it catches, it spreads like a grass fire to whoever is near, and it often starts where someone felt wronged or made small.
   corruption: Heat that never leaves the skin, a temper that flares at the slightest thing, and blows that land on whoever happens to be closest.
+  alchemy:
+    effect: fire damage when the potion breaks (or is consumed)
+    dice: [1d4, 2d4, 3d4, 4d4]
+    dc: [3, 4, 5, 6]
 
 - name: Ardor
   type: Catalysts
@@ -115,6 +124,10 @@
   keywords: [Craving, Greed, Reaching, Never enough]
   lore: Reaching for more for its own sake. Gluttony is a hand that is always seeking, a hunger for food, for things, or for growth that never arrives at enough, spreading like roots in search of the next thing to take in.
   corruption: Eating past hunger and taking past need, hoards that keep growing, and nothing they own ever seeming to be enough.
+  alchemy:
+    effect: hit points restored when the potion is consumed
+    dice: [1d4, 2d4, 3d4, 4d4]
+    dc: [3, 4, 5, 6]
 
 - name: Melancholy
   type: Catalysts
@@ -139,6 +152,10 @@
   keywords: [Resentment, Comparison, Self-dissatisfaction, Grudges]
   lore: "A lowered sense of self that needs something outside to wake it: another's light, another's slight. Envy is resentment and dissatisfaction with who you are, the wish to have what others have or to be someone else, and grudges that are personal even when they run one way. It is pride's opposite face, and yet the two can live in the same heart."
   corruption: Keeping score, fixing on a rival, and slowly taking on the manner and even the look of the one they envy, until less and less of who they were is left.
+  alchemy:
+    effect: poison damage when the potion is consumed
+    dice: [1d4, 2d4, 3d4, 4d4]
+    dc: [3, 4, 5, 6]
 
 - name: Lunacy
   type: Catalysts

@@ -1,0 +1,35 @@
+# The Alchemical Modifiers table on /dnd/crafting/alchemy/, in this order. The Brew Planner uses
+# the same rows.
+#   name       the modifier
+#   dc         what it adds to the potion's DC
+#   catalysts  optional: how many more catalysts of any kind it needs, of at least the potion's Tier
+#   needs      optional: a named catalyst it needs, and its lowest Tier ({ catalyst: Lunacy, tier: 1 })
+#   text       what it does, in Markdown: *italics*, **bold** and [links](/dnd/…/) work
+
+- name: Aerosol
+  dc: 8
+  catalysts: 2
+  text: Instead of being drunk, when the potion is unstopped or broken (as an action), it affects every creature within 5 feet as if they had consumed it.
+
+- name: Celestial
+  dc: 3
+  needs: { catalyst: Lunacy, tier: 1 }
+  text: Adds the effects of *lesser restoration* to the potion.
+
+- name: Divine
+  dc: 6
+  needs: { catalyst: Lunacy, tier: 3 }
+  text: Adds the effects of *greater restoration* to the potion.
+
+- name: Endothermic
+  dc: 4
+  text: Turns all of the potion's fire damage into cold damage.
+
+- name: Expansive
+  dc: 5
+  catalysts: 1
+  text: Any area effect the potion has grows by 5 feet.
+
+- name: Insidious
+  dc: 3
+  text: The potion's effect is veiled from magic such as *identify*, and you can make the potion look like another potion of the same Tier. Another alchemist can identify it by making an alchemy check against your alchemy DC.

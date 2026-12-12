@@ -1,0 +1,122 @@
+---
+/**
+ * The tables on the Alchemy page (src/content/docs/dnd/crafting/alchemy.mdx):
+ *   <AlchemyTable kind="tiers" />      Potions and Inks by Tier (ALCHEMY_TIERS in src/lib/dnd/alchemy-calc.ts)
+ *   <AlchemyTable kind="modifiers" />  Alchemical Modifiers (src/content/dnd/alchemy-modifiers.yaml)
+ *   <AlchemyTable kind="catalysts" />  Extra Catalysts (the alchemy: blocks in src/content/dnd/materials.yaml)
+ * Each modifier and extra catalyst row has an id (#aerosol, #extra-avidity) that the Catalysts page links to.
+ */
+import { getAlchemy } from '../../lib/dnd/alchemy';
+import { ALCHEMY_TIERS, lowestMaterialTier } from '../../lib/dnd/alchemy-calc';
+import { signed } from '../../lib/dnd/forge-fit';
+import { withBase } from '../../lib/url';
+
+interface Props {
+	kind: 'tiers' | 'modifiers' | 'catalysts';
+}
+const { kind } = Astro.props;
+const { modifiers, catalysts } = await getAlchemy();
+const inner = (html: string) => html.replace(/^\s*<p>|<\/p>\s*$/g, '');
+const many = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+---
+
+<div class="ab-scroll">
+	{
+		kind === 'tiers' ? (
+			<table class="ab-table ab-stack ab-alch-table">
+				<thead>
+					<tr>
+						<th>Tier</th>
+						<th class="ab-n">Time</th>
+						<th class="ab-n">DC</th>
+						<th>Potions, elixirs, and oils</th>
+						<th>Magic inks</th>
+					</tr>
+				</thead>
+				<tbody>
+					{ALCHEMY_TIERS.map((t) => (
+						<tr>
+							<td>Tier {t.tier}</td>
+							<td class="ab-n" data-l="Time">
+								{t.hours}&nbsp;hours
+							</td>
+							<td class="ab-n" data-l="DC">
+								{t.dc}
+							</td>
+							<td data-l="Potions">
+								{t.potion} catalysts of Tier&nbsp;{lowestMaterialTier(t.tier)} or higher
+							</td>
+							<td data-l="Inks">{t.ink ? `${t.ink} catalysts of Tier ${lowestMaterialTier(t.tier)} or higher` : '—'}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		) : kind === 'modifiers' ? (
+			<table class="ab-table ab-stack ab-alch-table ab-alch-table--mods">
+				<thead>
+					<tr>
+						<th>Modifier</th>
+						<th class="ab-n">DC</th>
+						<th>Needs</th>
+						<th>Effect</th>
+					</tr>
+				</thead>
+				<tbody>
+					{modifiers.map((m) => (
+						<tr id={m.anchor}>
+							<td>
+								<b>{m.name}</b>
+							</td>
+							<td class="ab-n" data-l="DC">
+								{signed(m.dc)}
+							</td>
+							<td data-l="Needs">
+								{m.needs ? (
+									<>
+										<span class="ab-cat__swatch" data-color={m.needs.color} aria-hidden="true" />{' '}
+										1 <a href={withBase(m.needs.href)}>{m.needs.catalyst}</a> of Tier&nbsp;{m.needs.tier} or higher
+									</>
+								) : m.catalysts ? (
+									`${many(m.catalysts, 'more catalyst')} of any kind`
+								) : (
+									'—'
+								)}
+							</td>
+							<td data-l="Effect" set:html={inner(m.html)} />
+						</tr>
+					))}
+				</tbody>
+			</table>
+		) : (
+			<table class="ab-table ab-stack ab-alch-table ab-alch-table--cats">
+				<thead>
+					<tr>
+						<th>Catalyst</th>
+						<th>Adds</th>
+						{[1, 2, 3, 4].map((t) => (
+							<th class="ab-n">Tier {t}</th>
+						))}
+					</tr>
+				</thead>
+				<tbody>
+					{catalysts.map((c) => (
+						<tr id={`extra-${c.href.split('#')[1]}`}>
+							<td>
+								<span class="ab-cat__swatch" data-color={c.color} aria-hidden="true" />{' '}
+								<a href={withBase(c.href)}>{c.name}</a>
+							</td>
+							<td data-l="Adds">{cap(c.effect)}</td>
+							{c.dice.map((d, i) => (
+								<td class="ab-n" data-l={`Tier ${i + 1}`}>
+									+{d}
+									<small>DC {signed(c.dc[i])}</small>
+								</td>
+							))}
+						</tr>
+					))}
+				</tbody>
+			</table>
+		)
+	}
+</div>

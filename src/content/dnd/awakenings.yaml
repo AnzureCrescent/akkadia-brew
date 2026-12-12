@@ -1021,3 +1021,541 @@
   summary: "A flying speed equal to your walking speed, or 30 feet more if you can already fly."
   text: |
     You grow a pair of draconic wings, or if you already have them, they become stronger and more robust, granting you the gift of flight. You gain a flying speed equal to your walking speed. If you already have a flying speed, it increases by 30 feet instead.
+
+- name: Adaptive Mutation
+  group: Outsiders
+  summary: "Resistance to acid, cold, fire, lightning or poison damage, picked again at the end of each long rest."
+  text: |
+    Your body is constantly evolving, adapting to the threats you face.
+
+    At the end of a long rest, choose one damage type from acid, cold, fire, lightning, or poison. You gain resistance to that damage type until you choose a new one after another long rest.
+
+- name: Aberrant Regeneration
+  group: Outsiders
+  summary: "Hit Dice always heal their maximum, and a reaction for temporary hit points equal to your proficiency bonus when you take damage."
+  text: |
+    Your body can recover from wounds at an unnatural rate. You gain the following benefits:
+
+    - Whenever you roll Hit Dice to regain hit points, you regain the maximum possible result instead of rolling.
+    - When you take damage, you can use your reaction to gain temporary hit points equal to your proficiency bonus. You can use this feature a number of times equal to your Constitution modifier (minimum once), regaining all expended uses when you finish a long rest.
+
+- name: Cosmic Awareness
+  group: [Outsiders, Void]
+  summary: "Reroll one initiative roll per long rest, and once per short rest treat an Arcana or Insight roll as a 10."
+  text: |
+    Your consciousness has expanded beyond the limits of mortal understanding, attuning you to the cosmic flow of time and space. You gain the following benefits:
+
+    - You can reroll one initiative roll per long rest and choose which result to use.
+    - When you make an Intelligence (Arcana) or Wisdom (Insight) check, you can replace the d20 roll with a 10. Once you use this feature, you cannot do so again until you finish a short or long rest.
+
+- name: Cosmic Infusion
+  group: [Outsiders, Void]
+  summary: "The *dancing lights* and *resistance* cantrips, and an at-will gravity field that pulls or pushes nearby creatures 5 feet."
+  text: |
+    You have been touched by the energies of the cosmos, allowing you to harness stellar power. You gain the following benefits:
+
+    You learn the *dancing lights* and *resistance* cantrips. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat (choose the ability when you gain this feat).
+
+    You can create an invisible gravitational field around yourself as an action, pulling or repelling creatures within 10 feet of you. When doing so choose one of the following effects:
+
+    - ***Pull.*** Each creature of your choice within range must make a Strength saving throw (DC = 8 + your proficiency bonus + your spellcasting ability modifier) or be pulled 5 feet toward you.
+    - ***Repel.*** Each creature of your choice within range must make a Strength (DC = 8 + your proficiency bonus + your spellcasting ability modifier) saving throw or be pushed 5 feet away from you.
+
+- name: Crystal Telepathy
+  group: Outsiders
+  summary: "One-way telepathy to 60 feet, or double range and two-way if you already have telepathy."
+  text: |
+    You have learned to connect with other minds as easily as you connect (or once connected) with the Mother Crystal by tapping into your nature as either a being of mind or a being of celestial light. You gain the following benefits:
+
+    - You can communicate telepathically with any creature you can see within 60 feet of you. You don't need to share a language with a creature for it to understand your telepathic utterances, but the creature must be able to understand at least one language. If you have telepathy from another source, the range is doubled, and the target can also respond to you telepathically.
+
+- name: Darklurker's Mark
+  group: Outsiders
+  summary: "In the dark, speak and throw your voice without giving yourself away, and a scream that frightens and stops reactions (a cone in the dark)."
+  text: |
+    You deepen your connection to the innate nethermancy in your blood. The darkness that gave birth to your kind in the ancient past now shelters you like a loving mother. From its embrace, you are now able to unleash an otherworldly wail that breaks the spirits of your foes. You gain the following bonus:
+
+    - As long as you are in dim light or darkness, speaking does not cause you to reveal yourself if you are hiding and you can project your voice from any point within 60 ft. of you that is also in dim light or darkness.
+    - As an action you can let out a terrifying scream. Each creature within 20 ft. of you that can hear you must succeed on a Wisdom saving throw or be frightened by you until the end of your next turn. A creature frightened this way can't use reactions. The DC is equal to 8 + your Constitution or Charisma modifier + your proficiency bonus. If a creature's saving throw is successful or the effect on it ends, it becomes immune to your terrifying scream for 24 hours. If you use this action while in dim light or darkness, you can choose to project your scream in a 30 ft. cone instead.
+
+- name: Enhanced Extra Arm
+  group: Outsiders
+  prerequisite: Extra Arm feat or another extra arm, 8th level
+  requires: [Extra Arm]
+  summary: "From 8th level, your extra arm (from Extra Arm, a thri-kreen's Secondary Arms or similar) holds a shield, or a one-handed weapon for a bonus action attack, handles an extra object each turn, and gives +2 to grapple checks."
+  text: |
+    Your additional arm has grown stronger and more dexterous, allowing you to wield weapons and shields with greater efficiency. Another trait that gives you an extra arm, such as a thri-kreen's Secondary Arms or a simic hybrid's [Grappling Appendages](/dnd/races/simic-hybrid/#animal-enhancements), counts as Extra Arm for this feat. You gain the following benefits:
+
+    - You can wield a one-handed weapon with your extra arm. When doing so, you can make one weapon attack as a bonus action on your turn. You add your ability modifier and proficiency bonus as normal to the attack and damage rolls for this weapon.
+    - You can wield a shield with your extra arm and gain its AC bonus if you have proficiency with shields.
+    - Your extra arm can be used to manipulate objects independently, allowing you to interact with an additional object on your turn (such as opening a door or activating a lever) without using your action.
+    - You have a +2 on Strength (Athletics) checks made to initiate or escape a [grapple](/dnd/standard-actions/#grappling).
+
+- name: Ever-Expanding Mind
+  group: Outsiders
+  summary: "Persuasion with Intelligence and advantage when you argue logically, and as many new languages as your proficiency bonus, plus one each time it rises."
+  text: |
+    Your ability to present logical arguments is unsurpassed, and your brain continues to grow over time. You gain the following benefits:
+
+    - When you can make a logical argument, you can use Intelligence instead of Charisma for Persuasion checks, and you have advantage on them.
+    - You learn to speak, read, and write a number of additional languages equal to your proficiency bonus. Each time your proficiency bonus increases, you learn to speak, read, and write an additional language. At your DM's discretion, each time you would learn a language with this feat, you may instead gain proficiency with one tool of your choice.
+
+- name: Extra Arm
+  group: Outsiders
+  summary: "A small third arm for objects, somatic components and unarmed strikes, and advantage on Athletics checks to grapple."
+  text: |
+    Your body has developed an additional appendage, granting you new capabilities.
+
+    You grow a minor vestigial arm. This arm can be used to interact with objects, perform somatic components of spells, and make unarmed strikes. However, it is not strong or developed enough to wield weapons and shields or manipulate heavy objects.
+
+    You have advantage on Strength (Athletics) checks made to [grapple](/dnd/standard-actions/#grappling) creatures.
+
+- name: Gith Mind Hunter
+  group: Outsiders
+  summary: "Resistance to psychic damage, thoughts no one can read unless you allow it, and you know when divination targets you, with advantage on its saves."
+  text: |
+    It is in your blood to combat the cognitive parasitism of the illithid and their minions. You gain the following benefits:
+
+    - You have resistance to psychic damage.
+    - Your thoughts cannot be read by telepathy or other means unless you allow it.
+    - You always know when you are targeted with a divination spell. If that divination spell requires a saving throw, you can use your reaction to gain advantage on that saving throw. You can gain advantage in this way a number of times equal to your Intelligence modifier (minimum once), and regain all expended uses after completing a long rest.
+
+- name: Githyanki Princeling
+  group: Outsiders
+  summary: "Intelligence for Persuasion, Deception and Intimidation, and an action that lets an ally attack with its reaction for extra psychic damage, proficiency bonus times per long rest."
+  text: |
+    You embody the prowess and commanding aura of the githyanki elite. You gain the following benefits:
+
+    - You can use Intelligence instead of Charisma when making Persuasion, Deception, and Intimidation ability checks.
+    - You can take an action to coax your allies to violence. Choose a willing creature within 30 feet. That creature can use its reaction to make one attack against a creature within reach of a weapon they are holding. If this attack hits, it deals additional psychic damage equal to your Strength modifier. You can do this a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+- name: Githzerai Mindfist
+  group: Outsiders
+  summary: "*Mage hand* as a bonus action, and a psionic strike near it for 1d8 + Wisdom force damage that can replace one of your attacks."
+  text: |
+    Fortune and diligence have allowed you to harness your psionic prowess more than the average githzerai. You gain the following benefits:
+
+    - You can cast the *mage hand* cantrip as a bonus action, and use it with a bonus action while it is present.
+    - As an action you can lash out at enemies using your psionics, making a melee spell attack targeting a creature within 30 feet of your mage hand. Wisdom is your spellcasting ability for this attack. On a hit, it deals 1d8 + your Wisdom modifier force damage. If you have the Extra Attack feature, you can replace one of your attacks with this attack.
+
+- name: Inquisitive Empathy
+  group: Outsiders
+  summary: "At-will *detect thoughts* on creatures you can see, probing deeper once per long rest."
+  text: |
+    Naturally curious, you have honed your telepathic powers to sense how other creatures are feeling at a given moment. You can probe deeper into a creature's mind, but only rarely. You gain the following benefits:
+
+    - You can cast the *detect thoughts* spell at will, without expending a spell slot or material components. Once you probe deeper into a creature's mind using this spell, you can't do so again until you finish a long rest. When you cast *detect thoughts* with this feat, you cannot detect the presence of creatures you can't see. Charisma is your spellcasting ability for this spell.
+
+- name: Lyncher's Mark
+  group: Outsiders
+  summary: "Move through other creatures' spaces at no extra cost, and a bonus action attack, non-damage cantrip or Dash, proficiency bonus times per long rest."
+  text: |
+    Ancient tales speak of the first of your kind, whose grace and speed were unrivaled within your underground homes. You have deepened your bond with your ancient progeny, and now you find yourself able to tap into your ancestors' aberrant quickness. You gain the following bonus:
+
+    - Moving through other creatures' spaces does not cost you extra movement.
+    - You can now invoke the aberrant quickness innate to your unique body structure. You can use a bonus action to make a single weapon attack, cast a cantrip that does not deal damage, or to dash. You can use this bonus action an amount of times equal to your proficiency bonus before you have to finish a long rest to use it again.
+
+- name: Material Creation
+  group: Outsiders
+  summary: "Once per long rest, conjure a nonmagical item worth up to 10 gp per level, or try to make the last one permanent."
+  text: |
+    As an action, you can use the chaotic energy around you to spontaneously manifest a nonmagical item in an unoccupied space you can see within 10 feet of you. This item must appear on a surface or in a liquid that can support it. The gp value of the item can't be more than 10 times your level, and the item must be Medium or smaller. Once you create an item in this way, you can't do so again until you finish a long rest. You can have only one item created using this action at a time. If you already have a created item when you use this action, the first one immediately vanishes.
+
+    Additionally, if you have not already used this action before your next long rest, you can attempt to affect permanence onto an item you have already created. Make an Intelligence, Wisdom, or Charisma check (choose the ability when you gain this feat) against a DC of 13 or the gp value of the item divided by 5, whichever is higher. On a success, the item properly exists in reality and doesn't vanish when you use this feat to create a new item. On a failure, the chosen item vanishes. Once you make this attempt, you can't repeat it and you can't manifest a new item using this feat until you finish a long rest.
+
+- name: Psychic Invasion
+  group: Outsiders
+  summary: "The *minor illusion* cantrip, and *phantasmal force* once per long rest without a slot."
+  text: |
+    You have learned to not only sense a creature's thoughts, but also how to infest its brain with false realities. You gain the following benefits:
+
+    - You learn the *minor illusion* cantrip. Intelligence is your spellcasting ability for this spell.
+    - You can cast the *phantasmal force* spell, requiring no spell slot or material components, and you must finish a long rest before you can cast it this way again. You can also cast this spell using any spell slots you have of the appropriate level. Intelligence is your spellcasting ability for this spell.
+
+- name: Redundant Organs
+  group: [Outsiders, Undead]
+  prerequisite: 4th level
+  summary: "A spare organ with its own benefit (darkvision, a second chance at 0 hit points, poison resistance, a swim speed and more); take it again for another."
+  text: |
+    Repeatable. Choose one of the following benefits. You can take this feat more than once, but you must choose a different organ each time. The more the merrier.
+
+    ***Eyes.*** You have Darkvision with a 60 foot range.
+
+    ***Heart.*** When you drop to 0 HP, you can immediately **stay at 1 HP instead**. Usable once per long rest.
+
+    ***Liver.*** You are resistant to poison damage and have Advantage on saving throws to avoid or end the Poisoned condition.
+
+    ***Brains.*** You have Advantage on saving throws made to avoid or end the Charmed condition and magic can't put you to sleep.
+
+    ***Lungs.*** You can hold your breath for up to 60 minutes and gain a swim speed equal to your walking speed.
+
+    ***Spleen.*** When you take non magical slashing damage, reduce that damage by 3.
+
+    ***Skin.*** When you take non magical piercing damage reduce that damage by 3.
+
+    ***Bones.*** When you take non magical bludgeoning damage reduce that damage by 3.
+
+- name: Shard Swarm
+  group: [Outsiders, Void]
+  summary: "*Misty step* once per short rest at double range, leaving a cloud of crystal dust that blocks sight and slows."
+  text: |
+    You have meditated upon your nature as a fragment of a greater crystal and discovered how to relocate your mind in space, causing your physical body to follow and leaving a fragment of yourself behind to burst apart.
+
+    You learn the *misty step* spell and can cast it once without expending a spell slot. You regain the ability to cast it in this way when you finish a short or long rest. Constitution is your spellcasting ability for this spell. When you cast it in this way, the spell's range is doubled, and you can also choose to leave a cloud of crystal dust in a 15-foot diameter sphere centered on the space you teleported from which lasts until the end of your next turn. The cloud is difficult terrain and heavily obscured for other creatures.
+
+- name: Umber Hulk's Mark
+  group: Outsiders
+  prerequisite: 8th level
+  summary: "A gaze that dazes a 30-foot cone (no reactions, −1d6 to checks and attacks), or one creature as a bonus action, proficiency bonus times per long rest."
+  text: |
+    While prolonged eye contact with a burrower may cause a slight feeling of disorientation, it was said that a mere glance at one of your progenitors was enough to send a man into raving lunacy. As you have deepened the connection with your ancient blood, you too are now able to inflict mental strain on anyone whose eyes meet yours. You gain the following bonus:
+
+    ***Befuddling Gaze.*** As an action, you can emanate a befuddling gaze in a 30 ft. cone. Each creature in the area that can see you (excluding creatures that only perceive you via blindsight or tremorsense) must succeed on a Charisma saving throw or become dazed until the end of your next turn. A dazed creature can't use reactions and reduces any ability checks and attack rolls by 1d6. The DC is equal to 8 + your Constitution or Charisma modifier + your proficiency bonus. You can use your gaze an amount of times equal to your proficiency bonus before you have to finish a Long Rest to use it again. Instead of using an action, you can also use a bonus action to use your gaze. If you do so, you target only a single creature within 30 ft. of you (same restrictions apply).
+
+- name: Djinn Ancestry
+  group: Air
+  summary: "+5 feet of speed, thunder resistance, a tripled jump as a bonus action, and less falling damage the lighter your armor."
+  text: |
+    Your connection to the djinn is stronger than your brothers and sisters. Your body is as light as air.
+
+    - Your movement speed increases by 5ft.
+    - You have resistance to thunder damage.
+    - As a Bonus Action, you can triple your jump distance for a minute.
+    - Any falling damage you would take is reduced by an amount equal to five times your level, so long as you are not wearing armor. If you are wearing light armor, the reduction is 4× your level. Medium armor changes the reduction to 3× your level and heavy armor changes the reduction to 2× your level.
+
+- name: Heir to Air
+  group: Air
+  summary: "The *beckon air* cantrip, and from 5th level *gaseous form* and *wind wall* once per long rest without a slot."
+  text: |
+    Your connection to the Elemental Plane of Air grows stronger. You gain the following benefits:
+
+    - You learn the [*beckon air*](/dnd/spells/cantrips/beckon-air/) cantrip. Once you reach 5th level, you also learn the *gaseous form* and *wind wall* spells, each of which you can cast once without expending a spell slot or material components. You regain the ability to cast these two spells in this way when you finish a long rest. You can also cast the spells using any spell slots you have. The spells' spellcasting ability is Charisma.
+
+- name: Inheritance of Air
+  group: Air
+  prerequisite: 8th level
+  summary: "Spells cast with Mingle with the Wind, Heir to Air or a once-a-day racial trait come back on a short rest, and each time you take this, the next air spell (3rd to 5th level) joins your class's spell list."
+  text: |
+    You have a greater command over the element of air. When you cast a spell using your Mingle with the Wind trait, [Heir to Air](#heir-to-air), or another trait of your race that casts a spell once per long rest (such as an aarakocra's Wind Caller), you regain the ability to cast that spell when you finish a short or long rest. Each time you take this feat, you also add one spell from the Inheritance of Air Spells table to the spell list of your spellcasting class, starting with the lowest level (see Progressive Mastery). The spells' spellcasting ability is the same one you use for your Mingle with the Wind trait, or Charisma if you don't have that trait.
+
+    **Inheritance of Air Spells**
+
+    | Spell Level | Spells |
+    |:------------|:-------|
+    | 3rd | *fly*, *wind wall* |
+    | 4th | *freedom of movement*, *storm sphere* |
+    | 5th | *control winds* |
+
+    ***Progressive Mastery.*** Each time you take this feat, you add **one spell** from the Inheritance of Air Spells table to your spell list. You must learn spells in ascending order of their level. For example, you must learn *fly* (3rd level) and *wind wall* (3rd level) before selecting *freedom of movement* (4th level).
+
+- name: Servant of Wind
+  group: Air
+  summary: "+5 feet of flying speed without armor, and *feather fall*, *gust of wind* and *warding wind* once each per short rest without a slot."
+  text: |
+    You have honed the power over winds your people were given. The winds obey your command with nary a thought.
+
+    - When not wearing armor, your flying speed is increased by 5.
+    - You learn the *feather fall*, *gust of wind*, and *warding wind* spells, each of which you can cast once without expending a spell slot. You regain the ability to cast these spells in this way when you finish a short or long rest. Charisma, Intelligence, or Wisdom is your spellcasting ability for all three spells (choose when you pick this feat).
+
+- name: Sky Sentinel
+  group: Air
+  summary: "The *gust* cantrip, and *skywrite*, *fly* and *zephyr strike* once per long rest without a slot."
+  text: |
+    Your command over the skies grows ever stronger. You gain the following benefits:
+
+    - You learn the *gust* cantrip. You also learn the *skywrite*, *fly* and *zephyr strike* spells, each of which you can cast once without expending a spell slot. You regain the ability to cast these three spells in this way when you finish a long rest. You can also cast the spells using spell slots you have. The spells' spellcasting ability is Wisdom or Charisma.
+
+- name: Windsoul
+  group: Air
+  summary: "*Feather fall* on yourself at will, and from 5th level *fly* once per long rest without a slot."
+  text: |
+    You have freed the liberating magics of elemental air inside yourself, granting you the following benefits:
+
+    - You can cast the *feather fall* spell on yourself at will, without expending a spell slot.
+    - Once you reach 5th level, you can cast the *fly* spell, requiring no spell slot or components, and you must finish a long rest before you can cast it this way again. You can also cast this spell using any spell slots you have of the appropriate level. Constitution is your spellcasting ability for this spell.
+
+- name: Dao Ancestry
+  group: Earth
+  summary: "Advantage against petrified and prone, a 10-foot burrow speed and tremorsense, and a two-handed hit that can knock prone once per short rest."
+  text: |
+    Your connection to the dao is stronger than your brothers and sisters. Your body is as strong as stone.
+
+    - You have advantage on saves to resist or end the petrified or prone condition.
+    - You gain a 10ft. burrow speed. You can burrow through nonmagical, unworked earth and stone. While doing so, you don't disturb the material you move through.
+    - You have 10ft. of Tremorsense.
+    - While wielding a weapon with both hands, once per short or long rest you can attempt to knock a creature prone on a successful attack. They must make a Strength saving throw (DC 8 + your proficiency bonus + your Strength modifier).
+
+- name: Dwarven Fortitude
+  group: Earth
+  summary: "Spend a Hit Die to heal when you take the Dodge action, and unarmed strikes that deal 1d4 + Strength."
+  text: |
+    You have the blood of dwarf heroes flowing through your veins. You gain the following benefits:
+
+    - Whenever you take the Dodge action in combat, you can spend one Hit Die to heal yourself. Roll the die, add your Constitution modifier, and regain a number of hit points equal to the total (minimum of 1).
+    - When you hit with an unarmed strike, you can deal bludgeoning damage equal to 1d4 + your Strength modifier, instead of the normal bludgeoning damage for an unarmed strike.
+
+- name: Giant Form
+  group: [Earth, Plant]
+  summary: "Once per long rest, become Large for 1 minute, with advantage on Strength checks and saves and extra damage equal to your proficiency bonus once per turn."
+  text: |
+    You are deeply connected to your giant ancestry, granting you the following benefits:
+
+    - ***Growth Spurt.*** As a bonus action, you magically become Large if you aren't this size already, along with anything you are wearing or carrying. If you lack the room to become Large, your size doesn't change. While in this form, you have advantage on Strength checks and Strength saving throws. Additionally, once per turn, your weapon attacks deal extra damage equal to your proficiency bonus. This form lasts for 1 minute, and you must finish a long rest before you can use this bonus action again.
+
+- name: Heir to Earth
+  group: Earth
+  summary: "The *mold earth* cantrip, and *Maximilian's earthen grasp* (plus *meld into stone* from 5th level) once per long rest without a slot."
+  text: |
+    Your connection to the Elemental Plane of Earth grows stronger. You gain the following benefits:
+
+    - You learn the [*mold earth*](/dnd/spells/cantrips/mold-earth/) cantrip. You also learn the *Maximilian's earthen grasp* spell and, once you reach 5th level, the *meld into stone* spell, each of which you can cast once without expending a spell slot or material components. You regain the ability to cast these two spells in this way when you finish a long rest. You can also cast the spells using any spell slots you have. The spells' spellcasting ability is Charisma.
+
+- name: Inheritance of Earth
+  group: Earth
+  prerequisite: 8th level
+  summary: "Spells cast with Merge with Stone, Heir to Earth or a once-a-day racial trait come back on a short rest, *earth tremor* once per short rest without a slot, and each time you take this, the next earth spell (3rd to 5th level) joins your class's spell list."
+  text: |
+    You have a greater command over the element of earth. When you cast a spell using your Merge with Stone trait, [Heir to Earth](#heir-to-earth), or another trait of your race that casts a spell once per long rest, you regain the ability to cast that spell when you finish a short or long rest. Additionally, you can cast the *earth tremor* spell without a spell slot, regaining the ability to do so when you finish a short or long rest. You can also cast it using any spell slots you have of the appropriate level. The spells' spellcasting ability is the same one you use for your Merge with Stone trait, or Charisma if you don't have that trait. In addition, each time you take this feat, you add one spell from the Inheritance of Earth Spells table to the spell list of your spellcasting class, starting with the lowest level (see Progressive Mastery).
+
+    **Inheritance of Earth Spells**
+
+    | Spell Level | Spells |
+    |:------------|:-------|
+    | 3rd | *erupting earth*, *meld into stone* |
+    | 4th | *stone shape*, *stoneskin* |
+    | 5th | *wall of stone* |
+
+    ***Progressive Mastery.*** Each time you take this feat, you add **one spell** from the Inheritance of Earth Spells table to your spell list. You must learn spells in ascending order of their level. For example, you must learn *erupting earth* (3rd level) and *meld into stone* (3rd level) before selecting *stone shape* (4th level).
+
+- name: Magic of the Mount
+  group: Earth
+  summary: "The *mold earth* cantrip, and *earth tremor*, *meld into stone* and *enlarge/reduce* (enlarge only) once each per long rest without a slot."
+  text: |
+    The magic of your ancestors burns in your veins. You learn the [*mold earth*](/dnd/spells/cantrips/mold-earth/) cantrip. In addition, you gain the following spells:
+
+    - You learn *earth tremor* and *meld into stone*, and can cast each of them without expending a spell slot.
+    - You learn *enlarge/reduce*, and you can cast it, only using the enlarge option, without expending a spell slot. Constitution is your spellcasting modifier for these spells. After you cast one of these spells, you can't cast it again until you complete a long rest.
+
+- name: Mountain Mover
+  group: Earth
+  summary: "A climbing speed, and a thrown boulder (2d6 + Strength, can knock prone) as many times per long rest as your proficiency bonus."
+  text: |
+    Your strength and resilience rivals the giants that roam your homeland. You gain the following benefits:
+
+    - You gain a climbing speed equal to your walking speed.
+    - As an action, you can pick up a large boulder or rip a chunk of natural stone out of the ground and make the attack with it. The boulder is a simple melee weapon with the [thrown](/dnd/weapons/properties/#thrown) property. It has a normal range of 20 feet and a long range of 60 feet, and on a hit, it deals bludgeoning damage equal to 2d6 + your Strength modifier. A creature struck by this boulder must make a Strength saving throw (DC equal to 8 + your proficiency bonus + your Strength modifier) or be knocked prone. You can use this ability a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+- name: Terrasoul
+  group: Earth
+  summary: "30-foot tremorsense, and from 5th level *erupting earth* once per long rest without a slot."
+  text: |
+    You have discovered the obstinate magics of elemental earth inside yourself, granting you the following benefits:
+
+    - You have tremorsense with a range of 30 feet. Within that range, you can detect and pinpoint the origin of vibrations, provided you and the source of the vibrations are in contact with the same ground or substance. Your tremorsense can't be used to detect flying or incorporeal creatures.
+    - Once you reach 5th level, you can cast the *erupting earth* spell (found in *Xanathar's Guide to Everything*), requiring no spell slot or components, and you must finish a long rest before you can cast it this way again. You can also cast this spell using any spell slots you have of the appropriate level. Constitution is your spellcasting ability for this spell.
+
+- name: Cindersoul
+  group: Fire
+  summary: "A reaction that burns a melee attacker for 1d4 fire, and from 5th level *flame blade* (as a 3rd-level spell) once per long rest without a slot."
+  text: |
+    You have uncovered the aggressive magics of elemental fire inside yourself, granting you the following benefits:
+
+    - When a creature within 5 feet of you hits you with a melee attack, you can use your reaction to deal 1d4 fire damage to the creature.
+    - Once you reach 5th level, you can cast *flame blade* as a 3rd-level spell, requiring no spell slot or components, and you must finish a long rest before you can cast it this way again. You can also cast this spell using any spell slots you have of the appropriate level. Constitution is your spellcasting ability for this spell.
+
+- name: Efreeti Ancestry
+  group: Fire
+  summary: "+10 feet of speed, and a reaction on your turn that adds 1d6 fire to a damage roll (1d8 at 5th, 1d10 at 11th, 1d12 at 17th level)."
+  text: |
+    Your connection to the efreeti is stronger than your brothers and sisters. Your body is as ferocious as flame.
+
+    - Your movement speed increases by 10ft.
+    - As a reaction, you can add 1d6 fire damage to any damage roll you make on your turn. This damage increases at 5th level (1d8), 11th level (1d10), and 17th level (1d12).
+
+- name: Heir to Fire
+  group: Fire
+  summary: "The *control flames* cantrip, and from 5th level *Ashardalon's stride* and *daylight* once per long rest without a slot."
+  text: |
+    Your connection to the Elemental Plane of Fire grows stronger. You gain the following benefits:
+
+    - You learn the *control flames* cantrip. Once you reach 5th level, you also learn the *Ashardalon's stride* and *daylight* spells, each of which you can cast once without expending a spell slot or material components. You regain the ability to cast these two spells in this way when you finish a long rest. You can also cast the spells using any spell slots you have. The spells' spellcasting ability is Charisma.
+
+- name: Inheritance of Fire
+  group: Fire
+  prerequisite: 8th level
+  summary: "Spells cast with Reach to the Blaze, Heir to Fire or a once-a-day racial trait come back on a short rest, and each time you take this, the next fire spell (3rd to 5th level) joins your class's spell list."
+  text: |
+    You have a greater command over the element of fire. When you cast a spell using your Reach to the Blaze trait, [Heir to Fire](#heir-to-fire), or another trait of your race that casts a spell once per long rest (such as a tiefling's Infernal Legacy), you regain the ability to cast that spell when you finish a short or long rest. Each time you take this feat, you also add one spell from the Inheritance of Fire Spells table to the spell list of your spellcasting class, starting with the lowest level (see Progressive Mastery). The spells' spellcasting ability is the same one you use for your Reach to the Blaze trait, or Charisma if you don't have that trait.
+
+    **Inheritance of Fire Spells**
+
+    | Spell Level | Spells |
+    |:------------|:-------|
+    | 3rd | *fireball*, *Melf's minute meteors* |
+    | 4th | *wall of fire*, *fire shield* |
+    | 5th | *flame strike* |
+
+    ***Progressive Mastery.*** Each time you take this feat, you add **one spell** from the Inheritance of Fire Spells table to your spell list. You must learn spells in ascending order of their level. For example, you must learn *fireball* (3rd level), *minute meteors* (3rd level) before selecting *fire shield* (4th level).
+
+- name: Call of the Wild
+  group: Plant
+  summary: "*Speak with animals* at will, and *animal messenger*, *flock of familiars* and *locate animals or plants* once per long rest without a slot."
+  text: |
+    Your connection to nature deepens. You gain the following benefits:
+
+    - You learn the *speak with animals* spell and can cast it at will, without expending a spell slot. You also learn the *animal messenger*, *flock of familiars* and *locate animals or plants* spells, each of which you can cast once without expending a spell slot. You regain the ability to cast these three spells in this way when you finish a long rest. The spells' spellcasting ability is Wisdom.
+
+- name: Caretaker of Nature
+  group: Plant
+  summary: "Animal Handling, Nature or Survival, telepathy when you speak with beasts or plants (Speech of Beast and Leaf, *speak with animals* or *speak with plants*), and *goodberry* without a slot in the wild (1 hour to cast)."
+  text: |
+    You know the importance of taking only what is needed in nature. You gain the following benefits:
+
+    - You gain proficiency in one of the following skills of your choice: Animal Handling, Nature, or Survival.
+    - When you use your Speech of Beast and Leaf trait, or another way you speak with beasts or plants (such as *speak with animals* or *speak with plants*), you can choose to communicate telepathically with Beasts, Plants, and vegetation that you can see within 30 feet of you.
+    - When you are in a coast, forest, hill, or grassland environment, you can cast the *goodberry* spell without requiring spell slots or components. You can do so an unlimited number of times, but the casting time for the spell becomes 1 hour. You can also cast the spell using any spell slots you have of the appropriate level.
+
+- name: Forest Guardian
+  group: Plant
+  prerequisite: 8th level
+  summary: "*Entangle*, *goodberry*, *speak with animals* and *invisibility* once each per short rest without a slot."
+  text: |
+    You master the magic of your people, internalizing that which helps you protect the forest from the shadows. You also learn the *entangle*, *goodberry*, *speak with animals* and *invisibility* spells, each of which you can cast once without expending a spell slot. You regain the ability to cast these spells in this way when you finish a short or long rest. When cast this way, *goodberry's* berries only last until the end of the next short or long rest. Charisma, Intelligence, or Wisdom is your spellcasting ability for all the spells (choose when you pick this feat).
+
+- name: Magic of the Dryads
+  group: Plant
+  summary: "*Thorn whip* at will, and *barkskin* and *pass without trace* once per long rest without a slot."
+  text: |
+    You learn the ancient magic of the dryads, for which your people have a natural talent. You learn the *thorn whip* spell and can cast it at-will without expending a spell slot. You also learn *barkskin* and *pass without trace*, each of which you can cast once without expending a spell slot. You regain the ability to cast those two spells in this way when you finish a long rest. Charisma is your spellcasting ability for all three spells.
+
+- name: Speech of the Lotus
+  group: Plant
+  summary: "Sylvan and two more languages, and from 5th level *speak with plants* once per long rest without a slot."
+  text: |
+    You have spent your waking hours in the comfort of nature, learning the calm, soothing ways of nature's prose. You gain the following benefits:
+
+    - You learn to speak, read, and write Sylvan and two additional languages of your choice.
+    - When you reach 5th level, you can cast the *speak with plants* spell, without expending a spell slot, and you must finish a long rest before you can cast it this way again. You can also cast this spell using any spell slots you have of the appropriate level. Wisdom is your spellcasting ability for this spell.
+
+- name: Wood Elf Magic
+  group: Plant
+  summary: "A druid cantrip, and *longstrider* and *pass without trace* once per long rest without a slot."
+  text: |
+    You learn the magic of the primeval woods, which are revered and protected by your people. You learn one druid cantrip of your choice. You also learn the *longstrider* and *pass without trace* spells, each of which you can cast once without expending a spell slot. You regain the ability to cast these two spells in this way when you finish a long rest. Wisdom is your spellcasting ability for all three spells.
+
+- name: Alu'Tel'Quessir Training
+  group: Water
+  summary: "+5 feet of walking speed, and blindsight out to 5 feet (30 feet while submerged)."
+  text: |
+    You have received advanced training that heightens your senses and quickens your reflexes, reserved for only the most elite Alu'Tel'Quessir warriors. You gain the following benefits:
+
+    - Your walking speed increases by 5 feet.
+    - You gain blindsight out to 5 feet. While you are submerged in water, your blindsight increases to 30 feet.
+
+- name: Aquatic Kinship
+  group: Water
+  summary: "*Animal friendship* at will on beasts that swim, and from 5th level *conjure animals* (swimmers only) once per long rest without a slot."
+  text: |
+    You are a true friend of the seas, and the creatures there recognise you as such. You gain the following benefits:
+
+    - You can cast the *animal friendship* spell an unlimited number of times with this feat, but you can target only Beast creatures that have a swimming speed. You ignore the Intelligence score restriction when casting the spell in this way. At 5th level, you can cast the *conjure animals* spell without using a spell slot, choosing animals with a swimming speed, and you must finish a long rest before you can cast it this way again. You can also cast these spells using spell slots you have of the appropriate level. The spells' spellcasting ability is Wisdom.
+
+- name: Dark of the Deep
+  group: Water
+  summary: "Cold resistance, and *fog cloud* and *darkness* once per long rest without a slot, inside which blindsight can't find you."
+  text: |
+    You awaken to latent instincts you have from the cold, dark depths of the ocean, unlocking the hidden powers within you and enabling you to conjure inky clouds of mist and darkness. You gain the following benefits:
+
+    - You have resistance to cold damage.
+    - You learn *fog cloud* and *darkness*, each of which you can cast once without expending a spell slot. You regain the ability to cast those two spells in this way when you finish a long rest. Intelligence is your spellcasting ability for both spells. When you cast one of these spells in this way, you can't be perceived by blindsight while you are in the area.
+
+- name: Emissary to the Surface
+  group: Water
+  summary: "Two skills, and *water breathing* at will, under which everyone understands each other and can talk underwater out to 60 feet."
+  text: |
+    You are a liaison between the depths of the sea and the surface world. You gain the following benefits:
+
+    - You gain proficiency in your choice of one of the following skills: Arcana, History, Investigation, Nature, or Religion. You also gain proficiency in your choice of one of the following skills: Insight, Intimidation, or Persuasion.
+    - You learn the spell *water breathing* and can cast it at will without expending a spell slot. Any creature under the effects of the *water breathing* spell cast by you can understand anything spoken by another creature under the effects of the same spell, irrelevant of whether they share a language. Additionally, any creature under the effects of the *water breathing* spell cast by you can verbally communicate underwater out to a distance of 60 feet as if speaking through normal air.
+
+- name: Heir to Water
+  group: Water
+  summary: "The *shape water* cantrip, and from 5th level *water breathing*, *tidal wave* and *wall of water* once per long rest without a slot."
+  text: |
+    Your connection to the Elemental Plane of Water grows stronger. You gain the following benefits:
+
+    - You learn the [*shape water*](/dnd/spells/cantrips/shape-water/) cantrip. Once you reach 5th level, you also learn the *water breathing*, *tidal wave* and *wall of water* spells, each of which you can cast once without expending a spell slot or material components. You regain the ability to cast these three spells in this way when you finish a long rest. You can also cast the spells using any spell slots you have. The spells' spellcasting ability is Charisma.
+
+- name: Inheritance of Water
+  group: Water
+  prerequisite: 8th level
+  summary: "Spells cast with Call to the Wave, Heir to Water or a once-a-day racial trait come back on a short rest, and each time you take this, the next water spell (2nd to 5th level) joins your class's spell list."
+  text: |
+    You have a greater command over the element of water. When you cast a spell using your Call to the Wave trait, [Heir to Water](#heir-to-water), or another trait of your race that casts a spell once per long rest (such as a triton's Control Air and Water), you regain the ability to cast that spell when you finish a short or long rest. Each time you take this feat, you also add one spell from the Inheritance of Water Spells table to the spell list of your spellcasting class, starting with the lowest level (see Progressive Mastery). The spells' spellcasting ability is the same one you use for your Call to the Wave trait, or Charisma if you don't have that trait.
+
+    **Inheritance of Water Spells**
+
+    | Spell Level | Spells |
+    |:------------|:-------|
+    | 2nd | *Melf's acid arrow* |
+    | 3rd | *wall of water* |
+    | 4th | *control water*, *ice storm* |
+    | 5th | *maelstrom* |
+
+    ***Progressive Mastery.*** Each time you take this feat, you add **one spell** from the Inheritance of Water Spells table to your spell list. You must learn spells in ascending order of their level. For example, you must learn *Melf's acid arrow* (2nd level) before selecting *wall of water* (3rd level).
+
+- name: Kraken Anatomy
+  group: Water
+  summary: "Can't be disarmed, advantage escaping grapples and restraints, grapples that are harder to escape, and two tentacle arms that can't hold weapons or shields."
+  text: |
+    Your tentacles are covered in octopus suckers and sturdy enough that fewer are needed to support you, giving you an iron grip and an unparalleled advantage when wrestling. You gain the following benefits:
+
+    - You cannot be disarmed, you have advantage on ability checks and saving throws made to escape from being grappled or restrained, and creatures have disadvantage on ability checks and saving throws made to escape from your grapples.
+    - You have two extra arms (tentacles) that you can use as normal or hide inside your body while they aren't holding anything. These arms can't be used to wield shields or weapons.
+
+- name: Marid Ancestry
+  group: Water
+  summary: "Cold and lightning resistance, and blindsight and extra swimming speed of 5 feet per point of proficiency bonus."
+  text: |
+    Your connection to the marid is stronger than your brothers and sisters. Your body is as fluid as water.
+
+    - You gain resistance to cold and lightning damage.
+    - You gain Blindsight out to a range of 5 feet times your proficiency bonus.
+    - Your swimming speed increases by 5 feet times your proficiency bonus.
+
+- name: Master of Waves
+  group: Water
+  summary: "The *ray of frost* cantrip, and *armor of Agathys* as a reaction when you're hurt, once per long rest without a slot."
+  text: |
+    You have made the ocean your ally, bending the frigid sea to your will. You gain the following benefits:
+
+    - You learn the *ray of frost* cantrip. Charisma is your spellcasting ability for this spell.
+    - When you take damage from a creature you can see, you can use your reaction to cast the *armor of Agathys* spell without expending a spell slot or material components, and you regain the ability to cast it this way when you finish a long rest. You can also cast this spell using any spell slots you have of the appropriate level (but not as a reaction). Charisma is your spellcasting ability for this spell.
+
+- name: Tidesoul
+  group: Water
+  summary: "Move through hostile creatures' spaces and 1-foot gaps, and from 5th level *tidal wave* once per long rest without a slot."
+  text: |
+    You have unlocked the unfathomable magics of elemental water inside yourself, granting you the following benefits:
+
+    - You can move into a hostile creature's space regardless of its size, and you can move through a space as narrow as 1 foot wide without squeezing.
+    - Once you reach 5th level, you can cast the *tidal wave* spell (found in *Xanathar's Guide to Everything*), requiring no spell slot or components, and you must finish a long rest before you can cast it this way again. You can also cast this spell using any spell slots you have of the appropriate level. Constitution is your spellcasting ability for this spell.
+
+- name: Waterbender
+  group: Water
+  summary: "Turn invisible underwater as a bonus action (proficiency bonus times per long rest), and *create or destroy water*, plus *wall of water* from 5th level, once per long rest without a slot."
+  text: |
+    You have been blessed with the magic of the oceans. You gain the following benefits:
+
+    - While you are fully submerged in water, you can use a bonus action to turn invisible until the start of your next turn or until you make an attack or cast a spell. You can use this bonus action a number of times equal to your proficiency bonus, and you regain all expended uses at the end of a long rest.
+    - You can cast the *create or destroy water* spell. When you reach 5th level, you can also cast the *wall of water* spell. You can cast these spells requiring no spell slot or components, and you must finish a long rest before you can cast the spells in this way again. You can also cast these spells using spell slots you have of the appropriate level. The spells' spellcasting ability is Intelligence, Wisdom, or Charisma (choose when you gain the feat).
+
+- name: Weapon of the Sea
+  group: Water
+  summary: "Trident proficiency; your trident can be a focus for Control Air and Water or Water awakenings, deals cold damage, returns when thrown (40/120 feet), and can cut a creature's speed by 10 feet."
+  text: |
+    As protector of the oceans, you've taken up arms with the weapon most suited to the task. You gain proficiency in the [trident](/dnd/weapons/polearms/trident/), and you have the following benefits while wielding it:
+
+    - You can use a trident as a spellcasting focus for the spells you cast using your Control Air and Water trait or a [Water](#group-water) awakening.
+    - The trident's attacks deal cold damage, and its thrown range becomes 40/120 ft. When you throw the weapon, it immediately returns to your hand.
+    - Once on each of your turns, when you hit a creature with the trident, you can force it to succeed on a Constitution saving throw (DC equal to 8 + your proficiency bonus + your Strength modifier) or have its speed reduced by 10 feet until the start of your next turn.

@@ -30,23 +30,26 @@
 - name: Outsiders
   races: [Gith, Plasmoid, Simic Hybrid, Thri-kreen, Vedalken, Verdan, Tiefling (Accursed), Dwarf (Deep One), Demidritch, Parasite, Duergar, Crystalkin]
 
-- name: Elemental Fire
+- name: Fire
   races: [Elf (Eladrin), Genasi (Fire), Genasi (Ash), Genasi (Storm), Tiefling, Dwarf (Ember)]
 
-- name: Elemental Water
+- name: Water
   races: [Elf (Eladrin), Elf (Sea), Genasi (Water), Genasi (Ice), Genasi (Slime), Tortle, Triton, Dwarf (Deep One), Deepling]
 
-- name: Elemental Earth
+- name: Earth
   races: [Dwarf, Elf (Eladrin), Genasi (Earth), Genasi (Slime), Genasi (Ash), Gnome (Forest), Goliath, Dwarf (Stone)]
 
-- name: Elemental Air
+- name: Air
   races: [Aarakocra, Elf (Eladrin), Genasi (Air), Genasi (Ice), Genasi (Storm), Owlin]
 
-- name: Elemental Plant
+- name: Plant
   races: [Elf (Wood), Firbolg, Halfling (Lotusden), Wildhost, Lil]
 
-- name: Elemental Metal
+- name: Metal
   races: [Warforged]
+
+- name: Void
+  races: [Gith]
 
 - name: Bestial
   races: [Bugbear, Centaur, Harengon, Leonin, Loxodon, Minotaur, Satyr, Shifter, Simic Hybrid, Tabaxi, Mousefolk, Scourgeborne, Animal Yokai, Ratfolk]

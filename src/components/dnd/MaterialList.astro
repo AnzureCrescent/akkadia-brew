@@ -6,13 +6,16 @@
  * Every box has the same shape: the name on top, with its forging numbers (DC, cost and time, from
  * the Material Modifiers table) or, for a catalyst, its sin and color; then its lore, if it has any;
  * then what it does. Metals and woods show what they do on weapons and on armor (a dash when
- * nothing); catalysts show their keywords and signs of corruption. Each box's id is the material's
+ * nothing); catalysts show their keywords and signs of corruption, and then what they do in alchemy
+ * (as an extra catalyst, or as what an alchemical modifier needs; src/lib/dnd/alchemy.ts), if anything. Each box's id is the material's
  * name (#adamantine), which the Material Modifiers table and the recipes link to, and
  * src/route-middleware.ts lists every box under "On this page".
  * Data: src/content/dnd/materials.yaml, in file order.
  */
 import { signed, times } from '../../lib/dnd/forge-fit';
 import { getMaterials, MATERIAL_TYPES } from '../../lib/dnd/materials';
+import { ALCHEMY_PAGE, getAlchemy } from '../../lib/dnd/alchemy';
+import { withBase } from '../../lib/url';
 
 interface Props {
 	type: (typeof MATERIAL_TYPES)[number];
@@ -20,6 +23,13 @@ interface Props {
 const { type } = Astro.props;
 const items = (await getMaterials()).filter((m) => m.type === type);
 const inner = (html: string) => html.replace(/^\s*<p>|<\/p>\s*$/g, '');
+const alchemy = type === 'Catalysts' ? await getAlchemy() : undefined;
+const alchemyPage = (hash: string) => withBase(`${ALCHEMY_PAGE}#${hash}`);
+/** A catalyst's alchemy: its Extra Catalysts row, and the modifiers that need it. */
+const usesOf = (name: string) => ({
+	extra: alchemy?.catalysts.find((c) => c.name === name),
+	mods: alchemy?.modifiers.filter((m) => m.needs?.catalyst === name) ?? [],
+});
 ---
 
 <div class="ab-matlist">
@@ -55,11 +65,42 @@ const inner = (html: string) => html.replace(/^\s*<p>|<\/p>\s*$/g, '');
 					{m.keywords && <p class="ab-mat__keys">{m.keywords.join(' · ')}</p>}
 					{m.loreHtml && <div class="ab-mat__lore" set:html={m.loreHtml} />}
 					{m.type === 'Catalysts' ? (
-						m.corruptionHtml && (
-							<p class="ab-mat__corruption">
-								<strong>Signs of corruption.</strong> <Fragment set:html={inner(m.corruptionHtml)} />
-							</p>
-						)
+						<>
+							{m.corruptionHtml && (
+								<p class="ab-mat__corruption">
+									<strong>Signs of corruption.</strong> <Fragment set:html={inner(m.corruptionHtml)} />
+								</p>
+							)}
+							{(() => {
+								const { extra, mods } = usesOf(m.name);
+								if (!extra && !mods.length) return null;
+								return (
+									<p class="ab-mat__alchemy">
+										<strong>In alchemy.</strong>{' '}
+										{extra && (
+											<>
+												As an <a href={alchemyPage(`extra-${m.anchor}`)}>extra catalyst</a>
+												{`, it adds +${extra.dice[0]} to +${extra.dice[3]} ${extra.effect}, by its Tier (DC +${extra.dc[0]} to +${extra.dc[3]}).`}
+											</>
+										)}
+										{mods.length > 0 && (
+											<>
+												{extra && ' '}
+												{mods.map((mod, i) => (
+													<>
+														{i > 0 && (i === mods.length - 1 ? ' and ' : ', ')}
+														{i === 0 ? 'The ' : 'the '}
+														<a href={alchemyPage(mod.anchor)}>{mod.name}</a>
+														{` (Tier ${mod.needs!.tier} or higher)`}
+													</>
+												))}{' '}
+												{mods.length === 1 ? 'modifier needs' : 'modifiers need'} it.
+											</>
+										)}
+									</p>
+								);
+							})()}
+						</>
 					) : (
 						<dl class="ab-mat__effects">
 							<div>

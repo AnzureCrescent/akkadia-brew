@@ -17,6 +17,7 @@
  * Weapons whose group has no Weapon Creation row yet can be picked, but get no numbers.
  * For a weapon, the modifications that change the damage die add up to a net number of steps, and
  * the Damage box shows the result on the Damage Scaling (Smithing page; damageChange() in forge-fit.ts).
+ * A line under the numbers gives the time if you take 10 (Standard Actions) and the modifier that then succeeds.
  */
 import { getArmor } from '../../lib/dnd/armor';
 import { getDnd } from '../../lib/dnd/data';
@@ -105,6 +106,7 @@ const data = {
 	mods: { weapon: weaponMods.map(toMod), armor: armorMods.map(toMod) },
 	materials: mats.map((m) => ({ name: m.name, dc: m.dc!, cost: m.cost!, time: m.time! })),
 	scaling: withBase(SCALING_PAGE),
+	takeTen: withBase('dnd/standard-actions/#taking-10'),
 };
 const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.costLabel].filter(Boolean).join(' · ');
 ---
@@ -200,6 +202,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 				<div class="ab-stat" data-dmg-stat hidden><b>Damage</b><span data-total-dmg></span></div>
 			</div>
 			<p class="ab-forge__dmg" data-dmg-note hidden></p>
+			<p class="ab-forge__dmg" data-t10></p>
 			<div class="ab-scroll">
 				<table class="ab-table ab-stack ab-forge__steps">
 					<thead>
@@ -243,6 +246,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 		mods: { weapon: ModData[]; armor: ModData[] };
 		materials: { name: string; dc: number; cost: number; time: number }[];
 		scaling: string;
+		takeTen: string;
 	}
 
 	const box = document.querySelector<HTMLElement>('[data-ab-forge]');
@@ -380,7 +384,21 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			$('[data-total-cost]').textContent = `${gp(cost)} gp`;
 			$('[data-total-dc]').textContent = String(dc);
 			$('[data-total-time]').textContent = `${days} DT`;
+			drawTakeTen(time, studyDt, dc);
 			drawDamage(item, picked);
+		}
+
+		/** Taking 10 (Standard Actions): ten times the work, and the d20 counts as a 20. Studying a blueprint isn't the check, so it isn't multiplied. */
+		function drawTakeTen(time: number, studyDt: number, dc: number) {
+			const t10 = time * 10;
+			const link = document.createElement('a');
+			link.href = data.takeTen;
+			link.textContent = 'Taking 10';
+			const study = studyDt ? ` + 1 DT to study the blueprint` : '';
+			$('[data-t10]').replaceChildren(
+				link,
+				`: ${hours(t10)} (${dt(t10)} DT)${study}, and the d20 counts as a 20, ${dc > 20 ? `so a smithing modifier of ${signed(dc - 20)} or more succeeds` : 'enough for this DC on its own'}.`,
+			);
 		}
 
 		/** The Damage box: the weapon's damage after its modifications, on the Damage Scaling. */

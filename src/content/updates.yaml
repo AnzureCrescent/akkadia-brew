@@ -6,6 +6,30 @@
 
 - date: 2026-12-11
   system: dnd
+  title: Elemental awakenings
+  link: /dnd/awakenings/
+  note: "Thirty-six awakenings for the elemental races, and the elemental groups are now just Fire, Water, Earth, Air, Plant and Metal. Fire, Water, Earth and Air each get a genie ancestry, an heir to their elemental plane, an inheritance that adds spells to your class's list one at a time, and a soul awakening. Plant brings the magic of dryads, wood elves and the lotus, Water the deep sea (tentacles, the trident, the marid), and Earth the dwarves and mountain folk, with a giant's growth spurt that Plant's firbolgs can take too. A new Void group holds the gith, and Cosmic Awareness, Cosmic Infusion and Shard Swarm count for it as well as for Outsiders."
+
+- date: 2026-12-11
+  system: dnd
+  title: Alchemy
+  link: /dnd/crafting/alchemy/
+  note: "Alchemy joins Crafting: one alchemy check at the end of a single session, made only from catalysts, with a Tier table for potions, elixirs, oils and magic inks, six alchemical modifiers, and extra catalysts that add healing (Avidity), fire (Choler) or poison (Rancor). Lunacy now powers the Celestial and Divine restoration modifiers, and each catalyst's box says what it does in alchemy. The new Brew Planner adds up a brew's DC, time and catalysts. Training ranks moved to the Crafting overview, shared by Smithing and Alchemy."
+
+- date: 2026-12-11
+  system: dnd
+  title: Taking 10
+  link: /dnd/standard-actions/#taking-10
+  note: "A new house rule on Standard Actions: spend 10 minutes or ten times as long on an ability check, whichever is longer, and your d20 counts as a 20. It works for crafting too, and the Forge and Brew Planners show how long a job takes this way."
+
+- date: 2026-12-11
+  system: dnd
+  title: Outsiders awakenings
+  link: /dnd/awakenings/
+  note: "Nineteen Outsiders awakenings for gith, crystalkin, demidritch, thri-kreen and the other aberrant and alien races, from Adaptive Mutation to Umber Hulk's Mark: a shifting resistance and fast healing, an extra arm that grows strong enough for a shield or a weapon at 8th level (thri-kreen and simic hybrids can grow theirs the same way), telepathy, psionic strikes and illusions, gravity and crystal teleports, the gith's mind defenses and battle command, conjured items, a scream from the dark, aberrant quickness, and from 8th level a gaze that leaves foes dazed. Redundant Organs, a spare organ you can take again and again, is open to Undead races too. Dazed is a new server condition on the Conditions page: no reactions, and 1d6 off ability checks and attack rolls. The Ruffian feat's dirty trick now uses it."
+
+- date: 2026-12-11
+  system: dnd
   title: Elemental Knights
   link: /dnd/classes/fighter/elemental-knights/
   note: "Four new Martial Archetypes for fighters, on one page: the Air, Earth, Fire and Water Knights. Each learns its element's cantrip and a spell at 3rd, 7th, 10th, 15th and 18th level, cast once per long rest for free and again by spending Hit Dice, with Wisdom or Charisma. Each fights with two techniques of its element (pushing and lightning, knocking prone, motes of fire, or freezing reactions), gets a boost whenever it uses Action Surge from 10th level and Second Wind from 15th, and a capstone at 18th. Choose your element at the top of the page to read that knight alone; the bar that follows you down the page switches element without losing your place, and Elements at a Glance compares all four."
@@ -80,7 +104,7 @@
   system: dnd
   title: Awakenings
   link: /dnd/awakenings/
-  note: "A new Awakenings page in Upgrades: feats tied to your race. Every race belongs to one or more groups, such as Fey, Underdark, Bestial or Elemental Fire, and can take any awakening from them; a subrace is also in its race's groups, and every race is in General. An awakening costs 12 ACP, 15 PdA and 20 DT, or nothing if you take it in place of a feat when you gain a level. Pick your race to see the awakenings you can take. The first are General's Celestial Attendant and Dragonblood Curse, which let you count as celestial or draconic; nine Avian awakenings, from Aerial Maneuvers to The Raven Ear; and 23 Bestial awakenings, from Ancestral Shifting to Wild Harmony. Checkpoints and Downtime lists awakenings among what ACP, PdA and DT pay for."
+  note: "A new Awakenings page in Upgrades: feats tied to your race. Every race belongs to one or more groups, such as Fey, Underdark, Bestial or Fire, and can take any awakening from them; a subrace is also in its race's groups, and every race is in General. An awakening costs 12 ACP, 15 PdA and 20 DT, or nothing if you take it in place of a feat when you gain a level. Pick your race to see the awakenings you can take. The first are General's Celestial Attendant and Dragonblood Curse, which let you count as celestial or draconic; nine Avian awakenings, from Aerial Maneuvers to The Raven Ear; and 23 Bestial awakenings, from Ancestral Shifting to Wild Harmony. Checkpoints and Downtime lists awakenings among what ACP, PdA and DT pay for."
 
 - date: 2026-12-10
   system: dnd
