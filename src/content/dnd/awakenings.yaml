@@ -766,7 +766,7 @@
   prerequisite: 4th level
   summary: Your bite always hits a willing or charmed creature, and can give it a level of exhaustion instead of damage, once per creature per long rest.
   text: |
-    ***Kiss of Death.*** You have learned how to sip carefully from your victims when sating your blood lust. When you attack a willing creature, or a creature charmed by you, with your bite (such as a dhampir's Vampiric Bite), the attack hits automatically. You can choose to deal no damage and gain no benefit from the bite. If you do, the creature gains 1 level of exhaustion instead. A creature can't gain exhaustion from this feat again until it finishes a long rest.
+    ***Kiss of Death.*** You have learned how to sip carefully from your victims when sating your blood lust. When you attack a willing creature, or a creature charmed by you, with your bite (such as a dhampir's Vampiric Bite), the attack hits automatically. You can choose to deal no damage and gain no benefit from the bite. If you do, the creature gains 1 level of [exhaustion](/dnd/exhaust-and-stress/#exhaust) instead. A creature can't gain exhaustion from this feat again until it finishes a long rest.
 
 - name: Daywalker
   group: Cursed
@@ -1695,3 +1695,235 @@
 
     - You have advantage on saving throws against being charmed or frightened.
     - Once you reach 5th level, you can cast the *pulse wave* spell (found in *Explorer's Guide to Wildemount*), requiring no spell slot or components, and you must finish a long rest before you can cast it this way again. You can also cast this spell using any spell slots you have of the appropriate level. Constitution is your spellcasting ability for this spell.
+
+- name: Barrel-Chested Goblin-Chucker
+  group: Fey
+  summary: "Grapple from 10 feet away, grapple instead of making an opportunity attack, and throw a creature you're grappling."
+  text: |
+    Through trial and error, you've learned the most efficient way to move weaker creatures around quickly. You gain the following benefits:
+
+    - You can initiate and maintain a [grapple](/dnd/standard-actions/#grappling) at a range of 10ft.
+    - When you make an opportunity attack, you can attempt to grapple the provoking creature instead.
+    - As an action you can throw a creature no larger than you that you are grappling. If the creature is unwilling, make a grapple check. If you succeed, you hurl the creature a number of feet away from you equal to 5 x your proficiency bonus. If you throw the creature upwards, this distance is halved. If the creature is smaller than you, you have advantage on the grapple check. An unwilling creature you throw lands prone.
+
+- name: Blessing of the Pale Lady
+  group: Fey
+  summary: "No need to sleep (a long rest can be 8 hours of light activity), and temporary hit points at every sunset, more under a full moon."
+  text: |
+    Your people have been granted power by the moon, and through deep meditation you have unlocked even greater lunar boons. You gain the following benefits:
+
+    - You no longer need to sleep and can't be forced to sleep by any means. To gain the benefits of a long rest, you can spend all 8 hours doing light activity, such as praying to the moon or keeping watch.
+    - At sunset, you may gain a number of temporary hit points equal to 1d6 + your Wisdom modifier (minimum 1 hit point). If the moon is full, you roll a d10 instead. You lose any remaining temporary hit points when the sun rises.
+
+- name: Bugbear's Rest
+  group: Fey
+  summary: "Sleeping 10 hours restores all your Hit Dice, and after a recent rest you have advantage against exhaustion and can't be magically put to sleep."
+  text: |
+    Your ability to nap and rest is unrivaled. None would challenge your sleeping prowess. You gain the following benefits:
+
+    - If you sleep for 10 or more hours as part of a long rest, you regain all of your Hit Dice, regardless of how many you have expended.
+    - If you have taken at least one short or long rest within the last 8 hours, you have advantage on Constitution saving throws made to avoid gaining a level of [Exhaustion](/dnd/exhaust-and-stress/#exhaust), and magic can't put you to sleep.
+
+- name: Dancing Feet
+  group: Fey
+  summary: "Add a d8 to your AC while you move (a bonus action, proficiency bonus times per long rest), and swap places with a creature next to you as an action."
+  text: |
+    Your propensity to perform delightful dances has given you a fine degree of coordination, granting you the following benefits:
+
+    - ***Evasive Footwork.*** When you start moving on your turn, you can immediately use a bonus action to roll a d8 and add the number rolled to your AC, which lasts until you stop moving. You can use this bonus action a number of times equal to your proficiency bonus, and you regain all expended uses at the end of a long rest.
+    - ***Swap.*** When you are within 5 feet of a creature that you can see, you can use an action to force it to succeed on a Dexterity saving throw (DC equal to 8 + your proficiency bonus + Dexterity modifier) or have it switch positions with you. A creature can willingly fail this saving throw. This movement doesn't provoke opportunity attacks.
+
+- name: Dazzling Gift
+  group: Fey
+  summary: "Proficiency in Performance, and spells you cast with your Fairy Magic trait or a similar racial trait need no concentration."
+  text: |
+    You spread joy wherever you go, granting you the following benefits:
+
+    - ***Gleefulness.*** You gain proficiency in the Performance skill.
+    - ***Magical Talent.*** When you cast a spell using your Fairy Magic trait, or another trait of your race that casts a spell once per long rest (such as Firbolg Magic or a hexblood's Hex Magic), you don't need to be concentrating on that spell. A spell cast in this way lasts for the spell's duration or until you cast this spell on the target again.
+
+- name: Eladrin Magic
+  group: Fey
+  summary: "Sylvan, plus the cantrip and 1st-level spell of your current season, the spell once per long rest without a slot."
+  text: |
+    You can channel the influence of the Feywild to your body, manifesting in unique magical abilities depending on your current season. You gain the following benefits:
+
+    - You learn to speak, read, and write Sylvan.
+    - You learn the cantrip and 1st-level spell from the Eladrin Magic table below that corresponds to your current season. You can cast the 1st-level spell once, requiring no spell slot or components, and you must finish a long rest before you can cast it this way again. You can also cast this spell using any spell slots you have of the appropriate level. Charisma is your spellcasting ability for these spells.
+
+    **Eladrin Magic**
+
+    | Season | Cantrip | 1st-Level Spell |
+    |:-------|:--------|:----------------|
+    | Autumn | *guidance* | *cure wounds* |
+    | Winter | *message* | *frost fingers* |
+    | Spring | *druidcraft* | *disguise self* |
+    | Summer | *thaumaturgy* | *burning hands* |
+
+- name: Fade Away
+  group: Fey
+  summary: "Right after you take damage, your reaction turns you invisible until the end of your next turn, once per short or long rest."
+  text: |
+    Your people are clever, with a knack for illusion magic. You have learned a magical trick for fading away when you suffer harm. You gain the following benefits:
+
+    - Immediately after you take damage, you can use a reaction to magically become invisible until the end of your next turn or until you attack, deal damage, or force someone to make a saving throw. Once you use this ability, you can't do so again until you finish a short or long rest.
+
+- name: Faerie Dust
+  group: Fey
+  summary: "Proficiency with alchemist's supplies, and in an hour you make pouches of dust that give a willing creature initiative, calm, invisibility, flight or temporary hit points."
+  text: |
+    In the Feywild, fairies are known to be skilled crafters of magical dust. You gain proficiency with alchemist's supplies if you don't already have it. With one hour of work using alchemist's supplies and expending 50 gp worth of materials, you can create a number of pouches of dust equal to your proficiency bonus. As an action, you can sprinkle the dust onto a willing creature within 5 feet of you, and choose from the effects in the Faerie Dust table below. Any pouches of dust that remain at the end of your next long rest lose their potency.
+
+    **Faerie Dust**
+
+    | Effect | What it does |
+    |:-------|:-------------|
+    | Alacrity | The creature can add 1d4 to its next initiative roll. |
+    | Calmness | The creature has advantage on saving throws made to avoid or end the charmed or frightened condition on itself for the next hour. |
+    | Disappearance | The creature turns invisible for 1 minute, along with anything it is wearing or carrying. This ends early if it makes an attack or casts a spell. |
+    | Flight | The creature gains a flying speed of 30 feet for 1 minute. If the creature is airborne when this effect ends, it immediately falls to the ground. |
+    | Hardiness | The creature gains 1d6 temporary hit points which disappear at the end of its next long rest. |
+
+- name: Fantastic Fae Fun
+  group: Fey
+  summary: "A druid cantrip, plus *animal messenger* and *Nathair's mischief* once each per short or long rest without a slot."
+  text: |
+    You learn the magic of the Fae, which are revered and shared amongst your people. You learn one druid cantrip of your choice. You also learn the *animal messenger* and *Nathair's mischief* spells, each of which you can cast once without expending a spell slot. You regain the ability to cast these two spells in this way when you finish a short or long rest. Charisma, Intelligence, or Wisdom is your spellcasting ability for all three spells (choose when you pick this feat).
+
+- name: Fey Leadership
+  group: Fey
+  summary: "Allies of your choice near you (and you, when you Help) have advantage against being charmed, and your reaction adds up to +2 to another creature's missed attack or failed check or save."
+  text: |
+    The connection to the feywild you carry now strengthens your allies to great heights.
+
+    - Creatures of your choice within 30 ft. of you have advantage on saving throws they make to avoid or end the charmed condition on themselves.
+
+      When you use the Help action to aid an ally, you also have this advantage until the start of your next turn, if you don't already have it.
+    - As a reaction when a creature (other than yourself) misses with an attack roll or fails an ability check or a saving throw, you can draw on your bonds of reciprocity to give them a bonus to the roll equal to the number of allies you can see within 30 feet of you (maximum bonus of +2). You can use this ability a number of times per short or long rest equal to 1 + half of your proficiency bonus.
+
+- name: Fey Teleportation
+  group: Fey
+  summary: "Sylvan, and *misty step* once per short or long rest without a slot."
+  text: |
+    Your study of high elven lore has unlocked fey power that few other elves possess, except your eladrin cousins. Drawing on your fey ancestry, you can momentarily stride through the Feywild to shorten your path from one place to another. You gain the following benefits:
+
+    - You learn to speak, read, and write Sylvan.
+    - You learn the *misty step* spell and can cast it once without expending a spell slot. You regain the ability to cast it in this way when you finish a short or long rest. Intelligence is your spellcasting ability for this spell.
+
+- name: Gloaming Lineage
+  group: Fey
+  summary: "*Darkness* once per long rest that you can see through, and a surprised creature you attack can be frightened of you."
+  text: |
+    Your ancestors served the Gloaming Court before being conquered by Maglubiyet, and you have honed those fey gifts that have been passed down to you, granting the following benefits:
+
+    - ***Absolute Darkness.*** You can cast the *darkness* spell without needing a spell slot or components. When you cast the spell in this way, you can see through the spell's darkness. You must finish a long rest before you can cast it this way again. If you have spell slots of 2nd level or higher, you can cast this spell with them. The spell's spellcasting ability is Intelligence, Wisdom, or Charisma when you cast it with this feat (choose when you gain the feat).
+    - ***Fearsome Ambush.*** When you attack a creature that is surprised, you can force it to succeed on a Wisdom saving throw (DC equal to 8 + your proficiency bonus + the modifier of the ability you chose for Absolute Darkness) or have it be frightened of you for 1 minute or until it takes any damage.
+
+- name: Greater Firbolg Magic
+  group: Fey
+  summary: "*Speak with animals* at will, and *detect magic*, *disguise self*, *locate animals and plants* and *animal friendship* once each per short or long rest; replaces Firbolg Magic."
+  text: |
+    You have grown more in touch with your innate magical abilities. You learn the *speak with animals* spell and can cast it at will, without expending a spell slot. You also learn *detect magic*, *disguise self*, *locate animals and plants*, and *animal friendship*, each of which you can cast once without expending a spell slot. You regain the ability to cast these spells in this way when you finish a short or long rest. Wisdom is your spellcasting ability for all five spells. This feat replaces your Firbolg Magic racial trait.
+
+- name: Heart Sight
+  group: Fey
+  summary: "Touch a creature to learn how it feels, and on a failed save its alignment, what weighs on its mind and its reasoning, proficiency bonus times per long rest."
+  text: |
+    Your attunement to fey energies grants you keen insight into the hearts of various beings. You gain the following benefits:
+
+    - As a bonus action, you can magically learn the current emotional state of one creature you are touching. When you do so, the target must succeed on a Charisma saving throw (DC 8 + your proficiency bonus + Charisma modifier). On a failed save, you also learn the creature's alignment, something that looms large in its mind (such as something it worries over, loves, or hates), and gain insight into its reasoning (if any). A creature can willingly fail this save. Celestials, fiends, and undead automatically fail the saving throw. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses of it when you finish a long rest.
+
+- name: Illusory Master
+  group: Fey
+  summary: "Advantage on saves against illusions, creatures you hit can't turn invisible, and *disguise self* at will if a trait or awakening already lets you cast it."
+  text: |
+    Your experience with illusory magic has granted you greater understanding of its art. You gain the following benefits:
+
+    - You have advantage on saving throws against illusions.
+    - When you hit a creature with an attack on your turn, that creature can't turn invisible until the start of your next turn.
+    - If a trait of your race or an awakening lets you cast *disguise self* (such as Firbolg Magic, [Greater Firbolg Magic](#greater-firbolg-magic), a hexblood's Hex Magic, [Obfuscation](#obfuscation), or [Eladrin Magic](#eladrin-magic) in spring), you can cast it at will, without expending a spell slot.
+
+- name: Layabout
+  group: Fey
+  summary: "A 10-minute short rest once per long rest, 1s on Hit Dice count as 2s, and up to your proficiency bonus in Hit Dice spent at full health raise your hit points and maximum until your next long rest."
+  text: |
+    While not engaged in battle, you become particularly sedentary. You gain the following benefits:
+
+    - Once per long rest, you can finish a short rest in 10 minutes, instead of 1 hour.
+    - You treat any 1 on a Hit Die you roll as a 2.
+    - When you are at your hit point maximum, you can take a short rest, expending and rolling up to a number of Hit Dice from your pool equal to your proficiency bonus. Your hit point maximum and current hit points increase by an amount equal to the number rolled plus your Constitution modifier. This lasts until the end of your next long rest.
+
+- name: Lighthearted
+  group: Fey
+  summary: "Advantage on saves against being frightened, and an extra 1d6 hit points for each Hit Die you spend on a short rest (1d8 if you drink)."
+  text: |
+    Few things can shake your mood, and your respites are particularly restful. You gain the following benefits:
+
+    - You have advantage on saving throws against being frightened.
+    - If you spend one or more Hit Dice to regain hit points during a short rest, you regain an additional 1d6 hit points for each Hit Die you spend. If you consume alcohol during your rest, you roll an additional 1d8 hit points (instead of a d6).
+
+- name: Magic of Season
+  group: Fey
+  summary: "Once per long rest without a slot, the 2nd-level spell of your season: *flame blade*, *hold person*, *moonbeam* or *suggestion*."
+  text: |
+    You draw magical power from the cycle of the seasons. You gain the following benefits:
+
+    - You can cast the following spells once, depending on the season you are in: *flame blade* (Summer), *hold person* (Winter), *moonbeam* (Autumn), *suggestion* (Spring). When you cast in this way, you require no spell slots or components, and you must finish a long rest before you can cast it this way again. Your spellcasting ability for the spell is Intelligence, Wisdom, or Charisma (choose when you gain the feat). If you have spell slots of 2nd level or higher, you can cast this spell with them.
+
+- name: Master of Ceremonies
+  group: Fey
+  prerequisite: 8th level
+  summary: "Add a d4 to Performance and instrument checks, and play to charm creatures of your choice within 30 feet, proficiency bonus times per long rest."
+  text: |
+    You brighten up any place with merriment, granting you the following benefits:
+
+    - ***Performer's Revelry.*** When you make a Charisma (Performance) check or an ability check with a musical instrument, you can roll a d4 and add the number rolled to the ability check.
+    - ***Serenade Song.*** As an action, you can begin playing a musical instrument you are proficient in. Each creature of your choice within 30 feet of you that can hear you must succeed on a Wisdom saving throw (DC equal to 8 + your proficiency bonus + your Charisma modifier) or be charmed by you for 1 minute or until it takes any damage. You can use this action a number of times equal to your proficiency bonus, and you regain all expended uses at the end of a long rest.
+
+- name: Nilbog Trickery
+  group: Fey
+  summary: "*Vicious mockery*, and once per long rest your reaction makes a creature targeting you pick a new target on a failed save."
+  text: |
+    You learn the mischievous ways of your spirit-possessed kin, able to taunt and fool your enemies with ease. You gain the following benefits:
+
+    - You learn the *vicious mockery* cantrip. Charisma is your spellcasting ability for this spell.
+    - When a creature you can see targets you with an attack or a harmful spell, you can use your reaction to force the creature to first make a Wisdom saving throw. The DC for this saving throw is equal to 8 + your proficiency bonus + your Charisma modifier. On a failed save, the creature must choose a new target or lose the attack or spell. This ability doesn't protect you from area effects, such as the explosion of a *fireball*. Once you use this ability, you can't use it again until you finish a long rest.
+
+- name: Obfuscation
+  group: Fey
+  summary: "Use your Shapechanger trait (or *alter self*) as a bonus action, and cast *disguise self* without a slot, each once per long rest."
+  text: |
+    You draw on magic from your fey heritage to obscure your identity even further. You gain the following benefits:
+
+    - You can use your Shapechanger trait, or another trait or spell that physically changes your appearance (such as *alter self*), as a bonus action once, and you must finish a long rest before you can do so again.
+    - You can cast the *disguise self* spell, requiring no spell slot or components, and you must finish a long rest before you can cast it this way again. You can also cast the spell using spell slots you have of the appropriate level. The spell's spellcasting ability is Intelligence, Wisdom, or Charisma when you cast it with this feat (choose when you gain the feat).
+
+- name: Pixie Magical Talent
+  group: Fey
+  summary: "*Detect evil and good* at will, and *detect thoughts* and (from 5th level) *fly* once each per long rest, as part of your Fairy Magic or a similar trait."
+  text: |
+    You gain a more complete mastery over your natural pixie magic. You learn the *detect evil and good* spell and can cast it at-will without expending a spell slot. You also learn *detect thoughts* and, once you reach 5th level, *fly*, each of which you can cast once without expending a spell slot. You regain the ability to cast those two spells in this way when you finish a long rest. If you have the Fairy Magic trait, or another trait of your race that casts a spell once per long rest (such as Firbolg Magic or a hexblood's Hex Magic), these two spells count as part of that trait. Charisma is your spellcasting ability for all three spells.
+
+- name: Scamp Social Tricks
+  group: Fey
+  summary: "*Friends* and *message* at will, and *charm person* and *enthrall* once each per long rest, as part of your Fairy Magic or a similar trait; all with verbal components only."
+  text: |
+    Your words have a special power, and you've honed that power to an edge. You learn the *friends* and *message* spells and can cast them at-will. You also learn *charm person* and *enthrall*, each of which you can cast once without expending a spell slot. You regain the ability to cast those two spells in this way when you finish a long rest. If you have the Fairy Magic trait, or another trait of your race that casts a spell once per long rest (such as Firbolg Magic or a hexblood's Hex Magic), these two spells count as part of that trait. Charisma is your spellcasting ability for all four spells. When cast in this way, they only require verbal components and can't affect deafened creatures.
+
+- name: Shifting Seasons
+  group: Fey
+  summary: "Change your season as an action once per long rest, and resist the damage type of your season."
+  text: |
+    Your seasons quickly change with your emotions, granting you the following benefits:
+
+    - ***Sudden Change.*** As an action, you can change your current season into another, and you must finish a long rest before you can do so again.
+    - ***Seasonal Protection.*** You gain resistance to a damage type depending on the season you are in: Cold (Winter), Fire (Summer), Poison (Spring), or Radiant (Autumn).
+
+- name: Survival Instinct
+  group: Fey
+  summary: "Your reaction swaps you with a willing ally next to you so the attack targets them (proficiency bonus times per long rest), and allies give you three-quarters cover."
+  text: |
+    You know how to get yourself out of danger and put your friends into it - in a good way. You gain the following benefits:
+
+    - As a reaction to being targeted by an attack, you can choose a willing non-hostile creature within 5 feet of you. You and that creature change places and the chosen creature becomes the target of the attack. You can do so a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+    - You benefit from cover from allied creatures up to one size smaller than you. When an allied creature provides cover for you they provide three quarters cover instead of half cover.

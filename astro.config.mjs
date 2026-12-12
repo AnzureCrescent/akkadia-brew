@@ -254,7 +254,18 @@ export default defineConfig({
 									],
 								},
 								{ label: 'Mundane Items', slug: 'dnd/mundane-items' },
-								soon('Magic Items', '/dnd/#equipment'),
+								{
+									label: 'Magic Items',
+									// The overview, Magic item rules and the Loadout planner, from src/content/docs/dnd/magic-items/,
+									// then a greyed entry for each kind of item until its list is on the site.
+									collapsed: true,
+									items: [
+										{ autogenerate: { directory: 'dnd/magic-items' } },
+										soon('Consumables', '/dnd/magic-items/#kinds-of-magic-items'),
+										soon('Scrolls and runes', '/dnd/magic-items/#kinds-of-magic-items'),
+										soon('Permanent items', '/dnd/magic-items/#kinds-of-magic-items'),
+									],
+								},
 							],
 						},
 						{

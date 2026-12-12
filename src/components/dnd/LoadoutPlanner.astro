@@ -1,0 +1,430 @@
+---
+/**
+ * The Loadout Planner on /dnd/magic-items/planner/: your level sets your character tier and how many
+ * loadout slots you have in each of the four kinds (Your Loadout, on Magic Item Rules). Add the items
+ * you're bringing (typed in with a Tier, since the magic items aren't on the site yet) and the grafts
+ * installed in you (from the graft data), and it shows what each kind uses, warns when a kind is over,
+ * a Tier 0 item is doubled or you're attuned to more than three, and copies the loadout as a list.
+ *
+ * The level is shared with the echoes' "Your level" (localStorage akkadia-dnd-level). The loadout is
+ * kept in the address (?lv=7&i=c.1.2.0.Potion of healing~g.2.1.0.cyberclaws) and in localStorage
+ * akkadia-loadout, so it's there next session. Item: kind (c s p g) . Tier . count . attuned (0/1) . name
+ * (a graft's slug for grafts). The numbers (slots per tier) follow the two tables on the rules page.
+ */
+import { slugify } from '../../lib/slug';
+import { getGrafts, type GraftRow } from '../../lib/dnd/grafts';
+import { withBase } from '../../lib/url';
+
+const { rows, families, overviewHref } = await getGrafts();
+const RULES = withBase('/dnd/magic-items/rules/');
+
+const tierOf = (r: GraftRow) => ({ t: r.tier, l: r.label });
+const grafts = [
+	...families.map((f) => ({
+		id: f.slug,
+		name: f.name,
+		href: f.href,
+		stack: f.rows.some((r) => r.stackable),
+		tiers: f.rows.map(tierOf),
+	})),
+	...rows
+		.filter((r) => r.book !== 'HB')
+		.map((r) => ({ id: slugify(r.name), name: r.name, href: '', stack: r.stackable, tiers: [tierOf(r)] })),
+].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+
+const range = (g: (typeof grafts)[number]) =>
+	`${g.name} (${g.tiers.length > 1 ? `Tiers ${g.tiers[0].l}–${g.tiers.at(-1)!.l}` : `Tier ${g.tiers[0].l}`})`;
+
+const KINDS = [
+	{ key: 'c', label: 'Consumables', one: 'Consumable' },
+	{ key: 's', label: 'Scrolls and runes', one: 'Scroll or rune' },
+	{ key: 'p', label: 'Permanent items', one: 'Permanent item' },
+	{ key: 'g', label: 'Grafts', one: 'Graft' },
+];
+const ordinal = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
+const json = JSON.stringify({ grafts, kinds: KINDS }).replace(/</g, '\\u003c');
+---
+
+<div class="ab-builder ab-loadout" data-pagefind-ignore>
+	<script is:inline type="application/json" data-loadout set:html={json} />
+	<div class="ab-builder__grid">
+		<div class="ab-builder__picks">
+			<a class="ab-builder__mini" href="#ab-loadout" data-mini aria-hidden="true" tabindex="-1"></a>
+
+			<fieldset class="ab-builder__box">
+				<legend>Your character</legend>
+				<div class="ab-loadout__row">
+					<label class="ab-select">
+						<span>Your level</span>
+						<select data-level>
+							{Array.from({ length: 20 }, (_, i) => <option value={i + 1}>{ordinal(i + 1)}</option>)}
+						</select>
+					</label>
+					<span class="ab-loadout__tierline" data-tierline></span>
+				</div>
+			</fieldset>
+
+			<fieldset class="ab-builder__box">
+				<legend>Add an item</legend>
+				<div class="ab-loadout__row">
+					<label class="ab-select">
+						<span>Kind</span>
+						<select data-kind>
+							{KINDS.map((k) => <option value={k.key}>{k.one}</option>)}
+						</select>
+					</label>
+				</div>
+				<form class="ab-loadout__row ab-loadout__typed" data-typed>
+					<label class="ab-select ab-loadout__name">
+						<span>Name</span>
+						<input class="ab-input" data-name type="text" autocomplete="off" maxlength="80" placeholder="Item name" />
+					</label>
+					<label class="ab-select">
+						<span>Tier</span>
+						<select data-tier>
+							{[0, 1, 2, 3, 4].map((t) => <option value={t} selected={t === 1}>{t}</option>)}
+						</select>
+					</label>
+					<button type="submit" class="ab-chip">Add</button>
+				</form>
+				<label class="ab-select ab-planner__add" data-graft-pick hidden>
+					<span>Graft</span>
+					<select data-graft>
+						<option value="">Choose a graft…</option>
+						{grafts.map((g) => <option value={g.id}>{range(g)}</option>)}
+					</select>
+				</label>
+				<p class="ab-planner__hint" data-hint>
+					Add each item once and give potions and other doubles a count. Ammunition bought together is one item. Put in
+					every graft installed in you: they always count. Browse grafts in the <a href={overviewHref}>finder</a>.
+				</p>
+			</fieldset>
+
+			{
+				KINDS.map((k) => (
+					<fieldset class="ab-builder__box ab-loadout__kind" data-box={k.key}>
+						<legend>{k.label}</legend>
+						<p class="ab-loadout__none" data-none={k.key}>
+							Nothing yet.
+						</p>
+						<ol class="ab-planner__list" data-list={k.key} />
+					</fieldset>
+				))
+			}
+		</div>
+
+		<section class="ab-builder__result ab-loadout__result" id="ab-loadout" aria-label="Your loadout" aria-live="polite">
+			<div class="ab-ac">
+				<span class="ab-ac__label">Your loadout</span>
+				<b class="ab-ac__value" data-big>Tier 1</b>
+			</div>
+			<p class="ab-planner__sub" data-sub></p>
+
+			<ul class="ab-loadout__meters" data-meters></ul>
+			<p class="ab-loadout__attuned" data-attuned></p>
+			<ul class="ab-planner__warn" data-warn></ul>
+
+			<h3>To declare</h3>
+			<div class="ab-loadout__text" data-text></div>
+
+			<div class="ab-builder__actions">
+				<button type="button" class="ab-chip" data-copy-text>Copy loadout</button>
+				<button type="button" class="ab-chip" data-copy-link>Copy link</button>
+				<button type="button" class="ab-chip ab-chip--quiet" data-reset>Start over</button>
+			</div>
+			<p class="ab-builder__small">
+				Slots and limits from <a href={`${RULES}#your-loadout`}>Your Loadout</a>. Items your class makes or gives you,
+				and smithing and echoes, take no slots.
+			</p>
+		</section>
+	</div>
+</div>
+
+<script>
+	type Kind = 'c' | 's' | 'p' | 'g';
+	type Graft = { id: string; name: string; href: string; stack: boolean; tiers: { t: number; l: string }[] };
+	type Item = { k: Kind; t: number; q: number; a: boolean; n: string };
+
+	const LEVEL_KEY = 'akkadia-dnd-level';
+	const LOADOUT_KEY = 'akkadia-loadout';
+	// Your Loadout: slots in each kind by character tier, and an item takes slots equal to its Tier.
+	const SLOTS = [0, 1, 3, 6, 10];
+	const tierOf = (level: number) => (level < 5 ? 1 : level < 11 ? 2 : level < 17 ? 3 : 4);
+	const ordinal = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
+	const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+	const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+	const clean = (s: string) => s.replace(/[~\n\r]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-loadout')) {
+		const data = JSON.parse(root.querySelector('[data-loadout]')!.textContent || '{}') as {
+			grafts: Graft[];
+			kinds: { key: Kind; label: string; one: string }[];
+		};
+		const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
+		const byId = new Map(data.grafts.map((g) => [g.id, g]));
+		const label = Object.fromEntries(data.kinds.map((k) => [k.key, k.label])) as Record<Kind, string>;
+		const levelSel = $<HTMLSelectElement>('[data-level]');
+		const kindSel = $<HTMLSelectElement>('[data-kind]');
+		const typed = $<HTMLFormElement>('[data-typed]');
+		const nameIn = $<HTMLInputElement>('[data-name]');
+		const tierSel = $<HTMLSelectElement>('[data-tier]');
+		const graftPick = $<HTMLElement>('[data-graft-pick]');
+		const graftSel = $<HTMLSelectElement>('[data-graft]');
+
+		let level = 1;
+		// Only a level someone chose is saved, so the echoes' "Your level" isn't set to 1st behind their back.
+		let chosen = false;
+		let items: Item[] = [];
+
+		const graftTier = (g: Graft, t: number) => g.tiers.find((x) => x.t === t) ?? g.tiers[0];
+		const nameOf = (it: Item) => (it.k === 'g' ? (byId.get(it.n)?.name ?? it.n) : it.n);
+		const tierText = (it: Item) => (it.k === 'g' ? `Tier ${graftTier(byId.get(it.n)!, it.t).l}` : `Tier ${it.t}`);
+		const slotsOf = (it: Item) => it.t * it.q;
+		const countable = (it: Item) => it.k !== 'g' && it.t > 0;
+
+		// --- saving: the address, and this device ------------------------------------------------
+		const encode = () => items.map((it) => [it.k, it.t, it.q, it.a ? 1 : 0, it.n].join('.')).join('~');
+		function decode(raw: string) {
+			const out: Item[] = [];
+			for (const part of raw.split('~').filter(Boolean)) {
+				const bits = part.split('.');
+				const k = bits[0] as Kind;
+				if (!label[k]) continue;
+				const n = bits.slice(4).join('.');
+				let t = Math.min(4, Math.max(0, Number(bits[1]) || 0));
+				const q = Math.min(20, Math.max(1, Number(bits[2]) || 1));
+				const a = bits[3] === '1';
+				if (k === 'g') {
+					const g = byId.get(n);
+					if (!g) continue;
+					if (!g.stack && out.some((x) => x.k === 'g' && x.n === n)) continue;
+					t = graftTier(g, t).t;
+					out.push({ k, t, q: 1, a, n });
+				} else if (clean(n)) out.push({ k, t, q: t > 0 ? q : 1, a, n: clean(n) });
+			}
+			return out;
+		}
+		function load() {
+			const params = new URLSearchParams(location.search);
+			let stored: string | null = null;
+			let lv = 0;
+			try {
+				stored = localStorage.getItem(LOADOUT_KEY);
+				lv = Number(localStorage.getItem(LEVEL_KEY));
+			} catch {}
+			if (params.has('lv')) lv = Number(params.get('lv'));
+			chosen = lv >= 1 && lv <= 20;
+			level = chosen ? lv : 1;
+			items = decode(params.has('i') ? (params.get('i') ?? '') : (stored ?? ''));
+		}
+		function save() {
+			const url = new URL(location.href);
+			if (chosen) url.searchParams.set('lv', String(level));
+			if (items.length) url.searchParams.set('i', encode());
+			else url.searchParams.delete('i');
+			history.replaceState(null, '', url);
+			try {
+				if (chosen) localStorage.setItem(LEVEL_KEY, String(level));
+				if (items.length) localStorage.setItem(LOADOUT_KEY, encode());
+				else localStorage.removeItem(LOADOUT_KEY);
+			} catch {
+				/* storage off: the address still keeps it */
+			}
+		}
+
+		// --- the lists ---------------------------------------------------------------------------
+		function rowHtml(it: Item, i: number) {
+			const g = it.k === 'g' ? byId.get(it.n)! : null;
+			const name = g
+				? g.href
+					? `<a class="ab-weapon-link" href="${g.href}#tier-${graftTier(g, it.t).l.toLowerCase()}">${esc(g.name)}</a>`
+					: `<b>${esc(g.name)}</b>`
+				: `<b>${esc(it.n)}</b>`;
+			const slots = slotsOf(it);
+			const tierCtl = g
+				? g.tiers.length > 1
+					? `<label class="ab-select"><span>Tier</span><select data-t="${i}">${g.tiers
+							.map((x) => `<option value="${x.t}"${x.t === it.t ? ' selected' : ''}>${x.l}</option>`)
+							.join('')}</select></label>`
+					: ''
+				: `<label class="ab-select"><span>Tier</span><select data-t="${i}">${[0, 1, 2, 3, 4]
+						.map((t) => `<option value="${t}"${t === it.t ? ' selected' : ''}>${t}</option>`)
+						.join('')}</select></label>`;
+			const countCtl = countable(it)
+				? `<label class="ab-select"><span>Count</span><select data-q="${i}">${Array.from({ length: 10 }, (_, n) => n + 1)
+						.map((n) => `<option value="${n}"${n === it.q ? ' selected' : ''}>${n}</option>`)
+						.join('')}</select></label>`
+				: '';
+			return `<li class="ab-prow">
+				<div class="ab-prow__head">${name}${it.q > 1 ? ` <span class="ab-prow__slot">×${it.q}</span>` : ''}<span class="ab-prow__slot">${tierText(it)}</span>
+					<b class="ab-prow__cost">${slots ? plural(slots, 'slot') : 'Free'}</b>
+					<button type="button" class="ab-prow__x" data-x="${i}" aria-label="Remove ${esc(nameOf(it))}">×</button></div>
+				<div class="ab-prow__controls">${tierCtl}${countCtl}<label class="ab-check"><input type="checkbox" data-a="${i}"${it.a ? ' checked' : ''} /> Attuned</label></div>
+			</li>`;
+		}
+
+		function draw() {
+			const tier = tierOf(level);
+			const slots = SLOTS[tier];
+			levelSel.value = String(level);
+			$('[data-tierline]').textContent = `Tier ${tier} character: ${plural(slots, 'slot')} in each kind.`;
+			$('[data-big]').textContent = `Tier ${tier}`;
+
+			const used = {} as Record<Kind, number>;
+			for (const k of data.kinds) {
+				const mine = items.map((it, i) => [it, i] as const).filter(([it]) => it.k === k.key);
+				used[k.key] = mine.reduce((s, [it]) => s + slotsOf(it), 0);
+				$(`[data-list="${k.key}"]`).innerHTML = mine.map(([it, i]) => rowHtml(it, i)).join('');
+				$<HTMLElement>(`[data-none="${k.key}"]`).hidden = mine.length > 0;
+			}
+			for (const opt of graftSel.querySelectorAll('option')) {
+				const g = byId.get(opt.value);
+				opt.disabled = Boolean(g && !g.stack && items.some((it) => it.k === 'g' && it.n === g.id));
+			}
+
+			// Meters, one per kind.
+			$('[data-meters]').innerHTML = data.kinds
+				.map((k) => {
+					const u = used[k.key];
+					const over = u > slots;
+					return `<li class="${over ? 'is-over' : ''}"><span class="ab-loadout__kindname">${k.label}</span><b>${u} / ${slots}</b><span class="ab-loadout__meter" aria-hidden="true"><span style="width:${Math.min(100, slots ? (u / slots) * 100 : 0)}%"></span></span></li>`;
+				})
+				.join('');
+
+			const overKinds = data.kinds.filter((k) => used[k.key] > slots);
+			const attuned = items.filter((it) => it.a).length;
+			$('[data-sub]').textContent = !items.length
+				? `${ordinal(level)} level: ${plural(slots, 'slot')} in each kind. Add an item to start.`
+				: overKinds.length
+					? `${ordinal(level)} level. Over in ${plural(overKinds.length, 'kind')}.`
+					: `${ordinal(level)} level. Everything fits.`;
+			$('[data-attuned]').textContent = `Attuned to ${attuned} of 3.`;
+
+			// Warnings.
+			const warn: string[] = [];
+			for (const k of overKinds) {
+				const extra = used[k.key] - slots;
+				warn.push(
+					k.key === 'g'
+						? `<b>Grafts</b> take ${used.g} of ${plural(slots, 'slot')}. Grafts installed in you always count, so these don’t fit.`
+						: `<b>${k.label}</b> take ${used[k.key]} of ${plural(slots, 'slot')}: leave ${extra === 1 ? '1 slot’s' : `${extra} slots’`} worth at home.`,
+				);
+			}
+			const zero = new Map<string, number>();
+			for (const it of items.filter((x) => x.t === 0)) {
+				const key = `${it.k}:${nameOf(it).toLowerCase()}`;
+				zero.set(key, (zero.get(key) ?? 0) + 1);
+			}
+			for (const [key, n] of zero)
+				if (n > 1) {
+					const it = items.find((x) => x.t === 0 && `${x.k}:${nameOf(x).toLowerCase()}` === key)!;
+					warn.push(
+						`<b>${esc(nameOf(it))}</b> is in your loadout ${n} times. Tier 0 items are free, but you can’t bring two of the same item.`,
+					);
+				}
+			if (attuned > 3) warn.push(`You’re attuned to ${attuned} items: you can be attuned to no more than three.`);
+			$('[data-warn]').innerHTML = warn.map((w) => `<li>${w}</li>`).join('');
+
+			// The same list on the page, with the bold shown instead of Discord's asterisks.
+			$('[data-text]').innerHTML = text()
+				.split('\n')
+				.map((l) => `<p>${esc(l).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>`)
+				.join('');
+			$('[data-mini]').innerHTML = `<b>Tier ${tier}${overKinds.length ? ' · over' : ''}</b><span>${data.kinds.map((k) => `${k.label.split(' ')[0]} ${used[k.key]}/${slots}`).join(' · ')}</span>`;
+		}
+
+		// The list to paste before a session, in Discord's bold.
+		function text() {
+			const tier = tierOf(level);
+			const slots = SLOTS[tier];
+			const lines = [`**Loadout** · ${ordinal(level)} level (Tier ${tier})`];
+			for (const k of data.kinds) {
+				const mine = items.filter((it) => it.k === k.key);
+				const used = mine.reduce((s, it) => s + slotsOf(it), 0);
+				const list = mine.map(
+					(it) => `${nameOf(it)}${it.q > 1 ? ` ×${it.q}` : ''} (${tierText(it)}${it.a ? ', attuned' : ''})`,
+				);
+				lines.push(`**${k.label}** (${used}/${slots}): ${list.length ? list.join(', ') : 'none'}`);
+			}
+			return lines.join('\n');
+		}
+
+		function update() {
+			save();
+			draw();
+		}
+
+		// --- controls ------------------------------------------------------------------------------
+		function showAdd() {
+			const g = kindSel.value === 'g';
+			typed.hidden = g;
+			graftPick.hidden = !g;
+		}
+		kindSel.addEventListener('change', showAdd);
+		levelSel.addEventListener('change', () => {
+			level = Number(levelSel.value);
+			chosen = true;
+			update();
+		});
+		typed.addEventListener('submit', (e) => {
+			e.preventDefault();
+			const n = clean(nameIn.value);
+			if (!n) {
+				nameIn.focus();
+				return;
+			}
+			items.push({ k: kindSel.value as Kind, t: Number(tierSel.value), q: 1, a: false, n });
+			nameIn.value = '';
+			update();
+			nameIn.focus();
+		});
+		graftSel.addEventListener('change', () => {
+			const g = byId.get(graftSel.value);
+			graftSel.value = '';
+			if (!g) return;
+			items.push({ k: 'g', t: g.tiers[0].t, q: 1, a: false, n: g.id });
+			update();
+		});
+		root.addEventListener('change', (e) => {
+			const el = e.target as HTMLInputElement | HTMLSelectElement;
+			const d = el.dataset;
+			if (d.t !== undefined) {
+				const it = items[Number(d.t)];
+				it.t = Number(el.value);
+				if (!countable(it)) it.q = 1;
+			} else if (d.q !== undefined) items[Number(d.q)].q = Number(el.value);
+			else if (d.a !== undefined) items[Number(d.a)].a = (el as HTMLInputElement).checked;
+			else return;
+			update();
+		});
+		root.addEventListener('click', (e) => {
+			const x = (e.target as HTMLElement).closest<HTMLElement>('[data-x]');
+			if (!x) return;
+			items.splice(Number(x.dataset.x), 1);
+			update();
+		});
+		$('[data-reset]').addEventListener('click', () => {
+			items = [];
+			update();
+		});
+		const copier = (btn: HTMLButtonElement, what: () => string, done: string) => {
+			const idle = btn.textContent;
+			btn.addEventListener('click', async () => {
+				try {
+					await navigator.clipboard.writeText(what());
+					btn.textContent = done;
+				} catch {
+					btn.textContent = 'Couldn’t copy: select it by hand';
+				}
+				setTimeout(() => (btn.textContent = idle), 2500);
+			});
+		};
+		copier($<HTMLButtonElement>('[data-copy-text]'), text, 'Loadout copied');
+		copier($<HTMLButtonElement>('[data-copy-link]'), () => location.href, 'Link copied');
+
+		load();
+		showAdd();
+		save();
+		draw();
+	}
+</script>

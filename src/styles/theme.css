@@ -18,6 +18,7 @@
    15. Classes
    16. Crafting
    17. Awakenings
+   18. Magic items
    Every page gets data-sys="hub", "dnd", "cyberpunk" or "ffrpg" on <html>.
    D&D pages also get data-mode="light" or "dark" (the sun/moon button in the header).
    ========================================================================== */
@@ -5195,4 +5196,131 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	.sl-markdown-content .ab-awk-groups td + td::before {
 		content: none;
 	}
+}
+
+/* 18. Magic items ----------------------------------------------------------- */
+
+/* Loadout Slots by Character Tier: the rules table with levels and what fits. */
+.sl-markdown-content .ab-loadout-tiers {
+	display: table;
+	width: 100%;
+}
+.sl-markdown-content .ab-loadout-tiers td:first-child {
+	font-weight: 600;
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-loadout-tiers td:nth-child(2),
+.sl-markdown-content .ab-loadout-tiers td:nth-child(3) {
+	white-space: nowrap;
+}
+
+/* Loadout Planner: your level and the items on the left; the slots used and the list on the right. */
+.sl-markdown-content .ab-loadout__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	margin-top: 0.25rem;
+}
+.sl-markdown-content .ab-loadout__row > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-loadout__row + .ab-loadout__row,
+.sl-markdown-content .ab-loadout__row + .ab-planner__add {
+	margin-top: 0.6rem;
+}
+.sl-markdown-content :is(.ab-loadout__typed, .ab-planner__add, .ab-loadout__none)[hidden] {
+	display: none;
+}
+.ab-loadout__row select,
+.ab-loadout__row .ab-input {
+	background: var(--ab-bg);
+}
+.sl-markdown-content .ab-loadout__name {
+	flex: 1 1 14rem;
+}
+.ab-loadout__name .ab-input {
+	flex: 1;
+	width: auto;
+	min-width: 0;
+}
+.ab-loadout__tierline {
+	color: var(--ab-muted);
+	font-size: 0.95rem;
+}
+.sl-markdown-content .ab-loadout__none {
+	margin-top: 0.25rem;
+	color: var(--ab-muted);
+	font-size: 0.9rem;
+}
+.sl-markdown-content .ab-loadout__kind .ab-planner__list {
+	margin-top: 0;
+}
+.sl-markdown-content .ab-loadout__meters {
+	margin: 0.75rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+.sl-markdown-content .ab-loadout__meters li {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 0.2rem 0.75rem;
+	margin: 0;
+	padding-block: 0.35rem;
+}
+.ab-loadout__kindname {
+	color: var(--ab-ink);
+}
+.ab-loadout__meters b {
+	color: var(--ab-ink);
+	font-variant-numeric: tabular-nums;
+}
+.ab-loadout__meter {
+	grid-column: 1 / -1;
+	height: 0.45rem;
+	border-radius: 999px;
+	background: var(--ab-line);
+	overflow: hidden;
+}
+.ab-loadout__meter > span {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--ab-gold);
+}
+.ab-loadout__meters .is-over b,
+.ab-loadout__meters .is-over .ab-loadout__kindname {
+	color: var(--ab-acc);
+}
+.ab-loadout__meters .is-over .ab-loadout__meter > span {
+	background: var(--ab-acc);
+}
+.sl-markdown-content .ab-loadout__attuned {
+	color: var(--ab-muted);
+	font-size: 0.9rem;
+}
+/* "To declare": the list the Copy loadout button copies, shown with its bold. */
+.sl-markdown-content .ab-loadout__text {
+	margin-top: 0.4rem;
+	padding: 0.6rem 0.75rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 8px;
+	background: var(--ab-panel);
+	color: var(--ab-ink);
+	font-size: 0.9rem;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+.sl-markdown-content .ab-loadout__text p {
+	margin: 0;
+}
+.sl-markdown-content .ab-loadout__text p + p {
+	margin-top: 0.3rem;
+}
+/* Starlight's flow margin would push each kind's list down after the hidden "Nothing yet." line. */
+.sl-markdown-content .ab-builder__box.ab-loadout__kind > ol.ab-planner__list {
+	margin-top: 0;
+}
+.sl-markdown-content .ab-loadout__kind .ab-prow:first-child {
+	padding-top: 0.3rem;
 }
