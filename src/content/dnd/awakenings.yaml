@@ -1559,3 +1559,139 @@
     - You can use a trident as a spellcasting focus for the spells you cast using your Control Air and Water trait or a [Water](#group-water) awakening.
     - The trident's attacks deal cold damage, and its thrown range becomes 40/120 ft. When you throw the weapon, it immediately returns to your hand.
     - Once on each of your turns, when you hit a creature with the trident, you can force it to succeed on a Constitution saving throw (DC equal to 8 + your proficiency bonus + your Strength modifier) or have its speed reduced by 10 feet until the start of your next turn.
+
+- name: Azure Dragon Ancestry
+  group: Plant
+  summary: "Poison resistance, an easy path through plants and advantage against grasping ones, and a bonus action to take root: can't be moved, temporary hit points every turn."
+  text: |
+    Your connection to the Azure Dragon of the East, spirit of spring and every growing thing, is stronger than your brothers and sisters. Your body is as enduring as wood.
+
+    - You have resistance to poison damage.
+    - Nonmagical difficult terrain made of plants costs you no extra movement. You have advantage on saving throws against plants that are magically created or manipulated to impede movement, such as those of the *entangle* spell.
+    - ***Take Root.*** As a bonus action, you sink roots into the earth beneath you. While rooted, your speed is 0, you can't be moved against your will or knocked prone, and you gain temporary hit points equal to your proficiency bonus at the start of each of your turns. The roots last 1 minute, until you pull them free as a bonus action, or until you're incapacitated. You can take root a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+- name: Heir to Plant
+  group: Plant
+  summary: "The *druidcraft* cantrip, and *spike growth* (plus *speak with plants* from 5th level) once per long rest without a slot."
+  text: |
+    Your connection to the Feywild, where every seed grows wild, grows stronger. You gain the following benefits:
+
+    - You learn the *druidcraft* cantrip. You also learn the *spike growth* spell and, once you reach 5th level, the *speak with plants* spell, each of which you can cast once without expending a spell slot or material components. You regain the ability to cast these two spells in this way when you finish a long rest. You can also cast the spells using any spell slots you have. The spells' spellcasting ability is Charisma.
+
+- name: Inheritance of Plant
+  group: Plant
+  prerequisite: 8th level
+  summary: "Spells cast with Heir to Plant or a once-a-day racial trait come back on a short rest, and each time you take this, the next plant spell (3rd to 5th level) joins your class's spell list."
+  text: |
+    You have a greater command over the element of plant. When you cast a spell using [Heir to Plant](#heir-to-plant), or another trait of your race that casts a spell once per long rest (such as Firbolg Magic or a Lotusden halfling's Child of the Wood), you regain the ability to cast that spell when you finish a short or long rest. Each time you take this feat, you also add one spell from the Inheritance of Plant Spells table to the spell list of your spellcasting class, starting with the lowest level (see Progressive Mastery). The spells' spellcasting ability is Charisma.
+
+    **Inheritance of Plant Spells**
+
+    | Spell Level | Spells |
+    |:------------|:-------|
+    | 3rd | *plant growth*, *speak with plants* |
+    | 4th | *grasping vine*, *guardian of nature* |
+    | 5th | *tree stride* |
+
+    ***Progressive Mastery.*** Each time you take this feat, you add **one spell** from the Inheritance of Plant Spells table to your spell list. You must learn spells in ascending order of their level. For example, you must learn *plant growth* (3rd level) and *speak with plants* (3rd level) before selecting *grasping vine* (4th level).
+
+- name: Rootsoul
+  group: Plant
+  summary: "An opportunity attack that hits drops the creature's speed to 0 for the turn, and from 5th level *plant growth* once per long rest without a slot."
+  text: |
+    You have awakened the patient magics of elemental plant inside yourself, granting you the following benefits:
+
+    - When you hit a creature with an opportunity attack, its speed becomes 0 for the rest of the turn.
+    - Once you reach 5th level, you can cast the *plant growth* spell, requiring no spell slot or components, and you must finish a long rest before you can cast it this way again. You can also cast this spell using any spell slots you have of the appropriate level. Constitution is your spellcasting ability for this spell.
+
+- name: White Tiger Ancestry
+  group: Metal
+  summary: "A reaction that turns a critical hit against you into a normal hit, and a bonus action pull of 15 feet toward metal, as many times per long rest as your proficiency bonus."
+  text: |
+    Your connection to the White Tiger of the West, spirit of autumn and the blade, is stronger than your brothers and sisters. Your body is as keen as steel.
+
+    - ***Tempered.*** When a creature scores a critical hit against you, you can use your reaction to turn it into a normal hit.
+    - ***Lodestone.*** As a bonus action, you pull yourself up to 15 feet in a straight line toward a metal object of Medium size or larger, or a creature wearing metal armor, that you can see within 30 feet of you. This movement doesn't provoke opportunity attacks. You can do this a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+- name: Heir to Metal
+  group: Metal
+  summary: "A magnetism trick that pulls, pushes, sticks or bends loose metal, and *heat metal* and *magic weapon* once per long rest without a slot."
+  text: |
+    Your connection to Mechanus, the plane of perfect clockwork, grows stronger. You gain the following benefits:
+
+    - ***Magnetism.*** As an action, you choose a nonmagical metal object that you can see within 30 feet of you, that weighs no more than 20 pounds and that isn't being worn or carried, and cause one of the following effects:
+      - You pull it up to 30 feet toward you, into a free hand if it reaches you, or push it up to 30 feet away from you.
+      - You make it cling to a metal surface it touches for 1 hour. Pulling it free takes an action and a successful DC 15 Strength check.
+      - You bend, dent or straighten it, if it fits within a 1-foot cube. This can't repair, improve or craft an item.
+    - You learn the *heat metal* and *magic weapon* spells, each of which you can cast once without expending a spell slot or material components. You regain the ability to cast these two spells in this way when you finish a long rest. You can also cast the spells using any spell slots you have. The spells' spellcasting ability is Charisma.
+
+- name: Inheritance of Metal
+  group: Metal
+  prerequisite: 8th level
+  summary: "Spells cast with Heir to Metal or a once-a-day racial trait come back on a short rest, and each time you take this, the next metal spell (2nd to 5th level) joins your class's spell list."
+  text: |
+    You have a greater command over the element of metal. When you cast a spell using [Heir to Metal](#heir-to-metal), or another trait of your race that casts a spell once per long rest, you regain the ability to cast that spell when you finish a short or long rest. Each time you take this feat, you also add one spell from the Inheritance of Metal Spells table to the spell list of your spellcasting class, starting with the lowest level (see Progressive Mastery). The spells' spellcasting ability is Charisma.
+
+    **Inheritance of Metal Spells**
+
+    | Spell Level | Spells |
+    |:------------|:-------|
+    | 2nd | *cloud of daggers* |
+    | 3rd | *elemental weapon* |
+    | 4th | *fabricate*, *summon construct* |
+    | 5th | *animate objects* |
+
+    ***Progressive Mastery.*** Each time you take this feat, you add **one spell** from the Inheritance of Metal Spells table to your spell list. You must learn spells in ascending order of their level. For example, you must learn *cloud of daggers* (2nd level) before selecting *elemental weapon* (3rd level).
+
+- name: Ironsoul
+  group: Metal
+  summary: "Your metal weapons can't be taken from you and fly back when thrown, and from 5th level *conjure barrage* once per long rest without a slot."
+  text: |
+    You have tempered the unyielding magics of elemental metal inside yourself, granting you the following benefits:
+
+    - A metal weapon you're holding can't be taken from your grasp against your will, and when you throw a metal weapon, it flies back to your hand immediately after the attack.
+    - Once you reach 5th level, you can cast the *conjure barrage* spell, requiring no spell slot or components, and you must finish a long rest before you can cast it this way again. You can also cast this spell using any spell slots you have of the appropriate level. Constitution is your spellcasting ability for this spell.
+
+- name: Silver Cord
+  group: General
+  counts_as: Void
+  summary: "Count as void, and once per long rest become weightless for 1 minute, moving through the air at half speed."
+  text: |
+    Your mind has slipped into the Astral Sea (in a dream, a deep meditation or a moment near death) and come back tied to it by a silver cord only you can feel. You gain the following benefits:
+
+    - You count as [void](#group-void) for feat prerequisites.
+    - ***Drift.*** As a bonus action, you become weightless for 1 minute. While weightless, you don't fall, and you can move up, down and across open air at half your walking speed. Once you do this, you can't do so again until you finish a long rest.
+
+- name: Heir to Void
+  group: Void
+  summary: "An invisible *mage hand*, and *levitate* (plus *Leomund's tiny hut* from 5th level) once per long rest without a slot."
+  text: |
+    Your connection to the Astral Plane, the silver void between the worlds, grows stronger. You gain the following benefits:
+
+    - You learn the *mage hand* cantrip, and the hand is invisible. You also learn the *levitate* spell and, once you reach 5th level, the *Leomund's tiny hut* spell, each of which you can cast once without expending a spell slot or material components. You regain the ability to cast these two spells in this way when you finish a long rest. You can also cast the spells using any spell slots you have. The spells' spellcasting ability is Charisma.
+
+- name: Inheritance of Void
+  group: Void
+  prerequisite: 8th level
+  summary: "Spells cast with Githyanki or Githzerai Psionics, Heir to Void or a once-a-day racial trait come back on a short rest, and each time you take this, the next void spell (3rd to 5th level) joins your class's spell list."
+  text: |
+    You have a greater command over the element of void. When you cast a spell using your Githyanki Psionics or Githzerai Psionics trait, [Heir to Void](#heir-to-void), or another trait of your race that casts a spell once per long rest, you regain the ability to cast that spell when you finish a short or long rest. Each time you take this feat, you also add one spell from the Inheritance of Void Spells table to the spell list of your spellcasting class, starting with the lowest level (see Progressive Mastery). The spells' spellcasting ability is the same one you use for your Githyanki Psionics or Githzerai Psionics trait, or Charisma if you don't have either trait.
+
+    **Inheritance of Void Spells**
+
+    | Spell Level | Spells |
+    |:------------|:-------|
+    | 3rd | *pulse wave*, *Leomund's tiny hut* |
+    | 4th | *gravity sinkhole*, *Otiluke's resilient sphere* |
+    | 5th | *wall of force* |
+
+    ***Progressive Mastery.*** Each time you take this feat, you add **one spell** from the Inheritance of Void Spells table to your spell list. You must learn spells in ascending order of their level. For example, you must learn *pulse wave* (3rd level) and *Leomund's tiny hut* (3rd level) before selecting *gravity sinkhole* (4th level).
+
+- name: Voidsoul
+  group: Void
+  summary: "Advantage on saves against being charmed or frightened, and from 5th level *pulse wave* once per long rest without a slot."
+  text: |
+    You have emptied your mind into the silence between the stars, granting you the following benefits:
+
+    - You have advantage on saving throws against being charmed or frightened.
+    - Once you reach 5th level, you can cast the *pulse wave* spell (found in *Explorer's Guide to Wildemount*), requiring no spell slot or components, and you must finish a long rest before you can cast it this way again. You can also cast this spell using any spell slots you have of the appropriate level. Constitution is your spellcasting ability for this spell.

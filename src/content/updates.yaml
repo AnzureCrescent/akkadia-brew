@@ -4,6 +4,12 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-12
+  system: dnd
+  title: Plant, Metal and Void awakenings
+  link: /dnd/awakenings/
+  note: "Plant, Metal and Void get their own versions of the elemental awakenings. Plant's Azure Dragon Ancestry lets you take root and hold your ground, Metal's White Tiger Ancestry shrugs off critical hits and pulls you toward metal, and Heir to Metal comes with a magnetism trick. Void has an heir to the Astral Plane and a soul that steadies the mind, and Silver Cord, a new General awakening, lets any race count as void. Every Heir's 3rd-level spells now come at 5th level, and every Inheritance needs 8th level and also brings back spells cast with its Heir or another once-a-day racial trait."
+
 - date: 2026-12-11
   system: dnd
   title: Elemental awakenings
