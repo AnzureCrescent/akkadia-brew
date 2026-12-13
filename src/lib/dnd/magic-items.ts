@@ -23,6 +23,7 @@ export const BOOKS: Record<string, { name: string; short: string }> = {
 	SCC: { name: 'Strixhaven: A Curriculum of Chaos', short: 'Strixhaven' },
 	IDRotF: { name: 'Icewind Dale: Rime of the Frostmaiden', short: 'Rime of the Frostmaiden' },
 	WDH: { name: 'Waterdeep: Dragon Heist', short: 'Dragon Heist' },
+	GGR: { name: 'Guildmasters’ Guide to Ravnica', short: 'Ravnica' },
 };
 
 /** The kinds of magic items, as on the overview and in the Loadout Planner. Only kinds with a data file are here. */

@@ -344,3 +344,170 @@
   summary: "Advantage on Insight checks to tell whether someone is lying to you."
   text: |
     While wearing this ring, you have advantage on Wisdom (Insight) checks to determine whether someone is lying to you.
+
+- name: Staff of Birdcalls
+  tier: 0
+  price: 4
+  type: Staff
+  book: XGE
+  tags: [Quarterstaff]
+  summary: "10 charges: make one of ten bird calls come from a spot within 60 feet."
+  text: |
+    This wooden staff is decorated with bird carvings. It has 10 charges. While holding it, you can use an action to expend 1 charge from the staff and cause it to create one of the following sounds out to a range of 60 feet: a finch's chirp, a raven's caw, a duck's quack, a chicken's cluck, a goose's honk, a loon's call, a turkey's gobble, a seagull's cry, an owl's hoot, or an eagle's shriek.
+
+    The staff regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff explodes in a harmless cloud of bird feathers and is lost forever.
+  server: |
+    The staff's Quarterstaff tag means you can also fight with it as a [quarterstaff](/dnd/weapons/polearms/quarterstaff/); it isn't a magic weapon. For calls that come from your own mouth, with no charges, [bird calls](/dnd/mundane-items/#bird-calls) are ordinary gear.
+
+- name: Wand of Scowls
+  tier: 0
+  price: 1
+  type: Wand
+  book: XGE
+  summary: "3 charges: a humanoid within 30 feet scowls for 1 minute (DC 10 Charisma save)."
+  text: |
+    This wand has 3 charges. While holding it, you can use an action to expend 1 of its charges and target a humanoid you can see within 30 feet of you. The target must succeed on a DC 10 Charisma saving throw or be forced to scowl for 1 minute.
+
+    The wand regains all expended charges daily at dawn. If you expend the wand's last charge, roll a d20. On a 1, the wand transforms into a [wand of smiles](/dnd/magic-items/wand-of-smiles/).
+
+- name: Wand of Smiles
+  tier: 0
+  price: 1
+  type: Wand
+  book: XGE
+  summary: "3 charges: a humanoid within 30 feet smiles for 1 minute (DC 10 Charisma save)."
+  text: |
+    This wand has 3 charges. While holding it, you can use an action to expend 1 of its charges and target a humanoid you can see within 30 feet of you. The target must succeed on a DC 10 Charisma saving throw or be forced to smile for 1 minute.
+
+    The wand regains all expended charges daily at dawn. If you expend the wand's last charge, roll a d20. On a 1, the wand transforms into a [wand of scowls](/dnd/magic-items/wand-of-scowls/).
+
+- name: Goo Luck Dice
+  tier: 0
+  price: 12
+  type: Wondrous item (weapon charm)
+  book: HB
+  tags: [Socketable]
+  summary: "Once a day, reroll a 1 on an attack roll; on a mount or vehicle, on its attacks, checks and saves."
+  text: |
+    A sticky string connects this pair of translucent dice, which jiggle enthusiastically with the slightest movement. Their vibrant colour is sure to turn heads, making them an excellent accessory.
+
+    ***Lucky.*** These dice impart luck when socketed on weapons, mounts, or vehicles. Once they've been used to reroll a 1, they can't be used again until the next dawn.
+
+    ***Flashy Fashion.*** When applied to the handle of a weapon, its wielder can reroll a 1 on an attack roll and must use the new result.
+
+    ***Pimp My Ride.*** When hung from a Small or larger object (or willing, non-humanoid creature) that is serving as a mount or vehicle, the vehicle/mount can reroll a 1 on an attack roll, ability check, or saving throw and must use the new result.
+
+- name: Charlatan's Die
+  tier: 0
+  price: 1
+  type: Wondrous item
+  attunement: true
+  book: XGE
+  summary: "A six-sided die that rolls whatever number you want."
+  text: |
+    Whenever you roll this six-sided die, you can control which number it rolls.
+  server: |
+    For a cheat anyone can buy with gold, and anyone can catch, [loaded dice](/dnd/mundane-items/#loaded-dice) are ordinary trickware.
+
+- name: Dark Shard Amulet
+  tier: 0
+  price: 1
+  type: Wondrous item
+  attunement: by a warlock
+  book: XGE
+  summary: "A warlock spellcasting focus; once per long rest, try to cast a warlock cantrip you don't know."
+  text: |
+    This amulet is fashioned from a single shard of resilient extraplanar material originating from the realm of your warlock patron. While you are wearing it, you gain the following benefits:
+
+    - You can use the amulet as a spellcasting focus for your warlock spells.
+    - You can try to cast a cantrip that you don't know. The cantrip must be on the [warlock spell list](/dnd/classes/warlock/spell-list/), and you must make a DC 10 Intelligence (Arcana) check. If the check succeeds, you cast the spell. If the check fails, so does the spell, and the action used to cast the spell is wasted. In either case, you can't use this property again until you finish a long rest.
+
+- name: Ear Horn of Hearing
+  tier: 0
+  price: 1
+  type: Wondrous item
+  book: XGE
+  summary: "Held up to your ear, it lets you hear normally while deafened."
+  text: |
+    While held up to your ear, this horn suppresses the effects of the deafened condition on you, allowing you to hear normally.
+
+- name: Hat of Wizardry
+  tier: 0
+  price: 1
+  type: Wondrous item
+  attunement: by a wizard
+  book: XGE
+  summary: "A wizard spellcasting focus; once per long rest, try to cast a wizard cantrip you don't know."
+  text: |
+    This antiquated, cone-shaped hat is adorned with gold crescent moons and stars. While you are wearing it, you gain the following benefits:
+
+    - You can use the hat as a spellcasting focus for your wizard spells.
+    - You can try to cast a cantrip that you don't know. The cantrip must be on the [wizard spell list](/dnd/classes/wizard/spell-list/), and you must make a DC 10 Intelligence (Arcana) check. If the check succeeds, you cast the spell. If the check fails, so does the spell, and the action used to cast the spell is wasted. In either case, you can't use this property again until you finish a long rest.
+
+- name: Horn of Silent Alarm
+  tier: 0
+  price: 4
+  type: Wondrous item
+  book: XGE
+  summary: "4 charges: a blast that only one creature of your choice within 600 feet can hear."
+  text: |
+    This horn has 4 charges. When you use an action to blow it, one creature of your choice can hear the horn's blare, provided the creature is within 600 feet of the horn and not deafened. No other creature hears sound coming from the horn. The horn regains 1d4 expended charges daily at dawn.
+
+- name: Instrument of Illusions
+  tier: 0
+  price: 1
+  type: Wondrous item
+  attunement: true
+  book: XGE
+  summary: "While you play it, harmless illusory visuals fill a 5-foot sphere (15 feet for a bard)."
+  text: |
+    While you are playing this musical instrument, you can create harmless, illusory visual effects within a 5-foot-radius sphere centered on the instrument. If you are a bard, the radius increases to 15 feet. Sample visual effects include luminous musical notes, a spectral dancer, butterflies, and gently falling snow. The magical effects have neither substance nor sound, and they are obviously illusory. The effects end when you stop playing.
+
+- name: Instrument of Scribing
+  tier: 0
+  price: 1
+  type: Wondrous item
+  attunement: true
+  book: XGE
+  summary: "3 charges: while you play it, write a six-word message on a surface within 30 feet for 24 hours."
+  text: |
+    This musical instrument has 3 charges. While you are playing it, you can use an action to expend 1 charge from the instrument and write a magical message on a nonmagical object or surface that you can see within 30 feet of you. The message can be up to six words long and is written in a language you know. If you are a bard, you can scribe an additional seven words and choose to make the message glow faintly, allowing it to be seen in nonmagical darkness. Casting *dispel magic* on the message erases it. Otherwise, the message fades away after 24 hours.
+
+    The instrument regains all expended charges daily at dawn.
+
+- name: Shiftweave
+  tier: 0
+  price: 3
+  type: Wondrous item
+  book: ERLW
+  summary: "Clothing with up to five outfits woven in; switch between them as a bonus action."
+  text: |
+    When a suit of shiftweave is created, up to five different outfits can be embedded into the cloth. While wearing the clothing, you can speak its command word as a bonus action to transform your outfit into your choice of one of the other designs contained within it. Regardless of its appearance, the outfit can't be anything but clothing. Although it can duplicate the look of other magical clothing, it doesn't gain their magical properties.
+  server: |
+    Armor can carry designs the same way: a smith can give it the [Shiftweave](/dnd/crafting/armor-modifications/#shiftweave) armor modification.
+
+- name: Scribe's Pen
+  tier: 0
+  price: 1
+  type: Wondrous item
+  attunement: true
+  book: ERLW
+  summary: "Writes on any surface, visibly or invisibly; anyone attuned to a scribe's pen can read it."
+  text: |
+    You can use this pen to write on any surface. You decide whether the writing is visible or invisible, but the writing is always visible to a creature attuned to a scribe's pen.
+
+    Any creature attuned to a scribe's pen can use an action to touch the invisible writing, making it visible to all.
+
+    If you use the pen to write on a creature that isn't a construct, the writing fades after 7 days.
+  server: |
+    On the server, anyone can attune to a scribe's pen, and whoever is attuned to one can see and reveal what any of them writes. In the book, it needs attunement by a creature with the Mark of Scribing (a dragonmark of Eberron, which no one has here), and only those with the mark can see or reveal the invisible writing. For hidden writing anyone can buy with gold, [invisible ink](/dnd/mundane-items/#invisible-ink) is an ordinary alchemical concoction.
+
+- name: Spies' Murmur
+  tier: 0
+  price: 4
+  type: Wondrous item
+  attunement: true
+  book: GGR
+  summary: "Telepathy with anyone wearing another spies' murmur within 1 mile; let them hear what you hear."
+  text: |
+    This headpiece, crafted from dark metal, is worn curved around the ear. If you know a creature wearing another spies' murmur and that creature is within 1 mile of you, you can communicate telepathically with each other. As a bonus action, you can allow that creature to hear everything you hear for 1 hour. You can end this effect as a bonus action, and it ends if you're incapacitated.

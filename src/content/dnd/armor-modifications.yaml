@@ -45,6 +45,12 @@
   summary: Creatures that hit you unarmed or grapple you take 1d4 + Strength piercing damage.
   text: Attackers who hit you with unarmed strikes or natural weapons take piercing damage equal to 1d4 + your Strength modifier. A creature that ends its turn grappling you takes piercing damage equal to 1d4 + your Strength modifier.
 
+- name: Shiftweave
+  rank: Basic
+  dc: 2
+  summary: Up to five designs worked in; switch between them as a bonus action. It always looks like armor.
+  text: When this armor is made, up to five different designs can be worked into it. While wearing it, you can speak its command word as a bonus action to change it into your choice of one of the other designs. Whatever its design, it can't look like anything but armor. (Making armor look like ordinary clothes is what the [Glamoured](#glamoured) modification does.) Although it can copy the look of other armor, magic or not, it doesn't gain that armor's properties. For clothing that does the same, see the [shiftweave](/dnd/magic-items/shiftweave/) magic item.
+
 - name: Silvered
   rank: Basic
   dc: 1
