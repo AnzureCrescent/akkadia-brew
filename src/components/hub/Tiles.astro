@@ -19,7 +19,35 @@ const photoFor = (id: string) =>
 	{
 		SYSTEMS.map((s) => {
 			const photo = photoFor(s.id);
-			return (
+			// The Cyberpunk tile is a clipped panel (theme.css section 3): the frame holds the cut
+			// corners and scanlines, the subtitle shows as a status tag at the top left, and the
+			// name sits on a plate at the bottom. Keep its subtitle short, like "Coming soon".
+			return s.id === 'cyberpunk' ? (
+				<a class={`ab-tile ab-tile--${s.id}`} href={withBase(`${s.id}/`)}>
+					<span class="ab-tile__frame">
+						{photo ? (
+							<Image
+								class="ab-tile__art"
+								src={photo}
+								alt=""
+								widths={[640, 960, 1440]}
+								sizes="(min-width: 56rem) 60vw, 100vw"
+							/>
+						) : (
+							<Fragment set:html={ART[s.id]()} />
+						)}
+						<span class="ab-tile__signal">
+							<span class="ab-tile__dot" aria-hidden="true" />
+							{s.subtitle}
+						</span>
+						<span class="ab-tile__scale" aria-hidden="true" />
+						<span class="ab-tile__reg" aria-hidden="true" />
+						<span class="ab-tile__cap">
+							<span class="ab-tile__name">{s.name}</span>
+						</span>
+					</span>
+				</a>
+			) : (
 				<a class={`ab-tile ab-tile--${s.id}`} href={withBase(`${s.id}/`)}>
 					{photo ? (
 						<Image

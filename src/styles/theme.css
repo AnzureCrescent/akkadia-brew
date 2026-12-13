@@ -464,6 +464,114 @@ h1#_top,
 	100% { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); }
 }
 
+/* The Cyberpunk tile: a clipped panel. Two cut corners of different sizes, a 1px teal-to-red
+   edge, scanlines, the subtitle as a blinking status tag, a tick scale, a corner mark and a
+   name plate (markup in src/components/hub/Tiles.astro). The link draws the edge; the frame,
+   1px inside it, is cut the same way and holds everything else. Its hover is the glitch and a
+   scan band instead of the lift: a clipped tile can't show the lift's shadow. */
+.ab-tile.ab-tile--cyberpunk {
+	--cut: 30px;
+	--cut2: 14px;
+	padding: 1px;
+	border-radius: 0;
+	background: linear-gradient(135deg, rgba(63, 224, 208, 0.95), rgba(63, 224, 208, 0.2) 45%, rgba(255, 59, 78, 0.85));
+	clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut2) 100%, 0 calc(100% - var(--cut2)));
+}
+.ab-tile--cyberpunk .ab-tile__frame {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	isolation: isolate;
+	background: #0c0f13;
+	clip-path: polygon(0 0, calc(100% - var(--cut) + 1px) 0, 100% calc(var(--cut) - 1px), 100% 100%, calc(var(--cut2) - 1px) 100%, 0 calc(100% - var(--cut2) + 1px));
+}
+.ab-tile--cyberpunk .ab-tile__frame::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0 1px, transparent 1px 3px);
+}
+.ab-tile__signal {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px 6px 10px;
+	background: rgba(12, 15, 19, 0.88);
+	color: #3fe0d0;
+	font: 600 15px/1 var(--ab-cp-heading);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+.ab-tile__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #ff3b4e;
+	box-shadow: 0 0 8px #ff3b4e;
+	animation: ab-blink 1.4s infinite;
+}
+@keyframes ab-blink {
+	0%, 55% { opacity: 1; }
+	56%, 100% { opacity: 0.2; }
+}
+.ab-tile__scale {
+	position: absolute;
+	top: 46px;
+	bottom: 36px;
+	right: 9px;
+	z-index: 1;
+	width: 7px;
+	background: repeating-linear-gradient(180deg, rgba(63, 224, 208, 0.75) 0 1px, transparent 1px 9px);
+}
+.ab-tile__reg {
+	position: absolute;
+	right: 9px;
+	bottom: 9px;
+	z-index: 1;
+	width: 16px;
+	height: 16px;
+	border: solid #3fe0d0;
+	border-width: 0 2px 2px 0;
+}
+.ab-tile--cyberpunk .ab-tile__cap {
+	inset: auto auto 0 0;
+	z-index: 1;
+	padding: 13px 44px 13px 20px;
+	background: #0c0f13;
+	box-shadow: inset 0 3px 0 #ff3b4e;
+	clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 100%, 0 100%);
+}
+.ab-tile--cyberpunk .ab-tile__name {
+	font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+	line-height: 1;
+	color: #f2f6f9;
+	text-shadow: none;
+}
+.ab-tile--cyberpunk:hover {
+	transform: none;
+	box-shadow: none;
+}
+.ab-tile--cyberpunk:hover .ab-tile__frame::after {
+	background:
+		repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0 1px, transparent 1px 3px),
+		linear-gradient(180deg, transparent 40%, rgba(63, 224, 208, 0.14) 50%, transparent 60%);
+}
+/* The clip hides an outline, so keyboard focus thickens the edge instead. */
+.ab-tile--cyberpunk:focus-visible {
+	padding: 3px;
+	background: #3fe0d0;
+	outline: none;
+	transform: none;
+	box-shadow: none;
+}
+
 .ab-updates h2 {
 	margin: 0 0 0.75rem;
 	font-size: 1.5rem;
@@ -1203,7 +1311,8 @@ h1#_top,
 	.ab-tile {
 		transition: none;
 	}
-	.ab-tile--cyberpunk:hover .ab-tile__name {
+	.ab-tile--cyberpunk:hover .ab-tile__name,
+	.ab-tile__dot {
 		animation: none;
 	}
 }
