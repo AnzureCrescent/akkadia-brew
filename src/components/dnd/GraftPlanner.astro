@@ -8,7 +8,7 @@
  * Data: src/content/dnd/grafts/. The wording of the result lines is in the script below.
  */
 import { slugify } from '../../lib/slug';
-import { AREAS, BOOKS, getGrafts, graftInline, priceText, type GraftRow } from '../../lib/dnd/grafts';
+import { AREAS, BOOKS, GRAFT_RENAMES, getGrafts, graftInline, priceText, type GraftRow } from '../../lib/dnd/grafts';
 
 const { rows, families, rulesHref, exhaustHref, acpHref, downtimeHref, overviewHref } = await getGrafts();
 
@@ -27,12 +27,12 @@ const items = [
 		id: f.slug,
 		name: f.name,
 		href: f.href,
-		book: 'HB',
+		book: f.book,
 		stack: f.rows.some((r) => r.stackable),
 		tiers: f.rows.map(tierOf),
 	})),
 	...rows
-		.filter((r) => r.book !== 'HB')
+		.filter((r) => !r.family)
 		.map((r) => ({
 			id: slugify(r.name),
 			name: r.name,
@@ -54,6 +54,7 @@ const fromBooks = items.filter((i) => i.book !== 'HB');
 
 const payload = {
 	items,
+	renames: GRAFT_RENAMES,
 	books: BOOKS,
 	areas: AREAS.map((a) => ({ key: a.key, label: a.label })),
 	links: { rules: rulesHref, exhaust: exhaustHref, acp: acpHref, downtime: downtimeHref },
@@ -123,6 +124,7 @@ const json = JSON.stringify(payload).replace(/</g, '\\u003c');
 	for (const root of document.querySelectorAll<HTMLElement>('.ab-planner')) {
 		const data = JSON.parse(root.querySelector('[data-grafts]')!.textContent || '{}') as {
 			items: Item[];
+			renames: Record<string, string>;
 			books: Record<string, string>;
 			areas: { key: string; label: string }[];
 			links: Record<string, string>;
@@ -148,7 +150,8 @@ const json = JSON.stringify(payload).replace(/</g, '\\u003c');
 			const raw = new URLSearchParams(location.search).get('g') ?? '';
 			plan = [];
 			for (const part of raw.split(',').filter(Boolean)) {
-				const [id, want, have] = part.split('.');
+				const [old, want, have] = part.split('.');
+				const id = data.renames[old] ?? old;
 				const item = byId.get(id);
 				if (!item) continue;
 				if (!item.stack && plan.some((p) => p.id === id)) continue;

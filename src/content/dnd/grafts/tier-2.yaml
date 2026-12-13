@@ -1,6 +1,7 @@
 # Tier II grafts: every graft on sale at this tier, as in the brew's Grafts at a Glance table,
 # A to Z. The server's own grafts (book: HB) carry their full text; together with the same graft at
-# other tiers they make one page at /dnd/grafts/<name>/, with a tab for each tier.
+# other tiers they make one page at /dnd/grafts/<name>/, with a tab for each tier. A book graft given
+# text gets a page the same way.
 #
 #   name:        as in the brew
 #   slot:        where it goes in your body, as in the table (a slot holds any number of grafts)
@@ -12,12 +13,14 @@
 #   tags:        Offense, Defense, Mobility, Stealth, Social or Utility (one to three), for the finder
 #   effect:      the table's one line on what it does. Ending it with "Stackable." means it can be
 #                installed more than once
-# The server's own grafts also have:
+# Grafts with a page (every one of the server's own, and any book graft given text) also have:
 #   type:        the slot as the graft's own line words it, if it differs from slot: "torso, arms or legs"
+#   donor:       what a harvested one must come from, as the book's Donor line (shown as a stat box)
 #   needs:       another graft it requires, by name (Datajack)
 #   attunement:  optional, if you can choose to attune to it
-#   text:        the rules, word for word. Paragraphs, "- " and "1. " lists, *italics*, **bold**,
-#                ***bold italics***, [links](/dnd/...) and <br> work.
+#   text:        the rules, word for word (a book graft's adapted to the server's grafting rules).
+#                Paragraphs, "- " and "1. " lists, *italics*, **bold**, ***bold italics***,
+#                [links](/dnd/...) and <br> work.
 
 tier: 2
 grafts:
@@ -29,13 +32,17 @@ grafts:
     tags: [Defense]
     effect: Resistance to one damage type; once a day, absorb a hit of it as healing.
 
-  - name: Barrier Tattoo (Medium)
+  - name: Barrier Tattoo
     slot: Skin
     price: 15
     installer: Calligrapher's supplies
     book: TCE
     tags: [Defense]
     effect: While you wear no armor, your AC is 15 + your Dexterity modifier (max. 2).
+    text: |
+      ***Tattoo Application.*** To apply the tattoo, the person installing it holds the needle to your skin where you want the tattoo to appear, pressing the needle there throughout the process. When the process is complete, the needle turns into the ink that becomes the tattoo, which appears on the skin.
+
+      ***Protection.*** While you aren't wearing armor, the tattoo grants you an Armor Class of 15 + your Dexterity modifier (maximum of +2). You can use a shield and still gain this benefit.
 
   - name: Bone Lacing
     slot: Internal

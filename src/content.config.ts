@@ -712,7 +712,8 @@ export const collections = {
 
 	/**
 	 * src/content/dnd/grafts/tier-<n>.yaml: every graft on sale at one tier (see the header of each
-	 * file). The server's own grafts get a page at /dnd/grafts/<name>/, one page for all its tiers.
+	 * file). The server's own grafts, and book grafts given text, get a page at /dnd/grafts/<name>/,
+	 * one page for all its tiers.
 	 */
 	dndGrafts: defineCollection({
 		loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/dnd/grafts' }),
@@ -738,13 +739,15 @@ export const collections = {
 						tags: z.array(z.enum(['Offense', 'Defense', 'Mobility', 'Stealth', 'Social', 'Utility'])).min(1).max(3),
 						/** The table's one line on what it does. "Stackable." at the end: it can be installed more than once. */
 						effect: text,
-						/** The server's own only: the slot as the graft's own line words it, if different. */
+						/** Grafts with a page only: the slot as the graft's own line words it, if different. */
 						type: text.optional(),
-						/** The server's own only: a graft it requires, by name. */
+						/** Grafts with a page only: what a harvested graft must come from (the book's Donor line). */
+						donor: text.optional(),
+						/** Grafts with a page only: a graft it requires, by name. */
 						needs: text.optional(),
-						/** The server's own only: you can choose to attune to it. */
+						/** Grafts with a page only: you can choose to attune to it. */
 						attunement: z.literal('optional').optional(),
-						/** The server's own only: the rules, word for word. */
+						/** The rules, word for word. Every server graft has it; a book graft that has it gets a page too. */
 						text: text.optional(),
 					}),
 				)

@@ -1,6 +1,7 @@
 # Tier 0 grafts: every graft on sale at this tier, as in the brew's Grafts at a Glance table,
 # A to Z. The server's own grafts (book: HB) carry their full text; together with the same graft at
-# other tiers they make one page at /dnd/grafts/<name>/, with a tab for each tier.
+# other tiers they make one page at /dnd/grafts/<name>/, with a tab for each tier. A book graft given
+# text gets a page the same way.
 #
 #   name:        as in the brew
 #   slot:        where it goes in your body, as in the table (a slot holds any number of grafts)
@@ -12,12 +13,14 @@
 #   tags:        Offense, Defense, Mobility, Stealth, Social or Utility (one to three), for the finder
 #   effect:      the table's one line on what it does. Ending it with "Stackable." means it can be
 #                installed more than once
-# The server's own grafts also have:
+# Grafts with a page (every one of the server's own, and any book graft given text) also have:
 #   type:        the slot as the graft's own line words it, if it differs from slot: "torso, arms or legs"
+#   donor:       what a harvested one must come from, as the book's Donor line (shown as a stat box)
 #   needs:       another graft it requires, by name (Datajack)
 #   attunement:  optional, if you can choose to attune to it
-#   text:        the rules, word for word. Paragraphs, "- " and "1. " lists, *italics*, **bold**,
-#                ***bold italics***, [links](/dnd/...) and <br> work.
+#   text:        the rules, word for word (a book graft's adapted to the server's grafting rules).
+#                Paragraphs, "- " and "1. " lists, *italics*, **bold**, ***bold italics***,
+#                [links](/dnd/...) and <br> work.
 
 tier: 0
 grafts:
@@ -40,6 +43,11 @@ grafts:
     book: VSS
     tags: [Utility]
     effect: Learn one wizard cantrip; Intelligence is your spellcasting ability for it. Stackable.
+    donor: Any creature with the Innate Spellcasting trait
+    text: |
+      You have stolen a bit of arcane potential from a creature by inserting some of its nerves into your brain. You learn one cantrip of your choice from the [wizard spell list](/dnd/classes/wizard/spell-list/). Intelligence is your spellcasting ability for this cantrip.
+
+      Each time you install this graft again, you improve it and learn an additional wizard cantrip of your choice.
 
   - name: Darkvision
     slot: Head
@@ -48,6 +56,9 @@ grafts:
     book: VSS
     tags: [Utility]
     effect: Darkvision out to 60 feet.
+    donor: Any creature with darkvision
+    text: |
+      You have replaced your own eyes with those of a monster with keen nightvision. You gain darkvision, the ability to see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.
 
   - name: Data Lock
     slot: Internal
@@ -84,6 +95,8 @@ grafts:
     book: XGE
     tags: [Utility]
     effect: Replaces a lost eye; you see through it normally, and only you can remove it.
+    text: |
+      This artificial eye replaces a real one that was lost or removed. While the ersatz eye is embedded in your eye socket, it can't be removed by anyone other than you, and you can see through the tiny orb as though it were a normal eye.
 
   - name: Extremophile Glands
     slot: Internal
@@ -153,14 +166,19 @@ grafts:
     book: VSS
     tags: [Utility]
     effect: Advantage on Wisdom (Perception) checks that rely on smell.
+    donor: Any creature with the Keen Smell or Keen Hearing and Smell trait
+    text: |
+      You have replaced or modified your nose with that of a creature with keen smell. You have advantage on Wisdom (Perception) checks that rely on smell.
 
   - name: Prosthetic Limb
     slot: Limb
     price: 1
     installer: Medicine
-    book: XGE
+    book: TCE
     tags: [Utility]
     effect: Replaces a lost hand, arm, foot, or leg, and works like the real one.
+    text: |
+      This graft replaces a lost limb—a hand, an arm, a foot, a leg, or a similar body part. While the prosthetic is attached, it functions identically to the part it replaces. You can detach or reattach it as an action, and it can't be removed against your will. It detaches if you die.
 
   - name: Quick-Fix Injector
     slot: Internal
@@ -180,7 +198,13 @@ grafts:
     installer: Medicine
     book: VSS
     tags: [Utility]
-    effect: A monster's limb or organ replaces a lost one; uses that part's slot.
+    effect: A monster's limb or organ replaces a lost one; uses that part's slot. Stackable.
+    type: the part it replaces
+    donor: Any
+    text: |
+      One or more of your organs or limbs has been replaced with a part harvested from a monster. A replacement can effectively solve any amputation or organ failure, but they cannot return to life someone that has died; such work is solely the domain of necromancy. Replacement limbs can resemble the original limb, or can demonstrate obvious monstrous characteristics, depending on the donor.
+
+      Each replacement organ or limb is its own graft, installed in the slot of the part it replaces; for example, a troll's hand goes in the Hands slot and a replacement kidney in the Internal slot.
 
   - name: Sense-Log
     slot: Internal
@@ -241,6 +265,9 @@ grafts:
     book: VSS
     tags: [Social, Stealth]
     effect: Mimic any sound you've heard, voices included (Insight vs. your Deception).
+    donor: Any creature with the Mimicry trait
+    text: |
+      You have augmented your own vocal folds with those of a creature that can mimic sounds. You can mimic any sounds you have heard, including voices. A creature that hears the sounds can tell they are imitations with a successful Wisdom (Insight) check, contested by your Charisma (Deception) check.
 
   - name: Voice Modulator
     slot: Head

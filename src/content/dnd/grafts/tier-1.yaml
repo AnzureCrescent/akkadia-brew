@@ -1,6 +1,7 @@
 # Tier I grafts: every graft on sale at this tier, as in the brew's Grafts at a Glance table,
 # A to Z. The server's own grafts (book: HB) carry their full text; together with the same graft at
-# other tiers they make one page at /dnd/grafts/<name>/, with a tab for each tier.
+# other tiers they make one page at /dnd/grafts/<name>/, with a tab for each tier. A book graft given
+# text gets a page the same way.
 #
 #   name:        as in the brew
 #   slot:        where it goes in your body, as in the table (a slot holds any number of grafts)
@@ -12,12 +13,14 @@
 #   tags:        Offense, Defense, Mobility, Stealth, Social or Utility (one to three), for the finder
 #   effect:      the table's one line on what it does. Ending it with "Stackable." means it can be
 #                installed more than once
-# The server's own grafts also have:
+# Grafts with a page (every one of the server's own, and any book graft given text) also have:
 #   type:        the slot as the graft's own line words it, if it differs from slot: "torso, arms or legs"
+#   donor:       what a harvested one must come from, as the book's Donor line (shown as a stat box)
 #   needs:       another graft it requires, by name (Datajack)
 #   attunement:  optional, if you can choose to attune to it
-#   text:        the rules, word for word. Paragraphs, "- " and "1. " lists, *italics*, **bold**,
-#                ***bold italics***, [links](/dnd/...) and <br> work.
+#   text:        the rules, word for word (a book graft's adapted to the server's grafting rules).
+#                Paragraphs, "- " and "1. " lists, *italics*, **bold**, ***bold italics***,
+#                [links](/dnd/...) and <br> work.
 
 tier: 1
 grafts:
@@ -28,6 +31,9 @@ grafts:
     book: VSS
     tags: [Mobility]
     effect: Breathe air and water, and gain a swimming speed equal to your speed.
+    donor: Any creature with the Amphibious trait
+    text: |
+      You have grafted the gills of an aquatic creature to your neck, allowing you to breathe both air and water. Additionally, you attach minimal fins and gain a swim speed equal to your movement speed.
 
   - name: Armblade
     slot: Arm
@@ -35,7 +41,11 @@ grafts:
     installer: Tinker's tools
     book: ERLW
     tags: [Offense]
-    effect: A one-handed weapon that extends from and retracts into your forearm (warforged).
+    effect: A one-handed weapon that extends from and retracts into your forearm.
+    text: |
+      An armblade is a magic weapon that attaches to your arm, becoming inseparable from you. It can be any one-handed melee weapon, chosen when you buy it.
+
+      As a bonus action, you can retract the armblade into your forearm or extend it from there. While it is extended, you can use the weapon as if you were holding it, and you can't use that hand for other purposes.
 
   - name: Auto-Injector
     slot: External
@@ -51,13 +61,17 @@ grafts:
 
       You can flush any substance from the injector at any time to make room for new ones. Once you regain hit points from this graft, you can't do so again until you finish a long rest.
 
-  - name: Barrier Tattoo (Small)
+  - name: Barrier Tattoo
     slot: Skin
     price: 10
     installer: Calligrapher's supplies
     book: TCE
     tags: [Defense]
     effect: While you wear no armor, your AC is 12 + your Dexterity modifier.
+    text: |
+      ***Tattoo Application.*** To apply the tattoo, the person installing it holds the needle to your skin where you want the tattoo to appear, pressing the needle there throughout the process. When the process is complete, the needle turns into the ink that becomes the tattoo, which appears on the skin.
+
+      ***Protection.*** While you aren't wearing armor, the tattoo grants you an Armor Class of 12 + your Dexterity modifier. You can use a shield and still gain this benefit.
 
   - name: Beast's Hide
     slot: External
@@ -66,6 +80,9 @@ grafts:
     book: VSS
     tags: [Defense]
     effect: Your AC equals 13 + your Dexterity modifier.
+    donor: Beast of Large size or larger
+    text: |
+      You have transplanted the thick (and possibly furry) hide from a wild beast onto your body. Your Armor Class equals 13 + your Dexterity modifier.
 
   - name: Bestial Weapons
     slot: Arms or head
@@ -74,6 +91,11 @@ grafts:
     book: VSS
     tags: [Offense]
     effect: "Claws (slashing) or teeth (piercing): 1d6 unarmed strikes, Str or Dex. Stackable."
+    donor: Beast, Dragon, Monstrosity with Bite or Claw attack
+    text: |
+      You have surgically implanted either the teeth or claws from a monster into yourself, which are natural weapons which you can use to make unarmed strikes. By installing this graft a second time, you can improve it to gain both the claws and teeth.
+
+      You can use Dexterity instead of Strength for the attack rolls of your unarmed strikes made using your teeth or claws. If you hit with them, you deal damage equal to 1d6 + your Strength or Dexterity modifier (your choice), instead of the bludgeoning damage normal for an unarmed strike. Your claws deal slashing damage and go in the Arms slot, whereas your teeth deal piercing damage and go in the Head slot.
 
   - name: Charging Hooves
     slot: Legs
@@ -82,6 +104,9 @@ grafts:
     book: VSS
     tags: [Mobility]
     effect: Once per turn, after moving 15 feet in a straight line, move 10 more for free.
+    donor: Any creature with a Charge trait or a Gore or Hooves attack
+    text: |
+      You have replaced your legs with those of a creature known for running down their foes. Once on each of your turns, when you move at least 15 feet in a straight line, you can move up to 10 additional feet in that direction without spending additional movement.
 
   - name: Climbing Apparatus
     slot: Legs
@@ -173,6 +198,11 @@ grafts:
     book: VSS
     tags: [Offense]
     effect: 1d6 horn or tusk strikes; after a 10-foot charge, a Strength contest knocks it prone.
+    donor: Any creature with a Gore, Horns, Ram, or Tusk attack
+    text: |
+      You attach a sturdy pair of horns or tusks onto your body, which are a natural weapon that you can use to make unarmed strikes. If you hit with them, you deal damage equal to 1d6 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike. Your horns deal the same type of damage as the donor (usually bludgeoning or piercing damage).
+
+      Additionally, if you move in a straight line for 10 feet immediately before hitting a creature with your horns, that creature must make an opposed Strength check or be knocked prone.
 
   - name: Hydraulic Jack
     slot: Legs
@@ -221,6 +251,9 @@ grafts:
     book: VSS
     tags: [Mobility]
     effect: Double jump distance, and full jumps without a running start.
+    donor: Any creature with the Pounce or Standing Leap trait
+    text: |
+      You have replaced or modified your legs with the muscular limbs of a bounding creature. Your jump distance doubles. Additionally, you can jump your full distance with or without a running start.
 
   - name: Muscle Reinforcement
     slot: Internal
@@ -241,8 +274,11 @@ grafts:
     price: 15
     installer: Medicine
     book: VSS
-    tags: [Offense, Utility]
-    effect: A 1d6 tail strike (Str or Dex), and a tail that can hold and handle objects.
+    tags: [Offense]
+    effect: A 1d6 tail strike (Str or Dex).
+    donor: Any creature with a Tail attack
+    text: |
+      You surgically attach a muscular, prehensile tail, which is a natural weapon that you can use to make unarmed strikes. You can use Dexterity instead of Strength for the attack rolls of your unarmed strikes made using your tail. If you hit with it, you deal bludgeoning damage equal to 1d6 + your Strength or Dexterity modifier (your choice), instead of the damage normal for an unarmed strike.
 
   - name: Subdermal Plating
     slot: Internal

@@ -2,9 +2,10 @@
 /**
  * The body of a graft's page (src/pages/dnd/grafts/[graft].astro): a tab for each tier it's sold at,
  * each with its stat boxes, tags and text, where what's new since the tier below is marked (the
- * reader can turn the marks off). Then "Getting it installed", built from the Grafting rules.
+ * reader can turn the marks off). A book graft also shows its Donor (when the book gives one) and
+ * its Source. Then "Getting it installed", built from the Grafting rules.
  */
-import { graftHtml, priceText, type GraftFamily, getGrafts } from '../../lib/dnd/grafts';
+import { BOOKS, graftHtml, priceText, type GraftFamily, getGrafts } from '../../lib/dnd/grafts';
 import { withBase } from '../../lib/url';
 
 interface Props {
@@ -30,6 +31,8 @@ const panels = family.rows.map((row) => {
 			['Slot', slot],
 			['Price', priceText(row)],
 			['Installer', row.installer + (row.self ? ' (self)' : '')],
+			...(row.donor ? [['Donor', row.donor]] : []),
+			...(row.book !== 'HB' ? [['Source', BOOKS[row.book]]] : []),
 		] as [string, string][],
 		step: row.below ? row.price - row.below.price : 0,
 	};

@@ -17,6 +17,16 @@ export const BOOKS: Record<string, string> = {
 	XGE: 'Xanathar’s Guide to Everything',
 };
 
+/**
+ * Old planner keys (a graft's slug before it was renamed) and the graft they are now, so a saved
+ * plan or loadout keeps them: the three Barrier Tattoo rows became one graft with three tiers.
+ */
+export const GRAFT_RENAMES: Record<string, string> = {
+	'barrier-tattoo-small': 'barrier-tattoo',
+	'barrier-tattoo-medium': 'barrier-tattoo',
+	'barrier-tattoo-large': 'barrier-tattoo',
+};
+
 /** The finder's chips, in this order. */
 export const GRAFT_TAGS = ['Offense', 'Defense', 'Mobility', 'Stealth', 'Social', 'Utility'] as const;
 export type GraftTag = (typeof GRAFT_TAGS)[number];
@@ -53,12 +63,13 @@ export interface GraftRow {
 	tags: GraftTag[];
 	effect: string;
 	stackable: boolean;
-	/** The server's own grafts only. */
+	/** Grafts with a page only. */
 	type?: string;
+	donor?: string;
 	needs?: GraftFamily;
 	attunement?: 'optional';
 	text?: string;
-	/** The server's own: its tier on the graft's page (/dnd/grafts/cyberclaws/#tier-ii). */
+	/** A graft with a page: its tier there (/dnd/grafts/cyberclaws/#tier-ii). */
 	href?: string;
 	/** "tier-ii" */
 	anchor: string;
@@ -69,10 +80,15 @@ export interface GraftRow {
 	key: string;
 }
 
-/** One of the server's own grafts: one page, a tab for each tier it's sold at. */
+/**
+ * A graft with a page: every one of the server's own, and a book graft once it has text. One page,
+ * a tab for each tier it's sold at (a book graft is sold at one tier).
+ */
 export interface GraftFamily {
 	name: string;
 	slug: string;
+	/** HB, or the book a book graft is from. */
+	book: string;
 	href: string;
 	rows: GraftRow[];
 	/** "I–IV", "II and IV", "0" */
@@ -97,9 +113,11 @@ let cached: Promise<GraftData> | undefined;
 
 /**
  * Loads every graft from src/content/dnd/grafts/. Stops the build if a file's name and tier
- * disagree, a name repeats in a tier, a server graft has no text (or a book graft has some),
- * "needs" names a graft that doesn't exist, a higher tier costs no more than the one below it,
- * or a graft's page would take the address of a Grafts page (rules, planner).
+ * disagree, a name repeats in a tier, a server graft has no text, a graft has text at one tier but
+ * not another, a book graft with no text is sold at two tiers, a book graft has page fields
+ * (type, donor, needs, attunement) but no text to make the page, "needs" names a graft that
+ * doesn't exist, a higher tier costs no more than the one below it, or a graft's page would take
+ * the address of a Grafts page (rules, planner).
  */
 export function getGrafts(): Promise<GraftData> {
 	if (import.meta.env.DEV) return load();
@@ -140,10 +158,12 @@ async function load(): Promise<GraftData> {
 			const at = `${where} (${g.name})`;
 			const own = g.book === 'HB';
 			if (own && !g.text) problems.push(`${at} is the server's own (book: HB) but has no text.`);
-			for (const field of ['text', 'type', 'needs', 'attunement'] as const) {
-				if (!own && g[field]) problems.push(`${at} has "${field}", which only the server's own grafts (book: HB) use.`);
+			for (const field of ['type', 'donor', 'needs', 'attunement'] as const) {
+				if (!own && !g.text && g[field]) {
+					problems.push(`${at} has "${field}", which only shows on a graft's page, but no text to make the page. Add its text, or drop "${field}".`);
+				}
 			}
-			if (!own) named.push({ name: g.name, where: at });
+			if (!own && !g.text) named.push({ name: g.name, where: at });
 			const row: GraftRow = {
 				name: g.name.replace(/'/g, '’'),
 				tier,
@@ -159,6 +179,7 @@ async function load(): Promise<GraftData> {
 				effect: g.effect,
 				stackable: /\bStackable\.$/.test(g.effect),
 				type: g.type,
+				donor: g.donor,
 				attunement: g.attunement,
 				text: g.text,
 				anchor: `tier-${tierLabel(tier).toLowerCase()}`,
@@ -170,17 +191,31 @@ async function load(): Promise<GraftData> {
 		}
 	}
 	problems.push(
-		...findDuplicates(named, 'book graft', 'A graft from a book is sold at one tier; the planner tells grafts apart by name.'),
+		...findDuplicates(
+			named,
+			'book graft with no text',
+			'A book graft with no page is sold at one tier; the planner tells those apart by name. Give it text to make one page with a tab per tier.',
+		),
 	);
+	// A graft's tiers are all on its page, so a name with text at one tier needs it at every tier.
+	for (const row of rows) {
+		if (!row.text && rows.some((r) => r.text && slugify(r.name) === slugify(row.name))) {
+			problems.push(`${row.name} has text at another tier but none at Tier ${row.label}. Every tier on a graft's page needs its text.`);
+		}
+	}
 
-	// The server's own grafts: one page per name.
+	// Grafts with text (all the server's own, and book grafts given text): one page per name.
 	const families: GraftFamily[] = [];
 	for (const row of rows) {
-		if (row.book !== 'HB') continue;
+		if (!row.text) continue;
 		const slug = slugify(row.name);
 		let family = families.find((f) => f.slug === slug);
+		if (family && family.book !== row.book) {
+			problems.push(`${row.name} is both ${family.book} and ${row.book}. A graft's page is one graft; rename one of them.`);
+			continue;
+		}
 		if (!family) {
-			family = { name: row.name, slug, href: withBase(`dnd/grafts/${slug}/`), rows: [], tiers: '' };
+			family = { name: row.name, slug, book: row.book, href: withBase(`dnd/grafts/${slug}/`), rows: [], tiers: '' };
 			families.push(family);
 			if (reserved.has(slug)) {
 				problems.push(`The graft "${row.name}" would have the same address as the page src/content/docs/dnd/grafts/${slug}.mdx. Rename one.`);
@@ -201,7 +236,7 @@ async function load(): Promise<GraftData> {
 
 	for (const [row, need] of needs) {
 		const family = families.find((f) => slugify(f.name) === slugify(need.name));
-		if (!family) problems.push(`${need.where} needs "${need.name}", but no graft of the server's has that name.`);
+		if (!family) problems.push(`${need.where} needs "${need.name}", but no graft with a page has that name.`);
 		else row.needs = family;
 	}
 

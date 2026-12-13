@@ -1,8 +1,9 @@
 ---
 /**
- * One page per graft of the server's own, built from src/content/dnd/grafts/tier-<n>.yaml, with a
- * tab for each tier it's sold at. Address: /dnd/grafts/<graft>/, and /dnd/grafts/<graft>/#tier-ii
- * opens a tier. Grafts from books have no page: the finder gives their book.
+ * One page per graft with text (every one of the server's own, and book grafts given text), built
+ * from src/content/dnd/grafts/tier-<n>.yaml, with a tab for each tier it's sold at. Address:
+ * /dnd/grafts/<graft>/, and /dnd/grafts/<graft>/#tier-ii opens a tier. Book grafts with no text
+ * have no page: the finder gives their book.
  */
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import GraftBlock from '../../../components/dnd/GraftBlock.astro';
