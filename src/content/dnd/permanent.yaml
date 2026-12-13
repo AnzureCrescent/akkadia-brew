@@ -347,11 +347,11 @@
 
 - name: Staff of Birdcalls
   tier: 0
-  price: 4
+  price: 1
   type: Staff
   book: XGE
   tags: [Quarterstaff]
-  summary: "10 charges: make one of ten bird calls come from a spot within 60 feet."
+  summary: "10 charges: make one of ten bird calls, out to a range of 60 feet."
   text: |
     This wooden staff is decorated with bird carvings. It has 10 charges. While holding it, you can use an action to expend 1 charge from the staff and cause it to create one of the following sounds out to a range of 60 feet: a finch's chirp, a raven's caw, a duck's quack, a chicken's cluck, a goose's honk, a loon's call, a turkey's gobble, a seagull's cry, an owl's hoot, or an eagle's shriek.
 
@@ -511,3 +511,117 @@
   summary: "Telepathy with anyone wearing another spies' murmur within 1 mile; let them hear what you hear."
   text: |
     This headpiece, crafted from dark metal, is worn curved around the ear. If you know a creature wearing another spies' murmur and that creature is within 1 mile of you, you can communicate telepathically with each other. As a bonus action, you can allow that creature to hear everything you hear for 1 hour. You can end this effect as a bonus action, and it ends if you're incapacitated.
+
+- name: Staff of Adornment
+  tier: 0
+  price: 1
+  type: Staff
+  book: XGE
+  tags: [Quarterstaff]
+  summary: "Up to three small objects float above its tip, and you can make them spin."
+  text: |
+    If you place an object weighing no more than 1 pound (such as a shard of crystal, an egg, or a stone) above the tip of the staff while holding it, the object floats an inch from the staff's tip and remains there until it is removed or until the staff is no longer in your possession. The staff can have up to three such objects floating over its tip at any given time. While holding the staff, you can make one or more of the objects slowly spin or turn in place.
+  server: |
+    The staff's Quarterstaff tag means you can also fight with it as a [quarterstaff](/dnd/weapons/polearms/quarterstaff/); it isn't a magic weapon.
+
+- name: Staff of Flowers
+  tier: 0
+  price: 1
+  type: Staff
+  book: XGE
+  tags: [Quarterstaff]
+  summary: "10 charges: sprout a harmless flower from the earth within 5 feet, or from the staff."
+  text: |
+    This wooden staff has 10 charges. While holding it, you can use an action to expend 1 charge from the staff and cause a flower to sprout from a patch of earth or soil within 5 feet of you, or from the staff itself. Unless you choose a specific kind of flower, the staff creates a mild-scented daisy. The flower is harmless and nonmagical, and it grows or withers as a normal flower would.
+
+    The staff regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff turns into flower petals and is lost forever.
+  server: |
+    The staff's Quarterstaff tag means you can also fight with it as a [quarterstaff](/dnd/weapons/polearms/quarterstaff/); it isn't a magic weapon.
+
+- name: Talking Doll
+  tier: 0
+  price: 1
+  type: Wondrous item
+  attunement: true
+  book: XGE
+  summary: "Teach it up to six short phrases, each said when its condition happens within 5 feet."
+  text: |
+    While this stuffed doll is within 5 feet of you, you can spend a short rest telling it to say up to six phrases, none of which can be more than six words long, and set a condition under which the doll speaks each phrase. You can also replace old phrases with new ones. Whatever the condition, it must occur within 5 feet of the doll to make it speak. For example, whenever someone picks up the doll, it might say, "I want a piece of candy." The doll's phrases are lost when your attunement to the doll ends.
+
+- name: Strixhaven Pennant
+  tier: 0
+  price: 1
+  type: Wondrous item
+  book: SCC
+  summary: "Wave it to make its symbol glitter and shed light in a 10-foot radius."
+  text: |
+    This magic pennant bears the symbol of Strixhaven or one of its colleges: Lorehold, Prismari, Quandrix, Silverquill, or Witherbloom. While you wave the pennant, the symbol on it glitters, and the pennant sheds bright light in a 10-foot radius and dim light for an additional 10 feet.
+  server: |
+    You choose the pennant's symbol when you buy it: Strixhaven's own, or one of its five colleges'.
+
+- name: Suneater Featherfrond
+  tier: 0
+  price: 2
+  type: Wondrous item
+  attunement: true
+  book: HB
+  tags: [Socketable]
+  summary: "On an item you hold or wear: light or snuff it as a bonus action, for 20 feet of bright light."
+  text: |
+    When this featherfrond is socketed on a holdable or wearable item, the item becomes enhanced and attuneable. The item gains the Sun Torch property for as long as a creature is attuned to it.
+
+    ***Sun Torch.*** As a bonus action, you can light or snuff out the featherfrond. While lit, it sheds bright light in a 20-foot radius, and dim light for an additional 20 feet.
+  server: |
+    You attune to the item the featherfrond is socketed on, and it takes one of your three attunements like any other item.
+
+- name: Antimagic Bell
+  tier: 0
+  price: 4
+  type: Wondrous item
+  book: VSS
+  summary: "A silent bell that rings only when its magic is disrupted, as in an antimagic field."
+  text: |
+    This round bell is enchanted to be perfectly silent. It only rings when its magic is disrupted, such as within an *antimagic field*.
+
+- name: Cane of Youth
+  tier: 0
+  price: 8
+  type: Wondrous item
+  attunement: true
+  book: VSS
+  summary: "You suffer none of the frailty of old age, and you can't be aged magically."
+  text: |
+    While attuned to this cane, you suffer none of the frailty of old age, and you can't be aged magically. You can still die of old age, however.
+
+- name: Traveler's Tassel of Throwing
+  tier: 1
+  price: 12
+  type: Wondrous item (weapon charm)
+  book: TEaB
+  summary: "Tied to a weapon, it makes the weapon magic and brings it back to your hand when you throw it."
+  text: |
+    This gold-threaded tassel was designed by a warrior who always lost their favorite weapons during battle on the road. You can spend 10 minutes to attach this tassel to the handle of one weapon or detach it from a weapon. While the tassel is attached to a weapon, the weapon is magical. When you throw the weapon as part of an attack on your turn, whether it hits or misses, the weapon flies back into your hand a moment later.
+  server: |
+    The tassel is Tier 1, so it takes a loadout slot: the weapon it's on is a magic weapon while it's attached. For the same reason, that weapon can't use a [whetblade affinity](/dnd/mundane-items/#whetblades) while the tassel is on it.
+
+- name: Lady's Veil
+  tier: 0
+  price: 2
+  type: Wondrous item
+  book: HB
+  tags: [Socketable]
+  summary: "Once a day, learn where every corpse and undead within 60 feet is, until the end of your next turn."
+  text: |
+    This fine-meshed shroud can be socketed on any worn headgear or armour, such as a helmet, cloak, breastplate, or crown. Looking through the mesh, the wearer can detect corpses and creatures ripe for decomposition.
+
+    As an action, you can open your awareness to magically detect corpses and undead. Until the end of your next turn, you know the location of any corpse or undead creature within 60 feet of you that isn't behind total cover, and that isn't protected from divination magic. This sense doesn't tell you anything about a creature's capabilities or identity. After you activate this property, you can't do so again until the following dawn.
+
+- name: Mimickey
+  tier: 0
+  price: 1
+  type: Wondrous item
+  book: HB
+  tags: [Socketable]
+  summary: "Spin the weapon or held item it's on to shrink it to the size of a key, or back."
+  text: |
+    This bone and flesh keyring can be socketed on any weapon or held item. As an action you can hold the item by the keyring and spin it in a circle, causing the socketed item to shrink to the size of a key. Using an action to spin it while key-sized returns it to its normal size.

@@ -24,6 +24,7 @@ export const BOOKS: Record<string, { name: string; short: string }> = {
 	IDRotF: { name: 'Icewind Dale: Rime of the Frostmaiden', short: 'Rime of the Frostmaiden' },
 	WDH: { name: 'Waterdeep: Dragon Heist', short: 'Dragon Heist' },
 	GGR: { name: 'Guildmasters’ Guide to Ravnica', short: 'Ravnica' },
+	TEaB: { name: 'The Elements and Beyond', short: 'Elements and Beyond' },
 };
 
 /** The kinds of magic items, as on the overview and in the Loadout Planner. Only kinds with a data file are here. */
@@ -159,10 +160,6 @@ export function getMagicItems(): Promise<MagicItemData> {
 export const priceText = (i: Pick<MagicItem, 'price' | 'priceNote'>) => `${i.price} PdA${i.priceNote ? ` ${i.priceNote}` : ''}`;
 /** "2" for [2, 2], "2–24" for [2, 24]: an item page's Tiers or prices. */
 export const rangeText = ([a, b]: [number, number]) => (a === b ? String(a) : `${a}–${b}`);
-
-/** "no loadout slots", "1 loadout slot", "3 loadout slots" */
-export const slotsText = (tier: number) =>
-	tier === 0 ? 'no loadout slots' : tier === 1 ? '1 loadout slot' : `${tier} loadout slots`;
 
 async function load(): Promise<MagicItemData> {
 	const problems: string[] = [];

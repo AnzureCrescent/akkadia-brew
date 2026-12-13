@@ -29,7 +29,9 @@ const searchText = (i: (typeof items)[number]) =>
 	[i.name, i.type, i.category, i.kindLabel, i.summary, i.book, i.bookName, ...i.tags, i.html.replace(/<[^>]+>/g, ' ')]
 		.join(' ')
 		.replace(/\s+/g, ' ')
-		.toLowerCase();
+		.toLowerCase()
+		// A typed ' finds the site's ’ ("lady's veil").
+		.replace(/[‘’]/g, "'");
 ---
 
 <div class="ab-finder ab-mifinder" data-pagefind-ignore data-shop={shop ? '' : undefined}>
@@ -209,7 +211,7 @@ const searchText = (i: (typeof items)[number]) =>
 		}
 
 		function draw() {
-			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+			const words = q.value.toLowerCase().replace(/[‘’]/g, "'").split(/\s+/).filter(Boolean);
 			const top = max.value === '' ? Infinity : Number(max.value);
 			const shownIn = new Set<string>();
 			let shown = 0;

@@ -168,6 +168,8 @@ const json = JSON.stringify({ grafts, kinds: KINDS, known }).replace(/</g, '\\u0
 	const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 	const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 	const clean = (s: string) => s.replace(/[~\n\r]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+	// For comparing names: case aside, and a typed ' matching the site's ’ ("Lady's Veil").
+	const fold = (s: string) => s.toLowerCase().replace(/[‘’]/g, "'");
 
 	for (const root of document.querySelectorAll<HTMLElement>('.ab-loadout')) {
 		const data = JSON.parse(root.querySelector('[data-loadout]')!.textContent || '{}') as {
@@ -328,12 +330,12 @@ const json = JSON.stringify({ grafts, kinds: KINDS, known }).replace(/</g, '\\u0
 			}
 			const zero = new Map<string, number>();
 			for (const it of items.filter((x) => x.t === 0)) {
-				const key = `${it.k}:${nameOf(it).toLowerCase()}`;
+				const key = `${it.k}:${fold(nameOf(it))}`;
 				zero.set(key, (zero.get(key) ?? 0) + 1);
 			}
 			for (const [key, n] of zero)
 				if (n > 1) {
-					const it = items.find((x) => x.t === 0 && `${x.k}:${nameOf(x).toLowerCase()}` === key)!;
+					const it = items.find((x) => x.t === 0 && `${x.k}:${fold(nameOf(x))}` === key)!;
 					warn.push(
 						`<b>${esc(nameOf(it))}</b> is in your loadout ${n} times. Tier 0 items are free, but you can’t bring two of the same item.`,
 					);
@@ -384,9 +386,9 @@ const json = JSON.stringify({ grafts, kinds: KINDS, known }).replace(/</g, '\\u0
 		}
 		// The item on the site a typed name is, or starts with ("Spell Scroll (3rd Level): Fireball"), the longest first.
 		const knownFor = (typed: string) => {
-			const t = typed.toLowerCase();
+			const t = fold(typed);
 			return data.known
-				.filter((i) => i.k === kindSel.value && t.startsWith(i.n.toLowerCase()))
+				.filter((i) => i.k === kindSel.value && t.startsWith(fold(i.n)))
 				.sort((a, b) => b.n.length - a.n.length)[0];
 		};
 		// A name of an item on the site sets its Tier.

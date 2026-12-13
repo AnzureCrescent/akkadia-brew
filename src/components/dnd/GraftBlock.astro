@@ -2,8 +2,7 @@
 /**
  * The body of a graft's page (src/pages/dnd/grafts/[graft].astro): a tab for each tier it's sold at,
  * each with its stat boxes, tags and text, where what's new since the tier below is marked (the
- * reader can turn the marks off), and the loadout slots each tier takes (Your Loadout on Magic Item
- * Rules). Then "Getting it installed", built from the Grafting rules.
+ * reader can turn the marks off). Then "Getting it installed", built from the Grafting rules.
  */
 import { graftHtml, priceText, type GraftFamily, getGrafts } from '../../lib/dnd/grafts';
 import { withBase } from '../../lib/url';
@@ -27,7 +26,7 @@ const panels = family.rows.map((row) => {
 		changed,
 		dropped: html.includes('<del>'),
 		stats: [
-			['Tier', `${row.label} · ${row.tier === 0 ? 'no loadout slots' : row.tier === 1 ? '1 loadout slot' : `${row.tier} loadout slots`}`],
+			['Tier', row.label],
 			['Slot', slot],
 			['Price', priceText(row)],
 			['Installer', row.installer + (row.self ? ' (self)' : '')],

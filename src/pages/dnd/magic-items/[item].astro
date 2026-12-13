@@ -8,7 +8,7 @@
  * badges linking to the Tags section of Magic Item Rules.
  */
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { getMagicItems, priceText, rangeText, slotsText } from '../../../lib/dnd/magic-items';
+import { getMagicItems, priceText, rangeText } from '../../../lib/dnd/magic-items';
 import { slugify } from '../../../lib/slug';
 
 export async function getStaticPaths() {
@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 	return pages.map((i) => ({ params: { item: i.slug } }));
 }
 
-const { pages, kinds, shopHref, loadoutHref, tagsHref } = await getMagicItems();
+const { pages, kinds, shopHref, tagsHref } = await getMagicItems();
 const item = pages.find((i) => i.slug === Astro.params.item)!;
 const kind = kinds.find((k) => k.key === item.kind)!;
 const varies = item.variants.length > 0;
@@ -40,9 +40,7 @@ const tableId = slugify(item.name);
 								{tiers} · <a href={`#${tableId}`}>by {item.variantLabel.toLowerCase()}</a>
 							</>
 						) : (
-							<>
-								{tiers} · <a href={loadoutHref}>{slotsText(item.tiers[0])}</a>
-							</>
+							tiers
 						)
 					}
 				</span>
@@ -111,9 +109,6 @@ const tableId = slugify(item.name);
 							</tbody>
 						</table>
 					</div>
-					<p class="ab-table-note">
-						An item’s Tier sets the <a href={loadoutHref}>loadout slots</a> it takes.
-					</p>
 				</>
 			)
 		}

@@ -53,7 +53,7 @@ grafts:
 
   - name: Barrier Tattoo (Small)
     slot: Skin
-    price: 1
+    price: 10
     installer: Calligrapher's supplies
     book: TCE
     tags: [Defense]
