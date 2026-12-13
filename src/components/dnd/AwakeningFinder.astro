@@ -12,8 +12,9 @@
  * html[data-ab-awk] to its groups, which hides the other groups' rows and chips and highlights its
  * groups in the Groups table; the inline script sits right after the box, so a saved race shows
  * from the first paint. Under it, with a race picked, "Awakenings you have" lists the awakenings
- * that let you count as another group (counts_as:, such as Dragonblood Curse); each one switched on
- * adds its group, and they're kept too. A chip for a group the race already has hides. The chips
+ * that let you count as another group (counts_as:, such as Dragonblood Curse), and "Grafts you have"
+ * the grafts that do (counts_as: in the graft files, such as Draconis Fundamentum); each one switched
+ * on adds its group, and they're kept too (graft chips as graft-<slug>). A chip for a group the race already has hides. The chips
  * above the table (one per group that has awakenings) narrow it to one group and aren't kept. Each row is a <details>, so it opens without JavaScript too, and a link
  * to #<awakening> opens it even if the filters hide it.
  *
@@ -24,6 +25,7 @@
  * shows it.
  */
 import { getAwakenings } from '../../lib/dnd/awakenings';
+import { getGrafts } from '../../lib/dnd/grafts';
 
 const { groups, races, awakenings } = await getAwakenings();
 const names = Object.fromEntries(groups.map((g) => [g.key, g.name]));
@@ -31,6 +33,9 @@ const withAwakenings = groups.filter((g) => awakenings.some((a) => a.groups.incl
 // The groups every race is in (General) aren't listed next to each race in the search.
 const forEveryone = new Set(groups.filter((g) => g.everyone).map((g) => g.key));
 const grants = awakenings.filter((a) => a.countsAs);
+// Grafts that let you count as a group (counts_as: in src/content/dnd/grafts/), A to Z.
+const graftData = await getGrafts();
+const graftGrants = graftData.families.filter((f) => f.countsAs);
 
 const plain = (html: string) =>
 	html
@@ -123,6 +128,22 @@ const rules = [
 			</div>
 		)
 	}
+	{
+		graftGrants.length > 0 && (
+			<div class="ab-awk-race__has" data-has hidden>
+				<span class="ab-awk-race__label" id="ab-awk-grafts-label">
+					<a href={`${graftData.rulesHref}#awakening-groups`}>Grafts</a> you have
+				</span>
+				<div class="ab-chips" role="group" aria-labelledby="ab-awk-grafts-label">
+					{graftGrants.map((f) => (
+						<button type="button" class="ab-chip" data-extra={`graft-${f.slug}`} data-adds={f.countsAs!.key} aria-pressed="false">
+							{f.name}
+						</button>
+					))}
+				</div>
+			</div>
+		)
+	}
 </div>
 <script is:inline>
 	(() => {
@@ -134,7 +155,7 @@ const rules = [
 		const names = JSON.parse(box.dataset.names || '{}');
 		const q = box.querySelector('[data-q]');
 		const yours = box.querySelector('[data-yours]');
-		const has = box.querySelector('[data-has]');
+		const hasRows = [...box.querySelectorAll('[data-has]')];
 		const opts = [...box.querySelectorAll('[data-id]')];
 		const extras = [...box.querySelectorAll('[data-extra]')];
 		const read = (k) => {
@@ -184,7 +205,7 @@ const rules = [
 				for (const x of added) yours.append(', ', link(x.g), ` (${x.from})`);
 			}
 			yours.hidden = !o;
-			if (has) has.hidden = !o || extras.every((c) => c.hidden);
+			for (const row of hasRows) row.hidden = !o || [...row.querySelectorAll('[data-extra]')].every((c) => c.hidden);
 			document.dispatchEvent(new CustomEvent('ab-awk-change'));
 		};
 		race = read(KEY);

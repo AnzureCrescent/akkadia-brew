@@ -729,8 +729,8 @@ export const collections = {
 						price: z.number().int().min(0),
 						/** Another way to pay, shown after the price: "or 100 gp". */
 						price_note: text.optional(),
-						/** The proficiency the person installing it needs. */
-						installer: z.enum(['Medicine', "Tinker's tools", 'Arcana', "Calligrapher's supplies"]),
+						/** The proficiency the person installing it needs; Itself for a symbiote, which bonds on its own. */
+						installer: z.enum(['Medicine', "Tinker's tools", 'Arcana', "Calligrapher's supplies", 'Itself']),
 						/** true if you can install it yourself. */
 						self: z.boolean().optional(),
 						/** HB for the server's own; the others are described in their books. */
@@ -743,6 +743,8 @@ export const collections = {
 						type: text.optional(),
 						/** Grafts with a page only: what a harvested graft must come from (the book's Donor line). */
 						donor: text.optional(),
+						/** Grafts with a page only: an awakening group it lets you count as (Tier I and up, never cybernetic or symbiote). */
+						counts_as: text.optional(),
 						/** Grafts with a page only: a graft it requires, by name. */
 						needs: text.optional(),
 						/** Grafts with a page only: you can choose to attune to it. */

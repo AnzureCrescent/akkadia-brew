@@ -15,7 +15,7 @@ const usedAreas = AREAS.filter((a) => rows.some((r) => r.areas.includes(a.key)))
 /** Short book names for the Book select; the table's tags show the full name on hover. */
 const SHORT: Record<string, string> = { HB: 'the server’s own', ERLW: 'Eberron', TCE: 'Tasha’s', VSS: 'Valda’s Spire', XGE: 'Xanathar’s' };
 const searchText = (r: (typeof rows)[number]) =>
-	[r.name, r.slot, r.type, r.effect, r.tags.join(' '), r.installer, r.book, BOOKS[r.book], r.text]
+	[r.name, r.slot, r.type, r.effect, r.tags.join(' '), r.installer, r.book, BOOKS[r.book], r.symbiote ? 'symbiote' : '', r.countsAs?.name, r.text]
 		.filter(Boolean)
 		.join(' ')
 		.toLowerCase();

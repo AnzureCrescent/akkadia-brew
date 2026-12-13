@@ -7,7 +7,8 @@
 #   slot:        where it goes in your body, as in the table (a slot holds any number of grafts)
 #   price:       in PdA (Soul Stones); price_note adds another price, like "or 100 gp"
 #   installer:   the proficiency the person installing it needs: Medicine, Tinker's tools, Arcana or
-#                Calligrapher's supplies (the brew's "Cybernetic" and "Tinkerer" are tinker's tools)
+#                Calligrapher's supplies (the brew's "Cybernetic" and "Tinkerer" are tinker's tools), or
+#                Itself for a symbiote, which bonds on its own (see Symbiotes on the Grafting rules)
 #   self:        true if you can install it yourself
 #   book:        HB (the server's own), ERLW, TCE, VSS or XGE
 #   tags:        Offense, Defense, Mobility, Stealth, Social or Utility (one to three), for the finder
@@ -16,6 +17,7 @@
 # Grafts with a page (every one of the server's own, and any book graft given text) also have:
 #   type:        the slot as the graft's own line words it, if it differs from slot: "torso, arms or legs"
 #   donor:       what a harvested one must come from, as the book's Donor line (shown as a stat box)
+#   counts_as:   an awakening group it lets you count as (Tier I and up; never tinker's tools or Itself)
 #   needs:       another graft it requires, by name (Datajack)
 #   attunement:  optional, if you can choose to attune to it
 #   text:        the rules, word for word (a book graft's adapted to the server's grafting rules).
@@ -101,6 +103,10 @@ grafts:
     book: VSS
     tags: [Defense]
     effect: AC 17 and resistance to one of the donor's immunities. Requires heavy armor proficiency.
+    donor: Dragon of Large size or larger
+    counts_as: Draconic
+    text: |
+      You've transplanted the scaly, diamondlike hide of a dragon onto your body. Your Armor Class equals 17. You also gain resistance to one of the following damage types to which the donor dragon was immune: acid, cold, fire, lightning, or poison damage. You can only install this graft if you are proficient with heavy armor.
 
   - name: Elemental Emitter
     slot: Internal, arms, hands
@@ -188,10 +194,18 @@ grafts:
   - name: Living Armor
     slot: Torso
     price: 40
-    installer: Medicine
+    installer: Itself
     book: ERLW
     tags: [Defense]
     effect: "+1 AC; resistance to necrotic, poison, and psychic. Feeds on your Hit Dice."
+    text: |
+      This hideous armor is formed from black chitin, beneath which veins pulse and red sinews glisten. It can be any kind of armor, chosen when you buy it. To bond with it, you must wear it for the entire bonding period, during which tendrils on the inside burrow into you.
+
+      While wearing this armor, you have a +1 bonus to Armor Class, and you have resistance to the following damage types: necrotic, poison, and psychic.
+
+      ***Symbiotic Nature.*** The armor can't be removed from you while it's bonded to you, and you can't voluntarily end the bond. If you're targeted by a spell that ends a curse, the bond ends, and the armor detaches from you.
+
+      The armor requires fresh blood be fed to it. Immediately after you finish any long rest, you must either feed half of your remaining Hit Dice to the armor (round up) or gain 1 [Exhaust](/dnd/exhaust-and-stress/#exhaust).
 
   - name: Muscle Reinforcement
     slot: Internal
@@ -242,6 +256,17 @@ grafts:
     book: VSS
     tags: [Defense]
     effect: While you're paralyzed or unconscious, legs carry you to allies or attack foes; no crits. 1 hour a day.
+    text: |
+      Mounted on your back like a backpack, these brass and mithral legs deploy when you're knocked out or paralyzed. A series of switches allow you to program the legs with either the "Defend" or "Eliminate" setting, as well as a list of friendly creatures in order of priority.
+
+      Whenever you are paralyzed or knocked unconscious (except when unconscious due to nonmagical sleep), the skitterlegs deploy, lifting your body from the ground. While the legs are deployed, you don't count as being prone. Attacks made against you while the legs are deployed are not critical hits, even though you are paralyzed or unconscious. The legs make Strength and Dexterity checks and saving throws with a +5 modifier.
+
+      The legs have a walking speed of 30 feet. On each of your turns while you are paralyzed or unconscious, the legs behave according to their settings:
+
+      - ***Defend.*** The legs take the Dodge or Disengage action (your choice when you program the legs) and move toward the highest-priority friendly creature who is still conscious.
+      - ***Eliminate.*** The legs move toward the nearest hostile creature and make two melee attacks with an attack bonus of +7. On a hit, the legs deal 1d8 + 2 piercing damage.
+
+      If you regain consciousness or recover from paralysis, the legs set you back on your feet before retracting. The legs can function for one cumulative hour each day. If this duration is exceeded, the legs collapse and drop you prone.
 
   - name: Warp Cortex
     slot: Head

@@ -7,7 +7,8 @@
 #   slot:        where it goes in your body, as in the table (a slot holds any number of grafts)
 #   price:       in PdA (Soul Stones); price_note adds another price, like "or 100 gp"
 #   installer:   the proficiency the person installing it needs: Medicine, Tinker's tools, Arcana or
-#                Calligrapher's supplies (the brew's "Cybernetic" and "Tinkerer" are tinker's tools)
+#                Calligrapher's supplies (the brew's "Cybernetic" and "Tinkerer" are tinker's tools), or
+#                Itself for a symbiote, which bonds on its own (see Symbiotes on the Grafting rules)
 #   self:        true if you can install it yourself
 #   book:        HB (the server's own), ERLW, TCE, VSS or XGE
 #   tags:        Offense, Defense, Mobility, Stealth, Social or Utility (one to three), for the finder
@@ -16,6 +17,7 @@
 # Grafts with a page (every one of the server's own, and any book graft given text) also have:
 #   type:        the slot as the graft's own line words it, if it differs from slot: "torso, arms or legs"
 #   donor:       what a harvested one must come from, as the book's Donor line (shown as a stat box)
+#   counts_as:   an awakening group it lets you count as (Tier I and up; never tinker's tools or Itself)
 #   needs:       another graft it requires, by name (Datajack)
 #   attunement:  optional, if you can choose to attune to it
 #   text:        the rules, word for word (a book graft's adapted to the server's grafting rules).

@@ -66,6 +66,10 @@ export interface GraftRow {
 	/** Grafts with a page only. */
 	type?: string;
 	donor?: string;
+	/** The awakening group it lets you count as (counts_as:), with its anchor on Awakenings. */
+	countsAs?: { key: string; name: string; href: string };
+	/** A symbiote: it bonds itself (installer: Itself). */
+	symbiote: boolean;
 	needs?: GraftFamily;
 	attunement?: 'optional';
 	text?: string;
@@ -89,6 +93,8 @@ export interface GraftFamily {
 	slug: string;
 	/** HB, or the book a book graft is from. */
 	book: string;
+	/** The awakening group it lets you count as, if any of its tiers does. */
+	countsAs?: GraftRow['countsAs'];
 	href: string;
 	rows: GraftRow[];
 	/** "I–IV", "II and IV", "0" */
@@ -114,7 +120,8 @@ let cached: Promise<GraftData> | undefined;
 /**
  * Loads every graft from src/content/dnd/grafts/. Stops the build if a file's name and tier
  * disagree, a name repeats in a tier, a server graft has no text, a graft has text at one tier but
- * not another, a book graft with no text is sold at two tiers, a book graft has page fields
+ * not another, a book graft with no text is sold at two tiers, counts_as isn't an awakening group
+ * or is on a Tier 0, cybernetic or symbiote graft, a book graft has page fields
  * (type, donor, needs, attunement) but no text to make the page, "needs" names a graft that
  * doesn't exist, a higher tier costs no more than the one below it, or a graft's page would take
  * the address of a Grafts page (rules, planner).
@@ -136,6 +143,7 @@ async function load(): Promise<GraftData> {
 	const problems: string[] = [];
 	const files = (await getCollection('dndGrafts')).sort((a, b) => a.data.tier - b.data.tier);
 	const pages = await getCollection('docs', (p) => p.id.startsWith('dnd/grafts'));
+	const groupNames = (await getCollection('dndAwakeningGroups')).map((e) => ({ name: e.data.name, everyone: e.data.everyone ?? false }));
 	const reserved = new Set(pages.map((p) => p.id.slice('dnd/grafts/'.length)).filter(Boolean));
 	const rows: GraftRow[] = [];
 	const named: { name: string; where: string }[] = [];
@@ -158,7 +166,7 @@ async function load(): Promise<GraftData> {
 			const at = `${where} (${g.name})`;
 			const own = g.book === 'HB';
 			if (own && !g.text) problems.push(`${at} is the server's own (book: HB) but has no text.`);
-			for (const field of ['type', 'donor', 'needs', 'attunement'] as const) {
+			for (const field of ['type', 'donor', 'needs', 'attunement', 'counts_as'] as const) {
 				if (!own && !g.text && g[field]) {
 					problems.push(`${at} has "${field}", which only shows on a graft's page, but no text to make the page. Add its text, or drop "${field}".`);
 				}
@@ -180,12 +188,25 @@ async function load(): Promise<GraftData> {
 				stackable: /\bStackable\.$/.test(g.effect),
 				type: g.type,
 				donor: g.donor,
+				symbiote: g.installer === 'Itself',
 				attunement: g.attunement,
 				text: g.text,
 				anchor: `tier-${tierLabel(tier).toLowerCase()}`,
 				key: `${slugify(g.name)}.${tier}`,
 			};
 			if (row.areas.length === 0) problems.push(`${at}: the slot "${g.slot}" names no part of the body the site knows.`);
+			if (g.counts_as) {
+				// The user's rules: only grafts that take a loadout slot (Tier I and up), and never a cybernetic graft or a symbiote.
+				const group = groupNames.find((n) => slugify(n.name) === slugify(g.counts_as!));
+				if (!group || group.everyone) problems.push(`${at} counts as "${g.counts_as}", which isn't an awakening group in src/content/dnd/awakening-groups.yaml (General can't be one).`);
+				else if (tier === 0) problems.push(`${at} counts as ${group.name}, but a Tier 0 graft takes no loadout slot, so it can't open a group.`);
+				else if (g.installer === "Tinker's tools" || g.installer === 'Itself')
+					problems.push(`${at} counts as ${group.name}, but cybernetic grafts (tinker's tools) and symbiotes never count as a group.`);
+				else {
+					const key = slugify(group.name);
+					row.countsAs = { key, name: group.name, href: withBase(`dnd/awakenings/#group-${key}`) };
+				}
+			}
 			if (g.needs) needs.set(row, { name: g.needs, where: at });
 			rows.push(row);
 		}
@@ -223,6 +244,11 @@ async function load(): Promise<GraftData> {
 		}
 		row.below = family.rows.at(-1);
 		row.family = family;
+		if (row.countsAs) {
+			if (family.countsAs && family.countsAs.key !== row.countsAs.key)
+				problems.push(`${row.name} counts as ${family.countsAs.name} at one tier and ${row.countsAs.name} at another. Pick one.`);
+			family.countsAs ??= row.countsAs;
+		}
 		row.href = `${family.href}#${row.anchor}`;
 		if (row.below && row.price <= row.below.price) {
 			problems.push(

@@ -7,7 +7,8 @@
 #   slot:        where it goes in your body, as in the table (a slot holds any number of grafts)
 #   price:       in PdA (Soul Stones); price_note adds another price, like "or 100 gp"
 #   installer:   the proficiency the person installing it needs: Medicine, Tinker's tools, Arcana or
-#                Calligrapher's supplies (the brew's "Cybernetic" and "Tinkerer" are tinker's tools)
+#                Calligrapher's supplies (the brew's "Cybernetic" and "Tinkerer" are tinker's tools), or
+#                Itself for a symbiote, which bonds on its own (see Symbiotes on the Grafting rules)
 #   self:        true if you can install it yourself
 #   book:        HB (the server's own), ERLW, TCE, VSS or XGE
 #   tags:        Offense, Defense, Mobility, Stealth, Social or Utility (one to three), for the finder
@@ -16,6 +17,7 @@
 # Grafts with a page (every one of the server's own, and any book graft given text) also have:
 #   type:        the slot as the graft's own line words it, if it differs from slot: "torso, arms or legs"
 #   donor:       what a harvested one must come from, as the book's Donor line (shown as a stat box)
+#   counts_as:   an awakening group it lets you count as (Tier I and up; never tinker's tools or Itself)
 #   needs:       another graft it requires, by name (Datajack)
 #   attunement:  optional, if you can choose to attune to it
 #   text:        the rules, word for word (a book graft's adapted to the server's grafting rules).
@@ -80,6 +82,7 @@ grafts:
     book: VSS
     tags: [Defense]
     effect: Your AC equals 13 + your Dexterity modifier.
+    counts_as: Bestial
     donor: Beast of Large size or larger
     text: |
       You have transplanted the thick (and possibly furry) hide from a wild beast onto your body. Your Armor Class equals 13 + your Dexterity modifier.
@@ -91,6 +94,7 @@ grafts:
     book: VSS
     tags: [Offense]
     effect: "Claws (slashing) or teeth (piercing): 1d6 unarmed strikes, Str or Dex. Stackable."
+    counts_as: Bestial
     donor: Beast, Dragon, Monstrosity with Bite or Claw attack
     text: |
       You have surgically implanted either the teeth or claws from a monster into yourself, which are natural weapons which you can use to make unarmed strikes. By installing this graft a second time, you can improve it to gain both the claws and teeth.
@@ -104,6 +108,7 @@ grafts:
     book: VSS
     tags: [Mobility]
     effect: Once per turn, after moving 15 feet in a straight line, move 10 more for free.
+    counts_as: Bestial
     donor: Any creature with a Charge trait or a Gore or Hooves attack
     text: |
       You have replaced your legs with those of a creature known for running down their foes. Once on each of your turns, when you move at least 15 feet in a straight line, you can move up to 10 additional feet in that direction without spending additional movement.
@@ -115,6 +120,9 @@ grafts:
     book: VSS
     tags: [Mobility]
     effect: A climbing speed equal to your speed.
+    donor: Beast, Humanoid, or Monstrosity with a climb speed
+    text: |
+      You have replaced or complemented your limbs with those of a climbing creature. You gain a climb speed equal to your movement speed.
 
   - name: Cyberclaws
     slot: Hands
@@ -198,6 +206,7 @@ grafts:
     book: VSS
     tags: [Offense]
     effect: 1d6 horn or tusk strikes; after a 10-foot charge, a Strength contest knocks it prone.
+    counts_as: Bestial
     donor: Any creature with a Gore, Horns, Ram, or Tusk attack
     text: |
       You attach a sturdy pair of horns or tusks onto your body, which are a natural weapon that you can use to make unarmed strikes. If you hit with them, you deal damage equal to 1d6 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike. Your horns deal the same type of damage as the donor (usually bludgeoning or piercing damage).
@@ -251,6 +260,7 @@ grafts:
     book: VSS
     tags: [Mobility]
     effect: Double jump distance, and full jumps without a running start.
+    counts_as: Bestial
     donor: Any creature with the Pounce or Standing Leap trait
     text: |
       You have replaced or modified your legs with the muscular limbs of a bounding creature. Your jump distance doubles. Additionally, you can jump your full distance with or without a running start.
@@ -276,6 +286,7 @@ grafts:
     book: VSS
     tags: [Offense]
     effect: A 1d6 tail strike (Str or Dex).
+    counts_as: Bestial
     donor: Any creature with a Tail attack
     text: |
       You surgically attach a muscular, prehensile tail, which is a natural weapon that you can use to make unarmed strikes. You can use Dexterity instead of Strength for the attack rolls of your unarmed strikes made using your tail. If you hit with it, you deal bludgeoning damage equal to 1d6 + your Strength or Dexterity modifier (your choice), instead of the damage normal for an unarmed strike.

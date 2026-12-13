@@ -3,7 +3,8 @@
  * The body of a graft's page (src/pages/dnd/grafts/[graft].astro): a tab for each tier it's sold at,
  * each with its stat boxes, tags and text, where what's new since the tier below is marked (the
  * reader can turn the marks off). A book graft also shows its Donor (when the book gives one) and
- * its Source. Then "Getting it installed", built from the Grafting rules.
+ * its Source, and a graft that lets you count as an awakening group links that group. Then
+ * "Getting it installed", built from the Grafting rules (a symbiote's from its Symbiotes section).
  */
 import { BOOKS, graftHtml, priceText, type GraftFamily, getGrafts } from '../../lib/dnd/grafts';
 import { withBase } from '../../lib/url';
@@ -44,6 +45,7 @@ const who: Record<string, string> = {
 	Arcana: 'someone proficient in Arcana',
 	'Calligrapher’s supplies': 'someone proficient with calligrapher’s supplies',
 };
+const symbiote = first.symbiote;
 ---
 
 <div class="ab-graft" data-graft>
@@ -97,6 +99,16 @@ const who: Record<string, string> = {
 							Requires a datajack
 						</a>
 					)}
+					{row.countsAs && (
+						<a class="ab-badge" href={row.countsAs.href}>
+							Counts as {row.countsAs.name} for awakenings
+						</a>
+					)}
+					{row.symbiote && (
+						<a class="ab-badge" href={`${rulesHref}#symbiotes`}>
+							Symbiote
+						</a>
+					)}
 					{row.attunement && <span class="ab-badge">Optional attunement</span>}
 					{row.self && <span class="ab-badge">You can install it yourself</span>}
 					{row.stackable && <span class="ab-badge">Stackable</span>}
@@ -131,7 +143,11 @@ const who: Record<string, string> = {
 			<dt>Who</dt>
 			<dd>
 				{
-					first.self ? (
+					symbiote ? (
+						<>
+							No one: a symbiote bonds itself (see <a href={`${rulesHref}#symbiotes`}>Symbiotes</a>).
+						</>
+					) : first.self ? (
 						<>You can install it yourself. Otherwise, {who[first.installer]}.</>
 					) : (
 						<>
@@ -150,10 +166,10 @@ const who: Record<string, string> = {
 				}
 			</dd>
 			<dt>Where</dt>
-			<dd>A laboratory with a healer’s kit, alchemist’s supplies, and a scalpel.</dd>
+			<dd>{symbiote ? 'Anywhere: it needs no laboratory.' : 'A laboratory with a healer’s kit, alchemist’s supplies, and a scalpel.'}</dd>
 			<dt>Time</dt>
 			<dd>
-				1 hour if it’s your first graft, 30 minutes if not. In downtime, surgery takes up a whole{' '}
+				1 hour if it’s your first graft, 30 minutes if not. In downtime, {symbiote ? 'bonding' : 'surgery'} takes up a whole{' '}
 				<a href={downtimeHref}>DT</a>, however short.
 			</dd>
 			<dt>Cost</dt>
@@ -166,9 +182,30 @@ const who: Record<string, string> = {
 				Its abilities don’t work for 24 hours. From then on, it counts against your{' '}
 				<a href={loadoutHref}>loadout</a> in every session.
 			</dd>
+			{
+				symbiote && (
+					<>
+						<dt>Hunger</dt>
+						<dd>
+							At the start of every session, you eat 1 ration, plus 1 more for each symbiote in your body. For each one
+							you can’t eat, you gain 1 <a href={exhaustHref}>Exhaust</a>.
+						</dd>
+					</>
+				)
+			}
 		</dl>
 		<p class="ab-graft__install-more">
-			<a href={`${rulesHref}#implanting-a-graft`}>Implanting a Graft</a> has the full rules.
+			{
+				symbiote ? (
+					<>
+						<a href={`${rulesHref}#symbiotes`}>Symbiotes</a> has the full rules.
+					</>
+				) : (
+					<>
+						<a href={`${rulesHref}#implanting-a-graft`}>Implanting a Graft</a> has the full rules.
+					</>
+				)
+			}
 		</p>
 	</div>
 </div>

@@ -7,7 +7,8 @@
 #   slot:        where it goes in your body, as in the table (a slot holds any number of grafts)
 #   price:       in PdA (Soul Stones); price_note adds another price, like "or 100 gp"
 #   installer:   the proficiency the person installing it needs: Medicine, Tinker's tools, Arcana or
-#                Calligrapher's supplies (the brew's "Cybernetic" and "Tinkerer" are tinker's tools)
+#                Calligrapher's supplies (the brew's "Cybernetic" and "Tinkerer" are tinker's tools), or
+#                Itself for a symbiote, which bonds on its own (see Symbiotes on the Grafting rules)
 #   self:        true if you can install it yourself
 #   book:        HB (the server's own), ERLW, TCE, VSS or XGE
 #   tags:        Offense, Defense, Mobility, Stealth, Social or Utility (one to three), for the finder
@@ -16,6 +17,7 @@
 # Grafts with a page (every one of the server's own, and any book graft given text) also have:
 #   type:        the slot as the graft's own line words it, if it differs from slot: "torso, arms or legs"
 #   donor:       what a harvested one must come from, as the book's Donor line (shown as a stat box)
+#   counts_as:   an awakening group it lets you count as (Tier I and up; never tinker's tools or Itself)
 #   needs:       another graft it requires, by name (Datajack)
 #   attunement:  optional, if you can choose to attune to it
 #   text:        the rules, word for word (a book graft's adapted to the server's grafting rules).
@@ -31,6 +33,25 @@ grafts:
     book: TCE
     tags: [Defense]
     effect: Resistance to one damage type; once a day, absorb a hit of it as healing.
+    text: |
+      Produced by a special needle, this magic tattoo features designs that emphasize one color.
+
+      ***Tattoo Application.*** To apply the tattoo, the person installing it holds the needle to your skin where you want the tattoo to appear, pressing the needle there throughout the process. When the process is complete, the needle turns into the ink that becomes the tattoo, which appears on the skin.
+
+      ***Damage Resistance.*** While the tattoo is on your skin, you have resistance to a type of damage associated with that color, as shown in the list below. You choose the color when you buy the tattoo.
+
+      - Acid: green
+      - Cold: blue
+      - Fire: red
+      - Force: white
+      - Lightning: yellow
+      - Necrotic: black
+      - Poison: violet
+      - Psychic: silver
+      - Radiant: gold
+      - Thunder: orange
+
+      ***Damage Absorption.*** When you take damage of the chosen type, you can use your reaction to gain immunity against that instance of the damage, and you regain a number of hit points equal to half the damage you would have taken. Once this reaction is used, it can't be used again until the next dawn.
 
   - name: Barrier Tattoo
     slot: Skin
@@ -119,6 +140,12 @@ grafts:
     book: VSS
     tags: [Stealth]
     effect: Change your appearance for up to 1 hour, once per long rest.
+    donor: Any creature with the shapechanger subtype
+    counts_as: Common Folk
+    text: |
+      As an action, you can transform your appearance for up to an hour. You decide what you look like, including your height, weight, facial features, sound of your voice, hair length, coloration, and distinguishing characteristics, if any. You can make yourself appear as a member of another race, though none of your statistics change. You also can't appear as a creature of a different size than you, and your basic shape stays the same; if you're bipedal, you can't use this ability to become quadrupedal, for instance.
+
+      Once you use this ability, you can't use it again until you finish a long rest.
 
   - name: Draconis Fundamentum
     slot: Internal
@@ -127,6 +154,12 @@ grafts:
     book: VSS
     tags: [Offense]
     effect: 15-foot cone breath of the donor's damage type, 1d6 per proficiency bonus.
+    donor: Humanoid, Dragon, or Monstrosity with a Breath weapon
+    counts_as: Draconic
+    text: |
+      You have installed the mighty source of [breath weapons](/dnd/breath-weapons/) into yourself, and as an action on your turn, you can exhale a wave of energy. Each creature in a 15-foot cone must make a Dexterity saving throw (DC equals 8 + your Constitution modifier + your proficiency bonus). On a failed save, the creature takes 1d6 damage for each point of your proficiency bonus, or half as much on a successful one. The breath's damage is the same type as the donor's breath weapon.
+
+      Once you use this ability, you can't use it again until you finish a short or long rest.
 
   - name: Elastic Joints
     slot: Internal
@@ -149,6 +182,14 @@ grafts:
     book: TCE
     tags: [Offense]
     effect: "+1 magic unarmed strikes; once a day, 15-foot reach and +1d6 force for 1 minute."
+    text: |
+      Produced by a special needle, this magic tattoo depicts clawlike forms and other jagged shapes.
+
+      ***Tattoo Application.*** To apply the tattoo, the person installing it holds the needle to your skin where you want the tattoo to appear, pressing the needle there throughout the process. When the process is complete, the needle turns into the ink that becomes the tattoo, which appears on the skin.
+
+      ***Magical Strikes.*** While the tattoo is on your skin, your unarmed strikes are considered magical for the purpose of overcoming immunity and resistance to nonmagical attacks, and you gain a +1 bonus to attack and damage rolls with unarmed strikes.
+
+      ***Eldritch Maul.*** As a bonus action, you can empower the tattoo for 1 minute. For the duration, each of your melee attacks with a weapon or an unarmed strike can reach a target up to 15 feet away from you, as inky tendrils launch toward the target. In addition, your melee attacks deal an extra 1d6 force damage on a hit. Once used, this bonus action can't be used again until the next dawn.
 
   - name: Elemental Emitter
     slot: Internal, arms, hands
@@ -203,6 +244,9 @@ grafts:
     book: VSS
     tags: [Defense]
     effect: Resistance to one damage type the donor resisted (acid, cold, fire, etc.).
+    donor: Celestial, Dragon, Elemental, Fey, or Fiend with immunity or resistance to acid, cold, fire, lightning, poison, or thunder damage
+    text: |
+      You have managed to capture the essence of extraplanar resistance to magic. You gain resistance to one of the following damage types to which the donor was immune or resistant: acid, cold, fire, lightning, poison, or thunder.
 
   - name: Fiend's Hide
     slot: External
@@ -211,6 +255,10 @@ grafts:
     book: VSS
     tags: [Defense]
     effect: Your AC equals 15 + your Dexterity modifier (max. 2).
+    donor: Fiend of Medium size or larger
+    counts_as: Demoniac
+    text: |
+      You have transplanted the supernaturally tough hide of a fiend onto your body. Your Armor Class equals 15 + your Dexterity modifier (maximum 2).
 
   - name: Heart of Steel
     slot: Internal
@@ -218,7 +266,11 @@ grafts:
     installer: Medicine
     book: VSS
     tags: [Defense]
-    effect: Ignore 1 level of exhaustion; 4 hours of rest count as 8.
+    effect: Ignore 2 points of Exhaust; 4 hours of rest count as 8.
+    donor: Any construct
+    counts_as: Construct
+    text: |
+      You have replaced your heart with the core from a construct. As a result, you can ignore the effects of 2 points of [Exhaust](/dnd/exhaust-and-stress/#exhaust), and you only need to rest for 4 hours to gain the same benefit that a human does from 8 hours of rest.
 
   - name: Hologram Projector
     slot: Internal
@@ -261,6 +313,10 @@ grafts:
     book: VSS
     tags: [Defense]
     effect: Any critical hit against you becomes a normal hit.
+    donor: Aberration of Medium size or larger
+    counts_as: Outsiders
+    text: |
+      You have spliced aberrant genetics into your body, which have subsequently altered the placement and composition of your internal organs. Any critical hit against you becomes a normal hit.
 
   - name: Internal Battery
     slot: Internal, legs
@@ -294,10 +350,23 @@ grafts:
   - name: Living Gloves
     slot: Hands
     price: 20
-    installer: Medicine
+    installer: Itself
     book: ERLW
     tags: [Utility]
     effect: Double proficiency bonus with Sleight of Hand or one tool; can't be removed.
+    text: |
+      These symbiotic gloves—made of thin chitin and sinew—pulse with a life of their own. To bond with them, you must wear them for the entire bonding period, during which the gloves bond with your skin.
+
+      While the gloves are bonded to you, you gain one of the following proficiencies (your choice when you buy the gloves):
+
+      - Sleight of Hand
+      - Thieves' tools
+      - One kind of artisan's tools of your choice
+      - One kind of musical instrument of your choice
+
+      When you make an ability check using the chosen proficiency, you add double your proficiency bonus to the check, instead of your normal proficiency bonus.
+
+      ***Symbiotic Nature.*** The gloves can't be removed from you while they're bonded to you, and you can't voluntarily end the bond. If you're targeted by a spell that ends a curse, the bond ends, and they can be removed.
 
   - name: Mimic Metabolics
     slot: Internal
@@ -336,11 +405,16 @@ grafts:
     book: VSS
     tags: [Defense]
     effect: Regain 1d10 + Con modifier hit points as a bonus action, once per rest.
+    donor: Any creature with the Regeneration trait
+    text: |
+      You have replaced your bone marrow with that of a regenerating creature. On your turn, you can use a bonus action to regain hit points equal to 1d10 + your Constitution modifier.
+
+      Once you use this ability, you can't use it again until you finish a short or long rest.
 
   - name: Ring of Fungal Symbiosis
     slot: Arm
     price: 25
-    installer: Arcana
+    installer: Itself
     self: true
     book: HB
     tags: [Utility]
@@ -397,6 +471,12 @@ grafts:
     book: VSS
     tags: [Offense]
     effect: 1d6 tentacle strikes with a 10-foot reach (Str or Dex); grapple on a hit.
+    donor: Any creature with a Tentacles or Tendrils attack
+    counts_as: Outsiders
+    text: |
+      You surgically replace or modify one or both of your arms with a flexible tentacle or tendril, which is a natural weapon you can use to make unarmed strikes against targets up to 10 feet away from you. You can use Dexterity instead of Strength for the attack rolls of your unarmed strikes made using your tentacle. If you hit with it, you deal bludgeoning damage equal to 1d6 + your Strength or Dexterity modifier (your choice), instead of the damage normal for an unarmed strike.
+
+      Additionally, when you hit a target with a melee attack using your tentacles, you can use your bonus action to attempt to [grapple](/dnd/standard-actions/#grappling) the target.
 
   - name: Webspinner Apparatus
     slot: Internal
@@ -405,6 +485,12 @@ grafts:
     book: VSS
     tags: [Offense]
     effect: Cast web without a spell slot or components, once per rest.
+    donor: Any creature with a Web action
+    counts_as: Insectoid
+    text: |
+      You have installed spinnerets from a spiderlike creature into your body, allowing you to produce webs. You can cast the spell *web* without using spell slots or spell components (DC equals 8 + your Constitution modifier + your proficiency bonus).
+
+      Once you use this ability, you can't use it again until you finish a short or long rest.
 
   - name: Wired Reflexes
     slot: Internal
