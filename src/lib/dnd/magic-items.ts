@@ -19,6 +19,10 @@ export const BOOKS: Record<string, { name: string; short: string }> = {
 	XGE: { name: 'Xanathar’s Guide to Everything', short: 'Xanathar’s' },
 	TCE: { name: 'Tasha’s Cauldron of Everything', short: 'Tasha’s' },
 	VSS: { name: 'Valda’s Spire of Secrets', short: 'Valda’s Spire' },
+	ERLW: { name: 'Eberron: Rising from the Last War', short: 'Eberron' },
+	SCC: { name: 'Strixhaven: A Curriculum of Chaos', short: 'Strixhaven' },
+	IDRotF: { name: 'Icewind Dale: Rime of the Frostmaiden', short: 'Rime of the Frostmaiden' },
+	WDH: { name: 'Waterdeep: Dragon Heist', short: 'Dragon Heist' },
 };
 
 /** The kinds of magic items, as on the overview and in the Loadout Planner. Only kinds with a data file are here. */
@@ -40,6 +44,14 @@ export const KINDS = [
 		one: 'scroll',
 		planner: 's',
 		example: '3rd or cantrip',
+	},
+	{
+		key: 'permanent',
+		collection: 'dndPermanent',
+		label: 'Permanent Items',
+		one: 'permanent item',
+		planner: 'p',
+		example: 'ring or lantern',
 	},
 ] as const;
 export type KindKey = (typeof KINDS)[number]['key'];
@@ -77,6 +89,8 @@ export interface MagicItem {
 	summary: string;
 	html: string;
 	serverHtml?: string;
+	/** Tags: permanent parts of the item (Mechanical, Stackable…). */
+	tags: string[];
 }
 
 /** One variant on an item's page: a row of its table. */
@@ -101,7 +115,10 @@ export interface MagicItemPage extends Omit<MagicItem, 'tier' | 'price' | 'price
 	priceNote?: string;
 	/** The rules after the variants table, when the text places it with a {table} line. */
 	htmlAfter?: string;
-	srd: boolean;
+	/** Stat blocks, "in brief" boxes. */
+	extraHtml?: string;
+	/** The start of the SRD 5.1 attribution, ending before "material", if the page has any. */
+	srd?: string;
 	variantLabel: string;
 	columns: string[];
 	variants: MagicItemVariant[];
@@ -120,6 +137,8 @@ export interface MagicItemData {
 	shopHref: string;
 	pdaHref: string;
 	loadoutHref: string;
+	/** The Tags section of Magic Item Rules. */
+	tagsHref: string;
 }
 
 let cached: Promise<MagicItemData> | undefined;
@@ -194,6 +213,7 @@ async function load(): Promise<MagicItemData> {
 				summary: d.summary,
 				html,
 				serverHtml: d.html?.server,
+				tags: d.tags ?? [],
 			};
 			const rows: MagicItem[] = variants.length
 				? variants.map((v, n) => ({
@@ -215,7 +235,8 @@ async function load(): Promise<MagicItemData> {
 				tiers: [Math.min(...rows.map((r) => r.tier)), Math.max(...rows.map((r) => r.tier))],
 				prices: [Math.min(...rows.map((r) => r.price)), Math.max(...rows.map((r) => r.price))],
 				priceNote: variants.length ? undefined : d.price_note,
-				srd: d.srd === true,
+				extraHtml: d.html?.extra,
+				srd: d.srd === true ? 'This item’s rules are adapted from' : d.srd,
 				variantLabel: d.variant_label ?? 'Version',
 				columns,
 				variants: variants.map((v) => ({
@@ -264,5 +285,6 @@ async function load(): Promise<MagicItemData> {
 		shopHref: withBase('dnd/shops/magic-shop/'),
 		pdaHref: withBase('dnd/checkpoints-and-downtime/#soul-stones-pda'),
 		loadoutHref: withBase('dnd/magic-items/rules/#your-loadout'),
+		tagsHref: withBase('dnd/magic-items/rules/#tags'),
 	};
 }

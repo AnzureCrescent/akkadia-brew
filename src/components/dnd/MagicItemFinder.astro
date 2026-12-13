@@ -26,7 +26,7 @@ const groups = shop
 	: tiers.map((t) => ({ id: String(t), label: `Tier ${t}`, rows: items.filter((i) => i.tier === t) }));
 const what = shop ? 'items' : (kinds[0]?.label.toLowerCase() ?? 'items');
 const searchText = (i: (typeof items)[number]) =>
-	[i.name, i.type, i.category, i.kindLabel, i.summary, i.book, i.bookName, i.html.replace(/<[^>]+>/g, ' ')]
+	[i.name, i.type, i.category, i.kindLabel, i.summary, i.book, i.bookName, ...i.tags, i.html.replace(/<[^>]+>/g, ' ')]
 		.join(' ')
 		.replace(/\s+/g, ' ')
 		.toLowerCase();

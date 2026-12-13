@@ -1,0 +1,17 @@
+---
+title: Permanent Items
+description: Every permanent magic item on the server, with its Tier, price and source, and a page for each.
+tableOfContents: false
+sidebar:
+  label: Permanent items
+  order: 5
+---
+
+import MagicItemFinder from '~/components/dnd/MagicItemFinder.astro';
+
+{/* The items are in src/content/dnd/permanent.yaml. A new item shows up here, in the Magic Shop,
+    and on a page of its own by itself. */}
+
+Permanent items are the magic items you keep using, from rings to wondrous items. They're sold at the [Magic Shop](/dnd/shops/magic-shop/), and an item's Tier sets the [loadout slots](/dnd/magic-items/rules/#loadout-slots) it takes. Choose a name to read the item's rules.
+
+<MagicItemFinder kind="permanent" />

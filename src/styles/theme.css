@@ -5403,7 +5403,27 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 
 /* A magic item's page: stat boxes, the rules, then what the server adds. */
 .sl-markdown-content .ab-mitem__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
 	margin-top: 0.75rem;
+}
+/* A tag badge links to the Tags rule. */
+.sl-markdown-content a.ab-mitem__tag {
+	margin: 0;
+	text-decoration: none;
+	color: var(--ab-ink);
+	border: 1px solid color-mix(in srgb, var(--ab-acc) 35%, transparent);
+}
+.sl-markdown-content a.ab-mitem__tag:hover {
+	text-decoration: underline;
+}
+/* Extras after the rules: stat blocks, an "in brief" box. */
+.sl-markdown-content .ab-mitem__extra {
+	margin-top: 1.5rem;
+}
+.sl-markdown-content .ab-mitem__extra > * + * {
+	margin-top: 1.25rem;
 }
 .sl-markdown-content .ab-mitem__text {
 	margin-top: 1.25rem;

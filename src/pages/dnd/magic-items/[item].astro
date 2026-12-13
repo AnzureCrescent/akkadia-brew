@@ -4,6 +4,8 @@
  * by src/lib/dnd/magic-items.ts. Address: /dnd/magic-items/<item>/. The sidebar marks its kind's list
  * (src/route-middleware.ts). An item with variants (the spell scroll's levels) shows their Tiers and
  * prices as ranges and gets a table of them, where its text has a {table} line or else after the text.
+ * Then any extras (stat blocks, an "in brief" box), the server box and the SRD 5.1 note. Tags show as
+ * badges linking to the Tags section of Magic Item Rules.
  */
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getMagicItems, priceText, rangeText, slotsText } from '../../../lib/dnd/magic-items';
@@ -14,7 +16,7 @@ export async function getStaticPaths() {
 	return pages.map((i) => ({ params: { item: i.slug } }));
 }
 
-const { pages, kinds, shopHref, loadoutHref } = await getMagicItems();
+const { pages, kinds, shopHref, loadoutHref, tagsHref } = await getMagicItems();
 const item = pages.find((i) => i.slug === Astro.params.item)!;
 const kind = kinds.find((k) => k.key === item.kind)!;
 const varies = item.variants.length > 0;
@@ -58,7 +60,18 @@ const tableId = slugify(item.name);
 				<span>{item.bookName}</span>
 			</div>
 		</div>
-		{item.attunement && <p class="ab-mitem__tags"><span class="ab-badge">{item.attunement}</span></p>}
+		{
+			(item.attunement || item.tags.length > 0) && (
+				<p class="ab-mitem__tags">
+					{item.attunement && <span class="ab-badge">{item.attunement}</span>}
+					{item.tags.map((t) => (
+						<a class="ab-badge ab-mitem__tag" href={tagsHref}>
+							Tag: {t}
+						</a>
+					))}
+				</p>
+			)
+		}
 		<div class="ab-mitem__text" set:html={item.html} />
 		{
 			varies && (
@@ -105,6 +118,7 @@ const tableId = slugify(item.name);
 			)
 		}
 		{item.htmlAfter && <div class="ab-mitem__text" set:html={item.htmlAfter} />}
+		{item.extraHtml && <div class="ab-mitem__extra" set:html={item.extraHtml} />}
 		{
 			item.serverHtml && (
 				<div class="ab-note ab-mitem__server">
@@ -116,7 +130,7 @@ const tableId = slugify(item.name);
 		{
 			item.srd && (
 				<p class="ab-srd">
-					This item’s rules are adapted from material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of
+					{item.srd} material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of
 					the Coast LLC and available at{' '}
 					<a href="https://dnd.wizards.com/resources/systems-reference-document">https://dnd.wizards.com/resources/systems-reference-document</a>.
 					The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at{' '}

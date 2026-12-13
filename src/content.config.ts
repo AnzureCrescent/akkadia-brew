@@ -334,8 +334,13 @@ const magicItem = z.strictObject({
 	/** The heading of the variants table's first column: "Spell Level". */
 	variant_label: text.optional(),
 	variants: z.array(magicItemVariant).optional(),
-	/** true when the text comes from the SRD 5.1: the page shows its attribution. */
-	srd: z.literal(true).optional(),
+	/**
+	 * SRD 5.1 material on the page, for its attribution: true when the item's rules are adapted from it,
+	 * or what is, ending before "material": "The bat, frog and rat stat blocks are".
+	 */
+	srd: z.union([z.literal(true), text]).optional(),
+	/** Tags: permanent parts of the item, as in the shop's Tag column (Mechanical, Cute, Stackable…). */
+	tags: z.array(text).optional(),
 	/** The type line without rarity: "Wondrous item", "Potion". */
 	type: text,
 	/** true, or how the book finishes "requires attunement": "by a spellcaster". */
@@ -348,6 +353,8 @@ const magicItem = z.strictObject({
 	text: text,
 	/** What the server adds, in Markdown. */
 	server: text.optional(),
+	/** Extras after the rules, in Markdown with HTML: stat blocks, an "in brief" box. */
+	extra: text.optional(),
 	/** Filled in by the loader: the fields above rendered as HTML. */
 	html: z.record(z.string(), z.string()).optional(),
 });
@@ -647,7 +654,7 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			/** The heading it's listed under on the page. A new section also needs a heading there. */
-			section: z.enum(['Alchemical Concoctions', 'Tools', 'Trickware']),
+			section: z.enum(['Adventuring Gear', 'Alchemical Concoctions', 'Tools', 'Trickware']),
 			/** The line under its name, as in the brew: "Alchemical concoction". */
 			kind: text,
 			/** As in the brew: "200 gp". Leave it out if it has none. */
@@ -930,13 +937,19 @@ export const collections = {
 
 	/** src/content/dnd/consumables.yaml (see its header): magic items used up when used, in src/lib/dnd/magic-items.ts. */
 	dndConsumables: defineCollection({
-		loader: markdownListLoader('./src/content/dnd/consumables.yaml', ['server']),
+		loader: markdownListLoader('./src/content/dnd/consumables.yaml', ['server', 'extra']),
 		schema: magicItem,
 	}),
 
 	/** src/content/dnd/scrolls.yaml (see its header): spell scrolls and runes, in src/lib/dnd/magic-items.ts. */
 	dndScrolls: defineCollection({
-		loader: markdownListLoader('./src/content/dnd/scrolls.yaml', ['server']),
+		loader: markdownListLoader('./src/content/dnd/scrolls.yaml', ['server', 'extra']),
+		schema: magicItem,
+	}),
+
+	/** src/content/dnd/permanent.yaml (see its header): permanent magic items, in src/lib/dnd/magic-items.ts. */
+	dndPermanent: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/permanent.yaml', ['server', 'extra']),
 		schema: magicItem,
 	}),
 

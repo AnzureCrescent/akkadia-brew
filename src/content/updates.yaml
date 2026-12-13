@@ -6,6 +6,12 @@
 
 - date: 2026-12-12
   system: dnd
+  title: Permanent items and item tags
+  link: /dnd/magic-items/permanent/
+  note: "Magic Items has its Permanent Items list now, with twelve items in the Magic Shop, all Tier 0: aura lenses, the cleansing stone, the cloak of billowing, the clockwork amulet, clothes of mending, the cuddly Strixhaven mascot, the frog prince statuette, the gambler's coin, the hat of vermin, the lantern of tracking, the psi crystal and the ring of truth telling. Replica clay joins the consumables. Some items now carry tags, shown on their pages: a tag like Mechanical, Cute or Psionic fixes how the item looks however you describe your gear, and a Stackable item can be bought again, each purchase adding to the one you have, so each aura lens you buy joins your set. When an item comes in versions, like the creature type a lantern of tracking hunts or the school of an aura lens, you choose the version when you buy it. On the server, the gambler's coin and the psi crystal don't need attunement. The hat of vermin's page shows the bat, frog and rat it summons, the frog prince statuette's shows its commoner, and the psi crystal's explains how telepathy works. The folding ladder became ordinary adventuring gear on Mundane Items for 25 gp: it folds to 3 feet and opens by hand."
+
+- date: 2026-12-12
+  system: dnd
   title: Mystery key and memento mori
   link: /dnd/magic-items/consumables/
   note: "Two more consumables in the Magic Shop, both Tier 0. The mystery key, from Xanathar's Guide, costs 1 PdA: it has a 5 percent chance of unlocking any lock it's put into, and disappears once it opens one. The memento mori, from Valda's Spire of Secrets, costs 20 PdA: a sealed letter describing how you'll die. Once you read it, you have advantage on death saving throws and die only after five failures instead of three, until you reach the death the letter describes, where you die without rolling. The DM of the session where you read it writes your death; keep it on your character sheet so every DM knows it."

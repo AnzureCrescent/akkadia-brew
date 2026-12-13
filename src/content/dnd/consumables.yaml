@@ -67,3 +67,12 @@
     The effects of the letter end only if the character dies and is revived. Once a memento mori is read, it loses all magic and becomes an ordinary letter.
   server: |
     The DM running the session where the letter is read writes its description of the reader's death. Keep it on your character sheet, so every DM who runs a session for your character knows it.
+
+- name: Replica Clay
+  tier: 0
+  price: 5
+  type: Wondrous item
+  book: VSS
+  summary: "Molds once into a copy of an object up to a 5-foot cube that looks exactly like it."
+  text: |
+    When you touch this lump of clay to an object that can fit within a 5-foot cube, the clay shifts and molds into an exact replica, with the same color and texture. The replica even mimics visual magical elements, such as glowing runes. Touching the replica reveals it to be made of clay, as it yields under any significant force, but it is impossible to distinguish with a visual inspection. Once the clay is shaped into a replica, it becomes nonmagical.

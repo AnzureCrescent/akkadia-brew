@@ -1,0 +1,346 @@
+# Permanent items: magic items that aren't used up, on /dnd/magic-items/permanent/, in the Magic Shop,
+# and each on its own page at /dnd/magic-items/<name>/. Order doesn't matter: the site sorts them by
+# Tier, then A to Z.
+#
+# The fields are the same as in consumables.yaml (see its header), plus:
+#   tags:   optional: the shop's Tag column, as a list: [Mechanical]. Shown as badges linking to the
+#           Tags rule on Magic Item Rules.
+#   extra:  optional: Markdown (with HTML) after the rules: SRD stat blocks, an "in brief" box.
+#   srd:    when the page has SRD 5.1 material, the start of its attribution, ending before "material":
+#           "The commoner stat block is" (true means "This item's rules are adapted from").
+# Items sold in versions (a lantern's creature type, a lens's school) are one item: the buyer picks the
+# version (Versions, on Magic Item Rules).
+
+- name: Aura Lenses
+  tier: 0
+  price: 6
+  price_note: per lens
+  type: Wondrous items
+  book: VSS
+  tags: [Stackable]
+  summary: "Tinted lenses, one per school of magic: looking through one shows what's under a spell of that school."
+  text: |
+    A set of these large glass lenses are contained in a single cylindrical case. Each is four inches across, tinted different hues, and associated with a particular school of magic, as shown on the following table.
+
+    When you hold a lens up to your eye and look through it, the world appears to be tinted in the appropriate color, except for creatures and objects which are under the effect of a spell from the lens's associated school of magic, which are not colored at all.
+
+    A complete set of aura lenses contains all 8 individual lenses, but most are found as an incomplete set, containing only 1d8 of them.
+
+    | School of Magic | Color |
+    | :-- | :-- |
+    | Abjuration | White |
+    | Conjuration | Blue |
+    | Divination | Yellow |
+    | Enchantment | Pink |
+    | Evocation | Red |
+    | Illusion | Purple |
+    | Necromancy | Grey |
+    | Transmutation | Green |
+  server: |
+    The Magic Shop sells the lenses one at a time, for 6 PdA each, and you choose each lens's school when you buy it. Every lens you buy joins your set.
+
+- name: Cleansing Stone
+  tier: 0
+  price: 1
+  type: Wondrous item
+  book: ERLW
+  summary: "A 1-foot engraved sphere that cleans the dirt and grime off you and your clothes."
+  text: |
+    A cleansing stone is a sphere 1 foot in diameter, engraved with mystic sigils. When touching the stone, you can use an action to activate it and remove dirt and grime from your garments and your person.
+
+    Such stones are often embedded in pedestals in public squares in Aundair or in high-end Ghallanda inns.
+
+- name: Cloak of Billowing
+  tier: 0
+  price: 1
+  type: Wondrous item
+  book: XGE
+  summary: "Billows dramatically when you use a bonus action."
+  text: |
+    While wearing this cloak, you can use a bonus action to make it billow dramatically.
+
+- name: Clockwork Amulet
+  tier: 0
+  price: 2
+  type: Wondrous item
+  book: XGE
+  tags: [Mechanical]
+  summary: "Once a day, take a 10 instead of rolling the d20 for an attack roll."
+  text: |
+    This copper amulet contains tiny interlocking gears and is powered by magic from Mechanus, a plane of clockwork predictability. A creature that puts an ear to the amulet can hear faint ticking and whirring noises coming from within.
+
+    When you make an attack roll while wearing the amulet, you can forgo rolling the d20 to get a 10 on the die. Once used, this property can't be used again until the next dawn.
+
+- name: Clothes of Mending
+  tier: 0
+  price: 2
+  type: Wondrous item
+  book: XGE
+  summary: "Traveler's clothes that mend their own daily wear and tear."
+  text: |
+    This elegant outfit of traveler's clothes magically mends itself to counteract daily wear and tear. Pieces of the outfit that are destroyed can't be repaired in this way.
+
+- name: Cuddly Strixhaven Mascot
+  tier: 0
+  price: 5
+  type: Wondrous item
+  book: SCC
+  tags: [Cute]
+  summary: "A toy that sticks to you; once per long rest, advantage on a save against being frightened."
+  text: |
+    Representing one of the mascots of Strixhaven, this soft, Tiny, magic toy is perfect for cuddling. If you press it to your arm, shoulder, or leg as an action, the toy stays attached there for 1 hour or until you use an action to remove it.
+
+    The toy can also be used to fight off fear. When you make a saving throw to avoid or end the frightened condition on yourself, you can give yourself advantage on the roll if the toy is on your person. You must decide to do so before rolling the d20. If the save succeeds, you can't use the toy in this way until you finish a long rest.
+
+- name: Frog Prince Statuette
+  tier: 0
+  price: 12
+  type: Wondrous item
+  book: VSS
+  srd: The commoner stat block is
+  summary: "Kiss it to turn it into a commoner helper until midnight; once every 5 days."
+  text: |
+    This clay statuette of a crown-wearing frog transforms into a humanoid if you speak its command word and kiss it as an action. It gains the statistics of a [commoner](#commoner), as per the spell *[Mandy's feral follower](/dnd/spells/4th-level/mandys-feral-follower/)*, except that the humanoid can speak the languages you speak and is adorned in fine clothes. Furthermore, the humanoid created by the statuette retains the memories of each time it is transformed, no matter what appearance you ascribe to it.
+
+    The transformation lasts until the twelfth stroke of midnight, unless cast in a location where time does not pass normally, in which case it lasts for 24 hours. The humanoid then reverts back to its statuette form. It also reverts early if it drops to 0 hit points or you speak the command word again while touching it.
+
+    Once it has been used, the statuette can't transform again until 5 days have passed.
+  extra: |
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name" id="commoner">Commoner</p>
+
+    <p class="ab-statblock__type">Medium humanoid (any race), any alignment</p>
+
+    ---
+
+    **Armor Class** 10
+
+    **Hit Points** 4 (1d8)
+
+    **Speed** 30 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 10 (+0) | 10 (+0) | 10 (+0) | 10 (+0) | 10 (+0) | 10 (+0) |
+
+    ---
+
+    **Senses** passive Perception 10
+
+    **Languages** any one language (usually Common)
+
+    **Challenge** 0 (10 XP)
+
+    ---
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Club.*** *Melee Weapon Attack:* +2 to hit, reach 5 ft., one target. *Hit:* 2 (1d4) bludgeoning damage.
+
+    </div>
+
+- name: Gambler's Coin
+  tier: 0
+  price: 12
+  type: Wondrous item
+  book: VSS
+  summary: "3 charges a day: swap a d20 roll for a coin flip, heads a 20 and tails a 1."
+  text: |
+    This ordinary looking gold piece has deep scratches on one side. It has 3 charges. When you make an ability check, attack roll, or saving throw while holding it, you can expend 1 charge to instead replace the d20 roll with a coin flip. On heads, the roll is treated as a 20 (though you do not score a critical hit with an attack roll or activate any other effects which trigger on the roll of a 20), and on tails, the roll is treated as a 1. The coin regains all expended charges at dawn.
+  server: |
+    On the server, the gambler's coin doesn't need attunement.
+
+- name: Hat of Vermin
+  tier: 0
+  price: 2
+  type: Wondrous item
+  book: XGE
+  srd: The bat, frog and rat stat blocks are
+  summary: "3 charges a day: pull a bat, a frog or a rat out of the hat."
+  text: |
+    This hat has 3 charges. While holding the hat, you can use an action to expend 1 of its charges and speak a command word that summons your choice of a [bat](#bat), a [frog](#frog), or a [rat](#rat) (see the Player's Handbook or the Monster Manual for statistics). The summoned creature magically appears in the hat and tries to get away from you as quickly as possible. The creature is neither friendly nor hostile, and it isn't under your control. It behaves as an ordinary creature of its kind and disappears after 1 hour or when it drops to 0 hit points. The hat regains all expended charges daily at dawn.
+  extra: |
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name" id="bat">Bat</p>
+
+    <p class="ab-statblock__type">Tiny beast, unaligned</p>
+
+    ---
+
+    **Armor Class** 12
+
+    **Hit Points** 1 (1d4 − 1)
+
+    **Speed** 5 ft., fly 30 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 2 (−4) | 15 (+2) | 8 (−1) | 2 (−4) | 12 (+1) | 4 (−3) |
+
+    ---
+
+    **Senses** blindsight 60 ft., passive Perception 11
+
+    **Languages** —
+
+    **Challenge** 0 (10 XP)
+
+    ---
+
+    ***Echolocation.*** The bat can't use its blindsight while deafened.
+
+    ***Keen Hearing.*** The bat has advantage on Wisdom (Perception) checks that rely on hearing.
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Bite.*** *Melee Weapon Attack:* +0 to hit, reach 5 ft., one creature. *Hit:* 1 piercing damage.
+
+    </div>
+
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name" id="frog">Frog</p>
+
+    <p class="ab-statblock__type">Tiny beast, unaligned</p>
+
+    ---
+
+    **Armor Class** 11
+
+    **Hit Points** 1 (1d4 − 1)
+
+    **Speed** 20 ft., swim 20 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 1 (−5) | 13 (+1) | 8 (−1) | 1 (−5) | 8 (−1) | 3 (−4) |
+
+    ---
+
+    **Skills** Perception +1, Stealth +3
+
+    **Senses** darkvision 30 ft., passive Perception 11
+
+    **Languages** —
+
+    **Challenge** 0 (0 XP)
+
+    ---
+
+    ***Amphibious.*** The frog can breathe air and water.
+
+    ***Standing Leap.*** The frog's long jump is up to 10 ft. and its high jump is up to 5 ft., with or without a running start.
+
+    </div>
+
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name" id="rat">Rat</p>
+
+    <p class="ab-statblock__type">Tiny beast, unaligned</p>
+
+    ---
+
+    **Armor Class** 10
+
+    **Hit Points** 1 (1d4 − 1)
+
+    **Speed** 20 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 2 (−4) | 11 (+0) | 9 (−1) | 2 (−4) | 10 (+0) | 4 (−3) |
+
+    ---
+
+    **Senses** darkvision 30 ft., passive Perception 10
+
+    **Languages** —
+
+    **Challenge** 0 (10 XP)
+
+    ---
+
+    ***Keen Smell.*** The rat has advantage on Wisdom (Perception) checks that rely on smell.
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Bite.*** *Melee Weapon Attack:* +0 to hit, reach 5 ft., one target. *Hit:* 1 piercing damage.
+
+    </div>
+
+- name: Lantern of Tracking
+  tier: 0
+  price: 5
+  type: Wondrous item
+  book: IDRotF
+  summary: "Its flame turns green within 300 feet of one creature type, chosen when you buy it."
+  text: |
+    This hooded lantern burns for 6 hours on 1 pint of oil, shedding bright light in a 30-foot-radius and dim light for an additional 30 feet.
+
+    Each Lantern of Tracking is designed to track down a certain type of creature, which is determined by rolling this creature type on the Lantern of Tracking table. Once determined, this creature type can't be changed. While the lantern is within 300 feet of any creature of that type, its flame turns bright green. The lantern doesn't pinpoint the creature's exact location, however.
+
+    <p class="ab-table-title">Lantern of Tracking</p>
+
+    | d10 | Creature Type |
+    | :-: | :-- |
+    | 1 | Aberrations |
+    | 2 | Celestials |
+    | 3 | Constructs |
+    | 4 | Dragons |
+    | 5 | Elementals |
+    | 6 | Fey |
+    | 7 | Fiends |
+    | 8 | Giants |
+    | 9 | Monstrosities |
+    | 10 | Undead |
+  server: |
+    When you buy a lantern of tracking, you choose its creature type instead of rolling, and each lantern is bought separately.
+
+- name: Psi Crystal
+  tier: 0
+  price: 8
+  type: Wondrous item
+  book: IDRotF
+  tags: [Psionic]
+  summary: "Telepathy out to 15 to 120 feet, by your Intelligence, while you carry it."
+  text: |
+    This crystal grants you telepathy while you carry it. See the introduction of the Monster Manual for rules on how this telepathy works. The crystal also glows with a purplish inner light while you carry it. The higher your intelligence, the greater the light's intensity and the greater the range of the telepathy (see the Psi Crystal Properties table).
+
+    <p class="ab-table-title">Psi Crystal Properties</p>
+
+    | Intelligence Score | Range of Telepathy | Light Intensity |
+    | :-- | :-- | :-- |
+    | 3–7 | 15 feet | Dim light out to a range of 5 feet |
+    | 8–11 | 30 feet | Bright light in a 5-foot radius and dim light for an additional 5 feet |
+    | 12–15 | 60 feet | Bright light in a 10-foot radius and dim light for an additional 10 feet |
+    | 16 or higher | 120 feet | Bright light in a 15-foot radius and dim light for an additional 15 feet |
+  server: |
+    On the server, the psi crystal doesn't need attunement: it works while you carry it. In the book, it needs attunement by a creature with an Intelligence score of 3 or higher.
+  extra: |
+    <div class="ab-note ab-note--box ab-spell-brief">
+    <p class="ab-note__title">Telepathy in brief</p>
+    <p>Telepathy lets you talk mind to mind with one creature within its range. You don’t need to see the creature, and it doesn’t need to share a language with you, but it must understand at least one language.</p>
+    <p>Only the one with telepathy can start or end the conversation, and doing either takes no action. A creature without telepathy can hear you and answer, but can’t start or end it.</p>
+    <p>The contact ends when the two of you are out of range, when you contact someone else, or when you’re incapacitated. Telepathy doesn’t work in an antimagic field or anywhere else magic doesn’t.</p>
+    </div>
+
+- name: Ring of Truth Telling
+  tier: 0
+  price: 5
+  type: Ring
+  attunement: true
+  book: WDH
+  summary: "Advantage on Insight checks to tell whether someone is lying to you."
+  text: |
+    While wearing this ring, you have advantage on Wisdom (Insight) checks to determine whether someone is lying to you.

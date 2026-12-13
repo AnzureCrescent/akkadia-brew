@@ -262,7 +262,6 @@ export default defineConfig({
 									collapsed: true,
 									items: [
 										{ autogenerate: { directory: 'dnd/magic-items' } },
-										soon('Permanent items', '/dnd/magic-items/#kinds-of-magic-items'),
 									],
 								},
 								{
