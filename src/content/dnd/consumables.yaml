@@ -45,3 +45,25 @@
     Freeing a soul from a soul coin is considered a good act, even if the soul belongs to an evil creature.
   server: |
     A soul coin is worth exactly one [Soul Stone](/dnd/checkpoints-and-downtime/#soul-stones-pda), which is why it costs 1 PdA. In Ravenloft, soul coins are traded mostly by fiends and by those who deal with them.
+
+- name: Mystery Key
+  tier: 0
+  price: 1
+  type: Wondrous item
+  book: XGE
+  summary: "A 5 percent chance to unlock any lock it's put into; it disappears once it opens one."
+  text: |
+    A question mark is worked into the head of this key. The key has a 5 percent chance of unlocking any lock into which it's inserted. Once it unlocks something, the key disappears.
+
+- name: Memento Mori
+  tier: 0
+  price: 20
+  type: Wondrous item
+  book: VSS
+  summary: "Once read: advantage on death saves and death only at five failures, until the death the letter foretells."
+  text: |
+    This sealed letter, infused with chronomancy magic, contains a written description of how the creature that reads it shall die. The letter always contains specific descriptions, such as "The red-eyed orc drove its scimitar through Faizon the Blue's heart", but may also use cryptic or vague language. It never specifies an exact time. Once a creature has read the letter, it has advantage on death saving throws, and dies only after gaining five death saving throw failures, instead of three. However, when the creature arrives at the moment of their death described in the letter, it dies without making death saving throws.
+
+    The effects of the letter end only if the character dies and is revived. Once a memento mori is read, it loses all magic and becomes an ordinary letter.
+  server: |
+    The DM running the session where the letter is read writes its description of the reader's death. Keep it on your character sheet, so every DM who runs a session for your character knows it.

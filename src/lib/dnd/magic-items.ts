@@ -18,6 +18,7 @@ export const BOOKS: Record<string, { name: string; short: string }> = {
 	DMG: { name: 'Dungeon Master’s Guide', short: 'Dungeon Master’s Guide' },
 	XGE: { name: 'Xanathar’s Guide to Everything', short: 'Xanathar’s' },
 	TCE: { name: 'Tasha’s Cauldron of Everything', short: 'Tasha’s' },
+	VSS: { name: 'Valda’s Spire of Secrets', short: 'Valda’s Spire' },
 };
 
 /** The kinds of magic items, as on the overview and in the Loadout Planner. Only kinds with a data file are here. */

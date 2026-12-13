@@ -6,6 +6,12 @@
 
 - date: 2026-12-12
   system: dnd
+  title: Mystery key and memento mori
+  link: /dnd/magic-items/consumables/
+  note: "Two more consumables in the Magic Shop, both Tier 0. The mystery key, from Xanathar's Guide, costs 1 PdA: it has a 5 percent chance of unlocking any lock it's put into, and disappears once it opens one. The memento mori, from Valda's Spire of Secrets, costs 20 PdA: a sealed letter describing how you'll die. Once you read it, you have advantage on death saving throws and die only after five failures instead of three, until you reach the death the letter describes, where you die without rolling. The DM of the session where you read it writes your death; keep it on your character sheet so every DM knows it."
+
+- date: 2026-12-12
+  system: dnd
   title: Spell scrolls in the shop
   link: /dnd/magic-items/scrolls/
   note: "Scrolls and Runes has its own list now, starting with the spell scroll, written for the server's rules: any character casts any scroll with no check, needing only the spell's material components that have a cost. Each level is its own row in the Magic Shop with its own Tier and price: a cantrip scroll is Tier 0 for 2 PdA, 1st and 2nd level are Tier 1 for 2 and 4 PdA, 3rd to 5th are Tier 2 for 4 to 8 PdA, 6th and 7th are Tier 3 for 16 PdA, and 8th and 9th are Tier 4 for 24 PdA. Scrolls up to 5th level can also be bought with gold, from 25 gp to 1,000 gp. In the Loadout Planner, pick a scroll and add its spell after the name, like \"Spell Scroll (3rd Level): Fireball\", and it keeps the right Tier."
