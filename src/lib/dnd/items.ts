@@ -4,13 +4,13 @@ import { slugify } from '../slug';
 import { costInGp } from './parse';
 
 /** The headings on /dnd/mundane-items/, in page order. Items name theirs in `section`. */
-export const SECTIONS = ['Alchemical Concoctions', 'Adventuring Gear', 'Tools', 'Trickware'] as const;
+export const SECTIONS = ['Alchemical Concoctions', 'Alchemical Devices', 'Adventuring Gear', 'Tools', 'Trickware'] as const;
 export type Section = (typeof SECTIONS)[number];
 
 /** The price list's two groups, as on the brew's first page. Whetblades are gear. */
 export const GROUPS: { name: string; sections: Section[]; whetblades: boolean }[] = [
 	{ name: 'Consumables', sections: ['Alchemical Concoctions'], whetblades: false },
-	{ name: 'Gear', sections: ['Adventuring Gear', 'Tools', 'Trickware'], whetblades: true },
+	{ name: 'Gear', sections: ['Alchemical Devices', 'Adventuring Gear', 'Tools', 'Trickware'], whetblades: true },
 ];
 
 export interface Item {

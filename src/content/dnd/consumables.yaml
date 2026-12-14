@@ -7,8 +7,10 @@
 #   price:    in PdA (Soul Stones); price_note adds to it, like "for 20 arrows"
 #   type:     the item's type line, without rarity: "Wondrous item", "Potion", "Ammunition (arrows)".
 #             It also sets the finder's Type chips: a type starting with Potion is a potion, one with
-#             Poison a poison, one with Drug a drug, one with Ammunition (or "Weapon (arrow)", bolt,
-#             bullet or needle) ammunition, and anything else Other
+#             Poison a poison, one with Drug a drug, one with Resin a resin (an oil you coat weapons
+#             with), one with Ammunition (or "Weapon (arrow)", "Weapon (any ammunition)", bolt, bullet or
+#             needle) ammunition, and anything else Other
+#   tags:     optional, as on Magic Item Rules' Tags: Reusable for a consumable you keep after using it
 #   attunement: optional, as the book words it after "requires attunement": true, or "by a spellcaster"
 #   book:     where it comes from: HB for the server's own, or a book from BOOKS in src/lib/dnd/magic-items.ts
 #   summary:  one line on what it does, for the tables
@@ -351,7 +353,7 @@
     <div class="ab-note ab-note--box ab-spell-brief">
     <p class="ab-note__title">Animate dead in brief</p>
     <p>The corpse rises as a <a href="#zombie">zombie</a> under your control.</p>
-    <p>On each of your turns, if it's within 60 feet of you, you can use a bonus action to command it mentally: you choose what it does and where it moves on its next turn, or you give it a general order, such as guarding a room, which it follows until the task is done. Without orders, it only defends itself against hostile creatures.</p>
+    <p>On each of your turns, if it’s within 60 feet of you, you can use a bonus action to command it mentally: you choose what it does and where it moves on its next turn, or you give it a general order, such as guarding a room, which it follows until the task is done. Without orders, it only defends itself against hostile creatures.</p>
     <p>After 24 hours it stops obeying you, whatever order you gave it.</p>
     </div>
 
@@ -458,3 +460,244 @@
     ***Pseudopod.*** *Melee Weapon Attack:* +3 to hit, reach 5 ft., one target. *Hit:* 4 (1d6 + 1) bludgeoning damage plus 7 (2d6) acid damage, and if the target is wearing nonmagical metal armor, its armor is partly corroded and takes a permanent and cumulative −1 penalty to the AC it offers. The armor is destroyed if the penalty reduces its AC to 10.
 
     </div>
+
+- name: Ammunition, +1, +2, or +3
+  type: Weapon (any ammunition)
+  book: DMG
+  srd: true
+  summary: "Magic ammunition with a bonus to attack and damage rolls until it hits; sold five pieces at a time."
+  text: |
+    You have a bonus to attack and damage rolls made with this piece of magic ammunition. The bonus is determined by the Tier of the ammunition. Once it hits a target, the ammunition is no longer magical.
+  server: |
+    The Magic Shop sells it five pieces at a time, of the kind of ammunition you choose when you buy it, and the five count as a single item in your [loadout](/dnd/magic-items/rules/#your-loadout).
+  variant_label: Bonus
+  variants:
+    - name: "+1"
+      full: +1 Ammunition
+      tier: 1
+      price: 4
+      price_note: for 5 pieces
+      summary: "+1 to attack and damage rolls with each piece, until it hits."
+    - name: "+2"
+      full: +2 Ammunition
+      tier: 2
+      price: 8
+      price_note: for 5 pieces
+      summary: "+2 to attack and damage rolls with each piece, until it hits."
+
+- name: Elemental Gem (Emerald)
+  tier: 2
+  price: 14
+  type: Wondrous item
+  book: DMG
+  srd: This item's rules and the water elemental stat block are adapted from
+  summary: "Break it to summon a water elemental, as conjure elemental, for up to an hour."
+  text: |
+    This emerald contains a mote of elemental energy. When you use an action to break the gem, a [water elemental](#water-elemental) is summoned as if you had cast the *conjure elemental* spell, and the gem's magic is lost.
+  extra: |
+    <div class="ab-note ab-note--box ab-spell-brief">
+    <p class="ab-note__title">Conjure elemental in brief</p>
+    <p>The elemental appears near a spot you choose within 90 feet of you. It’s friendly to you and your companions, rolls its own initiative and takes its own turns, and it obeys the spoken commands you give it, which take no action. Without commands, it only defends itself.</p>
+    <p>You must concentrate on it, as on a spell, for up to 1 hour. It disappears when that time is up or when it drops to 0 hit points.</p>
+    <p>If your concentration breaks, it doesn’t disappear: you lose control of it, it turns hostile to you and your companions and might attack, and you can’t dismiss it. It vanishes 1 hour after it was summoned.</p>
+    </div>
+
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name" id="water-elemental">Water Elemental</p>
+
+    <p class="ab-statblock__type">Large elemental, neutral</p>
+
+    ---
+
+    **Armor Class** 14 (natural armor)
+
+    **Hit Points** 114 (12d10 + 48)
+
+    **Speed** 30 ft., swim 90 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 18 (+4) | 14 (+2) | 18 (+4) | 5 (−3) | 10 (+0) | 8 (−1) |
+
+    ---
+
+    **Damage Resistances** acid; bludgeoning, piercing, and slashing from nonmagical attacks
+
+    **Damage Immunities** poison
+
+    **Condition Immunities** exhaustion, grappled, paralyzed, petrified, poisoned, prone, restrained, unconscious
+
+    **Senses** darkvision 60 ft., passive Perception 10
+
+    **Languages** Aquan
+
+    **Challenge** 5 (1,800 XP)
+
+    ---
+
+    ***Water Form.*** The elemental can enter a hostile creature's space and stop there. It can move through a space as narrow as 1 inch wide without squeezing.
+
+    ***Freeze.*** If the elemental takes cold damage, it partially freezes; its speed is reduced by 20 ft. until the end of its next turn.
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Multiattack.*** The elemental makes two slam attacks.
+
+    ***Slam.*** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 13 (2d8 + 4) bludgeoning damage.
+
+    ***Whelm (Recharge 4–6).*** Each creature in the elemental's space must make a DC 15 Strength saving throw. On a failure, a target takes 13 (2d8 + 4) bludgeoning damage. If it is Large or smaller, it is also grappled (escape DC 14). Until this grapple ends, the target is restrained and unable to breathe unless it can breathe water. If the saving throw is successful, the target is pushed out of the elemental's space.
+
+    The elemental can grapple one Large creature or up to two Medium or smaller creatures at one time. At the start of each of the elemental's turns, each target grappled by it takes 13 (2d8 + 4) bludgeoning damage. A creature within 5 feet of the elemental can pull a creature or object out of it by taking an action to make a DC 14 Strength and succeeding.
+
+    </div>
+
+- name: Oil of Sharpness
+  tier: 3
+  price: 16
+  type: Resin
+  book: DMG
+  srd: true
+  summary: "Coats a slashing or piercing weapon, or 5 pieces of such ammunition: magical, with +3 to attack and damage rolls, for 1 hour."
+  text: |
+    This clear, gelatinous oil sparkles with tiny, ultrathin silver shards. The oil can coat one slashing or piercing weapon or up to 5 pieces of slashing or piercing ammunition. Applying the oil takes 1 minute. For 1 hour, the coated item is magical and has a +3 bonus to attack and damage rolls.
+
+- name: Phase Arrow
+  tier: 2
+  price: 8
+  price_note: for 5 arrows
+  type: Weapon (arrow)
+  book: VSS
+  summary: "The attack ignores all cover, full cover included, and can hit creatures on the Ethereal Plane."
+  text: |
+    This ethereal arrow passes through all matter except the intended target. You ignore all cover, including full cover, when making an attack with this arrow. This arrow can target creatures on the Ethereal Plane as if they were on the Material Plane, and vice versa. Once it hits a target, the arrow is no longer magical.
+  server: |
+    The Magic Shop sells these arrows five at a time, and the five count as a single item in your [loadout](/dnd/magic-items/rules/#your-loadout).
+
+- name: Polymorph Potion
+  tier: 2
+  price: 8
+  type: Potion
+  book: VSS
+  summary: "Polymorph for an hour into a random form, from a rat to a tyrannosaurus rex."
+  text: |
+    When you drink this potion, which is a purple liquid derived from mimic blood, you gain the effects of the *polymorph* spell for an hour. Roll a d20 and consult the following table to determine the form you are transformed into.
+
+    | d20 | New Form | d20 | New Form |
+    | :-- | :-- | :-- | :-- |
+    | 1 | Rat | 11 | Constrictor Snake |
+    | 2 | Rabbit | 12 | Wolf |
+    | 3 | Cat | 13 | Ape |
+    | 4 | Octopus | 14 | Crocodile |
+    | 5 | Weasel | 15 | Giant Toad |
+    | 6 | Goat | 16 | Commoner (random appearance) |
+    | 7 | Owl | 17 | Brown Bear |
+    | 8 | Draft Horse | 18 | Tiger |
+    | 9 | Eagle | 19 | Elephant |
+    | 10 | Mastiff | 20 | Tyrannosaurus Rex |
+  extra: |
+    <div class="ab-note ab-note--box ab-spell-brief">
+    <p class="ab-note__title">Polymorph in brief</p>
+    <p>Your game statistics, mental ability scores included, become those of the new form, but you keep your alignment and personality. You use the new form’s hit points.</p>
+    <p>You change back when the hour is over or when the new form drops to 0 hit points. You then have the hit points you had before, and any damage left over carries to your normal form; unless it drops you to 0 too, you aren’t knocked unconscious.</p>
+    <p>You can do only what the new form can, and you can’t speak, cast spells or take any action that needs hands or speech. Your gear melds into the new form, and you can’t use or benefit from any of it.</p>
+    </div>
+
+- name: Potion of Flying
+  tier: 2
+  price: 12
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "A flying speed equal to your walking speed for 1 hour, and you can hover."
+  text: |
+    When you drink this potion, you gain a flying speed equal to your walking speed for 1 hour and can hover. If you're in the air when the potion wears off, you fall unless you have some other means of staying aloft. This potion's clear liquid floats at the top of its container and has cloudy white impurities drifting in it.
+
+- name: Potion of Invisibility
+  tier: 2
+  price: 8
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "Invisible for 1 hour, with what you wear and carry, until you attack or cast a spell."
+  text: |
+    This potion's container looks empty but feels as though it holds liquid. When you drink it, you become invisible for 1 hour. Anything you wear or carry is invisible with you. The effect ends early if you attack or cast a spell.
+
+- name: Potion of Longevity
+  tier: 0
+  price: 12
+  type: Potion
+  book: DMG
+  summary: "Your physical age drops by 1d6 + 6 years; each later one has a growing chance of aging you instead."
+  text: |
+    When you drink this potion, your physical age is reduced by 1d6 + 6 years, to a minimum of 13 years. Each time you subsequently drink a potion of longevity, there is 10 percent cumulative chance that you instead age by 1d6 + 6 years. Suspended in this amber liquid are a scorpion's tail, an adder's fang, a dead spider, and a tiny heart that, against all reason, is still beating. These ingredients vanish when the potion is opened.
+
+- name: Potion of Speed
+  tier: 2
+  price: 8
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "The haste spell for 1 minute, with no concentration."
+  text: |
+    When you drink this potion, you gain the effect of the *haste* spell for 1 minute (no concentration required). The potion's yellow fluid is streaked with black and swirls on its own.
+  extra: |
+    <div class="ab-note ab-note--box ab-spell-brief">
+    <p class="ab-note__title">Haste in brief</p>
+    <p>For the minute, your speed is doubled, you have a +2 bonus to AC and advantage on Dexterity saving throws, and you get an extra action on each of your turns. You can use that action only to Attack (one weapon attack only), Dash, Disengage, Hide or Use an Object.</p>
+    <p>When it ends, a wave of lethargy sweeps over you: you can’t move or take actions until after your next turn.</p>
+    </div>
+
+- name: Potion of Vitality
+  tier: 2
+  price: 8
+  type: Potion
+  book: DMG
+  summary: "Removes all your Exhaust and cures disease and poison; for 24 hours, every Hit Die you spend heals its maximum."
+  text: |
+    When you drink this potion, it removes any [exhaustion](/dnd/exhaust-and-stress/#exhaust) you are suffering and cures any disease or poison affecting you. For the next 24 hours, you regain the maximum number of hit points for any Hit Die you spend. The potion's crimson liquid regularly pulses with dull light, calling to mind a heartbeat.
+  server: |
+    On the server, exhaustion is [Exhaust](/dnd/exhaust-and-stress/#exhaust): the potion removes all your Exhaust, but not your Stress.
+
+- name: Arrow of Explosions
+  tier: 3
+  price: 40
+  price_note: for 5 arrows
+  type: Weapon (arrow)
+  book: VSS
+  summary: "Bursts where it strikes: 8d6 fire to each creature within 20 feet, DC 17 Dexterity for half."
+  text: |
+    When this arrow strikes a solid surface, be it a creature, object, wall, or floor, it explodes with a fiery blast. Each creature within 20 feet of the point of impact must make a DC 17 Dexterity saving throw. A creature takes 8d6 fire damage on a failed save, or half as much on a successful one. The arrow is destroyed in the blast.
+  server: |
+    The Magic Shop sells these arrows five at a time, and the five count as a single item in your [loadout](/dnd/magic-items/rules/#your-loadout).
+
+- name: Portable Cannonballs
+  tier: 1
+  price: 4
+  type: Ammunition (cannonballs)
+  book: VSS
+  tags: [Reusable]
+  summary: "Twenty 1-inch iron balls that grow into cannonballs on a command word: pour them as ball bearings, roll them for 2d10, or sling them for 2d12."
+  text: |
+    This bag contains twenty iron balls, each one inch in diameter and weighing 1/4 of a pound. As a bonus action, the command word can be spoken, which causes any number of the balls to expand into full-size cannonballs weighing 10 pounds each, suitable for firing from a cannon.
+
+    The bag can be poured out on the ground as an action, in which case it functions exactly as a bag of ball bearings. If the command word is spoken after the bag is poured out, all the balls expand at once. If a bag full of expanded balls is set to rolling, such as by being poured down a hill, any creature in the path of the balls must make a DC 13 Dexterity saving throw, or take 11 (2d10) bludgeoning damage.
+
+    Individual iron balls can be fired from a sling or firearm and expanded in midair, dealing 2d12 bludgeoning damage on a hit, though any attacks made in this fashion have disadvantage.
+  server: |
+    The command word also works the other way: as a bonus action, you can speak it to shrink any number of expanded balls back to one inch across, so you can gather them and use the bag again.
+
+- name: Smoking Pipe of Dragon's Breath
+  tier: 3
+  price: 30
+  type: Wondrous item
+  attunement: true
+  book: VSS
+  tags: [Reusable]
+  summary: "2 charges, 1 back each dawn: smoke an ounce of herb and exhale a 30-foot cone of fire, 8d6, DC 15 Dexterity for half."
+  text: |
+    This pipe has 2 charges and regains 1 expended charge daily at dawn. If the pipe is full of one ounce of smoking herb, you can use an action and expend 1 charge to inhale deeply from it and exhale dragon's flame. Each creature in a 30-foot cone must make a DC 15 Dexterity saving throw or take 8d6 fire damage, or half as much on a successful one.
+  server: |
+    The flame it exhales is a [breath weapon](/dnd/breath-weapons/), with its own row on that page.

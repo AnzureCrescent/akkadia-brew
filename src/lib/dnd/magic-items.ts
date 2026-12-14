@@ -59,9 +59,9 @@ export const KINDS = [
 export type KindKey = (typeof KINDS)[number]['key'];
 
 /** The finder's Type chips for consumables, read from the item's type line. */
-export const CATEGORIES = ['Potion', 'Poison', 'Drug', 'Ammunition', 'Other'] as const;
+export const CATEGORIES = ['Potion', 'Poison', 'Drug', 'Resin', 'Ammunition', 'Other'] as const;
 export type Category = (typeof CATEGORIES)[number];
-/** From the type line: "Potion", "Poison", "Drug", "Ammunition (arrows)" or "Weapon (arrow)". */
+/** From the type line: "Potion", "Poison", "Drug", "Resin", "Ammunition (arrows)", "Weapon (arrow)" or "Weapon (any ammunition)". */
 const categoryOf = (type: string): Category =>
 	/^potion/i.test(type)
 		? 'Potion'
@@ -69,9 +69,11 @@ const categoryOf = (type: string): Category =>
 			? 'Poison'
 			: /^drug/i.test(type)
 				? 'Drug'
-				: /^ammunition|^weapon \((arrows?|bolts?|bullets?|needles?)\)/i.test(type)
-					? 'Ammunition'
-					: 'Other';
+				: /^resin/i.test(type)
+					? 'Resin'
+					: /^ammunition|^weapon \((any ammunition|arrows?|bolts?|bullets?|needles?)\)/i.test(type)
+						? 'Ammunition'
+						: 'Other';
 
 /**
  * A row in the lists, the Magic Shop and the Loadout Planner: an item, or one variant of it (then its

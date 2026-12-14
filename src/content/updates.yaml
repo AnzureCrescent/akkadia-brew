@@ -6,6 +6,24 @@
 
 - date: 2026-12-13
   system: dnd
+  title: Alchemical devices on Mundane Items
+  link: /dnd/mundane-items/#alchemical-devices
+  note: "The bomboozler and the caltroozes left the Magic Shop: they're alchemy, not magic, so they're now gear in the new Alchemical Devices section of Mundane Items. The bomboozler costs 1,500 gp, and a 1,000 gp upgrade raises its DCs to 16, rolls two effects and lets you plant it as a trap. The caltroozes cost 1,250 gp, and their spent caltrops deal plain piercing damage."
+
+- date: 2026-12-13
+  system: dnd
+  title: Tier 3 consumables
+  link: /dnd/magic-items/consumables/
+  note: "Three more items in the Magic Shop: arrows of explosions (Tier 3, five for 40 PdA), the smoking pipe of dragon's breath (Tier 3, 30 PdA, needs attunement; its flame counts as a breath weapon) and portable cannonballs (Tier 1, 4 PdA), which shrink back on their command word. The caltroozes now say how to refill them: 10 minutes and a Tier 1 green catalyst."
+
+- date: 2026-12-13
+  system: dnd
+  title: Tier 2 consumables, resins and reusable items
+  link: /dnd/magic-items/consumables/
+  note: "More consumables in the Magic Shop, mostly Tier 2: potions of flying, invisibility, speed and vitality, the polymorph potion, the emerald elemental gem, phase arrows, and +1 and +2 ammunition. The oil of sharpness is Tier 3, under the new Resins type. The bomboozler and the caltroozes are Reusable: consumables you keep after using them, explained under Tags on Magic Item Rules."
+
+- date: 2026-12-13
+  system: dnd
   title: Tier 1 consumables, and Tier 0 price changes
   link: /dnd/magic-items/consumables/
   note: "Twenty-three new consumables in the Magic Shop: potions, dusts, trick arrows, jax (the first drug), and the ooze bottle and necromantic draught, which give you a fighter. The potion of healing comes in all four strengths, Tiers 1 to 4. The scroll of protection joins Scrolls and Runes, and whetblades now cost 200 gp. The gambler's coin is now Tier 1; the goo luck dice (2 PdA), aura lenses (2 PdA each) and antimagic bell (1 PdA) cost less."
