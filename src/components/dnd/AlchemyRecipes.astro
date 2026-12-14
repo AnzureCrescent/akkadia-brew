@@ -1,9 +1,10 @@
 ---
 /**
  * The Alchemy Recipes page: a search box and a chip per kind of brew, then one table of every brew,
- * a group per kind. Each row shows the name (linking its page or box) with its Tier and price under it,
- * the catalysts its recipe names (a dash until it's written; a bomb's "2 catalysts of any kind", from its price), the time and DC its Tier sets, and what it
- * does. It uses the cooking Recipes' ab-inv look, with plain rows: a brew's full rules are on its own
+ * a group per kind. Each row shows the name (linking its page or box) with its Tier (or "Mundane") and
+ * price under it; for a magic brew, the catalysts its recipe names (a dash until it's written) and the time
+ * and DC its Tier sets; for a mundane brew, "Any kind worth <half its price>" and the Mundane Brews row for
+ * one brewed alone; then what it does. It uses the cooking Recipes' ab-inv look, with plain rows: a brew's full rules are on its own
  * page. ?kind=potion in the address picks a chip, as the Alchemy page's links do.
  *   <AlchemyRecipes />
  * Data: src/lib/dnd/alchemy-recipes.ts (the brews from their own lists, the recipes from
@@ -14,7 +15,7 @@ import { BREW_KINDS, getBrews, type Brew } from '../../lib/dnd/alchemy-recipes';
 const brews = await getBrews();
 const kinds = BREW_KINDS.filter((k) => brews.some((b) => b.kind === k));
 const plural = (k: string) => `${k}s`;
-const meta = (b: Brew) => [b.tier === undefined ? undefined : `Tier ${b.tier}`, b.price].filter(Boolean).join(' · ');
+const meta = (b: Brew) => [b.mundane ? 'Mundane' : b.tier === undefined ? undefined : `Tier ${b.tier}`, b.price].filter(Boolean).join(' · ');
 const hours = (h: number) => (h === 1 ? '1 hour' : `${h} hours`);
 const plain = (s: string) => s.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').toLowerCase();
 ---
@@ -58,7 +59,7 @@ const plain = (s: string) => s.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').to
 							id={b.anchor}
 							data-kind={k.toLowerCase()}
 							data-text={plain(
-								`${b.name} ${k} ${b.summary} ${b.recipe?.catalysts.map((c) => c.name).join(' ') ?? ''}`,
+								`${b.name} ${k} ${b.mundane ? 'mundane' : ''} ${b.summary} ${b.recipe?.catalysts.map((c) => c.name).join(' ') ?? ''}`,
 							)}
 						>
 							<span class="ab-arec__name">
@@ -76,11 +77,13 @@ const plain = (s: string) => s.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').to
 									{b.recipe.free > 0 && (
 										<span class="ab-arec__free">
 											{b.recipe.catalysts.length ? '+ ' : ''}
-											{b.recipe.open
-												? `${b.recipe.free} ${b.recipe.free === 1 ? 'catalyst' : 'catalysts'} of any kind`
-												: `${b.recipe.free} of your choice`}
+											{`${b.recipe.free} of your choice`}
 										</span>
 									)}
+								</span>
+							) : b.mundane ? (
+								<span class="ab-arec__cats">
+									<span class="ab-arec__free">Any kind worth {b.mundane.half}</span>
 								</span>
 							) : (
 								<span class="ab-arec__none" title="Recipe not written yet">

@@ -4,7 +4,7 @@ import recipesYaml from '../../content/dnd/alchemy-recipes.yaml?raw';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
 import { withBase } from '../url';
-import { ALCHEMY_TIERS } from './alchemy-calc';
+import { ALCHEMY_TIERS, mundaneRow } from './alchemy-calc';
 import { getDnd } from './data';
 import { getItems } from './items';
 import { getMagicItems, priceText } from './magic-items';
@@ -13,9 +13,10 @@ import { getMaterials, materialHref } from './materials';
 /**
  * Everything alchemy makes, for /dnd/crafting/alchemy-recipes/: the magic brews in consumables.yaml
  * (potions, resins, concoctions, dusts), the mundane Alchemical Concoctions (src/content/dnd/items/),
- * and the bombs (the Bomb in weapons/thrown.yaml and the variants in bombs/), each with its recipe from
- * src/content/dnd/alchemy-recipes.yaml when one is written. Poisons and drugs come from poison making,
- * and alchemical devices are gear, so neither is here.
+ * and the bombs (the Bomb in weapons/thrown.yaml and the variants in bombs/). Magic brews get their recipe
+ * from src/content/dnd/alchemy-recipes.yaml when one is written; mundane brews (gold prices: the
+ * concoctions and the bombs) have none (Mundane Brews on the Alchemy page). Poisons and drugs come from
+ * poison making, and alchemical devices are gear, so neither is here.
  */
 
 export const ALCHEMY_RECIPES_PAGE = 'dnd/crafting/alchemy-recipes/';
@@ -42,17 +43,30 @@ export interface Brew {
 	summary: string;
 	/** "8 PdA" or "200 gp". */
 	price: string;
-	/** Its own Tier (magic items), or its recipe's (the others, once written). */
+	/** Its own Tier: magic brews only. */
 	tier?: number;
+	/** For a magic brew, its Tier's; for a mundane brew, the Mundane Brews row for it brewed alone. */
 	hours?: number;
 	dc?: number;
+	/** A magic brew's recipe, once written. */
 	recipe?: {
 		catalysts: RecipeCatalyst[];
 		/** How many more catalysts the Tier calls for, of the brewer's choice. */
 		free: number;
-		/** A bomb: no recipe, catalysts of any kind worth half its price (Bombs on the Alchemy page). */
-		open?: boolean;
 	};
+	/** A mundane brew (Mundane Brews on the Alchemy page): no recipe, catalysts of any kind worth half its price. */
+	mundane?: {
+		/** Half its price, as it reads: "12 gp 5 sp". */
+		half: string;
+	};
+}
+
+/** Gold pieces as the site writes them: 500 → "500 gp", 12.5 → "12 gp 5 sp", 1000 → "1,000 gp". */
+function gpText(gp: number): string {
+	const whole = Math.floor(gp);
+	const sp = Math.round((gp - whole) * 10);
+	if (!sp) return `${whole.toLocaleString('en-US')} gp`;
+	return whole ? `${whole.toLocaleString('en-US')} gp ${sp} sp` : `${sp} sp`;
 }
 
 const SAVES: Record<string, string> = {
@@ -72,7 +86,6 @@ function bombSummary(damage: string, save: string): string {
 
 interface RecipeEntry {
 	brew: string;
-	tier?: number;
 	catalysts: string[];
 }
 
@@ -90,35 +103,22 @@ function readRecipes(where: string): { recipes: RecipeEntry[]; problems: string[
 	data.forEach((raw, n) => {
 		const at = `${where} (recipe ${n + 1})`;
 		const e = (raw ?? {}) as Record<string, unknown>;
+		if ('tier' in e) problems.push(`${at}: recipes have no tier any more. A magic brew is brewed at its own Tier, and mundane brews have no recipe.`);
 		const extra = Object.keys(e).filter((k) => !['brew', 'tier', 'catalysts'].includes(k));
-		if (extra.length) problems.push(`${at}: unknown ${extra.length === 1 ? 'field' : 'fields'} ${extra.join(', ')}. A recipe has brew, tier and catalysts.`);
+		if (extra.length) problems.push(`${at}: unknown ${extra.length === 1 ? 'field' : 'fields'} ${extra.join(', ')}. A recipe has brew and catalysts.`);
 		const brew = typeof e.brew === 'string' ? e.brew.trim() : '';
 		if (!brew) problems.push(`${at}: it needs brew: the brew's name.`);
-		const tier = e.tier;
-		if (tier !== undefined && !(Number.isInteger(tier) && (tier as number) >= 0 && (tier as number) <= 4)) {
-			problems.push(`${at}: tier must be a whole number from 0 to 4.`);
-		}
 		const cats = e.catalysts;
 		const okCats = Array.isArray(cats) && cats.length >= 1 && cats.length <= 3 && cats.every((c) => typeof c === 'string' && c.trim());
 		if (!okCats) problems.push(`${at}: catalysts must list 1 to 3 catalyst names, like [Avidity, Choler].`);
-		if (brew && okCats) recipes.push({ brew, tier: tier as number | undefined, catalysts: (cats as string[]).map((c) => c.trim()) });
+		if (brew && okCats) recipes.push({ brew, catalysts: (cats as string[]).map((c) => c.trim()) });
 	});
 	return { recipes, problems };
 }
 
-/**
- * Bombs have no recipe (Bombs on the Alchemy page): they follow the general crafting rule (Making Things on
- * the Crafting overview), materials worth half the item's price, which for a bomb are catalysts of any kind,
- * a Tier 1 catalyst being worth 25 gp (Material Value). Brewed at Tier 1 (2 hours, DC 10). Every bomb on the
- * site costs 45 gp or less, so each takes one; a bomb over 50 gp would take two.
- */
-const OPEN_TIER = 1;
-const CATALYST_GP = 25;
-const OPEN_KINDS: readonly BrewKind[] = ['Explosive'];
-
 let cached: Promise<Brew[]> | undefined;
 
-/** Every brew, sorted by kind (as in BREW_KINDS), then Tier (brews without one last), then name. */
+/** Every brew, sorted by kind (as in BREW_KINDS), then Tier (mundane brews, which have none, last), then name. */
 export function getBrews() {
 	if (!cached || import.meta.env.DEV) cached = load();
 	return cached;
@@ -154,6 +154,7 @@ async function load(): Promise<Brew[]> {
 			href: withBase(`dnd/mundane-items/#${i.anchor}`),
 			summary: i.summary,
 			price: i.cost ?? '—',
+			mundane: { half: '' },
 		});
 	}
 	const bomb = dnd.weaponByName.get('bomb');
@@ -165,6 +166,7 @@ async function load(): Promise<Brew[]> {
 			href: bomb.href,
 			summary: `${bomb.damage ?? '1d10 fire'} damage, bursting in a 15-foot sphere; Dexterity save.`,
 			price: bomb.cost,
+			mundane: { half: '' },
 		});
 	}
 	for (const b of dnd.bombs) {
@@ -176,6 +178,7 @@ async function load(): Promise<Brew[]> {
 			href: withBase(`dnd/weapons/bombs/#${slugify(b.data.name)}-bomb`),
 			summary: bombSummary(b.data.damage, b.data.save),
 			price: b.data.cost,
+			mundane: { half: '' },
 		});
 	}
 
@@ -187,30 +190,38 @@ async function load(): Promise<Brew[]> {
 		'brew',
 		'Each brew is one row on the Recipes page, and a recipe finds its brew by name.',
 	));
+	// Mundane brews: half the price in catalysts of any kind, and the Mundane Brews row for one brewed alone.
 	for (const b of brews) {
-		if (!OPEN_KINDS.includes(b.kind)) continue;
+		if (!b.mundane) continue;
 		const gp = /^(\d[\d,]*)\s*gp$/.exec(b.price.trim());
 		if (!gp) {
-			problems.push(`${b.name}: its price "${b.price}" isn't in gold pieces, so its catalysts (worth half of it) can't be worked out.`);
+			problems.push(`${b.name}: its price "${b.price}" isn't in gold pieces, so the catalysts it takes (worth half of it) can't be worked out.`);
 			continue;
 		}
-		b.tier = OPEN_TIER;
-		b.recipe = { catalysts: [], free: Math.max(1, Math.ceil(Number(gp[1].replace(/,/g, '')) / 2 / CATALYST_GP)), open: true };
+		const price = Number(gp[1].replace(/,/g, ''));
+		const row = mundaneRow(price);
+		if (!row) {
+			problems.push(`${b.name}: at ${b.price} it's worth more than a single brew can be (2,000 gp, the last row of Mundane Brews).`);
+			continue;
+		}
+		b.mundane.half = gpText(price / 2);
+		b.hours = row.hours;
+		b.dc = row.dc;
 	}
 	const byName = new Map(brews.map((b) => [slugify(b.name), b]));
 	const catalysts = new Map(materials.filter((m) => m.type === 'Catalysts').map((m) => [slugify(m.name), m]));
 	const seen = new Set<string>();
 
 	for (const r of recipes) {
-		const { brew: name, tier, catalysts: named } = r;
+		const { brew: name, catalysts: named } = r;
 		const at = `${where} (${name})`;
 		const brew = byName.get(slugify(name));
 		if (!brew) {
 			problems.push(`${at}: there's no brew called "${name}". Write its name as the Recipes page does.`);
 			continue;
 		}
-		if (OPEN_KINDS.includes(brew.kind)) {
-			problems.push(`${at}: ${brew.name} is a bomb, and bombs have no recipe: their catalysts come from their price (Bombs on the Alchemy page). Remove this entry.`);
+		if (brew.mundane) {
+			problems.push(`${at}: ${brew.name} is a mundane brew, and mundane brews have no recipe: they take catalysts of any kind worth half their price (Mundane Brews on the Alchemy page). Remove this entry.`);
 			continue;
 		}
 		if (seen.has(brew.name)) {
@@ -218,11 +229,9 @@ async function load(): Promise<Brew[]> {
 			continue;
 		}
 		seen.add(brew.name);
-		if (brew.tier !== undefined && tier !== undefined) {
-			problems.push(`${at}: ${brew.name} is a Tier ${brew.tier} item, so it's brewed at that Tier. Leave tier out.`);
-		}
-		if (brew.tier === undefined && tier === undefined) {
-			problems.push(`${at}: ${brew.name} has no Tier of its own, so its recipe needs a tier (0 to 4).`);
+		if (brew.tier === undefined) {
+			problems.push(`${at}: ${brew.name} has no Tier on its own page, so there's no Tier to brew it at. Give the item a Tier first.`);
+			continue;
 		}
 		const list: RecipeCatalyst[] = [];
 		for (const c of named) {
@@ -237,18 +246,18 @@ async function load(): Promise<Brew[]> {
 			}
 			list.push({ name: m.name, color: m.color, href: withBase(materialHref(m)) });
 		}
-		const t = brew.tier ?? tier;
-		const row = t === undefined ? undefined : ALCHEMY_TIERS.find((x) => x.tier === t);
+		const t = brew.tier;
+		const row = ALCHEMY_TIERS.find((x) => x.tier === t);
 		if (!row) continue;
 		if (list.length > row.potion) {
 			problems.push(`${at}: it names ${list.length} catalysts, but a Tier ${t} brew takes ${row.potion}.`);
 		}
-		brew.tier = t;
 		brew.recipe = { catalysts: list, free: Math.max(0, row.potion - list.length) };
 	}
 	failOnProblems(where, problems);
 
 	for (const b of brews) {
+		if (b.mundane) continue;
 		const row = b.tier === undefined ? undefined : ALCHEMY_TIERS.find((x) => x.tier === b.tier);
 		b.hours = row?.hours;
 		b.dc = row?.dc;

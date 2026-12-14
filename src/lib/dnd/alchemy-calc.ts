@@ -9,13 +9,13 @@ export interface AlchemyTier {
 	/** Time to make it, in hours. */
 	hours: number;
 	dc: number;
-	/** How many catalysts a potion or other brew of this Tier takes. */
+	/** How many catalysts a potion or other magic brew of this Tier takes. */
 	potion: number;
 	/** How many a magic ink takes; null when there are no inks of this Tier. */
 	ink: number | null;
 }
 
-/** Potions and Inks by Tier: brews (potions, resins, concoctions, explosives, dusts) and magic inks share their times and DCs. */
+/** Potions and Inks by Tier: magic brews (potions, resins, concoctions, dusts) and magic inks share their times and DCs. */
 export const ALCHEMY_TIERS: AlchemyTier[] = [
 	{ tier: 0, hours: 2, dc: 5, potion: 3, ink: null },
 	{ tier: 1, hours: 2, dc: 10, potion: 3, ink: 2 },
@@ -23,6 +23,32 @@ export const ALCHEMY_TIERS: AlchemyTier[] = [
 	{ tier: 3, hours: 6, dc: 20, potion: 3, ink: 2 },
 	{ tier: 4, hours: 8, dc: 25, potion: 3, ink: 2 },
 ];
+
+/** Material Value on the Crafting overview, in gp by Tier. That table is static Markdown: change both together. */
+export const MATERIAL_VALUE: Record<number, number> = { 0: 5, 1: 25, 2: 100, 3: 500, 4: 1000 };
+
+export interface MundaneRow {
+	/** The Tier row it borrows its time and DC from. */
+	tier: number;
+	/** The most a brew on this row can be worth in all, in gp: twice the Tier's material value. */
+	upTo: number;
+	hours: number;
+	dc: number;
+}
+
+/**
+ * Mundane Brews (bombs and alchemical concoctions): catalysts of any kind worth half the total price,
+ * brewed in the time and against the DC of the lowest Tier (1 to 4) whose material value covers that half.
+ */
+export const MUNDANE_ROWS: MundaneRow[] = ALCHEMY_TIERS.filter((t) => t.tier >= 1).map((t) => ({
+	tier: t.tier,
+	upTo: MATERIAL_VALUE[t.tier] * 2,
+	hours: t.hours,
+	dc: t.dc,
+}));
+
+/** The Mundane Brews row for a brew worth this many gp in all; undefined past the last row (2,000 gp). */
+export const mundaneRow = (totalGp: number) => MUNDANE_ROWS.find((r) => totalGp <= r.upTo);
 
 /** A basic potion (only extra catalysts, no base potion) starts at this DC. */
 export const BASIC_DC = 8;

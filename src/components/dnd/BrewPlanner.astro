@@ -1,7 +1,7 @@
 ---
 /**
  * The Brew Planner, on its own page (src/content/docs/dnd/crafting/brew-planner.mdx): pick what you're
- * making (a potion or other brew; a magic ink; or a basic potion), its Tier, alchemical modifiers
+ * making (a potion or other magic brew; a magic ink; or a basic potion), its Tier, alchemical modifiers
  * and extra catalysts, and helpers, and it adds up the DC, the time and the catalysts it takes, by the
  * rules on the Alchemy page. It also shows the time if you take 10 (Standard Actions).
  *   <BrewPlanner />
@@ -30,7 +30,7 @@ const data = {
 		<label class="ab-select">
 			<span>Making</span>
 			<select data-kind aria-label="What you're making">
-				<option value="potion">Potion or other brew</option>
+				<option value="potion">Potion or other magic brew</option>
 				<option value="ink">Magic ink</option>
 				<option value="basic">Basic potion</option>
 			</select>
@@ -220,7 +220,7 @@ const data = {
 				dc = row0.dc;
 				const n = kind === 'ink' ? row0.ink! : row0.potion;
 				cats += n;
-				row([`Tier ${tier} ${kind === 'ink' ? 'magic ink' : 'potion or other brew'}`, String(row0.dc), `${n} of Tier ${matTier}+`, hours(time)]);
+				row([`Tier ${tier} ${kind === 'ink' ? 'magic ink' : 'magic brew'}`, String(row0.dc), `${n} of Tier ${matTier}+`, hours(time)]);
 			}
 			mods.forEach((m) => {
 				dc += m.dc;

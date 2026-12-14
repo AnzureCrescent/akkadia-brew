@@ -1,6 +1,6 @@
 ---
 title: Alchemy
-description: How alchemy works, the alchemy check and save DC, training, herbalists' limited alchemy, and the Tiers, modifiers, and extra catalysts that set a potion's DC.
+description: How alchemy works, what it makes, the alchemy check and save DC, training, herbalists' limited alchemy, the Tiers, modifiers, and extra catalysts that set a potion's DC, and mundane brews such as bombs.
 sidebar:
   label: Alchemy rules
   order: 1.2
@@ -23,7 +23,7 @@ The [Brew Planner](/dnd/crafting/brew-planner/) adds up what a potion takes for 
 
 ## What Alchemy Makes
 
-Alchemy makes brews and magic inks. A brew's kind depends on how you use it, not on its name: the chameleon concoction is drunk, so it's a potion. Every brew is made by its Tier (see [Potions and Inks by Tier](#potions-and-inks-by-tier)), except bombs, which follow the general crafting rule (see [Bombs](#bombs)).
+Alchemy makes brews and magic inks. A brew's kind depends on how you use it, not on its name: the chameleon concoction is drunk, so it's a potion. Magic brews are made by their Tier, with a recipe (see [Potions and Inks by Tier](#potions-and-inks-by-tier)). Mundane brews, such as bombs, follow the general crafting rule instead (see [Mundane Brews](#mundane-brews)).
 
 | Kind | How you use it |
 | :-- | :-- |
@@ -34,13 +34,9 @@ Alchemy makes brews and magic inks. A brew's kind depends on how you use it, not
 | [Dust](/dnd/crafting/alchemy-recipes/?kind=dust) | You throw or sprinkle it. |
 | Magic ink | You write scrolls with it. |
 
-Every brew on the site is on [Alchemy Recipes](/dnd/crafting/alchemy-recipes/), whichever shop sells it. A brew's kind doesn't decide whether it's magic: magic brews are bought with PdA at the [Magic Shop](/dnd/shops/magic-shop/), and mundane ones with gold from [Mundane Items](/dnd/mundane-items/).
+Every brew on the site is on [Alchemy Recipes](/dnd/crafting/alchemy-recipes/), whichever shop sells it. A brew's kind doesn't decide whether it's magic: magic brews are bought with PdA at the [Magic Shop](/dnd/shops/magic-shop/), and mundane ones with gold, from [Mundane Items](/dnd/mundane-items/) and [Bombs](/dnd/weapons/bombs/).
 
 Poisons and drugs aren't made with alchemy, but with [poison making](/dnd/crafting/#making-things) and a poisoner's kit. A drug is something you take on purpose for an effect too strong for a potion, at a cost that can harm or kill you, such as [jax](/dnd/magic-items/jax/) or the [potion of longevity](/dnd/magic-items/potion-of-longevity/).
-
-### Bombs
-
-Bombs have no recipe. Like most things you craft, a [bomb](/dnd/weapons/bombs/) takes materials worth half its price (see [Making Things](/dnd/crafting/#making-things)), and for a bomb those materials are catalysts of any kind. A Tier 1 catalyst is worth 25 gp, more than half the price of any bomb, so every bomb takes one catalyst. Brewing a bomb takes 2 hours and an alchemy check against DC 10, like a Tier 1 brew, and a bomb you brew uses your Alchemy DC instead of DC 11 (see [Alchemy Saving Throws](#alchemy-saving-throws)).
 
 ## Tools and Ability
 
@@ -68,7 +64,7 @@ When you want to work on alchemy, your alchemy check is as follows:
 
 **Alchemy modifier** = your proficiency bonus with alchemist's supplies + your Intelligence or Wisdom modifier (your choice) + your bonus from [Alchemy Training](#alchemy-training), if any
 
-The DC is the one for the item's Tier on [Potions and Inks by Tier](#potions-and-inks-by-tier), plus the DC of each [alchemical modifier](#alchemical-modifiers) and [extra catalyst](#extra-catalysts) you add.
+The DC is the one for the item's Tier on [Potions and Inks by Tier](#potions-and-inks-by-tier) (for a mundane brew, the one on [Mundane Brews](#mundane-brews)), plus the DC of each [alchemical modifier](#alchemical-modifiers) and [extra catalyst](#extra-catalysts) you add.
 
 ### Success and Failure
 
@@ -96,9 +92,19 @@ When you craft this way, you use an herbalism kit and your proficiency with it i
 
 ## Potions and Inks by Tier
 
-Potions and every other kind of brew share the time and DC of their Tier with magic inks; only the number of catalysts differs.
+Magic brews of every kind share the time and DC of their Tier with magic inks; only the number of catalysts differs.
 
 <AlchemyTable kind="tiers" />
+
+## Mundane Brews
+
+Mundane brews are the ones sold for gold: the [bombs](/dnd/weapons/bombs/) and the [alchemical concoctions](/dnd/mundane-items/#alchemical-concoctions). They have no recipe and no Tier. Like most things you craft, they take materials worth half their price (see [Making Things](/dnd/crafting/#making-things)), and for a mundane brew those materials are catalysts of any kind and any Tier.
+
+You can make several mundane brews at once, as one brew with one alchemy check. The catalysts pay half the total price of everything you brew, and that total sets the time and DC below. A Tier 1 catalyst is worth 25 gp, so one catalyst makes two bombs, or three smoke bombs. Catalysts worth more than half the total give no change (see [Material Value](/dnd/crafting/#material-value)).
+
+<AlchemyTable kind="mundane" />
+
+A single brew can't total more than 2,000 gp; make anything more in separate brews. A bomb you brew uses your Alchemy DC instead of DC 11 (see [Alchemy Saving Throws](#alchemy-saving-throws)).
 
 ## Alchemical Modifiers
 

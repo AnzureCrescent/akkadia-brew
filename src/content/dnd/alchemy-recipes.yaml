@@ -1,16 +1,14 @@
-# Alchemy recipes, shown on /dnd/crafting/alchemy-recipes/ in the row of the brew they make. A brew is
-# anything that page lists: the potions, resins, concoctions and dusts in consumables.yaml, the
-# alchemical concoctions in items/. Order doesn't matter: the page sorts them. The build stops if a
-# recipe names a brew or a catalyst the site doesn't have.
+# Alchemy recipes, shown on /dnd/crafting/alchemy-recipes/ in the row of the brew they make. Recipes are
+# for magic brews only: the potions, resins, concoctions and dusts in consumables.yaml, each brewed at its
+# own Tier. Order doesn't matter: the page sorts them. The build stops if a recipe names a brew or a
+# catalyst the site doesn't have.
 #
-# Bombs have no entries here: they follow the general crafting rule (Bombs on the Alchemy page), so the
-# page works out their catalysts from their price: catalysts of any kind worth half of it, one Tier 1
-# catalyst per 25 gp of that half, rounded up (one for every bomb today).
+# Mundane brews (the bombs and the alchemical concoctions in items/) have no entries here: they take
+# catalysts of any kind worth half their price, and the page works that out (Mundane Brews on the
+# Alchemy page).
 #
 #   brew:       the brew's name as the Recipes page writes it: "Potion of Healing",
-#               "Potion of Greater Healing", "Aqua Fortis"
-#   tier:       only for a brew with no Tier of its own (the mundane concoctions), 0 to 4.
-#               A magic item is brewed at its own Tier, so leave tier out for it.
+#               "Potion of Greater Healing", "Ooze Bottle"
 #   catalysts:  the catalysts the recipe names, 1 to 3, each a different one: Choler, Ardor, Torpor,
 #               Avidity, Melancholy, Hubris, Rancor, Lunacy or Dread. The rest of the catalysts its Tier
 #               calls for are the brewer's choice, each of another kind.
@@ -20,8 +18,7 @@
 # - brew: Potion of Healing
 #   catalysts: [Avidity]
 #
-# - brew: Aqua Fortis
-#   tier: 1
-#   catalysts: [Rancor, Choler]
+# - brew: Potion of Greater Healing
+#   catalysts: [Avidity, Torpor]
 
 []
