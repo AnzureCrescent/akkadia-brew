@@ -13,7 +13,7 @@
 
 - name: Aura Lenses
   tier: 0
-  price: 6
+  price: 2
   price_note: per lens
   type: Wondrous items
   book: VSS
@@ -37,7 +37,7 @@
     | Necromancy | Grey |
     | Transmutation | Green |
   server: |
-    The Magic Shop sells the lenses one at a time, for 6 PdA each, and you choose each lens's school when you buy it. Every lens you buy joins your set.
+    The Magic Shop sells the lenses one at a time, for 2 PdA each, and you choose each lens's school when you buy it. Every lens you buy joins your set.
 
 - name: Cleansing Stone
   tier: 0
@@ -143,7 +143,7 @@
     </div>
 
 - name: Gambler's Coin
-  tier: 0
+  tier: 1
   price: 12
   type: Wondrous item
   book: VSS
@@ -383,7 +383,7 @@
 
 - name: Goo Luck Dice
   tier: 0
-  price: 12
+  price: 2
   type: Wondrous item (weapon charm)
   book: HB
   tags: [Socketable]
@@ -576,7 +576,7 @@
 
 - name: Antimagic Bell
   tier: 0
-  price: 4
+  price: 1
   type: Wondrous item
   book: VSS
   summary: "A silent bell that rings only when its magic is disrupted, as in an antimagic field."

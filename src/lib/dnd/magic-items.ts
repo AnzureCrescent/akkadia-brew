@@ -59,10 +59,19 @@ export const KINDS = [
 export type KindKey = (typeof KINDS)[number]['key'];
 
 /** The finder's Type chips for consumables, read from the item's type line. */
-export const CATEGORIES = ['Potion', 'Poison', 'Ammunition', 'Other'] as const;
+export const CATEGORIES = ['Potion', 'Poison', 'Drug', 'Ammunition', 'Other'] as const;
 export type Category = (typeof CATEGORIES)[number];
+/** From the type line: "Potion", "Poison", "Drug", "Ammunition (arrows)" or "Weapon (arrow)". */
 const categoryOf = (type: string): Category =>
-	/^potion/i.test(type) ? 'Potion' : /^poison/i.test(type) ? 'Poison' : /^ammunition/i.test(type) ? 'Ammunition' : 'Other';
+	/^potion/i.test(type)
+		? 'Potion'
+		: /^poison/i.test(type)
+			? 'Poison'
+			: /^drug/i.test(type)
+				? 'Drug'
+				: /^ammunition|^weapon \((arrows?|bolts?|bullets?|needles?)\)/i.test(type)
+					? 'Ammunition'
+					: 'Other';
 
 /**
  * A row in the lists, the Magic Shop and the Loadout Planner: an item, or one variant of it (then its
@@ -250,8 +259,12 @@ async function load(): Promise<MagicItemData> {
 		}
 	}
 
-	// Every page, and every variant's row, needs a name of its own.
-	const variantRows = items.filter((i) => itemPages.find((p) => p.slug === i.slug)!.variants.length);
+	// Every page, and every variant's row, needs a name of its own (a variant can share its own page's
+	// name, like the plain Potion of Healing on the Potion of Healing page).
+	const variantRows = items.filter((i) => {
+		const page = itemPages.find((p) => p.slug === i.slug)!;
+		return page.variants.length && i.name !== page.name;
+	});
 	problems.push(
 		...findDuplicates(
 			[...itemPages, ...variantRows].map((i) => ({ name: i.name, where: `src/content/dnd/${i.kind}.yaml (${i.name})` })),

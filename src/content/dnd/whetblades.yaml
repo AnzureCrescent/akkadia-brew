@@ -13,6 +13,7 @@
 
 - name: Black Whetblade
   kind: Tool
+  cost: 200 gp
   affinities:
     - name: Poison
       text: When you roll damage for this weapon, you don't add your ability modifier. If you score a critical hit with this weapon, the target is poisoned for 1 minute.
@@ -23,6 +24,7 @@
 
 - name: Glintstone Whetblade
   kind: Tool
+  cost: 200 gp
   affinities:
     - name: Magic
       text: When you roll damage for this weapon, you add your Intelligence modifier to the damage instead of its usual ability modifier. The added damage is force damage.
@@ -31,6 +33,7 @@
 
 - name: Iron Whetblade
   kind: Tool
+  cost: 200 gp
   affinities:
     - name: Heavy
       text: When you roll damage for this weapon, you add your Strength modifier to the damage instead of its usual ability modifier.
@@ -39,6 +42,7 @@
 
 - name: Lightning Whetblade
   kind: Tool
+  cost: 200 gp
   affinities:
     - name: Lightning
       text: When you roll damage for this weapon, you add your Dexterity modifier to the damage instead of its usual ability modifier. The added damage is lightning damage.
@@ -47,6 +51,7 @@
 
 - name: Red-Hot Whetblade
   kind: Tool
+  cost: 200 gp
   affinities:
     - name: Fire
       text: When you roll damage for this weapon, you add your Strength modifier to the damage instead of its usual ability modifier. The added damage is fire damage.

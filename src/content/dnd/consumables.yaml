@@ -7,7 +7,8 @@
 #   price:    in PdA (Soul Stones); price_note adds to it, like "for 20 arrows"
 #   type:     the item's type line, without rarity: "Wondrous item", "Potion", "Ammunition (arrows)".
 #             It also sets the finder's Type chips: a type starting with Potion is a potion, one with
-#             Poison a poison, one with Ammunition ammunition, and anything else Other
+#             Poison a poison, one with Drug a drug, one with Ammunition (or "Weapon (arrow)", bolt,
+#             bullet or needle) ammunition, and anything else Other
 #   attunement: optional, as the book words it after "requires attunement": true, or "by a spellcaster"
 #   book:     where it comes from: HB for the server's own, or a book from BOOKS in src/lib/dnd/magic-items.ts
 #   summary:  one line on what it does, for the tables
@@ -76,3 +77,384 @@
   summary: "Molds once into a copy of an object up to a 5-foot cube that looks exactly like it."
   text: |
     When you touch this lump of clay to an object that can fit within a 5-foot cube, the clay shifts and molds into an exact replica, with the same color and texture. The replica even mimics visual magical elements, such as glowing runes. Touching the replica reveals it to be made of clay, as it yields under any significant force, but it is impossible to distinguish with a visual inspection. Once the clay is shaped into a replica, it becomes nonmagical.
+
+- name: Arrow of Teleportation
+  tier: 1
+  price: 4
+  price_note: for 5 arrows
+  type: Weapon (arrow)
+  book: VSS
+  summary: "Fire it at an empty space within 100 feet and you teleport there."
+  text: |
+    An arrow of teleportation is one of a few arrows known as trick arrows. When this arrow is fired from a bow at an unoccupied space within 100 feet of the archer, the archer immediately teleports to its location. The arrow is destroyed on impact.
+  server: |
+    The Magic Shop sells these arrows five at a time, and the five count as a single item in your [loadout](/dnd/magic-items/rules/#your-loadout).
+
+- name: Dust of Disappearance
+  tier: 1
+  price: 4
+  type: Wondrous item
+  book: DMG
+  srd: true
+  summary: "Thrown as an action, it turns you and everything within 10 feet invisible for 2d4 minutes."
+  text: |
+    Found in a small packet, this powder resembles very fine sand. There is enough of it for one use. When you use an action to throw the dust into the air, you and each creature and object within 10 feet of you become invisible for 2d4 minutes. The duration is the same for all subjects, and the dust is consumed when its magic takes effect. If a creature affected by the dust attacks or casts a spell, the invisibility ends for that creature.
+
+- name: Dust of Dryness
+  tier: 1
+  price: 2
+  type: Wondrous item
+  book: DMG
+  srd: true
+  summary: "1d6 + 4 pinches, each turning a 15-foot cube of water into a pellet, or dealing 10d6 necrotic damage to a water elemental."
+  text: |
+    This small packet contains 1d6 + 4 pinches of dust. You can use an action to sprinkle a pinch of it over water. The dust turns a cube of water 15 feet on a side into one marble-sized pellet, which floats or rests near where the dust was sprinkled. The pellet's weight is negligible.
+
+    Someone can use an action to smash the pellet against a hard surface, causing the pellet to shatter and release the water the dust absorbed. Doing so ends that pellet's magic.
+
+    An elemental composed mostly of water that is exposed to a pinch of the dust must make a DC 13 Constitution saving throw, taking 10d6 necrotic damage on a failed save, or half as much damage on a successful one.
+
+- name: Dust of Sneezing and Choking
+  tier: 1
+  price: 2
+  type: Wondrous item
+  book: DMG
+  srd: true
+  summary: "Thrown as an action: everyone within 30 feet who breathes, you included, makes a DC 15 Constitution save or is incapacitated and suffocating."
+  text: |
+    Found in a small container, this powder resembles very fine sand. It appears to be [dust of disappearance](/dnd/magic-items/dust-of-disappearance/), and an *identify* spell reveals it to be such. There is enough of it for one use.
+
+    When you use an action to throw a handful of the dust into the air, you and each creature that needs to breathe within 30 feet of you must succeed on a DC 15 Constitution saving throw or become unable to breathe, while sneezing uncontrollably. A creature affected in this way is incapacitated and suffocating. As long as it is conscious, a creature can repeat the saving throw at the end of each of its turns, ending the effect on it on a success. The *lesser restoration* spell can also end the effect on a creature.
+
+- name: Elixir of Health
+  tier: 1
+  price: 4
+  type: Potion
+  book: DMG
+  summary: "Cures any disease and ends the blinded, deafened, paralyzed and poisoned conditions."
+  text: |
+    When you drink this potion, it cures any disease afflicting you, and it removes the blinded, deafened, paralyzed, and poisoned conditions. The clear red liquid has tiny bubbles of light in it.
+
+- name: Jax
+  tier: 1
+  price: 12
+  type: Drug
+  book: VSS
+  summary: "Injected as an action: +4 Strength, Dexterity and Constitution for 1 hour, for 1d12 maximum hit points lost for good."
+  text: |
+    Rather than drinking this vial of orange, brackish liquid, you inject into your body as an action. Once injected, for 1 hour, your Strength, Dexterity, and Constitution scores each increase by 4, and the maximum for these scores is increased to 24. However, your maximum hit points are permanently reduced by 1d12. No means short of a *greater restoration* or *wish* spell can restore hit points lost in this way.
+
+    You can use more than one dose of jax at once, and its ability score increases stack for the 1-hour duration. However, you still suffer the reduction to your maximum hit point each time you take an additional dose, and you must succeed a DC 20 Constitution saving throw or suffer an overdose. When you overdose, you are reduced to 0 hit points and can't regain hit points for the duration.
+  server: |
+    If the hit points jax takes away reduce your hit point maximum to 0, you die.
+
+- name: Oil of Slipperiness
+  tier: 1
+  price: 4
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "Rubbed on, freedom of movement for 8 hours; poured out, a 10-foot square of grease for 8 hours."
+  text: |
+    This sticky black unguent is thick and heavy in the container, but it flows quickly when poured. The oil can cover a Medium or smaller creature, along with the equipment it's wearing and carrying (one additional vial is required for each size category above Medium). Applying the oil takes 10 minutes. The affected creature then gains the effect of a *freedom of movement* spell for 8 hours.
+
+    Alternatively, the oil can be poured on the ground as an action, where it covers a 10-foot square, duplicating the effect of the *grease* spell in that area for 8 hours.
+
+- name: Philter of Love
+  tier: 1
+  price: 2
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "You're charmed for 1 hour by the next creature you see within 10 minutes of drinking it."
+  text: |
+    The next time you see a creature within 10 minutes after drinking this philter, you become charmed by that creature for 1 hour. If the creature is of a species and gender you are normally attracted to, you regard it as your true love while you are charmed. This potion's rose-hued, effervescent liquid contains one easy-to-miss bubble shaped like a heart.
+
+- name: Potion of Animal Friendship
+  tier: 1
+  price: 2
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "Cast animal friendship (save DC 13) at will for 1 hour."
+  text: |
+    When you drink this potion, you can cast the *animal friendship* spell (save DC 13) for 1 hour at will. Agitating this muddy liquid brings little bits into view: a fish scale, a hummingbird tongue, a cat claw, or a squirrel hair.
+
+- name: Potion of Climbing
+  tier: 1
+  price: 2
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "A climbing speed equal to your walking speed for 1 hour, and advantage on Athletics checks to climb."
+  text: |
+    When you drink this potion, you gain a climbing speed equal to your walking speed for 1 hour. During this time, you have advantage on Strength (Athletics) checks you make to climb. The potion is separated into brown, silver, and gray layers resembling bands of stone. Shaking the bottle fails to mix the colors.
+
+- name: Potion of Fire Breath
+  tier: 1
+  price: 4
+  type: Potion
+  book: DMG
+  summary: "Three times within the hour, exhale fire at a target within 30 feet as a bonus action: 4d6 fire, DC 13 Dexterity."
+  text: |
+    After drinking this potion, you can use a bonus action to exhale fire at a target within 30 feet of you. The target must make a DC 13 Dexterity saving throw, taking 4d6 fire damage on a failed save, or half as much damage on a successful one. The effect ends after you exhale the fire three times or when 1 hour has passed.
+
+    This potion's orange liquid flickers, and smoke fills the top of the container and wafts out whenever it is opened.
+
+- name: Potion of Growth
+  tier: 1
+  price: 8
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "The enlarge effect of enlarge/reduce for 1d4 hours, with no concentration."
+  text: |
+    When you drink this potion, you gain the "enlarge" effect of the *enlarge/reduce* spell for 1d4 hours (no concentration required). The red in the potion's liquid continuously expands from a tiny bead to color the clear liquid around it and then contracts. Shaking the bottle fails to interrupt this process.
+
+- name: Potion of Healing
+  type: Potion
+  book: DMG
+  summary: "Restores hit points by its Tier, from 2d4 + 2 up to 10d4 + 20."
+  text: |
+    You regain hit points when you drink this potion. The number of hit points depends on the potion's Tier, as shown in the Potion of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.
+
+    {table}
+  variant_label: Potion
+  variants:
+    - name: Healing
+      full: Potion of Healing
+      tier: 1
+      price: 2
+      summary: "Drink it to regain 2d4 + 2 hit points."
+      table: { Hit Points Regained: 2d4 + 2 }
+    - name: Greater healing
+      full: Potion of Greater Healing
+      tier: 2
+      price: 4
+      summary: "Drink it to regain 4d4 + 4 hit points."
+      table: { Hit Points Regained: 4d4 + 4 }
+    - name: Superior healing
+      full: Potion of Superior Healing
+      tier: 3
+      price: 8
+      summary: "Drink it to regain 8d4 + 8 hit points."
+      table: { Hit Points Regained: 8d4 + 8 }
+    - name: Supreme healing
+      full: Potion of Supreme Healing
+      tier: 4
+      price: 16
+      summary: "Drink it to regain 10d4 + 20 hit points."
+      table: { Hit Points Regained: 10d4 + 20 }
+
+- name: Potion of Heroism
+  tier: 1
+  price: 8
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "10 temporary hit points and bless, with no concentration, for 1 hour."
+  text: |
+    For 1 hour after drinking it, you gain 10 temporary hit points that last for 1 hour. For the same duration, you are under the effect of the *bless* spell (no concentration required). This blue potion bubbles and steams as if boiling.
+
+- name: Potion of Resistance
+  tier: 1
+  price: 2
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "Resistance to one damage type, chosen when you buy it, for 1 hour."
+  text: |
+    When you drink this potion, you gain resistance to one type of damage for 1 hour. The DM chooses the type or determines it randomly from the options below.
+
+    | d10 | Damage Type |
+    | :-- | :-- |
+    | 1 | Acid |
+    | 2 | Cold |
+    | 3 | Fire |
+    | 4 | Force |
+    | 5 | Lightning |
+    | 6 | Necrotic |
+    | 7 | Poison |
+    | 8 | Psychic |
+    | 9 | Radiant |
+    | 10 | Thunder |
+  server: |
+    You choose the damage type when you buy the potion. The table is for potions found in a session.
+
+- name: Potion of Water Breathing
+  tier: 1
+  price: 2
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "Breathe underwater for 1 hour."
+  text: |
+    You can breathe underwater for 1 hour after drinking this potion. Its cloudy green fluid smells of the sea and has a jellyfish-like bubble floating in it.
+
+- name: Tome of Tongues
+  tier: 0
+  price: 16
+  type: Wondrous item
+  book: VSS
+  summary: "Study it for 8 hours within 2 days to learn its language for good."
+  text: |
+    This book contains grammar and vocabulary for a specific language, and its words are charged with magic. If you spend 8 hours over a period of 2 days or fewer studying the book's contents and practicing its guidelines, you learn to read, write and speak whatever language it concerns. The tome then loses its magic forever.
+  server: |
+    You choose the language when you buy the tome.
+
+- name: Arrow of Glue
+  tier: 1
+  price: 4
+  type: Weapon (arrow)
+  book: VSS
+  summary: "Covers a 1-foot square in hardened glue; a creature it hits makes a DC 15 Dexterity save or is stuck in place."
+  text: |
+    An arrow of glue is one of a few arrows known as trick arrows. When you fire an arrow of glue, the arrow's shaft becomes plastic on impact and hardens immediately after. You can fire this arrow at any point you can see within range to cover a 1-foot square area with hardened glue. The GM may rule that especially challenging shots are made with disadvantage. A creature hit by this arrow must succeed a DC 15 Dexterity saving throw or be glued to a nearby surface, unable to move. It can break free with a successful DC 15 Strength (Athletics) check.
+
+- name: Arrow of Piercing
+  tier: 1
+  price: 4
+  type: Weapon (arrow)
+  book: VSS
+  summary: "The attack becomes a 5-foot-wide line out to the weapon's normal range: its damage to each creature, DC 15 Dexterity for half."
+  text: |
+    An arrow of piercing is one of a few arrows known as trick arrows. When you make an attack with this arrow, it becomes a 5-foot-wide line of magical energy that extends out from you to the weapon's normal range. Each creature in that line must make a DC 15 Dexterity saving throw. A creature takes the weapon's normal damage on a failed save, or half as much damage on a successful one. The arrow is then destroyed.
+
+- name: Chameleon Concoction
+  tier: 1
+  price: 2
+  type: Potion
+  book: VSS
+  summary: "Advantage on Stealth checks to avoid being seen, for 1 hour."
+  text: |
+    When you drink this potion, your skin camouflages to match the color and texture of your surroundings, granting you advantage on Dexterity (Stealth) checks you make to avoid being seen for 1 hour. This liquid's hue rapidly shifts to match whatever material it is nearest to.
+
+- name: Cure-All
+  tier: 1
+  price: 4
+  type: Potion
+  book: VSS
+  summary: "1d4 + 1 doses; each cures disease, ends poisoning and gives immunity to being poisoned for 1 hour."
+  text: |
+    The cure all contains 1d4 + 1 doses of potent medicine. A creature can drink a dose as an action, curing it of any disease, ending its poisoning, and causing it to be immune to being poisoned for 1 hour. A complex swirl of red liquid in the potion's center resembles a snake on a pole. Shaking the bottle fails to mix the colors.
+
+- name: Necromantic Draught
+  tier: 1
+  price: 8
+  type: Potion
+  book: VSS
+  srd: The zombie stat block is
+  summary: "Poured on a Medium or Small humanoid corpse, it raises a zombie you command for 24 hours, as animate dead."
+  text: |
+    Pouring this potion on a Medium or Small humanoid corpse causes the effect of the *animate dead* spell for 24 hours. You command undead animated in this way. This brightly glowing neon-yellow goo is repelled away from living things which touch its container.
+  extra: |
+    <div class="ab-note ab-note--box ab-spell-brief">
+    <p class="ab-note__title">Animate dead in brief</p>
+    <p>The corpse rises as a <a href="#zombie">zombie</a> under your control.</p>
+    <p>On each of your turns, if it's within 60 feet of you, you can use a bonus action to command it mentally: you choose what it does and where it moves on its next turn, or you give it a general order, such as guarding a room, which it follows until the task is done. Without orders, it only defends itself against hostile creatures.</p>
+    <p>After 24 hours it stops obeying you, whatever order you gave it.</p>
+    </div>
+
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name" id="zombie">Zombie</p>
+
+    <p class="ab-statblock__type">Medium undead, neutral evil</p>
+
+    ---
+
+    **Armor Class** 8
+
+    **Hit Points** 22 (3d8 + 9)
+
+    **Speed** 20 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 13 (+1) | 6 (−2) | 16 (+3) | 3 (−4) | 6 (−2) | 5 (−3) |
+
+    ---
+
+    **Saving Throws** Wis +0
+
+    **Damage Immunities** poison
+
+    **Condition Immunities** poisoned
+
+    **Senses** darkvision 60 ft., passive Perception 8
+
+    **Languages** understands the languages it knew in life but can't speak
+
+    **Challenge** 1/4 (50 XP)
+
+    ---
+
+    ***Undead Fortitude.*** If damage reduces the zombie to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the zombie drops to 1 hit point instead.
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Slam.*** *Melee Weapon Attack:* +3 to hit, reach 5 ft., one target. *Hit:* 4 (1d6 + 1) bludgeoning damage.
+
+    </div>
+
+- name: Ooze Bottle
+  tier: 1
+  price: 8
+  type: Potion
+  book: VSS
+  srd: The gray ooze stat block is
+  summary: "Thrown up to 20 feet, it releases a gray ooze that fights for you for 1 hour."
+  text: |
+    As an action, you can throw this vial up to 20 feet, shattering it on impact and releasing a [gray ooze](#gray-ooze). This ooze is friendly to you and your allies and will otherwise attack the nearest creature it can detect. If there is no creature to attack, the ooze will follow you. However, the biochemistry of this ooze is unstable, and the ooze dissolves into a lifeless sludge after one hour. The charcoal-colored liquid inside this bottle seems to lunge about with unnatural momentum.
+  extra: |
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name" id="gray-ooze">Gray Ooze</p>
+
+    <p class="ab-statblock__type">Medium ooze, unaligned</p>
+
+    ---
+
+    **Armor Class** 8
+
+    **Hit Points** 22 (3d8 + 9)
+
+    **Speed** 10 ft., climb 10 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 12 (+1) | 6 (−2) | 16 (+3) | 1 (−5) | 6 (−2) | 2 (−4) |
+
+    ---
+
+    **Skills** Stealth +2
+
+    **Damage Resistances** acid, cold, fire
+
+    **Condition Immunities** blinded, charmed, deafened, exhaustion, frightened, prone
+
+    **Senses** blindsight 60 ft. (blind beyond this radius), passive Perception 8
+
+    **Languages** —
+
+    **Challenge** 1/2 (100 XP)
+
+    ---
+
+    ***Amorphous.*** The ooze can move through a space as narrow as 1 inch wide without squeezing.
+
+    ***Corrode Metal.*** Any nonmagical weapon made of metal that hits the ooze corrodes. After dealing damage, the weapon takes a permanent and cumulative −1 penalty to damage rolls. If its penalty drops to −5, the weapon is destroyed. Nonmagical ammunition made of metal that hits the ooze is destroyed after dealing damage.
+
+    The ooze can eat through 2-inch-thick, nonmagical metal in 1 round.
+
+    ***False Appearance.*** While the ooze remains motionless, it is indistinguishable from an oily pool or wet rock.
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Pseudopod.*** *Melee Weapon Attack:* +3 to hit, reach 5 ft., one target. *Hit:* 4 (1d6 + 1) bludgeoning damage plus 7 (2d6) acid damage, and if the target is wearing nonmagical metal armor, its armor is partly corroded and takes a permanent and cumulative −1 penalty to the AC it offers. The armor is destroyed if the penalty reduces its AC to 10.
+
+    </div>
