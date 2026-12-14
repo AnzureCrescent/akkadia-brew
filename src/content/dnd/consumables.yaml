@@ -6,10 +6,13 @@
 #   tier:     0 to 4 (sets its loadout slots: Tier 0 takes none)
 #   price:    in PdA (Soul Stones); price_note adds to it, like "for 20 arrows"
 #   type:     the item's type line, without rarity: "Wondrous item", "Potion", "Ammunition (arrows)".
-#             It also sets the finder's Type chips: a type starting with Potion is a potion, one with
-#             Poison a poison, one with Drug a drug, one with Resin a resin (an oil you coat weapons
-#             with), one with Ammunition (or "Weapon (arrow)", "Weapon (any ammunition)", bolt, bullet or
-#             needle) ammunition, and anything else Other
+#             It also sets the finder's Type chips. Alchemy's kinds go by how the item is used, not by
+#             its name or the book's type line (What Alchemy Makes on the Alchemy page): Potion (you
+#             drink it), Resin (you coat a weapon or ammunition with it), Concoction (you throw, pour or
+#             open it, and it works where it lands without exploding), Explosive, Dust (you throw or
+#             sprinkle it). Poison and Drug come from poison making. A type starting with Ammunition (or
+#             "Weapon (arrow)", "Weapon (any ammunition)", bolt, bullet or needle) is ammunition, and
+#             anything else is Other
 #   tags:     optional, as on Magic Item Rules' Tags: Reusable for a consumable you keep after using it
 #   attunement: optional, as the book words it after "requires attunement": true, or "by a spellcaster"
 #   book:     where it comes from: HB for the server's own, or a book from BOOKS in src/lib/dnd/magic-items.ts
@@ -20,8 +23,8 @@
 # An item sold in several versions with their own Tier and price (like the spell scroll's levels) uses
 # variants instead of tier and price: see the header of scrolls.yaml.
 #
-# Potions are the same list for buying and brewing: when the server's potion list comes, its potions go
-# here (with their catalysts) and Crafting's Potions page reads them from here.
+# The magic brews here are the same list for buying and brewing: when their recipes come, the catalysts
+# go here too, and Alchemy's Recipes page reads them from here.
 
 - name: Soul Coin
   tier: 0
@@ -95,7 +98,7 @@
 - name: Dust of Disappearance
   tier: 1
   price: 4
-  type: Wondrous item
+  type: Dust
   book: DMG
   srd: true
   summary: "Thrown as an action, it turns you and everything within 10 feet invisible for 2d4 minutes."
@@ -105,7 +108,7 @@
 - name: Dust of Dryness
   tier: 1
   price: 2
-  type: Wondrous item
+  type: Dust
   book: DMG
   srd: true
   summary: "1d6 + 4 pinches, each turning a 15-foot cube of water into a pellet, or dealing 10d6 necrotic damage to a water elemental."
@@ -119,7 +122,7 @@
 - name: Dust of Sneezing and Choking
   tier: 1
   price: 2
-  type: Wondrous item
+  type: Dust
   book: DMG
   srd: true
   summary: "Thrown as an action: everyone within 30 feet who breathes, you included, makes a DC 15 Constitution save or is incapacitated and suffocating."
@@ -153,7 +156,7 @@
 - name: Oil of Slipperiness
   tier: 1
   price: 4
-  type: Potion
+  type: Concoction
   book: DMG
   srd: true
   summary: "Rubbed on, freedom of movement for 8 hours; poured out, a 10-foot square of grease for 8 hours."
@@ -343,7 +346,7 @@
 - name: Necromantic Draught
   tier: 1
   price: 8
-  type: Potion
+  type: Concoction
   book: VSS
   srd: The zombie stat block is
   summary: "Poured on a Medium or Small humanoid corpse, it raises a zombie you command for 24 hours, as animate dead."
@@ -404,7 +407,7 @@
 - name: Ooze Bottle
   tier: 1
   price: 8
-  type: Potion
+  type: Concoction
   book: VSS
   srd: The gray ooze stat block is
   summary: "Thrown up to 20 feet, it releases a gray ooze that fights for you for 1 hour."
@@ -628,7 +631,7 @@
 - name: Potion of Longevity
   tier: 0
   price: 12
-  type: Potion
+  type: Drug
   book: DMG
   summary: "Your physical age drops by 1d6 + 6 years; each later one has a growing chance of aging you instead."
   text: |

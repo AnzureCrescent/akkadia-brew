@@ -58,22 +58,21 @@ export const KINDS = [
 ] as const;
 export type KindKey = (typeof KINDS)[number]['key'];
 
-/** The finder's Type chips for consumables, read from the item's type line. */
-export const CATEGORIES = ['Potion', 'Poison', 'Drug', 'Resin', 'Ammunition', 'Other'] as const;
+/**
+ * The finder's Type chips for consumables, read from the item's type line. The first five are the
+ * kinds of alchemy (What Alchemy Makes on the Alchemy page), sorted by how an item is used, not by its
+ * name; poisons and drugs come from poison making. A chip shows only when an item has that type.
+ * ?type=potion (the category in lower case) in the address picks a chip.
+ */
+export const CATEGORIES = ['Potion', 'Resin', 'Concoction', 'Explosive', 'Dust', 'Poison', 'Drug', 'Ammunition', 'Other'] as const;
 export type Category = (typeof CATEGORIES)[number];
-/** From the type line: "Potion", "Poison", "Drug", "Resin", "Ammunition (arrows)", "Weapon (arrow)" or "Weapon (any ammunition)". */
-const categoryOf = (type: string): Category =>
-	/^potion/i.test(type)
-		? 'Potion'
-		: /^poison/i.test(type)
-			? 'Poison'
-			: /^drug/i.test(type)
-				? 'Drug'
-				: /^resin/i.test(type)
-					? 'Resin'
-					: /^ammunition|^weapon \((any ammunition|arrows?|bolts?|bullets?|needles?)\)/i.test(type)
-						? 'Ammunition'
-						: 'Other';
+/** From the type line: "Potion", "Resin", "Concoction", "Explosive", "Dust", "Poison", "Drug", "Ammunition (arrows)", "Weapon (arrow)" or "Weapon (any ammunition)". */
+const categoryOf = (type: string): Category => {
+	for (const c of ['Potion', 'Resin', 'Concoction', 'Explosive', 'Dust', 'Poison', 'Drug'] as const) {
+		if (new RegExp(`^${c}`, 'i').test(type)) return c;
+	}
+	return /^ammunition|^weapon \((any ammunition|arrows?|bolts?|bullets?|needles?)\)/i.test(type) ? 'Ammunition' : 'Other';
+};
 
 /**
  * A row in the lists, the Magic Shop and the Loadout Planner: an item, or one variant of it (then its

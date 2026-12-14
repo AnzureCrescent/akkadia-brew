@@ -5131,6 +5131,65 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	line-height: 1;
 }
 
+/* Alchemy Recipes (AlchemyRecipes.astro): the cooking Recipes' table with plain rows, since each brew
+   has its own page, and a header row per kind of brew. A dash is a recipe not written yet. */
+.sl-markdown-content .ab-inv-table--brews .ab-inv-row {
+	grid-template-columns: minmax(10rem, 1fr) minmax(9rem, 1fr) minmax(6.5rem, 0.6fr) minmax(0, 1.9fr);
+}
+.sl-markdown-content .ab-inv-table--brews [hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-arecs__group {
+	padding: 0.5rem 0.75rem 0.4rem;
+	background: var(--ab-panel);
+	border-top: 1px solid var(--ab-line);
+	color: var(--ab-acc);
+	font-family: var(--ab-display);
+	font-size: 0.8125rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.sl-markdown-content .ab-arec {
+	border-top: 1px solid var(--ab-line);
+}
+.sl-markdown-content .ab-arec:target {
+	background: color-mix(in srgb, var(--ab-gold) 16%, transparent);
+}
+.sl-markdown-content .ab-arec__name {
+	font-weight: 600;
+}
+.sl-markdown-content .ab-arec__name > a {
+	color: var(--ab-link);
+}
+.sl-markdown-content .ab-arec__cats {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	/* Top of the row like the other cells, not centered in it. */
+	align-self: start;
+	gap: 0.2rem 0.65rem;
+	font-size: 0.875rem;
+}
+.sl-markdown-content .ab-arec__cat {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+}
+.sl-markdown-content :is(.ab-arec__free, .ab-arec__none) {
+	color: var(--ab-muted);
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-inv-table--brews .ab-arec__none {
+		display: none;
+	}
+	.sl-markdown-content .ab-inv-table--brews :is(.ab-arec__cats, .ab-mod__cost) {
+		margin-top: 0.2rem;
+	}
+	.sl-markdown-content .ab-inv-table--brews .ab-inv__sum {
+		padding-inline-start: 0;
+	}
+}
+
 /* 17. Awakenings -------------------------------------------------------------- */
 
 /* "Your race" (AwakeningFinder.astro): a search box listing every race with its groups, and the

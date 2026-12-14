@@ -245,6 +245,12 @@ const searchText = (i: (typeof items)[number]) =>
 				});
 			}
 		}
+		// ?type=potion (a Type chip's category in lower case) picks that chip, as the Alchemy page links do.
+		const wanted = new URLSearchParams(location.search).get('type')?.toLowerCase();
+		const chip = [...root.querySelectorAll<HTMLButtonElement>('button[data-cat]')].find(
+			(b) => wanted && b.dataset.cat?.toLowerCase() === wanted,
+		);
+		chip?.click();
 		for (const el of [q, max]) el.addEventListener('input', draw);
 		book?.addEventListener('change', draw);
 		sort.addEventListener('change', () => {

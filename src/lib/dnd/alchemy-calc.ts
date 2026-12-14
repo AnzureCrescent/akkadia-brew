@@ -9,13 +9,13 @@ export interface AlchemyTier {
 	/** Time to make it, in hours. */
 	hours: number;
 	dc: number;
-	/** How many catalysts a potion, elixir or oil of this Tier takes. */
+	/** How many catalysts a potion or other brew of this Tier takes. */
 	potion: number;
 	/** How many a magic ink takes; null when there are no inks of this Tier. */
 	ink: number | null;
 }
 
-/** The Potions, Elixirs, and Oils table and the Magic Inks table, which share their times and DCs. */
+/** Potions and Inks by Tier: brews (potions, resins, concoctions, explosives, dusts) and magic inks share their times and DCs. */
 export const ALCHEMY_TIERS: AlchemyTier[] = [
 	{ tier: 0, hours: 2, dc: 5, potion: 3, ink: null },
 	{ tier: 1, hours: 2, dc: 10, potion: 3, ink: 2 },

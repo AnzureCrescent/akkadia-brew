@@ -30,7 +30,7 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 						<th>Tier</th>
 						<th class="ab-n">Time</th>
 						<th class="ab-n">DC</th>
-						<th>Potions, elixirs, and oils</th>
+						<th>Potions and other brews</th>
 						<th>Magic inks</th>
 					</tr>
 				</thead>
@@ -44,7 +44,7 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 							<td class="ab-n" data-l="DC">
 								{t.dc}
 							</td>
-							<td data-l="Potions">
+							<td data-l="Potions and other brews">
 								{t.potion} catalysts of Tier&nbsp;{lowestMaterialTier(t.tier)} or higher
 							</td>
 							<td data-l="Inks">{t.ink ? `${t.ink} catalysts of Tier ${lowestMaterialTier(t.tier)} or higher` : '—'}</td>

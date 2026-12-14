@@ -4,6 +4,18 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-14
+  system: dnd
+  title: Alchemy Recipes
+  link: /dnd/crafting/alchemy-recipes/
+  note: "Alchemy has a Recipes page: every brew on the site in one list, from the Magic Shop's potions to the mundane concoctions and the bombs, grouped by kind, with each one's Tier, price, time and DC. Bombs have no recipe: like most crafting, they take materials worth half their price, so one catalyst of any kind, at DC 10."
+
+- date: 2026-12-13
+  system: dnd
+  title: What alchemy makes
+  link: /dnd/crafting/alchemy/#what-alchemy-makes
+  note: "Alchemy now names what it makes, sorted by how you use it: potions you drink, resins you coat weapons with, concoctions you throw or pour, explosives (the bombs) and dusts. Consumables gets Concoction and Dust types, and the potion of longevity is now a drug, like jax; drugs and poisons come from poison making. Elixirs are simply potions. A bomb you brew uses your Alchemy DC instead of DC 11."
+
 - date: 2026-12-13
   system: dnd
   title: Tier 0 materials
