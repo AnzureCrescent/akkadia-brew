@@ -5062,6 +5062,28 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-forge [data-t10] a {
 	font-weight: 600;
 }
+/* The Brew Planner's catalyst slots: a swatch once a kind is picked, and the "fits in a long rest" line under Time. */
+.sl-markdown-content .ab-brew__slot[hidden],
+.sl-markdown-content .ab-brew__slot [hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-forge__list > .ab-brew__slot,
+.sl-markdown-content .ab-brew__slot > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-brew__slot select {
+	min-height: 2.25rem;
+	padding-block: 0.3rem;
+	font-size: 0.9375rem;
+}
+.ab-stat small {
+	display: block;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.ab-stat small[hidden] {
+	display: none;
+}
 
 /* The Alchemy page's tables (AlchemyTable.astro). The Tier cells of Extra Catalysts put the DC under the dice. */
 .sl-markdown-content .ab-alch-table--cats td small {
