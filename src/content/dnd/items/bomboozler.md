@@ -4,7 +4,7 @@ section: Alchemical Devices
 kind: Alchemical device
 cost: 1,500 gp
 order: 1
-summary: Once a day, a thrown 20-foot burst of 4d6 acid with a random effect on each creature that fails; it recharges with a green catalyst, and an upgrade lets you plant it as a trap.
+summary: Once a day, a thrown 20-foot burst of 4d6 acid with a random effect on each creature that fails; it recharges with an orange catalyst, and an upgrade lets you plant it as a trap.
 quick: [Action, 'Thrown 60 ft.', '20-ft. radius', '4d6 acid, DC 15 Dex', 'Recharge: dawn + Tier 2 catalyst', 'Upgrade: 1,000 gp']
 ---
 
@@ -25,7 +25,7 @@ Within this sturdy, corrosion-resistant polyhedron is a phial of polyhedrooze oo
 | 9 | The acid fuses mouths shut. The creature is under the effect of the *zippit!* spell for 1 minute. |
 | 10 | Roll twice on the table, rerolling any further 10s and duplicate results. |
 
-Once this property of the item has been used, it can't be used again until the next dawn and a [green catalyst](/dnd/crafting/materials/catalysts/#avidity) (tier 2) has been installed in the device.
+Once this property of the item has been used, it can't be used again until the next dawn and an [orange catalyst](/dnd/crafting/materials/catalysts/#ardor) (tier 2) has been installed in the device.
 
 ***Upgrade.*** A bomboozler can be upgraded for 1,000 gp, or bought already upgraded for 2,500 gp. An upgraded bomboozler's saving throws are DC 16 instead of DC 15, and a creature that fails the Dexterity saving throw rolls two d10 on the table instead of one, ignoring any duplicate result. It also has the following property.
 

@@ -6,9 +6,15 @@
 
 - date: 2026-12-13
   system: dnd
+  title: Tier 0 materials
+  link: /dnd/crafting/#tier-0-materials
+  note: "Materials now have a Tier 0: ordinary supplies with nothing supernatural in them, such as salt, spices, flour, scrap metal or thread, worth 5 gp each. You buy them or find them in a session instead of gathering them. They pay costs in gold and the recipe lines that ask for them, and never count as Tier 1 materials. Catalysts and essences still start at Tier 1, so a Tier 0 potion takes Tier 1 catalysts. In Cooking, staples are Tier 0."
+
+- date: 2026-12-13
+  system: dnd
   title: Alchemical devices on Mundane Items
   link: /dnd/mundane-items/#alchemical-devices
-  note: "The bomboozler and the caltroozes left the Magic Shop: they're alchemy, not magic, so they're now gear in the new Alchemical Devices section of Mundane Items. The bomboozler costs 1,500 gp, and a 1,000 gp upgrade raises its DCs to 16, rolls two effects and lets you plant it as a trap. The caltroozes cost 1,250 gp, and their spent caltrops deal plain piercing damage."
+  note: "The bomboozler and the caltroozes left the Magic Shop: they're alchemy, not magic, so they're now gear in the new Alchemical Devices section of Mundane Items. The bomboozler costs 1,500 gp and now recharges with an orange catalyst, and a 1,000 gp upgrade raises its DCs to 16, rolls two effects and lets you plant it as a trap. The caltroozes cost 1,250 gp, and their spent caltrops deal plain piercing damage."
 
 - date: 2026-12-13
   system: dnd

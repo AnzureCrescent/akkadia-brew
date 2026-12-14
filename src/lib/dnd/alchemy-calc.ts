@@ -30,7 +30,7 @@ export const BASIC_DC = 8;
 /** A basic potion is made from this many different catalysts. */
 export const BASIC_CATALYSTS = 3;
 
-/** Materials start at Tier 1, so a Tier 0 potion's catalysts are Tier 1 or higher. */
+/** Catalysts start at Tier 1 (Tier 0 materials are never catalysts), so a Tier 0 potion's catalysts are Tier 1 or higher. */
 export const lowestMaterialTier = (tier: number) => Math.max(1, tier);
 
 /** A camp crafting action during a long rest covers this many hours at most. */
