@@ -8,7 +8,7 @@
 #               Choler, Ardor, Torpor, Avidity, Melancholy, Hubris, Rancor, Lunacy or Dread.
 #   tier:       the Tier it's brewed at. Only for brews with no Tier of their own (Mundane Items and bombs);
 #               a Magic Shop item is brewed at its own Tier.
-#   kind:       Potion, Resin, Concoction, Dust, Ink or Poison. Only for Mundane Items, since a Magic Shop
+#   kind:       Potion, Resin, Concoction, Dust, Ink, Poison or Drug. Only for Mundane Items, since a Magic Shop
 #               item has its type and a bomb is an Explosive.
 #   makes:      how many one brew makes, when it's more than one (bombs and inks: 5).
 #
@@ -19,10 +19,14 @@
 
 # Magic Shop
 
+- brew: Bottled Wind
+  catalysts: [Ardor, Avidity]
 - brew: Chameleon Concoction
   catalysts: [Melancholy, Rancor]
 - brew: Cure-All
   catalysts: [Torpor, Avidity, Rancor, Rancor]
+- brew: Draught of Damnation
+  catalysts: [Choler, Rancor, Rancor, Lunacy, Dread]
 - brew: Dust of Disappearance
   catalysts: [Melancholy, Dread, Dread]
 - brew: Dust of Dryness
@@ -31,6 +35,10 @@
   catalysts: [Choler, Ardor, Ardor]
 - brew: Elixir of Health
   catalysts: [Torpor, Avidity, Avidity, Lunacy]
+- brew: Jax
+  catalysts: [Choler, Avidity, Avidity, Hubris]
+- brew: Liquid Lightning
+  catalysts: [Choler, Ardor, Ardor, Hubris]
 - brew: Necromantic Draught
   catalysts: [Ardor, Torpor, Torpor, Dread, Dread]
 - brew: Oil of Sharpness
@@ -39,6 +47,8 @@
   catalysts: [Torpor, Melancholy, Melancholy]
 - brew: Ooze Bottle
   catalysts: [Ardor, Torpor, Avidity, Avidity]
+- brew: Panacea
+  catalysts: [Choler, Ardor, Torpor, Avidity, Melancholy, Hubris, Rancor, Lunacy, Dread]
 - brew: Philter of Love
   catalysts: [Ardor, Lunacy]
 - brew: Polymorph Potion
@@ -47,16 +57,24 @@
   catalysts: [Ardor, Ardor, Torpor]
 - brew: Potion of Climbing
   catalysts: [Avidity, Hubris]
+- brew: Potion of Clairvoyance
+  catalysts: [Ardor, Dread]
+- brew: Potion of Diminution
+  catalysts: [Melancholy, Melancholy, Dread]
 - brew: Potion of Fire Breath
   catalysts: [Choler, Choler, Choler, Ardor]
 - brew: Potion of Flying
   catalysts: [Hubris, Hubris, Hubris, Lunacy, Lunacy]
+- brew: Potion of Gaseous Form
+  catalysts: [Ardor, Melancholy, Melancholy]
 - brew: Potion of Greater Healing
   catalysts: [Avidity, Avidity, Avidity]
 - brew: Potion of Growth
   catalysts: [Avidity, Avidity, Avidity, Hubris, Hubris]
 - brew: Potion of Healing
   catalysts: [Avidity, Avidity, Avidity]
+- brew: Potion of Longevity
+  catalysts: [Torpor, Avidity, Lunacy]
 - brew: Potion of Heroism
   catalysts: [Torpor, Hubris, Hubris, Lunacy]
 - brew: Potion of Invisibility
@@ -73,9 +91,67 @@
   catalysts: [Torpor, Avidity, Avidity, Dread]
 - brew: Potion of Water Breathing
   catalysts: [Avidity, Melancholy]
+- brew: Restorative Ointment
+  catalysts: [Torpor, Avidity, Avidity, Avidity, Rancor]
 
 # Mundane Items
 
+- brew: Alchemical Acid
+  catalysts: [Avidity, Avidity]
+  tier: 1
+  kind: Concoction
+  makes: 5
+- brew: Greater Alchemical Acid
+  catalysts: [Avidity, Avidity]
+  tier: 2
+  kind: Concoction
+  makes: 5
+- brew: Superior Alchemical Acid
+  catalysts: [Avidity, Avidity]
+  tier: 3
+  kind: Concoction
+  makes: 5
+- brew: Supreme Alchemical Acid
+  catalysts: [Avidity, Avidity]
+  tier: 4
+  kind: Concoction
+  makes: 5
+- brew: Alchemical Fire
+  catalysts: [Choler, Choler]
+  tier: 1
+  kind: Concoction
+  makes: 5
+- brew: Greater Alchemical Fire
+  catalysts: [Choler, Choler]
+  tier: 2
+  kind: Concoction
+  makes: 5
+- brew: Superior Alchemical Fire
+  catalysts: [Choler, Choler]
+  tier: 3
+  kind: Concoction
+  makes: 5
+- brew: Supreme Alchemical Fire
+  catalysts: [Choler, Choler]
+  tier: 4
+  kind: Concoction
+  makes: 5
+- brew: Burning Oil
+  catalysts: [Choler, Choler]
+  tier: 1
+  kind: Resin
+- brew: Flametongue Oil
+  catalysts: [Choler, Choler]
+  tier: 2
+  kind: Resin
+- brew: Frost Oil
+  catalysts: [Torpor, Melancholy]
+  tier: 1
+  kind: Resin
+- brew: Silver Oil
+  catalysts: [Hubris, Lunacy]
+  tier: 1
+  kind: Resin
 - brew: Antitoxin
   catalysts: [Torpor, Rancor]
   tier: 1
@@ -198,6 +274,10 @@
   makes: 5
 - brew: Sonic Bomb
   catalysts: [Choler, Torpor]
+  tier: 1
+  makes: 5
+- brew: Sticky Bomb
+  catalysts: [Ardor, Torpor, Torpor]
   tier: 1
   makes: 5
 - brew: Stink Bomb

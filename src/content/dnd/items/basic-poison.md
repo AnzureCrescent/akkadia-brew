@@ -2,7 +2,7 @@
 name: Basic Poison
 section: Adventuring Gear
 kind: Adventuring gear
-cost: 100 gp
+cost: 50 gp
 order: 1
 summary: A vial that coats a slashing or piercing weapon or 3 pieces of ammunition for 1 minute; 1d4 poison on a failed save.
 quick: [Vial, 'Coat: action', Lasts 1 minute, 'DC 10 Con', 1d4 poison]

@@ -3,7 +3,7 @@ name: Dragon's Dab
 section: Alchemical Concoctions
 kind: Alchemical concoction
 cost: 400 gp
-order: 2
+order: 11
 summary: Five squirts of enchanted hot sauce. Spike someone's food for +2 on Persuasion, or blind an attacker as a reaction.
 quick: [5 uses, Refill 150 gp, 'Spice It Up: action', 'Pepper Spray: reaction']
 ---

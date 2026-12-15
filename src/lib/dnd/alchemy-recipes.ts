@@ -20,12 +20,12 @@ import { getMaterials, materialHref } from './materials';
 export const ALCHEMY_RECIPES_PAGE = 'dnd/crafting/alchemy-recipes/';
 
 /** The kinds of brew, in the order of What Alchemy Makes on the Alchemy page. */
-export const BREW_KINDS = ['Potion', 'Resin', 'Concoction', 'Dust', 'Ink', 'Poison', 'Explosive'] as const;
+export const BREW_KINDS = ['Potion', 'Resin', 'Concoction', 'Dust', 'Ink', 'Poison', 'Drug', 'Explosive'] as const;
 export type BrewKind = (typeof BREW_KINDS)[number];
-/** The Magic Shop types alchemy brews; the shop's other consumables (poisons, drugs, ammunition…) have no formula yet. */
-const MAGIC_KINDS: readonly string[] = ['Potion', 'Resin', 'Concoction', 'Dust'];
+/** The Magic Shop types that are brewed (poisons and drugs with a poisoner's kit); its other consumables (ammunition…) aren't. */
+const MAGIC_KINDS: readonly string[] = ['Potion', 'Resin', 'Concoction', 'Dust', 'Poison', 'Drug'];
 /** Mundane Items sections whose every item is a brew and needs a formula. */
-const BREW_SECTIONS: readonly string[] = ['Alchemical Concoctions', 'Inks'];
+const BREW_SECTIONS: readonly string[] = ['Alchemical Concoctions', 'Resins', 'Inks'];
 
 export interface FormulaCatalyst {
 	name: string;
@@ -222,7 +222,8 @@ async function load(): Promise<Brew[]> {
 			if (e.tier !== undefined) problems.push(`${at}: ${c.name} is a Tier ${c.shop.tier} Magic Shop item, so it's brewed at that Tier. Leave tier out.`);
 			if (e.kind !== undefined) problems.push(`${at}: ${c.name} is a ${c.shop.kind} in the Magic Shop. Leave kind out.`);
 			kind = c.shop.kind;
-			tier = c.shop.tier;
+			// A Tier 0 item is brewed at Tier 1: catalysts start at Tier 1 (Tier 0 Materials on the Crafting overview).
+			tier = Math.max(1, c.shop.tier);
 		} else {
 			if (e.tier === undefined) {
 				problems.push(`${at}: ${c.name} has no Tier of its own, so its formula needs tier: the Tier it's brewed at.`);

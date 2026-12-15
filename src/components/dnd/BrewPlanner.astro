@@ -203,7 +203,7 @@ const data = {
 		const modLabels = [...box.querySelectorAll<HTMLLabelElement>('[data-mod]')];
 		const xRows = [...box.querySelectorAll<HTMLElement>('[data-x]')];
 		const planBox = $<HTMLElement>('[data-plan-box]');
-		const kindOrder = ['Potion', 'Resin', 'Concoction', 'Dust', 'Ink', 'Poison', 'Explosive'];
+		const kindOrder = ['Potion', 'Resin', 'Concoction', 'Dust', 'Ink', 'Poison', 'Drug', 'Explosive'];
 		/** The brew being planned: an index into data.brews, 'basic' for a basic potion, or null. */
 		let picked: number | 'basic' | null = null;
 

@@ -4,6 +4,24 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-15
+  system: dnd
+  title: Resins
+  link: /dnd/mundane-items/#resins
+  note: "Mundane Items gets a Resins section: burning, flametongue and frost oils that add fire or cold to a weapon's hits for a minute, and silver oil, which makes a weapon or five pieces of ammunition count as silvered for an hour. All have formulas on Recipes. Basic poison now costs 50 gp, and the Magic Shop adds the restorative ointment, a jar of healing doses."
+
+- date: 2026-12-14
+  system: dnd
+  title: Alchemical concoctions
+  link: /dnd/mundane-items/#alchemical-concoctions
+  note: "Mundane Items gets alchemical acid and fire to throw, each in four strengths from Tier 1 to supreme; the fire keeps burning until someone puts it out. Bombs gets the sticky bomb, a burst of web. The Magic Shop adds bottled wind, ten minutes of air in a bottle, and liquid lightning, a potion that makes you a bolt of lightning for a minute. All have formulas on Recipes."
+
+- date: 2026-12-14
+  system: dnd
+  title: New potions and two drugs
+  link: /dnd/magic-items/consumables/
+  note: "Consumables gets the potions of diminution, clairvoyance and gaseous form, and two drugs from Kibbles' crafting book: the panacea, which restores everything but can kill whoever drinks a second, and the draught of damnation, an hour as a fiend of the CR you choose that costs that much Stress. Drugs now have formulas on Recipes, made with a poisoner's kit like poisons."
+
 - date: 2026-12-14
   system: dnd
   title: Alchemy formulas

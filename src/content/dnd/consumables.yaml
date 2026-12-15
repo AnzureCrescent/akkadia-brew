@@ -95,6 +95,27 @@
   server: |
     The Magic Shop sells these arrows five at a time, and the five count as a single item in your [loadout](/dnd/magic-items/rules/#your-loadout).
 
+- name: Draught of Damnation
+  tier: 1
+  price: 6
+  type: Drug
+  book: KCCC
+  summary: "An hour as a random fiend of a CR you choose, up to your level (10 at most); when it ends, you gain that much Stress."
+  text: |
+    This sticky red liquid has a living viscosity to it, churning slowly within the flask. When you drink this potion, you become a fiend, as if by the spell *shapechange*, for 1 hour (no concentration required). You choose a Challenge Rating equal to your level or lower, up to a maximum of 10, and the new form is a random fiend with that Challenge Rating. If there are multiple options at that Challenge Rating, roll to determine which option is selected. You keep that form for the hour: you can't use your action to assume a different one.
+
+    When the effect ends and you revert to your normal form, you gain [Stress](/dnd/exhaust-and-stress/#stress) equal to the Challenge Rating of the fiend whose form you assumed (minimum 1), as the toxins of pure evil attempt to break your mind before relinquishing control of your body.
+  server: |
+    In the book, the draught makes you a fiend with a Challenge Rating equal to your level, and when it ends you take 1d6 necrotic damage for each point of that Challenge Rating; if that damage kills you, your soul is dragged to the realm of the fiends. On the server you choose the Challenge Rating, the draught needs no concentration and keeps you in the one form, and it costs Stress instead of hit points.
+  extra: |
+    <div class="ab-note ab-note--box ab-spell-brief">
+    <p class="ab-note__title">Shapechange in brief</p>
+    <p>The fiend is an average one of its kind, with no class levels and no Spellcasting trait. Its statistics replace yours, but you keep your alignment and your Intelligence, Wisdom and Charisma scores. You also keep your skill and saving throw proficiencies and gain the fiend’s; where you both have the same one, use the higher bonus. You can’t use the fiend’s legendary actions or lair actions.</p>
+    <p>You use the fiend’s hit points and Hit Dice. When you change back, you have the hit points you had before; if you change back because the fiend dropped to 0 hit points, any damage left over carries to your normal form, and unless it drops you to 0 too, you aren’t knocked unconscious.</p>
+    <p>You keep the features from your class, race and anything else, and can use them if the fiend’s body is able to. You can’t use special senses such as darkvision unless the fiend has them too, and you can speak only if the fiend can.</p>
+    <p>When you change, you choose whether your equipment falls to the ground, merges into the fiend or is worn by it. Worn equipment works as normal if the fiend can wear it, which the DM decides from its shape and size; equipment doesn’t change size, and merged equipment has no effect.</p>
+    </div>
+
 - name: Dust of Disappearance
   tier: 1
   price: 4
@@ -194,6 +215,16 @@
   summary: "A climbing speed equal to your walking speed for 1 hour, and advantage on Athletics checks to climb."
   text: |
     When you drink this potion, you gain a climbing speed equal to your walking speed for 1 hour. During this time, you have advantage on Strength (Athletics) checks you make to climb. The potion is separated into brown, silver, and gray layers resembling bands of stone. Shaking the bottle fails to mix the colors.
+
+- name: Potion of Diminution
+  tier: 1
+  price: 4
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "The reduce effect of enlarge/reduce for 1d4 hours, with no concentration."
+  text: |
+    When you drink this potion, you gain the "reduce" effect of the *enlarge/reduce* spell for 1d4 hours (no concentration required). The red in the potion's liquid continuously contracts to a tiny bead and then expands to color the clear liquid around it. Shaking the bottle fails to interrupt this process.
 
 - name: Potion of Fire Breath
   tier: 1
@@ -324,6 +355,22 @@
   summary: "The attack becomes a 5-foot-wide line out to the weapon's normal range: its damage to each creature, DC 15 Dexterity for half."
   text: |
     An arrow of piercing is one of a few arrows known as trick arrows. When you make an attack with this arrow, it becomes a 5-foot-wide line of magical energy that extends out from you to the weapon's normal range. Each creature in that line must make a DC 15 Dexterity saving throw. A creature takes the weapon's normal damage on a failed save, or half as much damage on a successful one. The arrow is then destroyed.
+
+- name: Bottled Wind
+  tier: 0
+  price: 3
+  type: Concoction
+  book: KCCC
+  summary: "Open it to cast gust, or breathe from it for up to 10 minutes of air, with a DC 5 Athletics check each time."
+  text: |
+    As an action, you can open this bottle to cast *gust* without verbal or somatic components. Alternatively, you can breathe from it, letting out only a little bit at a time, breathing directly from the bottle, but each time you must make a DC 5 Strength (Athletics) check. On failure, you cast *gust* as above and all the air is lost. You can get 10 minutes of breathable air from one bottle.
+  server: |
+    The *gust* has a DC 13 saving throw, the same as a cantrip's [spell scroll](/dnd/magic-items/spell-scroll/). A bottle brewed with alchemy uses its maker's [Alchemy DC](/dnd/crafting/alchemy/#alchemy-saving-throws) instead, if that's higher.
+  extra: |
+    <div class="ab-note ab-note--box ab-spell-brief">
+    <p class="ab-note__title">Gust in brief</p>
+    <p>The air at a point you can see within 30 feet does one of the following, your choice. It pushes one Medium or smaller creature you choose up to 5 feet away from you, unless the creature succeeds on a Strength saving throw. Or it moves one object weighing no more than 5 pounds that nobody is holding or carrying up to 10 feet away from you, without enough force to cause damage. Or it makes a harmless effect, such as leaves rustling, shutters slamming shut or your clothing rippling in a breeze.</p>
+    </div>
 
 - name: Chameleon Concoction
   tier: 1
@@ -557,6 +604,29 @@
 
     </div>
 
+- name: Liquid Lightning
+  tier: 2
+  price: 10
+  type: Potion
+  book: DS
+  summary: "For 1 minute, a bonus action each turn makes you a bolt of lightning: a 30-foot dash that deals 3d6 lightning (DC 15 Dexterity) to each creature in the line."
+  text: |
+    Drinking this potion allows you to zip around for 1 minute as pure electricity. As a bonus action on each of your turns before the effect ends, you can transform into a bolt of lightning and instantly travel in a straight line to an unoccupied space you can see within 30 feet. This movement doesn't provoke opportunity attacks and you are immune to lightning damage while in this form.
+
+    You can pass through small holes, narrow openings, and even mere cracks, as well as through conductive materials such as metal. Each creature in your travel path must succeed on a DC 15 Dexterity saving throw, or take 3d6 lightning damage. You immediately revert to your normal form upon reaching the destination. This potion's stormy liquid arcs with tiny bolts of lightning and it numbs the tongue when sipped.
+
+- name: Restorative Ointment
+  tier: 2
+  price: 12
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "1d4 + 1 doses, swallowed or rubbed on; each restores 2d8 + 2 hit points, ends poisoning and cures disease."
+  text: |
+    This glass jar, 3 inches in diameter, contains 1d4 + 1 doses of a thick mixture that smells faintly of aloe. The jar and its contents weigh 1/2 pound.
+
+    As an action, one dose of the ointment can be swallowed or applied to the skin. The creature that receives it regains 2d8 + 2 hit points, ceases to be poisoned, and is cured of any disease.
+
 - name: Oil of Sharpness
   tier: 3
   price: 24
@@ -608,6 +678,23 @@
     <p>You can do only what the new form can, and you can’t speak, cast spells or take any action that needs hands or speech. Your gear melds into the new form, and you can’t use or benefit from any of it.</p>
     </div>
 
+- name: Potion of Clairvoyance
+  tier: 2
+  price: 6
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "The clairvoyance spell: an invisible sensor you see or hear through, at a place you know within 1 mile."
+  text: |
+    When you drink this potion, you gain the effect of the *clairvoyance* spell. An eyeball bobs in this yellowish liquid but vanishes when the potion is opened.
+  extra: |
+    <div class="ab-note ab-note--box ab-spell-brief">
+    <p class="ab-note__title">Clairvoyance in brief</p>
+    <p>An invisible sensor appears within 1 mile, in a place you know (one you’ve visited or seen) or in an obvious place you don’t (behind a door, around a corner, in a grove of trees). It stays there for up to 10 minutes, as long as you keep your concentration, and it can’t be attacked or touched.</p>
+    <p>Choose seeing or hearing: you use that sense through the sensor as if you stood in its space. As an action, you can switch to the other one.</p>
+    <p>A creature that can see invisible things, such as one with <i>see invisibility</i> or truesight, sees the sensor as a glowing, intangible orb about the size of your fist.</p>
+    </div>
+
 - name: Potion of Flying
   tier: 2
   price: 12
@@ -617,6 +704,24 @@
   summary: "A flying speed equal to your walking speed for 1 hour, and you can hover."
   text: |
     When you drink this potion, you gain a flying speed equal to your walking speed for 1 hour and can hover. If you're in the air when the potion wears off, you fall unless you have some other means of staying aloft. This potion's clear liquid floats at the top of its container and has cloudy white impurities drifting in it.
+
+- name: Potion of Gaseous Form
+  tier: 2
+  price: 8
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "The gaseous form spell for 1 hour, with no concentration; you can end it as a bonus action."
+  text: |
+    When you drink this potion, you gain the effect of the *gaseous form* spell for 1 hour (no concentration required) or until you end the effect as a bonus action. This potion's container seems to hold fog that moves and pours like water.
+  extra: |
+    <div class="ab-note ab-note--box ab-spell-brief">
+    <p class="ab-note__title">Gaseous form in brief</p>
+    <p>You become a misty cloud, along with everything you wear and carry. The effect ends early if you drop to 0 hit points.</p>
+    <p>Your only way to move is a flying speed of 10 feet. You can enter and stay in another creature’s space, and pass through small holes, narrow openings and even cracks, but liquids are solid surfaces to you. You can’t fall: you keep hovering even when stunned or otherwise incapacitated.</p>
+    <p>You have resistance to nonmagical damage, and advantage on Strength, Dexterity and Constitution saving throws.</p>
+    <p>You can’t talk, attack, cast spells or handle objects, and you can’t drop, use or otherwise interact with anything you were carrying or holding.</p>
+    </div>
 
 - name: Potion of Invisibility
   tier: 2
@@ -704,3 +809,16 @@
     This pipe has 2 charges and regains 1 expended charge daily at dawn. If the pipe is full of one ounce of smoking herb, you can use an action and expend 1 charge to inhale deeply from it and exhale dragon's flame. Each creature in a 30-foot cone must make a DC 15 Dexterity saving throw or take 8d6 fire damage, or half as much on a successful one.
   server: |
     The flame it exhales is a [breath weapon](/dnd/breath-weapons/), with its own row on that page.
+
+- name: Panacea
+  tier: 4
+  price: 80
+  type: Drug
+  book: KCCC
+  summary: "Restores everything: hit points, limbs and ability scores; ends conditions, diseases, curses, Exhaust and Stress, and stops your aging for a year. A second one can kill you."
+  text: |
+    When you drink this potion, you regain all lost hit points, all status effects are removed, all reductions to ability scores are removed, any missing limbs are restored, all diseases are cured, all curses are removed, and all levels of [exhaustion](/dnd/exhaust-and-stress/#exhaust) are removed, and you cease to age for 1 year. This potion can remove effects that can otherwise only be removed by *wish*.
+
+    If you ever drink a second panacea potion, make a DC 30 Constitution saving throw. On failure, you gain no benefits from it and die.
+  server: |
+    On the server, exhaustion is [Exhaust](/dnd/exhaust-and-stress/#exhaust): the panacea removes all your Exhaust, and all your [Stress](/dnd/exhaust-and-stress/#stress) too.

@@ -3,7 +3,7 @@ name: Aqua Fortis
 section: Alchemical Concoctions
 kind: Alchemical concoction
 cost: 200 gp
-order: 1
+order: 10
 summary: Thrown acid that keeps burning for two more turns and permanently eats away at armor, shields and weapons.
 quick: [Action, Thrown 20 ft., Ranged attack, 3d6 → 2d6 → 1d6 acid]
 ---

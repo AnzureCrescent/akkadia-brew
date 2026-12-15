@@ -3,7 +3,7 @@ name: Sandstone Solution
 section: Alchemical Concoctions
 kind: Alchemical concoction
 cost: 1,000 gp
-order: 3
+order: 12
 summary: Poured out, it turns stone into mud, or mud and sand into solid stone that can trap anyone inside, for 1 hour.
 quick: [Action, '10-ft. radius, 10 ft. deep', Lasts 1 hour, 'Trapped: DC 14 Dex save']
 ---

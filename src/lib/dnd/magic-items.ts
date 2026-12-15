@@ -24,6 +24,8 @@ export const BOOKS: Record<string, { name: string; short: string }> = {
 	IDRotF: { name: 'Icewind Dale: Rime of the Frostmaiden', short: 'Rime of the Frostmaiden' },
 	WDH: { name: 'Waterdeep: Dragon Heist', short: 'Dragon Heist' },
 	GGR: { name: 'Guildmasters’ Guide to Ravnica', short: 'Ravnica' },
+	DS: { name: 'Dungeon Strugglers', short: 'Dungeon Strugglers' },
+	KCCC: { name: 'Kibbles’ Compendium of Craft and Creation', short: 'Kibbles’ Craft and Creation' },
 	TEaB: { name: 'The Elements and Beyond', short: 'Elements and Beyond' },
 };
 
