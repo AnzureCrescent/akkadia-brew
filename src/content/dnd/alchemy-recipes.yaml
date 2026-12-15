@@ -328,3 +328,61 @@
   catalysts: [Dread, Dread, Dread]
   tier: 1
   makes: 5
+
+# Poisons: each type has its own catalyst next to the Rancor. Contact has Torpor (it stays put until it's
+# touched), ingested Avidity (it's taken in), inhaled Ardor (it spreads); injury has none of its own. A potent
+# poison is its basic one plus one more Rancor.
+- brew: Burning Wound
+  catalysts: [Choler, Choler, Rancor]
+- brew: Old Reliable
+  catalysts: [Torpor, Torpor, Rancor]
+- brew: Potent Injury Poison
+  catalysts: [Rancor, Rancor, Rancor]
+- brew: Withering Soul
+  catalysts: [Rancor, Dread, Dread]
+- brew: Potent Contact Poison
+  catalysts: [Torpor, Rancor, Rancor]
+- brew: Potent Ingested Poison
+  catalysts: [Avidity, Rancor, Rancor]
+- brew: Potent Inhaled Poison
+  catalysts: [Ardor, Rancor, Rancor]
+- brew: Crawler Mucus
+  catalysts: [Torpor, Torpor, Rancor, Rancor]
+- brew: Whispers of Madness
+  catalysts: [Torpor, Rancor, Lunacy, Lunacy]
+- brew: Veins of Tar
+  catalysts: [Torpor, Torpor, Avidity, Rancor]
+- brew: Essence of Ether
+  catalysts: [Ardor, Torpor, Rancor]
+- brew: Fainting Fumes
+  catalysts: [Ardor, Torpor, Torpor, Rancor]
+- brew: Malice
+  catalysts: [Ardor, Rancor, Dread]
+- brew: Grievous Injury Poison
+  catalysts: [Hubris, Rancor, Rancor, Rancor, Rancor]
+- brew: Knockout Poison
+  catalysts: [Torpor, Torpor, Rancor, Dread]
+- brew: Paralyzing Poison
+  catalysts: [Torpor, Torpor, Torpor, Rancor]
+- brew: Midnight Tears
+  catalysts: [Avidity, Melancholy, Rancor, Dread]
+- brew: Slow Death
+  catalysts: [Avidity, Melancholy, Melancholy, Melancholy, Rancor]
+- brew: Endless Dreams
+  catalysts: [Torpor, Torpor, Avidity, Rancor, Lunacy]
+- brew: Basic Contact Poison
+  catalysts: [Torpor, Rancor]
+  tier: 1
+  kind: Poison
+- brew: Basic Ingested Poison
+  catalysts: [Avidity, Rancor]
+  tier: 1
+  kind: Poison
+- brew: Basic Inhaled Poison
+  catalysts: [Ardor, Rancor]
+  tier: 1
+  kind: Poison
+- brew: Dizzying Touch
+  catalysts: [Torpor, Rancor, Lunacy]
+  tier: 1
+  kind: Poison

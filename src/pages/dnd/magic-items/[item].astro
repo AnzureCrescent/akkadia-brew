@@ -4,7 +4,7 @@
  * by src/lib/dnd/magic-items.ts. Address: /dnd/magic-items/<item>/. The sidebar marks its kind's list
  * (src/route-middleware.ts). An item with variants (the spell scroll's levels) shows their Tiers and
  * prices as ranges and gets a table of them, where its text has a {table} line or else after the text.
- * Then any extras (stat blocks, an "in brief" box), the server box and the SRD 5.1 note. Tags show as
+ * Then any extras (stat blocks, an "in brief" box), the server box. Tags show as
  * badges linking to the Tags section of Magic Item Rules.
  */
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
@@ -24,7 +24,7 @@ const tiers = rangeText(item.tiers);
 const tableId = slugify(item.name);
 ---
 
-<StarlightPage frontmatter={{ title: item.name, description: item.summary, tableOfContents: false }}>
+<StarlightPage frontmatter={{ title: item.name, description: item.summary, tableOfContents: false, srd: item.srd }}>
 	<p class="ab-eyebrow">
 		<em>Tier {tiers} {item.kindOne}</em> · <a href={kind.href}>All {kind.label.toLowerCase()}</a> ·{' '}
 		<a href={shopHref}>Magic Shop</a>
@@ -120,17 +120,6 @@ const tableId = slugify(item.name);
 					<p class="ab-note__title">On the Torre de Akkadia</p>
 					<Fragment set:html={item.serverHtml} />
 				</div>
-			)
-		}
-		{
-			item.srd && (
-				<p class="ab-srd">
-					{item.srd} material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of
-					the Coast LLC and available at{' '}
-					<a href="https://dnd.wizards.com/resources/systems-reference-document">https://dnd.wizards.com/resources/systems-reference-document</a>.
-					The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at{' '}
-					<a href="https://creativecommons.org/licenses/by/4.0/legalcode">https://creativecommons.org/licenses/by/4.0/legalcode</a>.
-				</p>
 			)
 		}
 	</div>

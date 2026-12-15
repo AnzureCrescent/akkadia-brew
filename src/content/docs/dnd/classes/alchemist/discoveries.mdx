@@ -1,6 +1,6 @@
 ---
 title: Discoveries
-description: The alchemist's 28 discoveries in one table, with filters for your alchemist level and field of study, and the concoctions, drugs, resins and dusts some of them open.
+description: The alchemist's 28 discoveries in one table, with filters for your alchemist level and field of study, and the concoctions, drugs, resins, dusts and poisons some of them open.
 tableOfContents: false
 sidebar:
   order: 2
@@ -22,6 +22,8 @@ If a discovery has prerequisites, you must meet them to learn it. You can learn 
 
 A brew sold at the Magic Shop costs 1 reagent die for every 4 PdA of its price, rounded up. A brew sold for gold costs 1 reagent die at Tier 1, 2 at Tier 2, 4 at Tier 3, and 8 at Tier 4.
 
+[Poisoner](#poisoner) and [Advanced Poisoner](#advanced-poisoner) do the same for poisons, at the same costs but at any alchemist level: Poisoner brews the ones that cost 1 or 2 reagent dice, and Advanced Poisoner the rest. The basic poisons and dizzying touch make two doses.
+
 ### Concoctions
 
 <ReagentPotions kinds={['Concoction']} label="Concoction" from={5} />
@@ -33,3 +35,7 @@ A brew sold at the Magic Shop costs 1 reagent die for every 4 PdA of its price, 
 ### Resins and Dusts
 
 <ReagentPotions kinds={['Resin', 'Dust']} label="Resin or dust" from={9} />
+
+### Poisons
+
+<ReagentPotions kinds={['Poison']} label="Poison" />

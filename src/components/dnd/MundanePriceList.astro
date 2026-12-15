@@ -24,7 +24,7 @@ const groups = GROUPS.map((g) => ({
 		...g.sections.flatMap((s) =>
 			items
 				.filter((i) => i.section === s)
-				.map((i): Row => ({ name: i.title, anchor: i.anchor, kind: i.kind, cost: i.cost ?? '—', summary: i.summary })),
+				.map((i): Row => ({ name: i.title, anchor: i.anchor, kind: i.kind, cost: i.costText ?? '—', summary: i.summary })),
 		),
 		...(g.whetblades && whetblades.length
 			? [

@@ -328,6 +328,7 @@ export default defineConfig({
 									collapsed: true,
 									items: [
 										{ label: 'Alchemy rules', slug: 'dnd/crafting/alchemy' },
+										{ label: 'Poisoncraft', slug: 'dnd/crafting/poisoncraft' },
 										{ label: 'Brew planner', slug: 'dnd/crafting/brew-planner' },
 										{ label: 'Recipes', slug: 'dnd/crafting/alchemy-recipes' },
 									],

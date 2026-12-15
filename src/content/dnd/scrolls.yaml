@@ -14,7 +14,7 @@
 #                                (quote "+5", or it reads as the number 5)
 #   variant_label: the heading of the table's first column: "Spell Level"
 #   text:          a line with only {table} on it places the table there; without one it goes after the text
-#   srd:           true when the text is adapted from the SRD 5.1, to show its attribution
+#   srd:           true when the text is adapted from the SRD 5.1: the footer shows the attribution
 
 - name: Spell Scroll
   type: Scroll

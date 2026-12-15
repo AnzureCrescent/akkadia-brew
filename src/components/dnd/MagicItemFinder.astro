@@ -3,11 +3,13 @@
  * A table of magic items, narrowed by any word, Tier, type, source and a top price.
  * - With `kind` (the Consumables page): that kind's items, a part of the table per Tier.
  * - Without it (the Magic Shop): everything the Tower sells, a part per kind.
+ * With the Poisons chip on, another row narrows them by type (contact, ingested, inhaled, injury).
  * Chips and selects only show when there's more than one thing to pick between (and the shop names
  * each item's kind in its row only once there are two kinds, for sorting by name or price). Names link to each
  * item's page (a variant's name, its row there). Data: src/content/dnd/consumables.yaml, scrolls.yaml,
  * through src/lib/dnd/magic-items.ts.
  */
+import { POISON_TYPES } from '../../lib/dnd/alchemy-recipes';
 import { BOOKS, CATEGORIES, KINDS, getMagicItems, priceText, type KindKey } from '../../lib/dnd/magic-items';
 
 interface Props {
@@ -20,6 +22,8 @@ const items = data.items.filter((i) => !kind || i.kind === kind);
 const kinds = data.kinds.filter((k) => !kind || k.key === kind);
 const tiers = [...new Set(items.map((i) => i.tier))].sort();
 const categories = CATEGORIES.filter((c) => items.some((i) => i.category === c));
+/** "injury" from "Poison (injury)". */
+const poisonOf = (type: string) => /^poison \((\w+)\)$/i.exec(type)?.[1].toLowerCase();
 const books = Object.keys(BOOKS).filter((b) => items.some((i) => i.book === b));
 const groups = shop
 	? kinds.map((k) => ({ id: k.key, label: k.label, rows: items.filter((i) => i.kind === k.key) }))
@@ -113,6 +117,20 @@ const searchText = (i: (typeof items)[number]) =>
 			</div>
 		)
 	}
+	{
+		!shop && categories.includes('Poison') && (
+			<div class="ab-chips" role="group" aria-label="Type of poison" data-poisons hidden>
+				<button type="button" class="ab-chip" data-poison="" aria-pressed="true">
+					All poisons
+				</button>
+				{POISON_TYPES.map((t) => (
+					<button type="button" class="ab-chip" data-poison={t.toLowerCase()} aria-pressed="false">
+						{t}
+					</button>
+				))}
+			</div>
+		)
+	}
 	<div class="ab-scroll">
 		<table class="ab-table ab-stack ab-mifinder__table">
 			<thead>
@@ -140,6 +158,7 @@ const searchText = (i: (typeof items)[number]) =>
 									data-kind={i.kind}
 									data-tier={i.tier}
 									data-cat={i.category}
+									data-poison={poisonOf(i.type)}
 									data-name={i.sortName}
 									data-price={i.price}
 									data-book={i.book}
@@ -194,7 +213,8 @@ const searchText = (i: (typeof items)[number]) =>
 		const sort = root.querySelector<HTMLSelectElement>('[data-sort]')!;
 		const count = root.querySelector<HTMLElement>('[data-count]')!;
 		const original = [...body.children];
-		const picked: Record<string, string> = { kind: '', tier: '', cat: '' };
+		const picked: Record<string, string> = { kind: '', tier: '', cat: '', poison: '' };
+		const poisonRow = root.querySelector<HTMLElement>('[data-poisons]');
 
 		function order() {
 			if (sort.value === 'group') {
@@ -213,6 +233,8 @@ const searchText = (i: (typeof items)[number]) =>
 		function draw() {
 			const words = q.value.toLowerCase().replace(/[‘’]/g, "'").split(/\s+/).filter(Boolean);
 			const top = max.value === '' ? Infinity : Number(max.value);
+			const byPoison = picked.cat === 'Poison';
+			if (poisonRow) poisonRow.hidden = !byPoison;
 			const shownIn = new Set<string>();
 			let shown = 0;
 			for (const row of rows) {
@@ -221,6 +243,7 @@ const searchText = (i: (typeof items)[number]) =>
 					(!picked.kind || d.kind === picked.kind) &&
 					(!picked.tier || d.tier === picked.tier) &&
 					(!picked.cat || d.cat === picked.cat) &&
+					(!byPoison || !picked.poison || d.poison === picked.poison) &&
 					(!book?.value || d.book === book.value) &&
 					Number(d.price) <= top &&
 					words.every((w) => d.text!.includes(w));
@@ -235,7 +258,7 @@ const searchText = (i: (typeof items)[number]) =>
 			count.textContent = `${shown} of ${rows.length}`;
 		}
 
-		for (const attr of ['kind', 'tier', 'cat']) {
+		for (const attr of ['kind', 'tier', 'cat', 'poison']) {
 			const buttons = [...root.querySelectorAll<HTMLButtonElement>(`button[data-${attr}]`)];
 			for (const b of buttons) {
 				b.addEventListener('click', () => {

@@ -357,6 +357,17 @@ h1#_top,
 	font-family: var(--ab-display);
 	font-weight: var(--ab-display-weight);
 }
+/* The SRD 5.1 attribution, on pages that use its material. */
+.ab-site-footer .ab-srd {
+	flex-basis: 100%;
+	margin: 0.25rem 0 0;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+.ab-site-footer .ab-srd a {
+	color: inherit;
+}
 
 /* 3. Landing page ----------------------------------------------------------- */
 
@@ -1075,6 +1086,9 @@ h1#_top,
 	flex-wrap: wrap;
 	gap: 0.5rem;
 	margin-top: 0.75rem;
+}
+.sl-markdown-content .ab-chips[hidden] {
+	display: none;
 }
 .sl-markdown-content .ab-chips > * {
 	margin: 0;
@@ -2441,13 +2455,6 @@ a.ab-cond {
 .sl-markdown-content .ab-condition:has(h3:target) {
 	box-shadow: inset 3px 0 0 var(--ab-gold, var(--ab-acc));
 	padding-inline-start: 0.75rem;
-}
-.sl-markdown-content p.ab-srd {
-	margin-top: 2.5rem;
-	color: var(--ab-muted);
-	font-size: 0.85rem;
-	line-height: 1.5;
-	overflow-wrap: anywhere;
 }
 
 /* 14. Grafts ---------------------------------------------------------------- */
@@ -5187,6 +5194,14 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-arecipes__table td:first-child {
 	min-width: 10rem;
 }
+/* The Poisoncraft page's tables: room for five circles in a row, and names of one width in every table. */
+@media (min-width: 40rem) {
+	.sl-markdown-content .ab-poisons { table-layout: fixed; }
+	.sl-markdown-content .ab-poisons th:first-child { width: 31%; }
+	.sl-markdown-content .ab-poisons th:nth-child(2) { width: 9.5rem; }
+}
+/* A d100 table after an item's rules (Whispers of Madness): "01–20" stays on one line. */
+.ab-mitem__extra td:first-child { white-space: nowrap; }
 .sl-markdown-content .ab-arecipes__meta {
 	display: block;
 	color: var(--ab-muted);

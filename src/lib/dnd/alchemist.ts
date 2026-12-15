@@ -78,15 +78,21 @@ export const goldBrewDice = (tier: number) => 2 ** (tier - 1);
 /** The alchemist level that many dice need: 1 at 3rd, 2 at 7th, 3 or more at 14th (Reagent and Improved Potions). */
 export const brewLevel = (dice: number) => (dice <= 1 ? 3 : dice === 2 ? 7 : 14);
 
+/** The Poisoner discovery brews poisons of up to this many dice; Advanced Poisoner, the rest. */
+const POISONER_DICE = 2;
+
 export interface ReagentBrew {
 	name: string;
+	/** How many doses its dice make: 2 for a poison sold for gold, as the book's Poisoner makes basic poison. */
+	doses: number;
 	href: string;
 	summary: string;
 	dice: number;
 }
 export interface ReagentGroup {
 	dice: number;
-	level: number;
+	/** What opens it: "7th level", or for poisons the discovery, "Poisoner" or "Advanced Poisoner". */
+	needs: string;
 	brews: ReagentBrew[];
 }
 
@@ -101,14 +107,20 @@ export async function getReagentBrews(kinds: BrewKind[], from = 3): Promise<Reag
 		.filter((b) => kinds.includes(b.kind) && (b.magic || b.kind !== 'Potion'))
 		.map((b) => ({
 			name: b.name,
+			doses: b.kind === 'Poison' && !b.magic ? 2 : 1,
 			href: b.href,
 			summary: b.summary,
 			dice: b.magic ? reagentDice(Number.parseInt(b.price, 10)) : goldBrewDice(b.tier),
 		}))
-		.sort((a, b) => a.dice - b.dice || a.name.localeCompare(b.name));
+		.sort((a, b) => a.dice - b.dice || b.doses - a.doses || a.name.localeCompare(b.name));
+	const poisons = kinds.includes('Poison');
 	return [...new Set(brews.map((b) => b.dice))].map((dice) => ({
 		dice,
-		level: Math.max(brewLevel(dice), from, dice),
+		needs: poisons
+			? dice <= POISONER_DICE
+				? 'Poisoner'
+				: 'Advanced Poisoner'
+			: `${ordinal(Math.max(brewLevel(dice), from, dice))} level`,
 		brews: brews.filter((b) => b.dice === dice),
 	}));
 }

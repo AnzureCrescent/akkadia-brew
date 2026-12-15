@@ -2,6 +2,7 @@ import { getCollection } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
 import { withBase } from '../url';
+import { getItems } from './items';
 
 /**
  * The magic item lists: one data file per kind (src/content/dnd/consumables.yaml, scrolls.yaml).
@@ -63,7 +64,7 @@ export type KindKey = (typeof KINDS)[number]['key'];
 /**
  * The finder's Type chips for consumables, read from the item's type line. The first five are the
  * kinds of alchemy (What Alchemy Makes on the Alchemy page), sorted by how an item is used, not by its
- * name; poisons and drugs come from poison making. A chip shows only when an item has that type.
+ * name; poisons and drugs come from poisoncraft. A chip shows only when an item has that type.
  * ?type=potion (the category in lower case) in the address picks a chip.
  */
 export const CATEGORIES = ['Potion', 'Resin', 'Concoction', 'Explosive', 'Dust', 'Poison', 'Drug', 'Ammunition', 'Other'] as const;
@@ -105,6 +106,8 @@ export interface MagicItem {
 	serverHtml?: string;
 	/** Tags: permanent parts of the item (Mechanical, Stackable…). */
 	tags: string[];
+	/** Gear from Mundane Items the shop also sells for PdA (the basic poisons): no page of its own. */
+	gear?: boolean;
 }
 
 /** One variant on an item's page: a row of its table. */
@@ -131,8 +134,8 @@ export interface MagicItemPage extends Omit<MagicItem, 'tier' | 'price' | 'price
 	htmlAfter?: string;
 	/** Stat blocks, "in brief" boxes. */
 	extraHtml?: string;
-	/** The start of the SRD 5.1 attribution, ending before "material", if the page has any. */
-	srd?: string;
+	/** The page has SRD 5.1 material, so the footer shows its attribution. */
+	srd?: true;
 	variantLabel: string;
 	columns: string[];
 	variants: MagicItemVariant[];
@@ -246,7 +249,7 @@ async function load(): Promise<MagicItemData> {
 				prices: [Math.min(...rows.map((r) => r.price)), Math.max(...rows.map((r) => r.price))],
 				priceNote: variants.length ? undefined : d.price_note,
 				extraHtml: d.html?.extra,
-				srd: d.srd === true ? 'This item’s rules are adapted from' : d.srd,
+				srd: d.srd,
 				variantLabel: d.variant_label ?? 'Version',
 				columns,
 				variants: variants.map((v) => ({
@@ -262,9 +265,39 @@ async function load(): Promise<MagicItemData> {
 		}
 	}
 
+	// Gear with a shop: price (src/content/dnd/items/) is sold for gold or PdA. It stays on Mundane Items, where its row links.
+	for (const g of (await getItems()).items) {
+		if (!g.shop) continue;
+		const kind = KINDS.find((k) => k.key === 'consumables')!;
+		const where = `src/content/dnd/items/${g.entry.id}.md`;
+		if (!BOOKS[g.shop.book]) problems.push(`${where}: the book "${g.shop.book}" isn't in BOOKS in src/lib/dnd/magic-items.ts.`);
+		if (itemPages.some((p) => p.slug === g.anchor)) problems.push(`${where}: ${g.name} is also a magic item in src/content/dnd/. Keep one.`);
+		items.push({
+			name: g.title,
+			slug: g.anchor,
+			href: withBase(`dnd/mundane-items/#${g.anchor}`),
+			sortName: g.title.toLowerCase(),
+			kind: kind.key,
+			kindLabel: kind.label,
+			kindOne: kind.one,
+			tier: g.shop.tier,
+			price: g.shop.pda,
+			priceNote: `or ${g.cost}`,
+			type: g.kind,
+			category: categoryOf(g.kind),
+			book: g.shop.book,
+			bookName: BOOKS[g.shop.book]?.name ?? g.shop.book,
+			summary: g.summary,
+			html: g.entry.body ?? '',
+			tags: [],
+			gear: true,
+		});
+	}
+
 	// Every page, and every variant's row, needs a name of its own (a variant can share its own page's
 	// name, like the plain Potion of Healing on the Potion of Healing page).
 	const variantRows = items.filter((i) => {
+		if (i.gear) return false;
 		const page = itemPages.find((p) => p.slug === i.slug)!;
 		return page.variants.length && i.name !== page.name;
 	});

@@ -1,0 +1,84 @@
+---
+title: Poisoncraft
+description: How to make poisons and drugs with a poisoner's kit, the poisoncraft check and Poison DC, every poison by type, how to apply one, and drugs.
+srd: true
+sidebar:
+  label: Poisoncraft
+  order: 1.25
+---
+
+import PoisonTable from '~/components/dnd/PoisonTable.astro';
+
+{/* Kibbles' Poisoncraft, reworked on 2026-12-15 to run on the server's alchemy: one check, formulas of colored
+    catalysts, recovery, DT. Only what poisons do differently is written here; the steps, Tiers, recovery and
+    training are on the Alchemy page. The poisons are in consumables.yaml and items/ (section Poisons), their
+    formulas in alchemy-recipes.yaml, and <PoisonTable /> lists them by type. See the Project doc
+    "Akkadia Brew - poisoncraft". Rules here are plain paragraphs: no bullet points. */}
+
+Poisoncraft is a subdomain of [alchemy](/dnd/crafting/alchemy/), often seen as its dark side. Alchemists work with poisonous reagents too, but they aim to tame the poison and turn it into something useful. They can make a crudely poisonous potion, and they'd call it a failure. To a poisoner, it's the art itself.
+
+Poisons are illegal in most societies, and a favorite tool of assassins, drow, and other evil creatures.
+
+[Recipes](/dnd/crafting/alchemy-recipes/?kind=poison) lists every poison's formula, and the [Brew Planner](/dnd/crafting/brew-planner/) shows which ones you can make with the catalysts you have. Poisons and drugs are sold at the [Magic Shop](/dnd/shops/magic-shop/), and each one counts as a consumable in your [loadout](/dnd/magic-items/rules/#your-loadout). The [basic poisons and dizzying touch](/dnd/mundane-items/#poisons) can also be bought with gold. They're [Tier 0](/dnd/magic-items/rules/#loadout-slots), so they take no slots, but you can bring only one of each.
+
+## Tools and Ability
+
+Poisoncraft needs a poisoner's kit: without one, poisoncraft is impossible. Proficiency with it adds your proficiency bonus to the poisoncraft check, and poisoncraft uses your Intelligence or Wisdom modifier, your choice. Basic poison is the only one you can also make with an herbalism kit (see [Herbalist's Limited Alchemy](/dnd/crafting/alchemy/#herbalists-limited-alchemy)).
+
+## Making a Poison
+
+You make a poison the way an alchemist [makes a brew](/dnd/crafting/alchemy/#making-a-brew). It takes the same catalysts, and it has a formula whose [Tier](/dnd/crafting/alchemy/#formulae) sets the DC and the time. One check at the end decides it, a failure gives you the same chance to [recover a catalyst](/dnd/crafting/alchemy/#success-and-failure), and you can take 10. [Drugs](#drugs) are made with poisoncraft too, under these same rules.
+
+When you work on a poison or a drug, your poisoncraft check is as follows:
+
+**Poisoncraft modifier** = your proficiency bonus with a poisoner's kit + your Intelligence or Wisdom modifier (your choice) + your bonus from [Alchemy Training](/dnd/crafting/alchemy/#alchemy-training), if any + 2 (written formula)
+
+## Poison Saving Throws
+
+Anything you make with poisoncraft that calls for a saving throw uses your Poison DC or the DC in its description, whichever is higher. The DC is set when the poison is made, from its maker's ability scores and proficiency, and doesn't change afterward. A poison you buy keeps its own DC.
+
+**Poison DC** = 8 + your proficiency bonus with a poisoner's kit + your Intelligence or Wisdom modifier (your choice)
+
+## Types of Poison
+
+### Contact
+
+Contact poison is smeared on an object and stays potent until it's touched or washed off. A creature that touches it with exposed skin suffers its effects.
+
+<PoisonTable type="Contact" />
+
+### Ingested
+
+A creature must swallow an entire dose of ingested poison to suffer its effects. The dose can be hidden in food or a liquid, and slipping it in unnoticed takes a Dexterity (Sleight of Hand) check against the passive Perception of anyone who could see you. The DM can decide that a partial dose has a weaker effect, such as giving advantage on the saving throw or dealing only half damage on a failed save.
+
+<PoisonTable type="Ingested" />
+
+### Inhaled
+
+Inhaled poisons are powders or gases that take effect when they're breathed in. As an action, you can release one where you are or throw its vial at a point up to 30 feet away, where it shatters. Every creature in the area given in the poison's description suffers its effects, and the cloud disappears immediately afterward unless the description says otherwise. Holding your breath doesn't help, since these poisons also get in through the nose, the tear ducts, and other parts of the body.
+
+<PoisonTable type="Inhaled" />
+
+### Injury
+
+Injury poison is applied to weapons, ammunition, trap components, and other objects that deal piercing or slashing damage. One dose coats one weapon or up to 5 pieces of ammunition, and it lasts for 1 minute or 5 hits, whichever comes first, unless the poison's description says otherwise. A creature that takes piercing or slashing damage from the coated object suffers the poison's effects.
+
+<PoisonTable type="Injury" />
+
+## Applying a Poison
+
+With a poisoner's kit and proficiency with it, you can apply a contact or injury poison as an action, with no risk. Without the kit or the proficiency, you can still try as an action: make a DC 15 Dexterity check, adding your proficiency bonus if you're proficient with the kit. On a failure, the poison isn't applied, and you suffer its effects. [Basic poison](/dnd/mundane-items/#basic-poison) is safe for anyone to apply.
+
+A weapon holds only one coating at a time. A new poison or [resin](/dnd/mundane-items/#resins) replaces the one already on it.
+
+## Immunity and Stacking
+
+A creature immune to poison damage or to being poisoned ignores every poison, even one like [veins of tar](/dnd/magic-items/veins-of-tar/) that uses neither. A [Venomsmith's](/dnd/classes/alchemist/venomsmith/#poisoner) poison damage still gets through, as their feature says.
+
+While a creature is suffering a poison, another dose of the same poison doesn't add to the effects already on it: two hits with [burning wound](/dnd/magic-items/burning-wound/) still deal 1d6 fire damage a turn. Damage a poison deals right away still applies every time.
+
+## Drugs
+
+A drug is taken on purpose, for an effect too strong for a potion, at a cost that can harm or kill you.
+
+<PoisonTable type="Drug" />

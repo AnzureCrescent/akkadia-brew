@@ -6,8 +6,8 @@
 #   tags:   optional: the shop's Tag column, as a list: [Mechanical]. Shown as badges linking to the
 #           Tags rule on Magic Item Rules.
 #   extra:  optional: Markdown (with HTML) after the rules: SRD stat blocks, an "in brief" box.
-#   srd:    when the page has SRD 5.1 material, the start of its attribution, ending before "material":
-#           "The commoner stat block is" (true means "This item's rules are adapted from").
+#   srd:    true when the page has SRD 5.1 material (its rules, a stat block, a spell in brief): the footer
+#           shows the attribution.
 # Items sold in versions (a lantern's creature type, a lens's school) are one item: the buyer picks the
 # version (Versions, on Magic Item Rules).
 
@@ -97,7 +97,7 @@
   price: 12
   type: Wondrous item
   book: VSS
-  srd: The commoner stat block is
+  srd: true
   summary: "Kiss it to turn it into a commoner helper until midnight; once every 5 days."
   text: |
     This clay statuette of a crown-wearing frog transforms into a humanoid if you speak its command word and kiss it as an action. It gains the statistics of a [commoner](#commoner), as per the spell *[Mandy's feral follower](/dnd/spells/4th-level/mandys-feral-follower/)*, except that the humanoid can speak the languages you speak and is adorned in fine clothes. Furthermore, the humanoid created by the statuette retains the memories of each time it is transformed, no matter what appearance you ascribe to it.
@@ -158,7 +158,7 @@
   price: 2
   type: Wondrous item
   book: XGE
-  srd: The bat, frog and rat stat blocks are
+  srd: true
   summary: "3 charges a day: pull a bat, a frog or a rat out of the hat."
   text: |
     This hat has 3 charges. While holding the hat, you can use an action to expend 1 of its charges and speak a command word that summons your choice of a [bat](#bat), a [frog](#frog), or a [rat](#rat) (see the Player's Handbook or the Monster Manual for statistics). The summoned creature magically appears in the hat and tries to get away from you as quickly as possible. The creature is neither friendly nor hostile, and it isn't under your control. It behaves as an ordinary creature of its kind and disappears after 1 hour or when it drops to 0 hit points. The hat regains all expended charges daily at dawn.
@@ -312,6 +312,7 @@
   price: 8
   type: Wondrous item
   book: IDRotF
+  srd: true
   tags: [Psionic]
   summary: "Telepathy out to 15 to 120 feet, by your Intelligence, while you carry it."
   text: |

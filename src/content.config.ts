@@ -77,6 +77,8 @@ const subrace = z.strictObject({
  * group pages in dnd/feats/ and the spell level pages in dnd/spells/. A misspelled field name stops the build, the same as in the other data files.
  */
 const pageFields = z.object({
+	/** true on a page with System Reference Document 5.1 material (stat blocks, a spell in brief…): the footer shows its attribution. */
+	srd: z.literal(true).optional(),
 	/**
 	 * Marks a feat group page (dnd/feats/technique.mdx...). Its feats are the files in the folder of
 	 * the same name in src/content/dnd/feats/. The page's description is the line shown under its title.
@@ -334,11 +336,8 @@ const magicItem = z.strictObject({
 	/** The heading of the variants table's first column: "Spell Level". */
 	variant_label: text.optional(),
 	variants: z.array(magicItemVariant).optional(),
-	/**
-	 * SRD 5.1 material on the page, for its attribution: true when the item's rules are adapted from it,
-	 * or what is, ending before "material": "The bat, frog and rat stat blocks are".
-	 */
-	srd: z.union([z.literal(true), text]).optional(),
+	/** true when the page has System Reference Document 5.1 material: the footer shows its attribution. */
+	srd: z.literal(true).optional(),
 	/** Tags: permanent parts of the item, as in the shop's Tag column (Mechanical, Cute, Stackable…). */
 	tags: z.array(text).optional(),
 	/** The type line without rarity: "Wondrous item", "Potion". */
@@ -654,11 +653,13 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			/** The heading it's listed under on the page. A new section also needs a heading there. */
-			section: z.enum(['Adventuring Gear', 'Alchemical Concoctions', 'Resins', 'Inks', 'Alchemical Devices', 'Tools', 'Trickware']),
+			section: z.enum(['Adventuring Gear', 'Alchemical Concoctions', 'Resins', 'Poisons', 'Inks', 'Alchemical Devices', 'Tools', 'Trickware']),
 			/** The line under its name, as in the brew: "Alchemical concoction". */
 			kind: text,
 			/** As in the brew: "200 gp". Leave it out if it has none. */
 			cost: cell.optional(),
+			/** For gear the Magic Shop also sells: its price in PdA, its Tier (which sets its loadout slots), and its book. */
+			shop: z.strictObject({ pda: z.number().int().min(1), tier: z.number().int().min(0).max(4), book: text }).optional(),
 			/** Its place inside the section: 1 is first. */
 			order: z.number(),
 			/** One line for the price list, in our own words. */

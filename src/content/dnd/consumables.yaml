@@ -10,7 +10,7 @@
 #             its name or the book's type line (What Alchemy Makes on the Alchemy page): Potion (you
 #             drink it), Resin (you coat a weapon or ammunition with it), Concoction (you throw, pour or
 #             open it, and it works where it lands without exploding), Explosive, Dust (you throw or
-#             sprinkle it). Poison and Drug come from poison making. A type starting with Ammunition (or
+#             sprinkle it). Poison and Drug come from poisoncraft. A type starting with Ammunition (or
 #             "Weapon (arrow)", "Weapon (any ammunition)", bolt, bullet or needle) is ammunition, and
 #             anything else is Other
 #   tags:     optional, as on Magic Item Rules' Tags: Reusable for a consumable you keep after using it
@@ -100,6 +100,7 @@
   price: 6
   type: Drug
   book: KCCC
+  srd: true
   summary: "An hour as a random fiend of a CR you choose, up to your level (10 at most); when it ends, you gain that much Stress."
   text: |
     This sticky red liquid has a living viscosity to it, churning slowly within the flask. When you drink this potion, you become a fiend, as if by the spell *shapechange*, for 1 hour (no concentration required). You choose a Challenge Rating equal to your level or lower, up to a maximum of 10, and the new form is a random fiend with that Challenge Rating. If there are multiple options at that Challenge Rating, roll to determine which option is selected. You keep that form for the hour: you can't use your action to assume a different one.
@@ -395,7 +396,7 @@
   price: 8
   type: Concoction
   book: VSS
-  srd: The zombie stat block is
+  srd: true
   summary: "Poured on a Medium or Small humanoid corpse, it raises a zombie you command for 24 hours, as animate dead."
   text: |
     Pouring this potion on a Medium or Small humanoid corpse causes the effect of the *animate dead* spell for 24 hours. You command undead animated in this way. This brightly glowing neon-yellow goo is repelled away from living things which touch its container.
@@ -456,7 +457,7 @@
   price: 8
   type: Concoction
   book: VSS
-  srd: The gray ooze stat block is
+  srd: true
   summary: "Thrown up to 20 feet, it releases a gray ooze that fights for you for 1 hour."
   text: |
     As an action, you can throw this vial up to 20 feet, shattering it on impact and releasing a [gray ooze](#gray-ooze). This ooze is friendly to you and your allies and will otherwise attack the nearest creature it can detect. If there is no creature to attack, the ooze will follow you. However, the biochemistry of this ooze is unstable, and the ooze dissolves into a lifeless sludge after one hour. The charcoal-colored liquid inside this bottle seems to lunge about with unnatural momentum.
@@ -540,7 +541,7 @@
   price: 14
   type: Wondrous item
   book: DMG
-  srd: This item's rules and the water elemental stat block are adapted from
+  srd: true
   summary: "Break it to summon a water elemental, as conjure elemental, for up to an hour."
   text: |
     This emerald contains a mote of elemental energy. When you use an action to break the gem, a [water elemental](#water-elemental) is summoned as if you had cast the *conjure elemental* spell, and the gem's magic is lost.
@@ -654,6 +655,7 @@
   price: 8
   type: Potion
   book: VSS
+  srd: true
   summary: "Polymorph for an hour into a random form, from a rat to a tyrannosaurus rex."
   text: |
     When you drink this potion, which is a purple liquid derived from mimic blood, you gain the effects of the *polymorph* spell for an hour. Roll a d20 and consult the following table to determine the form you are transformed into.
@@ -868,3 +870,253 @@
     If you ever drink a second panacea potion, make a DC 30 Constitution saving throw. On failure, you gain no benefits from it and die.
   server: |
     On the server, exhaustion is [Exhaust](/dnd/exhaust-and-stress/#exhaust): the panacea removes all your Exhaust, and all your [Stress](/dnd/exhaust-and-stress/#stress) too.
+
+# Poisons (Kibbles' Compendium of Craft and Creation), priced by their formulas. type: says how each one
+# reaches its victim: Poison (contact), (ingested), (inhaled) or (injury). The basic ones are sold for gold
+# (src/content/dnd/items/, section Poisons).
+
+- name: Burning Wound
+  tier: 1
+  price: 4
+  type: Poison (injury)
+  book: KCCC
+  summary: "DC 11 Con or poisoned for 1 minute: 1d6 fire damage each turn and half healing, with a save each turn."
+  text: |
+    One dose coats a weapon or up to 5 pieces of ammunition for 1 minute or 5 hits (see [Injury](/dnd/crafting/poisoncraft/#injury)).
+
+    A creature hit by it must succeed on a DC 11 Constitution saving throw or be poisoned for 1 minute. While poisoned this way, the creature takes 1d6 fire damage at the end of each of its turns, and any hit points it regains are halved. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+- name: Old Reliable
+  tier: 1
+  price: 4
+  type: Poison (injury)
+  book: KCCC
+  summary: "+1d4 poison damage on every hit for a full hour, with no save and no limit of hits."
+  text: |
+    One dose coats a weapon or up to 5 pieces of ammunition. This poison is exceptionally durable: it lasts for 1 hour, with no limit of hits. For that hour, each hit with the coated weapon or ammunition deals an extra 1d4 poison damage.
+
+- name: Potent Injury Poison
+  tier: 1
+  price: 4
+  type: Poison (injury)
+  book: KCCC
+  summary: "DC 11 Con or 2d6 poison damage and poisoned for 1 hour, with a save each turn."
+  text: |
+    One dose coats a weapon or up to 5 pieces of ammunition for 1 minute or 5 hits (see [Injury](/dnd/crafting/poisoncraft/#injury)).
+
+    A creature hit by it must succeed on a DC 11 Constitution saving throw or take 2d6 poison damage and be poisoned for 1 hour. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+- name: Withering Soul
+  tier: 1
+  price: 4
+  type: Poison (injury)
+  book: KCCC
+  srd: true
+  summary: "DC 11 Con or poisoned for 1 minute: 1d4 necrotic damage each turn and the bane spell, with a save each turn."
+  text: |
+    One dose coats a weapon or up to 5 pieces of ammunition for 1 minute or 5 hits (see [Injury](/dnd/crafting/poisoncraft/#injury)).
+
+    A creature hit by it must succeed on a DC 11 Constitution saving throw or be poisoned for 1 minute. While poisoned this way, the creature takes 1d4 necrotic damage at the start of each of its turns and is under the effect of the *bane* spell. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+  extra: |
+    <div class="ab-note ab-note--box ab-spell-brief">
+    <p class="ab-note__title">Bane in brief</p>
+    <p>Whenever the creature makes an attack roll or a saving throw, it rolls a d4 and subtracts the number from the total. That includes its saves to end this poison.</p>
+    </div>
+
+- name: Potent Contact Poison
+  tier: 1
+  price: 4
+  type: Poison (contact)
+  book: KCCC
+  summary: "First touch: DC 11 Con or 4d4 poison damage and poisoned for 1 hour, with a save each turn."
+  text: |
+    This poison is applied to an object (see [Contact](/dnd/crafting/poisoncraft/#contact)).
+
+    The first creature to touch the object must succeed on a DC 11 Constitution saving throw or take 4d4 poison damage and be poisoned for 1 hour. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+- name: Potent Ingested Poison
+  tier: 1
+  price: 4
+  type: Poison (ingested)
+  book: KCCC
+  summary: "DC 11 Con or 4d6 poison damage and poisoned for 1 hour."
+  text: |
+    This poison is hidden in food or a drink (see [Ingested](/dnd/crafting/poisoncraft/#ingested)).
+
+    A creature that consumes it must succeed on a DC 11 Constitution saving throw or take 4d6 poison damage and be poisoned for 1 hour.
+
+- name: Potent Inhaled Poison
+  tier: 1
+  price: 4
+  type: Poison (inhaled)
+  book: KCCC
+  summary: "10-foot radius that lingers 1d4 rounds: DC 11 Con or 4d4 poison damage and poisoned for 1 hour, with a save each turn."
+  text: |
+    When it's released or its vial shatters, this poison fills a 10-foot radius around that point (see [Inhaled](/dnd/crafting/poisoncraft/#inhaled)).
+
+    Each creature in the area must succeed on a DC 11 Constitution saving throw or take 4d4 poison damage and be poisoned for 1 hour. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+    The poison lingers in the area for 1d4 rounds, or until a strong wind disperses it. A creature that enters the area for the first time must make the saving throw too.
+
+- name: Crawler Mucus
+  tier: 2
+  price: 10
+  type: Poison (contact)
+  book: KCCC
+  srd: true
+  summary: "First touch: DC 13 Con or paralyzed for 1 minute, with a save each turn."
+  text: |
+    This poison is applied to an object (see [Contact](/dnd/crafting/poisoncraft/#contact)).
+
+    The first creature to touch the object must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. While poisoned this way, the creature is paralyzed. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+- name: Whispers of Madness
+  tier: 2
+  price: 10
+  type: Poison (contact)
+  book: KCCC
+  srd: true
+  summary: "First touch: DC 13 Con or poisoned for 10 minutes, with a roll of short-term madness."
+  text: |
+    This poison is applied to an object (see [Contact](/dnd/crafting/poisoncraft/#contact)).
+
+    The first creature to touch the object must succeed on a DC 13 Constitution saving throw or be poisoned for 10 minutes. When it fails, roll on the Short-Term Madness table: the creature suffers that madness for as long as it's poisoned this way.
+  extra: |
+    <p class="ab-table-title">Short-Term Madness</p>
+
+    | d100 | Effect |
+    | :-- | :-- |
+    | 01–20 | The creature retreats into its mind and becomes paralyzed. The effect ends if it takes any damage. |
+    | 21–30 | The creature becomes incapacitated and spends the duration screaming, laughing, or weeping. |
+    | 31–40 | The creature becomes frightened and must use its action and movement each round to flee from the source of the fear. |
+    | 41–50 | The creature begins babbling and is incapable of normal speech or spellcasting. |
+    | 51–60 | The creature must use its action each round to attack the nearest creature. |
+    | 61–70 | The creature experiences vivid hallucinations and has disadvantage on ability checks. |
+    | 71–75 | The creature does whatever anyone tells it to do that isn't obviously self-destructive. |
+    | 76–80 | The creature experiences an overpowering urge to eat something strange, such as dirt, slime, or offal. |
+    | 81–90 | The creature is stunned. |
+    | 91–100 | The creature falls unconscious. |
+
+- name: Veins of Tar
+  tier: 2
+  price: 10
+  type: Poison (ingested)
+  book: KCCC
+  srd: true
+  summary: "DC 13 Con or the slow spell for 8 hours."
+  text: |
+    This poison is hidden in food or a drink (see [Ingested](/dnd/crafting/poisoncraft/#ingested)).
+
+    A creature that consumes it must succeed on a DC 13 Constitution saving throw or be under the effect of the *slow* spell for 8 hours, with no saving throws to end it. Anything that removes poison removes this effect.
+  extra: |
+    <div class="ab-note ab-note--box ab-spell-brief">
+    <p class="ab-note__title">Slow in brief</p>
+    <p>The creature’s speed is halved, it takes a −2 penalty to AC and Dexterity saving throws, and it can’t use reactions. On its turn, it can use an action or a bonus action, not both, and it can’t make more than one melee or ranged attack.</p>
+    <p>When it casts a spell with a casting time of 1 action, it rolls a d20. On an 11 or higher, the spell doesn’t take effect until its next turn, and it must use its action on that turn to finish the spell, or the spell is wasted.</p>
+    </div>
+
+- name: Essence of Ether
+  tier: 2
+  price: 8
+  type: Poison (inhaled)
+  book: KCCC
+  srd: true
+  summary: "5-foot radius: DC 13 Con or unconscious for 8 hours, until damaged or shaken awake."
+  text: |
+    When it's released or its vial shatters, this poison fills a 5-foot radius around that point (see [Inhaled](/dnd/crafting/poisoncraft/#inhaled)).
+
+    Each creature in the area must succeed on a DC 13 Constitution saving throw or be poisoned for 8 hours. While poisoned this way, the creature is unconscious. The creature wakes up if it takes damage or if another creature uses an action to shake it awake.
+
+- name: Fainting Fumes
+  tier: 2
+  price: 10
+  type: Poison (inhaled)
+  book: KCCC
+  summary: "10-foot radius: DC 13 Con or poisoned for 1 hour, and unconscious on a failure by 5 or more."
+  text: |
+    When it's released or its vial shatters, this poison fills a 10-foot radius around that point (see [Inhaled](/dnd/crafting/poisoncraft/#inhaled)).
+
+    Each creature in the area must succeed on a DC 13 Constitution saving throw or be poisoned for 1 hour. If the saving throw fails by 5 or more, the creature is also unconscious while poisoned this way. The creature wakes up if it takes damage or if another creature uses an action to shake it awake.
+
+- name: Malice
+  tier: 2
+  price: 8
+  type: Poison (inhaled)
+  book: KCCC
+  srd: true
+  summary: "5-foot radius: DC 13 Con or poisoned and blinded for 1 hour."
+  text: |
+    When it's released or its vial shatters, this poison fills a 5-foot radius around that point (see [Inhaled](/dnd/crafting/poisoncraft/#inhaled)).
+
+    Each creature in the area must succeed on a DC 13 Constitution saving throw or be poisoned for 1 hour. While poisoned this way, the creature is blinded.
+
+- name: Grievous Injury Poison
+  tier: 3
+  price: 24
+  type: Poison (injury)
+  book: KCCC
+  summary: "DC 15 Con: 6d6 poison damage, or half on a success."
+  text: |
+    One dose coats a weapon or up to 5 pieces of ammunition for 1 minute or 5 hits (see [Injury](/dnd/crafting/poisoncraft/#injury)).
+
+    A creature hit by it must make a DC 15 Constitution saving throw, taking 6d6 poison damage on a failed save, or half as much damage on a successful one.
+
+- name: Knockout Poison
+  tier: 3
+  price: 20
+  type: Poison (injury)
+  book: KCCC
+  summary: "DC 15 Con or poisoned for 1 hour, and unconscious on a failure by 5 or more."
+  text: |
+    One dose coats a weapon or up to 5 pieces of ammunition for 1 minute or 5 hits (see [Injury](/dnd/crafting/poisoncraft/#injury)).
+
+    A creature hit by it must succeed on a DC 15 Constitution saving throw or be poisoned for 1 hour. If the saving throw fails by 5 or more, the creature is also unconscious while poisoned this way. The creature wakes up if it takes damage or if another creature uses an action to shake it awake.
+
+- name: Paralyzing Poison
+  tier: 3
+  price: 20
+  type: Poison (injury)
+  book: KCCC
+  summary: "DC 15 Con or paralyzed for 1 minute, with a save each turn."
+  text: |
+    One dose coats a weapon or up to 5 pieces of ammunition for 1 minute or 5 hits (see [Injury](/dnd/crafting/poisoncraft/#injury)).
+
+    A creature hit by it must succeed on a DC 15 Constitution saving throw or be poisoned for 1 minute. While poisoned this way, the creature is paralyzed. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+- name: Midnight Tears
+  tier: 3
+  price: 20
+  type: Poison (ingested)
+  book: KCCC
+  srd: true
+  summary: "Nothing until midnight, then DC 15 Con: 9d6 poison damage, or half on a success."
+  text: |
+    This poison is hidden in food or a drink (see [Ingested](/dnd/crafting/poisoncraft/#ingested)).
+
+    A creature that consumes it suffers no effect until the stroke of midnight. If the poison hasn't been neutralized before then, the creature must make a DC 15 Constitution saving throw, taking 9d6 poison damage on a failed save, or half as much damage on a successful one.
+
+- name: Slow Death
+  tier: 3
+  price: 24
+  type: Poison (ingested)
+  book: KCCC
+  summary: "No save: 1 less maximum hit point after every long rest, until it's cured or dead."
+  text: |
+    This poison is hidden in food or a drink (see [Ingested](/dnd/crafting/poisoncraft/#ingested)).
+
+    A creature that consumes it begins to slowly die, unless it's immune to poison. Each time the creature finishes a long rest, its hit point maximum is reduced by 1, and it dies if this reduces its hit point maximum to 0. While its hit points are less than half of its original maximum, it's poisoned.
+
+    Anything that removes the poisoned condition removes this effect, and a cured creature regains the maximum hit points it lost when it finishes a long rest. Only magic or a DC 15 Wisdom (Medicine) check can identify the poison.
+
+- name: Endless Dreams
+  tier: 4
+  price: 48
+  type: Poison (ingested)
+  book: KCCC
+  summary: "DC 17 Con, or the next sleep never ends: stasis until a 7th-level greater restoration or a wish."
+  text: |
+    This poison is hidden in food or a drink (see [Ingested](/dnd/crafting/poisoncraft/#ingested)).
+
+    A creature that consumes it must succeed on a DC 17 Constitution saving throw, or the next time it falls asleep, it enters an endless slumber in stasis. It doesn't wake, and no normal means can rouse it. While it sleeps this way, the creature doesn't need food or drink and doesn't age.
+
+    Only *greater restoration* cast with a spell slot of 7th level or higher, or *wish*, can end this effect.

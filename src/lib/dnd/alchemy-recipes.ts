@@ -25,7 +25,12 @@ export type BrewKind = (typeof BREW_KINDS)[number];
 /** The Magic Shop types that are brewed (poisons and drugs with a poisoner's kit); its other consumables (ammunition…) aren't. */
 const MAGIC_KINDS: readonly string[] = ['Potion', 'Resin', 'Concoction', 'Dust', 'Poison', 'Drug'];
 /** Mundane Items sections whose every item is a brew and needs a formula. */
-const BREW_SECTIONS: readonly string[] = ['Alchemical Concoctions', 'Resins', 'Inks'];
+const BREW_SECTIONS: readonly string[] = ['Alchemical Concoctions', 'Resins', 'Poisons', 'Inks'];
+
+/** How a poison reaches its victim (Types of Poison on the Poisoncraft page), read from its type line: "Poison (injury)". */
+export const POISON_TYPES = ['Contact', 'Ingested', 'Inhaled', 'Injury'] as const;
+export type PoisonType = (typeof POISON_TYPES)[number];
+const poisonType = (type: string) => POISON_TYPES.find((t) => type.toLowerCase() === `poison (${t.toLowerCase()})`);
 
 export interface FormulaCatalyst {
 	name: string;
@@ -40,6 +45,8 @@ export interface Brew {
 	/** Its row's id on the Recipes page, and ?brew= in the Brew Planner. */
 	anchor: string;
 	kind: BrewKind;
+	/** Poisons only: how it reaches its victim. */
+	poison?: PoisonType;
 	/** Its page or its box, with the base path. */
 	href: string;
 	summary: string;
@@ -49,6 +56,8 @@ export interface Brew {
 	magic: boolean;
 	/** The Tier it's brewed at: its own Tier for a Magic Shop item, the formula's for the rest. */
 	tier: number;
+	/** The Tier it's sold at in the Magic Shop, which sets its loadout slots (0 for an item brewed at Tier 1). */
+	itemTier?: number;
 	hours: number;
 	dc: number;
 	/** How many one brew makes. */
@@ -131,8 +140,12 @@ interface Candidate {
 	href: string;
 	summary: string;
 	price: string;
+	/** Its type line, such as "Poison (injury)". Bombs have none. */
+	type?: string;
 	/** Magic Shop items: their own type and Tier. */
 	shop?: { kind: BrewKind; tier: number };
+	/** Mundane Items the Magic Shop also sells: the Tier they're sold at. */
+	soldTier?: number;
 	/** Bombs are Explosives; their Tier comes from the formula. */
 	bomb?: boolean;
 	/** Mundane Items in a section where every item is a brew. */
@@ -152,13 +165,15 @@ async function load(): Promise<Brew[]> {
 	const candidates: Candidate[] = [];
 
 	for (const i of magic.items) {
-		if (i.kind !== 'consumables' || !MAGIC_KINDS.includes(i.category) || i.tier === undefined) continue;
+		// Gear the shop also sells comes from Mundane Items, below.
+		if (i.gear || i.kind !== 'consumables' || !MAGIC_KINDS.includes(i.category) || i.tier === undefined) continue;
 		candidates.push({
 			name: i.name,
 			anchor: slugify(i.name),
 			href: i.href,
 			summary: i.summary,
 			price: priceText(i),
+			type: i.type,
 			shop: { kind: i.category as BrewKind, tier: i.tier },
 		});
 	}
@@ -168,7 +183,9 @@ async function load(): Promise<Brew[]> {
 			anchor: i.anchor,
 			href: withBase(`dnd/mundane-items/#${i.anchor}`),
 			summary: i.summary,
-			price: i.cost ?? '—',
+			price: i.costText ?? '—',
+			type: i.kind,
+			soldTier: i.shop?.tier,
 			mustHave: BREW_SECTIONS.includes(i.section),
 		});
 	}
@@ -255,15 +272,21 @@ async function load(): Promise<Brew[]> {
 		if (formula.length < row.min || formula.length > row.max) {
 			problems.push(`${at}: it takes ${formula.length} catalysts, but a Tier ${tier} formula takes ${row.min} to ${row.max} (the guide in the file's header).`);
 		}
+		const poison = kind === 'Poison' ? poisonType(c.type ?? '') : undefined;
+		if (kind === 'Poison' && !poison) {
+			problems.push(`${at}: ${c.name} is a poison, so its type line (type or kind in its own file) must say how it reaches its victim: ${POISON_TYPES.map((t) => `"Poison (${t.toLowerCase()})"`).join(', ')}.`);
+		}
 		brews.push({
 			name: c.name,
 			anchor: c.anchor,
 			kind,
+			poison,
 			href: c.href,
 			summary: c.summary,
 			price: c.price,
 			magic: Boolean(c.shop),
 			tier,
+			itemTier: c.shop?.tier ?? c.soldTier,
 			hours: row.hours,
 			dc: row.dc,
 			makes: e.makes ?? 1,

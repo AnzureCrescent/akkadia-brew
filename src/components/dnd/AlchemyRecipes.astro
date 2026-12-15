@@ -5,13 +5,14 @@
  * same as the magic item finder's. Each row: the brew (linking its page or box) with its kind, price and
  * "makes N" under it, its Tier, DC and time, the formula as a colored circle per catalyst (each linking
  * its box), what it does, and a Plan link that opens it in the Brew Planner (?brew=<anchor>).
- * ?kind=potion and ?tier=2 in the address press a chip, as the Alchemy page's links do.
+ * With the Poisons chip on, a third row narrows them by type (contact, ingested, inhaled, injury).
+ * ?kind=potion, ?tier=2 and ?kind=poison&poison=injury in the address press a chip, as the Alchemy page's links do.
  *   <AlchemyRecipes />
  * Data: src/lib/dnd/alchemy-recipes.ts (the brews from their own lists, the formulas from
  * src/content/dnd/alchemy-recipes.yaml).
  */
 import { ALCHEMY_TIERS } from '../../lib/dnd/alchemy-calc';
-import { BREW_KINDS, getBrews, type Brew } from '../../lib/dnd/alchemy-recipes';
+import { BREW_KINDS, POISON_TYPES, getBrews, type Brew } from '../../lib/dnd/alchemy-recipes';
 import { withBase } from '../../lib/url';
 
 const brews = await getBrews();
@@ -20,13 +21,13 @@ const tiers = ALCHEMY_TIERS.filter((t) => brews.some((b) => b.tier === t.tier)).
 const plural = (k: string) => `${k}s`;
 const hours = (h: number) => (h === 1 ? '1 hour' : `${h} hours`);
 const plain = (s: string) => s.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').toLowerCase();
-const meta = (b: Brew) => [b.kind, b.price, b.makes > 1 ? `makes ${b.makes}` : ''].filter(Boolean).join(' · ');
+const meta = (b: Brew) => [b.poison ? `${b.kind} (${b.poison.toLowerCase()})` : b.kind, b.price, b.makes > 1 ? `makes ${b.makes}` : ''].filter(Boolean).join(' · ');
 const planner = withBase('dnd/crafting/brew-planner/');
 ---
 
 <div class="ab-finder ab-arecipes" data-ab-arecipes data-pagefind-ignore>
 	<div class="ab-finder__tools">
-		<input class="ab-input" type="search" data-q placeholder="Search, e.g. healing or Avidity" aria-label="Search recipes" />
+		<input class="ab-input" type="search" data-q placeholder="Search, e.g. healing, injury or Avidity" aria-label="Search recipes" />
 		<span class="ab-count" data-count aria-live="polite"></span>
 	</div>
 	<div class="ab-chips" role="group" aria-label="Tier">
@@ -45,6 +46,16 @@ const planner = withBase('dnd/crafting/brew-planner/');
 			kinds.map((k) => (
 				<button type="button" class="ab-chip" data-kind={k.toLowerCase()} aria-pressed="false">
 					{plural(k)}
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-chips" role="group" aria-label="Type of poison" data-poisons hidden>
+		<button type="button" class="ab-chip" data-poison="" aria-pressed="true">All poisons</button>
+		{
+			POISON_TYPES.map((t) => (
+				<button type="button" class="ab-chip" data-poison={t.toLowerCase()} aria-pressed="false">
+					{t}
 				</button>
 			))
 		}
@@ -69,7 +80,8 @@ const planner = withBase('dnd/crafting/brew-planner/');
 							id={b.anchor}
 							data-tier={b.tier}
 							data-kind={b.kind.toLowerCase()}
-							data-text={plain(`${b.name} ${b.kind} ${b.formula.map((f) => f.name).join(' ')}`)}
+							data-poison={b.poison?.toLowerCase()}
+							data-text={plain(`${b.name} ${b.kind} ${b.poison ?? ''} ${b.formula.map((f) => f.name).join(' ')}`)}
 						>
 							<td>
 								<a href={b.href}>{b.name}</a>
@@ -117,17 +129,23 @@ const planner = withBase('dnd/crafting/brew-planner/');
 		const rows = [...box.querySelectorAll<HTMLTableRowElement>('tbody tr[data-text]')];
 		const tierChips = [...box.querySelectorAll<HTMLButtonElement>('[data-tier]')].filter((c) => c.tagName === 'BUTTON');
 		const kindChips = [...box.querySelectorAll<HTMLButtonElement>('button[data-kind]')];
+		const poisonRow = box.querySelector<HTMLElement>('[data-poisons]')!;
+		const poisonChips = [...poisonRow.querySelectorAll<HTMLButtonElement>('button')];
 		let tier = '';
 		let kind = '';
+		let poison = '';
 		const plain = (s: string) => s.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
 
 		function draw() {
 			const words = plain(q.value).split(' ').filter(Boolean);
+			const byPoison = kind === 'poison';
+			poisonRow.hidden = !byPoison;
 			let shown = 0;
 			for (const r of rows) {
 				const ok =
 					(!tier || r.dataset.tier === tier) &&
 					(!kind || r.dataset.kind === kind) &&
+					(!byPoison || !poison || r.dataset.poison === poison) &&
 					words.every((w) => r.dataset.text!.includes(w));
 				r.hidden = !ok;
 				if (ok) shown++;
@@ -135,7 +153,7 @@ const planner = withBase('dnd/crafting/brew-planner/');
 			empty.hidden = shown > 0;
 			count.textContent = `${shown} of ${rows.length} recipes`;
 		}
-		function press(chips: HTMLButtonElement[], attr: 'tier' | 'kind', value: string) {
+		function press(chips: HTMLButtonElement[], attr: 'tier' | 'kind' | 'poison', value: string) {
 			for (const c of chips) c.setAttribute('aria-pressed', String((c.dataset[attr] ?? '') === value));
 		}
 		for (const c of tierChips) {
@@ -152,12 +170,24 @@ const planner = withBase('dnd/crafting/brew-planner/');
 				draw();
 			});
 		}
+		for (const c of poisonChips) {
+			c.addEventListener('click', () => {
+				poison = c.dataset.poison ?? '';
+				press(poisonChips, 'poison', poison);
+				draw();
+			});
+		}
 		q.addEventListener('input', draw);
 		const params = new URLSearchParams(location.search);
 		const k = (params.get('kind') ?? '').toLowerCase();
 		if (kindChips.some((c) => c.dataset.kind === k)) {
 			kind = k;
 			press(kindChips, 'kind', kind);
+		}
+		const p = (params.get('poison') ?? '').toLowerCase();
+		if (poisonChips.some((c) => c.dataset.poison === p)) {
+			poison = p;
+			press(poisonChips, 'poison', poison);
 		}
 		const t = params.get('tier') ?? '';
 		if (tierChips.some((c) => c.dataset.tier === t)) {

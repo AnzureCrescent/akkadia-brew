@@ -4,12 +4,12 @@ import { slugify } from '../slug';
 import { costInGp } from './parse';
 
 /** The headings on /dnd/mundane-items/, in page order. Items name theirs in `section`. */
-export const SECTIONS = ['Alchemical Concoctions', 'Resins', 'Inks', 'Alchemical Devices', 'Adventuring Gear', 'Tools', 'Trickware'] as const;
+export const SECTIONS = ['Alchemical Concoctions', 'Resins', 'Poisons', 'Inks', 'Alchemical Devices', 'Adventuring Gear', 'Tools', 'Trickware'] as const;
 export type Section = (typeof SECTIONS)[number];
 
 /** The price list's two groups, as on the brew's first page. Whetblades are gear. */
 export const GROUPS: { name: string; sections: Section[]; whetblades: boolean }[] = [
-	{ name: 'Consumables', sections: ['Alchemical Concoctions', 'Resins', 'Inks'], whetblades: false },
+	{ name: 'Consumables', sections: ['Alchemical Concoctions', 'Resins', 'Poisons', 'Inks'], whetblades: false },
 	{ name: 'Gear', sections: ['Alchemical Devices', 'Adventuring Gear', 'Tools', 'Trickware'], whetblades: true },
 ];
 
@@ -22,6 +22,9 @@ export interface Item {
 	section: Section;
 	kind: string;
 	cost?: string;
+	/** "50 gp", or "50 gp or 3 PdA" for gear the Magic Shop also sells. */
+	costText?: string;
+	shop?: { pda: number; tier: number; book: string };
 	summary: string;
 	quick: string[];
 	entry: CollectionEntry<'dndItems'>;
@@ -105,6 +108,8 @@ async function load(): Promise<Items> {
 			section: entry.data.section,
 			kind: entry.data.kind,
 			cost: entry.data.cost,
+			costText: entry.data.shop ? `${entry.data.cost} or ${entry.data.shop.pda} PdA` : entry.data.cost,
+			shop: entry.data.shop,
 			summary: entry.data.summary,
 			quick: entry.data.quick ?? [],
 			entry,

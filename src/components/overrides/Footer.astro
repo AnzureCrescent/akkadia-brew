@@ -1,11 +1,27 @@
 ---
+/**
+ * The bottom of every page: the site's line, then the SRD 5.1 attribution on pages that have
+ * System Reference Document material (srd: true in the page's frontmatter or the magic item's entry).
+ */
 import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
 import ConditionPopup from '../dnd/ConditionPopup.astro';
+
+const { srd } = Astro.locals.starlightRoute.entry.data;
 ---
 
 <DefaultFooter />
-<p class="ab-site-footer">
+<div class="ab-site-footer">
 	<strong>Akkadia Brew</strong>
 	<span>House rules for our tables.</span>
-</p>
+	{
+		srd && (
+			<p class="ab-srd" data-pagefind-ignore>
+				Adapted from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at{' '}
+				<a href="https://dnd.wizards.com/resources/systems-reference-document">https://dnd.wizards.com/resources/systems-reference-document</a>.
+				The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at{' '}
+				<a href="https://creativecommons.org/licenses/by/4.0/legalcode">https://creativecommons.org/licenses/by/4.0/legalcode</a>.
+			</p>
+		)
+	}
+</div>
 <ConditionPopup />

@@ -345,10 +345,12 @@ const data = {
 			link.href = data.takeTen;
 			link.textContent = 'Taking 10';
 			const need = dc - 20 - written;
+			// Poisons and drugs are made with poisoncraft (a poisoner's kit), not alchemy.
+			const craft = b && (b.kind === 'Poison' || b.kind === 'Drug') ? 'a poisoncraft' : 'an alchemy';
 			$('[data-t10]').replaceChildren(
 				link,
 				`: ${hours(t10)} (${toDt(t10)} DT), and the d20 counts as a 20, ${
-					need > 0 ? `so an alchemy modifier of ${signed(need)} or more${written ? ", counting the written formula's +2," : ''} succeeds` : 'enough for this DC on its own'
+					need > 0 ? `so ${craft} modifier of ${signed(need)} or more${written ? ", counting the written formula's +2," : ''} succeeds` : 'enough for this DC on its own'
 				}.`,
 			);
 		}

@@ -1,0 +1,51 @@
+---
+/**
+ * The poisons of one type, or the drugs, on the Poisoncraft page: name (linking its page or its box) with its
+ * Tier and price under it, its formula as colored circles, and what it does. By Tier, then by name.
+ *   <PoisonTable type="Injury" />   Contact, Ingested, Inhaled, Injury or Drug
+ * Data: src/lib/dnd/alchemy-recipes.ts (the same list as the Recipes page).
+ */
+import { getBrews, type PoisonType } from '../../lib/dnd/alchemy-recipes';
+
+interface Props {
+	type: PoisonType | 'Drug';
+}
+const { type } = Astro.props;
+const brews = (await getBrews())
+	.filter((b) => (type === 'Drug' ? b.kind === 'Drug' : b.poison === type))
+	.sort((a, b) => (a.itemTier ?? a.tier) - (b.itemTier ?? b.tier) || Number(a.magic) - Number(b.magic) || a.name.localeCompare(b.name));
+---
+
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-poisons">
+		<thead>
+			<tr>
+				<th>{type === 'Drug' ? 'Drug' : `${type} poison`}</th>
+				<th>Formula</th>
+				<th>What it does</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				brews.map((b) => (
+					<tr>
+						<td>
+							<a href={b.href}>{b.name}</a>
+							<small class="ab-arecipes__meta">
+								Tier {b.itemTier ?? b.tier} · {b.price}
+							</small>
+						</td>
+						<td data-l="Formula">
+							<span class="ab-recipe-formula" aria-label={b.formula.map((f) => f.name).join(', ')}>
+								{b.formula.map((f) => (
+									<a href={f.href} class="ab-cat__swatch" data-color={f.color} title={f.name} />
+								))}
+							</span>
+						</td>
+						<td data-l="What it does">{b.summary}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>
