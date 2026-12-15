@@ -4408,6 +4408,40 @@ html[data-ab-court='winter'] .ab-courts tr[data-court-row='winter'] td {
 	}
 }
 
+/* Alchemist: Bomb Formulae (BombFormulae.astro) and the potions by reagent dice (ReagentPotions.astro),
+   both on the Titan's .ab-relics table. On phones the bomb's damage and save share a line. */
+.sl-markdown-content .ab-formulae td:first-child {
+	width: 8.5rem;
+}
+.sl-markdown-content .ab-formulae td:is(:nth-child(2), :nth-child(3)) {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-reagents td:first-child {
+	width: 14rem;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content :is(.ab-formulae, .ab-reagents) td:first-child {
+		width: auto;
+	}
+	.sl-markdown-content .ab-formulae td:is(:nth-child(2), :nth-child(3)) {
+		display: inline-block;
+		width: auto;
+	}
+	.sl-markdown-content .ab-formulae td:nth-child(2) {
+		padding-inline-end: 0;
+	}
+	.sl-markdown-content .ab-table.ab-formulae td:nth-child(3) {
+		padding-inline-start: 0.4rem;
+	}
+	.sl-markdown-content .ab-formulae .ab-formulae__none td:is(:nth-child(2), :nth-child(3)) {
+		display: none;
+	}
+	.sl-markdown-content .ab-formulae td:nth-child(3)::before {
+		content: '· ';
+		position: static;
+	}
+}
+
 /* Elemental Knights (Fighter): four knights on one page, one showing (ElementPicker.astro).
    The picker's script sets html[data-ab-element] to "none" (nothing picked yet) or to a knight's
    key. "none" shows the "Choose your element" cards and hides the knights; a key shows that

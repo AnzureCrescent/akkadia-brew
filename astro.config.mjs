@@ -104,6 +104,11 @@ export default defineConfig({
 									items: [
 										{ label: 'Classes overview', slug: 'dnd/classes' },
 										{
+											label: 'Alchemist',
+											collapsed: true,
+											items: [{ autogenerate: { directory: 'dnd/classes/alchemist' } }],
+										},
+										{
 											label: 'Artificer',
 											collapsed: true,
 											items: [{ autogenerate: { directory: 'dnd/classes/artificer' } }],

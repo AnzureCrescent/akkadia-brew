@@ -793,6 +793,25 @@ export const collections = {
 		}),
 	}),
 
+	/**
+	 * src/content/dnd/discoveries.yaml: the alchemist's discoveries (see the file's header). Shown on
+	 * /dnd/classes/alchemist/discoveries/.
+	 */
+	dndDiscoveries: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/discoveries.yaml'),
+		schema: z.strictObject({
+			name: text,
+			/** The alchemist level it needs, if any. */
+			level: z.number().int().min(5).max(20).optional(),
+			/** The Field of Study it needs, if any (FIELDS in src/lib/dnd/alchemist.ts). */
+			field: z.enum(['Apothecary', 'Dynamo Engineer', 'Mad Bomber', 'Mutagenist', 'Ooze Rancher', 'Venomsmith', 'Xenoalchemist']).optional(),
+			/** One line for the table (Claude's words). *Italics* work. */
+			summary: text,
+			/** The rules, in Markdown. */
+			text: text,
+		}),
+	}),
+
 	dndInfusions: defineCollection({
 		loader: markdownListLoader('./src/content/dnd/infusions.yaml'),
 		schema: z.strictObject({

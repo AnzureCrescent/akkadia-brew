@@ -1,0 +1,157 @@
+---
+/**
+ * The alchemist's Discoveries page: the filters, then one table of every discovery, A to Z, whose rows open
+ * to the full rules. It's the Eldritch Invocations' table (the ab-inv classes; see InvocationList.astro for
+ * how the filters and the links to a row work).
+ *   <DiscoveryList />
+ * Filters: a search box, "Your alchemist level" (hides what needs a higher level) and "Your field of study"
+ * (hides the discoveries of the other fields). Level and field are kept on this device.
+ * Data: src/content/dnd/discoveries.yaml, through src/lib/dnd/alchemist.ts.
+ */
+import { FIELDS, getDiscoveries } from '../../lib/dnd/alchemist';
+import { ordinal } from '../../lib/dnd/feats';
+import { slugify } from '../../lib/slug';
+
+const rows = await getDiscoveries();
+// Discoveries start at 4th level.
+const LEVELS = Array.from({ length: 17 }, (_, i) => i + 4);
+const rules = [
+	...LEVELS.map((l) => `html[data-ab-alch-level='${l}'] .ab-inv[data-over~='${l}'] { display: none; }`),
+	...FIELDS.map((f) => `html[data-ab-alch-field='${slugify(f)}'] .ab-inv[data-field]:not([data-field='${slugify(f)}']) { display: none; }`),
+].join('\n');
+const plain = (html: string) =>
+	html
+		.replace(/<[^>]+>/g, ' ')
+		.replace(/&[a-z#0-9]+;/gi, ' ')
+		.replace(/[’‘]/g, "'")
+		.replace(/\s+/g, ' ')
+		.toLowerCase();
+---
+
+<div class="ab-inv-tools" data-ab-disc-tools hidden data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input class="ab-input" type="search" data-q placeholder="Search discoveries, e.g. blast or poison" aria-label="Search discoveries" />
+		<label class="ab-select">
+			<span>Your level</span>
+			<select data-dlevel aria-label="Your alchemist level">
+				<option value="">Not set</option>
+				{LEVELS.map((l) => <option value={l}>{ordinal(l)}</option>)}
+			</select>
+		</label>
+		<label class="ab-select">
+			<span>Your field</span>
+			<select data-dfield aria-label="Your field of study">
+				<option value="">Not set</option>
+				{FIELDS.map((f) => <option value={slugify(f)}>{f}</option>)}
+			</select>
+		</label>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<p class="ab-inv-tools__empty" data-empty hidden>No discovery fits all of that. Try fewer filters.</p>
+</div>
+<script is:inline>
+	(() => {
+		const box = document.currentScript && document.currentScript.previousElementSibling;
+		if (!box || !box.matches('[data-ab-disc-tools]')) return;
+		const root = document.documentElement;
+		const bind = (select, key, attr) => {
+			const apply = (v) => {
+				if (v) root.dataset[attr] = v;
+				else delete root.dataset[attr];
+				select.value = v;
+				document.dispatchEvent(new CustomEvent('ab-disc-change'));
+			};
+			let saved = '';
+			try {
+				saved = localStorage.getItem(key) || '';
+			} catch {}
+			apply([...select.options].some((o) => o.value === saved) ? saved : '');
+			select.addEventListener('change', () => {
+				try {
+					if (select.value) localStorage.setItem(key, select.value);
+					else localStorage.removeItem(key);
+				} catch {}
+				apply(select.value);
+			});
+		};
+		bind(box.querySelector('[data-dlevel]'), 'akkadia-alchemist-level', 'abAlchLevel');
+		bind(box.querySelector('[data-dfield]'), 'akkadia-alchemist-field', 'abAlchField');
+		box.hidden = false;
+	})();
+</script>
+<style is:inline set:html={rules} />
+
+<div class="ab-inv-table" data-ab-disc-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Discovery</span>
+		<span>Prerequisite</span>
+		<span>What it does</span>
+	</div>
+	{
+		rows.map((d) => (
+			<details
+				class="ab-inv"
+				id={d.anchor}
+				data-over={d.level ? Array.from({ length: d.level - 1 }, (_, n) => n + 1).join(' ') : undefined}
+				data-field={d.field && slugify(d.field)}
+				data-text={plain(`${d.name} ${d.prerequisite ?? ''} ${d.summaryHtml} ${d.html}`)}
+			>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">{d.name}</span>
+					<span class={d.short ? 'ab-inv__pre' : 'ab-inv__pre ab-inv__pre--none'}>{d.short || '—'}</span>
+					<span class="ab-inv__sum" set:html={d.summaryHtml} />
+				</summary>
+				<div class="ab-inv__body">
+					{d.prerequisite && (
+						<p class="ab-feat__pre">
+							<em>{d.prerequisite}</em>
+						</p>
+					)}
+					<Fragment set:html={d.html} />
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	const tools = document.querySelector<HTMLElement>('[data-ab-disc-tools]');
+	if (tools) {
+		const table = document.querySelector<HTMLElement>('[data-ab-disc-table]')!;
+		const items = [...table.querySelectorAll<HTMLDetailsElement>('details.ab-inv')];
+		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
+		const count = tools.querySelector<HTMLElement>('[data-count]')!;
+		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
+		const total = items.length;
+
+		function draw() {
+			const words = q.value.toLowerCase().replace(/[’‘]/g, "'").split(/\s+/).filter(Boolean);
+			for (const item of items) {
+				const fits = words.every((word) => (item.dataset.text ?? '').includes(word));
+				// A row opened from a link stays, whatever the search says.
+				item.hidden = !fits && !item.hasAttribute('data-pinned');
+			}
+			const shown = items.filter((i) => getComputedStyle(i).display !== 'none').length;
+			table.hidden = shown === 0;
+			empty.hidden = shown > 0;
+			count.textContent = shown === total ? `${total} discoveries` : `${shown} of ${total} shown`;
+		}
+
+		/** Opens the row a #link points at, and keeps it shown even if the filters hide it. */
+		function openFromHash() {
+			const id = decodeURIComponent(location.hash.slice(1));
+			const target = id ? document.getElementById(id) : null;
+			for (const i of items) if (i !== target) i.removeAttribute('data-pinned');
+			if (!(target instanceof HTMLDetailsElement) || !items.includes(target)) return draw();
+			target.setAttribute('data-pinned', '');
+			target.open = true;
+			draw();
+			target.scrollIntoView({ block: 'start' });
+		}
+
+		q.addEventListener('input', draw);
+		document.addEventListener('ab-disc-change', draw);
+		window.addEventListener('hashchange', openFromHash);
+		openFromHash();
+	}
+</script>

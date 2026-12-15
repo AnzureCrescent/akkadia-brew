@@ -6,6 +6,12 @@
 
 - date: 2026-12-15
   system: dnd
+  title: The alchemist
+  link: /dnd/classes/alchemist/
+  note: "A new class that throws bombs every turn, brews Magic Shop potions from its own reagent dice, learns discoveries, and picks one of seven fields of study. Bombs gets five new bombs anyone can buy or brew, a second load for the shrapnel bomb, and a rule on how loud bombs are. The Magic Shop adds the potions of mind reading and of hill and stone giant strength, and the oil of etherealness."
+
+- date: 2026-12-15
+  system: dnd
   title: Resins
   link: /dnd/mundane-items/#resins
   note: "Mundane Items gets a Resins section: burning, flametongue and frost oils that add fire or cold to a weapon's hits for a minute, and silver oil, which makes a weapon or five pieces of ammunition count as silvered for an hour. All have formulas on Recipes. Basic poison now costs 50 gp, and the Magic Shop adds the restorative ointment, a jar of healing doses."

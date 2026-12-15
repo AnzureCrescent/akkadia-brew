@@ -77,6 +77,14 @@
   catalysts: [Torpor, Avidity, Lunacy]
 - brew: Potion of Heroism
   catalysts: [Torpor, Hubris, Hubris, Lunacy]
+- brew: Potion of Hill Giant Strength
+  catalysts: [Torpor, Torpor, Avidity, Avidity, Avidity]
+- brew: Potion of Mind Reading
+  catalysts: [Ardor, Ardor, Lunacy]
+- brew: Potion of Stone Giant Strength
+  catalysts: [Torpor, Torpor, Avidity, Avidity, Avidity]
+- brew: Oil of Etherealness
+  catalysts: [Melancholy, Lunacy, Dread, Dread]
 - brew: Potion of Invisibility
   catalysts: [Melancholy, Melancholy, Dread, Dread]
 - brew: Potion of Resistance
@@ -242,6 +250,26 @@
   makes: 5
 - brew: Nonlethal Bomb
   catalysts: [Torpor, Lunacy]
+  tier: 1
+  makes: 5
+- brew: Painkiller Bomb
+  catalysts: [Torpor, Avidity, Avidity]
+  tier: 1
+  makes: 5
+- brew: Arcano Bomb
+  catalysts: [Choler, Lunacy]
+  tier: 2
+  makes: 5
+- brew: Slime Bomb
+  catalysts: [Ardor, Torpor]
+  tier: 1
+  makes: 5
+- brew: Venom Bomb
+  catalysts: [Torpor, Rancor, Rancor]
+  tier: 1
+  makes: 5
+- brew: Black Powder Bomb
+  catalysts: [Choler, Choler, Hubris]
   tier: 1
   makes: 5
 - brew: Oil Bomb

@@ -1,0 +1,50 @@
+---
+/**
+ * The brews an Alchemist can make with reagent dice, grouped by how many dice they take (worked out from the
+ * PdA price, or from the Tier of a brew sold for gold). Data: src/lib/dnd/alchemist.ts.
+ *   <ReagentPotions />                                        every Magic Shop potion
+ *   <ReagentPotions kinds={['Resin', 'Dust']} label="Resin or dust" from={9} />  other kinds
+ */
+import type { BrewKind } from '../../lib/dnd/alchemy-recipes';
+import { getReagentBrews } from '../../lib/dnd/alchemist';
+
+interface Props {
+	kinds?: BrewKind[];
+	/** The first column's heading. */
+	label?: string;
+	/** The level of the discovery that opens these kinds. */
+	from?: number;
+}
+const { kinds = ['Potion'], label = 'Potion', from } = Astro.props;
+const groups = await getReagentBrews(kinds, from);
+---
+
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-relics ab-reagents">
+		<thead>
+			<tr>
+				<th>{label}</th>
+				<th>What it does</th>
+			</tr>
+		</thead>
+		{
+			groups.map((g) => (
+				<tbody>
+					<tr class="ab-relics__code">
+						<th colspan="2" scope="rowgroup">
+							{g.dice} reagent {g.dice === 1 ? 'die' : 'dice'}, {g.level === 3 ? '3rd' : `${g.level}th`} level
+						</th>
+					</tr>
+					{g.brews.map((p) => (
+						<tr>
+							<td>
+								<a href={p.href}>{p.name}</a>
+							</td>
+							<td>{p.summary}</td>
+						</tr>
+					))}
+				</tbody>
+			))
+		}
+	</table>
+</div>

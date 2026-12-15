@@ -1,0 +1,202 @@
+---
+title: Alchemist Class Features
+description: The alchemist's class table, hit points, proficiencies, starting equipment, bomb formulae, reagent potions, and every class feature from 1st to 20th level.
+sidebar:
+  label: Class Features
+  order: 1
+---
+
+import BombFormulae from '~/components/dnd/BombFormulae.astro';
+import ReagentPotions from '~/components/dnd/ReagentPotions.astro';
+
+<p class="ab-table-title">The Alchemist</p>
+
+<div class="ab-scroll">
+	<table class="ab-table ab-slots">
+		<thead>
+			<tr>
+				<th>Level</th>
+				<th>Proficiency<br />Bonus</th>
+				<th>Features</th>
+				<th>Formulae<br />Known</th>
+				<th>Reagent<br />Dice</th>
+				<th>Discoveries<br />Known</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr><td><b>1st</b></td><td class="ab-c">+2</td><td><a href="#bombs">Bombs</a>, <a href="#natural-philosopher">Natural Philosopher</a></td><td class="ab-c">—</td><td class="ab-c">—</td><td class="ab-c">—</td></tr>
+			<tr><td><b>2nd</b></td><td class="ab-c">+2</td><td><a href="#bomb-formulae">Bomb Formulae</a>, <a href="#field-of-study">Field of Study</a></td><td class="ab-c">3</td><td class="ab-c">—</td><td class="ab-c">—</td></tr>
+			<tr><td><b>3rd</b></td><td class="ab-c">+2</td><td><a href="#reagent">Reagent</a></td><td class="ab-c">3</td><td class="ab-c">3d10</td><td class="ab-c">—</td></tr>
+			<tr><td><b>4th</b></td><td class="ab-c">+2</td><td><a href="#ability-score-improvement">Ability Score Improvement</a>, <a href="#discoveries">Discoveries</a></td><td class="ab-c">3</td><td class="ab-c">4d10</td><td class="ab-c">2</td></tr>
+			<tr><td><b>5th</b></td><td class="ab-c">+3</td><td><a href="#flashbang">Flashbang</a></td><td class="ab-c">4</td><td class="ab-c">5d10</td><td class="ab-c">2</td></tr>
+			<tr><td><b>6th</b></td><td class="ab-c">+3</td><td><a href="#field-of-study">Field of Study</a> feature</td><td class="ab-c">4</td><td class="ab-c">6d10</td><td class="ab-c">3</td></tr>
+			<tr><td><b>7th</b></td><td class="ab-c">+3</td><td><a href="#improved-potions">Improved Potions</a></td><td class="ab-c">5</td><td class="ab-c">7d10</td><td class="ab-c">3</td></tr>
+			<tr><td><b>8th</b></td><td class="ab-c">+3</td><td><a href="#ability-score-improvement">Ability Score Improvement</a></td><td class="ab-c">5</td><td class="ab-c">8d10</td><td class="ab-c">3</td></tr>
+			<tr><td><b>9th</b></td><td class="ab-c">+4</td><td>—</td><td class="ab-c">6</td><td class="ab-c">9d10</td><td class="ab-c">4</td></tr>
+			<tr><td><b>10th</b></td><td class="ab-c">+4</td><td><a href="#field-of-study">Field of Study</a> feature</td><td class="ab-c">6</td><td class="ab-c">10d10</td><td class="ab-c">4</td></tr>
+			<tr><td><b>11th</b></td><td class="ab-c">+4</td><td><a href="#evasion">Evasion</a></td><td class="ab-c">7</td><td class="ab-c">11d10</td><td class="ab-c">4</td></tr>
+			<tr><td><b>12th</b></td><td class="ab-c">+4</td><td><a href="#ability-score-improvement">Ability Score Improvement</a></td><td class="ab-c">7</td><td class="ab-c">12d10</td><td class="ab-c">4</td></tr>
+			<tr><td><b>13th</b></td><td class="ab-c">+5</td><td>—</td><td class="ab-c">8</td><td class="ab-c">13d10</td><td class="ab-c">5</td></tr>
+			<tr><td><b>14th</b></td><td class="ab-c">+5</td><td><a href="#improved-potions">Improved Potions</a></td><td class="ab-c">8</td><td class="ab-c">14d10</td><td class="ab-c">5</td></tr>
+			<tr><td><b>15th</b></td><td class="ab-c">+5</td><td><a href="#blast-coating">Blast Coating</a></td><td class="ab-c">9</td><td class="ab-c">15d10</td><td class="ab-c">5</td></tr>
+			<tr><td><b>16th</b></td><td class="ab-c">+5</td><td><a href="#ability-score-improvement">Ability Score Improvement</a></td><td class="ab-c">9</td><td class="ab-c">16d10</td><td class="ab-c">5</td></tr>
+			<tr><td><b>17th</b></td><td class="ab-c">+6</td><td>—</td><td class="ab-c">10</td><td class="ab-c">17d10</td><td class="ab-c">6</td></tr>
+			<tr><td><b>18th</b></td><td class="ab-c">+6</td><td><a href="#field-of-study">Field of Study</a> feature</td><td class="ab-c">10</td><td class="ab-c">18d10</td><td class="ab-c">6</td></tr>
+			<tr><td><b>19th</b></td><td class="ab-c">+6</td><td><a href="#ability-score-improvement">Ability Score Improvement</a></td><td class="ab-c">11</td><td class="ab-c">19d10</td><td class="ab-c">6</td></tr>
+			<tr><td><b>20th</b></td><td class="ab-c">+6</td><td><a href="#philosophers-stone">Philosopher's Stone</a></td><td class="ab-c">11</td><td class="ab-c">20d10</td><td class="ab-c">6</td></tr>
+		</tbody>
+	</table>
+</div>
+
+As an alchemist, you gain the following class features.
+
+## Hit Points
+
+<div class="ab-statlines">
+
+**Hit Dice:** 1d6 per alchemist level
+
+**Hit Points at 1st Level:** 6 + your Constitution modifier
+
+**Hit Points at Higher Levels:** 1d6 (or 4) + your Constitution modifier per alchemist level after 1st
+
+</div>
+
+## Proficiencies
+
+<div class="ab-statlines">
+
+**Armor:** Light armor
+
+**Weapons:** Simple weapons, [bombs](/dnd/weapons/thrown/#exotic-thrown-weapons)
+
+**Tools:** Alchemist's supplies, herbalism kit
+
+</div>
+
+<div class="ab-statlines">
+
+**Saving Throws:** Dexterity, Intelligence
+
+**Skills:** Choose three from Arcana, History, Insight, Medicine, Nature, Perception, Sleight of Hand, and Survival
+
+</div>
+
+## Equipment
+
+You start with the following equipment, in addition to the equipment granted to you by your background:
+
+- (*a*) a [light crossbow](/dnd/weapons/crossbows/crossbow-light-standard/) and 20 bolts or (*b*) any simple weapon
+- (*a*) an explorer's pack or (*b*) a scholar's pack
+- Alchemist's supplies and (*a*) a vial of [alchemical acid](/dnd/mundane-items/#alchemical-acid), (*b*) a vial of [alchemical fire](/dnd/mundane-items/#alchemical-fire), or (*c*) a vial of [basic poison](/dnd/mundane-items/#basic-poison)
+- Leather armor and a [dagger](/dnd/weapons/blades/dagger/)
+
+## Bombs
+
+At 1st level, you can create volatile alchemical [bombs](/dnd/weapons/thrown/#exotic-thrown-weapons) using your alchemist's supplies. Whenever you take a short or long rest, you can create a number of bombs equal to 10 plus twice your alchemist level. For you, the cost of the materials necessary to create these bombs is negligible: they take no catalysts and no alchemy check. After 24 hours, an unused bomb becomes inert.
+
+Instead of making an attack with a bomb using the Attack action, once per turn you can take the Use an Object action to prime a bomb with explosive reagents and throw it, increasing the bomb's explosive potential and allowing you to deal additional damage. When you do so, you can add your Intelligence modifier, instead of Dexterity, to the bomb's damage roll. Additionally, when you throw a bomb in this way, its damage increases by 1d10 when you reach 5th level in this class (2d10), 11th level (3d10), and 17th level (4d10).
+
+***Saving Throws.*** When your bombs call for a saving throw, they use your [Alchemy DC](/dnd/crafting/alchemy/#alchemy-saving-throws), like any bomb brewed with alchemy:
+
+<p class="ab-formula">**Alchemy DC** = 8 + your proficiency bonus with alchemist's supplies + your Intelligence or Wisdom modifier (your choice)</p>
+
+## Natural Philosopher
+
+You have learned many things about alchemy during your studies. Starting at 1st level, you can add half your proficiency bonus, rounded up, to any ability check you make to identify herbs, potions, poisons, or other alchemical substances, to any check you make to [gather](/dnd/crafting/#gathering) catalysts, and to any [alchemy](/dnd/crafting/alchemy/#the-alchemy-check) or [poison making](/dnd/crafting/#making-things) check. This bonus stacks with your normal proficiency bonus, if you would add that already.
+
+## Bomb Formulae
+
+By 2nd level, your research has granted you insight into new alchemical formulations for your bombs. Select three bomb formulae from the list below. These are types of bomb, not the catalyst [formulae](/dnd/crafting/alchemy/#formulae) that every alchemical brew has. Once per turn, when you take the Use an Object action to throw a bomb, you can apply a formula you know to it, turning it into that type of bomb. You can't apply a formula to a bomb that is already another type.
+
+When you gain certain levels in this class, you learn additional formulae of your choice, as shown in the Formulae Known column of the Alchemist table. Additionally, when you gain a level in this class, you can choose one of the formulae you know and replace it with another formula.
+
+A formula that changes a bomb's damage dice changes all of them, including the extra dice from your level and your [reagent dice](#reagent-dice). At 5th level, for example, an acid bomb deals 2d4 acid damage instead of 2d10 fire damage.
+
+When you apply the oil formula, the next time a creature coated in the oil takes fire damage, it takes an extra 1d6 fire damage for each die of fire damage rolled, up to a maximum number of extra dice equal to half your alchemist level (rounded up).
+
+<BombFormulae />
+
+## Field of Study
+
+While all alchemists share a common knowledge base, most specialize in a particular field of study. When you reach 2nd level, you select your [field of study](/dnd/classes/alchemist/#fields-of-study), which grants you features at 2nd, 6th, 10th, and 18th level.
+
+A formula granted by your field of study doesn't count against the total number of formulae you know.
+
+## Reagent
+
+Starting at 3rd level, you have a collection of powerful alchemical reagents, represented by a pool of reagent dice, that you can spend to brew potions or magnify the power of your explosives.
+
+### Reagent Dice
+
+You start with three reagent dice, which are d10s, and you gain additional reagent dice as you gain levels in this class, as shown in the Reagent Dice column of the Alchemist table. You regain all expended reagent dice when you finish a long rest.
+
+When you take the Use an Object action to prime and throw a bomb, you can expend a number of reagent dice up to your proficiency bonus and add the dice to the bomb's damage roll.
+
+### Reagent Synthesis
+
+When you finish a short rest, you can regain all of your expended reagent dice that you haven't used to brew potions. Once you do so, you can't do so again until you finish a long rest.
+
+### Brewing Potions
+
+You can spend 10 minutes and expend any number of reagent dice to brew potions. Brewing this way takes no catalysts and no alchemy check, so you can't add [alchemical modifiers or extra catalysts](/dnd/crafting/alchemy/#enhancing-a-potion) to these potions. They retain their potency until you finish a long rest, after which they become inert, and they take no [loadout](/dnd/magic-items/rules/#your-loadout) slots. If a potion calls for a saving throw, it uses your Alchemy DC or the DC in its description, whichever is higher.
+
+You can brew any potion sold at the [Magic Shop](/dnd/shops/magic-shop/). It costs 1 reagent die for every 4 PdA of its price, rounded up. You can brew potions that cost 1 reagent die at 3rd level, 2 dice at 7th level, and 3 or more at 14th level.
+
+<ReagentPotions />
+
+## Discoveries
+
+In the course of your research, you have made a number of discoveries regarding the nature of alchemy. At 4th level, you gain two discoveries of your choice from [Discoveries](/dnd/classes/alchemist/discoveries/). When you gain certain alchemist levels, you gain additional discoveries of your choice, as shown in the Discoveries Known column of the Alchemist table.
+
+Additionally, when you learn a new discovery, you can choose one of the discoveries you know and replace it with another discovery that you could learn at that level.
+
+## Ability Score Improvement
+
+When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature.
+
+Alternatively, as an alchemist, when you gain an ability score improvement, you can instead choose to learn a new [discovery](#discoveries) for which you meet the prerequisites.
+
+## Flashbang
+
+Beginning at 5th level, you carry a supply of concussive explosives that help you escape from perilous situations. As a bonus action, you can throw one of these explosives at your feet, disorienting and distracting nearby foes. Each creature within 5 feet of you can't take reactions until the start of its next turn.
+
+## Improved Potions
+
+At 7th level, you can [brew potions](#brewing-potions) that cost 2 reagent dice, and at 14th level, those that cost 3 or more.
+
+## Evasion
+
+Beginning at 11th level, when you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail.
+
+## Blast Coating
+
+Starting at 15th level, you automatically succeed on saving throws against your own bombs and never take damage from them.
+
+## Philosopher's Stone
+
+At 20th level, you unlock the crowning achievement of all alchemy: a philosopher's stone, a dynamo of alchemical energy in a fist-sized glowing jewel. You can construct your philosopher's stone using your alchemist's supplies, one of each of the nine [catalysts](/dnd/crafting/materials/catalysts/), all of them Tier 2 or higher, and 7 [DT](/dnd/checkpoints-and-downtime/#downtime-dt). It takes no alchemy check. You can only have one philosopher's stone at a time, and only you can gain the stone's benefits. As long as you possess the stone, you gain the following benefits:
+
+- Whenever you finish a short rest, you regain all expended reagent dice.
+- You can brew potions with your reagent dice as an action, instead of in 10 minutes.
+- You age 10 times slower than normal, and your age can't be magically changed.
+
+Additionally, you learn the nuclear bomb formula, which doesn't count against the total number of formulae you know.
+
+### Nuclear Bomb
+
+By replacing your bomb's explosive contents with your philosopher's stone, you can change it into a nuclear bomb. A nuclear bomb deals 10d10 + 100 force damage instead of its normal fire damage, has a blast radius of 1 mile, and completely destroys the philosopher's stone. Your Intelligence modifier, the extra dice from your level, and your reagent dice don't add to this damage. You can't empty a nuclear bomb to remove its blast radius, and a bomb you've already emptied can't become one.
+
+Additionally, each creature within the blast radius that fails its saving throw takes the full bomb damage rolled, or half on a successful save. Creatures within 60 feet can't avoid this damage with Evasion or other features or spells.
+
+## Multiclassing
+
+<div class="ab-statlines">
+
+**Ability Score Minimum.** As a multiclass character, you must have an Intelligence score of at least 13 to take your first level in this class, or to take a level in another class if you already have levels in this class.
+
+**Proficiencies Gained.** If alchemist isn't your initial class, you gain the following proficiencies when you take your first level in it: light armor and [bombs](/dnd/weapons/thrown/#exotic-thrown-weapons).
+
+**Alchemy DC.** Even if you aren't proficient with alchemist's supplies, you add your proficiency bonus to the Alchemy DC of the bombs and potions you make with this class's features.
+
+</div>

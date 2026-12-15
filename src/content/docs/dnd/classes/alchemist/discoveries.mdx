@@ -1,0 +1,35 @@
+---
+title: Discoveries
+description: The alchemist's 28 discoveries in one table, with filters for your alchemist level and field of study, and the concoctions, drugs, resins and dusts some of them open.
+tableOfContents: false
+sidebar:
+  order: 2
+---
+
+import DiscoveryList from '~/components/dnd/DiscoveryList.astro';
+import ReagentPotions from '~/components/dnd/ReagentPotions.astro';
+
+{/* The discoveries come from src/content/dnd/discoveries.yaml; <DiscoveryList /> draws the filters and the
+table. The brew tables come from the same list as the Recipes page (src/lib/dnd/alchemist.ts). */}
+
+If a discovery has prerequisites, you must meet them to learn it. You can learn the discovery at the same time that you meet its prerequisites. You can only learn a discovery once, unless otherwise specified.
+
+<DiscoveryList />
+
+## Brews From Discoveries
+
+[Alchemy of Transformation](#alchemy-of-transformation), [Alchemy of Influence](#alchemy-of-influence) and [Alchemy of Ascendancy](#alchemy-of-ascendancy) each let you spend reagent dice on another kind of brew. These brews follow the rules of [Brewing Potions](/dnd/classes/alchemist/class-features/#brewing-potions), and they need the same alchemist level as a potion of the same cost: 3rd level for 1 reagent die, 7th for 2, and 14th for 3 or more.
+
+A brew sold at the Magic Shop costs 1 reagent die for every 4 PdA of its price, rounded up. A brew sold for gold costs 1 reagent die at Tier 1, 2 at Tier 2, 4 at Tier 3, and 8 at Tier 4.
+
+### Concoctions
+
+<ReagentPotions kinds={['Concoction']} label="Concoction" from={5} />
+
+### Drugs
+
+<ReagentPotions kinds={['Drug']} label="Drug" from={7} />
+
+### Resins and Dusts
+
+<ReagentPotions kinds={['Resin', 'Dust']} label="Resin or dust" from={9} />

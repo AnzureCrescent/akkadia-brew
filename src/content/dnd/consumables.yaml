@@ -705,6 +705,52 @@
   text: |
     When you drink this potion, you gain a flying speed equal to your walking speed for 1 hour and can hover. If you're in the air when the potion wears off, you fall unless you have some other means of staying aloft. This potion's clear liquid floats at the top of its container and has cloudy white impurities drifting in it.
 
+- name: Potion of Giant Strength
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "Your Strength score becomes a giant's for 1 hour: 21 or 23, by the kind of giant."
+  text: |
+    When you drink this potion, your Strength score changes for 1 hour. The type of giant determines the score, as shown in the Potion of Giant Strength table. The potion has no effect on you if your Strength is equal to or greater than that score.
+
+    This potion's transparent liquid has floating in it a sliver of fingernail from a giant of the appropriate type.
+
+    {table}
+  variant_label: Potion
+  variants:
+    - name: Hill giant
+      full: Potion of Hill Giant Strength
+      tier: 2
+      price: 12
+      summary: "Your Strength score becomes 21 for 1 hour, unless it's already that high."
+      table: { Strength: "21" }
+    - name: Stone giant
+      full: Potion of Stone Giant Strength
+      tier: 3
+      price: 24
+      summary: "Your Strength score becomes 23 for 1 hour, unless it's already that high."
+      table: { Strength: "23" }
+
+- name: Potion of Mind Reading
+  tier: 2
+  price: 8
+  type: Potion
+  book: DMG
+  srd: true
+  summary: "The detect thoughts spell (save DC 13): read the thoughts of the creatures around you."
+  text: |
+    When you drink this potion, you gain the effect of the *detect thoughts* spell (save DC 13). The potion's dense, purple liquid has an ovoid cloud of pink floating in it.
+
+- name: Oil of Etherealness
+  tier: 3
+  price: 20
+  type: Concoction
+  book: DMG
+  srd: true
+  summary: "Rubbed on over 10 minutes, it takes a Medium or smaller creature to the Ethereal Plane, as etherealness, for 1 hour."
+  text: |
+    Beads of this cloudy gray oil form on the outside of its container and quickly evaporate. The oil can cover a Medium or smaller creature, along with the equipment it's wearing and carrying (one additional vial is required for each size category above Medium). Applying the oil takes 10 minutes. The affected creature then gains the effect of the *etherealness* spell for 1 hour.
+
 - name: Potion of Gaseous Form
   tier: 2
   price: 8

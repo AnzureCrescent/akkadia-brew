@@ -1,0 +1,43 @@
+---
+title: Alchemist
+description: Scientists of the volatile who throw bombs, brew potions from reagent dice, make discoveries, and specialize in one of seven Fields of Study.
+sidebar:
+  label: Alchemist overview
+  order: 0
+---
+
+import SectionCards from '~/components/SectionCards.astro';
+import Subclasses from '~/components/dnd/Subclasses.astro';
+import ClassGlance from '~/components/dnd/ClassGlance.astro';
+
+<ClassGlance
+	cells={[
+		['Hit Die', 'd6'],
+		['Key abilities', 'Int, then Dex'],
+		['Saving throws', 'Dexterity, Intelligence'],
+		['Armor', 'Light armor'],
+		['Weapons', 'Simple weapons, bombs'],
+		['Role', 'Bombs and potions', '/dnd/classes/alchemist/class-features/#bombs'],
+	]}
+/>
+
+<SectionCards
+	cards={[
+		{
+			title: 'Class Features',
+			text: 'The class table, hit points, proficiencies, equipment, bombs and their formulae, reagent potions, and every feature from 1st to 20th level.',
+			href: '/dnd/classes/alchemist/class-features/',
+		},
+		{
+			title: 'Discoveries',
+			text: 'Every discovery in one table you can filter, and the brews some of them open.',
+			href: '/dnd/classes/alchemist/discoveries/',
+		},
+	]}
+/>
+
+## Fields of Study
+
+All alchemists learn the basics of their science: the elements, chemical reactions, and alchemical formulae. Beyond that, alchemists pick up a specialty which they practice and research in depth. Some focus on the healing arts, and some focus on destruction, where others focus on research or potion-brewing. Fields of study are as varied as the alchemists which research them and have applications equally as diverse. The following are available, each on its own page.
+
+<Subclasses class="Alchemist" />

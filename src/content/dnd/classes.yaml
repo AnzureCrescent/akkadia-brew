@@ -4,6 +4,11 @@
 #   summary: one line on how the class plays
 #   href:    its own pages on the site, if it has them (the card then links there)
 
+- name: Alchemist
+  role: Martial
+  summary: A scientist of the volatile who throws bombs every turn, brews potions from reagent dice, and digs deep into one field of study.
+  href: /dnd/classes/alchemist/
+
 - name: Artificer
   role: Half Caster
   summary: A magical inventor who channels spells through tools and infused gear, played from the books or as the Alternate Artificer.

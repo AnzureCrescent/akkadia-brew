@@ -1,0 +1,37 @@
+---
+/**
+ * The Alchemist's bomb formulae: the bombs it can learn, with their damage and save from the Bombs page and
+ * a line on what each adds. Data: src/lib/dnd/alchemist.ts.
+ *   <BombFormulae />
+ */
+import { getBombFormulae } from '../../lib/dnd/alchemist';
+
+const formulae = await getBombFormulae();
+---
+
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-relics ab-formulae">
+		<thead>
+			<tr>
+				<th>Formula</th>
+				<th>Damage</th>
+				<th>Save</th>
+				<th>What it adds</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				formulae.map((f) => (
+					<tr class:list={{ 'ab-formulae__none': f.damage === '—' && f.save === '—' }}>
+						<td>
+							<a href={f.href}>{f.name}</a>
+						</td>
+						<td>{f.damage}</td>
+						<td>{f.save}</td>
+						<td>{f.adds}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>

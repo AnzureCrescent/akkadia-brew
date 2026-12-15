@@ -32,4 +32,4 @@
 
 - name: Insidious
   dc: 3
-  text: The potion's effect is veiled from magic such as *identify*, and you can make the potion look like another potion of the same Tier. Another alchemist can identify it by making an alchemy check against your alchemy DC.
+  text: The potion's effect is veiled from magic such as *identify*, and you can make the potion look like another potion of the same Tier. Another creature can identify it by making an alchemy check against your alchemy DC.

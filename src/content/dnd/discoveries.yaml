@@ -1,0 +1,205 @@
+# The alchemist's discoveries, shown on /dnd/classes/alchemist/discoveries/ in one table, A to Z
+# (see src/lib/dnd/alchemist.ts).
+#
+# Each discovery:
+#   name:     as in the brew. Names must be different from each other.
+#   level:    the alchemist level it needs. Leave it out if there is none.
+#   field:    the Field of Study it needs, such as Venomsmith. Leave it out if there is none.
+#   summary:  one line for the table (Claude's words); *italics* work.
+#   text:     the rules (Markdown: paragraphs, "- " lists, tables, *italics*, **bold**, [links](/dnd/...)).
+#
+# Changed from the book on purpose (the user's decisions, 2026-12-15): the three "Alchemy of" discoveries open
+# a kind of brew instead of a few potions the class already brews; Syringe gives a save; Recycled Potions takes
+# only reagent potions; Fire Brand grows with alchemist levels; Dynamo Charger recharges on a long rest.
+
+- name: Advanced Poisoner
+  level: 13
+  field: Venomsmith
+  summary: "Brew six deadly poisons with reagent dice, from drow poison to wyvern poison."
+  text: |
+    Your morbid research into the most vicious, exotic poisons has revealed how to synthesize the following poisons when you brew potions:
+
+    | Poison | Cost |
+    | :-- | :-- |
+    | Burnt Othur Fumes | 3 reagent dice |
+    | Crawler Mucus | 3 reagent dice |
+    | Drow Poison | 3 reagent dice |
+    | Pale Tincture | 4 reagent dice |
+    | Midnight Tears | 5 reagent dice |
+    | Wyvern Poison | 6 reagent dice |
+
+- name: Alchemy of Ascendancy
+  level: 9
+  summary: "Brew resins and dusts with your reagent dice, not only potions."
+  text: |
+    A breakthrough in your alchemical studies has revealed the formulation of several potent brews. When you brew potions with your reagent dice, you can also brew [resins and dusts](#resins-and-dusts).
+
+- name: Alchemy of Influence
+  level: 7
+  summary: "Brew drugs with your reagent dice, not only potions."
+  text: |
+    Your alchemical research has revealed many of the basic chemicals that govern body and mind. When you brew potions with your reagent dice, you can also brew [drugs](#drugs). You don't need a poisoner's kit to brew them this way.
+
+- name: Alchemy of Transformation
+  level: 5
+  summary: "Brew concoctions with your reagent dice, not only potions."
+  text: |
+    You have mastered the alchemical secrets of shifting matter. When you brew potions with your reagent dice, you can also brew [concoctions](#concoctions).
+
+- name: Arcane Study
+  summary: "Three wizard cantrips."
+  text: |
+    You learn three cantrips of your choice from the wizard spell list. Intelligence is your spellcasting ability for your wizard spells.
+
+- name: Ballistics Research
+  summary: "Two more bomb formulae."
+  text: |
+    You learn two additional [bomb formulae](/dnd/classes/alchemist/class-features/#bomb-formulae).
+
+- name: Battle Training
+  summary: "Proficiency with martial weapons and shields."
+  text: |
+    You gain proficiency with martial weapons and shields.
+
+- name: Buffered Metabolism
+  level: 13
+  field: Xenoalchemist
+  summary: "As a reaction, spend reagent dice to reduce damage you take."
+  text: |
+    As a reaction when you take damage, you can expend any number of reagent dice up to your proficiency bonus to reduce the amount of damage taken by the total rolled on the dice.
+
+- name: Clotting Agent
+  summary: "More maximum hit points: your alchemist level + your Constitution modifier."
+  text: |
+    You have developed a serum that thickens your blood. Your hit point maximum increases by your alchemist level + your Constitution modifier, and increases by 1 again whenever you gain a level in this class.
+
+- name: Craft Homunculus
+  summary: "A construct familiar that can attack, linked to you at any distance."
+  text: |
+    Using a special alchemical process requiring 8 hours of work, which can be performed over the course of a long rest or by spending 1 [DT](/dnd/checkpoints-and-downtime/#downtime-dt) between sessions, you can create a homunculus. A homunculus functions as a familiar summoned by the *find familiar* spell, with several differences:
+
+    - The telepathic link between you and your homunculus functions at any distance, provided you and your homunculus are on the same plane of existence.
+    - You can't dismiss your homunculus as you would a familiar.
+    - Your homunculus is a construct and can't assume a different form.
+    - Your homunculus can take the Attack action on its turn.
+
+    When your homunculus dies, its body remains, and can be reanimated in a procedure requiring 1 hour of work, which can be performed over the course of a short or long rest.
+
+- name: Demolition Spree
+  level: 13
+  field: Mad Bomber
+  summary: "Split a primed bomb into several, one per damage die, each at its own target."
+  text: |
+    When you take the Use an Object action to prime and throw a bomb, you can throw a number of bombs equal to the number of the bomb's damage dice, instead of only one. Each bomb you throw deals 1d10 damage plus your Intelligence modifier and can't target the same creature or space. You must spend reagent dice separately on these bombs and can apply a bomb formula to only one of them.
+
+- name: Dynamo Charger
+  level: 13
+  field: Dynamo Engineer
+  summary: "Once per long rest, get back 2 spell slots stored in dynamos when you finish a short rest."
+  text: |
+    You've invented a device that rapidly recharges your spell dynamos. When you finish a short rest, you can regain 2 expended spell slots stored in dynamos. You can configure these dynamos immediately. Once you do so, you can't do so again until you finish a long rest.
+
+- name: Explosive Missile
+  summary: "Load a bomb onto a crossbow bolt as a bonus action: a primed bomb's damage, with no blast."
+  text: |
+    As a bonus action, you can load one of your bombs onto the head of a crossbow bolt. Instead of its normal damage, this bolt deals damage as if the bomb had been primed with the Use an Object action, but doesn't have a blast radius. Only one of your bombs can be loaded onto a bolt at a time, and you can't fire an explosive bolt on the same turn you throw a bomb.
+
+- name: Fire Brand
+  summary: "As a bonus action, your melee weapon deals 1d6 more fire damage this turn, up to 4d6."
+  text: |
+    You can mix your bomb's contents together and apply the fiery concoction to a melee weapon you are holding as a bonus action. Until the end of your turn, this melee weapon deals an additional 1d6 fire damage on a hit. This bonus damage increases by 1d6 when you reach 5th level in this class (2d6), 11th level (3d6), and 17th level (4d6).
+
+- name: Fire Eater
+  summary: "Drink a bomb and breathe it out as a 15-foot cone of a primed bomb's damage, burning yourself a little."
+  text: |
+    Instead of throwing a bomb, you can use an action to drink its contents and spit them out in a 15-foot cone. Each creature within the cone must make a Dexterity saving throw against your Alchemy DC. On a failed save, a creature takes fire damage as if the bomb had been primed and thrown with the Use an Object action, or half as much on a successful save. When you use this ability, you take 1d4 fire damage for each of your bomb's damage dice.
+
+- name: Fire in the Hole
+  level: 9
+  summary: "Your bombs' save DC goes up by half your proficiency bonus."
+  text: |
+    You have tweaked your bomb's formula to increase its explosive yield. The saving throw DC of the bombs you make with your [Bombs](/dnd/classes/alchemist/class-features/#bombs) feature increases by half your proficiency bonus, rounded down.
+
+- name: Fortified Serum
+  level: 13
+  field: Apothecary
+  summary: "Your healing potions also give resistance to nonmagical weapon damage for a turn."
+  text: |
+    Whenever a creature regains hit points by drinking one of your potions, it gains resistance to bludgeoning, piercing, and slashing damage from nonmagical weapons until the end of its next turn.
+
+- name: Grenadier
+  summary: "After priming and throwing a bomb, attack with a weapon as a bonus action."
+  text: |
+    When you take the Use an Object action to prime and throw a bomb, you can use your bonus action to make an attack with a weapon that isn't two-handed.
+
+- name: Hemoreagent
+  level: 17
+  summary: "Add up to 5 free reagent dice to a bomb, taking 1d6 necrotic damage for each."
+  text: |
+    When you take the Use an Object action to throw a bomb, you can convert a measure of your own blood into reagents. You can add five or fewer reagent dice to the bomb's damage roll, and you take 1d6 necrotic damage for each reagent die added. This damage can't be avoided or reduced.
+
+- name: Lazarus Bolt
+  level: 9
+  summary: "Once per short rest, bring back a creature that died within the last minute."
+  text: |
+    You've discovered a radical necromantic workaround: restoring life with direct electricity to the heart. As an action, you can drive a bolt into the torso of a creature within 5 feet of you that has died within the last minute and shock it back to life. That creature returns to life with 1 hit point. This feature can't return to life a creature that lacks a heart, a creature that has died of old age, or a creature that is missing vital organs.
+
+    Once you use this ability, you can't use it again until you finish a short or long rest.
+
+- name: Magnified Blast
+  level: 17
+  summary: "When you add reagent dice to a bomb, its blast grows by 5 feet for every 2 dice."
+  text: |
+    Thanks to a new internal design for your bombs, you have expanded their blast radius and magnitude. Whenever you add reagent dice to your bomb's damage, you can also choose to expand the bomb's blast radius by a distance of up to 5 feet per two reagent dice spent.
+
+- name: Ooze Cowboy
+  level: 13
+  field: Ooze Rancher
+  summary: "Your oozes are faster, hit harder, and can be ridden."
+  text: |
+    Tired of waiting for your oozes to catch up with you, you've modified your formula to make extra fast slimes! All slimes you make have a movement speed of 30 feet, if it were lower. Additionally, you can ride any ooze you make of Medium size or larger as a mount. You and your equipment suffer no ill effect from touching your oozes directly. Lastly, your oozes add your proficiency bonus to their damage rolls and initiative rolls.
+
+- name: Poisoner
+  summary: "Proficiency with the poisoner's kit, and brew poisons and antitoxin with reagent dice."
+  text: |
+    Your research into poisonous compounds has taught you how to concoct lethal toxins. You gain proficiency with the poisoner's kit. Additionally, you can craft the following poisons when you brew potions, which use your Alchemy DC or their normal save DC, whichever is higher:
+
+    | Brew | Cost |
+    | :-- | :-- |
+    | 2 × [Basic Poison](/dnd/mundane-items/#basic-poison) | 1 reagent die |
+    | 2 × [Antitoxin](/dnd/mundane-items/#antitoxin) | 1 reagent die |
+    | Potion of Poison | 2 reagent dice |
+    | Oil of Taggit | 2 reagent dice |
+    | Serpent Venom | 2 reagent dice |
+    | Truth Serum | 2 reagent dice |
+
+- name: Precision Explosives
+  summary: "Keep one creature in your bomb's blast completely safe."
+  text: |
+    You have modified your bombs to have narrow gaps in their explosions, perfect for keeping some creatures safe from the blast. You can choose one creature in the blast radius of a bomb other than the target to automatically succeed on its saving throw against the bomb and take no damage from it.
+
+- name: Reactionary Gulp
+  level: 17
+  summary: "Drink a potion as a reaction when a creature damages you."
+  text: |
+    By keeping your potions organized on a bandolier or in a series of pouches, you can quickly draw them in a moment's notice. Immediately after you take damage from a creature you can see, you can use your reaction to drink a potion.
+
+- name: Recycled Potions
+  level: 9
+  summary: "Turn unused reagent potions back into reagent dice."
+  text: |
+    When you brew potions, you can distill unused potions you have already brewed with reagent dice, recovering the reagents stored within. You convert each of them into the reagent dice it cost, and you can choose to expend those dice to create new potions. You can't gain more than your maximum number of reagent dice using this ability.
+
+- name: Syringe
+  summary: "Inject a potion as a bonus action, even into an enemy."
+  text: |
+    Using a sophisticated hypodermic needle, you can more quickly administer potions and poisons. As a bonus action, you can inject a potion into yourself or a willing creature within 5 feet of you, granting the benefits of the potion as if it were drunk normally.
+
+    You can inject a potion into an unwilling creature with a successful melee attack. That creature must make a Constitution saving throw against your Alchemy DC. On a success, the potion is wasted and has no effect on it.
+
+- name: Tri-Mutation
+  level: 13
+  field: Mutagenist
+  summary: "Once per long rest, have every one of your mutagens at once for 1 minute."
+  text: |
+    You've developed a powerful, but fleeting way of blending your mutagens together. When you inject yourself with a mutagen, you can choose to inject a tri-mutagen, which grants you the benefit of all your mutagens at once. This benefit lasts for 1 minute, or until you use your bonus action to inject yourself with a different mutagen. Once you use this ability, you can't use it again until you finish a long rest.
