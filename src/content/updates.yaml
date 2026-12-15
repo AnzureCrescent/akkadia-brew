@@ -6,15 +6,10 @@
 
 - date: 2026-12-14
   system: dnd
-  title: Mundane brews
-  link: /dnd/crafting/alchemy/#mundane-brews
-  note: "Bombs and alchemical concoctions are mundane brews: no recipe, just catalysts of any kind worth half their price, so one catalyst makes two bombs. You can brew several at once, and their total price sets the time and DC. Potions and other magic brews still go by their Tier and recipe."
+  title: Alchemy formulas
+  link: /dnd/crafting/alchemy/
+  note: "Alchemy is reworked: every brew has a formula of colored catalysts, bombs and inks make five, and Recipes and the Brew Planner show what you can make with the catalysts you have. New: magic inks, antitoxin, basic poison and recovery from a failed brew."
 
-- date: 2026-12-14
-  system: dnd
-  title: Alchemy Recipes
-  link: /dnd/crafting/alchemy-recipes/
-  note: "Alchemy has a Recipes page: every brew on the site in one list, from the Magic Shop's potions to the mundane concoctions and the bombs, grouped by kind, with each one's Tier, price, time and DC."
 
 - date: 2026-12-13
   system: dnd

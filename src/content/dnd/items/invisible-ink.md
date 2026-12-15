@@ -1,9 +1,9 @@
 ---
 name: Invisible Ink
-section: Alchemical Concoctions
-kind: Alchemical concoction
+section: Inks
+kind: Ink
 cost: 15 gp
-order: 3
+order: 1
 summary: Writing that dries invisible and shows when the page is held over a flame.
 quick: [1-ounce bottle, 'Reveal: heat, 1 minute', 'Spot: DC 15 Investigation']
 ---

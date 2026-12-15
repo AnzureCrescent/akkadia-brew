@@ -1,41 +1,43 @@
 import { parse } from 'yaml';
-// Read as text rather than as a content collection, so an empty file (no recipes yet) builds quietly.
+// Read as text rather than as a content collection, so the file's checks and messages stay in one place.
 import recipesYaml from '../../content/dnd/alchemy-recipes.yaml?raw';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
 import { withBase } from '../url';
-import { ALCHEMY_TIERS, mundaneRow } from './alchemy-calc';
+import { ALCHEMY_TIERS } from './alchemy-calc';
 import { getDnd } from './data';
 import { getItems } from './items';
 import { getMagicItems, priceText } from './magic-items';
 import { getMaterials, materialHref } from './materials';
 
 /**
- * Everything alchemy makes, for /dnd/crafting/alchemy-recipes/: the magic brews in consumables.yaml
- * (potions, resins, concoctions, dusts), the mundane Alchemical Concoctions (src/content/dnd/items/),
- * and the bombs (the Bomb in weapons/thrown.yaml and the variants in bombs/). Magic brews get their recipe
- * from src/content/dnd/alchemy-recipes.yaml when one is written; mundane brews (gold prices: the
- * concoctions and the bombs) have none (Mundane Brews on the Alchemy page). Poisons and drugs come from
- * poison making, and alchemical devices are gear, so neither is here.
+ * Everything alchemy makes, with its formula, for /dnd/crafting/alchemy-recipes/ and the Brew Planner:
+ * the Magic Shop's potions, resins, concoctions and dusts (consumables.yaml), the Mundane Items that have a
+ * formula (alchemical concoctions, inks, antitoxin, basic poison), and the bombs (the Bomb in
+ * weapons/thrown.yaml and the variants in bombs/). The formulas are in src/content/dnd/alchemy-recipes.yaml.
  */
 
 export const ALCHEMY_RECIPES_PAGE = 'dnd/crafting/alchemy-recipes/';
 
-/** Alchemy's kinds of brew, in the order of What Alchemy Makes on the Alchemy page. */
-export const BREW_KINDS = ['Potion', 'Resin', 'Concoction', 'Explosive', 'Dust'] as const;
+/** The kinds of brew, in the order of What Alchemy Makes on the Alchemy page. */
+export const BREW_KINDS = ['Potion', 'Resin', 'Concoction', 'Dust', 'Ink', 'Poison', 'Explosive'] as const;
 export type BrewKind = (typeof BREW_KINDS)[number];
+/** The Magic Shop types alchemy brews; the shop's other consumables (poisons, drugs, ammunition…) have no formula yet. */
+const MAGIC_KINDS: readonly string[] = ['Potion', 'Resin', 'Concoction', 'Dust'];
+/** Mundane Items sections whose every item is a brew and needs a formula. */
+const BREW_SECTIONS: readonly string[] = ['Alchemical Concoctions', 'Inks'];
 
-export interface RecipeCatalyst {
+export interface FormulaCatalyst {
 	name: string;
-	color?: string;
+	color: string;
 	/** Its box on the Catalysts page, with the base path. */
 	href: string;
 }
 
 export interface Brew {
-	/** As shown, with curly apostrophes: "Dragon’s Dab". */
+	/** As on its own page, with curly apostrophes: "Dragon’s Dab". */
 	name: string;
-	/** Its row's id on the page. */
+	/** Its row's id on the Recipes page, and ?brew= in the Brew Planner. */
 	anchor: string;
 	kind: BrewKind;
 	/** Its page or its box, with the base path. */
@@ -43,30 +45,16 @@ export interface Brew {
 	summary: string;
 	/** "8 PdA" or "200 gp". */
 	price: string;
-	/** Its own Tier: magic brews only. */
-	tier?: number;
-	/** For a magic brew, its Tier's; for a mundane brew, the Mundane Brews row for it brewed alone. */
-	hours?: number;
-	dc?: number;
-	/** A magic brew's recipe, once written. */
-	recipe?: {
-		catalysts: RecipeCatalyst[];
-		/** How many more catalysts the Tier calls for, of the brewer's choice. */
-		free: number;
-	};
-	/** A mundane brew (Mundane Brews on the Alchemy page): no recipe, catalysts of any kind worth half its price. */
-	mundane?: {
-		/** Half its price, as it reads: "12 gp 5 sp". */
-		half: string;
-	};
-}
-
-/** Gold pieces as the site writes them: 500 → "500 gp", 12.5 → "12 gp 5 sp", 1000 → "1,000 gp". */
-function gpText(gp: number): string {
-	const whole = Math.floor(gp);
-	const sp = Math.round((gp - whole) * 10);
-	if (!sp) return `${whole.toLocaleString('en-US')} gp`;
-	return whole ? `${whole.toLocaleString('en-US')} gp ${sp} sp` : `${sp} sp`;
+	/** Bought with PdA at the Magic Shop (and so takes a loadout slot by its Tier). */
+	magic: boolean;
+	/** The Tier it's brewed at: its own Tier for a Magic Shop item, the formula's for the rest. */
+	tier: number;
+	hours: number;
+	dc: number;
+	/** How many one brew makes. */
+	makes: number;
+	/** One entry per catalyst, in the catalysts' order (Choler first, Dread last). */
+	formula: FormulaCatalyst[];
 }
 
 const SAVES: Record<string, string> = {
@@ -84,192 +72,226 @@ function bombSummary(damage: string, save: string): string {
 	return save === '—' ? `${hurt}.` : `${hurt}, ${SAVES[save] ?? `${save} save`}.`;
 }
 
-interface RecipeEntry {
+interface FormulaEntry {
 	brew: string;
 	catalysts: string[];
+	tier?: number;
+	kind?: string;
+	makes?: number;
 }
 
-/** The recipes file's entries, with a problem for each one that isn't shaped as its header says. */
-function readRecipes(where: string): { recipes: RecipeEntry[]; problems: string[] } {
+const FIELDS = ['brew', 'catalysts', 'tier', 'kind', 'makes'];
+
+/** The formulas file's entries, with a problem for each one that isn't shaped as its header says. */
+function readFormulas(where: string): { entries: FormulaEntry[]; problems: string[] } {
 	const problems: string[] = [];
 	let data: unknown;
 	try {
 		data = parse(recipesYaml) ?? [];
 	} catch (e) {
-		return { recipes: [], problems: [`${where} isn't valid YAML: ${(e as Error).message}`] };
+		return { entries: [], problems: [`${where} isn't valid YAML: ${(e as Error).message}`] };
 	}
-	if (!Array.isArray(data)) return { recipes: [], problems: [`${where} must be a list of recipes (each starting with "- brew:").`] };
-	const recipes: RecipeEntry[] = [];
+	if (!Array.isArray(data)) return { entries: [], problems: [`${where} must be a list of formulas (each starting with "- brew:").`] };
+	const entries: FormulaEntry[] = [];
 	data.forEach((raw, n) => {
-		const at = `${where} (recipe ${n + 1})`;
+		const at = `${where} (formula ${n + 1})`;
 		const e = (raw ?? {}) as Record<string, unknown>;
-		if ('tier' in e) problems.push(`${at}: recipes have no tier any more. A magic brew is brewed at its own Tier, and mundane brews have no recipe.`);
-		const extra = Object.keys(e).filter((k) => !['brew', 'tier', 'catalysts'].includes(k));
-		if (extra.length) problems.push(`${at}: unknown ${extra.length === 1 ? 'field' : 'fields'} ${extra.join(', ')}. A recipe has brew and catalysts.`);
+		const extra = Object.keys(e).filter((k) => !FIELDS.includes(k));
+		if (extra.length) problems.push(`${at}: unknown ${extra.length === 1 ? 'field' : 'fields'} ${extra.join(', ')}. A formula has ${FIELDS.join(', ')}.`);
 		const brew = typeof e.brew === 'string' ? e.brew.trim() : '';
 		if (!brew) problems.push(`${at}: it needs brew: the brew's name.`);
 		const cats = e.catalysts;
-		const okCats = Array.isArray(cats) && cats.length >= 1 && cats.length <= 3 && cats.every((c) => typeof c === 'string' && c.trim());
-		if (!okCats) problems.push(`${at}: catalysts must list 1 to 3 catalyst names, like [Avidity, Choler].`);
-		if (brew && okCats) recipes.push({ brew, catalysts: (cats as string[]).map((c) => c.trim()) });
+		const okCats = Array.isArray(cats) && cats.length > 0 && cats.every((c) => typeof c === 'string' && c.trim());
+		if (!okCats) problems.push(`${at}: catalysts must list catalyst names, like [Avidity, Avidity, Choler].`);
+		if (e.tier !== undefined && !(Number.isInteger(e.tier) && (e.tier as number) >= 1 && (e.tier as number) <= 4)) {
+			problems.push(`${at}: tier must be a whole number from 1 to 4.`);
+		}
+		if (e.kind !== undefined && !(BREW_KINDS as readonly string[]).includes(String(e.kind))) {
+			problems.push(`${at}: kind must be one of ${BREW_KINDS.join(', ')}.`);
+		}
+		if (e.makes !== undefined && !(Number.isInteger(e.makes) && (e.makes as number) >= 2)) {
+			problems.push(`${at}: makes must be a whole number of 2 or more (leave it out for one).`);
+		}
+		if (brew && okCats) {
+			entries.push({
+				brew,
+				catalysts: (cats as string[]).map((c) => c.trim()),
+				tier: e.tier as number | undefined,
+				kind: e.kind as string | undefined,
+				makes: e.makes as number | undefined,
+			});
+		}
 	});
-	return { recipes, problems };
+	return { entries, problems };
+}
+
+interface Candidate {
+	name: string;
+	anchor: string;
+	href: string;
+	summary: string;
+	price: string;
+	/** Magic Shop items: their own type and Tier. */
+	shop?: { kind: BrewKind; tier: number };
+	/** Bombs are Explosives; their Tier comes from the formula. */
+	bomb?: boolean;
+	/** Mundane Items in a section where every item is a brew. */
+	mustHave?: boolean;
 }
 
 let cached: Promise<Brew[]> | undefined;
 
-/** Every brew, sorted by kind (as in BREW_KINDS), then Tier (mundane brews, which have none, last), then name. */
+/** Every brew with its formula, sorted by name. */
 export function getBrews() {
 	if (!cached || import.meta.env.DEV) cached = load();
 	return cached;
 }
 
 async function load(): Promise<Brew[]> {
-	const [magic, mundane, dnd, materials] = await Promise.all([
-		getMagicItems(),
-		getItems(),
-		getDnd(),
-		getMaterials(),
-	]);
-	const brews: Brew[] = [];
+	const [magic, mundane, dnd, materials] = await Promise.all([getMagicItems(), getItems(), getDnd(), getMaterials()]);
+	const candidates: Candidate[] = [];
 
 	for (const i of magic.items) {
-		if (i.kind !== 'consumables' || !(BREW_KINDS as readonly string[]).includes(i.category)) continue;
-		brews.push({
+		if (i.kind !== 'consumables' || !MAGIC_KINDS.includes(i.category) || i.tier === undefined) continue;
+		candidates.push({
 			name: i.name,
 			anchor: slugify(i.name),
-			kind: i.category as BrewKind,
 			href: i.href,
 			summary: i.summary,
 			price: priceText(i),
-			tier: i.tier,
+			shop: { kind: i.category as BrewKind, tier: i.tier },
 		});
 	}
 	for (const i of mundane.items) {
-		if (i.section !== 'Alchemical Concoctions') continue;
-		brews.push({
+		candidates.push({
 			name: i.title,
 			anchor: i.anchor,
-			kind: 'Concoction',
 			href: withBase(`dnd/mundane-items/#${i.anchor}`),
 			summary: i.summary,
 			price: i.cost ?? '—',
-			mundane: { half: '' },
+			mustHave: BREW_SECTIONS.includes(i.section),
 		});
 	}
 	const bomb = dnd.weaponByName.get('bomb');
 	if (bomb) {
-		brews.push({
+		candidates.push({
 			name: 'Bomb',
 			anchor: 'bomb',
-			kind: 'Explosive',
 			href: bomb.href,
 			summary: `${bomb.damage ?? '1d10 fire'} damage, bursting in a 15-foot sphere; Dexterity save.`,
 			price: bomb.cost,
-			mundane: { half: '' },
+			bomb: true,
 		});
 	}
 	for (const b of dnd.bombs) {
 		const name = `${b.data.name} Bomb`;
-		brews.push({
+		candidates.push({
 			name,
 			anchor: slugify(name),
-			kind: 'Explosive',
 			href: withBase(`dnd/weapons/bombs/#${slugify(b.data.name)}-bomb`),
 			summary: bombSummary(b.data.damage, b.data.save),
 			price: b.data.cost,
-			mundane: { half: '' },
+			bomb: true,
 		});
 	}
 
 	const where = 'src/content/dnd/alchemy-recipes.yaml';
-	const { recipes, problems: shape } = readRecipes(where);
-	const problems = shape;
-	problems.push(...findDuplicates(
-		brews.map((b) => ({ name: b.name, where: b.href })),
-		'brew',
-		'Each brew is one row on the Recipes page, and a recipe finds its brew by name.',
-	));
-	// Mundane brews: half the price in catalysts of any kind, and the Mundane Brews row for one brewed alone.
-	for (const b of brews) {
-		if (!b.mundane) continue;
-		const gp = /^(\d[\d,]*)\s*gp$/.exec(b.price.trim());
-		if (!gp) {
-			problems.push(`${b.name}: its price "${b.price}" isn't in gold pieces, so the catalysts it takes (worth half of it) can't be worked out.`);
-			continue;
-		}
-		const price = Number(gp[1].replace(/,/g, ''));
-		const row = mundaneRow(price);
-		if (!row) {
-			problems.push(`${b.name}: at ${b.price} it's worth more than a single brew can be (2,000 gp, the last row of Mundane Brews).`);
-			continue;
-		}
-		b.mundane.half = gpText(price / 2);
-		b.hours = row.hours;
-		b.dc = row.dc;
-	}
-	const byName = new Map(brews.map((b) => [slugify(b.name), b]));
-	const catalysts = new Map(materials.filter((m) => m.type === 'Catalysts').map((m) => [slugify(m.name), m]));
-	const seen = new Set<string>();
+	const { entries, problems } = readFormulas(where);
+	const byName = new Map(candidates.map((c) => [slugify(c.name), c]));
+	const catalysts = materials.filter((m) => m.type === 'Catalysts');
+	const catBySlug = new Map(catalysts.map((m) => [slugify(m.name), m]));
+	const catOrder = (name: string) => catalysts.findIndex((m) => m.name === name);
+	const brews: Brew[] = [];
+	const used = new Set<string>();
 
-	for (const r of recipes) {
-		const { brew: name, catalysts: named } = r;
-		const at = `${where} (${name})`;
-		const brew = byName.get(slugify(name));
-		if (!brew) {
-			problems.push(`${at}: there's no brew called "${name}". Write its name as the Recipes page does.`);
+	for (const e of entries) {
+		const at = `${where} (${e.brew})`;
+		const c = byName.get(slugify(e.brew));
+		if (!c) {
+			problems.push(`${at}: there's no brew called "${e.brew}". Write its name as its own page does.`);
 			continue;
 		}
-		if (brew.mundane) {
-			problems.push(`${at}: ${brew.name} is a mundane brew, and mundane brews have no recipe: they take catalysts of any kind worth half their price (Mundane Brews on the Alchemy page). Remove this entry.`);
+		if (used.has(c.name)) {
+			problems.push(`${at}: ${c.name} has more than one formula. Keep one.`);
 			continue;
 		}
-		if (seen.has(brew.name)) {
-			problems.push(`${at}: ${brew.name} has more than one recipe. Keep one.`);
-			continue;
+		used.add(c.name);
+		let kind: BrewKind;
+		let tier: number;
+		if (c.shop) {
+			if (e.tier !== undefined) problems.push(`${at}: ${c.name} is a Tier ${c.shop.tier} Magic Shop item, so it's brewed at that Tier. Leave tier out.`);
+			if (e.kind !== undefined) problems.push(`${at}: ${c.name} is a ${c.shop.kind} in the Magic Shop. Leave kind out.`);
+			kind = c.shop.kind;
+			tier = c.shop.tier;
+		} else {
+			if (e.tier === undefined) {
+				problems.push(`${at}: ${c.name} has no Tier of its own, so its formula needs tier: the Tier it's brewed at.`);
+				continue;
+			}
+			tier = e.tier;
+			if (c.bomb) {
+				if (e.kind !== undefined) problems.push(`${at}: ${c.name} is a bomb, so it's an Explosive. Leave kind out.`);
+				kind = 'Explosive';
+			} else {
+				if (e.kind === undefined) {
+					problems.push(`${at}: ${c.name} is a Mundane Item, so its formula needs kind (${BREW_KINDS.filter((k) => k !== 'Explosive').join(', ')}).`);
+					continue;
+				}
+				kind = e.kind as BrewKind;
+			}
 		}
-		seen.add(brew.name);
-		if (brew.tier === undefined) {
-			problems.push(`${at}: ${brew.name} has no Tier on its own page, so there's no Tier to brew it at. Give the item a Tier first.`);
-			continue;
-		}
-		const list: RecipeCatalyst[] = [];
-		for (const c of named) {
-			const m = catalysts.get(slugify(c));
+		const formula: FormulaCatalyst[] = [];
+		for (const name of e.catalysts) {
+			const m = catBySlug.get(slugify(name));
 			if (!m) {
-				problems.push(`${at}: "${c}" isn't a catalyst. Use one of ${[...catalysts.values()].map((x) => x.name).join(', ')}.`);
+				problems.push(`${at}: "${name}" isn't a catalyst. Use one of ${catalysts.map((x) => x.name).join(', ')}.`);
 				continue;
 			}
-			if (list.some((x) => x.name === m.name)) {
-				problems.push(`${at}: it names ${m.name} twice, but a recipe's catalysts are each a different kind.`);
-				continue;
-			}
-			list.push({ name: m.name, color: m.color, href: withBase(materialHref(m)) });
+			formula.push({ name: m.name, color: m.color ?? '', href: withBase(materialHref(m)) });
 		}
-		const t = brew.tier;
-		const row = ALCHEMY_TIERS.find((x) => x.tier === t);
-		if (!row) continue;
-		if (list.length > row.potion) {
-			problems.push(`${at}: it names ${list.length} catalysts, but a Tier ${t} brew takes ${row.potion}.`);
+		formula.sort((a, b) => catOrder(a.name) - catOrder(b.name));
+		const row = ALCHEMY_TIERS.find((t) => t.tier === tier)!;
+		if (formula.length < row.min || formula.length > row.max) {
+			problems.push(`${at}: it takes ${formula.length} catalysts, but a Tier ${tier} formula takes ${row.min} to ${row.max} (the guide in the file's header).`);
 		}
-		brew.recipe = { catalysts: list, free: Math.max(0, row.potion - list.length) };
+		brews.push({
+			name: c.name,
+			anchor: c.anchor,
+			kind,
+			href: c.href,
+			summary: c.summary,
+			price: c.price,
+			magic: Boolean(c.shop),
+			tier,
+			hours: row.hours,
+			dc: row.dc,
+			makes: e.makes ?? 1,
+			formula,
+		});
+	}
+
+	for (const c of candidates) {
+		if ((c.shop || c.bomb || c.mustHave) && !used.has(c.name)) {
+			problems.push(`${where}: ${c.name} has no formula. Every brew alchemy makes needs one.`);
+		}
+	}
+	problems.push(
+		...findDuplicates(
+			brews.map((b) => ({ name: b.name, where: b.href })),
+			'brew',
+			'Each brew is one row on the Recipes page, and a formula finds its brew by name.',
+		),
+	);
+	// Two brews of the same kind and Tier can't share a formula (different kinds, or Tiers, can).
+	const same = new Map<string, string[]>();
+	for (const b of brews) {
+		const key = `${b.kind}|${b.tier}|${b.formula.map((f) => f.name).join(',')}`;
+		same.set(key, [...(same.get(key) ?? []), b.name]);
+	}
+	for (const names of same.values()) {
+		if (names.length > 1) problems.push(`${where}: ${names.join(' and ')} are the same kind and Tier and share a formula. Change one.`);
 	}
 	failOnProblems(where, problems);
 
-	for (const b of brews) {
-		if (b.mundane) continue;
-		const row = b.tier === undefined ? undefined : ALCHEMY_TIERS.find((x) => x.tier === b.tier);
-		b.hours = row?.hours;
-		b.dc = row?.dc;
-	}
-	const kindIndex = (k: BrewKind) => BREW_KINDS.indexOf(k);
-	// The plain bomb leads the explosives, before its variants.
-	const lead = (b: Brew) => (b.anchor === 'bomb' ? 0 : 1);
-	return brews.sort(
-		(a, b) =>
-			kindIndex(a.kind) - kindIndex(b.kind) ||
-			(a.tier ?? 99) - (b.tier ?? 99) ||
-			lead(a) - lead(b) ||
-			a.name.localeCompare(b.name),
-	);
+	return brews.sort((a, b) => a.name.localeCompare(b.name));
 }

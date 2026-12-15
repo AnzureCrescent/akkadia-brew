@@ -1,76 +1,65 @@
 ---
 /**
  * The tables on the Alchemy page (src/content/docs/dnd/crafting/alchemy.mdx):
- *   <AlchemyTable kind="tiers" />      Potions and Inks by Tier (ALCHEMY_TIERS in src/lib/dnd/alchemy-calc.ts)
- *   <AlchemyTable kind="mundane" />    Mundane Brews (MUNDANE_ROWS there, from the Tier rows and the material values)
+ *   <AlchemyTable kind="humors" />     the nine catalysts as a 3×3 grid: swatch, name (linking its box), sin
+ *   <AlchemyTable kind="tiers" />      Formulae: each Tier's DC and time (ALCHEMY_TIERS in src/lib/dnd/alchemy-calc.ts)
  *   <AlchemyTable kind="modifiers" />  Alchemical Modifiers (src/content/dnd/alchemy-modifiers.yaml)
  *   <AlchemyTable kind="catalysts" />  Extra Catalysts (the alchemy: blocks in src/content/dnd/materials.yaml)
  * Each modifier and extra catalyst row has an id (#aerosol, #extra-avidity) that the Catalysts page links to.
  */
 import { getAlchemy } from '../../lib/dnd/alchemy';
-import { ALCHEMY_TIERS, MUNDANE_ROWS, lowestMaterialTier } from '../../lib/dnd/alchemy-calc';
+import { ALCHEMY_TIERS } from '../../lib/dnd/alchemy-calc';
+import { getMaterials, materialHref } from '../../lib/dnd/materials';
 import { signed } from '../../lib/dnd/forge-fit';
 import { withBase } from '../../lib/url';
 
 interface Props {
-	kind: 'tiers' | 'mundane' | 'modifiers' | 'catalysts';
+	kind: 'humors' | 'tiers' | 'modifiers' | 'catalysts';
 }
 const { kind } = Astro.props;
 const { modifiers, catalysts } = await getAlchemy();
+const allCats = (await getMaterials()).filter((m) => m.type === 'Catalysts');
 const inner = (html: string) => html.replace(/^\s*<p>|<\/p>\s*$/g, '');
 const many = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 ---
 
+{
+	kind === 'humors' && (
+		<ul class="ab-humors">
+			{allCats.map((c) => (
+				<li>
+					<span class="ab-cat__swatch" data-color={c.color} aria-hidden="true" />
+					<span>
+						<a href={withBase(materialHref(c))}>{c.name}</a>
+						<small>{c.sin}</small>
+					</span>
+				</li>
+			))}
+		</ul>
+	)
+}
+{kind !== 'humors' && (
 <div class="ab-scroll">
 	{
 		kind === 'tiers' ? (
-			<table class="ab-table ab-stack ab-alch-table">
+			<table class="ab-table ab-stack ab-alch-table ab-alch-table--tiers">
 				<thead>
 					<tr>
 						<th>Tier</th>
-						<th class="ab-n">Time</th>
 						<th class="ab-n">DC</th>
-						<th>Magic brews</th>
-						<th>Magic inks</th>
+						<th class="ab-n">Time</th>
 					</tr>
 				</thead>
 				<tbody>
 					{ALCHEMY_TIERS.map((t) => (
 						<tr>
 							<td>Tier {t.tier}</td>
-							<td class="ab-n" data-l="Time">
-								{t.hours}&nbsp;hours
-							</td>
 							<td class="ab-n" data-l="DC">
 								{t.dc}
 							</td>
-							<td data-l="Magic brews">
-								{t.potion} catalysts of Tier&nbsp;{lowestMaterialTier(t.tier)} or higher
-							</td>
-							<td data-l="Inks">{t.ink ? `${t.ink} catalysts of Tier ${lowestMaterialTier(t.tier)} or higher` : '—'}</td>
-						</tr>
-					))}
-				</tbody>
-			</table>
-		) : kind === 'mundane' ? (
-			<table class="ab-table ab-stack ab-alch-table">
-				<thead>
-					<tr>
-						<th>Total price of the brew</th>
-						<th class="ab-n">Time</th>
-						<th class="ab-n">DC</th>
-					</tr>
-				</thead>
-				<tbody>
-					{MUNDANE_ROWS.map((r) => (
-						<tr>
-							<td>Up to {r.upTo.toLocaleString('en-US')}&nbsp;gp</td>
 							<td class="ab-n" data-l="Time">
-								{r.hours}&nbsp;hours
-							</td>
-							<td class="ab-n" data-l="DC">
-								{r.dc}
+								{t.hours}&nbsp;hours
 							</td>
 						</tr>
 					))}
@@ -144,3 +133,4 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 		)
 	}
 </div>
+)}

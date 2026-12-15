@@ -107,7 +107,7 @@
 
 - name: Dust of Dryness
   tier: 1
-  price: 2
+  price: 3
   type: Dust
   book: DMG
   srd: true
@@ -121,7 +121,7 @@
 
 - name: Dust of Sneezing and Choking
   tier: 1
-  price: 2
+  price: 4
   type: Dust
   book: DMG
   srd: true
@@ -133,7 +133,7 @@
 
 - name: Elixir of Health
   tier: 1
-  price: 4
+  price: 5
   type: Potion
   book: DMG
   summary: "Cures any disease and ends the blinded, deafened, paralyzed and poisoned conditions."
@@ -167,7 +167,7 @@
 
 - name: Philter of Love
   tier: 1
-  price: 2
+  price: 3
   type: Potion
   book: DMG
   srd: true
@@ -177,7 +177,7 @@
 
 - name: Potion of Animal Friendship
   tier: 1
-  price: 2
+  price: 4
   type: Potion
   book: DMG
   srd: true
@@ -187,7 +187,7 @@
 
 - name: Potion of Climbing
   tier: 1
-  price: 2
+  price: 3
   type: Potion
   book: DMG
   srd: true
@@ -197,7 +197,7 @@
 
 - name: Potion of Fire Breath
   tier: 1
-  price: 4
+  price: 5
   type: Potion
   book: DMG
   summary: "Three times within the hour, exhale fire at a target within 30 feet as a bonus action: 4d6 fire, DC 13 Dexterity."
@@ -229,25 +229,25 @@
     - name: Healing
       full: Potion of Healing
       tier: 1
-      price: 2
+      price: 4
       summary: "Drink it to regain 2d4 + 2 hit points."
       table: { Hit Points Regained: 2d4 + 2 }
     - name: Greater healing
       full: Potion of Greater Healing
       tier: 2
-      price: 4
+      price: 8
       summary: "Drink it to regain 4d4 + 4 hit points."
       table: { Hit Points Regained: 4d4 + 4 }
     - name: Superior healing
       full: Potion of Superior Healing
       tier: 3
-      price: 8
+      price: 16
       summary: "Drink it to regain 8d4 + 8 hit points."
       table: { Hit Points Regained: 8d4 + 8 }
     - name: Supreme healing
       full: Potion of Supreme Healing
       tier: 4
-      price: 16
+      price: 32
       summary: "Drink it to regain 10d4 + 20 hit points."
       table: { Hit Points Regained: 10d4 + 20 }
 
@@ -263,11 +263,11 @@
 
 - name: Potion of Resistance
   tier: 1
-  price: 2
+  price: 4
   type: Potion
   book: DMG
   srd: true
-  summary: "Resistance to one damage type, chosen when you buy it, for 1 hour."
+  summary: "Resistance to one damage type, chosen when you buy or brew it, for 1 hour."
   text: |
     When you drink this potion, you gain resistance to one type of damage for 1 hour. The DM chooses the type or determines it randomly from the options below.
 
@@ -284,11 +284,11 @@
     | 9 | Radiant |
     | 10 | Thunder |
   server: |
-    You choose the damage type when you buy the potion. The table is for potions found in a session.
+    You choose the damage type when you buy or brew the potion. The table is for potions found in a session.
 
 - name: Potion of Water Breathing
   tier: 1
-  price: 2
+  price: 3
   type: Potion
   book: DMG
   srd: true
@@ -327,7 +327,7 @@
 
 - name: Chameleon Concoction
   tier: 1
-  price: 2
+  price: 3
   type: Potion
   book: VSS
   summary: "Advantage on Stealth checks to avoid being seen, for 1 hour."
@@ -336,7 +336,7 @@
 
 - name: Cure-All
   tier: 1
-  price: 4
+  price: 5
   type: Potion
   book: VSS
   summary: "1d4 + 1 doses; each cures disease, ends poisoning and gives immunity to being poisoned for 1 hour."
@@ -559,7 +559,7 @@
 
 - name: Oil of Sharpness
   tier: 3
-  price: 16
+  price: 24
   type: Resin
   book: DMG
   srd: true
@@ -620,7 +620,7 @@
 
 - name: Potion of Invisibility
   tier: 2
-  price: 8
+  price: 10
   type: Potion
   book: DMG
   srd: true
@@ -639,7 +639,7 @@
 
 - name: Potion of Speed
   tier: 2
-  price: 8
+  price: 10
   type: Potion
   book: DMG
   srd: true
@@ -655,7 +655,7 @@
 
 - name: Potion of Vitality
   tier: 2
-  price: 8
+  price: 10
   type: Potion
   book: DMG
   summary: "Removes all your Exhaust and cures disease and poison; for 24 hours, every Hit Die you spend heals its maximum."

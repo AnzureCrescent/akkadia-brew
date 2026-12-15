@@ -1,144 +1,169 @@
 ---
 /**
- * The Alchemy Recipes page: a search box and a chip per kind of brew, then one table of every brew,
- * a group per kind. Each row shows the name (linking its page or box) with its Tier (or "Mundane") and
- * price under it; for a magic brew, the catalysts its recipe names (a dash until it's written) and the time
- * and DC its Tier sets; for a mundane brew, "Any kind worth <half its price>" and the Mundane Brews row for
- * one brewed alone; then what it does. It uses the cooking Recipes' ab-inv look, with plain rows: a brew's full rules are on its own
- * page. ?kind=potion in the address picks a chip, as the Alchemy page's links do.
+ * The Alchemy Recipes page: every brew with its formula, in one table sorted by name. A search box (it
+ * matches the name, the kind and the catalysts) with a count, then a chip row per Tier and per kind, the
+ * same as the magic item finder's. Each row: the brew (linking its page or box) with its kind, price and
+ * "makes N" under it, its Tier, DC and time, the formula as a colored circle per catalyst (each linking
+ * its box), what it does, and a Plan link that opens it in the Brew Planner (?brew=<anchor>).
+ * ?kind=potion and ?tier=2 in the address press a chip, as the Alchemy page's links do.
  *   <AlchemyRecipes />
- * Data: src/lib/dnd/alchemy-recipes.ts (the brews from their own lists, the recipes from
+ * Data: src/lib/dnd/alchemy-recipes.ts (the brews from their own lists, the formulas from
  * src/content/dnd/alchemy-recipes.yaml).
  */
+import { ALCHEMY_TIERS } from '../../lib/dnd/alchemy-calc';
 import { BREW_KINDS, getBrews, type Brew } from '../../lib/dnd/alchemy-recipes';
+import { withBase } from '../../lib/url';
 
 const brews = await getBrews();
 const kinds = BREW_KINDS.filter((k) => brews.some((b) => b.kind === k));
+const tiers = ALCHEMY_TIERS.filter((t) => brews.some((b) => b.tier === t.tier)).map((t) => t.tier);
 const plural = (k: string) => `${k}s`;
-const meta = (b: Brew) => [b.mundane ? 'Mundane' : b.tier === undefined ? undefined : `Tier ${b.tier}`, b.price].filter(Boolean).join(' · ');
 const hours = (h: number) => (h === 1 ? '1 hour' : `${h} hours`);
 const plain = (s: string) => s.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').toLowerCase();
+const meta = (b: Brew) => [b.kind, b.price, b.makes > 1 ? `makes ${b.makes}` : ''].filter(Boolean).join(' · ');
+const planner = withBase('dnd/crafting/brew-planner/');
 ---
 
-<div class="ab-inv-tools" data-ab-arec-tools data-pagefind-ignore>
+<div class="ab-finder ab-arecipes" data-ab-arecipes data-pagefind-ignore>
 	<div class="ab-finder__tools">
-		<input class="ab-input" type="search" data-q placeholder="Search, e.g. healing or acid" aria-label="Search brews" />
-		<div class="ab-chips" role="group" aria-label="Kind">
-			<button type="button" class="ab-chip" data-kind="" aria-pressed="true">All</button>
-			{
-				kinds.map((k) => (
-					<button type="button" class="ab-chip" data-kind={k.toLowerCase()} aria-pressed="false">
-						{plural(k)}
-					</button>
-				))
-			}
-		</div>
+		<input class="ab-input" type="search" data-q placeholder="Search, e.g. healing or Avidity" aria-label="Search recipes" />
 		<span class="ab-count" data-count aria-live="polite"></span>
 	</div>
-	<p class="ab-inv-tools__empty" data-empty hidden>No brew fits all of that. Try fewer filters.</p>
-</div>
-
-<div class="ab-inv-table ab-inv-table--brews" data-ab-arec-table>
-	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
-		<span>Brew</span>
-		<span>Catalysts</span>
-		<span>To brew</span>
-		<span>What it does</span>
+	<div class="ab-chips" role="group" aria-label="Tier">
+		<button type="button" class="ab-chip" data-tier="" aria-pressed="true">All tiers</button>
+		{
+			tiers.map((t) => (
+				<button type="button" class="ab-chip" data-tier={t} aria-pressed="false">
+					Tier {t}
+				</button>
+			))
+		}
 	</div>
-	{
-		kinds.map((k) => (
-			<>
-				<div class="ab-arecs__group" data-group={k.toLowerCase()}>
+	<div class="ab-chips" role="group" aria-label="Kind">
+		<button type="button" class="ab-chip" data-kind="" aria-pressed="true">Any kind</button>
+		{
+			kinds.map((k) => (
+				<button type="button" class="ab-chip" data-kind={k.toLowerCase()} aria-pressed="false">
 					{plural(k)}
-				</div>
-				{brews
-					.filter((b) => b.kind === k)
-					.map((b) => (
-						<div
-							class="ab-inv-row ab-arec"
+				</button>
+			))
+		}
+	</div>
+	<div class="ab-scroll">
+		<table class="ab-table ab-stack ab-arecipes__table">
+			<thead>
+				<tr>
+					<th>Brew</th>
+					<th class="ab-n">Tier</th>
+					<th class="ab-n">DC</th>
+					<th class="ab-n">Time</th>
+					<th>Formula</th>
+					<th>What it does</th>
+					<th><span class="sr-only">Plan</span></th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					brews.map((b) => (
+						<tr
 							id={b.anchor}
-							data-kind={k.toLowerCase()}
-							data-text={plain(
-								`${b.name} ${k} ${b.mundane ? 'mundane' : ''} ${b.summary} ${b.recipe?.catalysts.map((c) => c.name).join(' ') ?? ''}`,
-							)}
+							data-tier={b.tier}
+							data-kind={b.kind.toLowerCase()}
+							data-text={plain(`${b.name} ${b.kind} ${b.formula.map((f) => f.name).join(' ')}`)}
 						>
-							<span class="ab-arec__name">
+							<td>
 								<a href={b.href}>{b.name}</a>
-								<small class="ab-recipe__meta">{meta(b)}</small>
-							</span>
-							{b.recipe ? (
-								<span class="ab-arec__cats">
-									{b.recipe.catalysts.map((c) => (
-										<a class="ab-arec__cat" href={c.href}>
-											<span class="ab-cat__swatch" data-color={c.color} aria-hidden="true" />
-											{c.name}
-										</a>
+								<small class="ab-arecipes__meta">{meta(b)}</small>
+							</td>
+							<td class="ab-n" data-l="Tier">
+								{b.tier}
+							</td>
+							<td class="ab-n" data-l="DC">
+								{b.dc}
+							</td>
+							<td class="ab-n" data-l="Time">
+								{hours(b.hours)}
+							</td>
+							<td data-l="Formula">
+								<span class="ab-recipe-formula" aria-label={b.formula.map((f) => f.name).join(', ')}>
+									{b.formula.map((f) => (
+										<a href={f.href} class="ab-cat__swatch" data-color={f.color} title={f.name} />
 									))}
-									{b.recipe.free > 0 && (
-										<span class="ab-arec__free">
-											{b.recipe.catalysts.length ? '+ ' : ''}
-											{`${b.recipe.free} of your choice`}
-										</span>
-									)}
 								</span>
-							) : b.mundane ? (
-								<span class="ab-arec__cats">
-									<span class="ab-arec__free">Any kind worth {b.mundane.half}</span>
-								</span>
-							) : (
-								<span class="ab-arec__none" title="Recipe not written yet">
-									—
-								</span>
-							)}
-							{b.hours !== undefined ? (
-								<span class="ab-mod__cost">
-									<span>{hours(b.hours)}</span> · <span>DC {b.dc}</span>
-								</span>
-							) : (
-								<span class="ab-arec__none">—</span>
-							)}
-							<span class="ab-inv__sum">{b.summary}</span>
-						</div>
-					))}
-			</>
-		))
-	}
+							</td>
+							<td data-l="What it does">{b.summary}</td>
+							<td>
+								<a class="ab-arecipes__plan" href={`${planner}?brew=${b.anchor}`}>
+									Plan
+								</a>
+							</td>
+						</tr>
+					))
+				}
+				<tr class="ab-empty" data-empty hidden>
+					<td colspan="7">No recipe matches that.</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
 </div>
 
 <script>
-	const tools = document.querySelector<HTMLElement>('[data-ab-arec-tools]');
-	if (tools) {
-		const table = document.querySelector<HTMLElement>('[data-ab-arec-table]')!;
-		const rows = [...table.querySelectorAll<HTMLElement>('.ab-arec')];
-		const groups = [...table.querySelectorAll<HTMLElement>('[data-group]')];
-		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
-		const chips = [...tools.querySelectorAll<HTMLButtonElement>('[data-kind]')];
-		const count = tools.querySelector<HTMLElement>('[data-count]')!;
-		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
+	const box = document.querySelector<HTMLElement>('[data-ab-arecipes]');
+	if (box) {
+		const q = box.querySelector<HTMLInputElement>('[data-q]')!;
+		const count = box.querySelector<HTMLElement>('[data-count]')!;
+		const empty = box.querySelector<HTMLElement>('[data-empty]')!;
+		const rows = [...box.querySelectorAll<HTMLTableRowElement>('tbody tr[data-text]')];
+		const tierChips = [...box.querySelectorAll<HTMLButtonElement>('[data-tier]')].filter((c) => c.tagName === 'BUTTON');
+		const kindChips = [...box.querySelectorAll<HTMLButtonElement>('button[data-kind]')];
+		let tier = '';
 		let kind = '';
+		const plain = (s: string) => s.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
 
 		function draw() {
-			const words = q.value.toLowerCase().replace(/[’‘]/g, "'").split(/\s+/).filter(Boolean);
-			for (const row of rows) {
-				const ok = (!kind || row.dataset.kind === kind) && words.every((w) => (row.dataset.text ?? '').includes(w));
-				row.hidden = !ok;
+			const words = plain(q.value).split(' ').filter(Boolean);
+			let shown = 0;
+			for (const r of rows) {
+				const ok =
+					(!tier || r.dataset.tier === tier) &&
+					(!kind || r.dataset.kind === kind) &&
+					words.every((w) => r.dataset.text!.includes(w));
+				r.hidden = !ok;
+				if (ok) shown++;
 			}
-			for (const g of groups) g.hidden = !rows.some((r) => !r.hidden && r.dataset.kind === g.dataset.group);
-			const shown = rows.filter((r) => !r.hidden).length;
-			table.hidden = shown === 0;
 			empty.hidden = shown > 0;
-			count.textContent = shown === rows.length ? `${rows.length} brews` : `${shown} of ${rows.length} shown`;
+			count.textContent = `${shown} of ${rows.length} recipes`;
 		}
-
-		function setKind(value: string) {
-			kind = value;
-			for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.kind === value));
-			draw();
+		function press(chips: HTMLButtonElement[], attr: 'tier' | 'kind', value: string) {
+			for (const c of chips) c.setAttribute('aria-pressed', String((c.dataset[attr] ?? '') === value));
 		}
-
+		for (const c of tierChips) {
+			c.addEventListener('click', () => {
+				tier = c.dataset.tier ?? '';
+				press(tierChips, 'tier', tier);
+				draw();
+			});
+		}
+		for (const c of kindChips) {
+			c.addEventListener('click', () => {
+				kind = c.dataset.kind ?? '';
+				press(kindChips, 'kind', kind);
+				draw();
+			});
+		}
 		q.addEventListener('input', draw);
-		for (const c of chips) c.addEventListener('click', () => setKind(c.dataset.kind ?? ''));
-		const wanted = new URLSearchParams(location.search).get('kind')?.toLowerCase() ?? '';
-		setKind(chips.some((c) => c.dataset.kind === wanted) ? wanted : '');
+		const params = new URLSearchParams(location.search);
+		const k = (params.get('kind') ?? '').toLowerCase();
+		if (kindChips.some((c) => c.dataset.kind === k)) {
+			kind = k;
+			press(kindChips, 'kind', kind);
+		}
+		const t = params.get('tier') ?? '';
+		if (tierChips.some((c) => c.dataset.tier === t)) {
+			tier = t;
+			press(tierChips, 'tier', tier);
+		}
+		draw();
 	}
 </script>

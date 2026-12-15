@@ -1,24 +1,222 @@
-# Alchemy recipes, shown on /dnd/crafting/alchemy-recipes/ in the row of the brew they make. Recipes are
-# for magic brews only: the potions, resins, concoctions and dusts in consumables.yaml, each brewed at its
-# own Tier. Order doesn't matter: the page sorts them. The build stops if a recipe names a brew or a
-# catalyst the site doesn't have.
+# Alchemy formulas, shown on /dnd/crafting/alchemy-recipes/ and used by the Brew Planner. Every brew alchemy
+# makes has one entry here; the build stops if a brew has none, if an entry names a brew or a catalyst the
+# site doesn't have, or if two brews of the same kind and Tier share a formula. Order doesn't matter: the
+# page sorts by name.
 #
-# Mundane brews (the bombs and the alchemical concoctions in items/) have no entries here: they take
-# catalysts of any kind worth half their price, and the page works that out (Mundane Brews on the
-# Alchemy page).
+#   brew:       the brew's name, as on its own page: "Potion of Greater Healing", "Acid Bomb", "Dragon's Dab"
+#   catalysts:  one name per catalyst the formula takes, repeated for two of the same: [Avidity, Avidity, Avidity].
+#               Choler, Ardor, Torpor, Avidity, Melancholy, Hubris, Rancor, Lunacy or Dread.
+#   tier:       the Tier it's brewed at. Only for brews with no Tier of their own (Mundane Items and bombs);
+#               a Magic Shop item is brewed at its own Tier.
+#   kind:       Potion, Resin, Concoction, Dust, Ink or Poison. Only for Mundane Items, since a Magic Shop
+#               item has its type and a bomb is an Explosive.
+#   makes:      how many one brew makes, when it's more than one (bombs and inks: 5).
 #
-#   brew:       the brew's name as the Recipes page writes it: "Potion of Healing",
-#               "Potion of Greater Healing", "Ooze Bottle"
-#   catalysts:  the catalysts the recipe names, 1 to 3, each a different one: Choler, Ardor, Torpor,
-#               Avidity, Melancholy, Hubris, Rancor, Lunacy or Dread. The rest of the catalysts its Tier
-#               calls for are the brewer's choice, each of another kind.
-#
-# Written like this (an example of the format, not a recipe):
-#
-# - brew: Potion of Healing
-#   catalysts: [Avidity]
-#
-# - brew: Potion of Greater Healing
-#   catalysts: [Avidity, Torpor]
+# How many catalysts, as a guide (the build checks it): Tier 1 takes 2 to 5, Tier 2 2 to 6, Tier 3 2 to 8,
+# Tier 4 2 to 9. 3 is a standard brew; a weaker one takes 2, a stronger one more, and 9 is for the strongest
+# of the strongest. The same brew climbing the Tiers keeps the same count: the Tier carries the cost.
 
-[]
+
+# Magic Shop
+
+- brew: Chameleon Concoction
+  catalysts: [Melancholy, Rancor]
+- brew: Cure-All
+  catalysts: [Torpor, Avidity, Rancor, Rancor]
+- brew: Dust of Disappearance
+  catalysts: [Melancholy, Dread, Dread]
+- brew: Dust of Dryness
+  catalysts: [Avidity, Melancholy]
+- brew: Dust of Sneezing and Choking
+  catalysts: [Choler, Ardor, Ardor]
+- brew: Elixir of Health
+  catalysts: [Torpor, Avidity, Avidity, Lunacy]
+- brew: Necromantic Draught
+  catalysts: [Ardor, Torpor, Torpor, Dread, Dread]
+- brew: Oil of Sharpness
+  catalysts: [Choler, Hubris, Hubris, Hubris, Hubris]
+- brew: Oil of Slipperiness
+  catalysts: [Torpor, Melancholy, Melancholy]
+- brew: Ooze Bottle
+  catalysts: [Ardor, Torpor, Avidity, Avidity]
+- brew: Philter of Love
+  catalysts: [Ardor, Lunacy]
+- brew: Polymorph Potion
+  catalysts: [Avidity, Rancor, Lunacy]
+- brew: Potion of Animal Friendship
+  catalysts: [Ardor, Ardor, Torpor]
+- brew: Potion of Climbing
+  catalysts: [Avidity, Hubris]
+- brew: Potion of Fire Breath
+  catalysts: [Choler, Choler, Choler, Ardor]
+- brew: Potion of Flying
+  catalysts: [Hubris, Hubris, Hubris, Lunacy, Lunacy]
+- brew: Potion of Greater Healing
+  catalysts: [Avidity, Avidity, Avidity]
+- brew: Potion of Growth
+  catalysts: [Avidity, Avidity, Avidity, Hubris, Hubris]
+- brew: Potion of Healing
+  catalysts: [Avidity, Avidity, Avidity]
+- brew: Potion of Heroism
+  catalysts: [Torpor, Hubris, Hubris, Lunacy]
+- brew: Potion of Invisibility
+  catalysts: [Melancholy, Melancholy, Dread, Dread]
+- brew: Potion of Resistance
+  catalysts: [Torpor, Torpor, Hubris]
+- brew: Potion of Speed
+  catalysts: [Choler, Choler, Choler, Dread]
+- brew: Potion of Superior Healing
+  catalysts: [Avidity, Avidity, Avidity]
+- brew: Potion of Supreme Healing
+  catalysts: [Avidity, Avidity, Avidity]
+- brew: Potion of Vitality
+  catalysts: [Torpor, Avidity, Avidity, Dread]
+- brew: Potion of Water Breathing
+  catalysts: [Avidity, Melancholy]
+
+# Mundane Items
+
+- brew: Antitoxin
+  catalysts: [Torpor, Rancor]
+  tier: 1
+  kind: Potion
+- brew: Aqua Fortis
+  catalysts: [Choler, Avidity, Avidity]
+  tier: 2
+  kind: Concoction
+- brew: Basic Poison
+  catalysts: [Rancor, Rancor]
+  tier: 1
+  kind: Poison
+- brew: "Dragon's Dab"
+  catalysts: [Choler, Ardor]
+  tier: 1
+  kind: Concoction
+- brew: Greater Magic Ink
+  catalysts: [Ardor, Lunacy]
+  tier: 2
+  kind: Ink
+  makes: 5
+- brew: Invisible Ink
+  catalysts: [Melancholy, Dread]
+  tier: 1
+  kind: Ink
+  makes: 5
+- brew: Magic Ink
+  catalysts: [Ardor, Lunacy]
+  tier: 1
+  kind: Ink
+  makes: 5
+- brew: Sandstone Solution
+  catalysts: [Torpor, Torpor, Avidity, Melancholy]
+  tier: 2
+  kind: Concoction
+- brew: Superior Magic Ink
+  catalysts: [Ardor, Lunacy]
+  tier: 3
+  kind: Ink
+  makes: 5
+- brew: Supreme Magic Ink
+  catalysts: [Ardor, Lunacy]
+  tier: 4
+  kind: Ink
+  makes: 5
+
+# Bombs
+
+- brew: Acid Bomb
+  catalysts: [Choler, Avidity]
+  tier: 1
+  makes: 5
+- brew: Bomb
+  catalysts: [Choler, Choler]
+  tier: 1
+  makes: 5
+- brew: Bramble Bomb
+  catalysts: [Torpor, Avidity]
+  tier: 1
+  makes: 5
+- brew: Cryo Bomb
+  catalysts: [Torpor, Melancholy, Melancholy]
+  tier: 1
+  makes: 5
+- brew: Flash Bomb
+  catalysts: [Hubris, Lunacy]
+  tier: 1
+  makes: 5
+- brew: Holy Bomb
+  catalysts: [Lunacy, Lunacy]
+  tier: 1
+  makes: 5
+- brew: Impact Bomb
+  catalysts: [Torpor, Torpor]
+  tier: 1
+  makes: 5
+- brew: Incendiary Bomb
+  catalysts: [Choler, Choler, Choler]
+  tier: 1
+  makes: 5
+- brew: Laughing Gas Bomb
+  catalysts: [Ardor, Lunacy, Lunacy]
+  tier: 1
+  makes: 5
+- brew: Lightning Bomb
+  catalysts: [Choler, Ardor, Ardor]
+  tier: 1
+  makes: 5
+- brew: Nonlethal Bomb
+  catalysts: [Torpor, Lunacy]
+  tier: 1
+  makes: 5
+- brew: Oil Bomb
+  catalysts: [Torpor, Melancholy]
+  tier: 1
+  makes: 5
+- brew: Prismatic Bomb
+  catalysts: [Choler, Rancor, Lunacy, Lunacy]
+  tier: 1
+  makes: 5
+- brew: Psionic Bomb
+  catalysts: [Melancholy, Lunacy]
+  tier: 1
+  makes: 5
+- brew: Quiet Bomb
+  catalysts: [Choler, Dread]
+  tier: 1
+  makes: 5
+- brew: Seeking Bomb
+  catalysts: [Choler, Hubris, Rancor]
+  tier: 1
+  makes: 5
+- brew: Shrapnel Bomb
+  catalysts: [Choler, Hubris]
+  tier: 1
+  makes: 5
+- brew: Smoke Bomb
+  catalysts: [Torpor, Dread]
+  tier: 1
+  makes: 5
+- brew: Sonic Bomb
+  catalysts: [Choler, Torpor]
+  tier: 1
+  makes: 5
+- brew: Stink Bomb
+  catalysts: [Ardor, Rancor, Rancor]
+  tier: 1
+  makes: 5
+- brew: Teleportation Bomb
+  catalysts: [Lunacy, Lunacy, Dread, Dread]
+  tier: 1
+  makes: 5
+- brew: Thermobaric Bomb
+  catalysts: [Choler, Choler, Avidity]
+  tier: 1
+  makes: 5
+- brew: Triggered Bomb
+  catalysts: [Torpor, Torpor, Rancor]
+  tier: 1
+  makes: 5
+- brew: Withering Bomb
+  catalysts: [Dread, Dread, Dread]
+  tier: 1
+  makes: 5

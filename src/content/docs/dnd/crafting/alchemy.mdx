@@ -1,6 +1,6 @@
 ---
 title: Alchemy
-description: How alchemy works, what it makes, the alchemy check and save DC, training, herbalists' limited alchemy, the Tiers, modifiers, and extra catalysts that set a potion's DC, and mundane brews such as bombs.
+description: How alchemy works, what it makes, the catalysts, making a brew from its formula, the alchemy check and recovery, Tiers, modifiers and extra catalysts, basic potions, training, the save DC, herbalists' limited alchemy, and throwing potions.
 sidebar:
   label: Alchemy rules
   order: 1.2
@@ -8,111 +8,87 @@ sidebar:
 
 import AlchemyTable from '~/components/dnd/AlchemyTable.astro';
 
-{/* The alchemy rules: the English rewrite of the server's Spanish "Alquimia" document, with the user's
-    changes of 2026-12-11 (one check, Rancor for poison, Lunacy for the Celestial and Divine
-    modifiers). The tables come from data: see AlchemyTable.astro. See the Project doc
-    "Akkadia Brew - D&D crafting". */}
+{/* The alchemy rules, reworked on 2026-12-14 after the Witcher TTRPG's crafting (formulas of colored
+    catalysts, the written formula's +2, recovery), keeping the server's Alquimia intro, modifiers,
+    extra catalysts, basic potions, training and save DC. The formulas are data (alchemy-recipes.yaml);
+    the tables come from AlchemyTable.astro. See the Project docs "Akkadia Brew - alchemy rework (in
+    progress)" and "Akkadia Brew - D&D crafting". Rules here are plain paragraphs: no bullet points. */}
 
 Alchemy is a craft in whose results nearly every adventurer has some interest. The source of the ever-demanded *potion of healing*, it's a versatile craft that fuels (sometimes literally) the adventuring life.
 
 It doesn't take many experiences with the powers of potions for an adventurer to wonder whether they could get away with boiling up a *potion of healing* next to the stew over that night's campfire… of course, keeping the result of such things from turning out poisonous is easier said than done.
 
-Alchemy tends to be a very fast way of crafting, but that speed comes with extra risk: like most crafts, it comes down to a single roll, and a failure loses all the materials. While that risk is often worth taking during a busy adventuring season, consider [taking 10](/dnd/standard-actions/#taking-10) when speed isn't essential.
+Alchemy tends to be a very fast way of crafting, but that speed comes with extra risk: like most crafts, it comes down to a single roll, and a failure can lose all the materials. While that risk is often worth taking during a busy adventuring season, consider [taking 10](/dnd/standard-actions/#taking-10) when speed isn't essential.
 
-The [Brew Planner](/dnd/crafting/brew-planner/) adds up what a potion takes for you, and [Alchemy Recipes](/dnd/crafting/alchemy-recipes/) lists everything alchemy makes, with each brew's recipe.
+[Alchemy Recipes](/dnd/crafting/alchemy-recipes/) lists every formula, and the [Brew Planner](/dnd/crafting/brew-planner/) shows what you can brew with the catalysts you have.
 
 ## What Alchemy Makes
 
-Alchemy makes brews and magic inks. A brew's kind depends on how you use it, not on its name: the chameleon concoction is drunk, so it's a potion. Magic brews are made by their Tier, with a recipe (see [Potions and Inks by Tier](#potions-and-inks-by-tier)). Mundane brews, such as bombs, follow the general crafting rule instead (see [Mundane Brews](#mundane-brews)).
+Alchemy makes brews and inks. A brew's kind depends on how you use it, not on its name: the chameleon concoction is drunk, so it's a potion.
 
 | Kind | How you use it |
 | :-- | :-- |
 | [Potion](/dnd/crafting/alchemy-recipes/?kind=potion) | You drink it. |
 | [Resin](/dnd/crafting/alchemy-recipes/?kind=resin) | You coat a weapon or ammunition with it. |
 | [Concoction](/dnd/crafting/alchemy-recipes/?kind=concoction) | You throw it, pour it, or open it, and it works where it lands without exploding. |
-| [Explosive](/dnd/crafting/alchemy-recipes/?kind=explosive) | It explodes, and its blast hits the creatures around it. |
 | [Dust](/dnd/crafting/alchemy-recipes/?kind=dust) | You throw or sprinkle it. |
-| Magic ink | You write scrolls with it. |
+| [Ink](/dnd/crafting/alchemy-recipes/?kind=ink) | You write with it. Magic ink holds the spell of a scroll. |
+| [Poison](/dnd/crafting/alchemy-recipes/?kind=poison) | It poisons whoever it reaches, usually from a coated weapon. |
+| [Explosive](/dnd/crafting/alchemy-recipes/?kind=explosive) | It explodes, and its blast hits the creatures around it. |
 
-Every brew on the site is on [Alchemy Recipes](/dnd/crafting/alchemy-recipes/), whichever shop sells it. A brew's kind doesn't decide whether it's magic: magic brews are bought with PdA at the [Magic Shop](/dnd/shops/magic-shop/), and mundane ones with gold, from [Mundane Items](/dnd/mundane-items/) and [Bombs](/dnd/weapons/bombs/).
+Every brew is on [Alchemy Recipes](/dnd/crafting/alchemy-recipes/), whichever shop sells it. A brew's kind doesn't decide whether it's magic: magic brews are bought with PdA at the [Magic Shop](/dnd/shops/magic-shop/), and the rest with gold, from [Mundane Items](/dnd/mundane-items/) and [Bombs](/dnd/weapons/bombs/).
 
-Poisons and drugs aren't made with alchemy, but with [poison making](/dnd/crafting/#making-things) and a poisoner's kit. A drug is something you take on purpose for an effect too strong for a potion, at a cost that can harm or kill you, such as [jax](/dnd/magic-items/jax/) or the [potion of longevity](/dnd/magic-items/potion-of-longevity/).
+Poisons are made the same way, from the same catalysts and formulas, but with [poison making](/dnd/crafting/#making-things) and a poisoner's kit in place of alchemist's supplies. A drug is something you take on purpose for an effect too strong for a potion, at a cost that can harm or kill you, such as [jax](/dnd/magic-items/jax/) or the [potion of longevity](/dnd/magic-items/potion-of-longevity/); drugs have no formulas yet.
 
 ## Tools and Ability
 
-Alchemy is done with alchemist's supplies. Trying to make a potion without them is almost always done with disadvantage, and proficiency with them lets you add your proficiency bonus to any alchemy check.
+Alchemy needs alchemist's supplies: without them, alchemy is impossible. Proficiency with them adds your proficiency bonus to the alchemy check, and alchemy uses your Intelligence or Wisdom modifier, your choice.
 
-Alchemy uses your Intelligence or Wisdom modifier, your choice.
+## Catalysts
 
-## Quick Reference
+Alchemy depends on nine [catalysts](/dnd/crafting/materials/catalysts/), and nothing else can go into a brew. The same catalyst can be drawn from many raw materials, so alchemists pick, dig up or hack off all kinds of things to get them.
 
-Each step is covered in more detail below, but the quick reference lets you follow the steps to make a potion in its most basic form:
+<AlchemyTable kind="humors" />
 
-1. Choose a potion you'd like to make from the potions you know. (If you don't know any potions, choose three different catalysts instead to make a [basic potion](#basic-potions).)
-2. Get the materials that potion needs.
-3. Use your alchemist's supplies to make it, spending the number of hours in the Time column of [Potions and Inks by Tier](#potions-and-inks-by-tier), or use the camp crafting action during a long rest if the time is 2 hours or less. An alchemy item must be made in a single session of work, so during a long rest you can make only potions that take 2 hours or less.
-4. At the end of that time, make an alchemy check: 1d20 + your Intelligence or Wisdom modifier (your choice) + your proficiency bonus with alchemist's supplies.
-5. On a success, the item is finished. On a failure, the crafting fails, and all the materials are lost.
+## Making a Brew
 
-## Materials
-
-Unlike crafting in other professions, alchemy is a rigid, measured process. When you make items through alchemy, you can use only [catalysts](/dnd/crafting/materials/catalysts/); no other kind of ingredient is allowed. Catalysts start at Tier 1: there are no [Tier 0](/dnd/crafting/#tier-0-materials) catalysts, so even a Tier 0 potion takes catalysts of Tier 1 or higher.
+1. Check that you know the formula. Every brew has one, and it works as its recipe: the catalysts it takes and how to work them. For now, every alchemist knows every formula on [Alchemy Recipes](/dnd/crafting/alchemy-recipes/). With the formula written in front of you, you get +2 to the alchemy check.
+2. Check that you have the catalysts. The formula shows the color and number of catalysts it takes. Alchemy doesn't care what a catalyst was drawn from, only that you use enough of each, in the right proportions.
+3. Brew it and make the alchemy check. The formula's Tier sets the time and the DC (see [Formulae](#formulae)). You can brew during a session if your DM lets you; out of session, you spend your [DT](/dnd/checkpoints-and-downtime/#downtime-dt), declaring in the market channel the DT and the catalysts you're using. On a success, you make one dose, unless the formula says otherwise. On a failure, you worked it too little or mixed it too soon, and the result is useless.
 
 ## The Alchemy Check
 
 When you want to work on alchemy, your alchemy check is as follows:
 
-**Alchemy modifier** = your proficiency bonus with alchemist's supplies + your Intelligence or Wisdom modifier (your choice) + your bonus from [Alchemy Training](#alchemy-training), if any
+**Alchemy modifier** = your proficiency bonus with alchemist's supplies + your Intelligence or Wisdom modifier (your choice) + your bonus from [Alchemy Training](#alchemy-training), if any + 2 (written formula)
 
-The DC is the one for the item's Tier on [Potions and Inks by Tier](#potions-and-inks-by-tier) (for a mundane brew, the one on [Mundane Brews](#mundane-brews)), plus the DC of each [alchemical modifier](#alchemical-modifiers) and [extra catalyst](#extra-catalysts) you add.
+The DC is the formula's, plus the DC of each [alchemical modifier](#alchemical-modifiers) and [extra catalyst](#extra-catalysts) you add.
 
 ### Success and Failure
 
-You make only one alchemy check, at the end of the crafting time. Unlike smithing, alchemy can't be paid in parts: the work must be done in a single session. Once you start making an item, the materials set aside for it can't be recovered, even if you stop before the end.
+You make only one alchemy check, at the end of the work. Unlike smithing, alchemy can't be done in parts: you brew it in one sitting, and once you start, the catalysts are spent even if you stop before the end.
 
-If the check fails, the materials and the time are lost.
+If the check fails, the catalysts and the time are lost, but right after the failure you get one chance to save something: make another alchemy check against the brew's full DC, with every modifier and extra catalyst you added, and on a success you get back one of the catalysts you used, extra catalysts included, your choice.
 
-If you have time to spare, you can [take 10](/dnd/standard-actions/#taking-10) instead: the work takes ten times as long, spent as [DT](/dnd/checkpoints-and-downtime/#downtime-dt) rather than in a single session, and your d20 counts as a 20.
+***Taking 10.*** If you have time to spare, you can [take 10](/dnd/standard-actions/#taking-10): the work takes ten times as long, spent as DT, and your d20 counts as a 20.
 
-## Alchemy Training
+## Formulae
 
-Each rank of Alchemy Training gives you a permanent +2 bonus to alchemy checks, up to +8 at Legendary. You train for each rank with a teacher, spending the downtime and gold shown in [Training](/dnd/crafting/#training).
-
-## Alchemy Saving Throws
-
-Some alchemical creations call for a saving throw. In those cases, use the following formula for the save DC. The DC is set when the item is made, from its maker's ability scores and proficiency, and doesn't change afterward. A [bomb](/dnd/weapons/bombs/) you brew uses it too, instead of the Bomb property's DC 11.
-
-**Alchemy DC** = 8 + your proficiency bonus with alchemist's supplies + your Intelligence or Wisdom modifier (your choice)
-
-## Herbalist's Limited Alchemy
-
-While herbalism is mainly used to gather herbs, a creature proficient with an herbalism kit also has a limited proficiency in making potions. You can use proficiency with an herbalism kit instead of alchemist's supplies to make *potions of healing*, antidotes, antitoxin, and vials of poison.
-
-When you craft this way, you use an herbalism kit and your proficiency with it instead of alchemist's supplies. It works the same way as using alchemist's supplies, and you can add [extra catalysts](#extra-catalysts) when you craft this way.
-
-## Potions and Inks by Tier
-
-Magic brews of every kind share the time and DC of their Tier with magic inks; only the number of catalysts differs.
+A formula's Tier is the Tier you brew it at, and it sets the DC and the time. For a magic item, it's also the item's Tier; a brew sold for gold, such as a bomb, takes no [loadout](/dnd/magic-items/rules/#your-loadout) slot whatever its formula's Tier.
 
 <AlchemyTable kind="tiers" />
 
-## Mundane Brews
+Every formula is on [Alchemy Recipes](/dnd/crafting/alchemy-recipes/).
 
-Mundane brews are the ones sold for gold: the [bombs](/dnd/weapons/bombs/) and the [alchemical concoctions](/dnd/mundane-items/#alchemical-concoctions). They have no recipe and no Tier. Like most things you craft, they take materials worth half their price (see [Making Things](/dnd/crafting/#making-things)), and for a mundane brew those materials are catalysts of any kind and any Tier.
+## Enhancing a Potion
 
-You can make several mundane brews at once, as one brew with one alchemy check. The catalysts pay half the total price of everything you brew, and that total sets the time and DC below. A Tier 1 catalyst is worth 25 gp, so one catalyst makes two bombs, or three smoke bombs. Catalysts worth more than half the total give no change (see [Material Value](/dnd/crafting/#material-value)).
-
-<AlchemyTable kind="mundane" />
-
-A single brew can't total more than 2,000 gp; make anything more in separate brews. A bomb you brew uses your Alchemy DC instead of DC 11 (see [Alchemy Saving Throws](#alchemy-saving-throws)).
-
-## Alchemical Modifiers
+### Alchemical Modifiers
 
 The following alchemical modifiers can be applied to a potion. The catalysts a modifier needs are added to the potion's own, and must be of at least the potion's Tier.
 
 <AlchemyTable kind="modifiers" />
 
-## Extra Catalysts
+### Extra Catalysts
 
 You can add more catalysts to any potion, raising its potency in different ways, though doing so raises the DC. You can add as many as you like, even the same catalyst more than once; the DC is the only limit.
 
@@ -120,9 +96,25 @@ You can add more catalysts to any potion, raising its potency in different ways,
 
 ### Basic Potions
 
-You can also make a basic potion by using only extra catalysts, with no base potion. When you do, the base DC is 8. A basic potion is made from three different catalysts, and each one adds its DC; a catalyst with no row on the Extra Catalysts table adds nothing to the DC or to the potion. The potion has the Tier of its highest catalyst and takes that Tier's time.
+You can also make a basic potion with no formula, using only extra catalysts. Its base DC is 8. A basic potion is made from three different catalysts, and each one adds its DC; a catalyst with no row on the Extra Catalysts table adds nothing to the DC or to the potion. The potion has the Tier of its highest catalyst and takes that Tier's time.
 
-### Throwing a Potion
+## Alchemy Training
+
+Each rank of Alchemy Training gives you a permanent +2 bonus to alchemy checks, up to +8 at Legendary. You train for each rank with a teacher, spending the downtime and gold shown in [Training](/dnd/crafting/#training).
+
+## Alchemy Saving Throws
+
+Anything you make with alchemy that calls for a saving throw uses your Alchemy DC or the DC in its description, whichever is higher, a [bomb](/dnd/weapons/bombs/)'s DC 11 included. The DC is set when the item is made, from its maker's ability scores and proficiency, and doesn't change afterward. An item you buy keeps its own DC.
+
+**Alchemy DC** = 8 + your proficiency bonus with alchemist's supplies + your Intelligence or Wisdom modifier (your choice)
+
+## Herbalist's Limited Alchemy
+
+While herbalism is mainly used to gather herbs, a creature proficient with an herbalism kit also has a limited proficiency in making potions. You can use proficiency with an herbalism kit instead of alchemist's supplies to make [*potions of healing*](/dnd/crafting/alchemy-recipes/#potion-of-healing), [antitoxin](/dnd/crafting/alchemy-recipes/#antitoxin), and [basic poison](/dnd/crafting/alchemy-recipes/#basic-poison).
+
+When you craft this way, you use an herbalism kit and your proficiency with it instead of alchemist's supplies. It works the same way as using alchemist's supplies, and you can add [extra catalysts](#extra-catalysts) when you craft this way.
+
+## Throwing a Potion
 
 A potion that deals damage when it breaks, such as one with [Choler](/dnd/crafting/materials/catalysts/#choler) in it, can be thrown. As an action, you can throw it up to 20 feet, shattering it on impact. Make a ranged attack against a creature or object, treating the potion as an improvised weapon. On a hit, the target takes the potion's damage.
 

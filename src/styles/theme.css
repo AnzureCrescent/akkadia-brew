@@ -5062,20 +5062,6 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-forge [data-t10] a {
 	font-weight: 600;
 }
-/* The Brew Planner's catalyst slots: a swatch once a kind is picked, and the "fits in a long rest" line under Time. */
-.sl-markdown-content .ab-brew__slot[hidden],
-.sl-markdown-content .ab-brew__slot [hidden] {
-	display: none;
-}
-.sl-markdown-content .ab-forge__list > .ab-brew__slot,
-.sl-markdown-content .ab-brew__slot > * {
-	margin: 0;
-}
-.sl-markdown-content .ab-brew__slot select {
-	min-height: 2.25rem;
-	padding-block: 0.3rem;
-	font-size: 0.9375rem;
-}
 .ab-stat small {
 	display: block;
 	color: var(--ab-muted);
@@ -5153,62 +5139,227 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	line-height: 1;
 }
 
-/* Alchemy Recipes (AlchemyRecipes.astro): the cooking Recipes' table with plain rows, since each brew
-   has its own page, and a header row per kind of brew. A dash is a recipe not written yet. */
-.sl-markdown-content .ab-inv-table--brews .ab-inv-row {
-	grid-template-columns: minmax(10rem, 1fr) minmax(9rem, 1fr) minmax(6.5rem, 0.6fr) minmax(0, 1.9fr);
+/* Alchemy Recipes (AlchemyRecipes.astro) and the Brew Planner's lists: a formula is a row of colored
+   circles, one per catalyst (ab-cat__swatch), and the brew's kind, price and "makes N" sit under its name. */
+.sl-markdown-content .ab-arecipes .ab-scroll {
+	margin-top: 1rem;
 }
-.sl-markdown-content .ab-inv-table--brews [hidden] {
+.sl-markdown-content .ab-arecipes__table tr[hidden] {
 	display: none;
 }
-.sl-markdown-content .ab-arecs__group {
-	padding: 0.5rem 0.75rem 0.4rem;
-	background: var(--ab-panel);
-	border-top: 1px solid var(--ab-line);
-	color: var(--ab-acc);
-	font-family: var(--ab-display);
-	font-size: 0.8125rem;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-}
-.sl-markdown-content .ab-arec {
-	border-top: 1px solid var(--ab-line);
-}
-.sl-markdown-content .ab-arec:target {
+.sl-markdown-content .ab-arecipes__table tr:target {
 	background: color-mix(in srgb, var(--ab-gold) 16%, transparent);
 }
-.sl-markdown-content .ab-arec__name {
-	font-weight: 600;
+.sl-markdown-content .ab-arecipes__table td:first-child {
+	min-width: 10rem;
 }
-.sl-markdown-content .ab-arec__name > a {
+.sl-markdown-content .ab-arecipes__meta {
+	display: block;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-recipe-formula {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0.2rem;
+	min-width: 4rem;
+}
+.sl-markdown-content .ab-recipe-formula .ab-cat__swatch {
+	width: 1.05rem;
+	height: 1.05rem;
+}
+.sl-markdown-content .ab-arecipes__plan {
+	display: inline-block;
+	padding: 0.15rem 0.7rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 999px;
+	background: var(--ab-panel);
+	color: var(--ab-ink);
+	font: inherit;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.sl-markdown-content .ab-arecipes__plan:hover,
+.sl-markdown-content .ab-arecipes__plan.is-on {
+	border-color: var(--ab-acc);
+	color: var(--ab-ink);
+}
+
+/* The nine catalysts on the Alchemy page (AlchemyTable kind="humors"): a 3×3 grid of swatch, name and sin. */
+.sl-markdown-content .ab-humors {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.5rem;
+	max-width: 34rem;
+	margin-block: 1rem;
+	padding: 0;
+	list-style: none;
+}
+.sl-markdown-content .ab-humors > li {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	margin: 0;
+	padding: 0.4rem 0.65rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-radius: 10px;
+}
+.sl-markdown-content .ab-humors .ab-cat__swatch {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+}
+.sl-markdown-content .ab-humors a {
+	display: block;
+	color: var(--ab-ink);
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+}
+.sl-markdown-content .ab-humors a:hover {
 	color: var(--ab-link);
 }
-.sl-markdown-content .ab-arec__cats {
+.sl-markdown-content .ab-humors small {
+	display: block;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	line-height: 1.2;
+}
+
+/* A catalyst's name as a colored tag (the Brew Planner). The text color keeps it readable on each sin color. */
+.sl-markdown-content .ab-cat-tag {
+	display: inline-block;
+	padding: 0.05rem 0.6rem;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.5;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.ab-cat-tag[data-color='red'] { background: var(--ab-sin-red); color: #ffffff; }
+.ab-cat-tag[data-color='orange'] { background: var(--ab-sin-orange); color: #1d1206; }
+.ab-cat-tag[data-color='yellow'] { background: var(--ab-sin-yellow); color: #1d1906; }
+.ab-cat-tag[data-color='green'] { background: var(--ab-sin-green); color: #06180a; }
+.ab-cat-tag[data-color='cyan'] { background: var(--ab-sin-cyan); color: #051a1a; }
+.ab-cat-tag[data-color='blue'] { background: var(--ab-sin-blue); color: #ffffff; }
+.ab-cat-tag[data-color='purple'] { background: var(--ab-sin-purple); color: #ffffff; }
+.ab-cat-tag[data-color='white'] { background: var(--ab-sin-white); color: #15161a; border-color: var(--ab-muted); }
+.ab-cat-tag[data-color='black'] { background: var(--ab-sin-black); color: #f3f1ec; border-color: var(--ab-muted); }
+
+/* The Brew Planner's catalysts you have: a row per catalyst, a number box per Tier. */
+.sl-markdown-content table.ab-brew__inv {
+	display: table;
+	width: 100%;
+	overflow: visible;
+	border: 0;
+	border-collapse: collapse;
+	background: none;
+}
+.sl-markdown-content table.ab-brew__inv th {
+	padding: 0.2rem 0.3rem 0.45rem;
+	border: 0;
+	background: none;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	text-align: center;
+}
+.sl-markdown-content .ab-brew__inv th:first-child,
+.sl-markdown-content .ab-brew__inv td:first-child {
+	text-align: start;
+}
+.sl-markdown-content table.ab-brew__inv td {
+	padding: 0.2rem 0.3rem;
+	background: none;
+	border: 0;
+	text-align: center;
+}
+.sl-markdown-content .ab-brew__inv input {
+	width: 3.4rem;
+	min-height: 2.25rem;
+	padding: 0.3rem 0.35rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 8px;
+	background: var(--ab-bg);
+	color: var(--ab-ink);
+	font: inherit;
+	text-align: center;
+}
+.sl-markdown-content .ab-brew__inv input.is-set {
+	border-color: var(--ab-acc);
+}
+.sl-markdown-content .ab-brew__tools {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0.6rem 0 0;
+}
+.sl-markdown-content .ab-brew__tools .ab-chip--small {
+	margin: 0;
+}
+.sl-markdown-content .ab-brew__can tr[hidden],
+.sl-markdown-content .ab-brew [hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-brew__plan {
+	margin-top: 1.25rem;
+	scroll-margin-top: 5rem;
+}
+.sl-markdown-content .ab-brew__plan h3 {
+	margin: 0;
+}
+.sl-markdown-content .ab-brew__pmeta {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	/* Top of the row like the other cells, not centered in it. */
-	align-self: start;
-	gap: 0.2rem 0.65rem;
-	font-size: 0.875rem;
-}
-.sl-markdown-content .ab-arec__cat {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.3rem;
-}
-.sl-markdown-content :is(.ab-arec__free, .ab-arec__none) {
+	gap: 0.25rem 0.5rem;
+	margin: 0.3rem 0 0.75rem;
 	color: var(--ab-muted);
 }
+.sl-markdown-content .ab-brew__pmeta .ab-cat__swatch {
+	width: 1.05rem;
+	height: 1.05rem;
+}
 @media (max-width: 40rem) {
-	.sl-markdown-content .ab-inv-table--brews .ab-arec__none {
-		display: none;
+	.sl-markdown-content .ab-humors {
+		gap: 0.35rem;
 	}
-	.sl-markdown-content .ab-inv-table--brews :is(.ab-arec__cats, .ab-mod__cost) {
-		margin-top: 0.2rem;
+	.sl-markdown-content .ab-humors > li {
+		gap: 0.4rem;
+		padding: 0.35rem 0.45rem;
 	}
-	.sl-markdown-content .ab-inv-table--brews .ab-inv__sum {
-		padding-inline-start: 0;
+	.sl-markdown-content .ab-humors a {
+		font-size: 0.95rem;
+	}
+	.sl-markdown-content table.ab-brew__inv td,
+	.sl-markdown-content table.ab-brew__inv th {
+		padding-inline: 0.15rem;
+	}
+	.sl-markdown-content .ab-brew__inv input {
+		width: 2.4rem;
+		padding-inline: 0.15rem;
+		-moz-appearance: textfield;
+	}
+	.sl-markdown-content .ab-brew__inv input::-webkit-inner-spin-button,
+	.sl-markdown-content .ab-brew__inv input::-webkit-outer-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+	.sl-markdown-content .ab-brew__inv .ab-cat-tag {
+		padding-inline: 0.45rem;
+		font-size: 0.8125rem;
+	}
+	.sl-markdown-content .ab-brew > .ab-forge {
+		padding-inline: 0.6rem;
+	}
+	.sl-markdown-content .ab-arecipes__table td:first-child {
+		min-width: 0;
 	}
 }
 

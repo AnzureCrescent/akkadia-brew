@@ -654,7 +654,7 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			/** The heading it's listed under on the page. A new section also needs a heading there. */
-			section: z.enum(['Adventuring Gear', 'Alchemical Concoctions', 'Alchemical Devices', 'Tools', 'Trickware']),
+			section: z.enum(['Adventuring Gear', 'Alchemical Concoctions', 'Inks', 'Alchemical Devices', 'Tools', 'Trickware']),
 			/** The line under its name, as in the brew: "Alchemical concoction". */
 			kind: text,
 			/** As in the brew: "200 gp". Leave it out if it has none. */
