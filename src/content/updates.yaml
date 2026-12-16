@@ -6,6 +6,24 @@
 
 - date: 2026-12-15
   system: dnd
+  title: Reptilian awakenings
+  link: /dnd/awakenings/
+  note: "Thirteen Reptilian awakenings for dragonborn, kobolds, lizardfolk, tortles and yuan-ti. A tortle can slide into enemies inside its shell, strong jaws can hold and crush what they bite, and serpents get deadlier venom, sharper senses and a snake form. Poisonous Serpent, with its immunity to poison, starts at 8th level, and Worthier Reptilian also works with Dragon Hide."
+
+- date: 2026-12-15
+  system: dnd
+  title: First insectoid awakening
+  link: /dnd/awakenings/#insectoid-improvements
+  note: "Thri-kreen, aranea and anyone with the webspinner apparatus graft have their first awakening, Insectoid Improvements. You leap 20 feet as a bonus action without provoking opportunity attacks, jump 30 feet from a standstill, and bite with a poison that can paralyze. The poison works once per turn, and a creature that saves against it is immune to it for 24 hours."
+
+- date: 2026-12-15
+  system: dnd
+  title: Faerie Dust
+  link: /dnd/awakenings/#faerie-dust
+  note: "The Faerie Dust awakening no longer costs gold. It gives you reagent dice, and each one becomes a pouch of dust in 10 minutes. Alacrity and Hardiness now roll a d10, and Flight starts at 5th level. Faerie dust and Homebrewer's potions take no loadout slots. An alchemist's short rest now brings back only the dice that weren't used to make something."
+
+- date: 2026-12-15
+  system: dnd
   title: Poisoncraft
   link: /dnd/crafting/poisoncraft/
   note: "Poisons have their own page: how to make them with a poisoner's kit, the Poison DC, and how contact, ingested, inhaled and injury poisons work. There are 24 poisons from Kibbles' crafting book, all sold at the Magic Shop, the weakest for gold too, and all with formulas on Recipes. A weapon now holds one coating at a time, poison or resin, and basic poison deals 2d4."

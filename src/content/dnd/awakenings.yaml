@@ -1770,19 +1770,21 @@
 
 - name: Faerie Dust
   group: Fey
-  summary: "Proficiency with alchemist's supplies, and in an hour you make pouches of dust that give a willing creature initiative, calm, invisibility, flight or temporary hit points."
+  summary: "Alchemist's supplies, and reagent dice you turn into pouches of dust: a willing creature gets initiative, calm, invisibility, flight or temporary hit points."
   text: |
-    In the Feywild, fairies are known to be skilled crafters of magical dust. You gain proficiency with alchemist's supplies if you don't already have it. With one hour of work using alchemist's supplies and expending 50 gp worth of materials, you can create a number of pouches of dust equal to your proficiency bonus. As an action, you can sprinkle the dust onto a willing creature within 5 feet of you, and choose from the effects in the Faerie Dust table below. Any pouches of dust that remain at the end of your next long rest lose their potency.
+    In the Feywild, fairies are known to be skilled crafters of magical dust. You gain proficiency with alchemist's supplies if you don't already have it. You gain a number of reagent dice, which are d10s, equal to your proficiency bonus. You regain all expended reagent dice when you finish a long rest.
+
+    Using a set of alchemist's supplies over the course of 10 minutes, you can expend reagent dice to make pouches of faerie dust, one die for each pouch. As an action, you can sprinkle a pouch onto a willing creature within 5 feet of you, and choose from the effects in the Faerie Dust table below. The pouches retain their potency until you finish a long rest, after which they become inert.
 
     **Faerie Dust**
 
     | Effect | What it does |
     |:-------|:-------------|
-    | Alacrity | The creature can add 1d4 to its next initiative roll. |
+    | Alacrity | The creature can add 1d10 to its next initiative roll. |
     | Calmness | The creature has advantage on saving throws made to avoid or end the charmed or frightened condition on itself for the next hour. |
     | Disappearance | The creature turns invisible for 1 minute, along with anything it is wearing or carrying. This ends early if it makes an attack or casts a spell. |
-    | Flight | The creature gains a flying speed of 30 feet for 1 minute. If the creature is airborne when this effect ends, it immediately falls to the ground. |
-    | Hardiness | The creature gains 1d6 temporary hit points which disappear at the end of its next long rest. |
+    | Flight | You can choose this effect once you reach 5th level. The creature gains a flying speed of 30 feet for 1 minute. If the creature is airborne when this effect ends, it immediately falls to the ground. |
+    | Hardiness | The creature gains temporary hit points equal to 1d10 + your proficiency bonus, which disappear at the end of its next long rest. |
 
 - name: Fantastic Fae Fun
   group: Fey
@@ -1927,3 +1929,170 @@
 
     - As a reaction to being targeted by an attack, you can choose a willing non-hostile creature within 5 feet of you. You and that creature change places and the chosen creature becomes the target of the attack. You can do so a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
     - You benefit from cover from allied creatures up to one size smaller than you. When an allied creature provides cover for you they provide three quarters cover instead of half cover.
+
+- name: Insectoid Improvements
+  group: Insectoid
+  summary: "Chameleon Carapace as a bonus action, 20-foot leaps that don't provoke opportunity attacks, 30-foot jumps from a standstill, and a bite that can poison and paralyze, once per turn."
+  text: |
+    Many of your kin have evolved to aid one goal or another, but not you. You want it all.
+
+    - You can use your Chameleon Carapace trait as a Bonus Action.
+    - As a Bonus Action, you can leap 20 feet in any direction without provoking opportunity attacks. You can use this ability a number of times per short or long rest equal to 1 + half of your proficiency bonus.
+    - Your long jump is up to 30 feet and your high jump is up to 15 feet, with or without a running start.
+    - You can bite as an unarmed attack. On a hit, this deals 1d6 + your Strength modifier piercing damage. Once per turn, when you hit a creature with this bite, it must succeed on a DC 8 + your proficiency bonus + your Constitution modifier Constitution saving throw or be poisoned for 1 minute. If the saving throw fails by 5 or more, the target is also paralyzed while poisoned in this way. The poisoned target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Once a creature succeeds on a saving throw against this poison, it can't be poisoned by it again for 24 hours.
+
+- name: Cold-Blooded
+  group: Reptilian
+  summary: "Advantage against being charmed or frightened, and a reaction attack against a creature that hits you in melee, proficiency bonus times per long rest."
+  text: |
+    You embrace your primal, saurian nature. You gain the following benefits:
+
+    - You have advantage on saving throws you make to avoid being charmed or frightened or to end those conditions on you.
+    - When a creature hits you with a melee attack, you can use your reaction to make a melee weapon attack against that creature. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+- name: Cold-Blooded Detachment
+  group: Reptilian
+  summary: "Add a d4 to checks with the skills your race gave you, and once per long rest use an action to shake off being frightened or charmed."
+  text: |
+    You survey your environment with extreme pragmatism. You gain the following benefits:
+
+    - Whenever you make an ability check with a skill you gained proficiency in from a trait of your race (such as Nature's Intuition or Hunter's Lore), you can roll a d4 and add the number rolled to the ability check.
+    - When you are affected by the frightened or charmed condition, you can use an action to stop the condition. Once you use this action, you can't do so again until you finish a long rest.
+
+- name: Deadly Poison
+  group: Reptilian
+  summary: "*Poison spray* reaches 30 feet and deals half damage on a save, and your reaction can poison a creature that hits you in melee, proficiency bonus times per long rest."
+  text: |
+    You emit a potent poison from your body as a result of your serpentine transformation. You gain the following benefits:
+
+    - When you cast the *poison spray* cantrip, whether with Serpentine Spellcasting, Innate Spellcasting, or any other way you know it, its range becomes 30 feet, and a creature that succeeds on its saving throw against it takes half damage.
+    - When a creature hits you with a melee weapon attack, you can use your reaction to force the creature to succeed on a Constitution saving throw or be poisoned for 1 minute. It can repeat the saving throw at the start of each of its turns, ending the effect on a success. You can use this reaction a number of times equal to your proficiency bonus, and you regain all expended uses at the end of a long rest. The DC of this reaction is 8 + your proficiency bonus + the modifier of the ability you cast *poison spray* with, or your Constitution modifier if you don't know that cantrip.
+
+- name: Deep Sea Adaptation
+  group: Reptilian
+  summary: "Swim as fast as you walk, hold your breath for 8 hours, and always know which way is north."
+  text: |
+    Your ancestors have adapted to life in open water unlike your largely land-based kin. As you've matured, these traits have become more prominent. You gain the following benefits:
+
+    - You gain a swimming speed equal to your walking speed.
+    - You can hold your breath for up to 8 hours.
+    - You always know which way is north, and you have advantage on Wisdom (Survival) checks made to navigate.
+
+- name: Hardened Shell
+  group: Reptilian
+  summary: "Slide in your shell as a bonus action, turn after turn until you hit someone: creatures in your path save or take a d6 per point of proficiency bonus and fall prone. Once per short or long rest."
+  text: |
+    Your shell is not just used for protection, but as a weapon as well. You gain the following benefits:
+
+    - If you move at least 10 feet in a straight line on your turn, you can use your bonus action to immediately enter your shell. You slide on the ground for a number of feet equal to the remainder of your movement. Any creature in your path must make a Dexterity saving throw (DC equal to 8 + your proficiency bonus + your Strength modifier). On a failed save, a creature takes bludgeoning damage and falls prone. The bludgeoning damage is equal to a number of d6s equal to your proficiency bonus. If you hit one or more creatures on your turn, you stop moving at the end of your turn. Otherwise, you keep sliding in the same line on each of your later turns, a number of feet equal to your walking speed (even though your speed is 0 inside your shell), until you hit a creature, hit something solid, or emerge from your shell. Once you hit at least one creature using this ability, you can't use it again until you finish a short or long rest.
+
+- name: Death Roll
+  group: Reptilian
+  summary: "Grapple with your jaws: you can't move, but the creature takes 1d6 + Strength slashing each turn and your Bite has advantage against it."
+  text: |
+    Your jaws have incredible gripping power; you can use them to attempt to [grapple](/dnd/standard-actions/#grappling) a creature that is your size or smaller, but you can do so only by making a Strength (Athletics) check. If you successfully grapple a creature in this way, your speed becomes 0 until you let go of the creature, unless both of you are fully submerged underwater. Additionally, at the start of each of the creature's turns, it takes 1d6 + your Strength modifier slashing damage, and you have advantage on attack rolls against the grappled creature when you attack with your Bite.
+
+- name: Lurker
+  group: Reptilian
+  summary: "Poisoner's kit, your proficiency bonus added to the damage of poison you put on a weapon, and advantage on Stealth in swamps, forests and underwater."
+  text: |
+    Your natural stealthiness and affinity for ambush become even more apparent. You gain the following benefits:
+
+    - You gain proficiency with the poisoner's kit.
+    - When you [apply poison](/dnd/crafting/poisoncraft/#applying-a-poison) to a weapon, you may add your proficiency bonus to the poison damage you deal on a hit.
+    - You have advantage on Stealth checks while you are in swampy, forested, or underwater environments.
+
+- name: Poisonous Serpent
+  group: Reptilian
+  prerequisite: 8th level
+  summary: "Immunity to poison, darkvision that sees through magical darkness, and fangs that deal 1d6 + Strength piercing, plus 1d6 poison once per turn."
+  text: |
+    You have undergone a ritual to improve the serpent blood within you.
+
+    - You are immune to poison damage and the poisoned condition.
+    - Magical darkness doesn't impede your darkvision.
+    - You can use your fangs as an unarmed strike. On a hit, this deals 1d6 + your Strength modifier piercing damage. You can deal an additional 1d6 poison damage with your fangs once per turn.
+
+- name: Serpent Soul
+  group: Reptilian
+  summary: "Your poison damage ignores resistance, and you turn into a Medium snake as a bonus action, with fangs that can add 3d6 poison, proficiency bonus times per long rest."
+  text: |
+    You have unlocked more of your serpentfolk heritage. You gain the following benefits:
+
+    - When you make a damage roll that deals poison damage, it ignores resistance to poison damage.
+    - You can use a bonus action to polymorph into a Medium snake or back into your true form. Your statistics are the same in each form. Any equipment you are wearing or carrying isn't transformed, and it falls in your space when you become a snake. If you die, you stay in your current form. While in snake form, you have fangs that you can use to make unarmed strikes. When you hit with them, the strike deals 1d6 + your Strength modifier piercing damage, instead of the bludgeoning damage normal for an unarmed strike. At the same time, you can choose to deal 3d6 additional poison damage to the target. You can deal additional poison damage a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+- name: Serpentine Senses
+  group: Reptilian
+  summary: "Blindsight out to 10 feet, and advantage on Perception checks that rely on smell."
+  text: |
+    Your transformation has given your senses more snake-like qualities. You gain the following benefits:
+
+    - You have blindsight out to a range of 10 feet.
+    - You have advantage on Wisdom (Perception) checks that rely on smell.
+
+- name: Snake in the Grass
+  group: Reptilian
+  summary: "*Suggestion* without a slot, and an hour as a giant poisonous snake, each once per long rest."
+  text: |
+    You have honed the innate abilities of your kin, able to assume the form of any snake you have seen. You gain the following benefits:
+
+    - You can cast the *suggestion* spell, requiring no spell slot or components, and you must finish a long rest before you can cast it this way again. Your spellcasting ability for the spell is Intelligence, Wisdom, or Charisma (choose when you gain the feat). If you have spell slots of 2nd level or higher, you can cast this spell with them.
+    - You can use your action to magically transform into a Giant Poisonous Snake. The transformation follows the criteria and limitations of the druid's Wild Shape feature (except the one on swimming speeds, since this snake swims), though it only lasts for up to 1 hour. When you transform, you may choose the appearance of the snake, though not so much that its size changes. Once you use this ability, you can't do so again until you finish a long rest.
+
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name">Giant Poisonous Snake</p>
+
+    <p class="ab-statblock__type">Medium beast, unaligned</p>
+
+    ---
+
+    **Armor Class** 14
+
+    **Hit Points** 11 (2d8 + 2)
+
+    **Speed** 30 ft., swim 30 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 10 (+0) | 18 (+4) | 13 (+1) | 2 (−4) | 10 (+0) | 3 (−4) |
+
+    ---
+
+    **Skills** Perception +2
+
+    **Senses** blindsight 10 ft., passive Perception 12
+
+    **Languages** —
+
+    **Challenge** 1/4 (50 XP)
+
+    **Proficiency Bonus** +2
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Bite.*** *Melee Weapon Attack:* +6 to hit, reach 10 ft., one target. *Hit:* 6 (1d4 + 4) piercing damage, and the target must make a DC 11 Constitution saving throw, taking 10 (3d6) poison damage on a failed save, or half as much damage on a successful one.
+
+    </div>
+
+- name: Waste Not, Want Not
+  group: Reptilian
+  summary: "Cunning Artisan also works with cook's utensils, gives you rations, and can copy one ordinary item worth 10 gold or less."
+  text: |
+    You are a meticulous scavenger like most of your kind, but you also have learned how to get the most out of the things you scavenge. You gain the following benefits:
+
+    - You gain proficiency with cook's utensils and can use them for your Cunning Artisan feature.
+    - If you use your Cunning Artisan trait to collect from a beast, dragon, monstrosity, or plant creature you also produce a number of travel rations equal to your proficiency bonus. If you choose a construct, you instead choose two items to produce.
+    - When you finish a long rest, choose a non-unique, non-magical item to study worth 10 gold or less which you have in your possession. You learn to use this item as a template, adding it as a choice to your Cunning Artisan feature, though its value is reduced to one tenth of the original. If you choose a new item to study, you forget any other items you have memorized in this way. At DM discretion, materials such as glass, metal, or thread can be replaced with appropriate materials such as thin leaves, bone, and sinew - or omitted entirely.
+
+- name: Worthier Reptilian
+  group: Reptilian
+  summary: "An unarmored AC of 14 + your Dexterity modifier if you have Natural Armor, Dragon Hide or the like, and a bite that deals an extra 1d4 slashing, growing to 1d10 by 17th level."
+  text: |
+    Your genes are a testament to the peak form of lizardfolk. You are a prime specimen.
+
+    - When a trait of your race or an awakening sets your AC while you aren't wearing armor (such as Natural Armor or [Dragon Hide](#dragon-hide)), you can use 14 + your Dexterity modifier instead.
+    - Your bite deals an additional 1d4 slashing damage. This damage increases at 5th level (1d6), 11th level (1d8), and 17th level (1d10).
