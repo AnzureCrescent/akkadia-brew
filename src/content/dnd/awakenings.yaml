@@ -785,7 +785,7 @@
     - You gain an additional [Animal Enhancement](/dnd/races/simic-hybrid/#animal-enhancements) of your choice (one marked 5th level needs 5th level). Alternatively, you may instead choose one of the following spells: *barkskin*, *protection from poison*, *speak with animals*, or *spider climb*. You may cast the chosen spell on yourself at will, without expending a spell slot or material components. Constitution is your spellcasting ability for this spell.
 
 - name: Harbinger of Death
-  group: Cursed
+  group: [Cursed, Shadowfell]
   summary: "Darkvision to 120 feet, advantage against curses and mind reading, no magical aging, and the *spare the dying* and *toll the dead* cantrips."
   text: |
     You have been touched by the magic of death itself, whether by ancient lineage or eldritch accident, and the Raven Queen's power flows through you like blood. Instead of growing mad, your mind has become accustomed to the dark beyond death. You gain the following benefits:
@@ -2096,3 +2096,161 @@
 
     - When a trait of your race or an awakening sets your AC while you aren't wearing armor (such as Natural Armor or [Dragon Hide](#dragon-hide)), you can use 14 + your Dexterity modifier instead.
     - Your bite deals an additional 1d4 slashing damage. This damage increases at 5th level (1d6), 11th level (1d8), and 17th level (1d10).
+
+- name: Boons of the Raven Queen
+  group: Shadowfell
+  summary: "A skill, weapon or tool proficiency of your choice after each long rest, and a raven familiar that doubles your Perception proficiency and keeps you from being surprised."
+  text: |
+    You have been afforded additional boons courtesy of the Raven Queen, granting you the following benefits:
+
+    - ***Memory Fragments.*** When you finish a long rest, whether you sleep or trance, you can give yourself one additional proficiency of your choice, which can be a skill, weapon, or tool proficiency. It lasts until you finish your next long rest. You tap into the repository of stored memories from those passed, kept by the Raven Queen.
+    - ***Raven Companion.*** You learn the *find familiar* spell, requiring no spell slot or components, and when you cast it with this feat, you can only summon a raven. While this raven is within 100 feet of you, your proficiency bonus for the Perception skill is doubled (unless already affected by a feature that doubles proficiency bonus) and you can't be surprised. You must finish a long rest before you can cast it in this way again. You can also cast this spell using any spell slots you have. The spell's spellcasting ability is Intelligence, Wisdom, or Charisma when you cast it with this feat (choose when you gain the feat).
+
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name">Raven</p>
+
+    <p class="ab-statblock__type">Tiny beast (celestial, fey, or fiend as a familiar), unaligned</p>
+
+    ---
+
+    **Armor Class** 12
+
+    **Hit Points** 1 (1d4 − 1)
+
+    **Speed** 10 ft., fly 50 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 2 (−4) | 14 (+2) | 8 (−1) | 2 (−4) | 12 (+1) | 6 (−2) |
+
+    ---
+
+    **Skills** Perception +3
+
+    **Senses** passive Perception 13
+
+    **Languages** —
+
+    **Challenge** 0 (10 XP)
+
+    **Proficiency Bonus** +2
+
+    ***Mimicry.*** The raven can mimic simple sounds it has heard, such as a person whispering, a baby crying, or an animal chittering. A creature that hears the sounds can tell they are imitations with a successful DC 10 Wisdom (Insight) check.
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Beak.*** *Melee Weapon Attack:* +4 to hit, reach 5 ft., one target. *Hit:* 1 piercing damage.
+
+    </div>
+
+- name: Ancient Priest
+  group: Undead
+  summary: "The *word of radiance* cantrip, plus *bane* from 3rd level and *hold person* from 5th, once each per short rest without a slot."
+  text: |
+    You know something of the ancient arts used to trap your spirit forever within your embalmed body, and can use them even after death.
+
+    You learn the *word of radiance* cantrip. Starting at 3rd level, you can cast the *bane* spell with this feature. Starting at 5th level, you can also cast the *hold person* spell with it.
+
+    Once you cast either of these spells with this feature, you can't cast that spell with it again until you finish a short or long rest. You can also cast these spells using spell slots you have of the appropriate level.
+
+    Intelligence, Wisdom or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select this feat).
+
+- name: Dead Man Walking
+  group: Undead
+  prerequisite: 4th level
+  summary: "No need to eat, drink, breathe or sleep, a long rest in 4 hours, and advantage on checks and saves to avoid exhaustion."
+  text: |
+    ***Deathless Nature.*** You've given up on the more basic trappings of life and gain the following benefits:
+
+    - You don't need to eat, drink, or breathe.
+    - You have advantage on any skill check or saving throw made to avoid [exhaustion](/dnd/exhaust-and-stress/#exhaust).
+    - You don't need to sleep, and magic can't put you to sleep. You can finish a long rest in 4 hours if you spend those hours in an inactive, motionless state, during which you retain consciousness.
+
+- name: Fermentation
+  group: Undead
+  prerequisite: 4th level
+  summary: "Resistance to poison damage, advantage on saves against being poisoned, and a reaction that can poison a creature that hits you in melee."
+  text: |
+    ***Foul Ichor.*** The blood in your veins has curdled into foul smelling bile. You have resistance to poison damage. You also have advantage on saving throws you make to avoid or end the poisoned condition.
+
+    ***Ghastly Odor.*** When a creature hits you with a melee attack, you can attempt to poison them with your stench as a reaction. The creature must succeed on a Constitution saving throw (DC 8 + your proficiency bonus + your Constitution modifier) or be poisoned until the start of its next turn. On a successful saving throw, the creature is immune to your stench for 24 hours.
+
+- name: Ghoul Door
+  group: Undead
+  summary: "The *mold earth* cantrip, plus *disguise self* from 3rd level and, from 5th, *rope trick* with a grave for an entrance, once each per long rest without a slot."
+  text: |
+    Infused with baleful magic, you've learned how to use some of it to make your existence just a little bit easier.
+
+    You learn the [*mold earth*](/dnd/spells/cantrips/mold-earth/) cantrip. Starting at 3rd level, you can cast the *disguise self* spell with this feature. Starting at 5th level, you can also cast the *rope trick* spell with it, requiring no material component.
+
+    When you cast *rope trick* with this feature, instead of targeting a length of rope, you must target a grave or burial site of some kind, which will act as the entrance to the extradimensional space for the spell's duration.
+
+    Once you cast either of these spells with this feature, you can't cast that spell with it again until you finish a long rest. You can also cast these spells using spell slots you have of the appropriate level.
+
+    Intelligence, Wisdom or Charisma is your spellcasting ability for the spells you cast with this feature (choose the ability when you select this feat).
+
+- name: Graveclaw Savagery
+  group: Undead
+  summary: "Finesse, light claws for 1d6 slashing or necrotic, and an extra 1d6 necrotic when two hit the same creature, proficiency bonus times per long rest."
+  text: |
+    Your hands twist into predatory talons, rotted, bone-exposed, or necrotically hardened, reflecting the hunger or violent instinct that clings to your half-life. You gain the following benefits:
+
+    - ***Graveclaws.*** Your unarmed strikes can manifest as natural claws. When you use them, they have the following properties:
+
+      - They deal slashing damage equal to 1d6 + your Strength or Dexterity modifier.
+      - They count as [finesse and light](/dnd/weapons/properties/#finesse-heavy-and-light) weapons.
+
+    - ***Rend the Living.*** When you hit a creature with two claw attacks on your turn (including one made as a bonus action, such as from two-weapon fighting), you can tear through their flesh with necrotic malice. The target takes an additional 1d6 necrotic damage. You may use this feature a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest.
+    - ***Rot-Stained Strikes.*** You can choose to deal necrotic damage instead of slashing damage with your claw attacks as your undead essence seeps into your blows.
+
+- name: Just Passing Through
+  group: Undead
+  prerequisite: 4th level
+  summary: "As a bonus action once per long rest, walk through creatures and objects until the end of your turn."
+  text: |
+    ***Incorporeal Movement.*** As a bonus action, you can choose to temporarily etherealize your ectoplasmic body. Until the end of your turn, you can move through other creatures and objects as if they were difficult terrain. If you end your turn inside an object or creature, you are shunted to the nearest unoccupied space, taking 1d10 force damage for every 5 feet shunted.
+
+    While you're ethereal, you can't pick up, equip or otherwise interact with objects or creatures, nor can you attack or cast spells. You may use this feature once per long rest.
+
+- name: Not All There
+  group: Undead
+  summary: "Hide in dim light, and from 5th level, *invisibility* once per long rest without a slot."
+  text: |
+    Sometimes, you're dead certain you've faded away into nothing. Time and again, mortal eyes respond as though you have. You know how to leverage not being wholly there into not being wholly noticed.
+
+    When you are proficient in the Stealth skill, you may attempt to hide while being only lightly obscured by dim light.
+
+    Starting at 5th level, you can cast the *invisibility* spell with this feature. Once you do, you can't cast that spell with it again until you finish a long rest. You can also cast this spell using spell slots you have of the appropriate level.
+
+- name: Past Life Regression
+  group: Undead
+  summary: "A common language or a tool, and a d4 you can add to a skill check after seeing the d20, proficiency bonus times per long rest."
+  text: |
+    Many died so that you may live. Part of them echoes within you, often literally. You gain proficiency in a common language or tool.
+
+    You temporarily remember glimpses of the past. When you make a skill check, you can roll a d4 immediately after seeing the number on the d20 and add the number rolled to the check. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+- name: Sommelier
+  group: Undead
+  summary: "Taste a humanoid's flesh or blood for a minute to learn three facts about them, from age and level to how they died."
+  text: |
+    ***Flesh Memory.*** Your cannibal palate is more refined and can pick out personal details of recent meals. By tasting a small piece of humanoid flesh, or some of a humanoid's blood, over the course of a minute, you can determine your choice of three of the following facts about them:
+
+    - Their approximate age, ancestry and gender
+    - Their level or CR rating
+    - How they died (or if they're currently alive)
+    - If they've recently used magic
+    - If they recently ate well or poorly
+    - Any diseases or curses that may have afflicted them
+    - If they're a blood relative of another humanoid you've sampled
+
+- name: Undead Resilience
+  group: Undead
+  summary: "When damage drops you to 0 hit points, a Constitution save (DC 5 + the damage) leaves you at 1 instead, unless it's radiant or from a critical hit."
+  text: |
+    The power that keeps you moving helps you in dire situations.
+
+    When damage reduces you to 0 hit points, you can make a Constitution saving throw (DC 5 + the damage taken), unless the damage is radiant or from a critical hit. On a success, you stay at 1 hit point instead.

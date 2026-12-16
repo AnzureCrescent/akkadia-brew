@@ -6,6 +6,18 @@
 
 - date: 2026-12-15
   system: dnd
+  title: Undead awakenings
+  link: /dnd/awakenings/
+  note: "Ten Undead awakenings for dhampirs, reborn, cursed-blood, mummies and wights. You can grow claws that rot what they cut, walk through a wall, hide in dim light, open a hideout inside a grave, or taste someone's flesh or blood to learn how they died. With Undead Resilience you stay at 1 hit point like a zombie, as long as you pass a Constitution save."
+
+- date: 2026-12-15
+  system: dnd
+  title: First Shadowfell awakening
+  link: /dnd/awakenings/#boons-of-the-raven-queen
+  note: "Shadar-kai and hexbloods can take Boons of the Raven Queen. Each long rest gives you a skill, weapon or tool proficiency that lasts until the next one, and once per long rest you can summon a raven familiar without a spell slot. While the raven is within 100 feet, your Perception proficiency is doubled and you can't be surprised. Harbinger of Death now counts as a Shadowfell awakening too."
+
+- date: 2026-12-15
+  system: dnd
   title: Reptilian awakenings
   link: /dnd/awakenings/
   note: "Thirteen Reptilian awakenings for dragonborn, kobolds, lizardfolk, tortles and yuan-ti. A tortle can slide into enemies inside its shell, strong jaws can hold and crush what they bite, and serpents get deadlier venom, sharper senses and a snake form. Poisonous Serpent, with its immunity to poison, starts at 8th level, and Worthier Reptilian also works with Dragon Hide."
