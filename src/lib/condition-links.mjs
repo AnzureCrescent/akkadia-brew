@@ -78,6 +78,10 @@ export function conditionLinks(base = '/') {
 			name: 'akkadia-condition-links',
 			text(node, ctx) {
 				if (!node.value || !CONDITION_WORDS.some(([re]) => re.test(node.value))) return;
+				// In a data file's Markdown, the span around a word comes as raw HTML beside it, not around it.
+				const near = ctx.parent(node)?.children ?? [];
+				const at = near.findIndex((n) => n === node || (n.type === 'text' && n.value === node.value));
+				if (at > 0 && near[at - 1].type === 'raw' && /^<span class="ab-plain">$/.test(near[at - 1].value)) return;
 				let seen = linked;
 				for (let p = ctx.parent(node); p && p.type !== 'root'; p = ctx.parent(p)) {
 					const tag = p.tagName ?? p.name;

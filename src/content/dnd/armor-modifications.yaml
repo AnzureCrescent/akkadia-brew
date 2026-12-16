@@ -196,6 +196,7 @@
   requires: Exotic medium or heavy armor
   cost: 180
   cost_text: 180 gp (varies, ingots)
+  paid_in: ingots
   dc: 5
   fits: [{ structure: [Medium, Heavy], exotic: true }]
   summary: Resistance to one damage type other than psychic.

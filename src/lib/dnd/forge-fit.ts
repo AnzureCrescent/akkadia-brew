@@ -112,6 +112,30 @@ export function gp(n: number): string {
 	return r.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
+/** What a material of each Tier is worth, in gp: the Material Value table (Crafting overview). Change both together. */
+export const TIER_VALUES = [5, 25, 100, 500, 1000];
+
+/**
+ * The fewest materials that cover a cost with the least left over, from the highest Tier down:
+ * [how many of Tier 0, 1, 2, 3, 4]. `from` is the lowest Tier allowed (1 for a named material,
+ * since Tier 0 is always ordinary). Each value divides the next one, so taking the biggest first works.
+ */
+export function fewestMaterials(cost: number, from: 0 | 1): number[] {
+	const step = TIER_VALUES[from];
+	let left = Math.ceil(Math.round(cost * 100) / 100 / step) * step;
+	const counts = [0, 0, 0, 0, 0];
+	for (let t = 4; t >= from; t--) {
+		counts[t] = Math.floor(left / TIER_VALUES[t]);
+		left -= counts[t] * TIER_VALUES[t];
+	}
+	return counts;
+}
+
+/** The magic ink a blueprint takes: its Tier comes from the highest rank among the item's modifications (Blueprints). */
+export function inkTier(ranks: string[]): number {
+	return Math.max(1, ...ranks.map((r) => RANKS.indexOf(r as Rank)));
+}
+
 /** "×2", "×0.5" */
 export function times(n: number): string {
 	return `×${n}`;

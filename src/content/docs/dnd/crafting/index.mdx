@@ -13,13 +13,13 @@ You gather materials during sessions or in your downtime, then spend them, along
 Every material is organized in two ways:
 
 - **Type.** Each material belongs to a type, such as cooking ingredients, metal, or gems. A material's type decides which professions can use it (see [Material Types](#material-types)). For example, metals could be used by smiths, inventors, and armorers, while catalysts are better suited to alchemists and healers.
-- **Tier.** Each material also has a Tier, from Tier 1 to Tier 4, which is the highest Tier of result you can make with it. For example, you can't use Tier 1 materials to make a Tier 2 potion. Below Tier 1 are the ordinary supplies of [Tier 0](#tier-0-materials).
+- **Tier.** Each material also has a Tier, from Tier 1 to Tier 4, which is the highest Tier of result you can make with it. For example, you can't use Tier 1 materials to make a Tier 2 potion. Weapons and armor have no Tier, so [smithing](/dnd/crafting/weapons-and-armor/) takes materials of any Tier. Below Tier 1 are the ordinary supplies of [Tier 0](#tier-0-materials).
 
 ### Material Value
 
 Materials have a value in gold, and you can spend them instead of gold pieces on some features and purchases. If an effect or a purchase costs gold but doesn't name a type of material, you can spend any suitable material that makes sense in its place. If the material is worth more than the cost, you get no change or other compensation for the difference.
 
-A material is worth the value of its Tier, shown below. A material with no Tier listed is worth 25 gp.
+A material is worth the value of its Tier, shown below. A material written without a Tier counts as Tier 1.
 
 | Tier | Value |
 | :-- | --: |
@@ -28,6 +28,8 @@ A material is worth the value of its Tier, shown below. A material with no Tier 
 | 2 | 100 gp |
 | 3 | 500 gp |
 | 4 | 1,000 gp |
+
+A named material, such as [adamantine](/dnd/crafting/materials/metals/#adamantine), can be found at any Tier. Its Tier only says how much of it you have: Tier 2 adamantine is the same metal as Tier 1, in a piece four times as big.
 
 ### Tier 0 Materials
 
@@ -48,8 +50,9 @@ The main types of material are these:
 | Type | Used by |
 | :-- | :-- |
 | Metal | Smiths and engineers |
+| Stone | Builders |
 | Wood | Runecarvers and woodcarvers |
-| Cloth | Leatherworkers and tailors |
+| Cloth, leather, and hides | Leatherworkers and tailors |
 | Gems | Enchanters and scroll scribes |
 | Essences | Arcanists |
 | Catalysts | Alchemists, and for making poisons |
@@ -61,33 +64,49 @@ Unless a crafting system says otherwise, most of these materials can stand in fo
 
 ## Gathering
 
-During an adventure, you can try to gather the materials around you, following these rules. [Tier 0 materials](#tier-0-materials) aren't gathered: you buy them or find them.
+During a session or in your downtime, you can try to gather the materials around you. [Tier 0 materials](#tier-0-materials) aren't gathered: you buy them or find them.
 
-### During a Session
+### The Gathering Check
 
-You can try to gather up to 2 different types of material per session, and only where the material is found. You can't gather wood in a frozen tundra, for example.
+Before you roll, say which type of material you're looking for and which Tier, up to [your character's own Tier](/dnd/magic-items/rules/#loadout-slots). The type sets the check, and the Tier sets the DC.
 
-To gather a type of material, make the check it calls for:
+<p class="ab-table-title">Gathering Checks</p>
 
 | Material | Check |
 | :-- | :-- |
 | Metal | Athletics |
+| Stone | Athletics |
 | Wood | Athletics |
-| Leather and hides | Sleight of Hand |
+| Cloth, leather, and hides | Sleight of Hand |
 | Gems | Nature or Investigation |
 | Essences | Arcana |
 | Catalysts | Nature or herbalism kit |
 | Cooking ingredients | Depends on the category (see [Cooking](/dnd/crafting/cooking/#gathering-ingredients)) |
 
-The DM sets the DC of each check in secret, and it can vary.
+<p class="ab-table-title">Gathering DCs</p>
+
+| Tier | DC |
+| :-- | :-: |
+| 1 | 10 |
+| 2 | 15 |
+| 3 | 20 |
+| 4 | 25 |
+
+Depending on the plane or the place, the DM can raise or lower the DC in secret.
+
+On a success you get 1 material of that type and Tier, plus 1 more for every 5 points your check beats the DC by. If you look for Tier 1 metal and roll a 21 against DC 10, for example, you get 3. On a failure you get nothing.
+
+You choose the type and the Tier, but the DM who runs the plane chooses which material of that type you get. If you look for metal, for example, you could get plain iron, bronze, or adamantine, and if you look for catalysts, any of the nine.
+
+You can't [take 10](/dnd/standard-actions/#taking-10) on a gathering check.
+
+### During a Session
+
+You can try to gather up to 2 different types of material per session, with one check for each, and only where the material is found. You can't gather wood in a frozen tundra, for example.
 
 ### During Downtime
 
-In your free time, you can spend DT to gather the materials you want:
-
-- Searching for a type of material takes at least 5 DT.
-- You choose which plane to search, and the DC depends on the plane.
-- Each DT you spend gives you 1 gathering check.
+In your free time, you can spend DT to gather the materials you want. You choose which plane to search. Searching for a type of material takes at least 5 DT, and each DT you spend gives you 1 gathering check.
 
 The DM has the final word on which materials are available and on how these rules apply in each session.
 

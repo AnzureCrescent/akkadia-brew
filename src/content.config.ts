@@ -294,6 +294,8 @@ const modification = z.strictObject({
 	cost: z.number().optional(),
 	/** Shown instead of "<cost> gp" when the brew names what it's paid in. */
 	cost_text: text.optional(),
+	/** The material its cost is paid in, when it isn't the item's own: "silver" (Forge Planner). */
+	paid_in: text.optional(),
 	/** Its difficulty modifier: added to the crafting DC. */
 	dc: z.number().int(),
 	fits: z.array(modCondition).optional(),
@@ -314,14 +316,24 @@ const magicItemVariant = z.strictObject({
 	/** Its name in the lists and the Loadout Planner: "Spell Scroll (1st Level)". */
 	full: text,
 	tier: z.number().int().min(0).max(4),
-	/** In PdA (Soul Stones). */
-	price: z.number().int().min(0),
+	/** In PdA (Soul Stones). Without one, it isn't in the Magic Shop yet. */
+	price: z.number().int().min(0).optional(),
 	/** Added after the price: "or 25 gp". */
 	price_note: text.optional(),
 	/** One line for the lists. */
 	summary: text,
 	/** The table's other columns, in order: { Save DC: 13, Attack Bonus: '+5' }. */
 	table: z.record(z.string(), z.union([text, z.number()])).optional(),
+	/** For an item whose rules change with its Tier: this version's rules, in Markdown. All of its variants have one, or none. */
+	text: text.optional(),
+	/** When it differs from the item's. */
+	attunement: z.union([z.literal(true), text]).optional(),
+	/** This version's stat block, in Markdown with HTML. */
+	extra: text.optional(),
+	/** This version's "On the Torre de Akkadia" box, in Markdown. */
+	server: text.optional(),
+	/** Filled in by the loader: the Markdown fields above rendered as HTML. */
+	html: z.record(z.string(), z.string()).optional(),
 });
 
 /** A magic item in one of the kind files (src/content/dnd/consumables.yaml, scrolls.yaml); see their headers. */
@@ -329,7 +341,7 @@ const magicItem = z.strictObject({
 	name: text,
 	/** Not for an item with variants: each variant has its own. */
 	tier: z.number().int().min(0).max(4).optional(),
-	/** In PdA (Soul Stones). Not for an item with variants. */
+	/** In PdA (Soul Stones). Not for an item with variants. An item without a price isn't in the Magic Shop yet. */
 	price: z.number().int().min(0).optional(),
 	/** Added after the price: "for 20 arrows". */
 	price_note: text.optional(),
@@ -342,14 +354,14 @@ const magicItem = z.strictObject({
 	tags: z.array(text).optional(),
 	/** The type line without rarity: "Wondrous item", "Potion". */
 	type: text,
-	/** true, or how the book finishes "requires attunement": "by a spellcaster". */
+	/** true, how the book finishes "requires attunement" ("by a spellcaster"), or "optional". */
 	attunement: z.union([z.literal(true), text]).optional(),
 	/** HB or a key of BOOKS in src/lib/dnd/magic-items.ts (checked there). */
 	book: text,
 	/** One line for the tables. */
 	summary: text,
-	/** The rules, in Markdown. */
-	text: text,
+	/** The rules, in Markdown. Can be left out when every variant has its own text. */
+	text: text.optional(),
 	/** What the server adds, in Markdown. */
 	server: text.optional(),
 	/** Extras after the rules, in Markdown with HTML: stat blocks, an "in brief" box. */
@@ -366,7 +378,8 @@ const magicItem = z.strictObject({
  *
  * With `fields`, those fields are rendered the same way too (each one that an entry has) and handed
  * to the entry as html: { <field>: '<p>…</p>' }. src/content/dnd/materials.yaml uses this for a
- * material's lore and its weapon and armor effects.
+ * material's lore and its weapon and armor effects. An entry's variants (a magic item's Tiers) that
+ * have a text: of their own get html: { text, extra, server } the same way.
  */
 function markdownListLoader(path: string, fields: string[] = []): Loader {
 	return {
@@ -385,6 +398,18 @@ function markdownListLoader(path: string, fields: string[] = []): Loader {
 						if (entry[field] == null) continue;
 						const fileURL = new URL(`#${name}-${field}`, url);
 						html[field] = (await renderMarkdown(String(entry[field]), { fileURL })).html;
+					}
+					const versions = entry.variants as Record<string, unknown>[] | undefined;
+					if (versions?.some((v) => v.text != null)) {
+						for (const v of versions) {
+							const rendered: Record<string, string> = {};
+							for (const field of ['text', 'extra', 'server']) {
+								if (v[field] == null) continue;
+								const fileURL = new URL(`#${name}-${encodeURIComponent(String(v.name))}-${field}`, url);
+								rendered[field] = (await renderMarkdown(String(v[field]), { fileURL })).html;
+							}
+							v.html = rendered;
+						}
 					}
 					const data = await parseData({ id, data: fields.length ? { ...entry, html } : entry });
 					const body = String(entry.text ?? '');

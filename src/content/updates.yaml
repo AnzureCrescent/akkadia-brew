@@ -4,6 +4,18 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-16
+  system: dnd
+  title: Gathering materials
+  link: /dnd/crafting/#gathering
+  note: "Gathering now says how much you get. Pick a type and a Tier up to your own, roll against DC 10, 15, 20 or 25, and take 1 material, plus 1 more for every 5 points over. The DM who runs the plane chooses what you find, adamantine and catalysts included. Named materials come at any Tier, which is how much of them you have, and the Forge Planner adds yours up against an item's cost. Stone is a new type."
+
+- date: 2026-12-15
+  system: dnd
+  title: Homebrew magic items
+  link: /dnd/magic-items/permanent/
+  note: "Twenty-two homebrew items from Tier 1 to Tier 4 are on Permanent Items, the site's first magic weapons and armor among them. There's mimic armor, a bow that shoots sunlight, a backpack for your undead, and a friendly ooze in a skull, with its stats. Eight of them come in several Tiers: pick yours at the top of the page. Moving one up a Tier costs only the difference. The prices come later, so the Magic Shop doesn't sell them yet."
+
 - date: 2026-12-15
   system: dnd
   title: Warborn awakenings

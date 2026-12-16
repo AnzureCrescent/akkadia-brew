@@ -6,6 +6,7 @@
 #   requires   the brew's Componente line (leave it out when it's "–")
 #   cost       its cost in gp, paid in materials (leave it out when it has none)
 #   cost_text  shown instead of "<cost> gp" when the brew names what it's paid in
+#   paid_in    that material, for the Forge Planner, which adds it up apart from the item's own
 #   dc         its difficulty modifier, added to the crafting DC
 #   fits       the same requirement, for the "Fits your weapon" filter and the planner: a list of
 #              options, and a weapon has to meet everything in one of them. Fields: tier (Simple,
@@ -82,6 +83,7 @@
   rank: Basic
   cost: 25
   cost_text: 1 Tier 1 silver ingot
+  paid_in: silver
   dc: 2
   summary: Gains Silvered.
   text: The weapon gains the [Silvered](/dnd/weapons/properties/#silvered) property.
@@ -300,6 +302,7 @@
   requires: An exotic melee weapon
   cost: 120
   cost_text: 120 gp (Fire Steel)
+  paid_in: Fire Steel
   dc: 5
   fits: [{ tier: [Exotic], type: Melee }]
   gives: { damage: { from: [bludgeoning, piercing, slashing], to: fire }, add: [explosive] }
@@ -394,6 +397,7 @@
   requires: An exotic weapon
   cost: 350
   cost_text: 350 gp (proper ingot)
+  paid_in: the proper ingot
   dc: 6
   fits: [{ tier: [Exotic] }]
   summary: An extra 1d6 acid, cold, fire, lightning, or thunder damage.

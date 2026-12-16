@@ -17,12 +17,14 @@
  * Weapons whose group has no Weapon Creation row yet can be picked, but get no numbers.
  * For a weapon, the modifications that change the damage die add up to a net number of steps, and
  * the Damage box shows the result on the Damage Scaling (Smithing page; damageChange() in forge-fit.ts).
+ * Under the steps, "Paying for It" takes the materials you have by Tier and says how much is missing; a
+ * named material pays for everything except a modification with a paid_in of its own, and has no Tier 0.
  * A line under the numbers gives the time if you take 10 (Standard Actions) and the modifier that then succeeds.
  */
 import { getArmor } from '../../lib/dnd/armor';
 import { getDnd } from '../../lib/dnd/data';
 import { armorRow, armorState, getForging, halfPrice, SCALING_PAGE, weaponDice, weaponRow, weaponState } from '../../lib/dnd/forging';
-import { RANKS, signed } from '../../lib/dnd/forge-fit';
+import { RANKS, signed, TIER_VALUES } from '../../lib/dnd/forge-fit';
 import { getMaterials } from '../../lib/dnd/materials';
 import { withBase } from '../../lib/url';
 
@@ -88,6 +90,7 @@ const toMod = (m: (typeof forging.weaponMods)[number]) => ({
 	dc: m.dc,
 	cost: m.cost,
 	costLabel: m.costLabel,
+	paidIn: m.paidIn,
 	hours: m.hours,
 	fits: m.fits,
 	gives: m.gives,
@@ -211,13 +214,41 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 					<tbody data-steps></tbody>
 				</table>
 			</div>
+			<div class="ab-forge__pay" data-pay hidden>
+				<h3>Paying for It</h3>
+				<table class="ab-brew__inv">
+					<thead>
+						<tr>
+							<th><span class="sr-only">Material</span></th>
+							{TIER_VALUES.map((v, t) => <th data-pay-col={t}>Tier {t}<small>{v.toLocaleString('en-US')} gp</small></th>)}
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td data-pay-name></td>
+							{TIER_VALUES.map((_, t) => (
+								<td data-pay-col={t}>
+									<input type="number" min="0" max="999" value="0" inputmode="numeric" data-pay-n={t} aria-label={`Tier ${t} materials you have`} />
+								</td>
+							))}
+						</tr>
+					</tbody>
+				</table>
+				<p data-pay-status></p>
+				<p data-pay-best></p>
+				<p data-pay-own hidden></p>
+				<p class="ab-brew__tools">
+					<button type="button" class="ab-chip ab-chip--small" data-pay-use>Fill it in</button>
+					<button type="button" class="ab-chip ab-chip--small" data-pay-clear>Clear</button>
+				</p>
+			</div>
 		</div>
 	</div>
 	<script type="application/json" data-forge-data set:html={JSON.stringify(data)} />
 </div>
 
 <script>
-	import { apply, damageChange, fits, gp, signed, times, type ForgeState, type ModCondition, type ModGives } from '../../lib/dnd/forge-fit';
+	import { apply, damageChange, fewestMaterials, fits, gp, inkTier, signed, TIER_VALUES, times, type ForgeState, type ModCondition, type ModGives } from '../../lib/dnd/forge-fit';
 
 	interface Item {
 		id: string;
@@ -236,6 +267,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 		dc: number;
 		cost: number;
 		costLabel?: string;
+		paidIn?: string;
 		hours: number;
 		fits?: ModCondition[];
 		gives?: ModGives;
@@ -342,12 +374,15 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			steps.replaceChildren();
 
 			let cost = item.half;
+			// What modifications take in a material of their own (Explosive's Fire Steel), apart from the rest.
+			const own: { name: string; paidIn: string; cost: number }[] = [];
 			let dc = item.row.dc;
 			let time = item.row.hours;
 			row([`1. ${item.name}`, `${gp(item.half)} gp`, String(item.row.dc), hours(item.row.hours)]);
 			row([`Half its price of ${item.price}; time and DC for ${item.row.name.toLowerCase()}.`], 'ab-forge__note');
 			picked.forEach((m, i) => {
 				cost += m.cost;
+				if (m.paidIn) own.push({ name: m.name, paidIn: m.paidIn, cost: m.cost });
 				dc += m.dc;
 				time += m.hours;
 				row([
@@ -360,6 +395,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			const mat = matSel.value === '' ? undefined : data.materials[Number(matSel.value)];
 			if (mat) {
 				cost *= mat.cost;
+				for (const o of own) o.cost *= mat.cost;
 				time *= mat.time;
 				dc += mat.dc;
 				row([`3. ${mat.name}`, times(mat.cost), signed(mat.dc), times(mat.time)]);
@@ -369,6 +405,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 				dc -= 1;
 				studyDt = 1;
 				row(['From a blueprint', '—', '−1', '+1 DT to study it']);
+				row([`Making that blueprint takes 1 DT and a Tier ${inkTier(picked.map((m) => m.rank))} magic ink, once.`], 'ab-forge__note');
 			}
 			const helpers = Number(helpSel.value);
 			if (helpers) {
@@ -384,8 +421,45 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			$('[data-total-cost]').textContent = `${gp(cost)} gp`;
 			$('[data-total-dc]').textContent = String(dc);
 			$('[data-total-time]').textContent = `${days} DT`;
+			const apart = own.filter((o) => o.paidIn !== mat?.name);
+			pay = { cost: Math.max(0, cost - apart.reduce((n, o) => n + o.cost, 0)), name: mat?.name };
+			$('[data-pay-own]').hidden = apart.length === 0;
+			$('[data-pay-own]').textContent = apart.length
+				? `On top of that, ${apart.map((o) => `${o.name} takes ${gp(o.cost)} gp of ${o.paidIn}`).join(', and ')}.`
+				: '';
+			drawPay();
 			drawTakeTen(time, studyDt, dc);
 			drawDamage(item, picked);
+		}
+
+		// Paying for It: the materials you have, by Tier, against the cost.
+		let pay: { cost: number; name?: string } = { cost: 0 };
+		const payIn = [...box.querySelectorAll<HTMLInputElement>('[data-pay-n]')];
+		const payCols = [...box.querySelectorAll<HTMLElement>('[data-pay-col]')];
+		const lowest = () => (pay.name ? 1 : 0);
+		/** A material's name inside a sentence: "adamantine", but "Fire Steel" as the site writes it. */
+		const inText = (n: string) => (n.includes(' ') ? n : n.toLowerCase());
+		const amount = (i: HTMLInputElement) => Math.max(0, Math.floor(Number(i.value) || 0));
+
+		function drawPay() {
+			$('[data-pay]').hidden = pay.cost <= 0;
+			for (const c of payCols) c.hidden = Number(c.dataset.payCol) < lowest();
+			$('[data-pay-name]').textContent = pay.name ?? 'Materials';
+			const have = payIn.reduce((n, i, t) => (t < lowest() ? n : n + amount(i) * TIER_VALUES[t]), 0);
+			for (const i of payIn) i.classList.toggle('is-set', amount(i) > 0);
+			const over = have - pay.cost;
+			$('[data-pay-status]').textContent =
+				have === 0
+					? `You need ${gp(pay.cost)} gp of ${inText(pay.name ?? 'materials')}. Put in what you have.`
+					: over < 0
+						? `You have ${gp(have)} of ${gp(pay.cost)} gp: ${gp(-over)} gp missing.`
+						: over === 0
+							? `You have ${gp(have)} gp, exactly the cost.`
+							: `You have ${gp(have)} gp, enough for the ${gp(pay.cost)} gp. The extra ${gp(over)} gp is lost.`;
+			const best = fewestMaterials(pay.cost, lowest());
+			const total = best.reduce((n, c, t) => n + c * TIER_VALUES[t], 0);
+			const parts = best.map((c, t) => (c ? `${c} of Tier ${t}` : '')).filter(Boolean).reverse();
+			$('[data-pay-best]').textContent = `The fewest that cover it: ${parts.join(', ')}${total > pay.cost ? ` (${gp(total - pay.cost)} gp over)` : ', exactly'}.`;
 		}
 
 		/** Taking 10 (Standard Actions): ten times the work, and the d20 counts as a 20. Studying a blueprint isn't the check, so it isn't multiplied. */
@@ -524,6 +598,15 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 
 		box.addEventListener('change', (e) => {
 			if (e.target !== q) draw();
+		});
+		$('[data-pay]').addEventListener('input', drawPay);
+		$('[data-pay-use]').addEventListener('click', () => {
+			fewestMaterials(pay.cost, lowest()).forEach((c, t) => (payIn[t].value = String(c)));
+			drawPay();
+		});
+		$('[data-pay-clear]').addEventListener('click', () => {
+			for (const i of payIn) i.value = '0';
+			drawPay();
 		});
 		const wanted = new URLSearchParams(location.search).get('item');
 		if (wanted && data.items[wanted]) {

@@ -42,6 +42,8 @@ export interface Mod {
 	cost: number;
 	/** "25 gp", "120 gp (Fire Steel)", or undefined when it has no cost. */
 	costLabel?: string;
+	/** What its cost is paid in, when it isn't the item's own material: "Fire Steel". */
+	paidIn?: string;
 	dc: number;
 	hours: number;
 	fits?: ModCondition[];
@@ -200,6 +202,7 @@ async function load(): Promise<Forging> {
 					requiresHtml: d.requires ? inlineMarkdown(d.requires) : undefined,
 					cost: d.cost ?? 0,
 					costLabel: d.cost_text ?? (d.cost !== undefined ? `${gp(d.cost)} gp` : undefined),
+					paidIn: d.paid_in,
 					dc: d.dc,
 					hours: RANK_HOURS[d.rank],
 					fits: d.fits,

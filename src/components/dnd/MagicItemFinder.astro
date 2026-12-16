@@ -2,7 +2,7 @@
 /**
  * A table of magic items, narrowed by any word, Tier, type, source and a top price.
  * - With `kind` (the Consumables page): that kind's items, a part of the table per Tier.
- * - Without it (the Magic Shop): everything the Tower sells, a part per kind.
+ * - Without it (the Magic Shop): everything the Tower sells, a part per kind. An item with no price yet isn't sold.
  * With the Poisons chip on, another row narrows them by type (contact, ingested, inhaled, injury).
  * Chips and selects only show when there's more than one thing to pick between (and the shop names
  * each item's kind in its row only once there are two kinds, for sorting by name or price). Names link to each
@@ -18,7 +18,8 @@ interface Props {
 const { kind } = Astro.props;
 const shop = !kind;
 const data = await getMagicItems();
-const items = data.items.filter((i) => !kind || i.kind === kind);
+const items = data.items.filter((i) => (kind ? i.kind === kind : i.price !== undefined));
+const unpriced = items.some((i) => i.price === undefined);
 const kinds = data.kinds.filter((k) => !kind || k.key === kind);
 const tiers = [...new Set(items.map((i) => i.tier))].sort();
 const categories = CATEGORIES.filter((c) => items.some((i) => i.category === c));
@@ -160,7 +161,7 @@ const searchText = (i: (typeof items)[number]) =>
 									data-cat={i.category}
 									data-poison={poisonOf(i.type)}
 									data-name={i.sortName}
-									data-price={i.price}
+									data-price={i.price ?? ''}
 									data-book={i.book}
 									data-text={searchText(i)}
 								>
@@ -176,7 +177,7 @@ const searchText = (i: (typeof items)[number]) =>
 										{i.tier}
 									</td>
 									<td data-l="Price" class="ab-n">
-										{priceText({ price: i.price })}
+										{i.price === undefined ? <span class="ab-mifinder__unpriced">—</span> : priceText({ price: i.price })}
 										{i.priceNote && <small>{i.priceNote}</small>}
 									</td>
 									<td data-l="Does">
@@ -199,6 +200,7 @@ const searchText = (i: (typeof items)[number]) =>
 			</tbody>
 		</table>
 	</div>
+	{unpriced && <p class="ab-table-note">Items with no price aren’t in the Magic Shop yet.</p>}
 </div>
 
 <script>
@@ -216,6 +218,9 @@ const searchText = (i: (typeof items)[number]) =>
 		const picked: Record<string, string> = { kind: '', tier: '', cat: '', poison: '' };
 		const poisonRow = root.querySelector<HTMLElement>('[data-poisons]');
 
+		/** An item with no price yet sorts last, and no top price lets it through. */
+		const cost = (row: HTMLElement) => (row.dataset.price ? Number(row.dataset.price) : Number.MAX_VALUE);
+
 		function order() {
 			if (sort.value === 'group') {
 				for (const el of original) body.append(el);
@@ -224,7 +229,7 @@ const searchText = (i: (typeof items)[number]) =>
 			const by =
 				sort.value === 'price'
 					? (a: HTMLElement, b: HTMLElement) =>
-							Number(a.dataset.price) - Number(b.dataset.price) || a.dataset.name!.localeCompare(b.dataset.name!)
+							cost(a) - cost(b) || a.dataset.name!.localeCompare(b.dataset.name!)
 					: (a: HTMLElement, b: HTMLElement) => a.dataset.name!.localeCompare(b.dataset.name!);
 			for (const el of [...rows].sort(by)) body.append(el);
 			body.append(empty);
@@ -245,7 +250,7 @@ const searchText = (i: (typeof items)[number]) =>
 					(!picked.cat || d.cat === picked.cat) &&
 					(!byPoison || !picked.poison || d.poison === picked.poison) &&
 					(!book?.value || d.book === book.value) &&
-					Number(d.price) <= top &&
+					(top === Infinity || cost(row) <= top) &&
 					words.every((w) => d.text!.includes(w));
 				row.hidden = !ok;
 				if (ok) {

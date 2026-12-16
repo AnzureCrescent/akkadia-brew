@@ -10,6 +10,20 @@
 #           shows the attribution.
 # Items sold in versions (a lantern's creature type, a lens's school) are one item: the buyer picks the
 # version (Versions, on Magic Item Rules).
+#
+# An item with no price yet is listed, but the Magic Shop doesn't sell it: add price: (PdA) to the item, or
+# to each of its variants, and it shows up there by itself.
+#
+# An item that comes in several Tiers, each with rules of its own (Bonze's Bokken, Flooze), is one item
+# with variants (see the header of scrolls.yaml), where every variant also has a text:. Its page shows
+# one Tier at a time. The item's own text: holds what all of them share. Each variant has:
+#   name:       "Tier 2", or the version's own name when it's a different thing: "Wyrmskull"
+#   full:       its name in the lists and the planner: "Flooze (Tier 2)", "Slime-in-a-Skull (Wyrmskull)"
+#   tier, price, summary: as for an item
+#   table:      what changes from Tier to Tier, for the table at the end of the page
+#   text:       its rules, in Markdown
+#   attunement, extra, server: optional, when they're only this version's
+# attunement: optional means the item works without it and adds something once you attune to it.
 
 - name: Aura Lenses
   tier: 0
@@ -386,7 +400,7 @@
   tier: 0
   price: 2
   type: Wondrous item (weapon charm)
-  book: HB
+  book: HGtMH
   tags: [Socketable]
   summary: "Once a day, reroll a 1 on an attack roll; on a mount or vehicle, on its attacks, checks and saves."
   text: |
@@ -565,7 +579,7 @@
   price: 2
   type: Wondrous item
   attunement: true
-  book: HB
+  book: HGtMH
   tags: [Socketable]
   summary: "On an item you hold or wear: light or snuff it as a bonus action, for 20 feet of bright light."
   text: |
@@ -609,7 +623,7 @@
   tier: 0
   price: 2
   type: Wondrous item
-  book: HB
+  book: HGtMH
   tags: [Socketable]
   summary: "Once a day, learn where every corpse and undead within 60 feet is, until the end of your next turn."
   text: |
@@ -621,8 +635,653 @@
   tier: 0
   price: 1
   type: Wondrous item
-  book: HB
+  book: HGtMH
   tags: [Socketable]
   summary: "Spin the weapon or held item it's on to shrink it to the size of a key, or back."
   text: |
     This bone and flesh keyring can be socketed on any weapon or held item. As an action you can hold the item by the keyring and spin it in a circle, causing the socketed item to shrink to the size of a key. Using an action to spin it while key-sized returns it to its normal size.
+
+- name: Bonze's Bokken
+  type: Weapon (any blade)
+  attunement: true
+  book: HGtMH
+  summary: "A wooden training sword whose swings send blasts of thunder at range."
+  text: |
+    Hermits of the Springwood, the bonze have as much in common with a druid's love of nature as with the discipline and ritual of the monk. They do not deign to shed the blood of other creatures and thus imbue their training swords, known as bokken, with the power to propel them out of harm's way.
+
+    The thunderous wind rip is really just a tool for releasing hard-to-reach fruit.
+  variants:
+    - name: Tier 1
+      full: Bonze's Bokken (Tier 1)
+      tier: 1
+      summary: "A wooden sword that attacks at range with thunder: wind rips at +5 for 1d8."
+      table: { Attack and Damage: "—", Wind Rip: "+5, 1d8", Liftoff: "—" }
+      text: |
+        The bokken deals bludgeoning damage instead of a sword's normal slashing or piercing damage.
+
+        ***Gale.*** As an action, you can cause a cube of air up to 15 feet on a side to blow with a strong wind until the end of your next turn, dispersing any gasses.
+
+        ***Wind Rip.*** With a swish, you can send a concussive wave of sound streaking towards a target. When you take the Attack action while holding this blade, you can make ranged spell attacks known as 'wind rips' with the bokken. Wind rips have a range of 30/60 ft., +5 to hit, deal 1d8 thunder damage on a hit, and can be heard up to 100 feet away. On a critical hit, a creature is deafened until the end of its next turn. You can make as many wind rips as you have attacks.
+    - name: Tier 2
+      full: Bonze's Bokken (Tier 2)
+      tier: 2
+      summary: "Wind rips at +7 for 1d10 thunder, and 5 charges to fly 40 feet on your turn."
+      table: { Attack and Damage: "—", Wind Rip: "+7, 1d10", Liftoff: "40 ft., this turn" }
+      text: |
+        This magic weapon has 5 charges and regains 1d4 + 1 expended charges daily at dawn. It deals bludgeoning damage instead of a sword's normal slashing or piercing damage.
+
+        ***Gale.*** As an action, you can cause a cube of air up to 15 feet on a side to blow with a strong wind until the end of your next turn, dispersing any gasses.
+
+        ***Wind Rip.*** With a swish, you can send a concussive wave of sound streaking towards a target. When you take the Attack action while holding this blade, you can make ranged spell attacks known as 'wind rips' with the bokken. Wind rips have a range of 30/60 ft., +7 to hit, deal 1d10 thunder damage on a hit, and can be heard up to 100 feet away. On a critical hit, a creature is deafened until the end of its next turn. You can make as many wind rips as you have attacks.
+
+        ***Liftoff.*** As a bonus action, you can expend 1 charge, causing a sustained gust to lift you. Until the end of your current turn, you gain a flying speed of 40 feet. If you are not in contact with the ground or otherwise held aloft at the end of your turn, you fall.
+    - name: Tier 3
+      full: Bonze's Bokken (Tier 3)
+      tier: 3
+      summary: "A +1 weapon with wind rips at +8 for 1d12 thunder, and 5 charges to fly 50 feet on your turn."
+      table: { Attack and Damage: "+1", Wind Rip: "+8, 1d12", Liftoff: "50 ft., this turn" }
+      text: |
+        This magic weapon is a +1 weapon, has 5 charges and regains 1d4 + 1 expended charges daily at dawn. It deals bludgeoning damage instead of a sword's normal slashing or piercing damage.
+
+        ***Gale.*** As an action, you can cause a cube of air up to 15 feet on a side to blow with a strong wind until the end of your next turn, dispersing any gasses.
+
+        ***Wind Rip.*** With a swish, you can send a concussive wave of sound streaking towards a target. When you take the Attack action while holding this blade, you can make ranged spell attacks known as 'wind rips' with the bokken. Wind rips have a range of 30/60 ft., +8 to hit, deal 1d12 thunder damage on a hit, and can be heard up to 100 feet away. On a critical hit, a creature is deafened until the end of its next turn. You can make as many wind rips as you have attacks.
+
+        ***Liftoff.*** As a bonus action, you can expend 1 charge, causing a sustained gust to lift you. Until the end of your current turn, you gain a flying speed of 50 feet. If you are not in contact with the ground or otherwise held aloft at the end of your turn, you fall.
+    - name: Tier 4
+      full: Bonze's Bokken (Tier 4)
+      tier: 4
+      summary: "A +2 weapon with wind rips at +9 for 2d8 thunder, and 5 charges to fly 60 feet for 1 minute."
+      table: { Attack and Damage: "+2", Wind Rip: "+9, 2d8", Liftoff: "60 ft., 1 minute" }
+      text: |
+        While this weapon is in your possession, you know the Auran language.
+
+        This magic weapon is a +2 weapon, has 5 charges and regains 1d4 + 1 expended charges daily at dawn. It deals bludgeoning damage instead of a sword's normal slashing or piercing damage.
+
+        ***Gale.*** As an action, you can cause a cube of air up to 15 feet on a side to blow with a strong wind until the end of your next turn, dispersing any gasses.
+
+        ***Wind Rip.*** With a swish, you can send a concussive wave of sound streaking towards a target. When you take the Attack action while holding this blade, you can make ranged spell attacks known as 'wind rips' with the bokken. Wind rips have a range of 30/60 ft., +9 to hit, deal 2d8 thunder damage on a hit, and can be heard up to 100 feet away. On a critical hit, a creature is deafened until the end of its next turn. You can make as many wind rips as you have attacks.
+
+        ***Liftoff.*** As a bonus action, you can expend 1 charge, causing a sustained gust to lift you. You gain a flying speed of 60 feet for 1 minute. If you are not in contact with the ground or otherwise held aloft at the end of the minute, you fall.
+
+- name: Breastplank
+  type: Armor (any medium or heavy armor)
+  attunement: true
+  book: HGtMH
+  summary: "Mimic armor that's hard to escape from and burns whoever you grapple."
+  text: |
+    The mundane appearance of this suit of armour belies the danger of its true nature. The wood feels soft and sticky to the touch, and eyes and teeth spontaneously form all over its surface as the mimic grows bolder… and hungrier.
+  variants:
+    - name: Tier 1
+      full: Breastplank (Tier 1)
+      tier: 1
+      summary: "Mimic armor: creatures you grapple struggle to escape and take 1d10 acid damage a turn."
+      table: { Grappled Creature Takes: "1d10 acid", Adds: "—" }
+      text: |
+        ***Sticky Situation.*** While you're wearing this armour, creatures have disadvantage on ability checks made to avoid or escape being grappled by you. A creature grappled by you takes 1d10 acid damage at the start of each of its turns.
+    - name: Tier 2
+      full: Breastplank (Tier 2)
+      tier: 2
+      summary: "Grapple as a bonus action, pull creatures in with its tongue, and burn them for 1d12 acid a turn."
+      table: { Grappled Creature Takes: "1d12 acid", Adds: "Quick Grip, Tongue Lash" }
+      text: |
+        ***Sticky Situation.*** While you're wearing this armour, creatures have disadvantage on ability checks made to avoid or escape being grappled by you. A creature grappled by you takes 1d12 acid damage at the start of each of its turns.
+
+        ***Quick Grip.*** While wearing this armor, you can attempt to grapple a creature as a bonus action.
+
+        ***Tongue Lash.*** While wearing this armor, you can use a bonus action to cause the mimic's tongue to elongate and attempt to pull a creature you can see within 15 feet of you. The target must succeed on a DC 16 Strength saving throw or take 1d6 bludgeoning damage and be pulled up to 15 feet towards you. A Huge or larger creature automatically succeeds on this saving throw. If this property pulls a creature to within 5 feet of you, you can immediately attempt to grapple it as part of the same bonus action.
+
+- name: Feral Furs
+  tier: 1
+  type: Wondrous item
+  attunement: by a barbarian
+  book: HGtMH
+  summary: "Once per long rest, your rage turns you into a werebeast with temporary hit points, speed and claws."
+  text: |
+    This shaggy fur cloak stinks with the bestial musk of a predator. While wearing it, you have advantage on Wisdom (Animal Handling) or Charisma checks to interact with predatory creatures that do not use language.
+
+    ***Wererage.*** When you enter a rage while wearing the cloak, the fur expands to wreathe your body, transforming you into a monstrous werebeast. You gain temporary hit points equal to 5 times your Rage Damage bonus. While you have these temporary hit points, your walking speed is increased by 15 feet, you gain darkvision out to 60 feet (or it increases by 60 feet), and your unarmed strikes deal 1d8 slashing damage.
+
+    If you lose these temporary hit points by taking damage, your transformation ends explosively. Each creature within 10 feet of you must succeed on a Dexterity saving throw (DC = 8 + your proficiency bonus + your Constitution modifier) or take force damage equal to three times your Rage Damage bonus. When your rage ends, any remaining temporary hit points are lost. Once you enter a Wererage, you can't do so again until you complete a long rest.
+
+- name: Flooze
+  type: Weapon (flail)
+  attunement: true
+  book: HGtMH
+  summary: "An ooze flail that deals acid damage and stretches to reach farther."
+  text: |
+    The versatility of the magically-enhanced ooze used to craft this flail can't be overstated. Its high tensile strength allows its 'chain' to stretch in response to its wearer's thoughts, while the flail's head boasts a hardness and density comparable to steel.
+  variants:
+    - name: Tier 1
+      full: Flooze (Tier 1)
+      tier: 1
+      summary: "An ooze flail: 1d6 extra acid damage once on each of your turns, and charges for up to 20 more feet of reach."
+      table: { Extra Acid Damage: "1d6, first target hit each turn", Adds: "—" }
+      text: |
+        This magic flail deals an extra 1d6 acid damage to the first target it hits on each of your turns. The flail has 8 charges and regains 1d4 + 4 expended charges daily at dawn.
+
+        ***Reachier.*** While holding the flail, you can expend up to 4 charges (no action required) to increase your reach with this weapon by 5 feet for each charge expended until the end of your turn.
+    - name: Tier 2
+      full: Flooze (Tier 2)
+      tier: 2
+      summary: "1d8 extra acid damage on every hit, up to 20 more feet of reach, and it can tear weapons out of enemies' hands."
+      table: { Extra Acid Damage: "1d8, every hit", Adds: "Sticky Fingers" }
+      text: |
+        This magic flail deals an extra 1d8 acid damage. The flail has 8 charges and regains 1d4 + 4 expended charges daily at dawn.
+
+        ***Reachier.*** While holding the flail, you can expend up to 4 charges (no action required) to increase your reach with this weapon by 5 feet for each charge expended until the end of your turn.
+
+        ***Sticky Fingers.*** When you hit a Medium or smaller creature that is holding a weapon or item with an attack using the flooze, you can choose to disarm it of one weapon instead of dealing damage to it. The target must succeed on a DC 16 Strength saving throw or let go of its item, which becomes stuck in the flail. A creature within reach of the flooze can use an action to make a DC 16 Strength check, liberating the stuck weapon on a success. Success or failure, a creature takes 1d4 acid damage when it takes this action. The flail can only hold 2 weapons at a time, and a nonmagical weapon that remains in the flail for 1 minute is completely dissolved. While the flail has weapons in it, you can choose to deal your choice of piercing or slashing damage with it on each hit, instead of the usual bludgeoning damage.
+
+- name: Mawling Maul
+  tier: 1
+  type: Weapon (any bludgeoning weapon)
+  book: HGtMH
+  summary: "A chained mimic: let it loose for 1d6 extra piercing damage, but keep it fed or it burns you."
+  text: |
+    Burning with ravenous hunger and unquenchable hanger, this mimic-infused weapon struggles relentlessly against the sturdy iron chains that bind it. Loosening the chains stimulates the weapon's digestive juices which, if not quenched, can have caustic consequences for its wielder.
+
+    ***Mimic Unleashed.*** As a bonus action while holding the maul, you can loosen the chains restraining the mimic, leaving it free to mercilessly maul your foes. While the chains are loose, the maul bites targets that it hits, dealing an extra 1d6 piercing damage.
+
+    If you end your turn holding the maul while the chains are loose, and you didn't hit a creature with an attack using the maul that turn, the maul's excess digestive juices pour down the handle and you take 1d6 acid damage. The chains tighten on their own if the maul isn't held for 1 minute or if you use a bonus action to tighten the chains while holding the weapon.
+
+    ***Bilious Blow.*** When you roll a 20 on an attack roll made with this maul, the mimic spews bile all over the target, covering it completely. A creature covered in bile takes 1d4 acid damage at the start of each of its turns until it or another creature uses its action to scrape or wash the bile off. Increase this acid damage to 2d4 if the chains were loose when the maul hit.
+
+- name: Overgrown Barkshield
+  tier: 1
+  type: Armor (shield)
+  attunement: true
+  book: HGtMH
+  summary: "Lash out with a thorny vine from 30 feet, or wear the shield as bark armor for an hour."
+  text: |
+    This crude shield made of bark and wood teems with life as if it were still part of a tree. The smell of sap and various fragrant flowers perfumes the air around you.
+
+    ***Bark Armour.*** As an action, you can place the shield on your torso and speak the command word, causing the wood and vines to wrap around your figure. For one hour, or until you end this effect as an action, you are unable to hold a shield and you gain the following benefits:
+
+    - You gain 1d8 temporary hit points.
+    - You gain the benefits of the *barkskin* spell (no concentration required).
+    - You have advantage on saving throws made to resist being poisoned.
+
+    When this effect ends, the barkshield falls from its place on your torso, fading to a lifeless shade of grey. This property can't be used again until you finish a long rest when the shield blooms with life once more.
+
+    ***Vines and Thorns.*** While attuned to this shield, you can use an action to animate one of the shield's thorny vines and make a melee weapon attack (+5 to hit) against one target within 30 feet of you. On a hit, the target takes 2d8 piercing damage, and, if the target is a Large or smaller creature, or an object that weighs less than 500 pounds, you pull it up to 10 feet closer to you.
+
+- name: Portable Cemetery
+  tier: 1
+  type: Wondrous item (backpack)
+  book: HB
+  summary: "Carries up to 6 corpses or undead, and the undead come out stronger."
+  text: |
+    This backpack connects to an extradimensional space that allows it to hold up to 6 corpses or undead of Medium size or smaller. It never weighs more than 5 pounds. Corpses held within are treated as if they are under the effects of the *gentle repose* spell.
+
+    An undead creature that spends at least one hour in the backpack gains 2d8 temporary hit points and has advantage on its next attack roll or saving throw. Once a creature has benefited from this effect, it cannot do so again until the next dawn.
+
+- name: Ring of Birdseye Maple
+  tier: 1
+  type: Ring
+  attunement: optional
+  book: HGtMH
+  summary: "5 charges: grow an eye on wood or a plant within 60 feet and see through it."
+  text: |
+    Pale green, eye-like tourmalines have been encapsulated in maple roots sung by seelie fey into pleasing knots and braids.
+
+    This ring has 5 charges and regains 1d4 + 1 expended charges daily at dawn. While wearing the ring, whenever you touch a plant or surface made of wood, you can expend 1 charge to cause an eye to grow anywhere along that plant/surface within 60 feet of you. You can see out of the eye, which has darkvision out to 60 feet, for as long as you remain touching the plant/surface. While you look out of the eye, you are blinded with regards to your own senses.
+
+    The eye has a Dexterity (Stealth) modifier of +8. It has AC 10 and 5 hit points. Any damage dealt to the eye is transferred back to you as psychic damage.
+
+    ***Optional Attunement.*** While you are attuned to the ring, it gains the Eyesoar property.
+
+    ***Eyesoar.*** If you stop touching the wood in which you have grown an eye, the eye persists for one hour or until you create a new eye. So long as the eye is within 300 feet of you, you can use an action to look through the eye. While looking through the eye you can, as an action, move the eye up to 30 feet along the wood.
+
+- name: Slime-in-a-Skull
+  type: Wondrous item
+  attunement: true
+  book: HGtMH
+  summary: "Twice a day, call a friendly ooze out of its skull to fight or be ridden for an hour."
+  variants:
+    - name: Saddle
+      full: Slime-in-a-Skull (Saddle)
+      tier: 1
+      summary: "Twice a day, call a friendly saddle slime (CR 1) you can ride or fight beside for an hour."
+      table: { Ooze: "Saddle slime", Challenge: "1", Hit Points: "51" }
+      text: |
+        Within this humanoid skull resides a friendly ooze who wishes only to be helpful to the owner of its home. Joyful gurgling sounds can occasionally be heard emanating from the eye sockets and, very rarely, a curious eye will peek out of the mouth.
+
+        The skull has 2 charges and regains all expended charges daily at dawn.
+
+        ***Summon Ooze.*** While holding the skull, you can use an action to expend 1 charge and call forth the ooze that lives within. It expands into its normal Large size in an unoccupied space within 5 feet of you. The ooze uses the [saddle slime](#saddle-slime) stat block and returns to the skull when it drops to 0 hit points or after 1 hour. If the ooze is reduced to 0 hit points, it can't be summoned again for 1 hour. The ooze is an ally to you and your companions. In combat, it shares your initiative count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the Dodge action and uses its move to avoid danger.
+      extra: |
+        <div class="ab-statblock">
+
+        <p class="ab-statblock__name" id="saddle-slime">Saddle Slime</p>
+
+        <p class="ab-statblock__type">Large ooze, unaligned</p>
+
+        ---
+
+        **Armor Class** 8
+
+        **Hit Points** 51 (6d10 + 18)
+
+        **Speed** 30 ft., climb 30 ft.
+
+        ---
+
+        | STR | DEX | CON | INT | WIS | CHA |
+        |:---:|:---:|:---:|:---:|:---:|:---:|
+        | 16 (+3) | 6 (−2) | 16 (+3) | 5 (−3) | 6 (−2) | 5 (−3) |
+
+        ---
+
+        **Damage Immunities** acid
+
+        **Condition Immunities** charmed, deafened, exhaustion, frightened, poisoned
+
+        **Senses** blindsight 10 ft., darkvision 60 ft., passive Perception 8
+
+        **Languages** understands the languages its summoner speaks
+
+        **Challenge** 1 (200 XP)
+
+        **Proficiency Bonus** +2
+
+        ---
+
+        ***Born for the Saddle.*** The ooze grips firmly onto any object that is inserted into its body to be used as a saddle. A creature riding the ooze on one such saddle has advantage on saving throws made to avoid being dismounted.
+
+        ***Spider Climb.*** The ooze can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.
+
+        <p class="ab-statblock__section">Actions</p>
+
+        ***Pseudopod.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 6 (1d6 + 3) bludgeoning damage plus 3 (1d6) acid damage.
+
+        ***Corrode Object (3/Day).*** The ooze touches a Medium or smaller nonmagical object that isn't being worn or carried, causing it to corrode and dissolve over the course of 1 minute.
+
+        </div>
+    - name: Wyrmskull
+      full: Slime-in-a-Skull (Wyrmskull)
+      tier: 3
+      summary: "Twice a day, call a friendly wyrmskull ooze (CR 3) to fight beside you for an hour."
+      table: { Ooze: "Wyrmskull ooze", Challenge: "3", Hit Points: "114" }
+      text: |
+        Within this magically shrunk wyvern skull resides a friendly ooze who wishes only to be helpful to the owner of its home. Joyful gurgling sounds can occasionally be heard emanating from the eye sockets and, very rarely, a curious eye will peek out of the mouth.
+
+        The skull has 2 charges and regains all expended charges daily at dawn.
+
+        ***Summon Ooze.*** While holding the skull, you can use an action to expend 1 charge and call forth the ooze that lives within. It expands into its normal Large size in an unoccupied space within 5 feet of you, the skull is enlarged and serves as a skeletal structure for it. The ooze uses the [wyrmskull ooze](#wyrmskull-ooze) stat block and returns to the skull when it drops to 0 hit points or after 1 hour. If the ooze is reduced to 0 hit points, it can't be summoned again for 1 hour. The ooze is an ally to you and your companions. In combat, it shares your initiative count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the Dodge action and uses its move to avoid danger.
+      extra: |
+        <div class="ab-statblock">
+
+        <p class="ab-statblock__name" id="wyrmskull-ooze">Wyrmskull Ooze</p>
+
+        <p class="ab-statblock__type">Large ooze, unaligned</p>
+
+        ---
+
+        **Armor Class** 13 (natural armor)
+
+        **Hit Points** 114 (12d10 + 48)
+
+        **Speed** 30 ft., climb 30 ft.
+
+        ---
+
+        | STR | DEX | CON | INT | WIS | CHA |
+        |:---:|:---:|:---:|:---:|:---:|:---:|
+        | 18 (+4) | 9 (−1) | 18 (+4) | 7 (−2) | 10 (+0) | 5 (−3) |
+
+        ---
+
+        **Damage Immunities** acid
+
+        **Condition Immunities** charmed, deafened, exhaustion, frightened, poisoned
+
+        **Senses** blindsight 30 ft., darkvision 60 ft., passive Perception 13
+
+        **Languages** understands the languages its summoner speaks
+
+        **Challenge** 3 (700 XP)
+
+        **Proficiency Bonus** +2
+
+        ---
+
+        ***Spider Climb.*** The ooze can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.
+
+        <p class="ab-statblock__section">Actions</p>
+
+        ***Multiattack.*** The ooze makes two melee attacks.
+
+        ***Bite.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 8 (1d8 + 4) piercing damage, and the target is grappled (escape DC 14). A creature grappled by the ooze takes 3 (1d6) acid damage at the start of each of its turns. The ooze can only grapple one creature at a time and, while it does so, it can't use its bite against another creature.
+
+        ***Pseudopod.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 7 (1d6 + 4) bludgeoning damage plus 3 (1d6) acid damage.
+
+        ***Corrode Object (3/Day).*** The ooze touches a Medium or smaller nonmagical object that isn't being worn or carried, causing it to corrode and dissolve over the course of 1 minute.
+
+        </div>
+
+- name: Spelleater Tome
+  type: Wondrous item
+  attunement: true
+  book: HGtMH
+  summary: "A book that eats spell scrolls and casts their spells with its charges."
+  text: |
+    Learning and developing new spells can be a tedious and time-consuming process. Luckily, the spelleater tome is a shortcut to becoming a spell-slinging savant. Originally a creation of Jonjo Starr, the tome has become a favourite among lazy wizarding apprentices the world over.
+
+    This book has 8 charges and regains 1d4 + 4 expended charges daily at dawn. It can be used as a spellbook and as a spellcasting focus by wizards.
+  variants:
+    - name: Tier 1
+      full: Spelleater Tome (Tier 1)
+      tier: 1
+      summary: "Eats spell scrolls of 2nd level or lower and casts up to five stored spells with 8 charges (DC 13)."
+      table: { Scrolls It Eats: "2nd level or lower", Save DC: 13, Attack Bonus: "+5", Adds: "—" }
+      text: |
+        ***Living Library.*** This tome is capable of copying and storing magical information. As an action, you can give it a spell scroll of 2nd level or lower, which it devours, destroying the scroll and adding the spell to its pages. While holding the book, you can cast one of the spells stored within it by expending a number of charges equal to the spell's level (save DC 13, +5 to hit; 1 charge for cantrips). The tome can store up to five spells in this way. If storing a new spell would take it above this maximum, you can choose one of its current spells to be replaced. When found, the book already contains one 1st-level spell and one 2nd-level spell, randomly determined.
+    - name: Tier 3
+      full: Spelleater Tome (Tier 3)
+      tier: 3
+      summary: "Eats spell scrolls of 5th level or lower and casts them with 8 charges (DC 15); a spellcaster's corpse recharges it."
+      table: { Scrolls It Eats: "5th level or lower", Save DC: 15, Attack Bonus: "+7", Adds: "Arcane Feast" }
+      text: |
+        ***Living Library.*** This tome is capable of copying and storing magical information. As an action, you can give it a spell scroll of 5th level or lower, which it devours, destroying the scroll and adding the spell to its pages. While holding the book, you can cast one of the spells stored within it by expending a number of charges equal to the spell's level (save DC 15, +7 to hit; 1 charge for cantrips). The tome can store up to five spells in this way. If storing a new spell would take it above this maximum, you can choose one of its current spells to be replaced. When found, the book already contains one 1st-level spell and one 2nd-level spell, randomly determined.
+
+        ***Arcane Feast.*** You can allow the book to consume the corpse of a spellcaster over the course of 10 minutes, after which it regains 2 expended charges. Once this property of the book has been used, it can't be used again until the next dawn.
+  server: |
+    When you buy a spelleater tome, you choose the two spells it starts with instead of rolling.
+
+    A spell you cast from the tome still needs its material components that have a cost, and consumes them if the spell does, as with a [spell scroll](/dnd/magic-items/rules/#spell-scrolls).
+
+- name: Headbanger Lute
+  tier: 2
+  type: Weapon (any simple bludgeoning weapon)
+  attunement: true
+  book: HGtMH
+  summary: "A mimic lute that hits for 1d8 extra acid, copies sounds, and plays two songs that deal 6d6 to a crowd."
+  text: |
+    The shapechanging abilities of the mimic infuse this musical instrument, a lute, with the propensity to subtly alter its shape and produce excellent acoustics. It also exudes a corrosive acid that can be a useful addition when the musician's plan to charm a foe with a sweet serenade doesn't go to plan.
+
+    This magic weapon deals an additional 1d8 acid damage to the first target that it hits on a turn. If you have proficiency with lutes, you're considered proficient with this weapon as well.
+
+    ***Ventriloquism.*** As a bonus action while holding the lute, you can command it to mimic simple sounds it has been exposed to, such as a person whispering, swords clashing, or simple melodies. You can choose for the sounds to originate from any point within 30 feet of you that you can see. A creature that hears the sounds can tell they're imitations with a successful DC 16 Intelligence (Investigation) check.
+
+    ***Club Music.*** As an action while holding the lute, you can play one of two brief but powerful songs. Once a song has been played, you can't play that song again until the next dawn.
+
+    ***Panic! at the Tavern.*** You let loose a fast, chaotic melody that sows panic in the minds of your foes, forcing each creature of your choice within 15 feet of you that can hear you to make a DC 16 Wisdom saving throw. On a failed save, a creature takes 6d6 psychic damage and is frightened of you for 1 minute. On a success, a creature takes half as much damage and isn't frightened. A creature can repeat this saving throw at the end of each of its turns, ending the effect on itself on a success.
+
+    ***Mithrallica.*** You unleash an ear-shattering power chord that blows your foes away, forcing each creature in a 25-foot cone to make a DC 16 Strength saving throw. On a failed save, a creature takes 6d6 thunder damage and is pushed 20 feet away from you, knocked prone, and deafened for 1 minute. On a successful save, a creature takes half as much damage and suffers no other effects. A creature can repeat this saving throw at the end of each of its turns, ending the deafened condition on itself on a success.
+
+- name: Infested Cultist's Skull
+  type: Wondrous item
+  book: HGtMH
+  summary: "Pluck its petals to cast a spell, but take three in a day and its curse takes you."
+  text: |
+    This humanoid skull is infested by a parasitic purple plant from an unknown plane. The longer you stare, the more you could swear that the petals sway in response to an unseen wind.
+  variants:
+    - name: Tier 2
+      full: Infested Cultist's Skull (Tier 2)
+      tier: 2
+      summary: "7 petals, each a guiding bolt of necrotic damage; plucking three in a day brings a deadly curse."
+      table: { Each Petal Casts: "Guiding bolt, +5 to hit" }
+      text: |
+        The skull contains 7 petals. While holding it, you can use an action to pluck a petal to cast the *guiding bolt* spell (+5 to hit), dealing necrotic damage instead of radiant. The skull regrows 1d4 plucked petals daily at dawn. If you pluck the last petal, the skull crumbles to dust and is destroyed.
+
+        ***Curse.*** This skull is cursed, and plucking 3 or more petals in a day extends this curse to you. Until the curse is broken with *remove curse* or similar magic, you are unwilling to part with the skull, keeping it within reach at all times.
+
+        While cursed, whenever you finish a long rest, a black petal grows on your head. These black petals cannot be removed physically, and any attempt to do so causes you to take 2d6 necrotic damage. If you travel to a different plane while cursed, you grow a further 1d4 black petals. When the seventh petal has grown on your skull, you die and your body turns to dust, except for your skull, which becomes a new infested cultist's skull. If the curse is removed, the petals on your head and the infested cultist's skull are destroyed and crumble to dust.
+    - name: Tier 3
+      full: Infested Cultist's Skull (Tier 3)
+      tier: 3
+      summary: "7 petals, each a blight (DC 16); plucking three in a day brings a deadly curse."
+      table: { Each Petal Casts: "Blight, save DC 16" }
+      text: |
+        The skull contains 7 petals. While holding it, you can use an action to pluck a petal to cast the *blight* spell (save DC 16). The skull regrows 1d4 plucked petals daily at dawn. If you pluck the last petal, the skull crumbles to dust and is destroyed.
+
+        ***Curse.*** This skull is cursed, and plucking 3 or more petals in a day extends this curse to you. Until the curse is broken with *remove curse* or similar magic, you are unwilling to part with the skull, keeping it within reach at all times.
+
+        While cursed, whenever you finish a long rest, a black petal grows on your head. These black petals cannot be removed physically, and any attempt to do so causes you to take 2d6 necrotic damage. If you travel to a different plane while cursed, you grow a further 1d4 black petals. When the seventh petal has grown on your skull, you die and your body turns to dust, except for your skull, which becomes a new infested cultist's skull. If the curse is removed, the petals on your head and the infested cultist's skull are destroyed and crumble to dust.
+
+- name: Longspike
+  type: Weapon (any blade that deals piercing damage)
+  attunement: optional
+  book: HGtMH
+  summary: "A blade that stretches for 5 more feet of reach and can tie a creature down in fungal threads."
+  text: |
+    The longspike grants its user the ability to strike from afar, without resorting to the use of unwieldy polearms. When grasped with force, the long, narrow blade extends, increasing the reach of its wielder's thrust, and can implant a rapidly-growing net of hyphal tethers that can bind and constrict a foe.
+  variants:
+    - name: Tier 2
+      full: Longspike (Tier 2)
+      tier: 2
+      summary: "5 more feet of reach; while attuned, a hit can restrain a creature in fungal threads (DC 13)."
+      table: { Attack and Damage: "—", Hyphal Grasp: "DC 13", Adds: "—" }
+      text: |
+        ***Hyphal Stretch.*** On your turn, you can squeeze the longspike (no action required), causing it to lengthen and increasing the reach of melee attacks you make with it by 5 feet until the end of your turn.
+
+        ***Optional Attunement.*** You can choose to attune to this weapon, causing it to gain the Hyphal Grasp property for the duration that you remain attuned to it.
+
+        ***Hyphal Grasp.*** As a bonus action while holding the longspike, you can speak its command word to cause writhing hyphal filaments to grow from it. The next time you hit a creature with a weapon attack using the longspike within the next minute, the target must succeed on a DC 13 Strength saving throw or be restrained by the magical hyphae for 1 minute. An affected creature can use an action to repeat the saving throw, ending the effect on a success. After you activate this property, roll a d6. On a 1–2 you can't activate this property again until the following dawn.
+    - name: Tier 3
+      full: Longspike (Tier 3)
+      tier: 3
+      summary: "A +2 weapon with 5 more feet of reach; while attuned, a hit can restrain (DC 16) or infect a creature."
+      table: { Attack and Damage: "+2", Hyphal Grasp: "DC 16", Adds: "Hyphal Parasite" }
+      text: |
+        The longspike is a +2 magic weapon.
+
+        ***Hyphal Stretch.*** On your turn, you can squeeze the longspike (no action required), causing it to lengthen and increasing the reach of melee attacks you make with it by 5 feet until the end of your turn.
+
+        ***Optional Attunement.*** You can choose to attune to this weapon, causing it to gain the Hyphal Grasp and Hyphal Parasite properties for the duration that you remain attuned to it.
+
+        ***Hyphal Grasp.*** As a bonus action while holding the longspike, you can speak its command word to cause writhing hyphal filaments to grow from it. The next time you hit a creature with a weapon attack using the longspike within the next minute, the target must succeed on a DC 16 Strength saving throw or be restrained by the magical hyphae for 1 minute. An affected creature can use an action to repeat the saving throw, ending the effect on a success. After you activate this property, roll a d6. On a 1–2 you can't activate this property again until the following dawn.
+
+        ***Hyphal Parasite.*** When you hit a creature with this weapon you can use a bonus action to cast the *fungal infection* spell on it (save DC 16, no concentration required). After you activate this property, roll a d6. On a 1–2 you can't activate this property again until the following dawn.
+      server: |
+        *Fungal infection* is a spell from the same book. It isn't on this site yet.
+
+- name: Mycelial Cloak
+  tier: 2
+  type: Wondrous item
+  attunement: true
+  book: HGtMH
+  summary: "Drain a corpse or a dying creature to heal 6d6, or turn into fungal threads that slip through earth and stone."
+  text: |
+    This hearty-scented cape is knitted from microscopic threads of autumn-hued mycelia. With alarming rapidity, the hyphae can drain a corpse, leaving it an emaciated husk and restoring its wearer to robust, good health.
+
+    ***Detritivore.*** As a bonus action, you can target one Small or larger corpse, or one Small or larger creature with 0 hit points you can see within 15 feet of you, causing your mycelia to burrow over to it and rapidly drain it of nutrients. If the target is alive, it must succeed on a DC 15 Constitution saving throw or fail a death saving throw. Undead have disadvantage on this saving throw. On a failure, or if the target is a corpse, you regain 6d6 hit points. After you activate this feature, you can't do so again until you finish a short or long rest.
+
+    ***Mycelial Deconstruction.*** As an action, you can wrap the cloak around yourself, causing your body, and all the items you are wearing or holding, to dissolve into thousands of mycelial threads. You gain a burrowing speed equal to your walking speed, you can burrow through nonmagical unworked earth and stone, and you don't disturb the material you move through. While in this form, you can pass through any microscopic gap large enough for a fungal hypha; have resistance to bludgeoning, piercing, and slashing damage; and can't talk, manipulate objects, cast spells, or attack. You can reform in an unoccupied space as an action. After you activate this feature, you can't do so again until you finish a short or long rest.
+
+- name: Oozemat Coat
+  tier: 2
+  type: Wondrous item
+  attunement: true
+  book: HGtMH
+  summary: "After each long rest, choose resistance to acid, fire, lightning or poison damage."
+  text: |
+    Woven from an ooze-based, biosynthetic polymer, this practical garment is the number one choice for field researchers and lab workers alike. It provides the high adaptability and resilience necessary to protect its wearer from any unfortunate accidents that may occur during the noble pursuit of science.
+
+    ***Adaptive Resistance.*** The versatile fabric of the coat is capable of modifying itself to best suit your needs. After you finish a long rest while attuned to the coat, choose one of the following damage types: acid, fire, lightning, or poison. You gain resistance to the chosen damage type until you finish your next long rest.
+
+    ***Occupational Hazards.*** While you wear this item, you take half of any damage you would take as the result of failing a [gathering](/dnd/crafting/#gathering) or crafting check.
+
+- name: Painblinder Mycaxe
+  tier: 2
+  type: Weapon (any axe)
+  book: HGtMH
+  summary: "Inhale its spores for up to a minute of +3 damage and resistance to weapon damage, then pay for it."
+  text: |
+    The wood and iron of this once-pristine axe have been utterly devoured and replaced by a variety of fruiting fungi. Gills funnel along the axe's blade, holding millions of spores in biomantic suspension, ready to unleash their pain-inhibiting effects when inhaled.
+
+    ***Painblind Spores.*** As a bonus action, while you hold this axe, you can inhale its spores, numbing your extremities and stimulating muscle recruitment. Until the start of your next turn, melee weapon attacks you make with this weapon have a +3 bonus to damage rolls and you have resistance to bludgeoning, piercing, and slashing damage.
+
+    While under the influence of the Painblind Spores, you have advantage on Strength and Constitution checks as well as Strength and Constitution saving throws.
+
+    If you use your bonus action to inhale more spores at the beginning of your next turn, the effects continue without interruption. You can prolong the effects in this manner for up to 1 minute, after which the effects end. When the effects end, you become poisoned for a number of minutes equal to ten times the number of rounds you were under the influence of the spores. Once you have benefitted from the Painblind Spores, you can't benefit from them again until after you finish a long rest.
+
+- name: Sunwing Bow
+  type: Weapon (bow)
+  book: HGtMH
+  summary: "A bow that shoots arrows of sunlight and marks whatever they burn."
+  text: |
+    Sinew harvested from a suneater owlbear's spine can imbue arrows with low-level radiation, which is passed onto a target when struck by the ammunition. The magic of suneater respiration lies in their photometabolism; they can convert sunlight into pure, concentrated radiant energy, unleashing unholy beams of destructive force.
+  variants:
+    - name: Tier 2
+      full: Sunwing Bow (Tier 2)
+      tier: 2
+      summary: "A +1 bow that makes its own radiant arrows in sunlight and marks whatever they hit."
+      table: { Attack and Damage: "+1", Solar Beam: "—", Adds: "—" }
+      text: |
+        You gain a +1 bonus to attack and damage rolls made with this magic weapon.
+
+        ***Sunshot.*** While in sunlight, this bow doesn't need ammunition. If you draw this weapon's bowstring without nocking an arrow, it produces its own ammunition, automatically creating a radiant arrow when you make a ranged attack with it. The attack deals radiant damage instead of the weapon's normal damage.
+
+        The arrow created by this weapon vanishes the instant after it hits or misses a target.
+
+        ***Irradiation.*** A creature that takes radiant damage from this bow becomes magically marked for 1 hour. During this time, it leaves an <span class="ab-plain">invisible</span> trail that can be seen by creatures with truesight or creatures using the *detect magic* spell. The trail fades after 1 hour.
+    - name: Tier 3
+      full: Sunwing Bow (Tier 3)
+      tier: 3
+      attunement: optional
+      summary: "A +2 bow with radiant arrows in sunlight; while attuned, 3 charges for a 60-foot beam of 3d8 radiant."
+      table: { Attack and Damage: "+2", Solar Beam: "3d8, DC 15", Adds: "—" }
+      text: |
+        You gain a +2 bonus to attack and damage rolls made with this magic weapon.
+
+        ***Sunshot.*** While in sunlight, this bow doesn't need ammunition. If you draw this weapon's bowstring without nocking an arrow, it produces its own ammunition, automatically creating a radiant arrow when you make a ranged attack with it. The attack deals radiant damage instead of the weapon's normal damage.
+
+        The arrow created by this weapon vanishes the instant after it hits or misses a target.
+
+        ***Irradiation.*** A creature that takes radiant damage from this bow becomes magically marked for 1 hour. During this time, it leaves an <span class="ab-plain">invisible</span> trail that can be seen by creatures with truesight or creatures using the *detect magic* spell. The trail fades after 1 hour.
+
+        ***Optional Attunement.*** If you choose to attune to this weapon, it gains the Solar Beam property and has 3 charges. The sunwing bow regains 1 expended charge daily at dawn. If it is exposed to dawn's light, it regains all expended charges instead.
+
+        ***Solar Beam.*** As an action, you can expend 1 charge to fire a beam of solar energy in a 5-foot-wide, 60-foot-long line originating from you. Each creature in the area must make a DC 15 Dexterity saving throw, taking 3d8 radiant damage on a failed save, or half as much damage on a successful one.
+    - name: Tier 4
+      full: Sunwing Bow (Tier 4)
+      tier: 4
+      attunement: optional
+      summary: "A +3 bow with radiant arrows in sunlight; while attuned, a 60-foot beam of 6d8 radiant or an arrow of daylight."
+      table: { Attack and Damage: "+3", Solar Beam: "6d8, DC 16", Adds: "Daylight" }
+      text: |
+        You gain a +3 bonus to attack and damage rolls made with this magic weapon.
+
+        ***Sunshot.*** While in sunlight, this bow doesn't need ammunition. If you draw this weapon's bowstring without nocking an arrow, it produces its own ammunition, automatically creating a radiant arrow when you make a ranged attack with it. The attack deals radiant damage instead of the weapon's normal damage.
+
+        The arrow created by this weapon vanishes the instant after it hits or misses a target.
+
+        ***Irradiation.*** A creature that takes radiant damage from this bow becomes magically marked for 1 hour. During this time, it leaves an <span class="ab-plain">invisible</span> trail that can be seen by creatures with truesight or creatures using the *detect magic* spell. The trail fades after 1 hour.
+
+        ***Optional Attunement.*** If you choose to attune to this weapon, it gains the Solar Beam property and has 3 charges. The sunwing bow regains 1 expended charge daily at dawn. If it is exposed to dawn's light, it regains all expended charges instead.
+
+        ***Solar Beam.*** As an action, you can expend 1 charge to fire a beam of solar energy in a 5-foot-wide, 60-foot-long line originating from you. Each creature in the area must make a DC 16 Dexterity saving throw, taking 6d8 radiant damage on a failed save, or half as much damage on a successful one.
+
+        ***Daylight.*** When you take the Attack action, you can use one attack to fire a radiant arrow from this bow at a surface within the bow's range and expend 1 charge. A magical effect identical to the *daylight* spell manifests for 1 hour, centred wherever the arrow strikes the surface.
+
+- name: Ventilation Unit D-20
+  tier: 2
+  type: Wondrous item
+  attunement: true
+  book: HGtMH
+  summary: "A helmet to breathe anywhere; once a day, become resistant to whatever damage you just took for 1 minute."
+  text: |
+    A magically-refilling reservoir of ooze is contained within this icosahedral helmet. Two chemicals are distilled from the ooze, piped through the tubes, and mixed together into an oxygen analogue, allowing its wearer to breathe in otherwise impossible conditions.
+
+    ***Breathe Easy.*** While wearing this helmet, you can breathe normally in any environment, and you have advantage on saving throws made against harmful gases and vapours that you inhale (such as the *stinking cloud* effect, inhaled poisons, and the breath weapons of some dragons, but not contact toxins like *cloudkill*).
+
+    ***Biomantic Overload.*** While wearing this helmet, you can use a bonus action to ingest the chemicals in it before they are combined into a gas, causing your body to go into a mutated state of enhanced adaptability for 1 minute. During this time, immediately after you take damage from any source, you gain resistance to that damage type. This resistance lasts until you take damage of another type (at which point you gain resistance to that new damage type) or until the effect ends. If you take damage of multiple types simultaneously, the damage type to which you become resistant is determined randomly (DM's discretion). Once this property of the helmet has been used, it can't be used again until the next dawn.
+
+- name: Blade of the Dream Eater
+  tier: 3
+  type: Weapon (any blade)
+  attunement: by a creature who can dream
+  book: HB
+  summary: "A +1 blade that deals 1d6 psychic damage and sends a nightmare wyrm into minds, as long as you keep it fed."
+  text: |
+    This finely crafted blade grants a +1 bonus to attack and damage rolls. Upon attunement, it becomes a magic weapon and deals an additional 1d6 psychic damage.
+
+    ***Making the Pact.*** When you first claim this weapon, it feels like an expertly crafted but otherwise ordinary blade. However, during your first long rest while carrying it, you experience a vivid dream. A dark wyrm, shifting between shadow and mist, emerges in your mind. It introduces itself as the Dream-Eater, a Nightmare Wyrm bound to the blade. It offers a pact: feed it the nightmares of others, or it will feed on yours.
+
+    ***Nightmare Feed.*** To maintain the pact, you must successfully use Nightmare Infestation or Nightmare Harvest on a creature at least once every 24 hours. Only time spent in a session counts. If you fail to feed the wyrm, it will instead consume your dreams: you lose 15 hit points when you wake, and you must make a DC 11 Constitution saving throw. On a failure, you gain 1 [Exhaust](/dnd/exhaust-and-stress/#exhaust).
+
+    Once the pact is made, it cannot be undone except through a *remove curse* spell or similar magic.
+
+    ***Dreamweaver's Shroud.*** Magic can't put you to sleep, and you have advantage on saving throws against dream-based or nightmare-inducing magic. You can also cast *minor illusion* at will.
+
+    ***Nightmare Infestation (2/Long Rest).*** When you hit a creature with this weapon, the wyrm slithers from the blade into the target's mind, coiling within their subconscious. The target makes a DC 15 Wisdom saving throw. On a failure, they are frightened of you as their mind fills with hallucinations.
+
+    While the wyrm remains inside, the target takes 1d6 psychic damage at the start of each of its turns. The target can repeat the save at the end of each of its turns, expelling the wyrm on a success. If the target dies while the wyrm is inside, it automatically returns to the blade, carrying the essence of their final nightmares.
+
+    While the wyrm is inhabiting another creature, the blade loses its extra 1d6 psychic damage, as the entity is no longer within the blade.
+
+    ***Nightmare Harvest (1/Day).*** You plunge your blade into a sleeping or unconscious creature, harvesting the raw essence of its dreams. The creature takes 6d10 psychic damage. After consuming the nightmare, you gain temporary hit points equal to half the damage dealt.
+
+    ***Pact Spells.*** As the wyrm is fed, its power grows, unlocking additional spells. You may cast one of these spells once per long rest using the wyrm's power (save DC 15).
+
+    <p class="ab-table-title">Pact Spells</p>
+
+    | Long Rests | Spell |
+    | :-- | :-- |
+    | 1 | *Sleep* |
+    | 5 | *Phantasmal force* |
+    | 10 | *Fear* |
+    | 15 | *Phantasmal killer* |
+    | 20 | *Dream* |
+
+- name: Sporespreader
+  tier: 3
+  type: Rod, staff or wand
+  attunement: by a spellcaster
+  book: HGtMH
+  summary: "A spellcasting focus with 10 charges for spells that calm, enrage or infect, and two cantrips."
+  text: |
+    Used as a magical focus of the more humanoid-esque, 'customer-facing' hyphan colonists, sporespreaders are enchanted to facilitate the calming and assimilation of would-be interlopers. The magic in these foci can poison foes with infectious spores or generate obscuring thick black clouds to allow their wielders to flee dangerous situations.
+
+    This focus has 10 charges, and regains 1d6 + 4 expended charges daily at dawn. While holding the sporespreader, you can use an action to expend some of its charges to cast one of the following spells from it, using your spell save DC and spellcasting ability:
+
+    - *Charm person* (1 charge)
+    - *Calm emotions* (2 charges)
+    - *Mortiferous pulse* (2 charges)
+    - *Enrage* (3 charges)
+
+    You can also cast the *spore cloud* and *smokescreen* cantrips from the focus without using any charges.
+  server: |
+    *Mortiferous pulse*, *enrage*, *spore cloud* and *smokescreen* are spells from the same book. They aren't on this site yet.
+
+- name: Suncatcher
+  tier: 3
+  type: Rod, staff or wand
+  attunement: by a spellcaster
+  book: HGtMH
+  summary: "7 charges, refilled by sunlight: soak up radiant damage, add it to your spell attacks, or cast with it."
+  text: |
+    From the beak of the suneater owlbear is extracted its ability to absorb and redirect sunlight. The suneater's bones imbue this item with the hard-headed arrogance unique to fey that prevents them from succumbing to others' charms.
+
+    While attuned to the suncatcher, you have advantage on ability checks and saving throws made to resist being charmed.
+
+    The suncatcher has 7 charges. It regains 1 expended charge for each hour it spends in direct sunlight and 1d6 + 1 expended charges daily at dawn.
+
+    ***Radiant Absorption.*** When a creature within 30 feet of you takes radiant damage, you can use your reaction to spend 1 charge and absorb some of the energy. The damage the creature takes is reduced by 3d8 plus your spellcasting ability modifier (minimum reduction of 1).
+
+    ***Radiant Deliverance.*** When you hit a target with a spell attack while holding the suncatcher, you can spend up to 3 charges to imbue the attack with radiant energy. On a hit, the attack deals an additional 1d6 radiant damage per charge expended.
+
+    ***Dreamcatcher.*** While attuned to the suncatcher, you are aware when a creature is using the *dream* spell to contact you and can choose to end the spell early.
+
+    ***Dawncaller.*** While wielding the suncatcher, you know the *flare* and *light* cantrips, and you have a +2 bonus to your attack and damage rolls for these spells.
+
+    ***Solaris Core.*** You can expend 1 charge to cast the *daydream* spell or 4 charges to cast *blinding radiance* from the suncatcher.
+  server: |
+    *Flare*, *daydream* and *blinding radiance* are spells from the same book. They aren't on this site yet.
+
+- name: Sunfeather Shroud
+  tier: 3
+  type: Wondrous item
+  attunement: true
+  book: HGtMH
+  summary: "Teleport 60 feet between patches of bright light, resist radiant damage, and blind everyone around you."
+  text: |
+    The feathers of a suneater owlbear possess a brilliant dichromatic effect causing it to sparkle in the sunlight, conferring the ability to dance between patches of sunlight. Particularly well-crafted specimens can augment the magic of the featherfronds, allowing them to generate blinding flashes of light.
+
+    While you wear this shroud, you have advantage on Intimidation checks and resistance to radiant damage.
+
+    ***Sunstep.*** When you are in bright light, you can use a bonus action to teleport up to 60 feet to an unoccupied space you can see that is also in bright light.
+
+    ***Blinding Flash.*** As an action, you can cause the featherfronds to erupt in a dazzling display of bright light. Each creature within 15 feet of you must succeed on a DC 15 Constitution saving throw or be blinded for 1 minute. A blinded creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Once you activate this property, you can't do so again until the shroud spends at least 1 hour absorbing bright, direct daylight.

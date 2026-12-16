@@ -9,7 +9,9 @@ import { getItems } from './items';
  * Each item gets a page at /dnd/magic-items/<name>/, a row in its kind's finder, and a row in the
  * Magic Shop (/dnd/shops/magic-shop/), which sells everything in the Tower's stock. An item with
  * variants (the spell scroll's levels) gets one page with a table of them, and a row per variant in
- * the lists and the Loadout Planner, each with its own Tier and price.
+ * the lists and the Loadout Planner, each with its own Tier and price. When the variants have their own
+ * rules (Bonze's Bokken, Flooze), the page shows one at a time, picked by Tier. An item or variant with
+ * no price yet is in its kind's list but not in the Magic Shop.
  */
 
 /** Where an item comes from: HB for the server's own, or a book. Add a book here when an item first needs it. */
@@ -28,6 +30,7 @@ export const BOOKS: Record<string, { name: string; short: string }> = {
 	DS: { name: 'Dungeon Strugglers', short: 'Dungeon Strugglers' },
 	KCCC: { name: 'Kibbles’ Compendium of Craft and Creation', short: 'Kibbles’ Craft and Creation' },
 	TEaB: { name: 'The Elements and Beyond', short: 'Elements and Beyond' },
+	HGtMH: { name: 'Heliana’s Guide to Monster Hunting', short: 'Heliana’s Guide' },
 };
 
 /** The kinds of magic items, as on the overview and in the Loadout Planner. Only kinds with a data file are here. */
@@ -93,11 +96,12 @@ export interface MagicItem {
 	/** "consumable" */
 	kindOne: string;
 	tier: number;
-	price: number;
+	/** Not set: it has no price yet, so the Magic Shop doesn't sell it. */
+	price?: number;
 	priceNote?: string;
 	type: string;
 	category: Category;
-	/** "Requires attunement", "Requires attunement by a spellcaster" */
+	/** "Requires attunement", "Requires attunement by a spellcaster", "Optional attunement" */
 	attunement?: string;
 	book: string;
 	bookName: string;
@@ -117,18 +121,27 @@ export interface MagicItemVariant {
 	/** Its row's id on the item's page. */
 	id: string;
 	tier: number;
-	price: number;
+	price?: number;
 	priceNote?: string;
 	/** The table's other columns, in the order of MagicItemPage.columns. */
 	cells: string[];
+	attunement?: string;
+	/** "Tier 2", or "Tier 3 · Wyrmskull" for a version with a name of its own. */
+	label: string;
+	/** Its own rules, stat block and server box, when the rules change with the Tier (MagicItemPage.byTier). */
+	html?: string;
+	extraHtml?: string;
+	serverHtml?: string;
 }
 
 /** An item's own page at /dnd/magic-items/<slug>/. */
 export interface MagicItemPage extends Omit<MagicItem, 'tier' | 'price' | 'priceNote' | 'sortName'> {
 	/** Lowest and highest Tier (the same for an item without variants). */
 	tiers: [number, number];
-	/** Lowest and highest price in PdA. */
-	prices: [number, number];
+	/** Lowest and highest price in PdA; not set when nothing on the page has a price yet. */
+	prices?: [number, number];
+	/** Each variant has its own rules: the page shows one at a time. */
+	byTier: boolean;
 	priceNote?: string;
 	/** The rules after the variants table, when the text places it with a {table} line. */
 	htmlAfter?: string;
@@ -163,8 +176,9 @@ let cached: Promise<MagicItemData> | undefined;
 /**
  * Loads every magic item. Stops the build if a name repeats (two items would share a page, or two
  * rows a name), an item's page would take the address of a Magic Items page (rules, planner,
- * consumables…), its book isn't in BOOKS, it has both variants and its own Tier or price (or
- * neither), or its text has a {table} line with no variants to fill it.
+ * consumables…), its book isn't in BOOKS, it has both variants and its own Tier or price (or no Tier
+ * at all), its text has a {table} line with no variants to fill it, or only some of its variants have
+ * rules of their own.
  */
 export function getMagicItems(): Promise<MagicItemData> {
 	if (import.meta.env.DEV) return load();
@@ -172,9 +186,12 @@ export function getMagicItems(): Promise<MagicItemData> {
 }
 
 /** "1 PdA", "4 PdA for 20 arrows" */
-export const priceText = (i: Pick<MagicItem, 'price' | 'priceNote'>) => `${i.price} PdA${i.priceNote ? ` ${i.priceNote}` : ''}`;
+export const priceText = (i: Pick<MagicItem, 'price' | 'priceNote'>) =>
+	i.price === undefined ? 'Not set yet' : `${i.price} PdA${i.priceNote ? ` ${i.priceNote}` : ''}`;
 /** "2" for [2, 2], "2–24" for [2, 24]: an item page's Tiers or prices. */
 export const rangeText = ([a, b]: [number, number]) => (a === b ? String(a) : `${a}–${b}`);
+const attunementText = (a: string | true | undefined) =>
+	a === undefined ? undefined : a === true ? 'Requires attunement' : a === 'optional' ? 'Optional attunement' : `Requires attunement ${a}`;
 
 async function load(): Promise<MagicItemData> {
 	const problems: string[] = [];
@@ -200,9 +217,14 @@ async function load(): Promise<MagicItemData> {
 			if (variants.length && (d.tier !== undefined || d.price !== undefined || d.price_note !== undefined)) {
 				problems.push(`${at}: it has variants, so its Tier and price go on each variant, not on the item.`);
 			}
-			if (!variants.length && (d.tier === undefined || d.price === undefined)) {
-				problems.push(`${at}: it needs a tier and a price (or variants, each with its own).`);
+			if (!variants.length && d.tier === undefined) {
+				problems.push(`${at}: it needs a tier (or variants, each with its own).`);
 			}
+			const byTier = variants.some((v) => v.text);
+			if (byTier && !variants.every((v) => v.text)) {
+				problems.push(`${at}: some of its variants have a text: and some don't. Give every variant its own, or none.`);
+			}
+			if (!d.text && !byTier) problems.push(`${at}: it has no text.`);
 			const html = rendered?.html ?? '';
 			const [before, ...after] = html.split(TABLE);
 			if (!variants.length && after.length) {
@@ -219,8 +241,7 @@ async function load(): Promise<MagicItemData> {
 				kindOne: kind.one,
 				type: d.type,
 				category: categoryOf(d.type),
-				attunement:
-					d.attunement === undefined ? undefined : d.attunement === true ? 'Requires attunement' : `Requires attunement ${d.attunement}`,
+				attunement: attunementText(d.attunement),
 				book: d.book,
 				bookName: BOOKS[d.book]?.name ?? d.book,
 				summary: d.summary,
@@ -238,15 +259,19 @@ async function load(): Promise<MagicItemData> {
 						price: v.price,
 						priceNote: v.price_note,
 						summary: v.summary,
+						attunement: attunementText(v.attunement ?? d.attunement),
+						html: html + (v.html?.text ?? ''),
 					}))
-				: [{ ...base, sortName: base.name.toLowerCase(), tier: d.tier ?? 0, price: d.price ?? 0, priceNote: d.price_note }];
+				: [{ ...base, sortName: base.name.toLowerCase(), tier: d.tier ?? 0, price: d.price, priceNote: d.price_note }];
+			const priced = rows.flatMap((r) => (r.price === undefined ? [] : [r.price]));
 			items.push(...rows);
 			itemPages.push({
 				...base,
 				html: before,
 				htmlAfter: after.length ? after.join('') : undefined,
 				tiers: [Math.min(...rows.map((r) => r.tier)), Math.max(...rows.map((r) => r.tier))],
-				prices: [Math.min(...rows.map((r) => r.price)), Math.max(...rows.map((r) => r.price))],
+				prices: priced.length ? [Math.min(...priced), Math.max(...priced)] : undefined,
+				byTier,
 				priceNote: variants.length ? undefined : d.price_note,
 				extraHtml: d.html?.extra,
 				srd: d.srd,
@@ -260,6 +285,11 @@ async function load(): Promise<MagicItemData> {
 					price: v.price,
 					priceNote: v.price_note,
 					cells: columns.map((c) => (v.table?.[c] === undefined ? '—' : String(v.table[c]))),
+					attunement: attunementText(v.attunement ?? d.attunement),
+					label: v.name === `Tier ${v.tier}` ? v.name : `Tier ${v.tier} · ${v.name}`,
+					html: v.html?.text,
+					extraHtml: v.html?.extra,
+					serverHtml: v.html?.server,
 				})),
 			});
 		}

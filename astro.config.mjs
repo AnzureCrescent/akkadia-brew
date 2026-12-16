@@ -315,6 +315,7 @@ export default defineConfig({
 									items: [
 										{ label: 'Materials overview', slug: 'dnd/crafting/materials' },
 										{ label: 'Metals', slug: 'dnd/crafting/materials/metals' },
+										none('Stone', '/dnd/crafting/materials/'),
 										{ label: 'Woods', slug: 'dnd/crafting/materials/woods' },
 										none('Cloth', '/dnd/crafting/materials/'),
 										none('Gems', '/dnd/crafting/materials/'),

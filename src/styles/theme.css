@@ -4947,6 +4947,25 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	font-weight: 700;
 	border-top: 2px solid var(--ab-line);
 }
+/* Paying for It: the materials you have, by Tier (the number boxes are the Brew Planner's). */
+.sl-markdown-content .ab-forge__pay {
+	margin-top: 1.1rem;
+}
+.sl-markdown-content .ab-forge__pay h3 {
+	margin: 0 0 0.4rem;
+}
+.sl-markdown-content .ab-forge__pay th small {
+	display: block;
+	margin: 0;
+	font-size: 0.8125rem;
+	font-weight: 400;
+}
+.sl-markdown-content .ab-forge__pay td:first-child {
+	font-weight: 600;
+}
+.sl-markdown-content .ab-forge__pay > p {
+	margin: 0.5rem 0 0;
+}
 :root[data-sys='dnd'] .sl-markdown-content .ab-table.ab-forge__steps tbody tr:nth-child(even) {
 	background: transparent;
 }
@@ -5845,6 +5864,31 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 }
 .sl-markdown-content .ab-mitem__variants td small {
 	white-space: nowrap;
+}
+/* An item whose rules change with its Tier: a button per version, one version's rules at a time, and a
+   table comparing them. The buttons are where the lists' links land (#tier-2), so they keep the
+   title in view. */
+.sl-markdown-content .ab-mitem__pick {
+	margin: 0 0 1rem;
+}
+.sl-markdown-content .ab-mitem__pick > * {
+	scroll-margin-top: 100vh;
+}
+.sl-markdown-content .ab-mitem__version {
+	margin-top: 1rem;
+}
+.sl-markdown-content .ab-mitem__text + .ab-mitem__version > .ab-mitem__text,
+.sl-markdown-content .ab-mitem__version + .ab-mitem__version > .ab-mitem__text {
+	margin-top: 0;
+}
+.sl-markdown-content .ab-mitem[data-version] .ab-mitem__name {
+	display: none;
+}
+.sl-markdown-content .ab-mitem__tiers td:first-child {
+	font-weight: 600;
+}
+.sl-markdown-content .ab-mifinder__unpriced {
+	color: var(--ab-muted);
 }
 @media (max-width: 40rem) {
 	.sl-markdown-content .ab-mitem__variants :is(th, td) {
