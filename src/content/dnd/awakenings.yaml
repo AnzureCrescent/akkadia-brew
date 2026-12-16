@@ -2249,6 +2249,7 @@
 
 - name: Undead Resilience
   group: Undead
+  prerequisite: 4th level
   summary: "When damage drops you to 0 hit points, a Constitution save (DC 5 + the damage) leaves you at 1 instead, unless it's radiant or from a critical hit."
   text: |
     The power that keeps you moving helps you in dire situations.
