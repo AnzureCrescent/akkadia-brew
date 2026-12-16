@@ -822,7 +822,7 @@
     - Whenever you cast a spell that deals fire damage, you can cause flames to wreathe you until the end of your next turn. The flames don't harm you or your possessions, and they shed bright light out to 30 feet and dim light for an additional 30 feet. While the flames are present, any creature within 5 feet of you that hits you with a melee attack takes 1d4 fire damage.
 
 - name: "Practitioner of the Old Ways: Gruumsh, the One-Eyed"
-  group: Demoniac
+  group: [Demoniac, Warborn]
   summary: Gruumsh's daily blessing, one eye blind. After Aggressive or another bonus-action move, Strength melee attacks crit on 19–20 that turn, and crits roll one damage die more.
   text: |
     You know how to practice ancient rites of worship used by the chosen of the orcish deities. When you finish a long rest, you can make an offering to Gruumsh, gaining his blessing until you start your next long rest. If you have more than one Practitioner of the Old Ways awakening, you choose one deity each time, since you can have only one of these blessings at a time. Constitution is your spellcasting ability for any spells these blessings grant.
@@ -833,7 +833,7 @@
     - When you score a critical hit, you can roll one of the damage die an additional time, adding that damage to the total.
 
 - name: "Practitioner of the Old Ways: Ilneval, the Devious"
-  group: Demoniac
+  group: [Demoniac, Warborn]
   summary: Ilneval's daily blessing. A bonus action lets an ally attack with its reaction (proficiency bonus times per long rest), and once per long rest allies move toward an enemy when you use Aggressive or another bonus-action move.
   text: |
     You know how to practice ancient rites of worship used by the chosen of the orcish deities. When you finish a long rest, you can make an offering to Ilneval, gaining his blessing until you start your next long rest. If you have more than one Practitioner of the Old Ways awakening, you choose one deity each time, since you can have only one of these blessings at a time. Constitution is your spellcasting ability for any spells these blessings grant.
@@ -844,7 +844,7 @@
     - When you use your Aggressive trait, or another feature that lets you move as a bonus action (such as Cunning Action or Step of the Wind), a number of your allies that can see you up to your proficiency bonus can use their reaction to move up to their speed toward an enemy they can see. Once you use this feature, you can't use it again until you complete a long rest.
 
 - name: "Practitioner of the Old Ways: Luthic, the Cave Mother"
-  group: Demoniac
+  group: [Demoniac, Warborn]
   summary: "Luthic's daily blessing. *Cure wounds* as many times as your Charisma modifier (at least once), and a clawed left hand that deals 1d8 slashing."
   text: |
     You know how to practice ancient rites of worship used by the chosen of the orcish deities. When you finish a long rest, you can make an offering to Luthic, gaining her blessing until you start your next long rest. If you have more than one Practitioner of the Old Ways awakening, you choose one deity each time, since you can have only one of these blessings at a time. Constitution is your spellcasting ability for any spells these blessings grant.
@@ -855,7 +855,7 @@
     - Your left hand becomes a natural melee weapon. It deals 1d8 slashing damage.
 
 - name: "Practitioner of the Old Ways: Shargaas, of the Deep Darkness"
-  group: Demoniac
+  group: [Demoniac, Warborn]
   summary: "Shargaas' daily blessing. Free *darkness* as many times as your Charisma modifier (at least once), darkvision that sees through magical darkness, and advantage on Stealth in dim light or darkness."
   text: |
     You know how to practice ancient rites of worship used by the chosen of the orcish deities. When you finish a long rest, you can make an offering to Shargaas, gaining his blessing until you start your next long rest. If you have more than one Practitioner of the Old Ways awakening, you choose one deity each time, since you can have only one of these blessings at a time. Constitution is your spellcasting ability for any spells these blessings grant.
@@ -867,7 +867,7 @@
     - You have advantage on Stealth checks to remain unseen while in dim light or darkness.
 
 - name: "Practitioner of the Old Ways: Yurtus, the White Hand"
-  group: Demoniac
+  group: [Demoniac, Warborn]
   summary: Yurtus' daily blessing. Resistance to necrotic damage, advantage on Constitution saves against poison and disease, and once per long rest an action that poisons a creature within 30 feet.
   text: |
     You know how to practice ancient rites of worship used by the chosen of the orcish deities. When you finish a long rest, you can make an offering to Yurtus, gaining his blessing until you start your next long rest. If you have more than one Practitioner of the Old Ways awakening, you choose one deity each time, since you can have only one of these blessings at a time. Constitution is your spellcasting ability for any spells these blessings grant.
@@ -2324,3 +2324,169 @@
     You've honed your subterranean abilities further. You gain a burrow speed equal to half your walking speed. You can burrow through sand, earth, mud, and ice, but not through solid rock. While doing so, you don't disturb the material you move through, so you leave no tunnel behind you.
 
     While you are burrowing, you have tremorsense out to a range of 30 feet, without spending a use of [Subterranean Guide](#subterranean-guide).
+
+- name: Lockjaw
+  group: Small
+  summary: "1d6 finesse teeth you can also grapple with, and advantage on melee weapon attacks against grappled creatures."
+  text: |
+    You know the one great truth about being a goblin: once you bite, you don't let go. You gain the following benefits:
+
+    - Your teeth become natural weapons with the [finesse](/dnd/weapons/properties/#finesse-heavy-and-light) property, which you can use to make unarmed strikes. If you hit with them, you deal piercing damage equal to 1d6 + your Strength or Dexterity modifier (your choice), instead of the bludgeoning damage normal for an unarmed strike.
+    - You can [grapple](/dnd/standard-actions/#grappling) using your jaws. While grappling in this way, you cannot speak or cast spells with verbal components, and you cannot use your jaws to attack any creature except the one you are grappling.
+    - You have advantage on melee weapon attacks against grappled creatures.
+
+- name: Night Glider
+  group: Small
+  summary: "Silent Speech, or any telepathy you have, reaches 90 feet and works on your mount or a beast you've charmed, and *animal friendship* from 90 feet away, once per long rest without a slot."
+  text: |
+    Your people are quite familiar with mounts, mainly dinosaurs. You gain the following benefits:
+
+    - The range of your Silent Speech trait, or of another telepathy you have, increases to 90 feet if it's shorter.
+    - You can cast the *animal friendship* spell at a range of 90 feet. You can cast this spell once without expending a spell slot, and you must finish a long rest before you can do so again. Additionally, you can cast this spell using any spell slots you have of the appropriate level. Wisdom is your spellcasting ability for this spell.
+    - You can use your Silent Speech, or another telepathy you have, to speak telepathically with a beast charmed by you, or your mount if you have one. The beast or mount will understand you even if you don't share a language, but you have no special ability to understand it in return.
+
+- name: Nimble Combatant
+  group: Small
+  summary: "Dodge as a bonus action, 1 + half your proficiency bonus times per long rest, and advantage on Dexterity checks to keep bigger creatures from grappling you."
+  text: |
+    You are uncannily nimble and agile even for a member of your diminutive race, with matching tenacity and grit. You gain the following benefits:
+
+    - You can take the Dodge action as a bonus action on your turn. You can only do this up to a number of times equal to 1 + half your proficiency bonus. You regain all expended uses when you finish a long rest.
+    - You have advantage on Dexterity checks made to avoid becoming grappled by a creature larger than you.
+
+- name: Scrappy Sapper
+  group: Small
+  summary: "A tool, proficiency and Dexterity with improvised weapons, advantage to set, find and disable traps, and creatures search for you at disadvantage while you hide without moving."
+  text: |
+    Kobolds are really talented at two things: cowering and ambushing. You specialize in the latter. You gain the following benefits:
+
+    - You gain proficiency with thieves' tools, tinker's tools, carpenter's tools, or mason's tools.
+    - You gain proficiency with improvised weapons, and you can use Dexterity for your attack and damage rolls with improvised weapons.
+    - You have a knack for setting up - and taking apart - traps. You have advantage on any ability check relating to setting up or disabling a trap that has not been triggered, and you have advantage on Wisdom (Perception) and Intelligence (Investigation) checks to notice traps.
+    - As long as you remain still while hidden, creatures have disadvantage on Wisdom (Perception) checks to find you, and a −5 penalty to their passive Perception against you.
+
+- name: Centurion Training
+  group: Warborn
+  summary: "Half your proficiency bonus to initiative, light and medium armor and shields, and Saving Face or Fortune from the Many that isn't spent when the roll still fails."
+  text: |
+    You have received the leadership training that other members of your race covet. You are always prepared, able to respond quickly and lead confidently. You gain the following benefits:
+
+    - You may add half your proficiency bonus to your initiative rolls (rounded down).
+    - You gain proficiency with light and medium armor and shields.
+    - When you use your Saving Face or Fortune from the Many trait, you do not expend a use of it unless your roll succeeds.
+
+- name: Close Combatant
+  group: Warborn
+  summary: "Once per turn, a melee weapon hit can make a creature drop what it holds (Strength save), and advantage to grapple creatures your size or smaller."
+  text: |
+    Like all orcs, you were born and bred for battle. You gain the following benefits:
+
+    - Once per turn, when you hit a creature with a melee weapon attack, you can force it to succeed on a Strength saving throw (DC equal to 8 + your proficiency bonus + your Strength modifier) or have it drop its held item. If the creature is holding more than one item, it chooses which item to drop.
+    - You have advantage when attempting to [grapple](/dnd/standard-actions/#grappling) a creature that is your size or smaller.
+
+- name: Driven Competitor
+  group: Warborn
+  summary: "Once per rest, answer someone else's advantage with advantage of your own, and add a d4 to contested checks."
+  text: |
+    You constantly keep track of your accomplishments and make sure to never get outdone by others. You gain the following benefits:
+
+    - When a creature you can see within 30 feet of you makes an ability check or attack roll with advantage, you can use your reaction to give yourself advantage on your next ability check or attack roll before the end of your next turn. You must finish a short or long rest before you can use this reaction again.
+    - Whenever you make a contested ability check, you can roll a d4 and add the number rolled to the d20.
+
+- name: Hobgoblin Field Tactics
+  group: Warborn
+  prerequisite: 8th level
+  summary: "As a bonus action, let allies move with their reactions, and as a reaction, add up to +5 to an ally's missed attack or failed save, each proficiency bonus times per long rest."
+  text: |
+    You embody a truly commanding presence on the battlefield. You gain the following benefits:
+
+    - You can use your bonus action to choose one or more creatures that can see and hear you. When you do, those creatures can use their reaction to move up to their movement speed. You can move a total number of creatures in this way up to your proficiency bonus. You regain all expended uses when you complete a long rest.
+    - When you witness an ally miss an attack roll or fail a saving throw, you can use your reaction to grant that creature a bonus to the roll equal to the number of its allies that can see it, up to a maximum of +5, potentially changing the outcome of the roll. You can do this a number of times equal to your proficiency bonus, regaining all expended uses after finishing a long rest.
+
+- name: Hordemaster
+  group: Warborn
+  summary: "Summon giant rats equal to your proficiency bonus for 10 minutes, once per long rest, or again with a spell slot for two rats per slot level."
+  text: |
+    You've learned how to summon and command hordes of rats to devour your foes, granting you the following benefit:
+
+    As an action, you can summon a number of **giant rats** equal to your proficiency bonus, which appear in unoccupied spaces that you can see within 30 feet of you. The summoned rats are friendly to you and your companions. In combat, the rats share your initiative count, but they each take their turns immediately after yours in any order you choose.
+
+    On each of your turns, you can use a bonus action to command any of the rats within 30 feet of you (if you control multiple creatures, you can command any or all of them at the same time, issuing the same command to each one). You decide what action the rats will take and where they will move during their next turn, or you can issue a general command, such as to guard a particular area or run up and attack a specific creature.
+
+    If you issue no commands, they can move and use their reaction on their own, but the only action they take on their turn is the Dodge action. Once given an order, the rats continue to follow it until their task is complete or they end their turn more than 30 feet away from you. Each rat disappears after it drops to 0 hit points, after 10 minutes have passed, or you use this feature to summon more rats.
+
+    Once you summon rats this way, you can't do so again until you finish a long rest, unless you expend a spell slot of 1st level or higher. When you summon rats this way, you create a number of rats equal to twice the level of the spell slot expended.
+
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name">Giant Rat</p>
+
+    <p class="ab-statblock__type">Small beast, unaligned</p>
+
+    ---
+
+    **Armor Class** 12
+
+    **Hit Points** 7 (2d6)
+
+    **Speed** 30 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 7 (−2) | 15 (+2) | 11 (+0) | 3 (−4) | 12 (+1) | 4 (−3) |
+
+    ---
+
+    **Skills** Perception +3
+
+    **Senses** darkvision 60 ft., passive Perception 13
+
+    **Languages** —
+
+    **Challenge** 1/8 (25 XP)
+
+    **Proficiency Bonus** +2
+
+    ***Crevice Crawler.*** The rat can move through and stop in a space large enough to fit a creature one size smaller than it without squeezing.
+
+    ***Keen Smell.*** The rat has advantage on Wisdom (Perception) checks that rely on smell.
+
+    ***Overwhelming Mass (1).*** The first time each turn that the rat hits a creature with an attack, it deals an extra 1 damage per ally it has within 5 feet of its target that isn't incapacitated. The rat can benefit from up to 3 allies this way.
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Bite.*** *Melee Weapon Attack:* +4 to hit, reach 5 ft., one target. *Hit:* 4 (1d4 + 2) piercing damage.
+
+    <p class="ab-statblock__section">Reactions</p>
+
+    ***Scurry Away.*** When an enemy the rat can see ends its turn, the rat can move up to half its speed away from the creature and become frightened of it until the end of the creature's next turn. This movement doesn't provoke opportunity attacks. While frightened this way, the rat can only take the dash, disengage, dodge, or hide action. This feature ignores immunity to the frightened condition.
+
+    </div>
+
+- name: Loxodon Stampede
+  group: Warborn
+  summary: "Dash straight through Large or smaller creatures, knocking them prone for 1d10 + Strength (Strength save), proficiency bonus times per long rest."
+  text: |
+    You've learned to use your sizable body to ignore enemies that block your path. You gain the following benefits:
+
+    - When you take the Dash action, you can choose to pass through the space of one or more Large or smaller creatures. Each creature must succeed on a Strength saving throw (DC 8 + your Strength modifier + your proficiency bonus) or be knocked prone and take bludgeoning damage equal to 1d10 + your Strength modifier. Whether a creature succeeds or fails its saving throw, it cannot make opportunity attacks against you for the rest of your turn. You can use this ability a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.
+
+- name: Orcish Fury
+  group: Warborn
+  summary: "Once per rest, an extra weapon die of damage on a hit, and a weapon attack as a reaction when Relentless Endurance or anything like it keeps you at 1 hit point."
+  text: |
+    Your fury burns tirelessly. You gain the following benefits:
+
+    - When you hit with an attack using a simple, martial, or exotic weapon, you can roll one of the weapon's damage dice an additional time and add it as extra damage of the weapon's damage type. Once you use this ability, you can't use it again until you finish a short or long rest.
+    - Immediately after you use your Relentless Endurance trait, or another feature that leaves you at 1 hit point instead of 0 (such as [Draconic Might](#draconic-might), [Undead Resilience](#undead-resilience), or the Heart of [Redundant Organs](#redundant-organs)), you can use your reaction to make one weapon attack.
+
+- name: Unrivalled Killer
+  group: Warborn
+  summary: "*True strike*, even while Scurry Away has you frightened, and it makes Overwhelming Swarm free on the hit; the swarm's full dice against creatures that can't see you."
+  text: |
+    You know how best to capitalize on any opening left by your opponent, granting you the following benefits:
+
+    - You learn the *true strike* cantrip. You can cast it without somatic components, and Wisdom is your spellcasting ability when casting it. You can cast this spell even while you are frightened by your Scurry Away trait. If an attack that was granted advantage by the spell hits, you can use your Overwhelming Swarm trait even if you have no uses of the feature left, and doing so does not expend any uses of it.
+    - When you use your Overwhelming Swarm feature against a creature that can't see you, you gain the maximum number of additional damage dice possibly granted by that feature, regardless of the number of allies within 5 feet of your target.

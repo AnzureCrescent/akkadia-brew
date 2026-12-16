@@ -6,6 +6,18 @@
 
 - date: 2026-12-15
   system: dnd
+  title: Warborn awakenings
+  link: /dnd/awakenings/
+  note: "Eight Warborn awakenings for orcs, hobgoblins, goliaths, loxodons, gith and the other Warborn races. Hordemaster calls a pack of giant rats, with their stats on the page. Close Combatant knocks weapons out of enemies' hands, Loxodon Stampede runs straight through a crowd, and Orcish Fury strikes back when something keeps you at 1 hit point. Hobgoblin Field Tactics, from 8th level, can turn an ally's miss into a hit. The five Practitioners of the Old Ways now count as Warborn too."
+
+- date: 2026-12-15
+  system: dnd
+  title: Small awakenings
+  link: /dnd/awakenings/
+  note: "Four Small awakenings for goblins, kobolds, gnomes, halflings, fairies and the other Small races. With Lockjaw you grab enemies with your teeth, so your hands stay free to attack them. Nimble Combatant lets you Dodge as a bonus action a few times a day. Night Glider lets any telepathy you have reach your mount, and Scrappy Sapper fights with whatever is lying around, spots traps, and is harder to find while hidden and still."
+
+- date: 2026-12-15
+  system: dnd
   title: Underdark awakenings
   link: /dnd/awakenings/
   note: "Eight Underdark awakenings for drow, duergar, deep gnomes, ratfolk and deeplings. You can shrug off sunlight, feel footsteps through the ground, or dig through earth without leaving a tunnel. With Cunning Crafter, a ratfolk who scurries away can still throw a bomb or drink a potion, and Underdark Distortion makes any blur you cast a bonus action. Drow now count as elves and duergar as dwarves, so they can take those groups' awakenings too."
