@@ -5895,3 +5895,156 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 		padding-inline: 0.5rem;
 	}
 }
+
+/* 19 Buildings (/dnd/buildings/): the Structures and Rooms tables are the ab-inv table with a bill of
+   materials in the row; the Building Planner uses the Forge Planner's box. */
+.sl-markdown-content .ab-bill {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.7rem;
+}
+.sl-markdown-content .ab-bill > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-bill__m {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-bill small {
+	flex-basis: 100%;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-inv-table--rooms .ab-inv-row {
+	grid-template-columns: minmax(9.5rem, 1fr) 3.2rem minmax(9rem, 1.05fr) minmax(0, 2.1fr);
+}
+.sl-markdown-content .ab-inv-table--structures .ab-inv-row {
+	grid-template-columns: minmax(10.5rem, 1.6fr) 3.6rem 5rem minmax(6.5rem, 1fr) 4.4rem minmax(7.5rem, 1fr);
+}
+.ab-bill i {
+	font-style: normal;
+	font-weight: 400;
+	color: var(--sl-color-gray-2);
+}
+/* The Tier switch (TierSwitch.astro): <html data-ab-pay> picks which Tier's count each bill shows, Tier 2 at first. */
+.ab-bill [data-in]:not([data-in='2']),
+:root[data-ab-pay] .ab-bill [data-in] {
+	display: none;
+}
+:root[data-ab-pay='1'] .ab-bill [data-in='1'],
+:root[data-ab-pay='2'] .ab-bill [data-in='2'],
+:root[data-ab-pay='3'] .ab-bill [data-in='3'],
+:root[data-ab-pay='4'] .ab-bill [data-in='4'] {
+	display: inline;
+}
+.sl-markdown-content .ab-payswitch {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 0.85rem;
+	margin: 1.25rem 0 0.85rem;
+}
+.sl-markdown-content .ab-payswitch > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-build__home {
+	display: block;
+	margin: 0.1rem 0 0;
+	font-size: 0.8125rem;
+	font-weight: 400;
+	color: var(--ab-acc);
+}
+.sl-markdown-content .ab-inv-tools[data-ab-rooms] .ab-chips {
+	margin-top: 0.85rem;
+}
+.sl-markdown-content .ab-inv__sum > * {
+	margin: 0;
+}
+.sl-markdown-content details.ab-inv.is-mine {
+	background: color-mix(in srgb, var(--ab-gold) 14%, transparent);
+}
+.sl-markdown-content .ab-build__part {
+	margin-top: 1rem;
+}
+.sl-markdown-content .ab-build__part > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-build__part > * + * {
+	margin-top: 0.6rem;
+}
+.sl-markdown-content .ab-build__part h3 {
+	font-size: 1rem;
+	color: var(--ab-acc);
+}
+.sl-markdown-content .ab-build__part table {
+	display: table;
+	width: auto;
+	margin-top: 0.75rem;
+}
+.sl-markdown-content .ab-build__foot {
+	margin-top: 1rem;
+	color: var(--ab-muted);
+	font-size: 0.9375rem;
+}
+.sl-markdown-content .ab-classrooms td:first-child {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-plan > * + * {
+	margin-top: 1rem;
+}
+.sl-markdown-content .ab-plan__warn {
+	color: var(--ab-acc);
+	font-weight: 600;
+}
+.sl-markdown-content .ab-plan__list {
+	display: table;
+	width: 100%;
+}
+.sl-markdown-content .ab-plan .ab-payswitch {
+	margin-bottom: 0;
+}
+.sl-markdown-content .ab-plan__list td small {
+	display: block;
+	margin: 0;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-plan__list tr.is-done td:not(:last-child) {
+	color: var(--ab-muted);
+}
+.sl-markdown-content .ab-plan__list input[type='checkbox'] {
+	width: 1.1rem;
+	height: 1.1rem;
+	margin: 0;
+	accent-color: var(--ab-acc);
+	vertical-align: middle;
+}
+.sl-markdown-content .ab-plan__drop button {
+	padding: 0 0.35rem;
+	border: 0;
+	background: none;
+	color: var(--ab-muted);
+	font: inherit;
+	font-size: 1.15rem;
+	cursor: pointer;
+}
+.sl-markdown-content .ab-plan__drop button:hover {
+	color: var(--ab-acc);
+}
+.sl-markdown-content .ab-plan__label {
+	align-self: center;
+	font-weight: 600;
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-inv-table :is(.ab-build__n, .ab-build__bill, .ab-build__free) {
+		margin-top: 0.15rem;
+		padding-inline-start: 1.1rem;
+		font-size: 0.9375rem;
+	}
+	.sl-markdown-content .ab-inv-table :is(.ab-build__n, .ab-build__free)::before {
+		content: attr(data-l) ': ';
+		color: var(--ab-muted);
+	}
+	.sl-markdown-content .ab-inv-table .ab-inv__sum [hidden] {
+		display: none;
+	}
+}

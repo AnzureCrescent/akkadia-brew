@@ -6,6 +6,12 @@
 
 - date: 2026-12-16
   system: dnd
+  title: Buildings
+  link: /dnd/buildings/
+  note: "You can build a place of your own, from a hunting lodge to a palace, and fill it with 44 rooms. You pay in materials of any Tier, never in gold, and everyone can help. Every class has a room of its own: the battle ring gives martial classes superiority dice, and the chapel gives one more Channel Divinity. The people who follow you keep the rooms open, build, gather, and stand guard, and the Building Planner adds it all up."
+
+- date: 2026-12-16
+  system: dnd
   title: Gathering materials
   link: /dnd/crafting/#gathering
   note: "Gathering now says how much you get. Pick a type and a Tier up to your own, roll against DC 10, 15, 20 or 25, and take 1 material, plus 1 more for every 5 points over. The DM who runs the plane chooses what you find, adamantine and catalysts included. Named materials come at any Tier, which is how much of them you have, and the Forge Planner adds yours up against an item's cost. Stone is a new type."

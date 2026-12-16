@@ -1,0 +1,20 @@
+---
+/** Every class's own room and what it gets there (Buildings → Every Class's Room). Data: rooms.yaml, home: and boons:. */
+import { getBuildings } from '../../lib/dnd/buildings';
+const { classes } = await getBuildings();
+---
+
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-classrooms">
+		<thead><tr><th>Class</th><th>Room</th><th>What you get for the session</th></tr></thead>
+		<tbody>
+			{classes.map((c) => (
+				<tr>
+					<td><b>{c.name}</b></td>
+					<td data-l="Room"><a href={c.room.href}>{c.room.name}</a></td>
+					<td data-l="You get" set:html={c.boon.getsHtml} />
+				</tr>
+			))}
+		</tbody>
+	</table>
+</div>

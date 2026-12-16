@@ -428,6 +428,9 @@ function markdownListLoader(path: string, fields: string[] = []): Loader {
 	};
 }
 
+/** The types of material a room can be built with. */
+const buildingType = z.enum(['Wood', 'Stone', 'Metal', 'Cloth', 'Gems', 'Essences', 'Catalysts', 'Cooking ingredients']);
+
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema({ extend: pageFields }) }),
 
@@ -835,6 +838,41 @@ export const collections = {
 			summary: text,
 			/** The rules, in Markdown. */
 			text: text,
+		}),
+	}),
+
+	/**
+	 * src/content/dnd/structures.yaml and rooms.yaml: what you can build (see the files' headers and
+	 * src/lib/dnd/buildings.ts). Shown on /dnd/buildings/.
+	 */
+	dndStructures: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/structures.yaml', ['text']),
+		schema: z.strictObject({
+			name: text,
+			points: z.number().int().min(0),
+			room: text.optional(),
+			text: text,
+			html: z.record(z.string(), z.string()).optional(),
+		}),
+	}),
+	dndRooms: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/rooms.yaml', ['text', 'before', 'after']),
+		schema: z.strictObject({
+			name: text,
+			kind: z.enum(['simple', 'equipped', 'big', 'dock', 'planar']),
+			trade: z.enum(['smith', 'builder', 'merchant', 'host', 'herbalist', 'scholar', 'priest', 'soldier', 'beast keeper', 'sailor', 'occultist']),
+			takes: z.array(buildingType).min(1),
+			many: z.boolean().optional(),
+			needs: text.optional(),
+			also: text.optional(),
+			gives: z.array(z.enum(['gold', 'materials', 'crafting', 'learning', 'boon', 'defense', 'travel'])),
+			home: z.array(text).optional(),
+			summary: text,
+			text: text.optional(),
+			before: text.optional(),
+			boons: z.array(z.strictObject({ classes: z.array(text), who: text, gets: text })).optional(),
+			after: text.optional(),
+			html: z.record(z.string(), z.string()).optional(),
 		}),
 	}),
 

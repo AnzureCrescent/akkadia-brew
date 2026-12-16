@@ -355,6 +355,16 @@ export default defineConfig({
 								},
 							],
 						},
+						{
+							label: 'Buildings',
+							items: [
+								{ label: 'Building rules', slug: 'dnd/buildings' },
+								{ label: 'Building planner', slug: 'dnd/buildings/planner' },
+								{ label: 'Structures', slug: 'dnd/buildings/structures' },
+								{ label: 'Rooms', slug: 'dnd/buildings/rooms' },
+								{ label: 'Followers', slug: 'dnd/buildings/followers' },
+							],
+						},
 					],
 				},
 				{

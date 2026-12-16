@@ -1,0 +1,20 @@
+---
+/** The followers' trades and the rooms each one fits (Buildings → Followers). Data: trade: in rooms.yaml. */
+import { getBuildings } from '../../lib/dnd/buildings';
+const { rooms } = await getBuildings();
+const trades = [...new Set(rooms.map((r) => r.trade))].sort();
+---
+
+<div class="ab-scroll">
+	<table class="ab-table">
+		<thead><tr><th>Trade</th><th>Its rooms</th></tr></thead>
+		<tbody>
+			{trades.map((t) => (
+				<tr>
+					<td><b>{t[0].toUpperCase() + t.slice(1)}</b></td>
+					<td>{rooms.filter((r) => r.trade === t).map((r, i) => <>{i > 0 && ' · '}<a href={r.href}>{r.name}</a></>)}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+</div>

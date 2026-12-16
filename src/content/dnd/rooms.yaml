@@ -1,0 +1,645 @@
+# The rooms you can add to a structure (Buildings → Rooms).
+#   name, kind (simple, equipped, big, dock or planar: its space, price and days, ROOM_KINDS in src/lib/dnd/buildings.ts),
+#   trade (the one that fits it, TRADES in buildings.ts), takes (the types of material it can be built with, in any mix),
+#   also (other shapes it can take), many (true: can be built more than once), needs (what it takes besides points),
+#   gives (the "What it gives" chips: boon, gold, materials, crafting, learning, defense, travel),
+#   summary (one line for the table), text (always true), before (for the session, for anyone),
+#   home (the classes whose room this is), boons (who gets what: classes for the filter, who as written, gets),
+#   after (its work once the session is over).
+# A new class: add it to home: and boons: of one room. The build fails if a class on the roster has no room.
+
+# ---------- Class rooms ----------
+- name: "Alchemist's Lab"
+  kind: equipped
+  trade: herbalist
+  takes: [Metal, Catalysts, Wood]
+  also: "apothecary, herbalist's hut"
+  gives: [crafting]
+  home: [Alchemist]
+  summary: "More reagent dice, and brewing that goes faster and makes twice as much."
+  text: |
+    Alchemist's supplies, a poisoner's kit, and an herbalism kit are part of the room, so nobody has to bring their own.
+  boons:
+    - classes: [Alchemist]
+      who: "Anyone with reagent dice"
+      gets: "You have extra [reagent dice](/dnd/classes/alchemist/class-features/#reagent-dice) equal to half your proficiency bonus, rounded up."
+  after: |
+    Brew here, with [alchemy](/dnd/crafting/alchemy/) or [poisoncraft](/dnd/crafting/poisoncraft/). The lab counts as one of your two [helpers](/dnd/crafting/#helpers), and a success makes twice as many doses.
+
+- name: "Animal Pen"
+  kind: equipped
+  trade: beast keeper
+  takes: [Wood, Metal, Cooking ingredients]
+  many: true
+  also: "aviary, barn, dragon's den, griffon roost, monster cage, petting zoo"
+  gives: [defense]
+  home: [Dragon Knight]
+  summary: "A tougher companion, and a safe place to keep beasts, dragons, and monstrosities."
+  text: |
+    The pen safely holds beasts, dragons, monstrosities, and other animal-like creatures, willing or not: five Small creatures, three Medium, or one Large. You get the creatures by other means.
+
+    You can also build a bigger pen, with 2 points and twice the materials and the work. It holds twice as many creatures, or one Huge one.
+  boons:
+    - classes: [Dragon Knight, Barbarian, Ranger, Druid, Artificer, Warlock, Wizard]
+      who: "Anyone whose features give them a companion, such as a dragon, a primeval beast, or a familiar"
+      gets: "Your companion's hit points and hit point maximum increase by your level. Once during the session, when it would drop to 0 hit points, it drops to 1 instead."
+
+- name: "Arcanist's Study"
+  kind: equipped
+  trade: scholar
+  takes: [Wood, Gems, Stone, Essences]
+  many: true
+  also: "binding circle, ritual circle, mirror maze"
+  gives: [crafting]
+  home: [Sorcerer, Wizard]
+  summary: "One more spell slot, for a spell of the study's two schools."
+  text: |
+    When you build the study, choose two schools of magic for it. Each study you build needs two schools you haven't chosen yet.
+
+    Inside the study, you and your allies have advantage on Intelligence (Arcana) checks about its schools, and the spells of those schools last twice as long.
+  boons:
+    - classes: [Sorcerer, Wizard, Bard, Cleric, Druid, Spellseeker, Voyager, Artificer, Paladin, Ranger]
+      who: "Anyone with the Spellcasting feature"
+      gets: "You have one more spell slot, which you can spend only on a spell of one of the study's schools. Its level is half your proficiency bonus, rounded up."
+  after: |
+    Cast a ritual in the study, or a spell of one of its schools. Its material components cost half the gold. A ritual also takes half as long, needs no components that don't have a cost, and gives you advantage on any roll it calls for.
+
+- name: "Baths"
+  kind: equipped
+  trade: host
+  takes: [Stone, Metal, Cloth]
+  also: "sauna, sweat lodge, festhall"
+  gives: [boon]
+  home: [Monk]
+  summary: "Temporary hit points and a calm mind, and more ki for a monk."
+  before: |
+    You gain temporary hit points equal to twice the structure's Space Points. While you have them, you have advantage on saving throws against being charmed or frightened.
+  boons:
+    - classes: [Monk]
+      who: "Anyone with ki points"
+      gets: "You have extra ki points equal to half your proficiency bonus, rounded up."
+
+- name: "Battle Ring"
+  kind: equipped
+  trade: soldier
+  takes: [Wood, Metal, Cloth]
+  also: "arena, fighting pit"
+  gives: [boon, learning]
+  home: [Fighter, Rogue]
+  summary: "Superiority dice for every martial class, and one more use of your echoes."
+  before: |
+    You have one more use of your [Echoes of Battle](/dnd/echoes/rules/), and advantage on your first initiative roll and on the attack rolls of that first turn.
+  boons:
+    - classes: [Fighter, Rogue, Barbarian, Dragon Knight, Monk, Titan, Alchemist]
+      who: "Any class listed as martial on [Classes](/dnd/classes/)"
+      gets: "If you have superiority dice or Exploit Dice, you have one more of them. If you have neither, you have two superiority dice, which are d6s. You can spend them on any [combat option](/dnd/combat-options/) marked superiority, and you regain them when you finish a short or long rest."
+  after: |
+    Learn an echo. The [Glimmer](/dnd/echoes/rules/#glimmer) takes half the DT here.
+
+- name: "Chapel"
+  kind: equipped
+  trade: priest
+  takes: [Stone, Wood, Metal, Essences]
+  also: "dark altar, spirit lodge"
+  gives: [gold, defense]
+  home: [Cleric, Paladin]
+  summary: "One more Channel Divinity, a *hallow* over the whole structure, and tithes."
+  text: |
+    The chapel is dedicated to one of the server's gods, spirits, or patrons. The whole structure is under a permanent *hallow* spell, whose effects you choose when the chapel is finished. *Dispel magic* can end it only at 7th level or higher, and even then it comes back after a session in which you use the building, with effects you choose again. You can also change its effects by casting *hallow* in the chapel.
+  before: |
+    You have advantage on Intelligence (Religion) checks about the chapel's faith.
+  boons:
+    - classes: [Cleric, Paladin]
+      who: "Anyone with Channel Divinity"
+      gets: "You have one more use of Channel Divinity. An Alternate Paladin has 2 more Divine Fervor instead."
+  after: |
+    The faithful leave 4d6 × 10 gp in tithes.
+
+- name: "Garden"
+  kind: equipped
+  trade: herbalist
+  takes: [Wood, Cooking ingredients, Stone, Essences]
+  many: true
+  also: "druidic grove, greenhouse, poisoner's grotto"
+  gives: [gold, materials]
+  home: [Druid]
+  summary: "One more Wild Shape, and herbs to sell or to brew and cook with."
+  boons:
+    - classes: [Druid]
+      who: "Anyone with Wild Shape"
+      gets: "You have one more use of Wild Shape. An Alternate Druid has one more Primal Surge instead."
+  after: |
+    The garden gives herbs worth 1d4 × 90 gp. If you're proficient in Nature or with an herbalism kit, you can spend 1 DT to harvest 2 materials of your choice instead, cooking ingredients or catalysts, of your character's tier.
+
+- name: "Invocation Chamber"
+  kind: big
+  trade: occultist
+  takes: [Stone, Gems, Essences]
+  gives: [boon]
+  home: [Warlock]
+  summary: "One more Eldritch Invocation, or a question for something far away."
+  before: |
+    If you have 5th-level spell slots, you can cast *contact other plane* or *scrying* in the chamber without a slot, even if you don't know it. You have advantage on the saving throw of *contact other plane*, and the target of *scrying* has disadvantage on its own. You can also do this between sessions, for 1 DT.
+
+    If you can cast a 6th-level spell, you can cast *planar ally* in the chamber the same way. For 8 hours, the ally can't leave without your permission, and while you stay in the chamber, it can't attack or harm you.
+  boons:
+    - classes: [Warlock]
+      who: "Anyone with Eldritch Invocations"
+      gets: "You know one more [Eldritch Invocation](/dnd/classes/warlock/) of your choice, as long as you meet its prerequisites."
+
+- name: "Library"
+  kind: equipped
+  trade: scholar
+  takes: [Wood, Cloth]
+  also: "archives, scriptorium"
+  gives: [boon, learning]
+  home: [Spellseeker]
+  summary: "Two more prepared spells for a spellseeker, and answers for everyone else."
+  before: |
+    You spend at least 1 minute looking for one piece of knowledge, with advantage on the Intelligence or Wisdom check. Even if you don't find it, you usually learn where in the world to look.
+  boons:
+    - classes: [Spellseeker]
+      who: "A spellseeker"
+      gets: "You have two more spells prepared than usual, both of the same [origin](/dnd/classes/spellseeker/class-features/#spell-origins). They count for [Arcane Understanding](/dnd/classes/spellseeker/class-features/#arcane-understanding)."
+
+- name: "Shrine"
+  kind: equipped
+  trade: priest
+  takes: [Stone, Metal, Essences]
+  also: "profane idol, spirit totem"
+  gives: [boon]
+  home: [Voyager]
+  summary: "Burn an offering for dice you add to your rolls; a voyager's spirits answer too."
+  text: |
+    The shrine is dedicated to one of the server's gods, spirits, or patrons.
+  before: |
+    You burn a nonmagical item as an offering, and gain dice by what it was worth. You can add a die to an ability check, and from 6 gp up, to an attack roll or a saving throw instead. Each die is spent when you roll it.
+
+    | Offering | Dice |
+    | :-- | :-- |
+    | 5 gp or less | 1d4, for an ability check |
+    | 6–10 gp | 1d4 |
+    | 11–25 gp | 2d4, each on a different roll |
+    | 26–50 gp | 2d4, from here on all on one roll if you like |
+    | 51–100 gp | 3d4 |
+    | 101–200 gp | 3d6 |
+    | 201–400 gp | 3d8 |
+    | 401–700 gp | 3d10 |
+    | 701–1,000 gp | 3d12 |
+    | 1,001 gp or more | 3d12, and an attack that hits with one of them is a critical hit |
+  boons:
+    - classes: [Voyager]
+      who: "A voyager"
+      gets: "You can cast one more spell with [Resonant Power](/dnd/classes/voyager/class-features/#resonant-power), even one of a level you've already cast with it."
+
+- name: "Smithy"
+  kind: equipped
+  trade: smith
+  takes: [Metal, Stone, Wood]
+  many: true
+  also: "forge, crafts workshop"
+  gives: [crafting, gold]
+  home: [Artificer]
+  summary: "One more infusion, and forging at half the materials."
+  text: |
+    Carpenter's, jeweler's, leatherworker's, smith's, tinker's, and woodcarver's tools are part of the room. A merchant of a trade you choose, such as jewelry, leather, or weapons, lives here, with new stock every month that is never below poor quality.
+  boons:
+    - classes: [Artificer]
+      who: "Anyone who infuses items"
+      gets: "You know one more [infusion](/dnd/classes/artificer/infusions/), and you can have one more infused item at a time."
+  after: |
+    Make something with one of the room's tools. The smithy counts as one of your two [helpers](/dnd/crafting/#helpers), and the materials cost half. Or sell what the forge makes, for 1d10 × 36 gp.
+
+- name: "Theater"
+  kind: equipped
+  trade: host
+  takes: [Wood, Cloth]
+  gives: [boon, gold]
+  home: [Bard]
+  summary: "Inspiration for anyone who sees the show, and one more Bardic Inspiration."
+  before: |
+    You start the session with Inspiration.
+  boons:
+    - classes: [Bard]
+      who: "Anyone with Bardic Inspiration"
+      gets: "You have one more use of Bardic Inspiration."
+  after: |
+    Put on a show, yours or a traveling company's, for 2d10 × 55 gp.
+
+- name: "Trophy Room"
+  kind: equipped
+  trade: beast keeper
+  takes: [Wood, Cloth, Metal]
+  also: "museum, hunting hall"
+  gives: [boon]
+  home: [Barbarian, Ranger]
+  summary: "An edge against one kind of creature, and one more Rage or marked quarry."
+  text: |
+    When you build the room, dedicate it to one type of creature other than humanoids, such as beasts or fiends, or to one humanoid race, such as elves.
+  before: |
+    You have advantage on checks to track those creatures or recall something about them, and on your initiative roll when you can see a hostile one. Your attacks deal an extra 1d4 damage to them.
+  boons:
+    - classes: [Barbarian]
+      who: "A barbarian"
+      gets: "You have one more Rage."
+    - classes: [Ranger]
+      who: "A ranger"
+      gets: "You have one more use of Favored Foe. An Alternate Ranger has one more Ranger's Quarry instead."
+
+- name: "War Room"
+  kind: equipped
+  trade: soldier
+  takes: [Wood, Cloth, Metal]
+  also: "bureaucrat's office"
+  gives: [defense]
+  home: [Titan]
+  summary: "One more bulwark for a titan, and better guards for the structure."
+  text: |
+    Within 5 miles of the structure, its guards use the scout stat block, and allied soldiers have advantage on initiative and gain temporary hit points equal to the structure's Space Points (10 at most) for 1 minute when they roll it.
+  boons:
+    - classes: [Titan]
+      who: "A titan"
+      gets: "You have one more use of [Defensive Bulwark](/dnd/classes/titan/class-features/#defensive-bulwark)."
+
+# ---------- The other rooms ----------
+- name: "Armory"
+  kind: equipped
+  trade: smith
+  takes: [Metal, Wood]
+  gives: [boon, defense]
+  summary: "Your magic weapons and armor take fewer loadout slots, and the household can arm itself."
+  text: |
+    The armory is stocked with ordinary weapons and armor. When the structure is attacked, the people who live or work in it, other than spellcasters and soldiers, can arm themselves here and fight as guards, up to five of them for each of the structure's Space Points.
+
+    You can also take them to fight somewhere else, but if more than a quarter of them leave the grounds, the structure's other rooms give nothing until they're back.
+  before: |
+    Each weapon and piece of armor in your [loadout](/dnd/magic-items/rules/#loadout-slots) takes 1 slot less.
+
+- name: "Bank"
+  kind: big
+  trade: merchant
+  takes: [Metal, Stone]
+  also: "treasure hoard"
+  gives: [gold, defense]
+  summary: "Four vaults for any amount of treasure, and a gamble with the coin inside."
+  text: |
+    The bank has four vaults, each 30 by 40 feet with a 20-foot ceiling, and each with its own key. You and your allies can keep any amount of gold in them, and any treasure that fits.
+
+    Breaking into an unguarded vault takes five successful DC 15 Dexterity checks with thieves' tools, of 10 minutes each. The vault doors are steel circles 3 feet thick, with AC 19 and 25 hit points. Better doors are a [room modification](/dnd/buildings/rooms/#room-modifications).
+  after: |
+    Invest the coin in the vaults and roll a d4. On a 2 to 4, you earn 5% of it, up to the most gold a session of your character's tier can pay. On a 1, the investments go badly and you lose 5% of it.
+
+- name: "Boutique"
+  kind: equipped
+  trade: merchant
+  takes: [Wood, Cloth, Metal]
+  many: true
+  also: "boat house, brightsmith, café, quartermaster, smuggler's den, tinker's shop"
+  gives: [gold]
+  summary: "A merchant of a kind you choose, with good stock, and 3d4 × 30 gp."
+  text: |
+    Choose a kind of merchant when you build the boutique. One of them lives here for good, with new stock every month that is never below medium quality. To change the merchant, you pay 1,000 gp to renovate the boutique, which closes until the end of the month.
+  after: |
+    If the structure stands where there's trade, the boutique earns 3d4 × 30 gp.
+
+- name: "Caravansary"
+  kind: equipped
+  trade: merchant
+  takes: [Wood, Cloth, Stone]
+  many: true
+  gives: [gold]
+  summary: "Four traveling merchants, new every month, and 2d10 × 20 gp."
+  text: |
+    Four random merchants stay here until the end of the month. Then they leave, and four others take their place.
+  after: |
+    If the structure stands where there's trade, the caravansary earns 2d10 × 20 gp.
+
+- name: "Catacombs"
+  kind: simple
+  trade: priest
+  takes: [Stone, Essences]
+  also: "crypt, tombs, bone pile"
+  gives: [defense]
+  summary: "Bodies that don't decay, and skeletons who work for nothing."
+  text: |
+    Bodies buried here don't decay for necromancy. The room comes with five skeletal servants, who [do jobs in the structure](/dnd/buildings/followers/#skeletons-and-shrubs) for nothing. They also do simple chores, such as cleaning, mending, or serving wine.
+
+    The servants are undead with AC 10, 1 hit point, and Strength 8. They obey you and your allies, and stand still when your orders conflict. They can't speak, and they attack only to defend the structure, once they're armed in its [armory](/dnd/buildings/rooms/#armory). One that spends more than 7 days in a row away from the structure crumbles to dust.
+  after: |
+    If you can cast a necromancy spell, you can perform a 1-hour ritual, for 1 DT, that raises five more servants from the Small or Medium humanoids buried here. The structure can have up to 20 servants for each of its Space Points.
+
+- name: "Clock Tower"
+  kind: equipped
+  trade: smith
+  takes: [Metal, Stone]
+  gives: [gold]
+  summary: "One more die on every roll for what the structure's rooms earn."
+  text: |
+    The whole structure works to the tower's bell. When you roll for the gold a room earns, roll one more of its dice: a boutique earns 4d4 × 30 gp instead of 3d4 × 30, for example.
+
+- name: "Dining Hall"
+  kind: big
+  trade: host
+  takes: [Wood, Stone, Metal, Cooking ingredients]
+  also: "ballroom, mess hall"
+  gives: [boon]
+  summary: "A *heroes' feast* for twice as many creatures, or an ordinary banquet for a hundred."
+  before: |
+    You can hold a grand banquet, which takes 1 hour to prepare and 1 hour to eat. It has the effects of the [*heroes' feast*](/dnd/crafting/recipes/#heroes-feast-in-brief) spell for twice as many creatures. Only those who eat during the banquet benefit, and leftovers lose their power after 24 hours.
+
+    You can hold ordinary banquets too. One takes 1 hour to prepare and feeds up to 100 creatures.
+
+- name: "Docks, Air"
+  kind: dock
+  trade: sailor
+  takes: [Wood, Metal, Stone]
+  needs: "a structure of 4 Space Points or more, and knowledge of airships"
+  gives: [gold, travel]
+  summary: "Moorings for airships, a traveling merchant, and 2d10 × 15 gp."
+  text: |
+    A tower or a floating pier where as many airships as the structure has Space Points can moor safely, with lifts and cranes for their cargo. One random merchant stays here until the end of the month, and then another takes their place.
+  after: |
+    The docks earn 2d10 × 15 gp.
+
+- name: "Docks, Planar"
+  kind: planar
+  trade: occultist
+  takes: [Stone, Metal, Gems, Essences]
+  needs: "a structure of 4 Space Points or more, and knowledge of planar travel"
+  gives: [gold, travel]
+  summary: "A stable portal for ships between worlds, a traveling merchant, and 2d8 × 20 gp."
+  text: |
+    A huge hangar or a floating pier built around a stable portal to another realm. As many spelljammers or other dimensional ships as the structure has Space Points can moor here safely. One random merchant stays here until the end of the month, and then another takes their place.
+  after: |
+    The docks earn 2d8 × 20 gp in exotic coin, such as electrum or shards of astral diamond.
+
+- name: "Docks, Water"
+  kind: dock
+  trade: sailor
+  takes: [Wood, Stone, Metal]
+  needs: "a structure beside water"
+  gives: [gold, travel]
+  summary: "Moorings for ships, two traveling merchants, and 2d10 × 25 gp."
+  text: |
+    A harbor or a pier where twice as many ships as the structure has Space Points can anchor safely. Two random merchants stay here until the end of the month, and then two others take their place.
+  after: |
+    The docks earn 2d10 × 25 gp.
+
+- name: "Escape Tunnel"
+  kind: simple
+  trade: builder
+  takes: [Stone, Wood]
+  also: "escape portal"
+  gives: [defense]
+  summary: "A hidden way out, up to a mile from the structure."
+  text: |
+    A secret tunnel joins a point of the structure to another outside it, up to 1 mile away. You choose both points, and both ends are hidden.
+
+- name: "Graveyard"
+  kind: simple
+  trade: priest
+  takes: [Stone, Essences]
+  also: "mausoleum, necromancer's laboratory"
+  gives: [boon]
+  summary: "Corpses that keep, and one more undead from each raising."
+  text: |
+    Bodies buried here don't decay, for necromancy or for spells that bring back the dead, and there are always as many corpses as your necromancy needs.
+
+    When you or an ally casts *animate dead* or *create undead* here, the spell makes one more undead, of the lowest challenge rating it can make. Intelligence (Arcana) and Intelligence (Religion) checks about necromancy or the dead have advantage here.
+
+- name: "Hospital"
+  kind: equipped
+  trade: herbalist
+  takes: [Wood, Cloth, Metal]
+  also: "clinic, medicine hut"
+  gives: [boon]
+  summary: "More hit points, and help against disease and poison."
+  before: |
+    You start the session with all your hit points, and your hit point maximum increases by the structure's Space Points until you finish a long rest. A short or long rest taken in the hospital does the same.
+  text: |
+    A creature that is diseased or poisoned can make a Constitution saving throw, with advantage, at the end of any rest it takes here. The DC is 15, or that of the disease or the poison if it's lower. On a success, the disease or the condition ends.
+
+- name: "Jails"
+  kind: simple
+  trade: soldier
+  takes: [Metal, Stone]
+  many: true
+  also: "prison, sacrifice pit, torture chamber"
+  gives: [defense]
+  summary: "Cells for five humanoids per Space Point, and answers from one of them."
+  text: |
+    The cells hold five humanoids for each of the structure's Space Points. A prisoner can escape only while nobody is watching, with one of the jail's five keys or with four successful DC 15 Dexterity checks with thieves' tools. The cells are made for people without magic, and don't stop a magical escape.
+  after: |
+    Question one prisoner, who makes a DC 15 Charisma or Wisdom saving throw (their choice). On a failure, they answer up to 1d4 questions truthfully, as long as you share a language.
+
+- name: "Lecture Halls"
+  kind: equipped
+  trade: scholar
+  takes: [Wood, Stone]
+  many: true
+  also: "schoolhouse, training grounds"
+  gives: [learning, gold]
+  summary: "Learn a language, a skill, a cantrip, a tool, or a weapon, and charge tuition."
+  text: |
+    Up to three teachers can work here, and each one teaches one lesson: a language, a skill, a cantrip, a weapon, or a set of tools (an instrument or a gaming set counts). A teacher has to have expertise in the skill or tool they teach. No two teachers teach the same thing, though two can teach different languages, for example.
+
+    A student learns the lesson in as many days as 30 minus twice their Intelligence modifier, spending 1 DT for each day. They gain proficiency in what they learned, or they know the language. A cantrip has to come from the list of one of the student's classes, only someone who can cast spells of 1st level or higher can learn it, and it doesn't count against the cantrips they know.
+
+    A teacher can have several students at once, and teaching is work: each day of lessons costs 20 gp for a hired teacher, or 1 DT for a character who teaches.
+  after: |
+    The students' tuition earns 1d10 × 20 gp for each teacher, up to 3d10 × 20 gp.
+
+- name: "Lighthouse"
+  kind: simple
+  trade: sailor
+  takes: [Stone, Metal, Wood]
+  also: "beacon"
+  gives: [travel]
+  summary: "Allied ships within two days travel twice as fast."
+  text: |
+    Allied ships on the water within 2 days' travel of the structure move at twice their pace outside combat, with no fear of the sea's hazards. While they can see the light, their crews also have advantage on the rolls that travel and its dangers call for.
+
+- name: "Lodgings"
+  kind: equipped
+  trade: host
+  takes: [Wood, Cloth, Stone]
+  many: true
+  also: "barracks, guest rooms, servants' quarters"
+  gives: [gold]
+  summary: "Bunks for 100 or private rooms for 24, and 1d10 × 40 gp from guests."
+  text: |
+    A structure has room for its owners and the people who work in it, and the lodgings are for everyone else. When you build them, choose shared bunks for up to 100 people, or six private rooms for up to 4 people each.
+  after: |
+    If you chose private rooms and the structure stands where travelers pay for a bed, the lodgings earn 1d10 × 40 gp.
+
+- name: "Magical Enchanter"
+  kind: big
+  trade: occultist
+  takes: [Gems, Essences, Stone]
+  also: "altar of blessings"
+  gives: [crafting, boon]
+  summary: "Magic items at half the materials, and small trinkets with a touch of magic."
+  before: |
+    You can spend 1 minute to give a Tiny nonmagical object up to two of the effects of the artificer's Magical Tinkering, with no tools needed. Up to three objects for each of the structure's Space Points can be tinkered like this at once. One more than that, and the first one loses its effects.
+  after: |
+    If you have spell slots, make a magic item here, other than food or anything brewed. The room counts as one of your two [helpers](/dnd/crafting/#helpers), and the materials cost half.
+
+- name: "Market Stalls"
+  kind: equipped
+  trade: merchant
+  takes: [Wood, Cloth]
+  many: true
+  also: "shops"
+  gives: [gold]
+  summary: "Three merchants of kinds you choose, and 2d6 × 30 gp."
+  text: |
+    Choose three kinds of merchant when you build the stalls. One of each lives here for good, with new stock every month.
+  after: |
+    If the structure stands where there's trade, the stalls earn 2d6 × 30 gp.
+
+- name: "Maze"
+  kind: big
+  trade: builder
+  takes: [Stone, Wood]
+  needs: "a structure of 4 Space Points or more"
+  gives: [defense]
+  summary: "A labyrinth in place of your front door, with room for your monsters."
+  text: |
+    The maze replaces the structure's entrance, and anyone who can't fly has to cross it to get in. When you build it, you can include a secret passage around it at no extra cost.
+
+    Crossing it takes as many successful Intelligence (Investigation) or Wisdom (Survival) checks as half the structure's Space Points, rounded up. The DC is 10 plus that same number, and each check takes 1 hour. Someone who fails three in a row is lost, and starts counting successes again from 0. A group makes one check together, with advantage if someone proficient in the skill helps. You, your allies, anyone who knows the maze, and any creature with a climbing speed also have advantage.
+
+    The walls are 40 feet high. Each 10-foot section has AC 17 and 27 hit points, and can be hurt only by bludgeoning, slashing, acid, fire, force, necrotic, or thunder damage, or by a pick. Damage that doesn't destroy the section in one roll does nothing. A creature can attack a wall instead of making a check: destroying a section counts as a success, and failing to counts as a failure. Destroyed walls repair themselves after 30 days.
+
+    You can let the creatures of an [animal pen](/dnd/buildings/rooms/#animal-pen) or the prisoners of the [jails](/dnd/buildings/rooms/#jails) loose in the maze. They can't get out of it, and their pen or cells still count as full. Anyone who fails two checks in a row runs into them.
+
+- name: "Mill"
+  kind: equipped
+  trade: builder
+  takes: [Wood, Stone, Metal]
+  many: true
+  needs: "a raw resource, such as wood, metal, or wool, that you or your allies control within 5 miles"
+  also: "cannery, loom, lumber mill, mint, water wheel, windmill"
+  gives: [materials, gold]
+  summary: "Three materials of your tier, or 1d10 × 10 gp."
+  text: |
+    The mill refines one raw resource, such as wood, metal, grain, fish, wool, or gems.
+  after: |
+    The mill gives you 3 materials of its resource, of your character's tier, or earns 1d10 × 10 gp.
+
+- name: "Portal Conflux"
+  kind: planar
+  trade: occultist
+  takes: [Essences, Gems, Stone]
+  many: true
+  needs: "a structure of 4 Space Points or more, and someone who can cast 7th-level spells"
+  gives: [travel]
+  summary: "Permanent two-way gates, one for every two Space Points."
+  text: |
+    The room holds one portal for every two of the structure's Space Points, rounded up. Each one works like the *gate* spell, but it lasts forever, needs no concentration, can be crossed both ways, and can't pull anyone through. As with the spell, gods and other planar rulers can keep a portal from opening in their presence or their domain.
+
+    Only *dispel magic* cast at 7th level or higher closes a portal, unless the room or the structure is destroyed. A closed portal opens again after 30 days, to a place its owners choose.
+
+- name: "Rookery"
+  kind: simple
+  trade: beast keeper
+  takes: [Wood, Cooking ingredients]
+  gives: [travel]
+  summary: "Messenger birds, two per Space Point."
+  text: |
+    The rookery keeps two birds for each of the structure's Space Points, such as ravens, crows, pigeons, owls, or hawks. A creature in the room can tie a message to one and tell it where to go. It works like the *animal messenger* spell, except that the message is written on a tiny scroll, can have up to 50 words, and lasts 48 hours.
+
+- name: "Safe Room"
+  kind: equipped
+  trade: builder
+  takes: [Metal, Stone]
+  needs: "a structure of 4 Space Points or more"
+  gives: [defense]
+  summary: "A hidden mithral shelter that keeps four people alive for as long as they need."
+  text: |
+    The safe room is hidden somewhere in the structure, behind mithral walls that open only to a command word its owners know. Even a secret passage into it leaves you outside those walls. They have AC 21 and 40 hit points, and can be hurt only by acid, fire, force, or necrotic damage. Damage that doesn't bring them to 0 hit points at once does nothing.
+
+    Inside there is clean air, water, preserved food, and beds for up to 4 creatures to live a modest lifestyle at no cost, for as long as they like. It can hold more: up to 6 live a poor lifestyle, up to 8 a squalid one, and up to 10 a wretched one. With more than 10, each creature inside gains 1 [Exhaust](/dnd/exhaust-and-stress/#exhaust) for every day it spends there.
+
+- name: "Sewers"
+  kind: simple
+  trade: builder
+  takes: [Stone, Metal]
+  gives: [boon]
+  summary: "Resistance to poison, and the odd trinket washed in."
+  before: |
+    You have resistance to poison damage, and advantage on saving throws against infections and against being poisoned.
+  after: |
+    Roll a d6. On a 1 or 2, a random trinket washes in, whole and mostly clean.
+
+- name: "Shadow Vault"
+  kind: equipped
+  trade: occultist
+  takes: [Stone, Gems, Essences]
+  gives: [defense]
+  summary: "An illusion that hides the structure and 300 feet around it."
+  text: |
+    A special *hallucinatory terrain* covers the structure and everything within 300 feet of its walls. You decide what it looks like when you build the room. Unlike the spell, it can also disguise buildings, but not creatures or their gear: a tower could look like an enormous tree, or a college could vanish in endless fog.
+
+    You, or a friend you choose, can use an action in the room to change the illusion, turn it off, or turn it back on.
+
+- name: "Siege Workshop"
+  kind: big
+  trade: smith
+  takes: [Wood, Metal]
+  gives: [crafting, defense]
+  summary: "Builds ballistas, cannons, and siege towers, one at a time."
+  text: |
+    The workshop builds one siege weapon at a time. Each takes the cost and the days of work on the table, and you work on it as you would on a building. Their statistics are in the *Dungeon Master's Guide*. The structure can hold as many siege weapons as it has Space Points.
+
+    | Siege weapon | Cost | Work |
+    | :-- | :-- | :-- |
+    | Ballista | 1,000 gp | 5 days |
+    | Cannon (needs knowledge of gunpowder) | 1,500 gp | 5 days |
+    | Cauldron, suspended | 1,000 gp | 5 days |
+    | Mangonel | 3,000 gp | 10 days |
+    | Ram | 1,000 gp | 5 days |
+    | Siege tower | 5,000 gp | 20 days |
+    | Trebuchet | 5,000 gp | 20 days |
+
+- name: "Stables"
+  kind: equipped
+  trade: beast keeper
+  takes: [Wood, Stone, Metal]
+  also: "carriage house, coach house, wheelhouse"
+  gives: [gold, travel]
+  summary: "Faster mounts, a merchant of vehicles, and 2d8 × 25 gp."
+  text: |
+    The stables keep four Medium or Large mounts for each of the structure's Space Points. You get the mounts by other means. A mount that finishes a long rest here has 10 more feet of speed until its next long rest.
+
+    A merchant of vehicles lives here, with new stock every month that is never below poor quality. They don't sell ships or airships.
+  after: |
+    The stables earn 2d8 × 25 gp.
+
+- name: "Tavern"
+  kind: equipped
+  trade: host
+  takes: [Wood, Stone, Cooking ingredients]
+  also: "brewery, public house, speakeasy"
+  gives: [gold, boon]
+  summary: "1d4 on dealings with the regulars, and 3d6 × 30 gp or two good drinks."
+  text: |
+    Add 1d4 to any Charisma check or Wisdom (Insight) check you make with the people who drink here, who are nearly everyone in the structure and many of its neighbors.
+
+    A merchant of drinks lives here, with new stock every month that is never below poor quality.
+  after: |
+    The tavern earns 3d6 × 30 gp, or gives you two alcoholic drinks of your character's tier.
+
+- name: "Topiary Garden"
+  kind: equipped
+  trade: herbalist
+  takes: [Wood, Essences]
+  needs: "a structure of 4 Space Points or more"
+  gives: [defense]
+  summary: "Awakened shrubs who work for nothing, and merge into trees that fight."
+  text: |
+    The garden has five awakened shrubs for each of the structure's Space Points, who [do jobs in the structure](/dnd/buildings/followers/#skeletons-and-shrubs) for nothing. They also do simple chores, such as fetching, cleaning, or lighting fires. They obey you and your allies, and stand still when your orders conflict. One that spends more than 7 days in a row away from the structure takes root and becomes an ordinary shrub.
+
+    Five shrubs can merge into an awakened tree, which obeys you too and can be ordered to attack strangers on sight. They don't work while they're merged. You can order the tree to split up again, and it loses one shrub for every 12 hit points it's missing. If the tree dies, so do its shrubs.
+
+    A dead shrub grows back after 30 days.

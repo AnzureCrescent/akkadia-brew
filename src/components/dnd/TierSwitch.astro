@@ -1,0 +1,41 @@
+---
+/**
+ * "Pay in Tier 1 | 2 | 3 | 4": turns every bill on the page (the Structures and Rooms tables, the Building Planner) into
+ * materials of that Tier. The pick goes on <html data-ab-pay>, which the CSS reads, so it shows from the
+ * first paint; it's kept on this device and shared by the Buildings pages. Tier 2 until someone picks.
+ */
+---
+
+<div class="ab-payswitch" data-ab-payswitch data-pagefind-ignore>
+	<span>Pay in</span>
+	<div class="ab-chips" role="group" aria-label="Show the materials in">
+		{[1, 2, 3, 4].map((t) => <button type="button" class="ab-chip" data-paytier={t} aria-pressed={String(t === 2)}>Tier {t}</button>)}
+	</div>
+</div>
+<script is:inline>
+	(() => {
+		const root = document.documentElement;
+		const box = [...document.querySelectorAll('[data-ab-payswitch]')].pop();
+		const KEY = 'akkadia-pay-tier';
+		const mark = () => {
+			for (const b of box.querySelectorAll('[data-paytier]')) b.setAttribute('aria-pressed', String(b.dataset.paytier === (root.dataset.abPay ?? '2')));
+		};
+		if (!root.dataset.abPay) {
+			try {
+				const saved = localStorage.getItem(KEY);
+				if (/^[1-4]$/.test(saved ?? '')) root.dataset.abPay = saved;
+			} catch {}
+		}
+		mark();
+		document.addEventListener('ab-pay', mark);
+		box.addEventListener('click', (e) => {
+			const b = e.target.closest('[data-paytier]');
+			if (!b) return;
+			root.dataset.abPay = b.dataset.paytier;
+			try {
+				localStorage.setItem(KEY, b.dataset.paytier);
+			} catch {}
+			document.dispatchEvent(new CustomEvent('ab-pay'));
+		});
+	})();
+</script>

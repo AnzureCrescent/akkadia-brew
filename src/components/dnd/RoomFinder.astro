@@ -1,0 +1,142 @@
+---
+/**
+ * Every room in one table whose rows open, with a search, "Your class" and what you want from it.
+ * Picking a class puts its own room first, then the others with something for it, and shows what
+ * that class gets in place of the summary. The class is kept on this device. Data: rooms.yaml.
+ */
+import { getBuildings, GIVES, inTier, ROOM_KINDS, type Give } from '../../lib/dnd/buildings';
+import TierSwitch from './TierSwitch.astro';
+const { rooms, classes } = await getBuildings();
+const plain = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').toLowerCase();
+const gives = (Object.keys(GIVES) as Give[]).filter((g) => rooms.some((r) => r.gives.includes(g)));
+---
+
+<div class="ab-inv-tools" data-ab-rooms hidden data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<label class="ab-select">
+			<span>Your class</span>
+			<select data-rclass aria-label="Your class">
+				<option value="">Any</option>
+				{classes.map((c) => <option value={c.name}>{c.name}</option>)}
+			</select>
+		</label>
+		<input class="ab-input" type="search" data-q placeholder="Search rooms, e.g. poison or ships" aria-label="Search rooms" />
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<div class="ab-chips" role="group" aria-label="What it gives">
+		<button type="button" class="ab-chip" data-give="" aria-pressed="true">All rooms</button>
+		<button type="button" class="ab-chip" data-give="class" aria-pressed="false">Class rooms</button>
+		{gives.map((g) => <button type="button" class="ab-chip" data-give={g} aria-pressed="false">{GIVES[g]}</button>)}
+	</div>
+	<p class="ab-inv-tools__empty" data-empty hidden>No room fits all of that. Try fewer filters.</p>
+</div>
+
+<TierSwitch />
+<div class="ab-inv-table ab-inv-table--rooms" data-ab-room-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Room</span><span>Points</span><span>Materials</span><span>What it gives</span>
+	</div>
+	{rooms.map((r) => (
+		<details
+			class="ab-inv"
+			id={r.anchor}
+			data-gives={[...(r.home.length ? ['class'] : []), ...r.gives].join(' ')}
+			data-text={plain([r.name, r.trade, r.also, r.needs, r.summaryHtml, r.textHtml, r.beforeHtml, r.afterHtml, ...r.boons.flatMap((b) => [b.whoHtml, b.getsHtml, ...b.classes])].filter(Boolean).join(' '))}
+		>
+			<summary class="ab-inv-row">
+				<span class="ab-inv__name">
+					{r.name}
+					{r.home.length > 0 && <small class="ab-build__home">{r.home.join(', ')}</small>}
+				</span>
+				<span class="ab-build__n" data-l="Points">{r.points}</span>
+				<span class="ab-build__bill ab-bill"><b>{[1, 2, 3, 4].map((k) => <span data-in={k}>{inTier(r.bill.value, k)} <i>of Tier {k}</i></span>)}</b><small>{r.bill.materials[0][0]}</small><small>{r.work} days · {r.points} follower{r.points > 1 && 's'}</small></span>
+				<span class="ab-inv__sum">
+					<span data-sum set:html={r.summaryHtml} />
+					{r.boons.flatMap((b) => b.classes.map((c) => (
+						<span class="ab-build__you" data-for={c} hidden>
+							<b>{r.home.includes(c) ? `${c}, your room:` : `${c}:`}</b> <Fragment set:html={b.getsHtml} />
+						</span>
+					)))}
+				</span>
+			</summary>
+			<div class="ab-inv__body">
+				{r.textHtml && <Fragment set:html={r.textHtml} />}
+				{(r.beforeHtml || r.boons.length > 0) && (
+					<div class="ab-build__part">
+						<h3>For the session</h3>
+						{r.beforeHtml && <Fragment set:html={r.beforeHtml} />}
+						{r.boons.map((b) => <p set:html={`<b>${b.whoHtml}.</b> ${b.getsHtml}`} />)}
+					</div>
+				)}
+				{r.afterHtml && <div class="ab-build__part"><h3>After the session</h3><Fragment set:html={r.afterHtml} /></div>}
+				<p class="ab-build__foot">
+					{[`${ROOM_KINDS[r.kind].name} room`, `Trade: ${r.trade}`, r.needs && `Needs ${r.needs}`, r.many ? 'Can be built more than once' : '', r.also && `Can also be: ${r.also}`].filter(Boolean).join(' · ')}
+				</p>
+			</div>
+		</details>
+	))}
+</div>
+
+<script>
+	const tools = document.querySelector<HTMLElement>('[data-ab-rooms]');
+	if (tools) {
+		const KEY = 'akkadia-room-class';
+		const table = document.querySelector<HTMLElement>('[data-ab-room-table]')!;
+		const rows = [...table.querySelectorAll<HTMLDetailsElement>('details.ab-inv')];
+		const cls = tools.querySelector<HTMLSelectElement>('[data-rclass]')!;
+		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
+		const chips = [...tools.querySelectorAll<HTMLButtonElement>('button[data-give]')];
+		let give = '';
+		const draw = () => {
+			const c = cls.value;
+			const words = q.value.toLowerCase().replace(/[‘’]/g, "'").split(/\s+/).filter(Boolean);
+			let n = 0;
+			const rank = (r: HTMLElement) => {
+				const mine = c && r.querySelector<HTMLElement>(`[data-for="${c}"]`);
+				return !mine ? 2 : mine.textContent!.includes('your room') ? 0 : 1;
+			};
+			for (const r of rows) {
+				for (const y of r.querySelectorAll<HTMLElement>('[data-for]')) y.hidden = y.dataset.for !== c;
+				r.querySelector<HTMLElement>('[data-sum]')!.hidden = rank(r) < 2;
+				r.classList.toggle('is-mine', rank(r) === 0);
+				const ok = (!give || r.dataset.gives!.split(' ').includes(give)) && words.every((w) => r.dataset.text!.includes(w));
+				r.hidden = !ok;
+				if (ok) n++;
+			}
+			[...rows].map((r, i) => ({ r, i, k: rank(r) })).sort((a, b) => a.k - b.k || a.i - b.i).forEach((x) => table.append(x.r));
+			tools.querySelector('[data-count]')!.textContent = `${n} room${n === 1 ? '' : 's'}`;
+			tools.querySelector<HTMLElement>('[data-empty]')!.hidden = n > 0;
+			table.hidden = n === 0;
+		};
+		try {
+			const saved = localStorage.getItem(KEY) ?? '';
+			if ([...cls.options].some((o) => o.value === saved)) cls.value = saved;
+		} catch {}
+		cls.addEventListener('change', () => {
+			try {
+				if (cls.value) localStorage.setItem(KEY, cls.value);
+				else localStorage.removeItem(KEY);
+			} catch {}
+			draw();
+		});
+		q.addEventListener('input', draw);
+		for (const b of chips)
+			b.addEventListener('click', () => {
+				give = b.dataset.give!;
+				for (const x of chips) x.setAttribute('aria-pressed', String(x === b));
+				draw();
+			});
+		tools.hidden = false;
+		draw();
+		const open = () => {
+			const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			if (t instanceof HTMLDetailsElement && rows.includes(t)) {
+				t.hidden = false;
+				t.open = true;
+				t.scrollIntoView();
+			}
+		};
+		addEventListener('hashchange', open);
+		open();
+	}
+</script>

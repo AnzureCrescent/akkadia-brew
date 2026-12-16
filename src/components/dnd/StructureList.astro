@@ -1,0 +1,30 @@
+---
+/** Every structure in one table whose rows open (the ab-inv table). Data: structures.yaml; prices: shell(). */
+import { getBuildings, inTier, PLANNER_PAGE } from '../../lib/dnd/buildings';
+import { withBase } from '../../lib/url';
+import TierSwitch from './TierSwitch.astro';
+const { structures } = await getBuildings();
+---
+
+<TierSwitch />
+<div class="ab-inv-table ab-inv-table--structures">
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Structure</span><span>Space Points</span><span>Followers</span><span>Materials</span><span>Work</span><span>Free room</span>
+	</div>
+	{structures.map((s) => (
+		<details class="ab-inv" id={s.anchor}>
+			<summary class="ab-inv-row">
+				<span class="ab-inv__name">{s.name}</span>
+				<span class="ab-build__n" data-l="Space Points">{s.points}</span>
+				<span class="ab-build__n" data-l="Followers">{s.points > 1 && 'up to '}{s.points}</span>
+				<span class="ab-build__bill ab-bill" data-l="Materials"><b>{[1, 2, 3, 4].map((k) => <span data-in={k}>{inTier(s.bill.value, k)} <i>of Tier {k}</i></span>)}</b></span>
+				<span class="ab-build__n" data-l="Work">{s.work} days</span>
+				<span class="ab-build__free" data-l="Free room">{s.room === 'any' ? 'Any room' : (s.room?.name ?? 'None')}</span>
+			</summary>
+			<div class="ab-inv__body">
+				<Fragment set:html={s.html} />
+				<p>{s.room && s.room !== 'any' && <><a href={s.room.href}>{s.room.name}</a> · </>}<a href={withBase(`${PLANNER_PAGE}?s=${s.anchor}`)}>Plan this one</a></p>
+			</div>
+		</details>
+	))}
+</div>
