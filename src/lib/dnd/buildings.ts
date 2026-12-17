@@ -6,12 +6,15 @@ import { inlineMarkdown } from './feats';
 import { TIER_VALUES } from './forge-fit';
 
 /**
- * Buildings: the structures (src/content/dnd/structures.yaml) and the rooms that go in them
- * (src/content/dnd/rooms.yaml), for the Buildings pages and the Building Planner.
+ * Buildings: the structures (src/content/dnd/structures.yaml), the rooms that go in them
+ * (src/content/dnd/rooms.yaml) and what can be added to a room (src/content/dnd/room-modifications.yaml),
+ * for the Buildings pages and the Building Planner. Every one has its own page: ROOMS_PAGE, STRUCTURES_PAGE
+ * or ROOM_MODS_PAGE, then its name.
  */
 
 export const ROOMS_PAGE = 'dnd/buildings/rooms/';
 export const STRUCTURES_PAGE = 'dnd/buildings/structures/';
+export const ROOM_MODS_PAGE = 'dnd/buildings/room-modifications/';
 export const PLANNER_PAGE = 'dnd/buildings/planner/';
 export const FOLLOWERS_PAGE = 'dnd/buildings/followers/';
 
@@ -53,15 +56,32 @@ export interface Room {
 	gives: Give[];
 	home: string[];
 	boons: Boon[];
+	/** What it's like, at the top of its page. */
+	flavor: string;
+	/** The structures that come with it for free. */
+	freeIn: { name: string; href: string }[];
+	mods: RoomMod[];
 	summaryHtml: string;
 	textHtml?: string;
 	beforeHtml?: string;
 	afterHtml?: string;
 }
+/** Something added to one room: its materials are named ones, each in its own count of Tier 1. */
+export interface RoomMod {
+	name: string;
+	anchor: string;
+	href: string;
+	flavor: string;
+	room: { name: string; href: string };
+	work: number;
+	materials: { type: string; value: number; href?: string }[];
+	html: string;
+}
 export interface Structure {
 	name: string;
 	anchor: string;
 	href: string;
+	flavor: string;
 	/** Space Points: how many rooms fit in it, its free room included. */
 	points: number;
 	bill: Bill;
@@ -108,23 +128,29 @@ export const inTier = (value: number, tier: number) => Math.ceil(value / TIER_VA
 export const inline = (s: string) =>
 	inlineMarkdown(s.replace(/'/g, '’')).replace(/\[([^\]]+)\]\((\/[^)]+)\)/g, (_, t, h) => `<a href="${withBase(h)}">${t}</a>`);
 
-let cached: Promise<{ structures: Structure[]; rooms: Room[]; classes: { name: string; room: Room; boon: Boon }[] }> | undefined;
+const curly = (s: string) => s.replace(/'/g, '’');
+
+let cached: Promise<{ structures: Structure[]; rooms: Room[]; mods: RoomMod[]; classes: { name: string; room: Room; boon: Boon }[] }> | undefined;
 export function getBuildings() {
 	if (!cached || import.meta.env.DEV) cached = load();
 	return cached;
 }
 
 async function load() {
-	const [s, r] = await Promise.all([getCollection('dndStructures'), getCollection('dndRooms')]);
+	const [s, r, m] = await Promise.all([getCollection('dndStructures'), getCollection('dndRooms'), getCollection('dndRoomMods')]);
 	const problems = [
-		...findDuplicates(s.map((e) => ({ name: e.data.name, where: `structures.yaml (${e.data.name})` })), 'structure', 'Each one gets its own row.'),
-		...findDuplicates(r.map((e) => ({ name: e.data.name, where: `rooms.yaml (${e.data.name})` })), 'room', 'Each one gets its own row.'),
+		...findDuplicates(s.map((e) => ({ name: e.data.name, where: `structures.yaml (${e.data.name})` })), 'structure', 'Each one gets its own page.'),
+		...findDuplicates(r.map((e) => ({ name: e.data.name, where: `rooms.yaml (${e.data.name})` })), 'room', 'Each one gets its own page.'),
+		...findDuplicates(m.map((e) => ({ name: e.data.name, where: `room-modifications.yaml (${e.data.name})` })), 'room modification', 'Each one gets its own page.'),
 	];
 	const rooms: Room[] = r
 		.map(({ data: d }) => ({
 			name: d.name.replace(/'/g, '’'),
 			anchor: slugify(d.name),
-			href: withBase(`${ROOMS_PAGE}#${slugify(d.name)}`),
+			href: withBase(`${ROOMS_PAGE}${slugify(d.name)}/`),
+			flavor: curly(d.flavor),
+			freeIn: [],
+			mods: [],
 			kind: d.kind,
 			trade: d.trade,
 			points: ROOM_KINDS[d.kind].space,
@@ -164,7 +190,8 @@ async function load() {
 		return {
 			name: d.name,
 			anchor: slugify(d.name),
-			href: withBase(`${STRUCTURES_PAGE}#${slugify(d.name)}`),
+			href: withBase(`${STRUCTURES_PAGE}${slugify(d.name)}/`),
+			flavor: curly(d.flavor),
 			points: d.points,
 			bill: bill(materials, ['Wood', 'Stone', 'Metal']),
 			work: days,
@@ -173,7 +200,28 @@ async function load() {
 		};
 	});
 	structures.sort((a, b) => a.points - b.points);
-	failOnProblems('src/content/dnd/structures.yaml and rooms.yaml', problems);
+	for (const x of structures) if (x.room && x.room !== 'any') x.room.freeIn.push({ name: x.name, href: x.href });
+
+	const mods: RoomMod[] = [...m].sort((a, b) => Number(a.id) - Number(b.id)).flatMap(({ data: d }) => {
+		const room = rooms.find((x) => x.anchor === slugify(d.room));
+		if (!room) {
+			problems.push(`room-modifications.yaml: ${d.name}'s room "${d.room}" isn't in rooms.yaml.`);
+			return [];
+		}
+		const mod: RoomMod = {
+			name: curly(d.name),
+			anchor: slugify(d.name),
+			href: withBase(`${ROOM_MODS_PAGE}${slugify(d.name)}/`),
+			flavor: curly(d.flavor),
+			room: { name: room.name, href: room.href },
+			work: d.days,
+			materials: d.materials.map((x) => ({ type: x.type, value: x.count * TIER_VALUES[1], href: x.link && withBase(x.link) })),
+			html: d.html?.text ?? '',
+		};
+		room.mods.push(mod);
+		return [mod];
+	});
+	failOnProblems('src/content/dnd/structures.yaml, rooms.yaml and room-modifications.yaml', problems);
 	classes.sort((a, b) => a.name.localeCompare(b.name));
-	return { structures, rooms, classes };
+	return { structures, rooms, mods, classes };
 }

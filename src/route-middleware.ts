@@ -30,7 +30,8 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  *    materials to "On this page".
  * 4. On a spell card, marks its level page in the sidebar. On an echo's page, marks its tier page.
  *    On an armor piece's page, marks Armor tables. On a graft's page, marks the Grafts overview.
- *    On a magic item's page, marks its kind's list (Consumables…).
+ *    On a magic item's page, marks its kind's list (Consumables…). On a room's or a room modification's
+ *    page, marks Rooms; on a structure's, Structures.
  * The Previous/Next links at the bottom of pages are turned off in astro.config.mjs (pagination: false).
  */
 export const onRequest = defineRouteMiddleware(async (context) => {
@@ -120,6 +121,14 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 			const item = pages.find((i) => normalizePath(i.href) === here);
 			const list = kinds.find((k) => k.key === item?.kind);
 			if (list) for (const l of sidebarLinks) if (normalizePath(l.href) === normalizePath(list.href)) l.isCurrent = true;
+		}
+
+		// On a room's, a room modification's or a structure's page, mark its list in the Buildings group.
+		for (const [pages, list] of [['rooms', 'rooms'], ['room-modifications', 'rooms'], ['structures', 'structures']]) {
+			const root = normalizePath(withBase(`dnd/buildings/${pages}/`));
+			const listHref = normalizePath(withBase(`dnd/buildings/${list}/`));
+			if (here.startsWith(root) && here !== listHref)
+				for (const l of sidebarLinks) if (normalizePath(l.href) === listHref) l.isCurrent = true;
 		}
 
 		// "On this page" for pages whose headings come from data rather than Markdown.

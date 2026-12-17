@@ -1,0 +1,18 @@
+---
+/**
+ * The price of a structure, a room or a room modification on its own page: what its materials have to be
+ * worth, in gp. The lists and the Building Planner turn it into materials of each Tier.
+ */
+import { withBase } from '../../lib/url';
+interface Props {
+	rows: { type: string; value: number; href?: string }[];
+}
+const { rows } = Astro.props;
+---
+
+<p>
+	<b>Price:</b>{' '}
+	{rows.map((r, i) => (
+		<>{i > 0 && ', and '}{r.value.toLocaleString('en-US')} gp {i === 0 ? <a href={withBase('dnd/crafting/#material-value')}>worth</a> : 'worth'} of {r.href ? <a href={r.href}>{r.type}</a> : r.type}</>
+	))}
+</p>

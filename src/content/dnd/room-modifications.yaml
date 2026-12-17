@@ -1,0 +1,32 @@
+# What you can add to one room (Buildings → Rooms → Room Modifications). Each one has its own page,
+# /dnd/buildings/room-modifications/<modification>/.
+#   name, flavor (what it's like), room (the one it goes in, as named in rooms.yaml), days (of work),
+#   materials (what it takes: type, how many of Tier 1, and the material's own box when it has a name), text (what it does).
+
+- name: "Cold Storage"
+  flavor: "A stone cellar lined with ice steel, where your breath turns to mist and last month's catch is as fresh as the day it was landed."
+  room: Dining Hall
+  days: 7
+  materials:
+    - { type: Stone, count: 12 }
+    - { type: Ice Steel, count: 12, link: /dnd/crafting/materials/metals/#ice-steel }
+  text: |
+    Ingredients kept in it don't spoil, and their [24 hours](/dnd/crafting/cooking/#expiration) start when you take them out.
+
+- name: "Mithral Doors"
+  flavor: "Pale silver doors that shine like moonlight on water. They look far too fine to keep anyone out, and many a thief has made that mistake only once."
+  room: Bank
+  days: 8
+  materials:
+    - { type: Mithral, count: 50, link: /dnd/crafting/materials/metals/#mithral }
+  text: |
+    The vault doors have AC 21 and 50 hit points.
+
+- name: "Adamantine Doors"
+  flavor: "Black, blunt doors with no ornament at all. Drills break on them, and thieves who know what they're looking at go and rob somebody else."
+  room: Bank
+  days: 16
+  materials:
+    - { type: Adamantine, count: 100, link: /dnd/crafting/materials/metals/#adamantine }
+  text: |
+    The vault doors have AC 23 and 100 hit points.

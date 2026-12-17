@@ -1,6 +1,6 @@
 ---
 /**
- * Every room in one table whose rows open, with a search, "Your class" and what you want from it.
+ * Every room in one table whose rows open (the name goes to the room's own page), with a search, "Your class" and what you want from it.
  * Picking a class puts its own room first, then the others with something for it, and shows what
  * that class gets in place of the summary. The class is kept on this device. Data: rooms.yaml.
  */
@@ -41,11 +41,11 @@ const gives = (Object.keys(GIVES) as Give[]).filter((g) => rooms.some((r) => r.g
 			class="ab-inv"
 			id={r.anchor}
 			data-gives={[...(r.home.length ? ['class'] : []), ...r.gives].join(' ')}
-			data-text={plain([r.name, r.trade, r.also, r.needs, r.summaryHtml, r.textHtml, r.beforeHtml, r.afterHtml, ...r.boons.flatMap((b) => [b.whoHtml, b.getsHtml, ...b.classes])].filter(Boolean).join(' '))}
+			data-text={plain([r.name, r.flavor, r.trade, r.also, r.needs, r.summaryHtml, r.textHtml, r.beforeHtml, r.afterHtml, ...r.boons.flatMap((b) => [b.whoHtml, b.getsHtml, ...b.classes])].filter(Boolean).join(' '))}
 		>
 			<summary class="ab-inv-row">
 				<span class="ab-inv__name">
-					{r.name}
+					<a href={r.href}>{r.name}</a>
 					{r.home.length > 0 && <small class="ab-build__home">{r.home.join(', ')}</small>}
 				</span>
 				<span class="ab-build__n" data-l="Points">{r.points}</span>

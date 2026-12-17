@@ -7,6 +7,7 @@ sidebar:
 ---
 
 import RoomFinder from '~/components/dnd/RoomFinder.astro';
+import RoomMods from '~/components/dnd/RoomMods.astro';
 
 A room goes in a [structure](/dnd/buildings/structures/) with enough Space Points left for it. The one a structure comes with is already built when you finish it, and costs nothing.
 
@@ -36,21 +37,10 @@ You decide how a room looks: an alchemist's lab can be an apothecary or an herba
 
 A modification improves one room. You can add it while the room is being built, and its days of work are added to the room's, or to a finished room, which closes until the work is done. It takes no Space Points, and it needs no follower of its own.
 
-<div class="ab-scroll">
-<table class="ab-table ab-stack">
-<thead>
-<tr><th>Modification</th><th>Room</th><th>Tier 1 materials</th><th>Work</th><th>What it does</th></tr>
-</thead>
-<tbody>
-<tr><td id="cold-storage"><b>Cold Storage</b></td><td data-l="Room">[Dining hall](#dining-hall)</td><td data-l="Materials">12 Stone and 12 [Ice Steel](/dnd/crafting/materials/metals/#ice-steel)</td><td data-l="Work">7 days</td><td data-l="What it does">Ingredients kept in it don't spoil, and their [24 hours](/dnd/crafting/cooking/#expiration) start when you take them out.</td></tr>
-<tr><td><b>Mithral Doors</b></td><td data-l="Room">[Bank](#bank)</td><td data-l="Materials">50 [Mithral](/dnd/crafting/materials/metals/#mithral)</td><td data-l="Work">8 days</td><td data-l="What it does">The vault doors have AC 21 and 50 hit points.</td></tr>
-<tr><td><b>Adamantine Doors</b></td><td data-l="Room">[Bank](#bank)</td><td data-l="Materials">100 [Adamantine](/dnd/crafting/materials/metals/#adamantine)</td><td data-l="Work">16 days</td><td data-l="What it does">The vault doors have AC 23 and 100 hit points.</td></tr>
-</tbody>
-</table>
-</div>
+<RoomMods />
 
 ## The Rooms
 
-Choose your class to see which rooms do the most for you.
+Choose your class to see which rooms do the most for you. A row opens to what the room does, and its name goes to the room's page.
 
 <RoomFinder />

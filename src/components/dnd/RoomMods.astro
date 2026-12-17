@@ -1,0 +1,24 @@
+---
+/** Every room modification in one table, each name linking its page (Rooms → Room Modifications). Data: room-modifications.yaml. */
+import { getBuildings, inTier } from '../../lib/dnd/buildings';
+const { mods } = await getBuildings();
+---
+
+<div class="ab-scroll">
+	<table class="ab-table ab-stack">
+		<thead>
+			<tr><th>Modification</th><th>Room</th><th>Tier 1 materials</th><th>Work</th><th>What it does</th></tr>
+		</thead>
+		<tbody>
+			{mods.map((m) => (
+				<tr id={m.anchor}>
+					<td><b><a href={m.href}>{m.name}</a></b></td>
+					<td data-l="Room"><a href={m.room.href}>{m.room.name}</a></td>
+					<td data-l="Materials">{m.materials.map((x, i) => <>{i > 0 && ' and '}{inTier(x.value, 1)} {x.type}</>)}</td>
+					<td data-l="Work">{m.work}&nbsp;days</td>
+					<td data-l="What it does" set:html={m.html.trim().replace(/^<p>|<\/p>$/g, '')} />
+				</tr>
+			))}
+		</tbody>
+	</table>
+</div>

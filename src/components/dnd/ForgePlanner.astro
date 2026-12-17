@@ -2,7 +2,8 @@
 /**
  * The Forge Planner, on its own page (src/content/docs/dnd/crafting/forge-planner.mdx): pick a weapon or an armor component from the
  * site, a material and modifications, and it adds up the cost, the DC and the time through the
- * three steps on the Weapons and Armor page, then the blueprint and the helpers (Crafting overview).
+ * three steps on the Weapons and Armor page, then the blueprint, the smithy (Buildings: half the time and
+ * half the materials) and the helpers (Crafting overview), who shorten what's left.
  *   <ForgePlanner />
  * The address can pick the item: ?item=w:<group>/<weapon> or ?item=a:<slot>/<piece> (the crafting
  * line on each weapon and armor page links this way).
@@ -166,6 +167,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			</select>
 		</label>
 		<label class="ab-forge__check"><input type="checkbox" data-blueprint /> From a blueprint</label>
+		<label class="ab-forge__check"><input type="checkbox" data-smithy /> In a <a href={withBase('dnd/buildings/rooms/smithy/')} target="_blank" rel="noopener">smithy</a></label>
 	</div>
 
 	<fieldset class="ab-forge__mods" data-mods hidden>
@@ -289,6 +291,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 		const matSel = $<HTMLSelectElement>('[data-material]');
 		const helpSel = $<HTMLSelectElement>('[data-helpers]');
 		const blueprint = $<HTMLInputElement>('[data-blueprint]');
+		const smithy = $<HTMLInputElement>('[data-smithy]');
 		const modsBox = $<HTMLFieldSetElement>('[data-mods]');
 		const modsNote = $<HTMLElement>('[data-mods-note]');
 		const hint = $<HTMLElement>('[data-hint]');
@@ -407,10 +410,16 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 				row(['From a blueprint', '—', '−1', '+1 DT to study it']);
 				row([`Making that blueprint takes 1 DT and a Tier ${inkTier(picked.map((m) => m.rank))} magic ink, once.`], 'ab-forge__note');
 			}
+			if (smithy.checked) {
+				cost /= 2;
+				for (const o of own) o.cost /= 2;
+				time /= 2;
+				row(['In a smithy', '½ the cost', '—', '½ the time']);
+			}
 			const helpers = Number(helpSel.value);
 			if (helpers) {
 				time /= helpers + 1;
-				row([helpers === 1 ? 'One helper' : 'Two helpers', '—', '—', helpers === 1 ? '½ the time' : '⅓ of the time']);
+				row([helpers === 1 ? 'One helper' : 'Two helpers', '—', '—', `${helpers === 1 ? '½' : '⅓'} of the time${smithy.checked ? ' left' : ''}`]);
 			}
 			cost = Math.max(0, cost);
 			const days = dt(time) + studyDt;

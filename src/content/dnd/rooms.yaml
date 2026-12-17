@@ -1,5 +1,5 @@
-# The rooms you can add to a structure (Buildings → Rooms).
-#   name, kind (simple, equipped, big, dock or planar: its space, price and days, ROOM_KINDS in src/lib/dnd/buildings.ts),
+# The rooms you can add to a structure (Buildings → Rooms). Each one has its own page, /dnd/buildings/rooms/<room>/.
+#   name, flavor (what the room is like, at the top of its page), kind (simple, equipped, big, dock or planar: its space, price and days, ROOM_KINDS in src/lib/dnd/buildings.ts),
 #   trade (the one that fits it, TRADES in buildings.ts), takes (the types of material it can be built with, in any mix),
 #   also (other shapes it can take), many (true: can be built more than once), needs (what it takes besides points),
 #   gives (the "What it gives" chips: boon, gold, materials, crafting, learning, defense, travel),
@@ -10,23 +10,25 @@
 
 # ---------- Class rooms ----------
 - name: "Alchemist's Lab"
+  flavor: "Blown glass, stills, pipes, and jars crowd the dusty, candlelit shelves along every wall. The air is thick with the smell of dried herbs, and off to one side a cauldron bubbles steadily over an open flame."
   kind: equipped
   trade: herbalist
   takes: [Metal, Catalysts, Wood]
-  also: "apothecary, herbalist's hut"
+  also: "apothecary, herbalist's hut, witch's hut"
   gives: [crafting]
   home: [Alchemist]
-  summary: "More reagent dice, and brewing that goes faster and makes twice as much."
+  summary: "More reagent dice, and brewing in half the time, with advantage on the check."
   text: |
-    Alchemist's supplies, a poisoner's kit, and an herbalism kit are part of the room, so nobody has to bring their own.
+    Alchemist's supplies, a poisoner's kit, and an herbalism kit are part of the room, so nobody has to bring their own. If you're proficient with one of them, you have advantage on every check you make with it here.
   boons:
     - classes: [Alchemist]
       who: "Anyone with reagent dice"
       gets: "You have extra [reagent dice](/dnd/classes/alchemist/class-features/#reagent-dice) equal to half your proficiency bonus, rounded up."
   after: |
-    Brew here, with [alchemy](/dnd/crafting/alchemy/) or [poisoncraft](/dnd/crafting/poisoncraft/). The lab counts as one of your two [helpers](/dnd/crafting/#helpers), and a success makes twice as many doses.
+    Brew here, with [alchemy](/dnd/crafting/alchemy/) or [poisoncraft](/dnd/crafting/poisoncraft/). The lab halves the time, and any [helpers](/dnd/crafting/#helpers) shorten what's left.
 
 - name: "Animal Pen"
+  flavor: "A wide enclosure built to hold beasts safely, whether they want to be there or not. A small storehouse stands close by, so there's always something to give a creature that gets hungry."
   kind: equipped
   trade: beast keeper
   takes: [Wood, Metal, Cooking ingredients]
@@ -45,6 +47,7 @@
       gets: "Your companion's hit points and hit point maximum increase by your level. Once during the session, when it would drop to 0 hit points, it drops to 1 instead."
 
 - name: "Arcanist's Study"
+  flavor: "Nothing in the multiverse is as strange, or as dangerous, as the study of a hardened wizard. Oddities fill the dark wooden shelves, from an ordinary enough human skull to a planar vortex in a jar, or a pseudodragon grooming itself on top of a bookcase. The air reeks of spell components, and books on very particular subjects cover almost every surface."
   kind: equipped
   trade: scholar
   takes: [Wood, Gems, Stone, Essences]
@@ -65,6 +68,7 @@
     Cast a ritual in the study, or a spell of one of its schools. Its material components cost half the gold. A ritual also takes half as long, needs no components that don't have a cost, and gives you advantage on any roll it calls for.
 
 - name: "Baths"
+  flavor: "Steam rises and settles over a maze of beautifully tiled pools. You can hear the water from every corner, and dim light breaks on ripples that carry a faint perfume. It's hard to stay tense in here."
   kind: equipped
   trade: host
   takes: [Stone, Metal, Cloth]
@@ -80,6 +84,7 @@
       gets: "You have extra ki points equal to half your proficiency bonus, rounded up."
 
 - name: "Battle Ring"
+  flavor: "A dusty ring stands in a place of honor, between racks loaded with weapons, and tests the mettle of anyone who dares to step in. Win or lose, everybody leaves having learned something."
   kind: equipped
   trade: soldier
   takes: [Wood, Metal, Cloth]
@@ -97,6 +102,7 @@
     Learn an echo. The [Glimmer](/dnd/echoes/rules/#glimmer) takes half the DT here.
 
 - name: "Chapel"
+  flavor: "A small chapel with its pews, its holy images, and everything worship calls for, beside a modest library of sacred and devotional texts. The air still hums with hymns, and with the comfort of something divine close by."
   kind: equipped
   trade: priest
   takes: [Stone, Wood, Metal, Essences]
@@ -116,11 +122,12 @@
     The faithful leave 4d6 × 10 gp in tithes.
 
 - name: "Garden"
+  flavor: "The scent of green, growing life fills the air. Lush vines heavy with tomatoes grow beside mandrake root, ephedra, and herbs stranger still."
   kind: equipped
   trade: herbalist
   takes: [Wood, Cooking ingredients, Stone, Essences]
   many: true
-  also: "druidic grove, greenhouse, poisoner's grotto"
+  also: "druidic grove, greenhouse"
   gives: [gold, materials]
   home: [Druid]
   summary: "One more Wild Shape, and herbs to sell or to brew and cook with."
@@ -132,6 +139,7 @@
     The garden gives herbs worth 1d4 × 90 gp. If you're proficient in Nature or with an herbalism kit, you can spend 1 DT to harvest 2 materials of your choice instead, cooking ingredients or catalysts, of your character's tier.
 
 - name: "Invocation Chamber"
+  flavor: "The rumble of an old and powerful magic fills this room, and everyone who enters can feel it. In the middle rests an immense crystal, as big as a person, that gives off an inhuman light while visions and revelations stir just beneath its surface."
   kind: big
   trade: occultist
   takes: [Stone, Gems, Essences]
@@ -148,6 +156,7 @@
       gets: "You know one more [Eldritch Invocation](/dnd/classes/warlock/) of your choice, as long as you meet its prerequisites."
 
 - name: "Library"
+  flavor: "Books are stacked all the way to the ceiling, and light slips in through dusty windows. It's a sanctuary of knowledge and research, with something on every subject for anyone who has the time to look for it."
   kind: equipped
   trade: scholar
   takes: [Wood, Cloth]
@@ -163,6 +172,7 @@
       gets: "You have two more spells prepared than usual, both of the same [origin](/dnd/classes/spellseeker/class-features/#spell-origins). They count for [Arcane Understanding](/dnd/classes/spellseeker/class-features/#arcane-understanding)."
 
 - name: "Shrine"
+  flavor: "A humble place, but no less sacred for it. It's full of icons and censers, with a simple offering bowl that waits for the gifts of the faithful."
   kind: equipped
   trade: priest
   takes: [Stone, Metal, Essences]
@@ -193,6 +203,7 @@
       gets: "You can cast one more spell with [Resonant Power](/dnd/classes/voyager/class-features/#resonant-power), even one of a level you've already cast with it."
 
 - name: "Smithy"
+  flavor: "The ring of metal on metal, the roar of the fire, and the hiss of steam make a symphony of hard work. Newly forged weapons and tools hang on the walls, gleaming in the light of the forge and waiting to be put to use."
   kind: equipped
   trade: smith
   takes: [Metal, Stone, Wood]
@@ -208,9 +219,10 @@
       who: "Anyone who infuses items"
       gets: "You know one more [infusion](/dnd/classes/artificer/infusions/), and you can have one more infused item at a time."
   after: |
-    Make something with one of the room's tools. The smithy counts as one of your two [helpers](/dnd/crafting/#helpers), and the materials cost half. Or sell what the forge makes, for 1d10 × 36 gp.
+    Make something with one of the room's tools. The smithy halves the time, any [helpers](/dnd/crafting/#helpers) shorten what's left, and the materials cost half. Or sell what the forge makes, for 1d10 × 36 gp.
 
 - name: "Theater"
+  flavor: "A great hall with seating, a wide stage, and excellent acoustics. It has everything a play, a concert, or a speech could want, and every performance feels more real and pulls you in further."
   kind: equipped
   trade: host
   takes: [Wood, Cloth]
@@ -227,6 +239,7 @@
     Put on a show, yours or a traveling company's, for 2d10 × 55 gp.
 
 - name: "Trophy Room"
+  flavor: "Antlers, hides, and claws crowd the walls, and something enormous watches from over the fireplace with glass eyes. Every piece has its story, and the beast gets a little bigger each time it's told."
   kind: equipped
   trade: beast keeper
   takes: [Wood, Cloth, Metal]
@@ -247,6 +260,7 @@
       gets: "You have one more use of Favored Foe. An Alternate Ranger has one more Ranger's Quarry instead."
 
 - name: "War Room"
+  flavor: "Badly planned, a war can be a nightmare. With the right strategy, well-run supply lines, and good intelligence, it becomes a far more workable enterprise."
   kind: equipped
   trade: soldier
   takes: [Wood, Cloth, Metal]
@@ -263,6 +277,7 @@
 
 # ---------- The other rooms ----------
 - name: "Armory"
+  flavor: "A store of plain weapons and armor. It protects those who have nothing of their own, and gives ordinary people the means to fight back and defend their home."
   kind: equipped
   trade: smith
   takes: [Metal, Wood]
@@ -276,6 +291,7 @@
     Each weapon and piece of armor in your [loadout](/dnd/magic-items/rules/#loadout-slots) takes 1 slot less.
 
 - name: "Bank"
+  flavor: "A vast hall of gleaming marble, brass, and vaults locked tight. A bank is very good at keeping coin and valuables safe, and just as good at using money to make more of it."
   kind: big
   trade: merchant
   takes: [Metal, Stone]
@@ -290,6 +306,7 @@
     Invest the coin in the vaults and roll a d4. On a 2 to 4, you earn 5% of it, up to the most gold a session of your character's tier can pay. On a 1, the investments go badly and you lose 5% of it.
 
 - name: "Boutique"
+  flavor: "Fresh flowers line the windowsills, and outside, a hand-carved sign sways in the breeze. The goods here tend to be very fine, so locals and travelers alike would rather do their business in this shop."
   kind: equipped
   trade: merchant
   takes: [Wood, Cloth, Metal]
@@ -303,6 +320,7 @@
     If the structure stands where there's trade, the boutique earns 3d4 × 30 gp.
 
 - name: "Caravansary"
+  flavor: "A small roadside inn that smells of fresh cooking and pack animals. Outside, traveling merchants cry their wares and tempt the locals with colorful goods from distant lands."
   kind: equipped
   trade: merchant
   takes: [Wood, Cloth, Stone]
@@ -315,6 +333,7 @@
     If the structure stands where there's trade, the caravansary earns 2d10 × 20 gp.
 
 - name: "Catacombs"
+  flavor: "Deep, dark, and gloomy, these damp stone galleries and hidden passages hold more forgotten secrets than anyone could count."
   kind: simple
   trade: priest
   takes: [Stone, Essences]
@@ -324,11 +343,12 @@
   text: |
     Bodies buried here don't decay for necromancy. The room comes with five skeletal servants, who [do jobs in the structure](/dnd/buildings/followers/#skeletons-and-shrubs) for nothing. They also do simple chores, such as cleaning, mending, or serving wine.
 
-    The servants are undead with AC 10, 1 hit point, and Strength 8. They obey you and your allies, and stand still when your orders conflict. They can't speak, and they attack only to defend the structure, once they're armed in its [armory](/dnd/buildings/rooms/#armory). One that spends more than 7 days in a row away from the structure crumbles to dust.
+    The servants are undead with AC 10, 1 hit point, and Strength 8. They obey you and your allies, and stand still when your orders conflict. They can't speak, and they attack only to defend the structure, once they're armed in its [armory](/dnd/buildings/rooms/armory/). One that spends more than 7 days in a row away from the structure crumbles to dust.
   after: |
     If you can cast a necromancy spell, you can perform a 1-hour ritual, for 1 DT, that raises five more servants from the Small or Medium humanoids buried here. The structure can have up to 20 servants for each of its Space Points.
 
 - name: "Clock Tower"
+  flavor: "It rises over the middle of everything and can be seen from far away. Behind the plain, elegant face of the great clock, enormous gears turn together in perfect time."
   kind: equipped
   trade: smith
   takes: [Metal, Stone]
@@ -338,18 +358,20 @@
     The whole structure works to the tower's bell. When you roll for the gold a room earns, roll one more of its dice: a boutique earns 4d4 × 30 gp instead of 3d4 × 30, for example.
 
 - name: "Dining Hall"
+  flavor: "A broad room of long tables and chairs with a kitchen next door, lit by candelabras and ornate chandeliers. The smell of good banquets never quite leaves, and it promises everyone who walks in, guest or resident, that they won't go hungry."
   kind: big
   trade: host
   takes: [Wood, Stone, Metal, Cooking ingredients]
   also: "ballroom, mess hall"
-  gives: [boon]
-  summary: "A *heroes' feast* for twice as many creatures, or an ordinary banquet for a hundred."
+  gives: [boon, crafting]
+  summary: "Feasts in half the time, with half the ingredients, for twice as many creatures. Or an ordinary banquet for a hundred."
   before: |
-    You can hold a grand banquet, which takes 1 hour to prepare and 1 hour to eat. It has the effects of the [*heroes' feast*](/dnd/crafting/recipes/#heroes-feast-in-brief) spell for twice as many creatures. Only those who eat during the banquet benefit, and leftovers lose their power after 24 hours.
+    You can cook a feast here from its [recipe](/dnd/crafting/recipes/?kind=feast) in half the time, with half of each ingredient (rounded up), and it feeds twice as many creatures. A [*heroes' feast*](/dnd/crafting/recipes/#heroes-feast), for example, takes 2 hours, 2 Lunacy, 1 divine essence, 2 materials, and 2 rations.
 
     You can hold ordinary banquets too. One takes 1 hour to prepare and feeds up to 100 creatures.
 
 - name: "Docks, Air"
+  flavor: "The wind whistles around the tall, slender mooring tower, while the ballast of the anchored ships creaks and scrapes with every sway. The tower's cold, heavy stone holds a ship of the sky as firmly as a great iron hook holds one at sea. The ships may rock, but here they're safe."
   kind: dock
   trade: sailor
   takes: [Wood, Metal, Stone]
@@ -362,6 +384,7 @@
     The docks earn 2d10 × 15 gp.
 
 - name: "Docks, Planar"
+  flavor: "A rippling crack in space and time is enough to send a chill through even the most seasoned wizard. And yet here it is, stable, and wide enough for several strange ships from other worlds to pass through."
   kind: planar
   trade: occultist
   takes: [Stone, Metal, Gems, Essences]
@@ -374,6 +397,7 @@
     The docks earn 2d8 × 20 gp in exotic coin, such as electrum or shards of astral diamond.
 
 - name: "Docks, Water"
+  flavor: "Waves lap lazily at the wooden pilings while the bells of the great ships toll at their own slow pace. The air smells of salt and fresh fish, burly dockhands shout over their work, and travelers come and go."
   kind: dock
   trade: sailor
   takes: [Wood, Stone, Metal]
@@ -386,6 +410,7 @@
     The docks earn 2d10 × 25 gp.
 
 - name: "Escape Tunnel"
+  flavor: "Deep underground, a passage lined with ancient masonry runs from your structure to a safe, unnoticed spot in the outside world. If the worst ever happens, at least you'll have a way out."
   kind: simple
   trade: builder
   takes: [Stone, Wood]
@@ -396,6 +421,7 @@
     A secret tunnel joins a point of the structure to another outside it, up to 1 mile away. You choose both points, and both ends are hidden.
 
 - name: "Graveyard"
+  flavor: "Rows of roughly carved headstones rise from the ground like crooked teeth, with a stately monument here and there for someone who mattered. It's silent here, but the heavy air hums with the dark energy of death."
   kind: simple
   trade: priest
   takes: [Stone, Essences]
@@ -408,6 +434,7 @@
     When you or an ally casts *animate dead* or *create undead* here, the spell makes one more undead, of the lowest challenge rating it can make. Intelligence (Arcana) and Intelligence (Religion) checks about necromancy or the dead have advantage here.
 
 - name: "Hospital"
+  flavor: "This place of healing is as warm and comforting as anyone can make it, but it never quite escapes the shadow of sickness and death."
   kind: equipped
   trade: herbalist
   takes: [Wood, Cloth, Metal]
@@ -420,6 +447,7 @@
     A creature that is diseased or poisoned can make a Constitution saving throw, with advantage, at the end of any rest it takes here. The DC is 15, or that of the disease or the poison if it's lower. On a success, the disease or the condition ends.
 
 - name: "Jails"
+  flavor: "Dark, foul-smelling cells, eaten by rust and filth, welcome the guests who are unwanted or looking for a fight. With luck, some time in these uncomfortable quarters will show them the error of their ways."
   kind: simple
   trade: soldier
   takes: [Metal, Stone]
@@ -433,6 +461,7 @@
     Question one prisoner, who makes a DC 15 Charisma or Wisdom saving throw (their choice). On a failure, they answer up to 1d4 questions truthfully, as long as you share a language.
 
 - name: "Lecture Halls"
+  flavor: "These hallowed halls of learning can set the young on the road to greatness, or be the scene of countless pranks that teach them just as much."
   kind: equipped
   trade: scholar
   takes: [Wood, Stone]
@@ -450,6 +479,7 @@
     The students' tuition earns 1d10 × 20 gp for each teacher, up to 3d10 × 20 gp.
 
 - name: "Lighthouse"
+  flavor: "A burning light that shines along the coast like a brilliant star, and a welcome sight for sailors and for any traveler who knows the dangers of the sea."
   kind: simple
   trade: sailor
   takes: [Stone, Metal, Wood]
@@ -460,6 +490,7 @@
     Allied ships on the water within 2 days' travel of the structure move at twice their pace outside combat, with no fear of the sea's hazards. While they can see the light, their crews also have advantage on the rolls that travel and its dangers call for.
 
 - name: "Lodgings"
+  flavor: "At the end of a long day, a hot meal, a cozy bed, and a good fire are often all it takes to keep most people happy. If you want more of them to live in your structure, you need to offer all three."
   kind: equipped
   trade: host
   takes: [Wood, Cloth, Stone]
@@ -473,6 +504,7 @@
     If you chose private rooms and the structure stands where travelers pay for a bed, the lodgings earn 1d10 × 40 gp.
 
 - name: "Magical Enchanter"
+  flavor: "Delicate threads of arcane energy are woven together in this room, and they give simple objects the power to become magical wonders."
   kind: big
   trade: occultist
   takes: [Gems, Essences, Stone]
@@ -482,9 +514,10 @@
   before: |
     You can spend 1 minute to give a Tiny nonmagical object up to two of the effects of the artificer's Magical Tinkering, with no tools needed. Up to three objects for each of the structure's Space Points can be tinkered like this at once. One more than that, and the first one loses its effects.
   after: |
-    If you have spell slots, make a magic item here, other than food or anything brewed. The room counts as one of your two [helpers](/dnd/crafting/#helpers), and the materials cost half.
+    If you have spell slots, make a magic item here, other than food or anything brewed. The room halves the time, any [helpers](/dnd/crafting/#helpers) shorten what's left, and the materials cost half.
 
 - name: "Market Stalls"
+  flavor: "Canvas awnings, stacked crates, and three voices shouting over each other. Everything here is the best for miles around, if you ask whoever is selling it."
   kind: equipped
   trade: merchant
   takes: [Wood, Cloth]
@@ -498,6 +531,7 @@
     If the structure stands where there's trade, the stalls earn 2d6 × 30 gp.
 
 - name: "Maze"
+  flavor: "The walls climb until you lose sight of them, and threaten to take the sun and the sky with them. Those who wander these corridors often feel a deep hopelessness and the certainty of a grim end, though nobody can say if that's an enchantment or just the architecture."
   kind: big
   trade: builder
   takes: [Stone, Wood]
@@ -511,9 +545,10 @@
 
     The walls are 40 feet high. Each 10-foot section has AC 17 and 27 hit points, and can be hurt only by bludgeoning, slashing, acid, fire, force, necrotic, or thunder damage, or by a pick. Damage that doesn't destroy the section in one roll does nothing. A creature can attack a wall instead of making a check: destroying a section counts as a success, and failing to counts as a failure. Destroyed walls repair themselves after 30 days.
 
-    You can let the creatures of an [animal pen](/dnd/buildings/rooms/#animal-pen) or the prisoners of the [jails](/dnd/buildings/rooms/#jails) loose in the maze. They can't get out of it, and their pen or cells still count as full. Anyone who fails two checks in a row runs into them.
+    You can let the creatures of an [animal pen](/dnd/buildings/rooms/animal-pen/) or the prisoners of the [jails](/dnd/buildings/rooms/jails/) loose in the maze. They can't get out of it, and their pen or cells still count as full. Anyone who fails two checks in a row runs into them.
 
 - name: "Mill"
+  flavor: "The constant grinding and churning of the mill beats out the time of progress and of work that never stops. A mill is the heart of civilization, and pumps its lifeblood to everything else."
   kind: equipped
   trade: builder
   takes: [Wood, Stone, Metal]
@@ -527,7 +562,19 @@
   after: |
     The mill gives you 3 materials of its resource, of your character's tier, or earns 1d10 × 10 gp.
 
+- name: "Poisoner's Grotto"
+  flavor: "A shaded plot where nearly everything that grows can kill you. Fly agaric, nightshade, and worse come up by the basketful, ripe for picking and for a slow night over the still."
+  kind: equipped
+  trade: herbalist
+  takes: [Stone, Wood, Catalysts]
+  many: true
+  gives: [materials]
+  summary: "Three catalysts for poisons: two Rancor, and one that decides what kind."
+  after: |
+    If you're proficient with a poisoner's kit or an herbalism kit, you can spend 1 DT to harvest 3 [catalysts](/dnd/crafting/materials/catalysts/) of your character's tier. Two are always Rancor, and the third depends on the [poison](/dnd/crafting/poisoncraft/#types-of-poison) you want: Rancor for an injury poison, Torpor for contact, Avidity for ingested, or Ardor for inhaled. Those 3 are exactly what one potent poison of that kind takes, and you can also save them for something worse.
+
 - name: "Portal Conflux"
+  flavor: "The cobblestones of this chamber tremble with the ebb and flow of the arcane energy that spills from the portals around its walls. Through each one, a visitor can look out on new lands, cities, and even alien worlds."
   kind: planar
   trade: occultist
   takes: [Essences, Gems, Stone]
@@ -541,6 +588,7 @@
     Only *dispel magic* cast at 7th level or higher closes a portal, unless the room or the structure is destroyed. A closed portal opens again after 30 days, to a place its owners choose.
 
 - name: "Rookery"
+  flavor: "The cawing of crows and ravens fills the air, a chorus with no harmony at all, in this place of messages."
   kind: simple
   trade: beast keeper
   takes: [Wood, Cooking ingredients]
@@ -550,6 +598,7 @@
     The rookery keeps two birds for each of the structure's Space Points, such as ravens, crows, pigeons, owls, or hawks. A creature in the room can tie a message to one and tell it where to go. It works like the *animal messenger* spell, except that the message is written on a tiny scroll, can have up to 50 words, and lasts 48 hours.
 
 - name: "Safe Room"
+  flavor: "Hidden between the walls of the structure, this room isn't on any map. Everyone seems to have forgotten it exists, and yet it holds all that a few creatures need to stay out of harm's way for as long as it takes."
   kind: equipped
   trade: builder
   takes: [Metal, Stone]
@@ -562,6 +611,7 @@
     Inside there is clean air, water, preserved food, and beds for up to 4 creatures to live a modest lifestyle at no cost, for as long as they like. It can hold more: up to 6 live a poor lifestyle, up to 8 a squalid one, and up to 10 a wretched one. With more than 10, each creature inside gains 1 [Exhaust](/dnd/exhaust-and-stress/#exhaust) for every day it spends there.
 
 - name: "Sewers"
+  flavor: "Full of waste, trash, and now and then a crocodile, the sewers do an excellent job of keeping the filth under the streets instead of on them."
   kind: simple
   trade: builder
   takes: [Stone, Metal]
@@ -573,6 +623,7 @@
     Roll a d6. On a 1 or 2, a random trinket washes in, whole and mostly clean.
 
 - name: "Shadow Vault"
+  flavor: "Not everything is meant to be seen by everyone. An intricate web of arcane runes and focuses hums in this room with a distant power, and casts the unbroken illusion that hides your structure from view."
   kind: equipped
   trade: occultist
   takes: [Stone, Gems, Essences]
@@ -584,15 +635,16 @@
     You, or a friend you choose, can use an action in the room to change the illusion, turn it off, or turn it back on.
 
 - name: "Siege Workshop"
+  flavor: "A tidy if eclectic workshop, packed with gears, wheels, and mechanical parts of every kind. The hiss of molten iron mixes with the steady rhythm of precision saws as weapons of war take shape for your structure's defense."
   kind: big
   trade: smith
   takes: [Wood, Metal]
   gives: [crafting, defense]
   summary: "Builds ballistas, cannons, and siege towers, one at a time."
   text: |
-    The workshop builds one siege weapon at a time. Each takes the cost and the days of work on the table, and you work on it as you would on a building. Their statistics are in the *Dungeon Master's Guide*. The structure can hold as many siege weapons as it has Space Points.
+    The workshop builds one siege weapon at a time. Each takes Wood or Metal [worth](/dnd/crafting/#material-value) its price and the days of work on the table, and you work on it as you would on a building. Their statistics are in the *Dungeon Master's Guide*. The structure can hold as many siege weapons as it has Space Points.
 
-    | Siege weapon | Cost | Work |
+    | Siege weapon | Price in materials | Work |
     | :-- | :-- | :-- |
     | Ballista | 1,000 gp | 5 days |
     | Cannon (needs knowledge of gunpowder) | 1,500 gp | 5 days |
@@ -603,6 +655,7 @@
     | Trebuchet | 5,000 gp | 20 days |
 
 - name: "Stables"
+  flavor: "These cold stone stables are alive with the sounds and smells of horses and less usual animals. Straw mats, water, and feed are laid out, the shelter and the modest comfort that mounts need to recover well."
   kind: equipped
   trade: beast keeper
   takes: [Wood, Stone, Metal]
@@ -617,6 +670,7 @@
     The stables earn 2d8 × 25 gp.
 
 - name: "Tavern"
+  flavor: "Free time and drink matter as much to adventurers as they do to the soldiers of a garrison. A tavern always carries the scent, often sweet, of whatever it makes, from plum brandy and apple cider to a hoppy beer or a fine wine. Most are full of the warmth and crackle of a wood fire, the sweet words of the bards' songs, and whispers between people who'd rather not be overheard."
   kind: equipped
   trade: host
   takes: [Wood, Stone, Cooking ingredients]
@@ -631,6 +685,7 @@
     The tavern earns 3d6 × 30 gp, or gives you two alcoholic drinks of your character's tier.
 
 - name: "Topiary Garden"
+  flavor: "The wind whistles through this lush garden and rustles the leaves of its tall, sculpted hedges. It's a peaceful place, but nobody who walks through it can shake the feeling of being watched."
   kind: equipped
   trade: herbalist
   takes: [Wood, Essences]

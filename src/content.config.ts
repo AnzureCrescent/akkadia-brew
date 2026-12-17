@@ -842,14 +842,15 @@ export const collections = {
 	}),
 
 	/**
-	 * src/content/dnd/structures.yaml and rooms.yaml: what you can build (see the files' headers and
-	 * src/lib/dnd/buildings.ts). Shown on /dnd/buildings/.
+	 * src/content/dnd/structures.yaml, rooms.yaml and room-modifications.yaml: what you can build (see the files'
+	 * headers and src/lib/dnd/buildings.ts). Each entry has its own page under /dnd/buildings/.
 	 */
 	dndStructures: defineCollection({
 		loader: markdownListLoader('./src/content/dnd/structures.yaml', ['text']),
 		schema: z.strictObject({
 			name: text,
 			points: z.number().int().min(0),
+			flavor: text,
 			room: text.optional(),
 			text: text,
 			html: z.record(z.string(), z.string()).optional(),
@@ -859,6 +860,7 @@ export const collections = {
 		loader: markdownListLoader('./src/content/dnd/rooms.yaml', ['text', 'before', 'after']),
 		schema: z.strictObject({
 			name: text,
+			flavor: text,
 			kind: z.enum(['simple', 'equipped', 'big', 'dock', 'planar']),
 			trade: z.enum(['smith', 'builder', 'merchant', 'host', 'herbalist', 'scholar', 'priest', 'soldier', 'beast keeper', 'sailor', 'occultist']),
 			takes: z.array(buildingType).min(1),
@@ -872,6 +874,18 @@ export const collections = {
 			before: text.optional(),
 			boons: z.array(z.strictObject({ classes: z.array(text), who: text, gets: text })).optional(),
 			after: text.optional(),
+			html: z.record(z.string(), z.string()).optional(),
+		}),
+	}),
+	dndRoomMods: defineCollection({
+		loader: markdownListLoader('./src/content/dnd/room-modifications.yaml', ['text']),
+		schema: z.strictObject({
+			name: text,
+			flavor: text,
+			room: text,
+			days: z.number().int().min(1),
+			materials: z.array(z.strictObject({ type: text, count: z.number().int().min(1), link: text.optional() })).min(1),
+			text: text,
 			html: z.record(z.string(), z.string()).optional(),
 		}),
 	}),

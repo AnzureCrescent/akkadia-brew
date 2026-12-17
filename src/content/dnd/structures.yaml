@@ -1,117 +1,137 @@
 # The structures you can build (Buildings → Structures).
-#   name, points (Space Points: every room that fits, its free room included), room (its free room; "any" lets you pick), text.
+#   name, points (Space Points: every room that fits, its free room included), room (its free room; "any" lets you pick),
+#   flavor (what it is like), text (who fits in it). Each one has its own page, /dnd/buildings/structures/<structure>/.
 # The price and the days aren't written here: they come from how many rooms fit in it (shell() in
 # src/lib/dnd/buildings.ts), as in Fallout's settlements.
 
 - name: "Hunting Lodge"
+  flavor: "A simple cabin, warm and dry, made for trappers and hunters who work far from anywhere."
   points: 1
   room: Trophy Room
   text: |
-    A simple cabin, warm and dry, made for trappers and hunters who work far from anywhere. It has just enough room for 5 people.
+    It has just enough room for 5 people.
 
 - name: "Small Temple"
+  flavor: "A quaint country church, a roadside sanctuary, or a sect's grotto, for the plain worship of one god or a few."
   points: 1
   room: Shrine
   text: |
-    A quaint country church, a roadside sanctuary, or a sect's grotto, for the plain worship of one god or a few. It houses 5 clergy or faithful in fairly austere conditions.
+    It houses 5 clergy or faithful in fairly austere conditions.
 
 - name: "Cottage or Farmhouse"
+  flavor: "A small or medium home of straw, wood, or brick, cozy and a little tight."
   points: 1
   text: |
-    A small or medium home of straw, wood, or brick, cozy and a little tight for 5 people. It comes with no free room.
+    It houses 5 people, and it comes with no free room.
 
 - name: "Shop"
+  flavor: "A small, welcoming store full of goods of every kind."
   points: 1
   room: Boutique
   text: |
-    A small, welcoming store full of goods of every kind. Up to 3 people can live in it, and it has a trapped strongbox for the day's coin.
+    Up to 3 people can live in it, and it has a trapped strongbox for the day's coin.
 
 - name: "Coven"
+  flavor: "Less a building than a hidden gathering of tents, huts, or wagons in a place of great supernatural power: a crossing of ley lines, a circle of standing stones older than the flood, the prison of something unfathomable. Practitioners, cultists, and pilgrims come and go."
   points: 3
   room: Shadow Vault
   text: |
-    Less a building than a hidden gathering of tents, huts, or wagons in a place of great supernatural power: a crossing of ley lines, a circle of standing stones older than the flood, the prison of something unfathomable. Practitioners, cultists, and pilgrims come and go, and up to 40 people can stay.
+    Up to 40 people can stay.
 
 - name: "Guildhall"
+  flavor: "A large and often historic house for the members of a guild, usually of one trade or one taste for adventure."
   points: 2
   room: Smithy
   text: |
-    A large and often historic house for the members of a guild, usually of one trade or one taste for adventure. It has semiprivate quarters for 25 people.
+    It has semiprivate quarters for 25 people.
 
 - name: "Inn"
+  flavor: "A big inn outside the towns, for travelers on the main roads."
   points: 3
   room: Lodgings
   text: |
-    A big inn outside the towns, for travelers on the main roads. It sleeps 25 guests or staff in comfort, besides those its lodgings hold.
+    It sleeps 25 guests or staff in comfort, besides those its lodgings hold.
 
 - name: "Trading Post"
+  flavor: "One large building or a colorful cluster of huts, tents, and stalls beside a harbor, a river, or a crossroads, selling anything from the mundane to the astonishing."
   points: 3
   room: Caravansary
   text: |
-    One large building or a colorful cluster of huts, tents, and stalls beside a harbor, a river, or a crossroads, selling anything from the mundane to the astonishing. It has private rooms for 5 important people, and bunks or hammocks for 45 travelers and merchants.
+    It has private rooms for 5 important people, and bunks or hammocks for 45 travelers and merchants.
 
 - name: "Dungeon or Barrow"
+  flavor: "An underground dwelling, damp, foul, and dark, made of mine shafts, carved stone, or sunken ruins, and dimly lit by torches, lava, or glowing fungus."
   points: 4
   room: Jails
   text: |
-    An underground dwelling, damp, foul, and dark, made of mine shafts, carved stone, or sunken ruins, and dimly lit by torches, lava, or glowing fungus. Up to 50 humanoids can crowd into it.
+    Up to 50 humanoids can crowd into it.
 
 - name: "Outpost or Fort"
+  flavor: "A rough forward post of rock or timber, a heartening sight in hostile land."
   points: 6
   room: Armory
   text: |
-    A rough forward post of rock or timber, a heartening sight in hostile land. It has private rooms for 25 officers, and shared bunks for 225 soldiers and staff.
+    It has private rooms for 25 officers, and shared bunks for 225 soldiers and staff.
 
 - name: "Noble Manor"
+  flavor: "An elegant manor on a large estate, kept exactly to your taste."
   points: 6
   room: Library
   text: |
-    An elegant manor on a large estate, kept exactly to your taste. It has private rooms for 15 people, and humbler quarters, tucked out of sight, for a staff of 35.
+    It has private rooms for 15 people, and humbler quarters, tucked out of sight, for a staff of 35.
 
 - name: "Fortified Tower"
+  flavor: "A single imposing spire on high and lonely ground, with a view to match: a military watchtower, a mage's tower, or an enormous lighthouse."
   points: 5
   room: Stables
   text: |
-    A single imposing spire on high and lonely ground, with a view to match: a military watchtower, a mage's tower, or an enormous lighthouse. It has private rooms for 25 people, and tight bunks for 100 visitors, acolytes, or staff.
+    It has private rooms for 25 people, and tight bunks for 100 visitors, acolytes, or staff.
 
 - name: "Ziggurat"
+  flavor: "A towering temple whose tall glass windows shine with an unsettling light. Ancient or newly raised, it's usually consecrated to a mysterious and powerful being from another plane, and channels that being's power."
   points: 6
   room: Invocation Chamber
   text: |
-    A towering temple whose tall glass windows shine with an unsettling light. Ancient or newly raised, it's usually consecrated to a mysterious and powerful being from another plane, and channels that being's power. It comfortably houses 20 people.
+    It comfortably houses 20 people.
 
 - name: "Large Temple"
+  flavor: "An immense and solemn place made in the image of one god or several, in the materials, shapes, and icons that please them most."
   points: 7
   room: Chapel
   text: |
-    An immense and solemn place made in the image of one god or several, in the materials, shapes, and icons that please them most. It has bunks for 100 pilgrims or acolytes, and private rooms for 25 senior clergy.
+    It has bunks for 100 pilgrims or acolytes, and private rooms for 25 senior clergy.
 
 - name: "Abbey"
+  flavor: "A religious retreat, usually dedicated to one deity or to a holy or monastic order, built of local stone or wood, as plain or as ornate as the order prefers."
   points: 7
   room: Garden
   text: |
-    A religious retreat, usually dedicated to one deity or to a holy or monastic order, plain or ornate as the order prefers. It has shared quarters for 100 people.
+    It has shared quarters for 100 people.
 
 - name: "College or Large School"
+  flavor: "A center of learning devoted to one vocation, magical practice, or bardic tradition."
   points: 7
   room: Lecture Halls
   text: |
-    A center of learning devoted to one vocation, magical practice, or bardic tradition. It has fine private rooms for 15 instructors, and shared, not entirely austere space for 250 students.
+    It has fine private rooms for 15 instructors, and shared, not entirely austere space for 250 students.
 
 - name: "Keep or Small Castle"
+  flavor: "A sturdy castle for borders and remote places, and a safe refuge for everyone who lives in it."
   points: 11
   room: Armory
   text: |
-    A sturdy castle for borders and remote places. It has a private room for its lord and for 25 distinguished guests, and rougher, sometimes shared quarters for 250 servants or soldiers.
+    It has a private room for its lord and for 25 distinguished guests, and rougher, sometimes shared quarters for 250 servants or soldiers.
 
 - name: "Medium Castle"
+  flavor: "Made to rule a fief or a barony, behind solid stone walls, turrets, and spires."
   points: 16
   room: War Room
   text: |
-    Made to rule a fief or a barony, behind solid stone walls, turrets, and spires. It has a private room for its owner, private rooms for 50 guests, and shared quarters for 500 staff or soldiers.
+    It has a private room for its owner, private rooms for 50 guests, and shared quarters for 500 staff or soldiers.
 
 - name: "Palace or Large Castle"
+  flavor: "An opulent, colossal building, a worthy seat for a kingdom or an empire."
   points: 21
   room: any
   text: |
-    An opulent, colossal building, a worthy seat for a kingdom or an empire. It has chambers for its owners, private rooms for 200 distinguished guests, and rather modest homes for 1,800 servants and soldiers. Its free room is any room you choose.
+    It has chambers for its owners, private rooms for 200 distinguished guests, and rather modest homes for 1,800 servants and soldiers. Its free room is any room you choose.

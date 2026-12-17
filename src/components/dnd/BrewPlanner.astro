@@ -3,7 +3,7 @@
  * The Brew Planner, on its own page (src/content/docs/dnd/crafting/brew-planner.mdx). You put in how many
  * catalysts of each kind and Tier you have, and it lists every brew you can make with them, highest Tier
  * first, and how many times (a catalyst fills a circle of its color in a formula of its own Tier or
- * lower). Plan opens a brew: helpers, the written formula's +2, and for a potion the alchemical modifiers
+ * lower). Plan opens a brew: helpers, the alchemist's lab (Buildings: half the time, advantage on the check), the written formula's +2, and for a potion the alchemical modifiers
  * and extra catalysts; it shows the total DC, time and catalysts, what the extra catalysts add, and the
  * time if you take 10 (Standard Actions). "Plan a basic potion" opens a potion with no formula, made only
  * from extra catalysts. ?brew=<anchor> (the Recipes page's Plan links) opens that brew.
@@ -108,6 +108,7 @@ const data = {
 					<option value="2">Two</option>
 				</select>
 			</label>
+			<label class="ab-forge__check"><input type="checkbox" data-lab /> In an <a href={withBase('dnd/buildings/rooms/alchemists-lab/')} target="_blank" rel="noopener">alchemist’s lab</a></label>
 		</div>
 		<fieldset class="ab-forge__mods">
 			<legend>Alchemical modifiers</legend>
@@ -160,7 +161,7 @@ const data = {
 		<p class="ab-forge__hint" data-basic-hint hidden>A basic potion is made only from extra catalysts: pick at least one to see what it takes.</p>
 		<div data-out>
 			<div class="ab-stats">
-				<div class="ab-stat"><b>DC</b><span data-total-dc></span><small data-written-note hidden>you get +2: written formula</small></div>
+				<div class="ab-stat"><b>DC</b><span data-total-dc></span><small data-written-note hidden>you get +2: written formula</small><small data-lab-note hidden>advantage, if proficient</small></div>
 				<div class="ab-stat"><b>Time</b><span data-total-time></span></div>
 				<div class="ab-stat"><b>Catalysts</b><span data-total-cats></span></div>
 			</div>
@@ -324,12 +325,15 @@ const data = {
 				effects.set(p.c.name, list);
 			}
 			const helpers = Number($<HTMLSelectElement>('[data-helpers]').value);
-			const time = row.hours / (helpers + 1);
+			// The alchemist's lab halves the time, helpers shorten what's left, and it gives advantage on the check.
+			const lab = $<HTMLInputElement>('[data-lab]').checked;
+			const time = row.hours / (lab ? 2 : 1) / (helpers + 1);
 			const written = $<HTMLInputElement>('[data-written]').checked ? WRITTEN_FORMULA_BONUS : 0;
 			$('[data-total-dc]').textContent = String(dc);
 			$<HTMLElement>('[data-written-note]').hidden = !written;
 			$('[data-total-time]').textContent = hours(time);
 			$('[data-total-cats]').textContent = String(cats);
+			$<HTMLElement>('[data-lab-note]').hidden = !lab;
 
 			const lines = [...effects].map(([name, dice]) => {
 				const c = data.extras.find((x) => x.name === name)!;

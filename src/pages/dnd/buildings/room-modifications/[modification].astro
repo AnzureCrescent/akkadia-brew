@@ -1,0 +1,35 @@
+---
+/**
+ * One page per room modification, built from src/content/dnd/room-modifications.yaml by
+ * src/lib/dnd/buildings.ts. Address: /dnd/buildings/room-modifications/<modification>/. The sidebar marks
+ * Rooms, whose page lists them (src/route-middleware.ts).
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import BuildCost from '../../../../components/dnd/BuildCost.astro';
+import { getBuildings, ROOMS_PAGE } from '../../../../lib/dnd/buildings';
+import { withBase } from '../../../../lib/url';
+
+export async function getStaticPaths() {
+	return (await getBuildings()).mods.map((m) => ({ params: { modification: m.anchor } }));
+}
+
+const m = (await getBuildings()).mods.find((x) => x.anchor === Astro.params.modification)!;
+---
+
+<StarlightPage frontmatter={{ title: m.name, description: m.flavor, tableOfContents: false }}>
+	<p class="ab-eyebrow">
+		<em>Room modification</em> · <a href={withBase(`${ROOMS_PAGE}#room-modifications`)}>All room modifications</a>
+	</p>
+	<p class="ab-flavor">{m.flavor}</p>
+	<div class="ab-spell__stats">
+		<div><b>Room</b><span><a href={m.room.href}>{m.room.name}</a></span></div>
+		<div><b>Work</b><span>{m.work} days</span></div>
+		<div><b>Space Points</b><span>None</span></div>
+		<div><b>Followers</b><span>None</span></div>
+	</div>
+	<div class="ab-bfacts">
+		<BuildCost rows={m.materials} />
+	</div>
+	<h2>What It Does</h2>
+	<div class="ab-broom" set:html={m.html} />
+</StarlightPage>
