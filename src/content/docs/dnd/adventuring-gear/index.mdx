@@ -1,0 +1,24 @@
+---
+title: Adventuring Gear
+description: Everything an adventurer carries besides weapons, armor and magic, from rope and torches to the server's own acids, poisons, devices and whetblades, with prices and weights.
+srd: true
+tableOfContents: false
+sidebar:
+  label: All gear
+---
+
+import GearTable from '~/components/dnd/GearTable.astro';
+
+{/* The book's gear is in src/content/dnd/gear.yaml, the server's own items in src/content/dnd/items/ (one file
+    each), and the whetblades in src/content/dnd/whetblades.yaml. A new one shows up in the table by itself. */}
+
+Everything an adventurer carries besides weapons, armor, and magic is gathered here, the books' gear and the server's together. Some items are the server's own, and others were taken from other books and adjusted to work together on the server. Where an item differs from its original, the version here is the one that applies.
+
+[Ammunition](/dnd/weapons/ammunition/) is with the weapons, and potions of healing are at the [Magic Shop](/dnd/shops/magic-shop/). [Tools](/dnd/tools/), [mounts and vehicles](/dnd/mounts-and-vehicles/), and [trade goods](/dnd/trade-goods/) have sections of their own.
+
+<GearTable page="gear" finder text="What it does">
+	<p slot="equipment-packs">If you are buying your starting equipment, you can purchase a pack for the price shown.</p>
+	<p slot="resins">A weapon holds only one coating at a time. A new resin or [poison](/dnd/crafting/poisoncraft/#applying-a-poison) replaces the one already on it.</p>
+	<p slot="poisons">[Poisoncraft](/dnd/crafting/poisoncraft/) has the rules for applying and using poisons. You can buy these with gold, or with PdA at the [Magic Shop](/dnd/shops/magic-shop/), which also sells stronger ones. However you buy them, they're [Tier 0](/dnd/magic-items/rules/#loadout-slots): they take no loadout slots, but you can bring only one of each.</p>
+	<p slot="whetblades">How affinities work, and how to apply one, is on [Whetblades](/dnd/adventuring-gear/whetblades/).</p>
+</GearTable>

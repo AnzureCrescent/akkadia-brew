@@ -1,17 +1,9 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
-import { costInGp } from './parse';
+import { SECTIONS, TOOL_SECTIONS, type Section } from './gear-sections';
 
-/** The headings on /dnd/mundane-items/, in page order. Items name theirs in `section`. */
-export const SECTIONS = ['Alchemical Concoctions', 'Resins', 'Poisons', 'Inks', 'Alchemical Devices', 'Adventuring Gear', 'Tools', 'Trickware'] as const;
-export type Section = (typeof SECTIONS)[number];
-
-/** The price list's two groups, as on the brew's first page. Whetblades are gear. */
-export const GROUPS: { name: string; sections: Section[]; whetblades: boolean }[] = [
-	{ name: 'Consumables', sections: ['Alchemical Concoctions', 'Resins', 'Poisons', 'Inks'], whetblades: false },
-	{ name: 'Gear', sections: ['Alchemical Devices', 'Adventuring Gear', 'Tools', 'Trickware'], whetblades: true },
-];
+const ORDER: readonly string[] = [...SECTIONS, ...TOOL_SECTIONS];
 
 export interface Item {
 	/** As written in the file: "Dragon's Dab". */
@@ -20,8 +12,10 @@ export interface Item {
 	title: string;
 	anchor: string;
 	section: Section;
+	order: number;
 	kind: string;
 	cost?: string;
+	weight?: string;
 	/** "50 gp", or "50 gp or 3 PdA" for gear the Magic Shop also sells. */
 	costText?: string;
 	shop?: { pda: number; tier: number; book: string };
@@ -67,8 +61,6 @@ export interface Items {
 	whetblades: Whetblade[];
 	/** Every affinity, ordered by what it adds (Str, Dex, Con, Int, Wis or Cha, none), then as in the brew. */
 	affinities: Affinity[];
-	/** The whetblades' line in the price list: one cost for all, or a dash. */
-	whetbladeCost: string;
 }
 
 const ADDS = /you add your (Strength|Dexterity|Constitution|Intelligence|Wisdom or Charisma) modifier(?: \([^)]*\))? to the damage instead of its usual ability modifier\./;
@@ -93,7 +85,7 @@ export function getItems(): Promise<Items> {
 async function load(): Promise<Items> {
 	const problems: string[] = [];
 
-	const sectionIndex = (s: Section) => SECTIONS.indexOf(s);
+	const sectionIndex = (s: Section) => ORDER.indexOf(s);
 	const items: Item[] = (await getCollection('dndItems'))
 		.sort(
 			(a, b) =>
@@ -106,8 +98,10 @@ async function load(): Promise<Items> {
 			title: curly(entry.data.name),
 			anchor: slugify(entry.data.name),
 			section: entry.data.section,
+			order: entry.data.order,
 			kind: entry.data.kind,
 			cost: entry.data.cost,
+			weight: entry.data.weight,
 			costText: entry.data.shop ? `${entry.data.cost} or ${entry.data.shop.pda} PdA` : entry.data.cost,
 			shop: entry.data.shop,
 			summary: entry.data.summary,
@@ -162,7 +156,7 @@ async function load(): Promise<Items> {
 				...whetblades.map((w) => ({ name: w.name, where: `src/content/dnd/whetblades.yaml (${w.name})` })),
 			],
 			'item',
-			'Each item needs its own name, or the price list would link two items to the same place.',
+			'Each item needs its own name, or two rows would share a link.',
 		),
 		...findDuplicates(
 			whetblades.flatMap((w) =>
@@ -182,15 +176,5 @@ async function load(): Promise<Items> {
 		.sort((x, y) => order(x.a.ability) - order(y.a.ability) || x.i - y.i)
 		.map((x) => x.a);
 
-	const costs = [...new Set(whetblades.map((w) => w.cost ?? '—'))];
-	const whetbladeCost =
-		costs.length === 1
-			? costs[0]
-			: (() => {
-					const gp = whetblades.map((w) => costInGp(w.cost ?? '')).filter((n): n is number => n !== null);
-					const fmt = (n: number) => `${n.toLocaleString('en-US')} gp`;
-					return gp.length ? `${fmt(Math.min(...gp))}–${fmt(Math.max(...gp))}` : '—';
-				})();
-
-	return { items, whetblades, affinities, whetbladeCost };
+	return { items, whetblades, affinities };
 }

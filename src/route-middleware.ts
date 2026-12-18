@@ -26,7 +26,7 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  * 1. Shows only the sidebar of the game the page belongs to.
  * 2. Turns each weapon group link (Axes, Blades...) into a folder listing its weapons.
  * 3. Adds the weapon tables, bombs, properties, combat options, feats, armor tables, armor
- *    properties, mundane items, conditions, a class spell list's levels and a material type's
+ *    properties, whetblades, conditions, a class spell list's levels and a material type's
  *    materials to "On this page".
  * 4. On a spell card, marks its level page in the sidebar. On an echo's page, marks its tier page.
  *    On an armor piece's page, marks Armor tables. On a graft's page, marks the Grafts overview.
@@ -179,16 +179,9 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 				toc.items.push({ depth: 2, slug: m.anchor, text: m.name, children: [] });
 			}
 		}
-		if (toc && rel === 'dnd/mundane-items') {
-			const { items, whetblades } = await getItems();
-			for (const item of toc.items) {
-				for (const i of items) {
-					if (slugify(i.section) === item.slug) item.children.push({ depth: 3, slug: i.anchor, text: i.title, children: [] });
-				}
-				if (item.slug === 'whetblades') {
-					for (const w of whetblades) item.children.push({ depth: 3, slug: w.anchor, text: w.name, children: [] });
-				}
-			}
+		if (toc && rel === 'dnd/adventuring-gear/whetblades') {
+			const parent = toc.items.find((i) => i.slug === 'the-whetblades') ?? toc.items.at(-1)!;
+			for (const w of (await getItems()).whetblades) parent.children.push({ depth: 3, slug: w.anchor, text: w.name, children: [] });
 		}
 		if (toc && rel === 'dnd/conditions') {
 			const conditions = await getConditions();

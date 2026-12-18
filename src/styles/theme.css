@@ -11,7 +11,7 @@
    8. Feats
    9. Spells
    10. Armor
-   11. Mundane items
+   11. Adventuring gear, tools, mounts and trade goods
    12. Echoes of Battle
    13. Conditions
    14. Grafts
@@ -2144,35 +2144,127 @@ h1#_top,
 	font-size: 1.5rem;
 }
 
-/* 11. Mundane items --------------------------------------------------------- */
+/* 11. Adventuring gear, tools, mounts and trade goods ----------------------- */
 
-/* Price list: a row naming each group (Consumables, Gear) starts its part of the table. */
-.sl-markdown-content .ab-pricelist .ab-pricelist__group th {
-	padding-block: 0.5rem 0.4rem;
+/* GearTable.astro: the ab-inv table, with a column per number (--ab-cols, set on the table). A row with a short
+   text is a plain row with no arrow; the rest open. Rows are striped by what shows, so filters don't break it. */
+.sl-markdown-content .ab-inv-table--gear .ab-inv-row {
+	grid-template-columns: var(--ab-cols);
+}
+.sl-markdown-content .ab-inv-table--narrow {
+	max-width: 34rem;
+}
+.sl-markdown-content .ab-inv-table--short {
+	max-width: 46rem;
+}
+.sl-markdown-content .ab-inv-table--gear > div.ab-gear {
+	border-top: 1px solid var(--ab-line);
+	color: var(--ab-ink);
+}
+/* No row opens, so no name needs room for an arrow. */
+.sl-markdown-content .ab-inv-table--plain .ab-inv__name {
+	padding-inline-start: 0;
+}
+.sl-markdown-content .ab-gear__n + .ab-inv__sum,
+.sl-markdown-content .ab-inv-row--head .ab-gear__n + span:not(.ab-gear__n) {
+	padding-inline-start: 0.5rem;
+}
+.sl-markdown-content .ab-inv-table--gear > .ab-gear,
+.sl-markdown-content .ab-inv-table--gear > details.ab-gear:nth-of-type(even) {
+	background: none;
+}
+.sl-markdown-content .ab-inv-table--gear > .ab-gear:nth-child(even of .ab-gear:not([hidden])) {
+	background: var(--ab-row);
+}
+.sl-markdown-content .ab-gear {
+	scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+}
+.sl-markdown-content .ab-inv-table--gear > div.ab-gear:target {
+	background: color-mix(in srgb, var(--ab-gold) 16%, transparent);
+}
+.sl-markdown-content .ab-gear .ab-inv__body > .ab-meta:first-child {
+	margin-top: 0.25rem;
+}
+.sl-markdown-content .ab-gear--flat .ab-inv__name::before {
+	content: none;
+}
+.sl-markdown-content .ab-gear .ab-inv__name a {
+	color: inherit;
+}
+.sl-markdown-content .ab-gear small {
+	display: block;
+	margin: 0;
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+	font-weight: 400;
+}
+.sl-markdown-content .ab-gear__n {
+	text-align: end;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.sl-markdown-content .ab-gear__none {
+	color: var(--ab-muted);
+}
+.sl-markdown-content .ab-gear-tools .ab-chips {
+	margin-top: 0.85rem;
+}
+/* A heading row for each kind of gear, with its rule under it when it has one. */
+.sl-markdown-content .ab-gear__group {
+	padding: 0.65rem 0.75rem 0.55rem;
 	background: var(--ab-panel);
 	border-top: 1px solid var(--ab-line);
+	scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+}
+.sl-markdown-content .ab-gear__group[hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-gear__group b {
 	color: var(--ab-acc);
 	font-family: var(--ab-display);
-	font-size: 0.8125rem;
+	font-size: 0.9375rem;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 }
-.sl-markdown-content .ab-pricelist tbody tr.ab-pricelist__group:hover {
-	background: none;
-}
-@media (min-width: 40rem) {
-	.sl-markdown-content .ab-pricelist td:first-child {
-		white-space: nowrap;
-	}
+.sl-markdown-content .ab-gear__group p {
+	max-width: 46rem;
+	margin: 0.2rem 0 0;
 }
 @media (max-width: 40rem) {
-	.sl-markdown-content .ab-pricelist tr.ab-pricelist__group {
-		padding: 0;
-		border-top: 0;
+	/* Name, then the numbers on one line, then what it does. */
+	.sl-markdown-content .ab-inv-table--gear .ab-gear__n {
+		display: inline;
+		color: var(--ab-muted);
+		white-space: normal;
 	}
-	.sl-markdown-content .ab-pricelist .ab-pricelist__group th {
-		display: block;
-		padding-inline: 0.75rem;
+	.sl-markdown-content .ab-inv-table--gear .ab-inv__name + .ab-gear__n,
+	.sl-markdown-content .ab-inv-table--gear .ab-gear__n + .ab-inv__sum {
+		padding-inline-start: 1.1rem;
+	}
+	.sl-markdown-content .ab-inv-table--plain .ab-inv__name + .ab-gear__n,
+	.sl-markdown-content .ab-inv-table--plain .ab-gear__n + .ab-inv__sum {
+		padding-inline-start: 0;
+	}
+	.sl-markdown-content .ab-inv-table--gear .ab-gear__n + .ab-gear__n::before {
+		content: ' · ';
+	}
+	.sl-markdown-content .ab-inv-table--gear .ab-gear__n[data-c='carries']::before {
+		content: ' · carries ';
+	}
+	.sl-markdown-content .ab-inv-table--gear .ab-gear__n[data-c='tier0']::before {
+		content: ' · Tier 0: ';
+	}
+	.sl-markdown-content .ab-inv-table--gear .ab-gear__n small::before {
+		content: ' ';
+	}
+	.sl-markdown-content .ab-inv-table--gear .ab-gear__n small {
+		display: inline;
+	}
+	.sl-markdown-content .ab-inv-table--gear .ab-gear__none {
+		display: none;
+	}
+	.sl-markdown-content .ab-inv-table--gear .ab-inv__sum:empty {
+		display: none;
 	}
 }
 

@@ -1,0 +1,224 @@
+---
+/**
+ * A table of equipment: the ab-inv table, where a row with a long text opens to it and a short text is all there.
+ *   <GearTable page="gear" finder text="What it does" />      Adventuring Gear: search, a chip per section, sorting
+ *   <GearTable page="tools" section="Kits" columns={['cost', 'weight']} text="What it's for" />      one section
+ *   <GearTable page="trade" columns={['amount', 'cost']} />      every section, with a heading row for each
+ * text: the heading of the last column; leave it out for a table of numbers. short: that column is a word or two. A slot named after a section
+ * (<p slot="resins">) goes under that section's heading row.
+ * A link to #<item> opens its row, even if the filters hide it; ?section=resins picks that chip.
+ * Data: src/lib/dnd/gear.ts.
+ */
+import { getGear, type GearPage } from '../../lib/dnd/gear';
+import { curly } from '../../lib/dnd/items';
+import { slugify } from '../../lib/slug';
+
+type Column = 'amount' | 'cost' | 'weight' | 'speed' | 'carries' | 'tier0';
+interface Props {
+	page: GearPage;
+	section?: string;
+	/** The heading of the first column. */
+	name?: string;
+	columns?: Column[];
+	text?: string;
+	finder?: boolean;
+	/** For a last column of a word or two: a table no wider than it needs. */
+	short?: boolean;
+}
+const { page, section, name = 'Item', columns = ['cost', 'weight'], text, finder = false, short = false } = Astro.props;
+const LABELS: Record<Column, string> = { amount: 'Amount', cost: 'Cost', weight: 'Weight', speed: 'Speed', carries: 'Carries', tier0: 'Tier 0 material' };
+const WIDTHS: Record<Column, string> = { amount: '5rem', cost: '6rem', weight: '5.5rem', speed: '4.5rem', carries: '5.5rem', tier0: '7.5rem' };
+
+const all = (await getGear())[page];
+const key = (s: string) => slugify(s);
+const rows = section ? all.filter((r) => key(r.section) === key(section)) : all;
+if (!rows.length) throw new Error(`<GearTable page="${page}" section="${section}">: there's nothing in that section.`);
+const sections = [...new Set(rows.map((r) => r.section))].map((s) => ({ name: s, id: key(s), rows: rows.filter((r) => r.section === s) }));
+/** The line under a section's heading row, from the page. */
+const notes = new Map<string, string>();
+for (const s of sections) if (Astro.slots.has(s.id)) notes.set(s.id, await Astro.slots.render(s.id));
+const cols = ['minmax(9.5rem, 1fr)', ...columns.map((c) => WIDTHS[c]), ...(text ? [short ? 'minmax(0, 1.2fr)' : 'minmax(0, 2.5fr)'] : [])].join(' ');
+---
+
+{
+	finder && (
+		<div class="ab-inv-tools ab-gear-tools" data-ab-gear-tools hidden data-pagefind-ignore>
+			<div class="ab-finder__tools">
+				<input class="ab-input" type="search" data-q placeholder="Search gear, e.g. rope or fire damage" aria-label="Search gear" />
+				<label class="ab-select">
+					<span>Sort by</span>
+					<select data-sort>
+						<option value="section">Kind</option>
+						<option value="name">Name</option>
+						<option value="cost">Cost</option>
+					</select>
+				</label>
+				<span class="ab-count" data-count aria-live="polite" />
+			</div>
+			<div class="ab-chips" role="group" aria-label="Kind of gear">
+				<button type="button" class="ab-chip" data-section="" aria-pressed="true">
+					All gear
+				</button>
+				{sections.map((s) => (
+					<button type="button" class="ab-chip" data-section={s.id} aria-pressed="false">
+						{s.name}
+					</button>
+				))}
+			</div>
+			<p class="ab-inv-tools__empty" data-empty hidden>
+				Nothing fits all of that. Try fewer filters.
+			</p>
+		</div>
+	)
+}
+
+<div
+	class:list={['ab-inv-table', 'ab-inv-table--gear', { 'ab-inv-table--narrow': !text, 'ab-inv-table--short': short, 'ab-inv-table--plain': !rows.some((r) => r.bodyHtml) }]}
+	style={`--ab-cols: ${cols}`}
+	data-ab-gear-table={finder ? '' : undefined}
+>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>{name}</span>
+		{columns.map((c) => <span class="ab-gear__n">{LABELS[c]}</span>)}
+		{text && <span>{curly(text)}</span>}
+	</div>
+	{
+		sections.map((s) => (
+			<>
+				{!section && (
+					<div class="ab-gear__group" id={s.id} data-group={s.id}>
+						<b role="heading" aria-level="2">{s.name}</b>
+						<Fragment set:html={notes.get(s.id) ?? ''} />
+					</div>
+				)}
+				{s.rows.map((r) => {
+					const Row = r.bodyHtml ? 'details' : 'div';
+					const Line = r.bodyHtml ? 'summary' : 'div';
+					return (
+						<Row
+							class:list={['ab-inv', 'ab-gear', { 'ab-gear--flat': !r.bodyHtml }]}
+							id={r.href ? undefined : r.anchor}
+							data-row={finder ? '' : undefined}
+							data-in={finder ? s.id : undefined}
+							data-name={finder ? r.name.toLowerCase() : undefined}
+							data-gp={finder && Number.isFinite(r.gp) ? r.gp : undefined}
+							data-text={finder ? r.search : undefined}
+						>
+							<Line class="ab-inv-row">
+								<span class="ab-inv__name">
+									{r.href ? <a href={r.href}>{r.name}</a> : r.name}
+									{r.note && <small>{r.note}</small>}
+								</span>
+								{columns.map((c) => (
+									<span class:list={['ab-gear__n', { 'ab-gear__none': !r[c] }]} data-c={c}>
+										{r[c] ?? '—'}
+										{c === 'cost' && r.costNote && <small>{r.costNote}</small>}
+									</span>
+								))}
+								{text && <span class="ab-inv__sum" set:html={r.lineHtml ?? ''} />}
+							</Line>
+							{r.bodyHtml && (
+								<div class="ab-inv__body">
+									{r.meta && <p class="ab-meta">{r.meta}</p>}
+									{r.quick.length > 0 && (
+										<p class="ab-option-line ab-item__quick">
+											{r.quick.map((q) => (
+												<span class="ab-badge ab-badge--quiet">{q}</span>
+											))}
+										</p>
+									)}
+									<Fragment set:html={r.bodyHtml} />
+								</div>
+							)}
+						</Row>
+					);
+				})}
+			</>
+		))
+	}
+</div>
+
+<script>
+	const tools = document.querySelector<HTMLElement>('[data-ab-gear-tools]');
+	const table = document.querySelector<HTMLElement>('[data-ab-gear-table]');
+	if (tools && table) {
+		const rows = [...table.querySelectorAll<HTMLElement>('[data-row]')];
+		const groups = [...table.querySelectorAll<HTMLElement>('[data-group]')];
+		const original = [...table.children];
+		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
+		const sort = tools.querySelector<HTMLSelectElement>('[data-sort]')!;
+		const count = tools.querySelector<HTMLElement>('[data-count]')!;
+		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
+		const chips = [...tools.querySelectorAll<HTMLButtonElement>('button[data-section]')];
+		let section = '';
+
+		function draw() {
+			const words = q.value.toLowerCase().replace(/[’‘]/g, "'").split(/[^a-z0-9'½+]+/).filter(Boolean);
+			const shownIn = new Set<string>();
+			let shown = 0;
+			for (const r of rows) {
+				const fits = (!section || r.dataset.in === section) && words.every((w) => ` ${r.dataset.text}`.includes(` ${w}`));
+				// A row opened from a link stays, whatever the filters say.
+				r.hidden = !fits && !r.hasAttribute('data-pinned');
+				if (r.hidden) continue;
+				shown++;
+				shownIn.add(r.dataset.in!);
+			}
+			for (const g of groups) g.hidden = sort.value !== 'section' || !shownIn.has(g.dataset.group!);
+			table!.hidden = shown === 0;
+			empty.hidden = shown > 0;
+			count.textContent = shown === rows.length ? `${shown} items` : `${shown} of ${rows.length}`;
+		}
+
+		function order() {
+			const gp = (r: HTMLElement) => (r.dataset.gp === undefined ? Infinity : Number(r.dataset.gp));
+			const byName = (a: HTMLElement, b: HTMLElement) => a.dataset.name!.localeCompare(b.dataset.name!);
+			if (sort.value === 'section') table!.append(...original);
+			else table!.append(...[...rows].sort(sort.value === 'cost' ? (a, b) => gp(a) - gp(b) || byName(a, b) : byName));
+		}
+
+		function pick(id: string) {
+			section = id;
+			for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.section === id));
+		}
+
+		/** Opens the row a #link points at, and keeps it shown even if the filters hide it. */
+		function openFromHash() {
+			const id = decodeURIComponent(location.hash.slice(1));
+			const target = id ? document.getElementById(id) : null;
+			for (const r of rows) if (r !== target) r.removeAttribute('data-pinned');
+			if (target && rows.includes(target)) {
+				target.setAttribute('data-pinned', '');
+				if (target instanceof HTMLDetailsElement) target.open = true;
+			}
+			draw();
+			if (target && table!.contains(target)) target.scrollIntoView({ block: 'start' });
+		}
+
+		for (const c of chips)
+			c.addEventListener('click', () => {
+				pick(c.dataset.section!);
+				draw();
+			});
+		q.addEventListener('input', draw);
+		sort.addEventListener('change', () => {
+			order();
+			draw();
+		});
+		const wanted = new URLSearchParams(location.search).get('section');
+		if (wanted && chips.some((c) => c.dataset.section === wanted)) pick(wanted);
+		tools.hidden = false;
+		addEventListener('hashchange', openFromHash);
+		openFromHash();
+	} else {
+		// The tables with no filters: only open the row a #link points at.
+		const open = () => {
+			const row = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			if (!(row instanceof HTMLDetailsElement) || !row.matches('.ab-gear')) return;
+			row.open = true;
+			row.scrollIntoView({ block: 'start' });
+		};
+		addEventListener('hashchange', open);
+		open();
+	}
+</script>

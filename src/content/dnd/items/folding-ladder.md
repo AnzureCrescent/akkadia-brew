@@ -1,8 +1,9 @@
 ---
 name: Folding Ladder
-section: Adventuring Gear
+section: Ropes and Hardware
 kind: Adventuring gear
 cost: 25 gp
+weight: 15 lb.
 order: 1
 summary: Folds to a 3-foot bundle that opens into a 20-foot ladder as an action, or a 30-foot freestanding stepladder in 1 minute.
 quick: [15 lb, 'Ladder: action', 'Stepladder: 1 minute', 'Fold: action', Holds 500 lb]

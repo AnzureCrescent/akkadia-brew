@@ -1,6 +1,6 @@
 ---
 name: Antitoxin
-section: Adventuring Gear
+section: Camp and Healing
 kind: Adventuring gear
 cost: 50 gp
 order: 1

@@ -1,4 +1,4 @@
-# Whetblades: the Whetblades section of /dnd/mundane-items/, one entry per whetblade.
+# Whetblades: /dnd/adventuring-gear/whetblades/, one entry per whetblade. Each also gets a row on Adventuring Gear.
 #   name:        as written in the brew: "Black Whetblade"
 #   kind:        the line under its name: Tool
 #   cost:        optional; leave it out and the price list shows a dash

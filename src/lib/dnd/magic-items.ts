@@ -2,6 +2,7 @@ import { getCollection } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
 import { withBase } from '../url';
+import { itemHref } from './gear-sections';
 import { getItems } from './items';
 
 /**
@@ -110,7 +111,7 @@ export interface MagicItem {
 	serverHtml?: string;
 	/** Tags: permanent parts of the item (Mechanical, Stackable…). */
 	tags: string[];
-	/** Gear from Mundane Items the shop also sells for PdA (the basic poisons): no page of its own. */
+	/** Adventuring gear the shop also sells for PdA (the basic poisons): no page of its own. */
 	gear?: boolean;
 }
 
@@ -295,7 +296,7 @@ async function load(): Promise<MagicItemData> {
 		}
 	}
 
-	// Gear with a shop: price (src/content/dnd/items/) is sold for gold or PdA. It stays on Mundane Items, where its row links.
+	// Gear with a shop: price (src/content/dnd/items/) is sold for gold or PdA. It stays on Adventuring Gear, where its row links.
 	for (const g of (await getItems()).items) {
 		if (!g.shop) continue;
 		const kind = KINDS.find((k) => k.key === 'consumables')!;
@@ -305,7 +306,7 @@ async function load(): Promise<MagicItemData> {
 		items.push({
 			name: g.title,
 			slug: g.anchor,
-			href: withBase(`dnd/mundane-items/#${g.anchor}`),
+			href: withBase(itemHref(g)),
 			sortName: g.title.toLowerCase(),
 			kind: kind.key,
 			kindLabel: kind.label,

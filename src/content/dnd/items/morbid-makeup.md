@@ -1,6 +1,6 @@
 ---
 name: Morbid Makeup
-section: Tools
+section: Kits
 kind: Tool
 cost: 50 gp
 order: 1

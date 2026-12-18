@@ -1,0 +1,30 @@
+# The trade goods of the SRD 5.1, for /dnd/trade-goods/. The fields are gear.yaml's (see its header), plus:
+#   amount:   what the price buys: "1 lb.", "1 sq. yd.", "One"
+# Each part of the table goes from the cheapest to the dearest, in this file's order.
+
+- { name: Wheat, section: Food and Spices, amount: 1 lb., cost: 1 cp }
+- { name: Flour, section: Food and Spices, amount: 1 lb., cost: 2 cp }
+- { name: Salt, section: Food and Spices, amount: 1 lb., cost: 5 cp }
+- { name: Ginger, section: Food and Spices, amount: 1 lb., cost: 1 gp }
+- { name: Cinnamon, section: Food and Spices, amount: 1 lb., cost: 2 gp }
+- { name: Pepper, section: Food and Spices, amount: 1 lb., cost: 2 gp }
+- { name: Cloves, section: Food and Spices, amount: 1 lb., cost: 3 gp }
+- { name: Saffron, section: Food and Spices, amount: 1 lb., cost: 15 gp }
+
+- { name: Iron, section: Metals, amount: 1 lb., cost: 1 sp }
+- { name: Copper, section: Metals, amount: 1 lb., cost: 5 sp }
+- { name: Silver, section: Metals, amount: 1 lb., cost: 5 gp }
+- { name: Gold, section: Metals, amount: 1 lb., cost: 50 gp }
+- { name: Platinum, section: Metals, amount: 1 lb., cost: 500 gp }
+
+- { name: Canvas, section: Cloth, amount: 1 sq. yd., cost: 1 sp }
+- { name: Cotton Cloth, section: Cloth, amount: 1 sq. yd., cost: 5 sp }
+- { name: Linen, section: Cloth, amount: 1 sq. yd., cost: 5 gp }
+- { name: Silk, section: Cloth, amount: 1 sq. yd., cost: 10 gp }
+
+- { name: Chicken, section: Livestock, amount: One, cost: 2 cp }
+- { name: Goat, section: Livestock, amount: One, cost: 1 gp }
+- { name: Sheep, section: Livestock, amount: One, cost: 2 gp }
+- { name: Pig, section: Livestock, amount: One, cost: 3 gp }
+- { name: Cow, section: Livestock, amount: One, cost: 10 gp }
+- { name: Ox, section: Livestock, amount: One, cost: 15 gp }

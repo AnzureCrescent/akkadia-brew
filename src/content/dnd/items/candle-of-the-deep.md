@@ -1,6 +1,6 @@
 ---
 name: Candle of the Deep
-section: Adventuring Gear
+section: Light and Fire
 kind: Adventuring gear
 cost: 2 gp
 order: 1

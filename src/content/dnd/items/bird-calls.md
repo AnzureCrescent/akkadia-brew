@@ -1,6 +1,6 @@
 ---
 name: Bird Calls
-section: Adventuring Gear
+section: Traps and Signals
 kind: Adventuring gear
 cost: 2 gp
 order: 1

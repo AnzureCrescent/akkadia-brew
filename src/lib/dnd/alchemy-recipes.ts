@@ -6,13 +6,14 @@ import { slugify } from '../slug';
 import { withBase } from '../url';
 import { ALCHEMY_TIERS } from './alchemy-calc';
 import { getDnd } from './data';
+import { itemHref } from './gear-sections';
 import { getItems } from './items';
 import { getMagicItems, priceText } from './magic-items';
 import { getMaterials, materialHref } from './materials';
 
 /**
  * Everything alchemy makes, with its formula, for /dnd/crafting/alchemy-recipes/ and the Brew Planner:
- * the Magic Shop's potions, resins, concoctions and dusts (consumables.yaml), the Mundane Items that have a
+ * the Magic Shop's potions, resins, concoctions and dusts (consumables.yaml), the adventuring gear that has a
  * formula (alchemical concoctions, inks, antitoxin, basic poison), and the bombs (the Bomb in
  * weapons/thrown.yaml and the variants in bombs/). The formulas are in src/content/dnd/alchemy-recipes.yaml.
  */
@@ -24,7 +25,7 @@ export const BREW_KINDS = ['Potion', 'Resin', 'Concoction', 'Dust', 'Ink', 'Pois
 export type BrewKind = (typeof BREW_KINDS)[number];
 /** The Magic Shop types that are brewed (poisons and drugs with a poisoner's kit); its other consumables (ammunition…) aren't. */
 const MAGIC_KINDS: readonly string[] = ['Potion', 'Resin', 'Concoction', 'Dust', 'Poison', 'Drug'];
-/** Mundane Items sections whose every item is a brew and needs a formula. */
+/** Adventuring Gear sections whose every item is a brew and needs a formula. */
 const BREW_SECTIONS: readonly string[] = ['Alchemical Concoctions', 'Resins', 'Poisons', 'Inks'];
 
 /** How a poison reaches its victim (Types of Poison on the Poisoncraft page), read from its type line: "Poison (injury)". */
@@ -144,11 +145,11 @@ interface Candidate {
 	type?: string;
 	/** Magic Shop items: their own type and Tier. */
 	shop?: { kind: BrewKind; tier: number };
-	/** Mundane Items the Magic Shop also sells: the Tier they're sold at. */
+	/** Adventuring gear the Magic Shop also sells: the Tier they're sold at. */
 	soldTier?: number;
 	/** Bombs are Explosives; their Tier comes from the formula. */
 	bomb?: boolean;
-	/** Mundane Items in a section where every item is a brew. */
+	/** Adventuring gear in a section where every item is a brew. */
 	mustHave?: boolean;
 }
 
@@ -165,7 +166,7 @@ async function load(): Promise<Brew[]> {
 	const candidates: Candidate[] = [];
 
 	for (const i of magic.items) {
-		// Gear the shop also sells comes from Mundane Items, below.
+		// Gear the shop also sells comes from the adventuring gear, below.
 		if (i.gear || i.kind !== 'consumables' || !MAGIC_KINDS.includes(i.category) || i.tier === undefined) continue;
 		candidates.push({
 			name: i.name,
@@ -181,7 +182,7 @@ async function load(): Promise<Brew[]> {
 		candidates.push({
 			name: i.title,
 			anchor: i.anchor,
-			href: withBase(`dnd/mundane-items/#${i.anchor}`),
+			href: withBase(itemHref(i)),
 			summary: i.summary,
 			price: i.costText ?? '—',
 			type: i.kind,

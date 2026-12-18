@@ -6,9 +6,9 @@
 #   brew:       the brew's name, as on its own page: "Potion of Greater Healing", "Acid Bomb", "Dragon's Dab"
 #   catalysts:  one name per catalyst the formula takes, repeated for two of the same: [Avidity, Avidity, Avidity].
 #               Choler, Ardor, Torpor, Avidity, Melancholy, Hubris, Rancor, Lunacy or Dread.
-#   tier:       the Tier it's brewed at. Only for brews with no Tier of their own (Mundane Items and bombs);
+#   tier:       the Tier it's brewed at. Only for brews with no Tier of their own (adventuring gear and bombs);
 #               a Magic Shop item is brewed at its own Tier.
-#   kind:       Potion, Resin, Concoction, Dust, Ink, Poison or Drug. Only for Mundane Items, since a Magic Shop
+#   kind:       Potion, Resin, Concoction, Dust, Ink, Poison or Drug. Only for adventuring gear, since a Magic Shop
 #               item has its type and a bomb is an Explosive.
 #   makes:      how many one brew makes, when it's more than one (bombs and inks: 5).
 #
@@ -102,7 +102,7 @@
 - brew: Restorative Ointment
   catalysts: [Torpor, Avidity, Avidity, Avidity, Rancor]
 
-# Mundane Items
+# Adventuring gear (items/)
 
 - brew: Alchemical Acid
   catalysts: [Avidity, Avidity]

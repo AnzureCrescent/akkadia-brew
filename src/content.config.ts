@@ -7,6 +7,7 @@ import { parse } from 'yaml';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import type { Loader } from 'astro/loaders';
+import { SECTIONS, TOOL_SECTIONS } from './lib/dnd/gear-sections';
 
 const text = z.string().trim().min(1);
 // A cell can be written as a dash (—) to mean "none", just like in the brew.
@@ -54,6 +55,21 @@ const armorPiece = z.strictObject({
 	strength: cell,
 	weight: cell,
 	properties: cell.optional(),
+});
+
+/** One line of gear.yaml, tools.yaml, mounts-and-vehicles.yaml or trade-goods.yaml. Unknown field names are an error. */
+const gear = z.strictObject({
+	name: text,
+	section: text,
+	per: text.optional(),
+	amount: text.optional(),
+	cost: text,
+	weight: text.optional(),
+	speed: text.optional(),
+	carries: text.optional(),
+	opens: z.literal(true).optional(),
+	summary: text.optional(),
+	text: text.optional(),
 });
 
 /** Reads a YAML list file and gives each entry an id, for the file() loader. */
@@ -673,29 +689,41 @@ export const collections = {
 	}),
 
 	/**
-	 * src/content/dnd/items/*.md: one file per mundane item (not whetblades), its text below the
-	 * frontmatter. Shown on /dnd/mundane-items/ under its section, and in the price list.
+	 * src/content/dnd/items/*.md: one file per mundane item of the server's own (not whetblades), its text
+	 * below the frontmatter. Shown on /dnd/adventuring-gear/ in its section, beside the book's gear (gear.yaml).
 	 */
 	dndItems: defineCollection({
 		loader: glob({ pattern: '*.md', base: './src/content/dnd/items' }),
 		schema: z.strictObject({
 			name: text,
-			/** The heading it's listed under on the page. A new section also needs a heading there. */
-			section: z.enum(['Adventuring Gear', 'Alchemical Concoctions', 'Resins', 'Poisons', 'Inks', 'Alchemical Devices', 'Tools', 'Trickware']),
+			/** The part of the table it's in: one of SECTIONS, or of TOOL_SECTIONS for the Tools page (src/lib/dnd/gear-sections.ts). */
+			section: z.enum([...SECTIONS, ...TOOL_SECTIONS]),
 			/** The line under its name, as in the brew: "Alchemical concoction". */
 			kind: text,
 			/** As in the brew: "200 gp". Leave it out if it has none. */
 			cost: cell.optional(),
+			/** "15 lb.", when it's known. */
+			weight: text.optional(),
 			/** For gear the Magic Shop also sells: its price in PdA, its Tier (which sets its loadout slots), and its book. */
 			shop: z.strictObject({ pda: z.number().int().min(1), tier: z.number().int().min(0).max(4), book: text }).optional(),
 			/** Its place inside the section: 1 is first. */
 			order: z.number(),
-			/** One line for the price list, in our own words. */
+			/** One line for its row, in our own words. */
 			summary: text,
 			/** Short tags under its name, in our own words: [Action, Thrown 20 ft.]. */
 			quick: z.array(text).optional(),
 		}),
 	}),
+
+	/**
+	 * The book's gear (SRD 5.1), one file per page: gear.yaml → /dnd/adventuring-gear/, tools.yaml → /dnd/tools/,
+	 * mounts-and-vehicles.yaml and trade-goods.yaml. gear.yaml's header explains the fields; src/lib/dnd/gear.ts
+	 * puts them together with the server's own items and checks them.
+	 */
+	dndGear: defineCollection({ loader: markdownListLoader('./src/content/dnd/gear.yaml'), schema: gear }),
+	dndTools: defineCollection({ loader: markdownListLoader('./src/content/dnd/tools.yaml'), schema: gear }),
+	dndMounts: defineCollection({ loader: markdownListLoader('./src/content/dnd/mounts-and-vehicles.yaml'), schema: gear }),
+	dndTradeGoods: defineCollection({ loader: markdownListLoader('./src/content/dnd/trade-goods.yaml'), schema: gear }),
 
 	/** src/content/dnd/whetblades.yaml: the whetblades and their affinities (see its header). */
 	dndWhetblades: defineCollection({

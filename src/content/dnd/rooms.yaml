@@ -663,7 +663,7 @@
   gives: [gold, travel]
   summary: "Faster mounts, a merchant of vehicles, and 2d8 × 25 gp."
   text: |
-    The stables keep four Medium or Large mounts for each of the structure's Space Points. You get the mounts by other means. A mount that finishes a long rest here has 10 more feet of speed until its next long rest.
+    The stables keep four Medium or Large mounts for each of the structure's Space Points. You get the [mounts](/dnd/mounts-and-vehicles/) by other means. A mount that finishes a long rest here has 10 more feet of speed until its next long rest.
 
     A merchant of vehicles lives here, with new stock every month that is never below poor quality. They don't sell ships or airships.
   after: |

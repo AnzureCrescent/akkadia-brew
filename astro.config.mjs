@@ -258,7 +258,18 @@ export default defineConfig({
 										{ label: 'Armor properties', slug: 'dnd/armor/properties' },
 									],
 								},
-								{ label: 'Mundane Items', slug: 'dnd/mundane-items' },
+								{
+									label: 'Adventuring Gear',
+									// The book's gear and the server's own items in one table, and the whetblades.
+									collapsed: true,
+									items: [
+										{ label: 'All gear', slug: 'dnd/adventuring-gear' },
+										{ label: 'Whetblades', slug: 'dnd/adventuring-gear/whetblades' },
+									],
+								},
+								{ label: 'Tools', slug: 'dnd/tools' },
+								{ label: 'Mounts and Vehicles', slug: 'dnd/mounts-and-vehicles' },
+								{ label: 'Trade Goods', slug: 'dnd/trade-goods' },
 								{
 									label: 'Magic Items',
 									// The overview, Magic item rules, the Loadout planner and each kind's list, from

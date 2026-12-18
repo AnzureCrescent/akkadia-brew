@@ -1,69 +1,21 @@
 ---
 title: Mundane Items
-description: Alchemical concoctions, resins, poisons, inks and devices, adventuring gear, tools, trickware and whetblades, with a price list of every item.
-srd: true
+description: Mundane Items is part of Adventuring Gear now.
+tableOfContents: false
+pagefind: false
 ---
 
-import AffinityTable from '~/components/dnd/AffinityTable.astro';
-import MundaneItems from '~/components/dnd/MundaneItems.astro';
-import MundanePriceList from '~/components/dnd/MundanePriceList.astro';
-import WhetbladeList from '~/components/dnd/WhetbladeList.astro';
+{/* Only here so old links keep working: it sends /dnd/mundane-items/#basic-poison to the item's new place.
+    It isn't in the sidebar. */}
 
-{/* The items are in src/content/dnd/items/ (one file each) and the whetblades in
-    src/content/dnd/whetblades.yaml. A new item shows up in the price list and under its heading by itself. */}
+The mundane items are part of [Adventuring Gear](/dnd/adventuring-gear/) now. The [whetblades](/dnd/adventuring-gear/whetblades/) have a page of their own, and the [morbid makeup](/dnd/tools/#morbid-makeup) is with the tools.
 
-Every mundane item the Torre de Akkadia adds to the game is gathered here. Some are the server's own, and others were taken from other books and adjusted to work together on the server. Where an item differs from its original, the version here is the one that applies. [Weapons](/dnd/weapons/), [armor](/dnd/armor/), and [magic items](/dnd/magic-items/) have sections of their own. The price list below shows every item at a glance; choose a name to jump to its rules.
-
-## Price List
-
-<MundanePriceList />
-
-## Alchemical Concoctions
-
-<MundaneItems section="Alchemical Concoctions" />
-
-## Resins
-
-A weapon holds only one coating at a time. A new resin or [poison](/dnd/crafting/poisoncraft/#applying-a-poison) replaces the one already on it.
-
-<MundaneItems section="Resins" />
-
-## Poisons
-
-[Poisoncraft](/dnd/crafting/poisoncraft/) has the rules for applying and using poisons. You can buy these with gold, or with PdA at the [Magic Shop](/dnd/shops/magic-shop/), which also sells stronger ones. However you buy them, they're [Tier 0](/dnd/magic-items/rules/#loadout-slots): they take no loadout slots, but you can bring only one of each.
-
-<MundaneItems section="Poisons" />
-
-## Inks
-
-<MundaneItems section="Inks" />
-
-## Alchemical Devices
-
-<MundaneItems section="Alchemical Devices" />
-
-## Adventuring Gear
-
-<MundaneItems section="Adventuring Gear" />
-
-## Tools
-
-<MundaneItems section="Tools" />
-
-## Trickware
-
-<MundaneItems section="Trickware" />
-
-## Whetblades
-
-Some whetblades can apply affinities, making a weapon work better with a specific ability score. A weapon can have only one affinity. When an affinity is applied, you add the ability modifier tied to the affinity to damage rolls instead of the weapon's default ability modifier.
-
-For example, if a [Keen](#keen-affinity) affinity is applied to a greatsword, you'd roll 1d20 + your proficiency bonus + your Strength modifier to hit, and 2d6 + your Dexterity modifier for damage. Some affinities have additional effects.
-
-Affinities can't be applied to magic items, except ones whose only magic is a +1, +2, or +3 bonus. An affinity must be written in the weapon's name, for clarity.
-
-***Applying an Affinity.*** To apply a whetblade's affinity to a weapon, you must spend 1 hour, which can be part of a short or long rest, and make a DC 15 [smithing check](/dnd/crafting/smithing/#the-smithing-check). Only melee and thrown weapons can take an affinity; weapons that fire ammunition can't. A new affinity replaces any the weapon already has, and whetblades are reusable.
-
-<AffinityTable />
-
-<WhetbladeList />
+<script is:inline>{`
+	(() => {
+		const id = location.hash.slice(1);
+		const root = location.pathname.replace(/mundane-items\\/?$/, '');
+		const page = /^whetblades$|-whetblade$|-affinity$/.test(id) ? 'adventuring-gear/whetblades/' : /^(morbid-makeup|tools)$/.test(id) ? 'tools/' : 'adventuring-gear/';
+		const keep = id && !/^(whetblades|tools|price-list|adventuring-gear)$/.test(id);
+		if (root !== location.pathname) location.replace(root + page + (keep ? '#' + id : ''));
+	})();
+`}</script>

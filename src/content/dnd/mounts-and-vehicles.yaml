@@ -1,0 +1,400 @@
+# The mounts and vehicles of the SRD 5.1, for /dnd/mounts-and-vehicles/. The fields are gear.yaml's (see its header),
+# plus, for animals and boats:
+#   speed:    "50 ft.", "1½ mph"
+#   carries:  an animal's carrying capacity, "480 lb."
+#   opens:    true when the row opens to its text with no line about it, as an animal does to its stat block
+
+- name: Camel
+  section: Mounts and Other Animals
+  cost: 50 gp
+  speed: 50 ft.
+  carries: 480 lb.
+  opens: true
+  text: |
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name">Camel</p>
+
+    <p class="ab-statblock__type">Large beast, unaligned</p>
+
+    ---
+
+    **Armor Class** 9
+
+    **Hit Points** 15 (2d10 + 4)
+
+    **Speed** 50 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 16 (+3) | 8 (−1) | 14 (+2) | 2 (−4) | 8 (−1) | 5 (−3) |
+
+    ---
+
+    **Senses** passive Perception 9
+
+    **Languages** —
+
+    **Challenge** 1/8 (25 XP)
+
+    ---
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Bite.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 2 (1d4) bludgeoning damage.
+
+    </div>
+
+- name: Donkey or Mule
+  section: Mounts and Other Animals
+  cost: 8 gp
+  speed: 40 ft.
+  carries: 420 lb.
+  opens: true
+  text: |
+    A donkey uses the mule's statistics.
+
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name">Mule</p>
+
+    <p class="ab-statblock__type">Medium beast, unaligned</p>
+
+    ---
+
+    **Armor Class** 10
+
+    **Hit Points** 11 (2d8 + 2)
+
+    **Speed** 40 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 14 (+2) | 10 (+0) | 13 (+1) | 2 (−4) | 10 (+0) | 5 (−3) |
+
+    ---
+
+    **Senses** passive Perception 10
+
+    **Languages** —
+
+    **Challenge** 1/8 (25 XP)
+
+    ---
+
+    ***Beast of Burden.*** The mule is considered to be a Large animal for the purpose of determining its carrying capacity.
+
+    ***Sure-Footed.*** The mule has advantage on Strength and Dexterity saving throws made against effects that would knock it prone.
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Hooves.*** *Melee Weapon Attack:* +2 to hit, reach 5 ft., one target. *Hit:* 4 (1d4 + 2) bludgeoning damage.
+
+    </div>
+
+- name: Draft Horse
+  section: Mounts and Other Animals
+  cost: 50 gp
+  speed: 40 ft.
+  carries: 540 lb.
+  opens: true
+  text: |
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name">Draft Horse</p>
+
+    <p class="ab-statblock__type">Large beast, unaligned</p>
+
+    ---
+
+    **Armor Class** 10
+
+    **Hit Points** 19 (3d10 + 3)
+
+    **Speed** 40 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 18 (+4) | 10 (+0) | 12 (+1) | 2 (−4) | 11 (+0) | 7 (−2) |
+
+    ---
+
+    **Senses** passive Perception 10
+
+    **Languages** —
+
+    **Challenge** 1/4 (50 XP)
+
+    ---
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Hooves.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 9 (2d4 + 4) bludgeoning damage.
+
+    </div>
+
+- name: Elephant
+  section: Mounts and Other Animals
+  cost: 200 gp
+  speed: 40 ft.
+  carries: "1,320 lb."
+  opens: true
+  text: |
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name">Elephant</p>
+
+    <p class="ab-statblock__type">Huge beast, unaligned</p>
+
+    ---
+
+    **Armor Class** 12 (natural armor)
+
+    **Hit Points** 76 (8d12 + 24)
+
+    **Speed** 40 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 22 (+6) | 9 (−1) | 17 (+3) | 3 (−4) | 11 (+0) | 6 (−2) |
+
+    ---
+
+    **Senses** passive Perception 10
+
+    **Languages** —
+
+    **Challenge** 4 (1,100 XP)
+
+    ---
+
+    ***Trampling Charge.*** If the elephant moves at least 20 feet straight toward a creature and then hits it with a gore attack on the same turn, that target must succeed on a DC 12 Strength saving throw or be knocked prone. If the target is prone, the elephant can make one stomp attack against it as a bonus action.
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Gore.*** *Melee Weapon Attack:* +8 to hit, reach 5 ft., one target. *Hit:* 19 (3d8 + 6) piercing damage.
+
+    ***Stomp.*** *Melee Weapon Attack:* +8 to hit, reach 5 ft., one prone creature. *Hit:* 22 (3d10 + 6) bludgeoning damage.
+
+    </div>
+
+- name: Mastiff
+  section: Mounts and Other Animals
+  cost: 25 gp
+  speed: 40 ft.
+  carries: 195 lb.
+  opens: true
+  text: |
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name">Mastiff</p>
+
+    <p class="ab-statblock__type">Medium beast, unaligned</p>
+
+    ---
+
+    **Armor Class** 12
+
+    **Hit Points** 5 (1d8 + 1)
+
+    **Speed** 40 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 13 (+1) | 14 (+2) | 12 (+1) | 3 (−4) | 12 (+1) | 7 (−2) |
+
+    ---
+
+    **Skills** Perception +3
+
+    **Senses** passive Perception 13
+
+    **Languages** —
+
+    **Challenge** 1/8 (25 XP)
+
+    ---
+
+    ***Keen Hearing and Smell.*** The mastiff has advantage on Wisdom (Perception) checks that rely on hearing or smell.
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Bite.*** *Melee Weapon Attack:* +3 to hit, reach 5 ft., one target. *Hit:* 4 (1d6 + 1) piercing damage. If the target is a creature, it must succeed on a DC 11 Strength saving throw or be knocked prone.
+
+    </div>
+
+- name: Pony
+  section: Mounts and Other Animals
+  cost: 30 gp
+  speed: 40 ft.
+  carries: 225 lb.
+  opens: true
+  text: |
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name">Pony</p>
+
+    <p class="ab-statblock__type">Medium beast, unaligned</p>
+
+    ---
+
+    **Armor Class** 10
+
+    **Hit Points** 11 (2d8 + 2)
+
+    **Speed** 40 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 15 (+2) | 10 (+0) | 13 (+1) | 2 (−4) | 11 (+0) | 7 (−2) |
+
+    ---
+
+    **Senses** passive Perception 10
+
+    **Languages** —
+
+    **Challenge** 1/8 (25 XP)
+
+    ---
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Hooves.*** *Melee Weapon Attack:* +4 to hit, reach 5 ft., one target. *Hit:* 7 (2d4 + 2) bludgeoning damage.
+
+    </div>
+
+- name: Riding Horse
+  section: Mounts and Other Animals
+  cost: 75 gp
+  speed: 60 ft.
+  carries: 480 lb.
+  opens: true
+  text: |
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name">Riding Horse</p>
+
+    <p class="ab-statblock__type">Large beast, unaligned</p>
+
+    ---
+
+    **Armor Class** 10
+
+    **Hit Points** 13 (2d10 + 2)
+
+    **Speed** 60 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 16 (+3) | 10 (+0) | 12 (+1) | 2 (−4) | 11 (+0) | 7 (−2) |
+
+    ---
+
+    **Senses** passive Perception 10
+
+    **Languages** —
+
+    **Challenge** 1/4 (50 XP)
+
+    ---
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Hooves.*** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 8 (2d4 + 3) bludgeoning damage.
+
+    </div>
+
+- name: Warhorse
+  section: Mounts and Other Animals
+  cost: 400 gp
+  speed: 60 ft.
+  carries: 540 lb.
+  opens: true
+  text: |
+    <div class="ab-statblock">
+
+    <p class="ab-statblock__name">Warhorse</p>
+
+    <p class="ab-statblock__type">Large beast, unaligned</p>
+
+    ---
+
+    **Armor Class** 11
+
+    **Hit Points** 19 (3d10 + 3)
+
+    **Speed** 60 ft.
+
+    ---
+
+    | STR | DEX | CON | INT | WIS | CHA |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | 18 (+4) | 12 (+1) | 13 (+1) | 2 (−4) | 12 (+1) | 7 (−2) |
+
+    ---
+
+    **Senses** passive Perception 11
+
+    **Languages** —
+
+    **Challenge** 1/2 (100 XP)
+
+    ---
+
+    ***Trampling Charge.*** If the horse moves at least 20 feet straight toward a creature and then hits it with a hooves attack on the same turn, that target must succeed on a DC 14 Strength saving throw or be knocked prone. If the target is prone, the horse can make another attack with its hooves against it as a bonus action.
+
+    <p class="ab-statblock__section">Actions</p>
+
+    ***Hooves.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 11 (2d6 + 4) bludgeoning damage.
+
+    </div>
+
+
+- name: Barding
+  section: "Tack, Harness, and Drawn Vehicles"
+  cost: "×4"
+  weight: "×2"
+  text: "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the *Player's Handbook*'s Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+- { name: Bit and Bridle, section: "Tack, Harness, and Drawn Vehicles", cost: 2 gp, weight: 1 lb. }
+- { name: Carriage, section: "Tack, Harness, and Drawn Vehicles", cost: 100 gp, weight: 600 lb. }
+- { name: Cart, section: "Tack, Harness, and Drawn Vehicles", cost: 15 gp, weight: 200 lb. }
+- { name: Chariot, section: "Tack, Harness, and Drawn Vehicles", cost: 250 gp, weight: 100 lb. }
+- name: Exotic Saddle
+  section: "Tack, Harness, and Drawn Vehicles"
+  cost: 60 gp
+  weight: 40 lb.
+  text: "An exotic saddle is required for riding any aquatic or flying mount."
+- { name: Feed, section: "Tack, Harness, and Drawn Vehicles", per: per day, cost: 5 cp, weight: 10 lb. }
+- name: Military Saddle
+  section: "Tack, Harness, and Drawn Vehicles"
+  cost: 20 gp
+  weight: 30 lb.
+  text: "A military saddle braces the rider, helping you keep your seat on an active mount in battle. It gives you advantage on any check you make to remain mounted."
+- { name: Pack Saddle, section: "Tack, Harness, and Drawn Vehicles", cost: 5 gp, weight: 15 lb. }
+- { name: Riding Saddle, section: "Tack, Harness, and Drawn Vehicles", cost: 10 gp, weight: 25 lb. }
+- { name: Saddlebags, section: "Tack, Harness, and Drawn Vehicles", cost: 4 gp, weight: 8 lb. }
+- { name: Sled, section: "Tack, Harness, and Drawn Vehicles", cost: 20 gp, weight: 300 lb. }
+- { name: Stabling, section: "Tack, Harness, and Drawn Vehicles", per: per day, cost: 5 sp }
+- { name: Wagon, section: "Tack, Harness, and Drawn Vehicles", cost: 35 gp, weight: 400 lb. }
+
+- { name: Galley, section: Waterborne Vehicles, cost: "30,000 gp", speed: 4 mph }
+- { name: Keelboat, section: Waterborne Vehicles, cost: "3,000 gp", speed: 1 mph }
+- { name: Longship, section: Waterborne Vehicles, cost: "10,000 gp", speed: 3 mph }
+- { name: Rowboat, section: Waterborne Vehicles, cost: 50 gp, speed: 1½ mph }
+- { name: Sailing Ship, section: Waterborne Vehicles, cost: "10,000 gp", speed: 2 mph }
+- { name: Warship, section: Waterborne Vehicles, cost: "25,000 gp", speed: 2½ mph }

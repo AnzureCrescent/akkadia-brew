@@ -4,6 +4,12 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-18
+  system: dnd
+  title: Gear, tools and mounts
+  link: /dnd/adventuring-gear/
+  note: "The books' ordinary gear is on the site, with prices and weights, in one table you can search. Mundane Items is part of it now, so the acids, poisons, and whetblades are there too. Tools, Mounts and Vehicles, and Trade Goods have sections of their own. Rations cost 5 gp a day, and so do the ones inside a pack. An animal you buy works for you like any follower, and 5 gp of a trade good counts as one Tier 0 material."
+
 - date: 2026-12-16
   system: dnd
   title: A page for every room
@@ -91,13 +97,13 @@
 - date: 2026-12-15
   system: dnd
   title: Resins
-  link: /dnd/mundane-items/#resins
+  link: /dnd/adventuring-gear/#resins
   note: "Mundane Items gets a Resins section: burning, flametongue and frost oils that add fire or cold to a weapon's hits for a minute, and silver oil, which makes a weapon or five pieces of ammunition count as silvered for an hour. All have formulas on Recipes. Basic poison now costs 50 gp, and the Magic Shop adds the restorative ointment, a jar of healing doses."
 
 - date: 2026-12-14
   system: dnd
   title: Alchemical concoctions
-  link: /dnd/mundane-items/#alchemical-concoctions
+  link: /dnd/adventuring-gear/#alchemical-concoctions
   note: "Mundane Items gets alchemical acid and fire to throw, each in four strengths from Tier 1 to supreme; the fire keeps burning until someone puts it out. Bombs gets the sticky bomb, a burst of web. The Magic Shop adds bottled wind, ten minutes of air in a bottle, and liquid lightning, a potion that makes you a bolt of lightning for a minute. All have formulas on Recipes."
 
 - date: 2026-12-14
@@ -128,7 +134,7 @@
 - date: 2026-12-13
   system: dnd
   title: Alchemical devices on Mundane Items
-  link: /dnd/mundane-items/#alchemical-devices
+  link: /dnd/adventuring-gear/#alchemical-devices
   note: "The bomboozler and the caltroozes left the Magic Shop: they're alchemy, not magic, so they're now gear in the new Alchemical Devices section of Mundane Items. The bomboozler costs 1,500 gp and now recharges with an orange catalyst, and a 1,000 gp upgrade raises its DCs to 16, rolls two effects and lets you plant it as a trap. The caltroozes cost 1,250 gp, and their spent caltrops deal plain piercing damage."
 
 - date: 2026-12-13
@@ -512,7 +518,7 @@
 - date: 2026-12-08
   system: dnd
   title: Mundane Items
-  link: /dnd/mundane-items/
+  link: /dnd/adventuring-gear/
   note: Alchemical concoctions, tools, trickware and whetblades, with a price list up top. A table lines up every whetblade affinity by the ability it adds, and the page now says how affinities are applied.
 
 - date: 2026-12-07

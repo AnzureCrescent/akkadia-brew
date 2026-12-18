@@ -372,7 +372,7 @@
 
     The staff regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff explodes in a harmless cloud of bird feathers and is lost forever.
   server: |
-    The staff's Quarterstaff tag means you can also fight with it as a [quarterstaff](/dnd/weapons/polearms/quarterstaff/); it isn't a magic weapon. For calls that come from your own mouth, with no charges, [bird calls](/dnd/mundane-items/#bird-calls) are ordinary gear.
+    The staff's Quarterstaff tag means you can also fight with it as a [quarterstaff](/dnd/weapons/polearms/quarterstaff/); it isn't a magic weapon. For calls that come from your own mouth, with no charges, [bird calls](/dnd/adventuring-gear/#bird-calls) are ordinary gear.
 
 - name: Wand of Scowls
   tier: 0
@@ -422,7 +422,7 @@
   text: |
     Whenever you roll this six-sided die, you can control which number it rolls.
   server: |
-    For a cheat anyone can buy with gold, and anyone can catch, [loaded dice](/dnd/mundane-items/#loaded-dice) are ordinary trickware.
+    For a cheat anyone can buy with gold, and anyone can catch, [loaded dice](/dnd/adventuring-gear/#loaded-dice) are ordinary trickware.
 
 - name: Dark Shard Amulet
   tier: 0
@@ -515,7 +515,7 @@
 
     If you use the pen to write on a creature that isn't a construct, the writing fades after 7 days.
   server: |
-    On the server, anyone can attune to a scribe's pen, and whoever is attuned to one can see and reveal what any of them writes. In the book, it needs attunement by a creature with the Mark of Scribing (a dragonmark of Eberron, which no one has here), and only those with the mark can see or reveal the invisible writing. For hidden writing anyone can buy with gold, [invisible ink](/dnd/mundane-items/#invisible-ink) is an ordinary alchemical concoction.
+    On the server, anyone can attune to a scribe's pen, and whoever is attuned to one can see and reveal what any of them writes. In the book, it needs attunement by a creature with the Mark of Scribing (a dragonmark of Eberron, which no one has here), and only those with the mark can see or reveal the invisible writing. For hidden writing anyone can buy with gold, [invisible ink](/dnd/adventuring-gear/#invisible-ink) is an ordinary alchemical concoction.
 
 - name: Spies' Murmur
   tier: 0
@@ -617,7 +617,7 @@
   text: |
     This gold-threaded tassel was designed by a warrior who always lost their favorite weapons during battle on the road. You can spend 10 minutes to attach this tassel to the handle of one weapon or detach it from a weapon. While the tassel is attached to a weapon, the weapon is magical. When you throw the weapon as part of an attack on your turn, whether it hits or misses, the weapon flies back into your hand a moment later.
   server: |
-    The tassel is Tier 1, so it takes a loadout slot: the weapon it's on is a magic weapon while it's attached. For the same reason, that weapon can't use a [whetblade affinity](/dnd/mundane-items/#whetblades) while the tassel is on it.
+    The tassel is Tier 1, so it takes a loadout slot: the weapon it's on is a magic weapon while it's attached. For the same reason, that weapon can't use a [whetblade affinity](/dnd/adventuring-gear/whetblades/) while the tassel is on it.
 
 - name: Lady's Veil
   tier: 0

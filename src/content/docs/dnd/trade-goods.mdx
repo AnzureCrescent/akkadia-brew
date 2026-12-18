@@ -1,0 +1,18 @@
+---
+title: Trade Goods
+description: What food, spices, metals, cloth and livestock are worth by the pound, the yard or the head.
+srd: true
+tableOfContents: false
+---
+
+import GearTable from '~/components/dnd/GearTable.astro';
+
+{/* The goods are in src/content/dnd/trade-goods.yaml. */}
+
+Most wealth is not in coins. It is measured in livestock, grain, land, rights to collect taxes, or rights to resources (such as a mine or a forest). Guilds, nobles, and royalty regulate trade, and guilds set prices for the goods or services that they control.
+
+Merchants commonly exchange trade goods without using currency. Like gems and art objects, trade goods retain their full value in the market and can be used as currency.
+
+For [crafting](/dnd/crafting/), 5 gp worth of a trade good is one [Tier 0 material](/dnd/crafting/#tier-0-materials). The last column shows how much of each that is.
+
+<GearTable page="trade" name="Goods" columns={['amount', 'cost', 'tier0']} />

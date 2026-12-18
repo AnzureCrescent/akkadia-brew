@@ -154,7 +154,7 @@
 - name: Poisoner
   summary: "Proficiency with the poisoner's kit, and brew poisons and antitoxin with reagent dice."
   text: |
-    Your research into poisonous compounds has taught you how to concoct lethal toxins. You gain proficiency with the poisoner's kit. Additionally, when you brew potions with your reagent dice, you can also brew [poisons](#poisons) that cost 1 or 2 reagent dice, and two doses of [antitoxin](/dnd/mundane-items/#antitoxin) for 1 reagent die. Your poisons use your Alchemy DC or the DC in their description, whichever is higher.
+    Your research into poisonous compounds has taught you how to concoct lethal toxins. You gain proficiency with the poisoner's kit. Additionally, when you brew potions with your reagent dice, you can also brew [poisons](#poisons) that cost 1 or 2 reagent dice, and two doses of [antitoxin](/dnd/adventuring-gear/#antitoxin) for 1 reagent die. Your poisons use your Alchemy DC or the DC in their description, whichever is higher.
 
 - name: Precision Explosives
   summary: "Keep one creature in your bomb's blast completely safe."
