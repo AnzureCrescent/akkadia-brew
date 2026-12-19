@@ -539,7 +539,7 @@
   gives: [defense]
   summary: "A labyrinth in place of your front door, with room for your monsters."
   text: |
-    The maze replaces the structure's entrance, and anyone who can't fly has to cross it to get in. When you build it, you can include a secret passage around it at no extra cost.
+    The maze replaces the structure's entrance, and anyone who can't fly has to cross it to get in. When you build it, you can include a [secret passage](/dnd/buildings/room-modifications/secret-passage/) around it at no extra cost.
 
     Crossing it takes as many successful Intelligence (Investigation) or Wisdom (Survival) checks as half the structure's Space Points, rounded up. The DC is 10 plus that same number, and each check takes 1 hour. Someone who fails three in a row is lost, and starts counting successes again from 0. A group makes one check together, with advantage if someone proficient in the skill helps. You, your allies, anyone who knows the maze, and any creature with a climbing speed also have advantage.
 
@@ -606,7 +606,7 @@
   gives: [defense]
   summary: "A hidden mithral shelter that keeps four people alive for as long as they need."
   text: |
-    The safe room is hidden somewhere in the structure, behind mithral walls that open only to a command word its owners know. Even a secret passage into it leaves you outside those walls. They have AC 21 and 40 hit points, and can be hurt only by acid, fire, force, or necrotic damage. Damage that doesn't bring them to 0 hit points at once does nothing.
+    The safe room is hidden somewhere in the structure, behind mithral walls that open only to a command word its owners know. Even a [secret passage](/dnd/buildings/room-modifications/secret-passage/) into it leaves you outside those walls, though a [teleportation rune](/dnd/buildings/room-modifications/teleportation-rune/) in the room takes you inside them. They have AC 21 and 40 hit points, and can be hurt only by acid, fire, force, or necrotic damage. Damage that doesn't bring them to 0 hit points at once does nothing.
 
     Inside there is clean air, water, preserved food, and beds for up to 4 creatures to live a modest lifestyle at no cost, for as long as they like. It can hold more: up to 6 live a poor lifestyle, up to 8 a squalid one, and up to 10 a wretched one. With more than 10, each creature inside gains 1 [Exhaust](/dnd/exhaust-and-stress/#exhaust) for every day it spends there.
 

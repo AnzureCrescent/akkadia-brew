@@ -13,7 +13,9 @@ export async function getStaticPaths() {
 	return (await getBuildings()).rooms.map((r) => ({ params: { room: r.anchor } }));
 }
 
-const r = (await getBuildings()).rooms.find((x) => x.anchor === Astro.params.room)!;
+const { rooms, mods } = await getBuildings();
+const r = rooms.find((x) => x.anchor === Astro.params.room)!;
+const anyRoom = mods.filter((m) => !m.room.href);
 const plain = (h: string) => h.replace(/<[^>]+>/g, '');
 ---
 
@@ -35,6 +37,7 @@ const plain = (h: string) => h.replace(/<[^>]+>/g, '');
 		{r.also && <p><b>Can also be:</b> {r.also}</p>}
 		{r.freeIn.length > 0 && <p><b>Free with:</b> {r.freeIn.map((s, i) => <>{i > 0 && ', '}<a href={s.href}>{s.name}</a></>)}</p>}
 		{r.many && <p>It can be built more than once.</p>}
+		{anyRoom.length > 0 && <p><b>Modifications for any room:</b> {anyRoom.map((m, i) => <>{i > 0 && ', '}<a href={m.href}>{m.name}</a></>)}</p>}
 	</div>
 	<h2>What It Does</h2>
 	<div class="ab-broom">
@@ -55,7 +58,7 @@ const plain = (h: string) => h.replace(/<[^>]+>/g, '');
 		{r.mods.length > 0 && (
 			<>
 				<h3>Modifications</h3>
-				{r.mods.map((m) => <p><a href={m.href}><b>{m.name}</b></a>. <Fragment set:html={m.html.trim().replace(/^<p>|<\/p>$/g, '')} /></p>)}
+				{r.mods.map((m) => <p><a href={m.href}><b>{m.name}</b></a>. <Fragment set:html={m.summaryHtml} /></p>)}
 			</>
 		)}
 	</div>

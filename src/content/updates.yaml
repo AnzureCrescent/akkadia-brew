@@ -4,6 +4,12 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-19
+  system: dnd
+  title: Modifications for any room
+  link: /dnd/buildings/rooms/#room-modifications
+  note: "Any room in your building can now be hidden behind a bookcase, joined to another by a secret passage or a teleportation rune, or moved to a pocket dimension where you set the gravity and the time. If time runs twice as fast in there, every DT you spend in the room counts as 2, so a smithy or an alchemist's lab works in half the time. You can also trap a room, with anything from a simple pit to a sphere of annihilation, or ward it with a spell that never ends, such as zone of truth or an antimagic field."
+
 - date: 2026-12-18
   system: dnd
   title: Gear, tools and mounts

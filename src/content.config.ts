@@ -394,8 +394,8 @@ const magicItem = z.strictObject({
  *
  * With `fields`, those fields are rendered the same way too (each one that an entry has) and handed
  * to the entry as html: { <field>: '<p>…</p>' }. src/content/dnd/materials.yaml uses this for a
- * material's lore and its weapon and armor effects. An entry's variants (a magic item's Tiers) that
- * have a text: of their own get html: { text, extra, server } the same way.
+ * material's lore and its weapon and armor effects. An entry's variants (a magic item's Tiers) or options
+ * (a room modification's traps) that have a text: of their own get html: { text, extra, server } the same way.
  */
 function markdownListLoader(path: string, fields: string[] = []): Loader {
 	return {
@@ -415,7 +415,7 @@ function markdownListLoader(path: string, fields: string[] = []): Loader {
 						const fileURL = new URL(`#${name}-${field}`, url);
 						html[field] = (await renderMarkdown(String(entry[field]), { fileURL })).html;
 					}
-					const versions = entry.variants as Record<string, unknown>[] | undefined;
+					const versions = (entry.variants ?? entry.options) as Record<string, unknown>[] | undefined;
 					if (versions?.some((v) => v.text != null)) {
 						for (const v of versions) {
 							const rendered: Record<string, string> = {};
@@ -910,10 +910,34 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			flavor: text,
+			/** A room in rooms.yaml, or any, or any two. */
 			room: text,
 			days: z.number().int().min(1),
-			materials: z.array(z.strictObject({ type: text, count: z.number().int().min(1), link: text.optional() })).min(1),
+			needs: text.optional(),
+			/** Left out when each option has its own (src/lib/dnd/buildings.ts checks it). */
+			materials: z.array(z.strictObject({ type: text, count: z.number().int().min(1), link: text.optional() })).min(1).optional(),
+			summary: text.optional(),
 			text: text,
+			/** It has System Reference Document text, so its page shows the SRD line at the bottom. */
+			srd: z.literal(true).optional(),
+			/** What one option is called: Trap. */
+			option: text.optional(),
+			options: z
+				.array(
+					z.strictObject({
+						name: text,
+						takes: z.array(buildingType).min(1),
+						count: z.number().int().min(1),
+						/** When count buys one of several (an unseen servant): what one is, and the most a room can have. */
+						each: z.strictObject({ what: text, max: z.number().int().min(2) }).optional(),
+						needs: text.optional(),
+						summary: text,
+						text: text,
+						html: z.record(z.string(), z.string()).optional(),
+					}),
+				)
+				.min(2)
+				.optional(),
 			html: z.record(z.string(), z.string()).optional(),
 		}),
 	}),

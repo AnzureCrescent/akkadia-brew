@@ -1,0 +1,40 @@
+---
+/**
+ * What a room modification lets you choose from (Trapped's ten traps, Warded's eight spells): one table whose rows open to the full
+ * rules, each with its own price and needs (the ab-inv table). Data: options in room-modifications.yaml.
+ */
+import type { ModOption } from '../../lib/dnd/buildings';
+interface Props {
+	option: string;
+	options: ModOption[];
+}
+const { option, options } = Astro.props;
+---
+
+<div class="ab-inv-table ab-inv-table--options" data-ab-options>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>{option}</span><span>Price in materials</span><span>What it does</span>
+	</div>
+	{options.map((o) => (
+		<details class="ab-inv" id={o.anchor}>
+			<summary class="ab-inv-row">
+				<span class="ab-inv__name">{o.name}</span>
+				<span class="ab-build__bill ab-bill"><b>{o.value.toLocaleString('en-US')} gp</b>{o.each && <small>for each {o.each.what}, up to {o.each.max}</small>}<small>{o.type}</small></span>
+				<span class="ab-inv__sum"><span set:html={o.summaryHtml} />{o.needs && <small class="ab-build__needs">Needs {o.needs}</small>}</span>
+			</summary>
+			<div class="ab-inv__body" set:html={o.html} />
+		</details>
+	))}
+</div>
+
+<script>
+	/** Opens the row a #link points at. */
+	const open = () => {
+		const row = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+		if (!(row instanceof HTMLDetailsElement) || !row.closest('[data-ab-options]')) return;
+		row.open = true;
+		row.scrollIntoView({ block: 'start' });
+	};
+	addEventListener('hashchange', open);
+	open();
+</script>

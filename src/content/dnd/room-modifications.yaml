@@ -1,8 +1,285 @@
 # What you can add to one room (Buildings → Rooms → Room Modifications). Each one has its own page,
 # /dnd/buildings/room-modifications/<modification>/.
-#   name, flavor (what it's like), room (the one it goes in, as named in rooms.yaml), days (of work),
-#   materials (what it takes: type, how many of Tier 1, and the material's own box when it has a name), text (what it does).
+#   name, flavor (what it's like), room (the one it goes in, as named in rooms.yaml, or any, or any two), days (of work),
+#   needs (what it takes besides materials), materials (what it takes: type, how many of Tier 1, and the material's
+#   own box when it has a name; "Gems or Essences" is any mix of the two), summary (one line for the table on Rooms,
+#   when the text is too long for it), text (what it does), srd (true when it has text from the SRD).
+# One that lets you choose a kind has option (what a kind is called) and options instead of materials. Each has a
+#   name, takes (its types of material, any mix), count (how many of Tier 1), each (when count buys one of several:
+#   what one is, and max, the most you can have), needs, summary and text.
 
+# ---------- For any room ----------
+- name: "Extra-Dimensional"
+  flavor: "The air in here is thick, and breathing takes a little more effort. Outside the windows there's no ground, only stars and comets falling through a pale, swirling sky."
+  room: any
+  days: 30
+  needs: "someone who can cast 8th-level spells"
+  materials:
+    - { type: Gems or Essences, count: 300 }
+  summary: "The room moves to a pocket dimension, where you set the gravity and the time. At double time, each DT spent in it counts as 2."
+  text: |
+    The room's door becomes a portal to a pocket dimension, with the room inside it. When you finish the modification, you decide how gravity and time work in there, and you can't change them later. Gravity can be anywhere from half to twice as strong as outside, and time can run anywhere from half as fast to twice as fast.
+
+    The [DT](/dnd/checkpoints-and-downtime/#downtime-dt) you spend in the room follows its time. If it runs twice as fast, each DT counts as 2, on top of the time that the room itself, such as a [smithy](/dnd/buildings/rooms/smithy/) or an [alchemist's lab](/dnd/buildings/rooms/alchemists-lab/), and your [helpers](/dnd/crafting/#helpers) already save you.
+
+    The room is on a plane of its own, which keeps it and whoever is inside safe from *scrying*, tracking, and anything else that can't cross from one plane to another.
+
+- name: "Hidden"
+  flavor: "There's a room here that most people never see. The way in is behind a tapestry, or a bookcase that isn't one, or a switch nobody would think to press."
+  room: any
+  days: 8
+  materials:
+    - { type: "Wood, Cloth, or Metal", count: 50 }
+  summary: "Nobody finds the room or its way in without two DC 15 checks, except you and the allies you choose."
+  text: |
+    The room is hidden from view, and only you and the allies you choose know the way in. Anyone else has to succeed on a DC 15 Intelligence (Investigation) check to discover that there's a hidden room, and then on a DC 15 Dexterity (Sleight of Hand) check to work out how to open it.
+
+- name: "Secret Passage"
+  flavor: "There's a draft in this room even with everything shut. It comes from behind the wall, where a narrow passage runs to another room, and only a few people know how to open it."
+  room: any two
+  days: 8
+  needs: "two finished rooms, in a structure of 4 Space Points or more"
+  materials:
+    - { type: Stone or Wood, count: 50 }
+  summary: "A hidden way between two rooms. Nobody finds it or opens it without two DC 15 checks, except you and the allies you choose."
+  text: |
+    The passage joins two rooms of the structure, behind the walls, under the floors, and out of sight. You pay for it once, not once for each room. If one of the rooms is [extra-dimensional](/dnd/buildings/room-modifications/extra-dimensional/), that end of the passage is a portal too.
+
+    You and the allies you choose know how to open it from either end, and can move freely between the two rooms. Anyone else has to succeed on a DC 15 Intelligence (Investigation) check to discover that there's a secret passage, and then on a DC 15 Dexterity (Sleight of Hand) check to work out how to open it.
+
+    A room can have several secret passages, as long as each one leads to a different room.
+
+- name: "Teleportation Rune"
+  flavor: "Somewhere in this room there's a small carving of a gate, on a flagstone, on a beam, or under a table. Most people take it for decoration. A few use it as a door."
+  room: any
+  days: 13
+  needs: "a structure of 4 Space Points or more, and someone who can cast 5th-level spells"
+  materials:
+    - { type: "Stone, Gems, or Essences", count: 70 }
+  summary: "Touch it, say its command word, and you're in any other room with a rune. One by itself does nothing."
+  text: |
+    When you finish the first rune in a structure, choose its command word. Every rune you add to the same structure later shares it.
+
+    Any creature that touches a rune and speaks the command word can teleport at once to any other room of its choice in the structure that also has one, even an [extra-dimensional](/dnd/buildings/room-modifications/extra-dimensional/) room. In a fight, this takes an action.
+
+    Each room needs its own rune, and one by itself does nothing until there's another in a different room.
+
+- name: "Trapped"
+  flavor: "This room hides a deadly secret, and only you know where it may be found."
+  room: any
+  days: 4
+  srd: true
+  summary: "One of ten traps, from a simple pit to a *sphere of annihilation*. You and the people you trust know how to get past it."
+  text: |
+    When you build this modification, choose one of the traps below. Each one has its own price, and most need someone who knows how to make it. A room can have more than one trap, and you build and pay for each one separately.
+
+    You, your followers, and the allies you choose know where the trap is and how to get past it. Some traps are used up when they go off, such as the net or the darts. They're ready again by your next session, at no cost.
+
+    You can load the darts, the needle, or the spikes of a pit with an [injury poison](/dnd/crafting/poisoncraft/#injury). One dose is enough for the whole trap, and it keeps until the trap goes off. It takes the place of the trap's own poison, if it has one, and uses its own effect and DC.
+  option: Trap
+  options:
+    - name: "Falling Net"
+      takes: [Cloth, Metal]
+      count: 15
+      needs: "someone proficient in Survival or with nets"
+      summary: "Drops on a 10-foot square and leaves whoever is under it restrained."
+      text: |
+        A trip wire 3 inches off the floor drops a net from the ceiling onto a 10-foot square. Everyone under it is restrained, and whoever fails a DC 10 Strength saving throw is also knocked prone. A creature can use its action to make a DC 10 Strength check, and frees itself or another creature within its reach on a success. The net has AC 10 and 20 hit points. Dealing 5 slashing damage to it destroys a 5-foot square of it, which frees anyone caught there.
+
+        The DC to spot the wire and the net is 10. Cutting the wire without setting off the trap takes a DC 15 Dexterity check with thieves' tools, or with any edged weapon or tool at disadvantage. On a failure, the net falls.
+
+    - name: "Fire-Breathing Statue"
+      takes: [Stone, Metal, Essences]
+      count: 25
+      needs: "someone who can cast 2nd-level spells, or who is proficient with alchemist's supplies"
+      summary: "Breathes a 30-foot cone of fire for 4d10 damage, every time someone steps on its plate."
+      text: |
+        When more than 20 pounds are placed on a hidden pressure plate, a statue nearby breathes fire in a 30-foot cone. The statue can be of anything, such as a dragon or a wizard casting a spell. Each creature in the cone must make a DC 13 Dexterity saving throw, taking 4d10 fire damage on a failed save, or half as much on a successful one.
+
+        The DC to spot the plate, or the faint scorch marks on the floor and walls, is 15. *Detect magic* shows an aura of evocation around the statue. An iron spike or something similar wedged under the plate keeps the trap from going off, and a successful *dispel magic* (DC 13) cast on the statue destroys the trap.
+
+    - name: "Pit, Simple"
+      takes: [Stone, Wood]
+      count: 10
+      summary: "A 10-foot hole under a cloth."
+      text: |
+        A hole 10 feet deep, covered by a large cloth that's anchored at its edges and hidden under dirt and debris. Anyone who steps on the cloth falls in, pulls it down with them, and takes 1d6 bludgeoning damage from the fall.
+
+        The DC to spot the pit is 10.
+
+    - name: "Pit, Hidden"
+      takes: [Stone, Wood]
+      count: 20
+      needs: "someone proficient in Survival or with carpenter's tools or mason's tools"
+      summary: "A 20-foot hole under a cover that looks like the rest of the floor."
+      text: |
+        A pit 20 feet deep, with a cover made of the same material as the floor around it. When a creature steps on the cover, it swings open like a trapdoor. The creature falls in and takes 2d6 bludgeoning damage from the fall.
+
+        A DC 15 Wisdom (Perception) check notices that nobody walks on that part of the floor, and a DC 15 Intelligence (Investigation) check confirms that it's the cover of a pit. An iron spike or something similar wedged between the cover and the floor keeps it from opening, and so does *arcane lock* or similar magic.
+
+    - name: "Pit, Locking"
+      takes: [Stone, Wood, Metal]
+      count: 30
+      needs: "someone proficient in Sleight of Hand or with smith's tools or thieves' tools"
+      summary: "A hidden pit that snaps shut over whoever falls in."
+      text: |
+        This is a [hidden pit](#pit-hidden), found and wedged shut the same way, but its cover works with a spring. After a creature falls in, the cover snaps shut and traps it inside.
+
+        Prying the cover open takes a DC 20 Strength check, and it can also be smashed. A character in the pit who can see the spring and reach it can disable it with a DC 15 Dexterity check with thieves' tools.
+
+    - name: "Pit, Spiked"
+      takes: [Stone, Wood, Metal]
+      count: 40
+      needs: "someone proficient in Survival or with smith's tools, and whoever the hidden or the locking pit needs if it's one of those"
+      summary: "A 20-foot pit of any kind, with spikes at the bottom for 2d10 more damage."
+      text: |
+        This is a [simple](#pit-simple), [hidden](#pit-hidden), or [locking](#pit-locking) pit, whichever you choose for the same price, with sharpened wooden or iron spikes at the bottom. It's 20 feet deep. Whoever falls in takes 2d10 piercing damage from the spikes, on top of the 2d6 bludgeoning damage from the fall.
+
+    - name: "Poison Darts"
+      takes: [Wood, Metal, Catalysts]
+      count: 30
+      needs: "someone proficient in Survival or with a poisoner's kit"
+      summary: "Four darts at +8 to hit, each with 2d10 poison damage."
+      text: |
+        When more than 20 pounds are placed on a hidden pressure plate, four poison-tipped darts shoot from tubes in the walls. Each dart makes a ranged attack with a +8 bonus against a random target within 10 feet of the plate, and it makes no difference whether the target can be seen. A target that's hit takes 1d4 piercing damage and must make a DC 15 Constitution saving throw, taking 2d10 poison damage on a failed save, or half as much on a successful one.
+
+        The DC to spot the tiny holes in the walls is 15. A DC 15 Intelligence (Investigation) check finds the plate, from differences in the mortar and stone around it. An iron spike or something similar wedged under the plate keeps the trap from going off, and cloth or wax stuffed in the holes keeps the darts in.
+
+    - name: "Poison Needle"
+      takes: [Metal, Catalysts]
+      count: 25
+      needs: "someone proficient in Survival or with a poisoner's kit"
+      summary: "Guards a lock, with 2d10 poison damage and an hour of being poisoned for whoever opens it."
+      text: |
+        A needle is hidden in the lock of a chest, or in something else that can be opened. When someone opens it without the right key, or tries to pick the lock and fails, the needle springs out 3 inches. A creature within its reach takes 1 piercing damage and 2d10 poison damage, and must succeed on a DC 15 Constitution saving throw or be poisoned for 1 hour.
+
+        A DC 20 Intelligence (Investigation) check notices that the lock was altered to fit the needle. A DC 15 Dexterity check with thieves' tools takes the needle out.
+
+    - name: "Rolling Sphere"
+      takes: [Stone]
+      count: 40
+      needs: "someone proficient in Survival or with mason's tools"
+      summary: "A 10-foot ball of stone that rolls 60 feet a turn and deals 10d10 damage to whoever it runs over."
+      text: |
+        When 20 pounds or more are placed on a hidden pressure plate, a trapdoor in the ceiling opens and drops a ball of solid stone 10 feet in diameter. Everyone there rolls initiative, and so does the sphere, with a +8 bonus. On its turn, it moves 60 feet in a straight line. It can move through creatures' spaces, and they can move through its space as difficult terrain. When it enters a creature's space, or a creature enters its space while it's rolling, that creature must succeed on a DC 15 Dexterity saving throw or take 10d10 bludgeoning damage and be knocked prone.
+
+        The sphere stops when it hits a wall or something similar. It can't turn corners, but it does follow a gentle curve in a passage. As an action, a creature within 5 feet of it can make a DC 20 Strength check to slow it down by 15 feet. Once its speed is 0, it stops and is no longer a threat.
+
+        A DC 15 Wisdom (Perception) check spots the trapdoor and the plate, and a DC 15 Intelligence (Investigation) check on the floor or the ceiling finds them from differences in the stone. An iron spike or something similar wedged under the plate keeps the trap from going off.
+
+    - name: "Sphere of Annihilation"
+      takes: [Stone, Gems, Essences]
+      count: 100
+      needs: "someone who can cast 7th-level spells"
+      summary: "A stone face on the wall whose mouth destroys anything that enters it."
+      text: |
+        Magical darkness fills the open mouth of a stone face carved into a wall. The mouth is round and 2 feet in diameter. No sound comes out of it, no light shows what's inside, and any matter that goes in is destroyed at once. Anything that touches the darkness without being swallowed whole takes 4d10 force damage.
+
+        A DC 20 Intelligence (Arcana) check reveals that there's a *sphere of annihilation* in the mouth. Nobody can control this one or move it, but in everything else it's like any other.
+
+- name: "Warded"
+  flavor: "The magical energy of a persistent spell suffuses this room, protecting it or providing some less obvious, more obscure benefit."
+  room: any
+  days: 4
+  needs: "someone who can cast the spell"
+  srd: true
+  summary: "The room is always under one of eight spells, from an *alarm* to an *antimagic field*."
+  text: |
+    When you build this modification, choose one of the spells below, each with its own price. The room is under that spell all the time, and the spell fills the whole room. A room can have several wards, as long as each one is a different spell, and you build and pay for each one separately.
+
+    The spell works as if it were cast at its lowest level, with a save DC of 15, and you and the allies you choose count as its casters. Some spells have something to choose, such as the creatures a *magic circle* keeps out. You choose it when you build the ward, and to change it you have to build and pay for the ward again.
+
+    *Dispel magic* can end a ward only at 7th level or higher, and even then it comes back after a session in which you use the building.
+  option: Spell
+  options:
+    - name: "Alarm"
+      takes: [Metal, Gems, Essences]
+      count: 20
+      summary: "Warns you when someone comes in who shouldn't."
+      text: |
+        The alarm goes off whenever a Tiny or larger creature touches or enters the room, unless it's you, one of your followers, or an ally you choose.
+
+        When you build the ward, choose whether the alarm is mental or audible. A mental one is a ping in your mind, and in the minds of the allies you choose, as long as you're within 1 mile of the room. It wakes you if you're asleep. An audible one sounds like a hand bell for 10 seconds, and can be heard within 60 feet.
+
+    - name: "Animate Objects"
+      takes: [Wood, Metal, Essences]
+      count: 60
+      summary: "Up to ten objects in the room come alive and attack your enemies."
+      text: |
+        When you build the ward, choose up to ten nonmagical objects in the room. A Medium object counts as two, a Large one as four, and a Huge one as eight. They come alive, with the statistics below, and they never leave the room.
+
+        The objects can sense what a creature intends. When one that's hostile to you has spent at least 1 minute in the room, they attack it without being told. Once per round, you or an ally in the room can also use a bonus action to command them.
+
+        An object that drops to 0 hit points is an ordinary object again. It comes back to life by your next session, at no cost.
+
+        | Size | HP | AC | Attack | Str | Dex |
+        |:-----|:--:|:--:|:-------|:---:|:---:|
+        | Tiny | 20 | 18 | +8 to hit, 1d4 + 4 damage | 4 | 18 |
+        | Small | 25 | 16 | +6 to hit, 1d8 + 2 damage | 6 | 14 |
+        | Medium | 40 | 13 | +5 to hit, 2d6 + 1 damage | 10 | 12 |
+        | Large | 50 | 10 | +6 to hit, 2d10 + 2 damage | 14 | 10 |
+        | Huge | 80 | 10 | +8 to hit, 2d12 + 4 damage | 18 | 6 |
+
+        Each object is a construct with Constitution 10, Intelligence and Wisdom 3, and Charisma 1. It has blindsight out to 30 feet, and is blind beyond that. Its speed is 30 feet, or a flying speed of 30 feet if it has no legs or anything else to move with, and then it can hover. If it's fixed to something, such as a chain bolted to a wall, its speed is 0. It attacks with a slam against a creature within 5 feet, which deals bludgeoning damage, or slashing or piercing if the DM thinks its shape calls for it.
+
+    - name: "Antimagic Field"
+      takes: [Metal, Gems, Essences]
+      count: 90
+      summary: "No magic works in the room, not even yours."
+      text: |
+        Nobody can cast a spell in the room, you and your allies included. Any other spell or magical effect stops working while it's in there, and one cast from outside can't reach in. Magic items work as ordinary ones, and creatures summoned or created by magic disappear. Only the magic of an artifact or a god still works.
+
+        Nobody can teleport in or out, and any portal in the room stays closed. The field also stops the magic of the room itself, its other wards, and its [teleportation rune](/dnd/buildings/room-modifications/teleportation-rune/). The door of an [extra-dimensional](/dnd/buildings/room-modifications/extra-dimensional/) room is a portal, so with this ward nobody can go in or out.
+
+        *Dispel magic* does nothing to this ward, whatever its level.
+
+    - name: "Circle of Power"
+      takes: [Gems, Essences]
+      count: 60
+      summary: "You and your allies resist magic better while you're in the room."
+      text: |
+        While you and the allies you choose are in the room, you have advantage on saving throws against spells and other magical effects. If you succeed on one that would still deal half damage to you, you take no damage instead.
+
+    - name: "Magic Circle"
+      takes: [Metal, Gems, Essences]
+      count: 40
+      summary: "Keeps out celestials, elementals, fey, fiends, or undead, or keeps them in."
+      text: |
+        When you build the ward, choose one or more of these kinds of creatures: celestials, elementals, fey, fiends, or undead. Then choose whether the circle keeps them out or in.
+
+        If it keeps them out, a creature of those kinds can't willingly enter the room on foot or by any other nonmagical means, and it has to succeed on a DC 15 Charisma saving throw to get in by teleporting or from another plane. It has disadvantage on attack rolls against anyone in the room, and can't charm, frighten, or possess them.
+
+        If it keeps them in, it works the other way around. A creature of those kinds can't leave the room, and the circle protects everyone outside it.
+
+    - name: "Reverse Gravity"
+      takes: [Stone, Metal, Essences]
+      count: 80
+      summary: "Whoever comes in falls to the ceiling."
+      text: |
+        Any creature or object that comes into the room and isn't anchored to the floor falls to the ceiling, and takes the same damage as from any other fall of that height. This includes you and your allies. A creature that can reach something fixed can make a DC 15 Dexterity saving throw to grab onto it and not fall.
+
+    - name: "Unseen Servant"
+      takes: [Wood, Cloth, Essences]
+      count: 10
+      each: { what: servant, max: 10 }
+      summary: "Invisible servants who fetch, clean, and pour the wine."
+      text: |
+        You pay for each servant, and the room can have up to 10. They respond to the wishes of you and your allies, with simple tasks such as fetching things, cleaning, mending, folding clothes, lighting fires, or serving food and wine. They only work in this room, and they can't do a follower's [jobs](/dnd/buildings/followers/#jobs).
+
+        Each servant is an invisible, mindless force with no shape, AC 10, 1 hit point, and Strength 2, and it can't attack. If it drops to 0 hit points it disappears, and it comes back by your next session, at no cost.
+
+    - name: "Zone of Truth"
+      takes: [Gems, Essences]
+      count: 30
+      summary: "Whoever fails a save can't tell a lie in the room."
+      text: |
+        When you build the ward, choose whether it affects everyone, only you and your allies, or only your enemies.
+
+        A creature it affects has to make a DC 15 Charisma saving throw when it enters the room for the first time on a turn or starts its turn there. On a failed save, it can't tell a deliberate lie while it's in the room. You and the allies you choose know whether it succeeded or failed.
+
+        The creature knows about the spell, so it can refuse to answer, or be evasive as long as what it says is true.
+
+# ---------- For one room ----------
 - name: "Cold Storage"
   flavor: "A stone cellar lined with ice steel, where your breath turns to mist and last month's catch is as fresh as the day it was landed."
   room: Dining Hall

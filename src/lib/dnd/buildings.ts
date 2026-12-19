@@ -60,23 +60,47 @@ export interface Room {
 	flavor: string;
 	/** The structures that come with it for free. */
 	freeIn: { name: string; href: string }[];
+	/** The modifications that go only in this room. */
 	mods: RoomMod[];
 	summaryHtml: string;
 	textHtml?: string;
 	beforeHtml?: string;
 	afterHtml?: string;
 }
-/** Something added to one room: its materials are named ones, each in its own count of Tier 1. */
+/** Something added to one room: its materials are each in their own count of Tier 1. */
 export interface RoomMod {
 	name: string;
 	anchor: string;
 	href: string;
 	flavor: string;
-	room: { name: string; href: string };
+	/** The room it goes in. With no href, it fits any room: "Any", or "Any two" for one that joins two of them. */
+	room: { name: string; href?: string };
 	work: number;
+	needs?: string;
+	/** Empty when each option has its own price. */
 	materials: { type: string; value: number; href?: string }[];
+	/** One line for the table: its summary, or its text when that's one line already. */
+	summaryHtml: string;
+	html: string;
+	srd?: true;
+	/** The kinds to choose from (Trapped's traps, Warded's spells), each with its own price, and what one is called. */
+	option?: string;
+	options: ModOption[];
+}
+export interface ModOption {
+	name: string;
+	anchor: string;
+	/** "Wood, Stone, or Metal", any mix of them. */
+	type: string;
+	value: number;
+	/** When value buys one of several: what one is, and the most a room can have. */
+	each?: { what: string; max: number };
+	needs?: string;
+	summaryHtml: string;
 	html: string;
 }
+/** The cheapest and the dearest a modification's options get, in gp. */
+export const optionRange = (o: ModOption[]) => [Math.min(...o.map((x) => x.value)), Math.max(...o.map((x) => x.value * (x.each?.max ?? 1)))] as const;
 export interface Structure {
 	name: string;
 	anchor: string;
@@ -203,8 +227,12 @@ async function load() {
 	for (const x of structures) if (x.room && x.room !== 'any') x.room.freeIn.push({ name: x.name, href: x.href });
 
 	const mods: RoomMod[] = [...m].sort((a, b) => Number(a.id) - Number(b.id)).flatMap(({ data: d }) => {
+		if (!d.materials === !d.options) problems.push(`room-modifications.yaml: ${d.name} needs either materials or options that have their own, not both.`);
+		if (!d.options !== !d.option) problems.push(`room-modifications.yaml: ${d.name} needs option (what one is called) and options together.`);
+		problems.push(...findDuplicates((d.options ?? []).map((o) => ({ name: o.name, where: `room-modifications.yaml (${d.name}: ${o.name})` })), 'option', 'Each one gets its own link.'));
+		const any = { any: 'Any', 'any two': 'Any two' }[d.room];
 		const room = rooms.find((x) => x.anchor === slugify(d.room));
-		if (!room) {
+		if (!room && !any) {
 			problems.push(`room-modifications.yaml: ${d.name}'s room "${d.room}" isn't in rooms.yaml.`);
 			return [];
 		}
@@ -213,12 +241,26 @@ async function load() {
 			anchor: slugify(d.name),
 			href: withBase(`${ROOM_MODS_PAGE}${slugify(d.name)}/`),
 			flavor: curly(d.flavor),
-			room: { name: room.name, href: room.href },
+			room: room ? { name: room.name, href: room.href } : { name: any! },
 			work: d.days,
-			materials: d.materials.map((x) => ({ type: x.type, value: x.count * TIER_VALUES[1], href: x.link && withBase(x.link) })),
+			needs: d.needs && curly(d.needs),
+			materials: (d.materials ?? []).map((x) => ({ type: x.type, value: x.count * TIER_VALUES[1], href: x.link && withBase(x.link) })),
+			summaryHtml: d.summary ? inline(d.summary) : (d.html?.text ?? '').trim().replace(/^<p>|<\/p>$/g, ''),
 			html: d.html?.text ?? '',
+			srd: d.srd,
+			option: d.option,
+			options: (d.options ?? []).map((o) => ({
+				name: curly(o.name),
+				anchor: slugify(o.name),
+				type: anyOf(o.takes),
+				value: o.count * TIER_VALUES[1],
+				each: o.each,
+				needs: o.needs && curly(o.needs),
+				summaryHtml: inline(o.summary),
+				html: o.html?.text ?? '',
+			})),
 		};
-		room.mods.push(mod);
+		room?.mods.push(mod);
 		return [mod];
 	});
 	failOnProblems('src/content/dnd/structures.yaml, rooms.yaml and room-modifications.yaml', problems);

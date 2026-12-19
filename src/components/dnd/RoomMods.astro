@@ -1,7 +1,12 @@
 ---
 /** Every room modification in one table, each name linking its page (Rooms → Room Modifications). Data: room-modifications.yaml. */
-import { getBuildings, inTier } from '../../lib/dnd/buildings';
+import { getBuildings, inTier, optionRange } from '../../lib/dnd/buildings';
 const { mods } = await getBuildings();
+/** "10 to 100, depending on the trap", for one whose options have their own prices. */
+const range = (m: (typeof mods)[number]) => {
+	const [low, high] = optionRange(m.options);
+	return `${inTier(low, 1)} to ${inTier(high, 1)}, depending on the ${m.option!.toLowerCase()}`;
+};
 ---
 
 <div class="ab-scroll">
@@ -13,10 +18,10 @@ const { mods } = await getBuildings();
 			{mods.map((m) => (
 				<tr id={m.anchor}>
 					<td><b><a href={m.href}>{m.name}</a></b></td>
-					<td data-l="Room"><a href={m.room.href}>{m.room.name}</a></td>
-					<td data-l="Materials">{m.materials.map((x, i) => <>{i > 0 && ' and '}{inTier(x.value, 1)} {x.type}</>)}</td>
+					<td data-l="Room">{m.room.href ? <a href={m.room.href}>{m.room.name}</a> : m.room.name}</td>
+					<td data-l="Materials">{m.options.length > 0 ? range(m) : m.materials.map((x, i) => <>{i > 0 && ' and '}{inTier(x.value, 1)} {x.type}</>)}</td>
 					<td data-l="Work">{m.work}&nbsp;days</td>
-					<td data-l="What it does" set:html={m.html.trim().replace(/^<p>|<\/p>$/g, '')} />
+					<td data-l="What it does"><Fragment set:html={m.summaryHtml} />{m.needs && ` Needs ${m.needs}.`}</td>
 				</tr>
 			))}
 		</tbody>

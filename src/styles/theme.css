@@ -6009,6 +6009,21 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-inv-table--rooms .ab-inv-row {
 	grid-template-columns: minmax(9.5rem, 1fr) 3.2rem minmax(9rem, 1.05fr) minmax(0, 2.1fr);
 }
+.sl-markdown-content .ab-inv-table--options .ab-inv-row {
+	grid-template-columns: minmax(9rem, 1fr) minmax(8rem, 0.95fr) minmax(0, 2.4fr);
+}
+.sl-markdown-content .ab-inv-table--options .ab-bill {
+	align-content: start;
+}
+.sl-markdown-content .ab-inv-table--options details.ab-inv {
+	scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+}
+.sl-markdown-content .ab-build__needs {
+	display: block;
+	margin: 0.2rem 0 0;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
 .sl-markdown-content .ab-inv-table--structures .ab-inv-row {
 	grid-template-columns: minmax(9rem, 1.6fr) 3.2rem 4.3rem minmax(6rem, 1fr) 3.9rem minmax(6rem, 1fr);
 	gap: 0 0.75rem;
