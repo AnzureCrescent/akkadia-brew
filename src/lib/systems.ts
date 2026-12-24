@@ -21,13 +21,14 @@ export interface SystemInfo {
 /** The order here is the order of the tiles on the landing page. */
 export const SYSTEMS: SystemInfo[] = [
 	{ id: 'dnd', name: 'D&D 5e', subtitle: 'House Rules · Character Options · Equipment · Upgrades · Crafting · Buildings', theme: 'switchable' },
-	{ id: 'cyberpunk', name: 'Cyberpunk', subtitle: 'Coming soon', theme: 'dark' },
+	{ id: 'cyberpunk', name: 'Cyberpunk', subtitle: 'Roles · Martial Arts · More coming', theme: 'dark' },
 	{ id: 'ffrpg', name: 'Final Fantasy RPG', subtitle: '3rd edition · Coming soon', theme: 'dark' },
 ];
 
 /** Which game a page belongs to, from its URL. The landing page is the "hub". */
 export function sectionFromPath(pathname: string): Section {
-	const first = stripBase(pathname).split('/')[0];
+	// /es/dnd/ is the Spanish side of /dnd/.
+	const first = stripBase(pathname).replace(/^es\//, '').split('/')[0];
 	return (SYSTEMS.find((s) => s.id === first)?.id ?? 'hub') as Section;
 }
 

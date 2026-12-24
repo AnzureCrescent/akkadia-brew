@@ -1,0 +1,128 @@
+---
+title: Martial Arts
+description: The groups of martial arts styles, the move each group shares, and the special moves any style can use.
+---
+
+import ArtStyles from '~/components/cyberpunk/ArtStyles.astro';
+
+Martial arts work as in the core rulebook, which has the attack, its damage, and the Recovery move. Here every group of styles also has a move of its own, and there are more moves that any style can use. The [homebrew styles](/cyberpunk/martial-arts/styles/) have a page to themselves.
+
+A Martial Arts Special Move Resolution is your DEX + your skill in that style + 1d10. You roll it against a DV, or against the defender's DEX + Evasion + 1d10, as the move says.
+
+## Groups
+
+All Martial Arts belong to a specific Fighting Style. Each Fighting Style has its own unique Shared Move. As long as you have access to one of the Martial Arts Styles in a given Fighting Style through either your Martial Arts Skill or Mastery Role Ability, you can perform that particular Shared Move.
+
+Each Shared Move may be used once per turn and does not count toward your two Martial Arts-specific techniques. Unless otherwise stated, Shared Moves do no damage and do not cause Critical Injuries.
+
+The styles with a link are on this site, and the others are in the books.
+
+### Hand Arts
+
+<ArtStyles art="hand" books="Boxing, Karate, Kung Fu" />
+
+These styles focus on attacks using the hands. Though not necessarily exclusive to hand strikes, there may be some foot or other types of strikes, they aren't the primary means of attacks for these types of styles.
+
+**Breaking.** This Shared Move allows you to apply additional damage to materials and structures that act as cover. If you have a BODY lower than 8 and are attacking steel, or anytime you roll double sixes for damage against cover, make a Martial Arts Special Move Resolution to beat a DV13. If successful, you can damage steel or apply double your damage rolled to the cover.
+
+### Kick Arts
+
+<ArtStyles art="kick" books="Capoeira, Muay Thai, Taekwondo" />
+
+These styles focus on attacks using the feet. Though not necessarily exclusive to kick strikes, there may be some hand or other types of strikes, they aren't the primary means of attacks for these types of styles.
+
+**Power Leaps.** Whenever you decide to Jump during your Move Action, make a Martial Arts Special Move Resolution to beat a DV13. If successful, you can Jump for your full MOVE score instead of ½ your MOVE.
+
+### Combat Arts
+
+<ArtStyles art="combat" books="Arasaka-te, Drunken Fist, Krav Maga, Silat, Sov-System, Tai Chi, Thamoc, Thrash Sambo" />
+
+**Critical Force.** This Shared Move allows you to apply additional damage to any Critical Injuries you cause through your Martial Arts Special Moves or Special Attacks. Whenever you cause a Critical Injury as a result of your Martial Arts, make a Martial Arts Special Move Resolution to beat a DV15. If you succeed the Critical Injury damage is increased by 2 points. This applies to any Special Move Resolutions that do not cause damage due to Critical Injuries.
+
+### Control Arts
+
+<ArtStyles art="control" books="Aikido, Judo, Sumo, Wrestling" />
+
+These styles focus on controlling your opponent through grapples, throws, and submissions. Though not necessarily exclusive to these types of attacks, there may be other strikes, they aren't the primary means of attacks for these types of styles.
+
+**Martial Arts Grapple.** If you want to use your Martial Arts Skill instead of Brawling to Grab a target, make a Martial Arts Special Move Resolution to beat a DV13. If successful, you may use your Martial Arts Skill instead of Brawling to attempt a Grab.
+
+### Weapon Arts
+
+<ArtStyles art="weapon" books="Arnis, Gun Fu, Kendo, Kyudo, Militech Commando Training" />
+
+These styles heavily focus on their use of weapons and are highly specialized.
+
+**One With The Weapon.** When using a weapon related to your Weapon Art Style to make an Aimed Shot, make a Martial Arts Special Move Resolution to beat a DV15. If you succeed, you may make that Aimed Shot at a -6 penalty instead of -8.
+
+### Borg Arts
+
+<ArtStyles art="borg" books="Multiarm Melee, PanzerFaust" />
+
+These styles are all about being a full body borg. They rely on the heavy augmentation provided by the full body replacement cybernetics.
+
+**Inner Chrome.** Once per Turn, you can use the Martial Arts Special Move Resolution to attempt to beat a DV11. Add +2 to the DV for every piece of your cyberware that has been damaged, disabled, or otherwise rendered inoperable. If you succeed, your damaged, disabled, or otherwise rendered inoperable cyberware is no longer damaged, disabled, or rendered inoperable until the end of the combat.
+
+Until your next Turn, your cyberware is immune to being damaged, disabled, or rendered inoperable. If you have less than 0 Humanity when you succeed, and the DV you succeeded against was 15 or higher, these immunities extend until the end of the combat and extend to cyberware being destroyed or destroyed beyond repair.
+
+### Gun Arts
+
+<ArtStyles art="gun" books="Gun Fu" />
+
+These styles heavily focus on their use of guns and are highly specialized.
+
+**Hands Off That Iron.** Target a single foe and if you successfully perform a Martial Arts DV19, you spend your action to interrupt a foe ahead of you in the turn order, once per combat or before combat begins, to disarm a single foe of their equipped weapon. Cannot target cyberweapons.
+
+## Moves any style can use
+
+You need at least one point in a style to use these, and to meet the move's requirement.
+
+### Centered Focus
+
+*Still mind. Still hand.*
+
+**Requirement:** WILL 8 or higher.
+
+While engaged in melee, if you take the Run Action, make a DV15 Athletics Check. On a success, you gain a +1 bonus to Evasion checks until the start of your next turn.
+
+### Combat Roll
+
+*Hit the deck. Come up swinging.*
+
+**Requirement:** You are knocked prone. REF 8 or higher.
+
+When you are knocked prone by any effect, you may immediately move up to 2 m/yds (1 square) in any direction as part of the fall. This does not negate any effect that would knock you prone, but allows for repositioning.
+
+### Disarm
+
+*Empty hands don't shoot back.*
+
+**Requirement:** BODY 8 or higher. You are engaged in Melee combat with someone wielding a Melee Weapon.
+
+Replace your Attack action with a Disarm. Make a Martial Arts Special Move Resolution vs. the target's Evasion. On a success, the target must make an Athletics Check against your previous Martial Arts Special Move Resolution or have their wielded weapon knocked out of their hands up to 4 m/yds (2 squares) away. Disarm does no damage and cannot cause a Critical Injury.
+
+### Guarded Step
+
+*A backward step is a valid move in a fight.*
+
+**Requirement:** DEX 8 or higher. You have not moved this turn. You are not in a grapple.
+
+If you end your turn without moving and are not in a grapple, you gain a +1 bonus to your next Martial Arts Special Move Resolution until the end of your next turn.
+
+### Retaliation Stance
+
+*You first.*
+
+**Requirement:** You have not made an attack this turn. WILL 8 or higher.
+
+If you have not made an attack this turn, you may use your action to make a DV15 Martial Arts Special Move Resolution to enter a Retaliation Stance. Until the start of your next turn, if an enemy misses you with a melee attack, you may make one ROF1 Melee Attack against them in response. This can only be used once per round.
+
+### Vault
+
+*Tuck and tumble.*
+
+**Requirement:** MOVE 8.
+
+When you take the Move Action while adjacent to a low obstacle (e.g., cover, furniture, railing, car), you may make a DV15 Martial Arts Special Move Resolution to vault over it without needing an Athletics check. On a success, you ignore the movement penalty from obstacles this turn. You cannot move through enemy-occupied spaces or gain attack bonuses. This move cannot be used while you are in a grapple.
+
+Vault is a utilitarian movement technique, not a combat enhancer. It represents urban agility without infringing on Ghost Step or similar styles.

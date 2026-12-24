@@ -6,22 +6,28 @@
  * The choice is saved in the player's browser; ThemeProvider.astro reads it when a page loads.
  */
 import { Icon } from '@astrojs/starlight/components';
+import { isEs } from '../../lib/es';
 import { sectionFromPath, themeFor } from '../../lib/systems';
 
 const section = sectionFromPath(Astro.url.pathname);
+const es = isEs(Astro.url.pathname);
 const switchable = themeFor(section) === 'switchable';
 ---
 
 {
 	switchable && (
-		<ab-mode-switch data-section={section}>
+		<ab-mode-switch
+			data-section={section}
+			data-to-light={es ? 'Cambiar a modo claro' : 'Switch to light mode'}
+			data-to-dark={es ? 'Cambiar a modo oscuro' : 'Switch to dark mode'}
+		>
 			<button type="button" class="ab-mode">
 				<Icon name="moon" class="ab-mode__moon" />
 				<Icon name="sun" class="ab-mode__sun" />
 				<span class="ab-mode__label">
-					<span class="sr-only">Switch to </span>
-					<span class="ab-mode__to-dark">Dark mode</span>
-					<span class="ab-mode__to-light">Light mode</span>
+					<span class="sr-only">{es ? 'Cambiar a ' : 'Switch to '}</span>
+					<span class="ab-mode__to-dark">{es ? 'Modo oscuro' : 'Dark mode'}</span>
+					<span class="ab-mode__to-light">{es ? 'Modo claro' : 'Light mode'}</span>
 				</span>
 			</button>
 		</ab-mode-switch>
@@ -45,8 +51,10 @@ const switchable = themeFor(section) === 'switchable';
 	function showMode(mode: 'light' | 'dark') {
 		root.dataset.mode = mode;
 		root.dataset.theme = mode;
-		const title = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-		document.querySelectorAll<HTMLButtonElement>('ab-mode-switch button').forEach((b) => (b.title = title));
+		document.querySelectorAll<HTMLElement>('ab-mode-switch').forEach((s) => {
+			const b = s.querySelector('button');
+			if (b) b.title = (mode === 'dark' ? s.dataset.toLight : s.dataset.toDark) ?? '';
+		});
 	}
 
 	class ModeSwitch extends HTMLElement {

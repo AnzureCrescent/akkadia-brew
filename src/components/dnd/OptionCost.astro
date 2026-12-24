@@ -5,9 +5,12 @@
  * The first part is what it costs, the middle ones what it requires, and a last "Superiority"
  * means it can take a superiority die.
  */
+import { isEs, say } from '../../lib/es';
+
 interface Props {
 	line: string;
 }
+const es = isEs(Astro.url.pathname);
 const parts = Astro.props.line
 	.split('·')
 	.map((s) => s.trim())
@@ -17,7 +20,7 @@ const [cost, ...needs] = superiority ? parts.slice(0, -1) : parts;
 ---
 
 <p class="ab-option-line">
-	<span class="ab-badge" title="Cost">{cost}</span>
-	{needs.map((n) => <span class="ab-badge ab-badge--quiet" title="Requires">{n}</span>)}
-	{superiority && <span class="ab-badge ab-badge--superiority" title="Can take a superiority die">Superiority</span>}
+	<span class="ab-badge" title={es ? 'Costo' : 'Cost'}>{say(es, cost)}</span>
+	{needs.map((n) => <span class="ab-badge ab-badge--quiet" title={es ? 'Requiere' : 'Requires'}>{say(es, n)}</span>)}
+	{superiority && <span class="ab-badge ab-badge--superiority" title={es ? 'Admite un dado de superioridad' : 'Can take a superiority die'}>{say(es, 'Superiority')}</span>}
 </p>

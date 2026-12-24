@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { CONDITION_WORDS } from '../condition-links.mjs';
+import { CONDITION_WORDS, CONDITION_WORDS_ES } from '../condition-links.mjs';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
 import { withBase } from '../url';
@@ -44,7 +44,7 @@ async function load(): Promise<Condition[]> {
 			'Each condition has its own heading on the Conditions page.',
 		),
 	);
-	for (const [re, anchor] of CONDITION_WORDS) {
+	for (const [re, anchor] of [...CONDITION_WORDS, ...CONDITION_WORDS_ES]) {
 		if (!conditions.some((c) => c.anchor === anchor)) {
 			problems.push(`src/lib/condition-links.mjs links ${re} to "${anchor}", but there is no src/content/dnd/conditions/${anchor}.md.`);
 		}

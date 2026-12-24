@@ -4,10 +4,15 @@
  * the weapon in your hand, and whether the option takes a superiority die.
  */
 import { getDnd } from '../../lib/dnd/data';
+import { isEs, optionEs, say } from '../../lib/es';
 import { getCombatOptions, optionsFor, SPENDS } from '../../lib/dnd/combat';
 
 const dnd = await getDnd();
-const options = await getCombatOptions();
+const es = isEs(Astro.url.pathname);
+const t = (english: string, spanish: string) => (es ? spanish : english);
+const options = await Promise.all(
+	(await getCombatOptions()).map(async (o) => ({ ...o, ...(es ? (await optionEs(o.id))?.data : {}) })),
+);
 const groups = dnd.groups.filter((g) => g.type !== 'Switch');
 
 // For each weapon, the weapon-based options it can use: { "axes/greataxe": ["power-attack", ...] }.
@@ -22,9 +27,9 @@ const spendKey = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
 <div class="ab-ofinder" data-pagefind-ignore>
 	<div class="ab-finder__tools">
 		<label class="ab-select">
-			<span>Your weapon</span>
-			<select data-weapon aria-label="The weapon in your hand">
-				<option value="">Any weapon</option>
+			<span>{t('Your weapon', 'Tu arma')}</span>
+			<select data-weapon aria-label={t('The weapon in your hand', 'El arma que llevas en la mano')}>
+				<option value="">{t('Any weapon', 'Cualquier arma')}</option>
 				{
 					groups.map((g) => (
 						<optgroup label={g.name}>
@@ -36,14 +41,14 @@ const spendKey = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
 				}
 			</select>
 		</label>
-		<button type="button" class="ab-chip" data-sup aria-pressed="false">Superiority only</button>
-		<span class="ab-count" data-count aria-live="polite"></span>
+		<button type="button" class="ab-chip" data-sup aria-pressed="false">{t('Superiority only', 'Solo con superioridad')}</button>
+		<span class="ab-count" data-of={t('of', 'de')} data-count aria-live="polite"></span>
 	</div>
-	<div class="ab-chips" role="group" aria-label="What you're spending">
+	<div class="ab-chips" role="group" aria-label={t("What you're spending", 'Lo que gastas')}>
 		{
 			['All', ...SPENDS].map((s) => (
 				<button type="button" class="ab-chip" data-spend={s === 'All' ? '' : spendKey(s)} aria-pressed={String(s === 'All')}>
-					{s === 'All' ? 'Anything' : s}
+					{s === 'All' ? t('Anything', 'Cualquier cosa') : say(es, s)}
 				</button>
 			))
 		}
@@ -52,10 +57,10 @@ const spendKey = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
 		<table class="ab-table ab-stack">
 			<thead>
 				<tr>
-					<th>Option</th>
-					<th>Cost</th>
-					<th>Requires</th>
-					<th>What it does</th>
+					<th>{t('Option', 'Opción')}</th>
+					<th>{t('Cost', 'Costo')}</th>
+					<th>{t('Requires', 'Requiere')}</th>
+					<th>{t('What it does', 'Qué hace')}</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -67,26 +72,26 @@ const spendKey = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
 							data-sup={o.superiority ? '1' : ''}
 							data-any={o.weaponBased ? '' : '1'}
 						>
-							<td data-l="Option">
+							<td data-l={t('Option', 'Opción')}>
 								<a class="ab-weapon-link" href={`#${o.anchor}`}>
 									{o.name}
 								</a>
-								<small>{o.category}</small>
+								<small>{say(es, o.category)}</small>
 							</td>
-							<td data-l="Cost">
-								{o.cost}
-								{o.superiority && <small class="ab-sup">Superiority</small>}
+							<td data-l={t('Cost', 'Costo')}>
+								{say(es, o.cost)}
+								{o.superiority && <small class="ab-sup">{say(es, 'Superiority')}</small>}
 							</td>
-							<td data-l="Requires">
-								{o.requires.length ? o.requires.join(', ') : '—'}
-								{o.unlockedBy.length > 0 && <small>or {o.unlockedBy.map((p) => p.name).join(' or ')}</small>}
+							<td data-l={t('Requires', 'Requiere')}>
+								{o.requires.length ? o.requires.map((r) => say(es, r)).join(', ') : '—'}
+								{o.unlockedBy.length > 0 && <small>{t('or', 'o')} {o.unlockedBy.map((p) => p.name).join(t(' or ', ' o '))}</small>}
 							</td>
-							<td data-l="Does">{o.summary}</td>
+							<td data-l={t('Does', 'Hace')}>{o.summary}</td>
 						</tr>
 					))
 				}
 				<tr class="ab-empty" hidden>
-					<td colspan="4">No option fits all of that. Try fewer filters.</td>
+					<td colspan="4">{t('No option fits all of that. Try fewer filters.', 'Ninguna opción cumple todo eso. Prueba con menos filtros.')}</td>
 				</tr>
 			</tbody>
 		</table>
@@ -117,7 +122,7 @@ const spendKey = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
 				if (ok) shown++;
 			}
 			empty.hidden = shown > 0;
-			count.textContent = `${shown} of ${rows.length}`;
+			count.textContent = `${shown} ${count.dataset.of} ${rows.length}`;
 		}
 
 		root.addEventListener('click', (e) => {

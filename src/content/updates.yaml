@@ -4,6 +4,24 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-24
+  system: dnd
+  title: House Rules in Spanish
+  link: /es/dnd/
+  note: "D&D has a Spanish side now. Use the Español button at the top of any D&D page (in the menu on a phone) to switch, and the English button to go back. The overview, all six House Rules pages, and the menu are translated, and tapping a condition opens its rules in Spanish. The other pages still open in English. If the two ever disagree, the English version is the one that counts."
+
+- date: 2026-12-24
+  system: cyberpunk
+  title: New roles
+  link: /cyberpunk/roles/
+  note: "There are nine new roles for Cyberpunk: the Arasaka Assassin, Cleaner, Courier, Grifter, Martial Artist, Militech Mercenary, Private Detective, Shaman, and Streetpunk. Each has a page with its role ability and what you need to make a character. The core roles have a page too, with new options for the Solo's Combat Awareness, new pharmaceuticals for the Medtech, and who can source what."
+
+- date: 2026-12-24
+  system: cyberpunk
+  title: Martial arts
+  link: /cyberpunk/martial-arts/styles/
+  note: "Cyberpunk has its first section. There are 97 homebrew styles in one table, from fencing to fighting on a motorcycle, and you can filter it by what a style fights with. Open a row to read its special moves. Every group of styles also shares a move of its own, and there are six more that any style can use. The styles from the books stay in the books."
+
 - date: 2026-12-19
   system: dnd
   title: Modifications for any room

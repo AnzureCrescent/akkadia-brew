@@ -1,8 +1,8 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { file, glob } from 'astro/loaders';
-import { docsLoader } from '@astrojs/starlight/loaders';
-import { docsSchema } from '@astrojs/starlight/schema';
+import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 import { parse } from 'yaml';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -415,7 +415,7 @@ function markdownListLoader(path: string, fields: string[] = []): Loader {
 						const fileURL = new URL(`#${name}-${field}`, url);
 						html[field] = (await renderMarkdown(String(entry[field]), { fileURL })).html;
 					}
-					const versions = (entry.variants ?? entry.options) as Record<string, unknown>[] | undefined;
+					const versions = (entry.variants ?? entry.options ?? entry.moves) as Record<string, unknown>[] | undefined;
 					if (versions?.some((v) => v.text != null)) {
 						for (const v of versions) {
 							const rendered: Record<string, string> = {};
@@ -448,6 +448,19 @@ function markdownListLoader(path: string, fields: string[] = []): Loader {
 const buildingType = z.enum(['Wood', 'Stone', 'Metal', 'Cloth', 'Gems', 'Essences', 'Catalysts', 'Cooking ingredients']);
 
 export const collections = {
+	/** src/content/i18n/es.json: Starlight's own words in Spanish, where ours differ. */
+	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
+
+	/** The Spanish words of the combat options and conditions. Everything else comes from the English file of the same name. */
+	dndCombatOptionsEs: defineCollection({
+		loader: glob({ pattern: '*.md', base: './src/content/es/dnd/combat-options' }),
+		schema: z.strictObject({ name: text, summary: text }),
+	}),
+	dndConditionsEs: defineCollection({
+		loader: glob({ pattern: '*.md', base: './src/content/es/dnd/conditions' }),
+		schema: z.strictObject({ name: text }),
+	}),
+
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema({ extend: pageFields }) }),
 
 	dndWeapons: defineCollection({
@@ -1105,6 +1118,33 @@ export const collections = {
 	dndPermanent: defineCollection({
 		loader: markdownListLoader('./src/content/dnd/permanent.yaml', ['server', 'extra']),
 		schema: magicItem,
+	}),
+
+	/** src/content/cyberpunk/martial-arts.yaml (see its header): the homebrew martial arts styles, in src/lib/cyberpunk/martial-arts.ts. */
+	cpMartialArts: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/martial-arts.yaml'),
+		schema: z.strictObject({
+			name: text,
+			art: z.enum(['hand', 'kick', 'combat', 'control', 'weapon', 'borg', 'gun']),
+			fights_with: z.array(text).min(1),
+			/** One line for the table. */
+			summary: text,
+			text: text.optional(),
+			moves: z
+				.array(
+					z.strictObject({
+						name: text,
+						/** The move's flavor, above its requirement. */
+						line: text.optional(),
+						requirement: text.optional(),
+						/** The rules, in Markdown. Leave it out if the requirement says it all. */
+						text: text.optional(),
+						/** Filled in by the loader. */
+						html: z.record(z.string(), z.string()).optional(),
+					}),
+				)
+				.min(1),
+		}),
 	}),
 
 	updates: defineCollection({

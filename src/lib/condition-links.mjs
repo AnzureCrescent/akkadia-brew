@@ -34,6 +34,28 @@ export const CONDITION_WORDS = [
 	[/\bunconscious\b/i, 'unconscious'],
 ];
 
+/** The same for the Spanish pages, whose words change with gender and number: derribado, derribadas. */
+export const CONDITION_WORDS_ES = [
+	[/\bPosición Dominante\b/, 'the-upper-hand'],
+	[/\bcegad[oa]s?\b/i, 'blinded'],
+	[/\bhechizad[oa]s?\b/i, 'charmed'],
+	[/\bensordecid[oa]s?\b/i, 'deafened'],
+	[/\bdesorientad[oa]s?\b/i, 'dazed'],
+	[/\bsomnolient[oa]s?\b/i, 'drowsy'],
+	[/\basustad[oa]s?\b/i, 'frightened'],
+	[/\bentumecid[oa]s?\b/i, 'frostbitten'],
+	[/\bagarrad[oa]s?\b/i, 'grappled'],
+	[/\bincapacitad[oa]s?\b/i, 'incapacitated'],
+	[/\binvisibles?\b/i, 'invisible'],
+	[/\bparalizad[oa]s?\b/i, 'paralyzed'],
+	[/\bpetrificad[oa]s?\b/i, 'petrified'],
+	[/\benvenenad[oa]s?\b/i, 'poisoned'],
+	[/\bderribad[oa]s?\b/i, 'prone'],
+	[/\bapresad[oa]s?\b/i, 'restrained'],
+	[/\baturdid[oa]s?\b/i, 'stunned'],
+	[/\binconscientes?\b/i, 'unconscious'],
+];
+
 const SKIP = new Set(['a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'code', 'pre', 'th', 'script', 'style']);
 
 /**
@@ -41,12 +63,12 @@ const SKIP = new Set(['a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'code', 'pre', 't
  * `own` is an anchor never to link (a condition's own entry). Returns the pieces in order:
  * strings for plain text, { word, anchor } for a link.
  */
-export function splitConditions(text, linked, own) {
+export function splitConditions(text, linked, own, words = CONDITION_WORDS) {
 	const parts = [];
 	let rest = text;
 	for (;;) {
 		let best;
-		for (const [re, anchor] of CONDITION_WORDS) {
+		for (const [re, anchor] of words) {
 			if (linked.has(anchor) || anchor === own) continue;
 			const m = re.exec(rest);
 			if (m && (!best || m.index < best.index)) best = { index: m.index, word: m[0], anchor };
@@ -63,13 +85,16 @@ export function splitConditions(text, linked, own) {
 
 /** @param {string} base the site's base path */
 export function conditionLinks(base = '/') {
-	const page = `${base.replace(/\/+$/, '')}/dnd/conditions/`;
+	const root = base.replace(/\/+$/, '');
 	return (/** @type {{ fileURL?: URL }} */ { fileURL }) => {
 		const path = fileURL ? decodeURIComponent(fileURL.pathname).replace(/\\/g, '/') : '';
 		// Only the D&D rules, and not the Conditions page itself.
-		if (!/\/src\/content\/(docs\/)?dnd\//.test(path) || path.endsWith('/docs/dnd/conditions.mdx')) return false;
+		if (!/\/src\/content\/(docs\/)?(es\/)?dnd\//.test(path) || /\/docs\/(es\/)?dnd\/conditions\.mdx$/.test(path)) return false;
+		const es = /\/src\/content\/(docs\/)?es\//.test(path);
+		const words = es ? CONDITION_WORDS_ES : CONDITION_WORDS;
+		const page = `${root}/${es ? 'es/' : ''}dnd/conditions/`;
 		// A condition's own entry doesn't link to itself.
-		const own = /\/src\/content\/dnd\/conditions\/([^/]+)\.md$/.exec(path)?.[1];
+		const own = /\/src\/content\/(?:es\/)?dnd\/conditions\/([^/]+)\.md$/.exec(path)?.[1];
 		const linked = new Set();
 		// A page can hold several versions of its rules, each in a <div data-element="..."> with only
 		// one showing at a time (the Elemental Knights). Each version links its own first mentions.
@@ -77,7 +102,7 @@ export function conditionLinks(base = '/') {
 		return {
 			name: 'akkadia-condition-links',
 			text(node, ctx) {
-				if (!node.value || !CONDITION_WORDS.some(([re]) => re.test(node.value))) return;
+				if (!node.value || !words.some(([re]) => re.test(node.value))) return;
 				// In a data file's Markdown, the span around a word comes as raw HTML beside it, not around it.
 				const near = ctx.parent(node)?.children ?? [];
 				const at = near.findIndex((n) => n === node || (n.type === 'text' && n.value === node.value));
@@ -94,7 +119,7 @@ export function conditionLinks(base = '/') {
 						seen = perElement.get(element);
 					}
 				}
-				const parts = splitConditions(node.value, seen, own);
+				const parts = splitConditions(node.value, seen, own, words);
 				if (parts.length === 1 && typeof parts[0] === 'string') return;
 				ctx.replaceNode(
 					node,

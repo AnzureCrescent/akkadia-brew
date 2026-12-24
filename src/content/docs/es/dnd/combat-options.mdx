@@ -1,0 +1,59 @@
+---
+title: Opciones de Combate
+description: Técnicas que cualquiera puede usar para fintar, cargar, agarrar y desviar golpes, con un buscador según lo que gastas y el arma que llevas en la mano.
+---
+
+import ConditionText from '~/components/dnd/ConditionText.astro';
+import CombatOptionFinder from '~/components/dnd/CombatOptionFinder.astro';
+import CombatOptionList from '~/components/dnd/CombatOptionList.astro';
+
+Tu turno da para más que moverte y atacar. Las opciones de combate son técnicas marciales que cualquiera puede usar, sea cual sea su clase. Solo puedes usar opciones de combate si eres competente con el arma que empuñas. Los cambios a las acciones estándar que toda criatura puede realizar, como agarrar y flanquear, están en [Acciones Estándar](/dnd/standard-actions/). Cuando una regla de aquí difiere de los libros, se aplica la versión de aquí.
+
+## Busca una opción
+
+Elige lo que vas a gastar y el arma que llevas en la mano para ver qué opciones puedes usar. Selecciona el nombre de una opción para leerla.
+
+<CombatOptionFinder />
+
+## Cómo Leer una Opción
+
+Debajo del nombre de cada opción está lo que cuesta y después lo que requiere, si requiere algo. Las opciones marcadas con *superioridad* admiten un dado de superioridad.
+
+- **Acción.** La opción gasta tu acción.
+- **Ataque.** La opción sustituye a uno de tus ataques. Cuando realizas la acción de Atacar, solo uno de sus ataques puede ser una opción de combate.
+- **Movimiento.** La opción usa tu movimiento.
+- **Reacción.** La opción usa tu reacción.
+- **Ataque de oportunidad.** Puedes usar la opción en lugar de un ataque de oportunidad.
+- **Superioridad.** Si tienes dados de superioridad, puedes gastar uno cuando usas la opción y sumar el resultado tanto a la tirada de ataque como a la tirada de daño. En una opción que reduce el daño, como [Desviar](#deflect) o [Ceder Terreno](#give-ground), suma el resultado al daño que reduces.
+
+<div class="ab-note ab-note--box">
+
+## La Posición Dominante (Upper Hand)
+
+<ConditionText name="The Upper Hand" />
+
+</div>
+
+## Ataques Cuerpo a Cuerpo
+
+<CombatOptionList category="Melee Strikes" />
+
+## Acciones a Distancia
+
+<CombatOptionList category="Ranged Actions" />
+
+## Acciones Especiales
+
+<CombatOptionList category="Special Actions" />
+
+## Acciones de Movimiento
+
+<CombatOptionList category="Movement Actions" />
+
+## Acciones de Sigilo
+
+<CombatOptionList category="Stealth Actions" />
+
+## Reacciones Cuerpo a Cuerpo
+
+<CombatOptionList category="Melee Reactions" />

@@ -1,0 +1,113 @@
+---
+/**
+ * The Martial Arts Styles page: a search box and a "Fights with" filter, then a table of every
+ * homebrew style whose rows open to its special moves. The styles are
+ * src/content/cyberpunk/martial-arts.yaml (see src/lib/cyberpunk/martial-arts.ts). Each row is a
+ * <details>, so it opens without JavaScript, and a link to #<style> opens that row.
+ */
+import { FIGHTS_WITH, getStyles } from '../../lib/cyberpunk/martial-arts';
+
+const styles = await getStyles();
+---
+
+<div class="ab-inv-tools" data-ma-tools hidden data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input class="ab-input" type="search" data-q placeholder="Search styles, e.g. shield or Broken Arm" aria-label="Search styles" />
+	</div>
+	<div class="ab-inv-tools__pacts">
+		<span class="ab-inv-tools__label" id="ma-label">Fights with</span>
+		<div class="ab-chips" role="group" aria-labelledby="ma-label">
+			{FIGHTS_WITH.map((f) => <button type="button" class="ab-chip" data-chip={f.key} aria-pressed="false">{f.label}</button>)}
+		</div>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<p class="ab-inv-tools__empty" data-empty hidden>No style fits all of that. Try fewer filters.</p>
+</div>
+
+<div class="ab-inv-table" data-ma-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Style</span>
+		<span>Special moves</span>
+		<span>What it does</span>
+	</div>
+	{
+		styles.map((s) => (
+			<details class="ab-inv" id={s.anchor} data-fights={s.fightsWith.join(' ')} data-text={s.search}>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">{s.name}</span>
+					<span class="ab-inv__pre">{s.moves.map((m) => m.name).join(', ')}</span>
+					<span class="ab-inv__sum">{s.summary}</span>
+				</summary>
+				<div class="ab-inv__body">
+					<Fragment set:html={s.html} />
+					{s.art && (
+						<p>
+							One of the <a href={s.art.href}>{s.art.name}</a>, so it has {s.art.move} as a shared move.
+						</p>
+					)}
+					{s.moves.map((m) => (
+						<div class="ab-move">
+							<p class="ab-move__name">{m.name}</p>
+							{m.line && <p class="ab-move__line">{m.line}</p>}
+							{m.requirementHtml && (
+								<p>
+									<strong>Requirement:</strong> <Fragment set:html={m.requirementHtml} />
+								</p>
+							)}
+							<Fragment set:html={m.html} />
+						</div>
+					))}
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	const tools = document.querySelector<HTMLElement>('[data-ma-tools]');
+	if (tools) {
+		const table = document.querySelector<HTMLElement>('[data-ma-table]')!;
+		const items = [...table.querySelectorAll<HTMLDetailsElement>('details.ab-inv')];
+		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
+		const chips = [...tools.querySelectorAll<HTMLButtonElement>('[data-chip]')];
+		const count = tools.querySelector<HTMLElement>('[data-count]')!;
+		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
+		let kind = '';
+
+		function draw() {
+			const words = q.value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase().split(/\s+/).filter(Boolean);
+			for (const item of items) {
+				const fits = words.every((w) => item.dataset.text!.includes(w)) && (!kind || item.dataset.fights!.split(' ').includes(kind));
+				// A row opened from a link stays, whatever the filters say.
+				item.hidden = !fits && !item.hasAttribute('data-pinned');
+			}
+			const shown = items.filter((i) => !i.hidden).length;
+			table.hidden = shown === 0;
+			empty.hidden = shown > 0;
+			count.textContent = shown === items.length ? `${shown} styles` : `${shown} of ${items.length} shown`;
+		}
+
+		/** Opens the row a #link points at, and keeps it shown even if the filters hide it. */
+		function openFromHash() {
+			const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			for (const i of items) i.toggleAttribute('data-pinned', i === target);
+			draw();
+			if (target instanceof HTMLDetailsElement && items.includes(target)) {
+				target.open = true;
+				target.scrollIntoView({ block: 'start' });
+			}
+		}
+
+		tools.hidden = false;
+		q.addEventListener('input', draw);
+		tools.addEventListener('click', (e) => {
+			const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-chip]');
+			if (!b) return;
+			kind = kind === b.dataset.chip ? '' : b.dataset.chip!;
+			for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.chip === kind));
+			draw();
+		});
+		window.addEventListener('hashchange', openFromHash);
+		openFromHash();
+	}
+</script>

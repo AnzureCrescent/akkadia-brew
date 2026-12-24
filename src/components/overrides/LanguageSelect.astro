@@ -1,0 +1,36 @@
+---
+/**
+ * The button that switches a D&D page between English and Spanish. It says the language it takes
+ * you to, and keeps your place on the page. Only D&D has a Spanish side.
+ * Starlight shows this in the header on wide screens and at the bottom of the menu on phones.
+ */
+import { Icon } from '@astrojs/starlight/components';
+import { isEs, otherLanguage } from '../../lib/es';
+import { sectionFromPath } from '../../lib/systems';
+
+const es = isEs(Astro.url.pathname);
+const show = sectionFromPath(Astro.url.pathname) === 'dnd';
+const href = show ? await otherLanguage(Astro.url.pathname) : '';
+---
+
+{
+	show && (
+		<a class="ab-mode ab-lang" href={href} hreflang={es ? 'en' : 'es'} lang={es ? 'en' : 'es'} data-pagefind-ignore>
+			<Icon name="translate" />
+			{es ? 'English' : 'Español'}
+		</a>
+	)
+}
+
+<script>
+	for (const a of document.querySelectorAll<HTMLAnchorElement>('a.ab-lang')) {
+		a.addEventListener('click', () => {
+			// The same page in the other language has the same sections and filters.
+			const same = (p: string) => p.replace('/es/dnd/', '/dnd/');
+			if (same(a.pathname) === same(location.pathname)) {
+				a.search = location.search;
+				a.hash = location.hash;
+			}
+		});
+	}
+</script>

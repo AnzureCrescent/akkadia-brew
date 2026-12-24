@@ -5,19 +5,29 @@
  */
 import { render } from 'astro:content';
 import { getCombatOptions, type Category } from '../../lib/dnd/combat';
+import { isEs, optionEs } from '../../lib/es';
 import OptionCost from './OptionCost.astro';
 
 interface Props {
 	category: Category;
 }
 const options = (await getCombatOptions()).filter((o) => o.category === Astro.props.category);
-const items = await Promise.all(options.map(async (o) => ({ o, Content: (await render(o.entry)).Content })));
+const es = isEs(Astro.url.pathname);
+const items = await Promise.all(
+	options.map(async (o) => {
+		const spanish = es ? await optionEs(o.id) : undefined;
+		return { o, spanish: spanish?.data.name, Content: (await render(spanish ?? o.entry)).Content };
+	}),
+);
 ---
 
 {
-	items.map(({ o, Content }) => (
+	items.map(({ o, spanish, Content }) => (
 		<section class="ab-option">
-			<h3 id={o.anchor}>{o.name}</h3>
+			<h3 id={o.anchor}>
+				{spanish ?? o.name}
+				{spanish && spanish !== o.name && <small class="ab-en" lang="en">{o.name}</small>}
+			</h3>
 			<OptionCost line={o.uses} />
 			<Content />
 		</section>

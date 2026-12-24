@@ -5,14 +5,17 @@
  */
 import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
 import ConditionPopup from '../dnd/ConditionPopup.astro';
+import { isEs } from '../../lib/es';
 
+const es = isEs(Astro.url.pathname);
 const { srd } = Astro.locals.starlightRoute.entry.data;
 ---
 
 <DefaultFooter />
 <div class="ab-site-footer">
 	<strong>Akkadia Brew</strong>
-	<span>House rules for our tables.</span>
+	<span>{es ? 'Reglas de la casa para nuestras mesas.' : 'House rules for our tables.'}</span>
+	{es && <span>Si algo no coincide con la versión en inglés, vale la versión en inglés.</span>}
 	{
 		srd && (
 			<p class="ab-srd" data-pagefind-ignore>

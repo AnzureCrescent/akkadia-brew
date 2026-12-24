@@ -4,7 +4,11 @@
  * /dnd/conditions/#<condition> on another page. On the Conditions page itself, links just jump.
  * Lives in the footer override, so every page has it. It loads /dnd/conditions.json on the first tap.
  */
+import { isEs } from '../../lib/es';
 import { withBase } from '../../lib/url';
+
+const es = isEs(Astro.url.pathname);
+const dnd = es ? 'es/dnd' : 'dnd';
 ---
 
 <div
@@ -13,18 +17,21 @@ import { withBase } from '../../lib/url';
 	popover="auto"
 	role="dialog"
 	aria-labelledby="ab-cond-pop-title"
-	data-src={withBase('dnd/conditions.json')}
-	data-page={withBase('dnd/conditions/')}
+	data-src={withBase(`${dnd}/conditions.json`)}
+	data-page={withBase(`${dnd}/conditions/`)}
+	data-server={es ? 'Regla del servidor' : 'Server rule'}
+	data-core={es ? 'Reglas básicas' : 'Core rules'}
+	data-more={es ? '{name} en la página de condiciones →' : '{name} on the Conditions page →'}
 >
 	<div class="ab-cond-pop__head">
 		<p class="ab-cond-pop__title" id="ab-cond-pop-title"></p>
-		<button type="button" class="ab-cond-pop__close" aria-label="Close" popovertarget="ab-cond-pop" popovertargetaction="hide">
+		<button type="button" class="ab-cond-pop__close" aria-label={es ? 'Cerrar' : 'Close'} popovertarget="ab-cond-pop" popovertargetaction="hide">
 			×
 		</button>
 	</div>
 	<p class="ab-cond-pop__tag"></p>
 	<div class="ab-cond-pop__body"></div>
-	<a class="ab-cond-pop__more" href={withBase('dnd/conditions/')}>All conditions →</a>
+	<a class="ab-cond-pop__more" href={withBase(`${dnd}/conditions/`)}>{es ? 'Todas las condiciones →' : 'All conditions →'}</a>
 </div>
 
 <script>
@@ -56,10 +63,10 @@ import { withBase } from '../../lib/url';
 				return;
 			}
 			title.textContent = c.name;
-			tag.textContent = c.group === 'Server' ? 'Server rule' : 'Core rules';
+			tag.textContent = c.group === 'Server' ? pop.dataset.server! : pop.dataset.core!;
 			body.innerHTML = c.html;
 			more.href = url.href;
-			more.textContent = `${c.name} on the Conditions page →`;
+			more.textContent = pop.dataset.more!.replace('{name}', c.name);
 			opener = a;
 			pop.showPopover();
 			// Beside the link on wide screens; phones get a sheet at the bottom (CSS).

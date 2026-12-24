@@ -6,8 +6,10 @@
  * Each row sums up a rule written elsewhere on the site or in a book. When one of those rules
  * changes, or the site gains a new breath weapon, change or add its row here.
  * A cell is [main line, small line under it]. *Text* between asterisks is shown in italics.
+ * On the Spanish page each text is looked up in ES; one that isn't there (or changed) shows in English.
  * Areas are steps of the Breath Area ladder on the page.
  */
+import { isEs } from '../../lib/es';
 import { withBase } from '../../lib/url';
 
 interface Props {
@@ -134,11 +136,75 @@ const companions: Row[] = [
 	},
 ];
 
+const DRAGONBORN_ES = 'DC 8 + bonificador de competencia + modificador de Constitución';
+const ES: Record<string, string> = {
+	Dragonborn: 'Dracónido',
+	"Dragon knight's dragon": 'Dragón del dragon knight',
+	"*Player's Handbook* · an action": "*Player's Handbook* · una acción",
+	"*Fizban's Treasury of Dragons* · in place of one attack": "*Fizban's Treasury of Dragons* · en lugar de un ataque",
+	'Metallic dragonborn, from 5th level · in place of one attack': 'Dracónido metálico, desde el nivel 5 · en lugar de un ataque',
+	'Spell · an action': 'Conjuro · una acción',
+	'Warlock invocation · an action': 'Invocación de warlock · una acción',
+	'Platinum Aspect feat · a bonus action': 'Dote Platinum Aspect · una acción adicional',
+	"Graft · *Valda's Spire of Secrets* · an action": "Graft · *Valda's Spire of Secrets* · una acción",
+	"Magic item · *Valda's Spire of Secrets* · an action": "Objeto mágico · *Valda's Spire of Secrets* · una acción",
+	"Dragon Knight · the dragon's action": 'Dragon Knight · la acción del dragón',
+	"Hero's Mighty Steed invocation · the drake's action": "Invocación Hero's Mighty Steed · la acción del draco",
+	'1 per short or long rest': '1 por descanso corto o largo',
+	'Proficiency bonus per long rest': 'Bonificador de competencia por descanso largo',
+	'1 per long rest': '1 por descanso largo',
+	Lasting: 'Duradero',
+	'while the spell lasts': 'mientras dure el conjuro',
+	'Paid with a spell slot': 'Se paga con un espacio de conjuro',
+	'Paid with a warlock spell slot': 'Se paga con un espacio de conjuro de warlock',
+	"shared with the feat's other aspects": 'compartido con los demás aspectos de la dote',
+	'2 charges': '2 cargas',
+	'1 back each dawn; each use burns an ounce of smoking herb': 'recupera 1 cada amanecer; cada uso quema una onza de hierba para fumar',
+	'Recharge 5–6': 'Recarga 5–6',
+	'Step 1': 'Paso 1',
+	'Step 2': 'Paso 2',
+	'Steps 1 to 3': 'Pasos 1 a 3',
+	'cone or line, by ancestry': 'cono o línea, según el linaje',
+	'line (chromatic) or cone (metallic, gem)': 'línea (cromático) o cono (metálico, gema)',
+	cone: 'cono',
+	line: 'línea',
+	'30-foot cone': 'cono de 30 pies',
+	'step 1 at 6th level, 2 at 10th, 3 at 14th; step 4 with Annihilating Breath': 'paso 1 en el nivel 6, 2 en el 10, 3 en el 14; paso 4 con Annihilating Breath',
+	'line; 60 feet long for a Huge drake': 'línea; de 60 pies de largo para un draco Enorme',
+	'3d6 at 6th level, 4d6 at 11th, 5d6 at 16th': '3d6 en el nivel 6, 4d6 en el 11, 5d6 en el 16',
+	'2d10 at 5th level, 3d10 at 11th, 4d10 at 17th': '2d10 en el nivel 5, 3d10 en el 11, 4d10 en el 17',
+	None: 'Ninguno',
+	'+1d6 per slot level above 2nd': '+1d6 por nivel de espacio por encima de 2',
+	'+1d8 per slot level above 1st': '+1d8 por nivel de espacio por encima de 1',
+	'1d6 per point of proficiency bonus': '1d6 por punto de bonificador de competencia',
+	'6d8 at 10th level, 8d8 at 14th': '6d8 en el nivel 10, 8d8 en el 14',
+	'5d8 for a Huge drake': '5d8 para un draco Enorme',
+	'Dexterity or Constitution, by ancestry': 'Destreza o Constitución, según el linaje',
+	Dexterity: 'Destreza',
+	Constitution: 'Constitución',
+	'Constitution or Strength, by the breath chosen': 'Constitución o Fuerza, según el aliento elegido',
+	'By patron': 'Según el patrón',
+	'Dexterity or Constitution, by color': 'Destreza o Constitución, según el color',
+	[dragonbornDC]: DRAGONBORN_ES,
+	"the caster's spell save DC": 'la DC de salvación de conjuros del lanzador',
+	'your spell save DC': 'tu DC de salvación de conjuros',
+	'your warlock spell save DC': 'tu DC de salvación de conjuros de warlock',
+	'DC 10 + proficiency bonus + Strength or Charisma modifier': 'DC 10 + bonificador de competencia + modificador de Fuerza o de Carisma',
+	"DC 8 + your proficiency bonus + the dragon's Constitution modifier": 'DC 8 + tu bonificador de competencia + el modificador de Constitución del dragón',
+	Uses: 'Usos',
+	Area: 'Área',
+	'Breath dice': 'Dados de aliento',
+	Save: 'Salvación',
+	'Breath weapon': 'Arma de aliento',
+};
+const es = isEs(Astro.url.pathname);
+const t = (english: string) => (es ? (ES[english] ?? english) : english);
+
 const rows = Astro.props.show === 'companions' ? companions : yours;
 
 /** Escapes the text and turns *text* into italics. */
 const html = (s: string) =>
-	s
+	t(s)
 		.replace(/&/g, '&amp;')
 		.replace(/</g, '&lt;')
 		.replace(/\*([^*]+)\*/g, '<i>$1</i>');
@@ -155,8 +221,8 @@ const cells: [keyof Pick<Row, 'uses' | 'area' | 'dice' | 'save'>, string][] = [
 	<table class="ab-table ab-stack ab-breath">
 		<thead>
 			<tr>
-				<th>Breath weapon</th>
-				{cells.map(([, label]) => <th>{label}</th>)}
+				<th>{t('Breath weapon')}</th>
+				{cells.map(([, label]) => <th>{t(label)}</th>)}
 			</tr>
 		</thead>
 		<tbody>
@@ -172,7 +238,7 @@ const cells: [keyof Pick<Row, 'uses' | 'area' | 'dice' | 'save'>, string][] = [
 							<small set:html={html(r.note)} />
 						</td>
 						{cells.map(([key, label]) => (
-							<td data-l={label}>
+							<td data-l={t(label)}>
 								<span set:html={html(r[key][0])} />
 								{r[key][1] && <small set:html={html(r[key][1]!)} />}
 							</td>

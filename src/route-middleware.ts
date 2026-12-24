@@ -11,7 +11,11 @@ import { getMaterials, TYPE_PAGES } from './lib/dnd/materials';
 import { getSpells } from './lib/dnd/spells';
 import { slugify } from './lib/slug';
 import { sectionFromPath } from './lib/systems';
-import { normalizePath, stripBase, withBase } from './lib/url';
+import { conditionEs, isEs, isStale, optionEs, toEnglish } from './lib/es';
+import { stripBase, withBase } from './lib/url';
+
+// Both languages' addresses count as the same page here, so everything below works for /es/dnd/ too.
+const normalizePath = toEnglish;
 
 type Entry = StarlightRouteData['sidebar'][number];
 type Link = Extract<Entry, { type: 'link' }>;
@@ -32,12 +36,30 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  *    On an armor piece's page, marks Armor tables. On a graft's page, marks the Grafts overview.
  *    On a magic item's page, marks its kind's list (Consumables…). On a room's or a room modification's
  *    page, marks Rooms; on a structure's, Structures.
+ * 5. On a Spanish page (/es/dnd/): keeps the pages that are only in English out of the Spanish search,
+ *    and says so when the English version changed after the translation.
  * The Previous/Next links at the bottom of pages are turned off in astro.config.mjs (pagination: false).
  */
 export const onRequest = defineRouteMiddleware(async (context) => {
 	const route = context.locals.starlightRoute;
 	const here = normalizePath(context.url.pathname);
 	const section = sectionFromPath(context.url.pathname);
+	const es = isEs(context.url.pathname);
+
+	if (es) {
+		// Only D&D is in Spanish, so the site's name goes to the one landing page.
+		route.siteTitleHref = withBase('');
+		if (route.isFallback) {
+			route.entry = { ...route.entry, data: { ...route.entry.data, pagefind: false } };
+		} else {
+			const page = stripBase(here).replace(/\/+$/, '');
+			if (isStale(page)) {
+				console.warn(`[español] The English /${page}/ changed after it was translated.`);
+				const content = `Las reglas en inglés de esta página cambiaron después de esta traducción. <a href="${here}" hreflang="en">Ver la versión en inglés</a>`;
+				route.entry = { ...route.entry, data: { ...route.entry.data, banner: { content } } };
+			}
+		}
+	}
 
 	if (section === 'hub') {
 		route.sidebar = [];
@@ -65,7 +87,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 					collapsed: true,
 					badge: undefined,
 					entries: [
-						{ ...e, label: `All ${group.name.toLowerCase()}` },
+						{ ...e, label: es ? 'Ver todas' : `All ${group.name.toLowerCase()}` },
 						...group.weapons.map((w) => ({
 							type: 'link' as const,
 							label: w.name,
@@ -133,7 +155,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 
 		// "On this page" for pages whose headings come from data rather than Markdown.
 		const toc = route.toc;
-		const rel = stripBase(context.url.pathname).replace(/\/+$/, '');
+		const rel = stripBase(normalizePath(context.url.pathname)).replace(/\/+$/, '');
 		const group = dnd.groups.find((g) => rel === `dnd/weapons/${g.id}`);
 		if (toc && group) {
 			for (const t of group.tables) {
@@ -152,7 +174,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 			for (const item of toc.items) {
 				for (const o of options) {
 					if (slugify(o.category) === item.slug) {
-						item.children.push({ depth: 3, slug: o.anchor, text: o.name, children: [] });
+						item.children.push({ depth: 3, slug: o.anchor, text: (es && (await optionEs(o.id))?.data.name) || o.name, children: [] });
 					}
 				}
 			}
@@ -188,7 +210,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 			for (const item of toc.items) {
 				const group = item.slug === 'server-conditions' ? 'Server' : item.slug === 'core-conditions' ? 'Core' : undefined;
 				for (const c of conditions.filter((c) => c.group === group)) {
-					item.children.push({ depth: 3, slug: c.anchor, text: c.name, children: [] });
+					item.children.push({ depth: 3, slug: c.anchor, text: (es && (await conditionEs(c.anchor))?.data.name) || c.name, children: [] });
 				}
 			}
 		}

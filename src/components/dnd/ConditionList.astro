@@ -6,21 +6,29 @@
  */
 import { render } from 'astro:content';
 import { getConditions } from '../../lib/dnd/conditions';
+import { conditionEs, isEs } from '../../lib/es';
 
 interface Props {
 	group: 'Server' | 'Core';
 }
+const es = isEs(Astro.url.pathname);
 const conditions = await Promise.all(
 	(await getConditions())
 		.filter((c) => c.group === Astro.props.group)
-		.map(async (c) => ({ ...c, Content: (await render(c.entry)).Content })),
+		.map(async (c) => {
+			const spanish = es ? await conditionEs(c.anchor) : undefined;
+			return { ...c, spanish: spanish?.data.name, Content: (await render(spanish ?? c.entry)).Content };
+		}),
 );
 ---
 
 {
 	conditions.map((c) => (
 		<section class="ab-property ab-condition">
-			<h3 id={c.anchor}>{c.name}</h3>
+			<h3 id={c.anchor}>
+				{c.spanish ?? c.name}
+				{c.spanish && c.spanish !== c.name && <small class="ab-en" lang="en">{c.name}</small>}
+			</h3>
 			<c.Content />
 		</section>
 	))

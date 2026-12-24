@@ -1,0 +1,21 @@
+---
+/**
+ * The "Arts" line of a group on the Martial Arts page: its homebrew styles, linked, and the ones from
+ * the books, A to Z.   <ArtStyles art="hand" books="Boxing, Karate, Kung Fu" />
+ */
+import { ARTS, getStyles, STYLES_PAGE } from '../../lib/cyberpunk/martial-arts';
+import { withBase } from '../../lib/url';
+
+interface Props {
+	art: string;
+	books?: string;
+}
+const { art, books = '' } = Astro.props;
+const list = [
+	...(await getStyles()).filter((s) => s.art?.name === ARTS[art].name).map((s) => ({ name: s.name, href: withBase(`${STYLES_PAGE}#${s.anchor}`) })),
+	...books.split(', ').filter(Boolean).map((name) => ({ name, href: undefined })),
+].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+const html = list.map((s) => (s.href ? `<a href="${s.href}">${s.name.replace('&', '&amp;')}</a>` : s.name)).join(', ');
+---
+
+<p><strong>Arts:</strong> <Fragment set:html={html} /></p>

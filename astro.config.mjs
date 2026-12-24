@@ -6,6 +6,7 @@ import { baseLinks } from './src/lib/base-links.mjs';
 import { conditionLinks } from './src/lib/condition-links.mjs';
 import { elementHeadings } from './src/lib/element-headings.mjs';
 import { featureLines } from './src/lib/feature-lines.mjs';
+import { spanishAnchors } from './src/lib/spanish-anchors.mjs';
 
 // On your computer these are empty, so the site runs at http://localhost:4321/.
 // The GitHub Pages workflow (.github/workflows/deploy.yml) fills them in with your
@@ -21,6 +22,89 @@ const soon = (label, page) => ({ label, link: page, attrs: { class: 'soon' } });
 /** @param {string} label @param {string} page */
 const none = (label, page) => ({ label, link: page, attrs: { class: 'soon none' } });
 
+// The D&D sidebar in Spanish (/es/dnd/). A label that isn't here stays in English, like the server's
+// own terms (Echoes of Battle, Grafts, Awakenings).
+/** @type {Record<string, string>} */
+const SIDEBAR_ES = {
+	Overview: 'Resumen',
+	'House Rules': 'Reglas de la Casa',
+	'Standard Actions': 'Acciones Estándar',
+	'Combat Options': 'Opciones de Combate',
+	Conditions: 'Condiciones',
+	'Breath Weapons': 'Armas de Aliento',
+	'Exhaust and Stress': 'Exhaust y Stress',
+	'Checkpoints and Downtime': 'Checkpoints y Downtime',
+	'Character Options': 'Opciones de Personaje',
+	Races: 'Razas',
+	Classes: 'Clases',
+	'Classes overview': 'Resumen de clases',
+	Backgrounds: 'Trasfondos',
+	Feats: 'Dotes',
+	Spells: 'Conjuros',
+	Equipment: 'Equipo',
+	Weapons: 'Armas',
+	'Weapons overview': 'Resumen de armas',
+	'All weapons': 'Todas las armas',
+	'Melee weapons': 'Armas cuerpo a cuerpo',
+	'Ranged weapons': 'Armas a distancia',
+	'Gear and rules': 'Accesorios y reglas',
+	Armor: 'Armadura',
+	'Armor overview': 'Resumen de armadura',
+	'Set builder': 'Creador de conjuntos',
+	'All armor': 'Todas las armaduras',
+	'Armor tables': 'Tablas de armadura',
+	'Armor properties': 'Propiedades de armadura',
+	'Adventuring Gear': 'Equipo de Aventuras',
+	'All gear': 'Todo el equipo',
+	Tools: 'Herramientas',
+	'Mounts and Vehicles': 'Monturas y Vehículos',
+	'Trade Goods': 'Mercancías',
+	'Magic Items': 'Objetos Mágicos',
+	Shops: 'Tiendas',
+	'Temporal shop': 'Tienda temporal',
+	'Planar shops': 'Tiendas de los planos',
+	Upgrades: 'Mejoras',
+	Crafting: 'Fabricación',
+	'Crafting overview': 'Resumen de fabricación',
+	Materials: 'Materiales',
+	'Materials overview': 'Resumen de materiales',
+	Metals: 'Metales',
+	Stone: 'Piedra',
+	Woods: 'Maderas',
+	Cloth: 'Telas',
+	Gems: 'Gemas',
+	Essences: 'Esencias',
+	Catalysts: 'Catalizadores',
+	Alchemy: 'Alquimia',
+	'Alchemy rules': 'Reglas de alquimia',
+	Poisoncraft: 'Venenos',
+	'Brew planner': 'Planificador de mezclas',
+	Recipes: 'Recetas',
+	Smithing: 'Herrería',
+	'Smithing rules': 'Reglas de herrería',
+	'Forge planner': 'Planificador de forja',
+	'Weapons and Armor': 'Armas y Armaduras',
+	'Weapon Modifications': 'Modificaciones de Armas',
+	'Armor Modifications': 'Modificaciones de Armaduras',
+	Cooking: 'Cocina',
+	'Cooking rules': 'Reglas de cocina',
+	Buildings: 'Edificios',
+	'Building rules': 'Reglas de construcción',
+	'Building planner': 'Planificador de edificios',
+	Structures: 'Estructuras',
+	Rooms: 'Habitaciones',
+	Followers: 'Seguidores',
+};
+/** Adds the Spanish label to a sidebar entry and everything inside it. @param {any} entry @returns {any} */
+const withSpanish = (entry) =>
+	typeof entry === 'string'
+		? entry
+		: {
+				...entry,
+				...(SIDEBAR_ES[entry.label] ? { translations: { es: SIDEBAR_ES[entry.label] } } : {}),
+				...(entry.items ? { items: entry.items.map(withSpanish) } : {}),
+			};
+
 export default defineConfig({
 	site,
 	base,
@@ -29,13 +113,17 @@ export default defineConfig({
 		// condition names in the D&D rules (prone, stunned, the Upper Hand...) to the Conditions page,
 		// marks the "3rd-level ... feature" line under each class feature's heading, and gives the
 		// headings of each Elemental Knight their element in front (#air-elemental-secrets).
-		processor: satteri({ hastPlugins: [conditionLinks(base), featureLines(), elementHeadings(), baseLinks(base)] }),
+		// Spanish pages get the English pages' heading anchors.
+		processor: satteri({ hastPlugins: [conditionLinks(base), featureLines(), elementHeadings(), spanishAnchors(), baseLinks(base)] }),
 	},
 	integrations: [
 		starlight({
 			title: 'Akkadia Brew',
 			description: 'House rules for every table we run: D&D 5e, Cyberpunk and Final Fantasy RPG.',
 			favicon: '/favicon.svg',
+			// English is the site; the D&D section also has a Spanish side at /es/dnd/ (see src/lib/es.ts).
+			defaultLocale: 'root',
+			locales: { root: { label: 'English', lang: 'en' }, es: { label: 'Español', lang: 'es' } },
 			// Keeps the site out of Google and other search engines. Anyone with the link can still open it.
 			// Don't block the site in a robots.txt too: search engines must load a page to see this tag.
 			head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, follow' } }],
@@ -58,6 +146,8 @@ export default defineConfig({
 			components: {
 				ThemeProvider: './src/components/overrides/ThemeProvider.astro',
 				ThemeSelect: './src/components/overrides/ThemeSelect.astro',
+				LanguageSelect: './src/components/overrides/LanguageSelect.astro',
+				Search: './src/components/overrides/Search.astro',
 				Hero: './src/components/overrides/Hero.astro',
 				Footer: './src/components/overrides/Footer.astro',
 			},
@@ -68,7 +158,7 @@ export default defineConfig({
 			// Each top-level group is one game. A page only shows the sidebar of its own game.
 			// Weapon group pages (Axes, Blades...) automatically list every weapon in them.
 			sidebar: [
-				{
+				withSpanish({
 					label: 'D&D 5e',
 					// Same order as the Torre de Akkadia compendium: house rules first, then what you
 					// can play, what you can carry, and what you can bolt onto either.
@@ -377,15 +467,31 @@ export default defineConfig({
 							],
 						},
 					],
-				},
+				}),
 				{
 					label: 'Cyberpunk',
 					items: [
 						{ label: 'Overview', slug: 'cyberpunk' },
 						{
+							label: 'Roles',
+							items: [
+								{ label: 'Roles overview', slug: 'cyberpunk/roles' },
+								{ label: 'Changes to the core roles', slug: 'cyberpunk/roles/core-roles' },
+								...['Arasaka Assassin', 'Cleaner', 'Courier', 'Grifter', 'Martial Artist', 'Militech Mercenary', 'Private Detective', 'Shaman', 'Streetpunk'].map(
+									(label) => ({ label, slug: `cyberpunk/roles/${label.toLowerCase().replace(' ', '-')}` }),
+								),
+							],
+						},
+						{
+							label: 'Martial Arts',
+							items: [
+								{ label: 'Groups and shared moves', slug: 'cyberpunk/martial-arts' },
+								{ label: 'Styles', slug: 'cyberpunk/martial-arts/styles' },
+							],
+						},
+						{
 							label: 'Coming later',
 							items: [
-								soon('Martial arts', '/cyberpunk/#coming-later'),
 								soon('Neuralware', '/cyberpunk/#coming-later'),
 								soon('Weapons', '/cyberpunk/#coming-later'),
 								soon('Armor', '/cyberpunk/#coming-later'),

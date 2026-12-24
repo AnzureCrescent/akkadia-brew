@@ -179,6 +179,7 @@
 	--ab-acc: #ff3b4e;
 	--ab-on-acc: #0c0f13;
 	--ab-link: #3fe0d0;
+	--ab-row: #10151b;
 
 	--sl-color-white: #f2f6f9;
 	--sl-color-gray-1: #e8eef2;
@@ -295,6 +296,12 @@ h1#_top,
 .sidebar-content a.soon.none::after {
 	content: 'none yet';
 }
+:lang(es) .sidebar-content a.soon::after {
+	content: 'pronto';
+}
+:lang(es) .sidebar-content a.soon.none::after {
+	content: 'aún no hay';
+}
 
 /* The sun/moon button (D&D only). It shows where it will take you:
    a moon on a light page, a sun on a dark one. On phones it sits in the menu with its name. */
@@ -335,6 +342,19 @@ h1#_top,
 	overflow: hidden;
 	clip-path: inset(50%);
 	white-space: nowrap;
+}
+/* The English / Español button (LanguageSelect.astro) beside it. */
+.ab-lang {
+	text-decoration: none;
+	white-space: nowrap;
+	padding-inline: 0.625rem;
+}
+/* The English name beside a Spanish heading: "Finta Feint". */
+.sl-markdown-content h3 .ab-en {
+	margin: 0 0 0 0.35em;
+	font-size: 0.75em;
+	font-weight: 400;
+	color: var(--ab-muted);
 }
 /* Phone menu: icon and name ("Dark mode"). */
 .mobile-preferences .ab-mode {
@@ -1279,6 +1299,7 @@ h1#_top,
 	.sl-markdown-content :is(h2, h3, h4),
 	.sl-markdown-content :is(.ab-table-title, .ab-note__title),
 	.ab-card b,
+	.ab-move__name,
 	.ab-site-footer strong
 ) {
 	text-transform: uppercase;
@@ -6188,4 +6209,34 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	.sl-markdown-content .ab-inv-table .ab-inv__sum [hidden] {
 		display: none;
 	}
+}
+
+/* 20. Cyberpunk martial arts (MartialArtsTable.astro): the ab-inv table, whose rows open to a style's special
+   moves. The corners are square, like the rest of Cyberpunk. */
+:root[data-sys='cyberpunk'] .sl-markdown-content :is(.ab-inv-table, .ab-inv-tools) {
+	border-radius: 0;
+}
+.sl-markdown-content .ab-move {
+	margin: 1.1rem 0 0;
+	padding: 0 0 0 1rem;
+	border-inline-start: 2px solid var(--ab-acc);
+}
+.sl-markdown-content .ab-move > * {
+	margin: 0.6rem 0 0;
+}
+.sl-markdown-content .ab-move > .ab-move__name {
+	margin: 0;
+	font-family: var(--ab-display);
+	font-size: 1.125rem;
+	font-weight: 600;
+	color: var(--ab-ink);
+}
+.sl-markdown-content .ab-move > .ab-move__line {
+	margin-top: 0.15rem;
+	color: var(--ab-muted);
+	font-style: italic;
+}
+.sl-markdown-content .ab-move table {
+	display: table;
+	width: auto;
 }
