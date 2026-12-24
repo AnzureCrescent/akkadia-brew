@@ -53,3 +53,16 @@ Street Rats and Edgerunners start with the same things.
 **Outfit:** Agent, Bug Detector, Computer, Disposable Phone x2, Generic Chic: Contacts, Jewelry, Mirrorshades, Footwear, Jacket, Bottoms, Top
 
 **Cyberware:** Cyberaudio Suite, Internal Agent, Subdermal Pocket, Voice Stress Analyzer or Amplified Hearing. Total Humanity Loss: 16 (-2 EMP)
+
+### Hustle
+
+Roll 1d6 for each week you spend hustling.
+
+| Roll | What you did that week | Rank 1–4 | Rank 5–7 | Rank 8–10 |
+| --- | --- | --- | --- | --- |
+| 1 | Ran replacement parts to ripperdocs between appointments. | 100eb | 200eb | 500eb |
+| 2 | Took the rooftops to get a signed bid in before the deadline. | 200eb | 300eb | 600eb |
+| 3 | The client changed the drop three times and never showed. | 0eb | 100eb | 300eb |
+| 4 | Drove the same briefcase around town all week while another Courier made the real drop. | 200eb | 300eb | 600eb |
+| 5 | Carried letters and pay chips to families on your block for a Nomad pack. | 100eb | 200eb | 500eb |
+| 6 | Got a donor heart across a Combat Zone before the ice gave out. | 300eb | 500eb | 800eb |

@@ -1147,6 +1147,57 @@ export const collections = {
 		}),
 	}),
 
+	/** src/content/ffrpg/advantages.yaml (see its header): FFRPG 3e's Advantages and Disadvantages, in src/lib/ffrpg/traits.ts. */
+	ffAdvantages: defineCollection({
+		loader: markdownListLoader('./src/content/ffrpg/advantages.yaml'),
+		schema: z.strictObject({
+			name: text,
+			kind: z.enum(['advantage', 'disadvantage']),
+			/** The cost line without "Points": "2 to 5", "1, 2, 4, or 5". */
+			points: text,
+			/** One line for the table (Claude's words). */
+			summary: text,
+			/** The rules, in Markdown (the book's words). */
+			text: text,
+		}),
+	}),
+
+	/** src/content/cyberpunk/hq-improvements.yaml (see its header): the Headquarters Improvements, in src/lib/cyberpunk/hq.ts. */
+	cpHqImprovements: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/hq-improvements.yaml', ['upgrade']),
+		schema: z.strictObject({
+			name: text,
+			helps: z.array(text).min(1),
+			cost: z.number().int().positive(),
+			upgrade_cost: z.number().int().positive().optional(),
+			upgrades: z.union([z.number().int().min(2), z.enum(['beds', 'many'])]).optional(),
+			slot: text.optional(),
+			upgrade_slot: z.boolean().optional(),
+			excludes: text.optional(),
+			/** One line for the table. */
+			summary: text,
+			text,
+			upgrade: text.optional(),
+			/** Filled in by the loader. */
+			html: z.record(z.string(), z.string()).optional(),
+		}),
+	}),
+
+	/** src/content/cyberpunk/gang-upgrades.yaml (see its header): the Gang Upgrades, in src/lib/cyberpunk/hq.ts. */
+	cpGangUpgrades: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/gang-upgrades.yaml'),
+		schema: z.strictObject({
+			name: text,
+			cost: z.number().int().positive(),
+			/** The Gang Rank it needs, if any. */
+			rank: z.number().int().min(2).max(4).optional(),
+			/** How often it can be taken, in a few words. */
+			times: text,
+			summary: text,
+			text,
+		}),
+	}),
+
 	updates: defineCollection({
 		loader: file('./src/content/updates.yaml', {
 			parser: (raw) =>

@@ -1,0 +1,30 @@
+---
+title: Materiales
+description: Todos los tipos de materiales, cada uno con su propia página de materiales con nombre propio y lo que hacen.
+tableOfContents: false
+sidebar:
+  label: Resumen de materiales
+  order: 1
+---
+
+import SectionCards from '~/components/SectionCards.astro';
+
+Cada tipo de material tiene su propia página, con sus materiales con nombre propio y lo que hace cada uno. Un material con nombre propio hace más que un material común de su tipo, y se puede encontrar en cualquier Tier. Los Tiers, el valor y la recolección están en el [resumen de fabricación](/dnd/crafting/).
+
+<SectionCards
+	cards={[
+		{ title: 'Metales', text: 'Metales con nombre propio y lo que hacen a las armas y armaduras forjadas con ellos.', href: '/dnd/crafting/materials/metals/' },
+		{ title: 'Piedra', text: 'Ninguna por ahora: el servidor todavía no tiene piedras con nombre propio.' },
+		{ title: 'Maderas', text: 'Maderas con nombre propio y lo que hacen a las armas y armaduras hechas con ellas.', href: '/dnd/crafting/materials/woods/' },
+		{ title: 'Telas', text: 'Ninguna por ahora: el servidor todavía no tiene telas con nombre propio.' },
+		{ title: 'Gemas', text: 'Ninguna por ahora: el servidor todavía no tiene gemas con nombre propio.' },
+		{ title: 'Esencias', text: 'Magia en forma material, una esencia por cada fuerza de la magia.', href: '/dnd/crafting/materials/essences/' },
+		{ title: 'Catalizadores', text: 'Reactivos alquímicos, cada uno un pecado en forma material.', href: '/dnd/crafting/materials/catalysts/' },
+		{ title: 'Tinta Mágica', text: 'La elaboran los alquimistas con catalizadores, para escribir pergaminos de conjuro.', href: '/dnd/crafting/alchemy-recipes/?kind=ink' },
+		{
+			title: 'Ingredientes de Cocina',
+			text: 'Se recolectan por categoría y Tier, no por nombre, en la página de Cocina.',
+			href: '/dnd/crafting/cooking/#ingredients',
+		},
+	]}
+/>

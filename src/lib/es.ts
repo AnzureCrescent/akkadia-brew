@@ -6,6 +6,7 @@
  *   Pages:           src/content/docs/es/dnd/<page>.mdx, same file name as the English page
  *   Combat options:  src/content/es/dnd/combat-options/<option>.md (name, summary and text)
  *   Conditions:      src/content/es/dnd/conditions/<condition>.md (name and text)
+ *   Tables, lists:  src/content/es/dnd/tables/*.yaml, English phrase: Spanish phrase (see es-tables.mjs)
  *   Sidebar labels:  SIDEBAR_ES in astro.config.mjs
  * A page with no Spanish copy shows in English at its /es/ address, with a line saying so.
  *
@@ -16,6 +17,7 @@ import { getCollection, getEntry } from 'astro:content';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { parse } from 'yaml';
 import { normalizePath, stripBase, withBase } from './url';
 
 /** Whether a page is on the Spanish side. */
@@ -82,6 +84,14 @@ const WORDS: Record<string, string> = {
 };
 /** say(true, 'Free hand') -> 'Mano libre' */
 export const say = (es: boolean, english: string) => (es ? (WORDS[english.toLowerCase()] ?? english) : english);
+
+let phrases: Record<string, string> | undefined;
+/** Every phrase in src/content/es/dnd/tables/. */
+export function tableWords(): Record<string, string> {
+	const dir = join(process.cwd(), 'src/content/es/dnd/tables');
+	const load = () => Object.assign({}, ...readdirSync(dir).map((f) => parse(readFileSync(join(dir, f), 'utf8')) ?? {}));
+	return import.meta.env.DEV ? load() : (phrases ??= load());
+}
 
 /* ---- Is a translation still up to date? ---- */
 

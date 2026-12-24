@@ -121,6 +121,8 @@ const planner = withBase('dnd/crafting/brew-planner/');
 </div>
 
 <script>
+	import { searchable, t as say } from '../../lib/es-client';
+
 	const box = document.querySelector<HTMLElement>('[data-ab-arecipes]');
 	if (box) {
 		const q = box.querySelector<HTMLInputElement>('[data-q]')!;
@@ -132,6 +134,7 @@ const planner = withBase('dnd/crafting/brew-planner/');
 		const poisonRow = box.querySelector<HTMLElement>('[data-poisons]')!;
 		const poisonChips = [...poisonRow.querySelectorAll<HTMLButtonElement>('button')];
 		let tier = '';
+		searchable(rows);
 		let kind = '';
 		let poison = '';
 		const plain = (s: string) => s.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
@@ -151,7 +154,7 @@ const planner = withBase('dnd/crafting/brew-planner/');
 				if (ok) shown++;
 			}
 			empty.hidden = shown > 0;
-			count.textContent = `${shown} of ${rows.length} recipes`;
+			count.textContent = say(`${shown} of ${rows.length} recipes`, `${shown} de ${rows.length} recetas`);
 		}
 		function press(chips: HTMLButtonElement[], attr: 'tier' | 'kind' | 'poison', value: string) {
 			for (const c of chips) c.setAttribute('aria-pressed', String((c.dataset[attr] ?? '') === value));

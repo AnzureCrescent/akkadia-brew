@@ -1,0 +1,36 @@
+---
+title: Estructuras
+description: Cómo construir una estructura, cuántos materiales y días requiere cada tamaño, y las 19 estructuras que puedes construir.
+sidebar:
+  label: Estructuras
+  order: 2
+---
+
+import StructureList from '~/components/dnd/StructureList.astro';
+
+Una estructura son las paredes, el techo y el espacio para sus habitaciones. Todas menos la cabaña vienen con su primera habitación ya construida, gratis. Las demás se [construyen por separado](/dnd/buildings/rooms/), de una en una, cuando puedas.
+
+## Construir una Estructura
+
+Lo que requiere una estructura depende solo de sus Puntos de Espacio, que dicen cuántas habitaciones caben en ella, incluida la gratuita. Una habitación grande, como el comedor, ocupa 2.
+
+| Puntos de Espacio | Materiales de Tier 1 | Trabajo |
+| :-- | --: | --: |
+| 1 | 40 | 4 días |
+| 2 | 50 | 6 días |
+| 3 | 60 | 8 días |
+| Cada uno después del tercero | +25 | +3 días |
+
+***Materiales.*** Pueden ser cualquier mezcla de Madera, Piedra y Metal, de cualquier Tier, sumados por su [valor](/dnd/crafting/#material-value). Los 40 materiales de Tier 1 de una cabaña valen 1,000 gp, así que también la pagan 10 de Tier 2, 2 de Tier 3 o uno solo de Tier 4. Cualquiera puede traerlos, a lo largo de tantas sesiones como haga falta. El oro no puede sustituirlos, y tampoco los [materiales de Tier 0](/dnd/crafting/#tier-0-materials), porque esos se compran con oro.
+
+***Trabajo.*** Cada [DT](/dnd/checkpoints-and-downtime/#downtime-dt) que un personaje gasta en la obra es un día de trabajo, y todos los que ayudan se reparten los días. Una posada requiere 8 días: 8 DT para un personaje, o 2 DT cada uno para cuatro. Nadie tiene que estar allí al mismo tiempo, y no hay que hacer ninguna prueba.
+
+***Hacerla Más Grande.*** Una estructura terminada puede convertirse en una más grande, y solo traes la diferencia. Convertir una cabaña en una posada requiere 20 materiales de Tier 1 más y 4 días más. Eso sí, una estructura solo tiene una habitación gratuita: una posada que empezó como pabellón de caza conserva su sala de trofeos en lugar de recibir hospedaje. Una que empezó como cabaña sí lo recibe, porque una cabaña viene sin ninguna.
+
+***Seguidores.*** Cada Punto de Espacio en uso necesita un [seguidor](/dnd/buildings/followers/#running-a-room) que lo atienda, así que un torreón con todas sus habitaciones construidas necesita 11.
+
+## Las Estructuras
+
+Una fila se abre para mostrar cómo es la estructura, y su nombre lleva a su página.
+
+<StructureList />

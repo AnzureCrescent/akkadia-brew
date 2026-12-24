@@ -1,0 +1,132 @@
+---
+title: Gangs
+description: Start a gang with your own IP, make its members your own, and grow it with Gang Upgrades.
+---
+
+import GangUpgrades from '~/components/cyberpunk/GangUpgrades.astro';
+
+{/* The Gang Upgrades come from src/content/cyberpunk/gang-upgrades.yaml. */}
+
+## It’s good to be the boss
+
+So you’ve decided you want to start a gang, huh? That’s cool. You’re cool. But how are you going to go about that? Right here is the answer for making your perfect group of mooks, minions, and heavies to take orders and keep the rabble in line. But that doesn’t mean everything’s going to be clear sailing, so let’s go over a few things first.
+
+**But didn’t you do a gang upgrade in a different homebrew?**
+
+Ssshhhh… shut up.
+
+## How to form a gang
+
+Gangs use the same IP system as [Headquarters](/cyberpunk/headquarters/), investing your own IP into your gang to help it grow. There are four ranks of gangs, with each one requiring 100 IP per gang rank: 100 IP for Gang Rank 1, 200 for Rank 2, 300 for Rank 3, and 400 for Rank 4.
+
+| Gang Rank | Upgrades to advance | Max upgrades | Max Reputation | Mooks | Lieutenants | Mini-Bosses |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2 | 3 | 1 | 10 | 0 | 0 |
+| 2 | 4 | 6 | 3 | 20 | 1 | 0 |
+| 3 | 6 | 8 | 5 | 40 | 2 | 0 |
+| 4 | — | 12 | 7 | 80 | 2 | 1 |
+
+***Gang Rank.*** Gangs come in different ranks. After all, the Pink Alligators are a lot smaller than the Piranhas who are dwarfed by the Maelstrom. This represents the difference in scale and scope of a gang, loosely determining its narrative niche.
+
+***Upgrades to Advance.*** All gangs can select [Gang Upgrades](#gang-upgrades), with gangs needing to possess a certain number before they can advance to the next Gang Rank. This is to show the gang’s improvement over time (and to make sure gangs don’t advance too quickly).
+
+***Max Upgrades.*** This is the most upgrades each Gang Rank can possess, showing that after a certain point, a gang must recruit more members before they can grow further in power.
+
+***Max Reputation.*** This is the most Reputation your gang can possess. For individual gang members, their Reputation is treated as half of the gang’s Reputation (rounded up).
+
+***Mooks.*** This is the number of mook tier members of your gang. The rank and file, they’re not that tough and they’re mostly dangerous in large numbers. Mooks use the Boosterganger statblock on PG. 412 CRB unless creating your own (see below).
+
+***Lieutenants.*** This is the number of Lieutenants you have in your gang, the shot callers, and the people you can trust to actually get things done. Lieutenants use the Security Operative statblock on PG. 413 CRB unless creating your own (see below).
+
+***Mini-Bosses.*** This is the number of Mini-Bosses you have in your gang, your second in command, and the proper qualified individuals. Mini-Bosses use the Outrider statblock on PG. 415 CRB unless creating your own (see below).
+
+**Example:** Cold and the Crew decide they want to start a gang, call it the Freeze Team. They decide to spend 100 IP in order to get together their first little group. As the game goes on, they decide to get the Loyalty Boost and Reputation Boost gang upgrades to show that their crew is loyal and dangerous, spending 100 IP. If they would like, they could now spend 200 IP in order to increase to Gang Rank 2 and get 10 more mooks and 1 lieutenant along with being able to increase their max Reputation, or they could pick up another gang upgrade. But after that, they would have to increase their Gang Rank or be unable to further add onto their crew of cold blooded killers.
+
+## Gang customization
+
+This is all well and good and really cool, but what a lot of you want to do is to really make a gang your own. That’s where customization comes into play. The idea here is to customize all tiers of your gang in order to really make it your own. While Lieutenants and Mini-Bosses should always be custom made from the start, all mooks should all share the same statistics to demonstrate the most common type of mook in your gang.
+
+<div class="ab-scroll">
+	<table class="ab-table ab-gangtier">
+		<thead>
+			<tr><th>Gang member</th><th>STAT points</th><th>Highest STAT</th><th>Max Role Rank</th><th>Skill points</th><th>Max skill level</th><th>Gear</th><th>Cyberware</th><th>Max Loyalty</th></tr>
+		</thead>
+		<tbody>
+			<tr><td>Mook</td><td>30</td><td>5</td><td>0</td><td>30</td><td>4</td><td>200eb</td><td>400eb</td><td>5</td></tr>
+			<tr><td>Lieutenant</td><td>45</td><td>6</td><td>2</td><td>60</td><td>6</td><td>600eb</td><td>1,200eb</td><td>6</td></tr>
+			<tr><td>Mini-Boss</td><td>60</td><td>7</td><td>4</td><td>90</td><td>8</td><td>1,000eb</td><td>2,000eb</td><td>8</td></tr>
+			<tr><td>Boss<small>Only through <a href="#underboss">Underboss</a></small></td><td>75</td><td>8</td><td>6</td><td>120</td><td>9</td><td>5,000eb</td><td>10,000eb</td><td>9</td></tr>
+		</tbody>
+	</table>
+</div>
+
+***Gang Member.*** This shows the tier of gang members.
+
+***STAT Points.*** This is how many STAT points may be used when generating a gang member, with gang members unable to put points into LUCK.
+
+***Highest STAT.*** This is the highest a gang member’s STATs can be before cyberware.
+
+***Maximum Role Rank.*** This is how many role ranks a gang member can possess. Lieutenants and Mini-Bosses start with a number of role ranks in any role equal to this number.
+
+***Total Skill Points.*** This is total skill points a gang member can possess, applied after mandatory skill points (Athletics, Brawling, Concentration, Conversation, Education, Evasion, First Aid, Human Perception, Language (Streetslang), Local Expert (Your Home), Perception, Persuasion, and Stealth).
+
+***Maximum Skill Level.*** This is the maximum amount of skill points which can be placed into any individual skill.
+
+***Gear Budget.*** This is the amount of money that can be spent on gear.
+
+***Cyberware Budget.*** This is the amount of money that can be spent on cyberware.
+
+***Maximum Loyalty.*** This is the maximum amount of loyalty that any gang member can possess. Like teammates, this limit does not apply during sessions.
+
+## Gang member statistics and rules
+
+So you’ve got bodies, now it’s time to use them. Mechanically, gang members are treated as Teammates from the Executive role with a few differences. Mechanically, all members of the crew are treated as the Exec for the purposes of giving orders to gang members, and if conflicting orders are given (and why would they, we’re all friends here), all those involved in giving conflicting orders must make a Facedown check, with the highest result winning out. All those who lost are unable to give a gang member orders for 1 hour or until the winner of the Facedown check allows them to.
+
+Reputation is gained and lost as normal for a gang, just on a larger scale. Generally, a gang should be a part of an event that raises their Reputation, but if the crew does something cool and flashy, feel free and give the gang credit as well.
+
+It is suggested to use the Exec’s guidelines on how to determine loyalty for your gang members, but GMs should feel free to play around with this. If you bring your gang members to a meeting and they see you lose a facedown, that should lose some loyalty. Loyalty should only be lost and gained as a crew to avoid wild swings, with GMs needing to decide when loyalty loss and gain makes sense. Lieutenants and Mini-Bosses should have their own loyalty, but Mooks share a collective loyalty. The death of more than 20% of your mooks in a short period of time or the death of a lieutenant or mini-boss always costs loyalty to your mooks.
+
+Mooks in particular are not brave, and will flee any encounter if they are reduced to less than 50% hit points. In addition, mooks can only ever wear leather armor.
+
+**Example:** So Cold and the Crew have gotten some members in their gang, picked a few upgrades, and made it to Gang Rank 3, getting them two lieutenants. But now they have a lot more to keep track of, so they’ve made this handy chart.
+
+| Freeze Team (Gang Respect: 4) | |
+| --- | --- |
+| Mook | Loyalty: 4 |
+| Lieutenant 1 (Chilly Willie) | Loyalty: 6 |
+| Lieutenant 2 (Blow Zero) | Loyalty: 3 |
+
+As you can see, things could be going better. A botched job caused the loyalty of the mooks to drop, but Chilly Willie was recently given a few days off, so he’s more than happy. Blow Zero spent the last few days in the hospital thanks to said botched job, so things could be going better for them, and the news of it hit the streets so people aren’t nearly as afraid of the Freeze Team as they should be. Sounds like it’s time to pound the pavement and show Night City who the coolest gang around is again!
+
+## Gang activities
+
+So you probably want to do something with your gang aside from just hanging out. Or not, I don’t know, maybe you’re cool like that. The thing most gangs do though is gain money. Once per week, as long as your gang is otherwise unoccupied as determined by the GM, they can make a hustle roll (PG. 381 CRB) as if they were a rank 1 Solo. All players gain the result of this roll. At Gang Rank 2, they are treated as a rank 5 solo. At Gang Rank 3, they are treated as a rank 8 solo. At Gang Rank 4, they can roll twice, taking the better roll.
+
+GMs are encouraged to give different activities gangs can do as well, such as searching for clues, partying, and other activities which could provide bonuses to the crew’s rolls or raise the gang’s Reputation. Have fun with it, they’re your people after all!
+
+## Gang upgrades
+
+So you have your gang, you have the tier, everything is looking cool, but you’re still getting disrespected. No problem, it’s time to pick up some Gang Upgrades. These are those investments you can make to turn your gang from chumps to champs! Each upgrade costs the IP listed with it, and can be taken only once unless it says otherwise. Open a row to read it.
+
+<GangUpgrades />
+
+**Example:** Cold and the crew have gotten bigger, and they’ve decided to decide what they want to focus on here, selecting the following Gang Upgrades:
+
+| Freeze Team, Gang Rank 3 | Upgrade level |
+| --- | --- |
+| Loyalty Boost | 1 |
+| Reputation Boost | 1 |
+| Skill Boost | 2 |
+| Big Promotion | 1 |
+| Gear Boost | 2 |
+| Unique Mooks | 1 |
+
+Looks like Cold and the gang wanted some more skilled mooks, a mini-boss to help clean up messes, some better equipment, and a bit more diversity in their mooks. With all these upgrades, they’re probably looking at a decent chance of regaining that loyalty they lost before.
+
+## How to use a gang
+
+A gang tends to be a lot of people, and these people aren’t great for going on gigs. As such, GMs should prevent players from just bringing 40 guys on a job in order to steamroll things. Gangs should generally be used for narrative purposes, but they’re also great for mass combat situations. Gangs are also a great way to make a statement, and a strong roleplaying tool to solidify a crew’s identity and show their growing power in a region. As such, make sure your gangs don’t steal the spotlight from your players, and use them to push stories forward rather than as a bludgeon to solve problems.
+
+## What if I want a bigger gang?
+
+That’s fine and cool, you can do that. The Gang Rank chart has a generally pretty clear progression there, you could give a boss tier gang member at Gang Rank 6, but the idea here is that you’re making a street level gang (even if Gang Rank 4 is pushing into some deep waters). If going higher than Gang Rank 4, double the IP cost for each Gang Rank and allow multiple promotion upgrades to fill out the upper ranks of your gang, and each additional rank should award 50% more cash for when you’re using them to get money.

@@ -1,0 +1,29 @@
+---
+/**
+ * A card for each race page in src/content/docs/ffrpg/races/, in sidebar order, with the first
+ * sentence of the race's description from the book. A new race page shows up here by itself.
+ */
+import { getCollection } from 'astro:content';
+import { withBase } from '../../lib/url';
+
+const races = (await getCollection('docs'))
+	.filter((d) => d.id.startsWith('ffrpg/races/') && d.id !== 'ffrpg/races/index' && d.id !== 'ffrpg/races')
+	.sort((a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99));
+/** The first sentence of the first plain paragraph, without Markdown marks. */
+const lead = (body = '') => {
+	const para = body.split(/\n\s*\n/).find((p) => /^[A-Z*‘'“]/.test(p.trim()) && !p.trim().startsWith('<')) ?? '';
+	const text = para.replace(/\*+/g, '').replace(/\s+/g, ' ').trim();
+	return text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text;
+};
+---
+
+<div class="ab-cards">
+	{
+		races.map((r) => (
+			<a class="ab-card" href={withBase(`/${r.id}/`)}>
+				<b>{r.data.title}</b>
+				<span>{lead(r.body)}</span>
+			</a>
+		))
+	}
+</div>

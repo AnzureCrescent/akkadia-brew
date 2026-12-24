@@ -1,11 +1,21 @@
 ---
 title: Final Fantasy RPG
-description: Jobs, abilities and equipment for Final Fantasy RPG 3rd edition. Coming soon.
+description: "The rules of Final Fantasy RPG 3rd edition, as the book has them."
 ---
 
 import SectionCards from '~/components/SectionCards.astro';
 
-Jobs, abilities and equipment for Final Fantasy RPG 3rd edition. This section is still being written. Until it's here, the 3rd edition rules apply as written.
+The rules of Final Fantasy RPG 3rd edition, as the book has them. This section is still being written. Until it's here, the 3rd edition rules apply as written.
+
+## The Rules
+
+<SectionCards
+	cards={[
+		{ title: 'Playguide', text: 'The basics: dice, Task Checks, scenes, and a first look at Jobs and combat.', href: '/ffrpg/playguide/' },
+		{ title: 'Character Creation', text: 'Making a character, Advantages and Disadvantages, and gaining Levels.', href: '/ffrpg/character-creation/' },
+		{ title: 'Races', text: 'The races you can play, and the optional rules that set them apart.', href: '/ffrpg/races/' },
+	]}
+/>
 
 ## Coming later
 
@@ -14,8 +24,11 @@ These sections show up here as their rules are added.
 <SectionCards
 	cards={[
 		{ title: 'Jobs' },
-		{ title: 'Abilities' },
+		{ title: 'Skills' },
 		{ title: 'Equipment' },
+		{ title: 'Combat' },
+		{ title: 'Magic' },
+		{ title: 'Adventuring' },
 		{ title: 'Bestiary' },
 	]}
 />

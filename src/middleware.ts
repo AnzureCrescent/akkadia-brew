@@ -2,9 +2,11 @@
  * Keeps a player in Spanish: on a page under /es/, every link to a D&D page that has a Spanish
  * address goes there. Links can then be written the same way (/dnd/feats/) in both languages.
  * Links with an hreflang (the language button) are left alone.
+ * On a translated page, it also puts the text of the tables into Spanish (src/lib/es-tables.mjs).
  */
 import { defineMiddleware } from 'astro:middleware';
-import { isEs, spanishAddresses } from './lib/es';
+import { isEs, spanishAddresses, tableWords } from './lib/es';
+import { lookUp, mapPhrases } from './lib/es-tables.mjs';
 import { withBase } from './lib/url';
 
 export const onRequest = defineMiddleware(async (context, next) => {
@@ -12,7 +14,12 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	if (!isEs(context.url.pathname) || !response.headers.get('content-type')?.includes('text/html')) return response;
 	const known = await spanishAddresses();
 	const base = withBase('');
-	const html = (await response.text()).replace(/<a\s[^>]*>/g, (tag) =>
+	let page = await response.text();
+	if (!context.locals.starlightRoute.isFallback) {
+		const words = tableWords();
+		page = page.replace(/<main[\s\S]*<\/main>/, (main) => mapPhrases(main, (phrase: string) => lookUp(words, phrase)));
+	}
+	const html = page.replace(/<a\s[^>]*>/g, (tag) =>
 		/\shreflang=/.test(tag)
 			? tag
 			: tag.replace(/(\shref=")([^"#?]*)/, (all, start, href) => {

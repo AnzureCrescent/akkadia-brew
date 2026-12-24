@@ -1,0 +1,99 @@
+---
+/**
+ * The Advantages and Disadvantages page: a search box and an Advantages / Disadvantages filter, then
+ * one table whose rows open to the book's rules. The list is src/content/ffrpg/advantages.yaml
+ * (see src/lib/ffrpg/traits.ts). Each row is a <details>, so it opens without JavaScript, and a
+ * link to #<name> opens that row.
+ */
+import { getTraits, TRAIT_KINDS } from '../../lib/ffrpg/traits';
+
+const traits = await getTraits();
+---
+
+<div class="ab-inv-tools" data-tr-tools hidden data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input class="ab-input" type="search" data-q placeholder="Search, e.g. Gil or Berserk" aria-label="Search Advantages and Disadvantages" />
+	</div>
+	<div class="ab-inv-tools__pacts">
+		<span class="ab-inv-tools__label" id="tr-label">Show</span>
+		<div class="ab-chips" role="group" aria-labelledby="tr-label">
+			{TRAIT_KINDS.map((k) => <button type="button" class="ab-chip" data-chip={k.key} aria-pressed="false">{k.label}</button>)}
+		</div>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<p class="ab-inv-tools__empty" data-empty hidden>Nothing fits that. Try another word.</p>
+</div>
+
+<div class="ab-inv-table ab-ff-traits" data-tr-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Name</span>
+		<span>Points</span>
+		<span>What it does</span>
+	</div>
+	{
+		traits.map((t) => (
+			<details class="ab-inv" id={t.anchor} data-kind={t.kind} data-text={t.search}>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">
+						{t.name}
+						<small class="ab-ff-kind">{t.kind === 'advantage' ? 'Advantage' : 'Disadvantage'}</small>
+					</span>
+					<span class="ab-inv__pre">{t.points}</span>
+					<span class="ab-inv__sum">{t.summary}</span>
+				</summary>
+				<div class="ab-inv__body">
+					<Fragment set:html={t.html} />
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	const tools = document.querySelector<HTMLElement>('[data-tr-tools]');
+	if (tools) {
+		const table = document.querySelector<HTMLElement>('[data-tr-table]')!;
+		const items = [...table.querySelectorAll<HTMLDetailsElement>('details.ab-inv')];
+		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
+		const chips = [...tools.querySelectorAll<HTMLButtonElement>('[data-chip]')];
+		const count = tools.querySelector<HTMLElement>('[data-count]')!;
+		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
+		let kind = '';
+
+		function draw() {
+			const words = q.value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase().split(/\s+/).filter(Boolean);
+			for (const item of items) {
+				const fits = words.every((w) => item.dataset.text!.includes(w)) && (!kind || item.dataset.kind === kind);
+				// A row opened from a link stays, whatever the filters say.
+				item.hidden = !fits && !item.hasAttribute('data-pinned');
+			}
+			const shown = items.filter((i) => !i.hidden).length;
+			table.hidden = shown === 0;
+			empty.hidden = shown > 0;
+			count.textContent = shown === items.length ? `${shown} in all` : `${shown} of ${items.length} shown`;
+		}
+
+		/** Opens the row a #link points at, and keeps it shown even if the filters hide it. */
+		function openFromHash() {
+			const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			for (const i of items) i.toggleAttribute('data-pinned', i === target);
+			draw();
+			if (target instanceof HTMLDetailsElement && items.includes(target)) {
+				target.open = true;
+				target.scrollIntoView({ block: 'start' });
+			}
+		}
+
+		tools.hidden = false;
+		q.addEventListener('input', draw);
+		tools.addEventListener('click', (e) => {
+			const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-chip]');
+			if (!b) return;
+			kind = kind === b.dataset.chip ? '' : b.dataset.chip!;
+			for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.chip === kind));
+			draw();
+		});
+		window.addEventListener('hashchange', openFromHash);
+		openFromHash();
+	}
+</script>

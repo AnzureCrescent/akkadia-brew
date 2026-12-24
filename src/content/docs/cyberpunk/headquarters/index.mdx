@@ -1,0 +1,50 @@
+---
+title: Headquarters
+description: A base for your crew, built up with your own Improvement Points.
+---
+
+import SectionCards from '~/components/SectionCards.astro';
+import RealEstateTable from '~/components/cyberpunk/RealEstateTable.astro';
+
+## What is a headquarters?
+
+A Headquarters is a space controlled by a crew, representing the center of their operations. It’s their base. Their hangout. Their zone. It’s where they can catch up, spend time together, and plan their next move. As the crew goes through jobs together, this space grows with them through Headquarters (HQ) Improvements and Upgrades, granting benefits. Benefits, of course, that can be taken away if they aren’t defended. You aren’t ever really safe in Night City. If a crew loses access to their Headquarters, they lose those benefits and must regain access or risk them vanishing entirely.
+
+*Failing to pay rent is a good way to lose access to a HQ.*
+
+If the HQ is destroyed, the crew must start over from scratch. All the associated benefits are gone. To establish or rebuild a Headquarters, the crew must spend their own personal Improvement Points (IP) to purchase Headquarters Improvements and Upgrades.
+
+<SectionCards
+	cards={[
+		{ title: 'HQ Planner', text: 'Add up the IP, HQ slots and rent of the HQ you want.', href: '/cyberpunk/headquarters/planner/' },
+		{ title: 'HQ Improvements', text: 'Everything you can build into your HQ.', href: '/cyberpunk/headquarters/improvements/' },
+	]}
+/>
+
+## Improvement Points and Headquarters
+
+Headquarters no longer have their own Improvement Point pool. There is no HQ IP.
+
+All Headquarters Improvements and Upgrades are purchased using personal Improvement Points (IP) from the Edgerunners contributing to the HQ.
+
+Each Headquarters Improvement or Upgrade costs the IP listed with it, 50 or 100, paid from the personal IP of one or more crew members in any split the crew agrees on.
+
+## Your very own HQ
+
+A crew can designate any space that they have some measure of control over as their Headquarters once they have collectively paid the IP cost for at least one Headquarters Improvement. This space can be one they own, rent, or gain via the goodwill of a patron. If members of the crew are going to live in the HQ, they must still pay Housing Costs (see [Real Estate](#real-estate)) equivalent to the space and luxuries provided.
+
+**Example:** The Mighty Mighty Trio agree to pool their personal IP, each contributing toward the 100 IP cost of the Garage Improvement. They rent a Two-Bedroom Apartment and purchase the Garage Upgrade. This space, christened the Mighty Mighty Manor, becomes their Headquarters.
+
+## HQ Improvements and Upgrades
+
+An **HQ Improvement** enhances the Headquarters in some way, providing a benefit to its crew. Each Improvement can only be purchased once per HQ. An HQ Improvement doesn’t take an HQ slot, unless it says so: the Holo-Deck and the Medlab take one, and so does each Kennel Upgrade.
+
+Each Improvement can be **Upgraded** once (unless otherwise noted), further enhancing its benefit.
+
+The improvements are on [HQ Improvements](/cyberpunk/headquarters/improvements/), and the [HQ Planner](/cyberpunk/headquarters/planner/) adds up what yours cost.
+
+## Real Estate
+
+Your home’s HQ slots are how much room it has for a [business](/cyberpunk/businesses/) and for the improvements that take a slot.
+
+<RealEstateTable />

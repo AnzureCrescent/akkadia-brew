@@ -1,0 +1,54 @@
+---
+/**
+ * The Gang Upgrades on /cyberpunk/gangs/: one row each, opening to its rules. The upgrades are
+ * src/content/cyberpunk/gang-upgrades.yaml (see src/lib/cyberpunk/hq.ts). A link to #<upgrade> opens
+ * that row.
+ */
+import { getGangUpgrades } from '../../lib/cyberpunk/hq';
+
+const upgrades = await getGangUpgrades();
+---
+
+<div class="ab-inv-table ab-inv-table--gang" data-gang-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Upgrade</span>
+		<span>IP</span>
+		<span>Needs</span>
+		<span>Can take it</span>
+		<span>What it does</span>
+	</div>
+	{
+		upgrades.map((u) => (
+			<details class="ab-inv" id={u.anchor}>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">{u.name}</span>
+					<span class="ab-hq__ip" data-l="IP">
+						<b>{u.cost}</b>
+					</span>
+					<span class="ab-hq__helps" data-l="Needs">{u.rank ? `Gang Rank ${u.rank}` : '—'}</span>
+					<span class="ab-hq__helps" data-l="Can take it">{u.times}</span>
+					<span class="ab-inv__sum">{u.summary}</span>
+				</summary>
+				<div class="ab-inv__body">
+					<Fragment set:html={u.html} />
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	const table = document.querySelector<HTMLElement>('[data-gang-table]');
+	if (table) {
+		const items = [...table.querySelectorAll<HTMLDetailsElement>('details.ab-inv')];
+		const openFromHash = () => {
+			const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			if (target instanceof HTMLDetailsElement && items.includes(target)) {
+				target.open = true;
+				target.scrollIntoView({ block: 'start' });
+			}
+		};
+		window.addEventListener('hashchange', openFromHash);
+		openFromHash();
+	}
+</script>

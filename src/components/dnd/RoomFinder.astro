@@ -53,7 +53,7 @@ const gives = (Object.keys(GIVES) as Give[]).filter((g) => rooms.some((r) => r.g
 				<span class="ab-inv__sum">
 					<span data-sum set:html={r.summaryHtml} />
 					{r.boons.flatMap((b) => b.classes.map((c) => (
-						<span class="ab-build__you" data-for={c} hidden>
+						<span class="ab-build__you" data-for={c} data-home={r.home.includes(c)} hidden>
 							<b>{r.home.includes(c) ? `${c}, your room:` : `${c}:`}</b> <Fragment set:html={b.getsHtml} />
 						</span>
 					)))}
@@ -78,6 +78,8 @@ const gives = (Object.keys(GIVES) as Give[]).filter((g) => rooms.some((r) => r.g
 </div>
 
 <script>
+	import { searchable, t } from '../../lib/es-client';
+
 	const tools = document.querySelector<HTMLElement>('[data-ab-rooms]');
 	if (tools) {
 		const KEY = 'akkadia-room-class';
@@ -87,13 +89,14 @@ const gives = (Object.keys(GIVES) as Give[]).filter((g) => rooms.some((r) => r.g
 		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
 		const chips = [...tools.querySelectorAll<HTMLButtonElement>('button[data-give]')];
 		let give = '';
+		searchable(rows);
 		const draw = () => {
 			const c = cls.value;
 			const words = q.value.toLowerCase().replace(/[‘’]/g, "'").split(/\s+/).filter(Boolean);
 			let n = 0;
 			const rank = (r: HTMLElement) => {
 				const mine = c && r.querySelector<HTMLElement>(`[data-for="${c}"]`);
-				return !mine ? 2 : mine.textContent!.includes('your room') ? 0 : 1;
+				return !mine ? 2 : mine.hasAttribute('data-home') ? 0 : 1;
 			};
 			for (const r of rows) {
 				for (const y of r.querySelectorAll<HTMLElement>('[data-for]')) y.hidden = y.dataset.for !== c;
@@ -104,7 +107,7 @@ const gives = (Object.keys(GIVES) as Give[]).filter((g) => rooms.some((r) => r.g
 				if (ok) n++;
 			}
 			[...rows].map((r, i) => ({ r, i, k: rank(r) })).sort((a, b) => a.k - b.k || a.i - b.i).forEach((x) => table.append(x.r));
-			tools.querySelector('[data-count]')!.textContent = `${n} room${n === 1 ? '' : 's'}`;
+			tools.querySelector('[data-count]')!.textContent = `${n} ${n === 1 ? t('room', 'habitación') : t('rooms', 'habitaciones')}`;
 			tools.querySelector<HTMLElement>('[data-empty]')!.hidden = n > 0;
 			table.hidden = n === 0;
 		};

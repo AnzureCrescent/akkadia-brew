@@ -22,7 +22,7 @@ export interface SystemInfo {
 export const SYSTEMS: SystemInfo[] = [
 	{ id: 'dnd', name: 'D&D 5e', subtitle: 'House Rules · Character Options · Equipment · Upgrades · Crafting · Buildings', theme: 'switchable' },
 	{ id: 'cyberpunk', name: 'Cyberpunk', subtitle: 'Roles · Martial Arts · More coming', theme: 'dark' },
-	{ id: 'ffrpg', name: 'Final Fantasy RPG', subtitle: '3rd edition · Coming soon', theme: 'dark' },
+	{ id: 'ffrpg', name: 'Final Fantasy RPG', subtitle: '3rd edition · Playguide · Character Creation · Races', theme: 'dark' },
 ];
 
 /** Which game a page belongs to, from its URL. The landing page is the "hub". */

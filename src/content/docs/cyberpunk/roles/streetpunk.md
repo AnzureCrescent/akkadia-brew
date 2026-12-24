@@ -78,3 +78,16 @@ Street Rats and Edgerunners start with the same things.
 **Outfit:** Agent, Disposable Cell Phone x2, Carryall, Glow Paint x3, Glow Stick x3, Lock Picking Set, Radio Communicator, your Gang Gear clothes, Generic Chic: Jacket, Top, Bottoms, Mirrorshades
 
 **Cyberware:** Discount Cyberaudio Suite, Internal Agent, Light Tattoo x2, Subdermal Pocket. Total Humanity Loss: 9 (-1 EMP)
+
+### Hustle
+
+Roll 1d6 for each week you spend hustling.
+
+| Roll | What you did that week | Rank 1–4 | Rank 5–7 | Rank 8–10 |
+| --- | --- | --- | --- | --- |
+| 1 | Spent the week guarding your Gang’s usual corner after a rival crew painted over your colors. | 0eb | 100eb | 300eb |
+| 2 | Worked the door at an underground fight and got a cut of the gate. | 200eb | 300eb | 500eb |
+| 3 | Collected parking fees on a vacant lot near the Night Market. | 100eb | 200eb | 400eb |
+| 4 | Got two rival crews to leave a block party alone. The local vendors passed the hat. | 100eb | 300eb | 500eb |
+| 5 | Rode shotgun on a truckload of boostergang bikes bound for a chop shop. | 200eb | 300eb | 500eb |
+| 6 | Kept watch for the NCPD while your crew stripped a wrecked AV. | 100eb | 200eb | 400eb |

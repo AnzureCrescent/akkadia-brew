@@ -208,9 +208,9 @@ Roll 1d6 for each week you spend hustling.
 
 | Roll | What you did that week | Rank 1–4 | Rank 5–7 | Rank 8–10 |
 | --- | --- | --- | --- | --- |
-| 1 | Received a special bonus from your boss. | 200eb | 300eb | 600eb |
-| 2 | Successfully eliminated a business threat. | 300eb | 500eb | 800eb |
-| 3 | Your identity was nearly exposed; you lay low. | 0eb | 100eb | 300eb |
-| 4 | Obtained useful information and sold it. | 200eb | 300eb | 600eb |
-| 5 | Properly handled secretarial duties and got paid. | 200eb | 300eb | 600eb |
-| 6 | Stole secrets from hostile organizations and earned a reward. | 200eb | 300eb | 600eb |
+| 1 | Posed as a buyer and traced a batch of stolen rifles back to the quartermaster. | 200eb | 300eb | 600eb |
+| 2 | Successfully sabotaged a military research facility. | 300eb | 500eb | 800eb |
+| 3 | Your cover was blown, forcing you to abandon the mission. | 0eb | 100eb | 300eb |
+| 4 | Ran a mock assault on a convoy and debriefed the guards who let you through. | 200eb | 300eb | 600eb |
+| 5 | Talked a rival outfit’s armorer into switching sides and escorted her out of town. | 200eb | 300eb | 600eb |
+| 6 | Put a merc company’s armored vehicles out of commission the night before deployment. | 200eb | 300eb | 600eb |

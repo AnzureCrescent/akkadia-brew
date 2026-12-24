@@ -1,0 +1,112 @@
+# The Gang Upgrades, on /cyberpunk/gangs/. Costs are personal IP (there is no HQ IP). See src/lib/cyberpunk/hq.ts.
+#   name:     the upgrade
+#   cost:     IP
+#   rank:     the Gang Rank it needs (leave it out if none)
+#   times:    how often it can be taken, in a few words (its text has the rule)
+#   summary:  one line for the table
+#   text:     the rules
+# Text can use *italics*, **bold**, links and tables.
+
+- name: STAT Boost
+  cost: 100
+  times: Twice (again at Rank 3)
+  summary: 'More STAT points for every gang member: 3, 4 or 5 by tier.'
+  text: |-
+    Your gang members gain an additional amount of STAT points depending on their tier applied immediately. This upgrade can be taken a second time at Gang Rank 3.
+
+    | Gang Member | Additional STAT Points |
+    | --- | --- |
+    | Mook | 3 |
+    | Lieutenant | 4 |
+    | Mini-Boss | 5 |
+
+- name: Skill Boost
+  cost: 100
+  times: Twice (again at Rank 3)
+  summary: 'More skill points for every gang member: 5, 10 or 15 by tier.'
+  text: |-
+    Your gang members gain an additional amount of skill points depending on their tier applied immediately. This upgrade can be taken a second time at Gang Rank 3.
+
+    | Gang Member | Additional Skill Points |
+    | --- | --- |
+    | Mook | 5 |
+    | Lieutenant | 10 |
+    | Mini-Boss | 15 |
+
+- name: Loyalty Boost
+  cost: 50
+  times: Twice (again at Rank 3)
+  summary: +1 Maximum Loyalty for every gang member.
+  text: Your gang members all gain 1 to their Maximum Loyalty. This upgrade can be taken a second time at Gang Rank 3.
+
+- name: Reputation Boost
+  cost: 50
+  times: Once
+  summary: +1 to the gang’s maximum Reputation.
+  text: Your gang’s maximum Reputation increases by 1.
+
+- name: Role Rank Boost
+  cost: 100
+  times: Once
+  summary: +1 Maximum Role Rank for every gang member.
+  text: Your gang members all gain 1 to their Maximum Role Ranks.
+
+- name: Exceptional Mooks
+  cost: 50
+  rank: 2
+  times: Once
+  summary: Mooks get +1 to their highest STAT and +2 to their maximum skill level.
+  text: Your mooks can increase their maximum STAT by 1 and their maximum skill level by 2; you can immediately rebuild any mook templates you possess upon selecting this gang upgrade.
+
+- name: Unique Mooks
+  cost: 50
+  times: Up to 4 times
+  summary: Another mook template, and a day to swap mooks between templates.
+  text: You can create an additional mook template, applying it to any number of mooks you possess. You can spend 1 day to trade out any number of mooks you have for a different template of mook. This can be taken up to four times.
+
+- name: Mook Defenses
+  cost: 50
+  rank: 2
+  times: Twice (again at Rank 3)
+  summary: Free kevlar for every mook; taken again, any armor and a free armorjack.
+  text: Your mooks can now wear kevlar armor, getting a free set of body and head kevlar armor. You can select this upgrade a second time at Gang Rank 3, allowing them to wear any armor and getting a free set of body and head light armorjack or medium armorjack.
+
+- name: Gear Boost
+  cost: 50
+  times: Up to 4 times
+  summary: +25% to every gang member’s gear budget.
+  text: Your gang members gain an additional 25% to their gear budget. This upgrade can be taken up to four times.
+
+- name: Cyberware Boost
+  cost: 50
+  times: Up to 4 times
+  summary: +25% to every gang member’s cyberware budget.
+  text: Your gang members gain an additional 25% to their cyberware budget. This upgrade can be taken up to four times.
+
+- name: Gang Support
+  cost: 100
+  rank: 2
+  times: Once
+  summary: Call 4 mooks or a lieutenant as backup, once per session.
+  text: As an action, you can attempt to roll under your gang’s Reputation. If you succeed, you can choose to summon 4 mooks or 1 lieutenant/mini-boss, which will come to support you in 1d6 rounds as though you were a Lawman calling Backup (this may not work if your GM determines that your gang is too far away to respond). This can only be used once per session, but if the roll is failed, you can attempt it again until it succeeds.
+
+- name: Promotion
+  cost: 100
+  rank: 2
+  times: Once
+  summary: Promote a mook to lieutenant; the mook is replaced.
+  text: You can promote one of your mooks to a lieutenant. A promoted mook will be replaced quickly to even out your numbers. If this lieutenant dies, another will take its place as per normal rules.
+
+- name: Big Promotion
+  cost: 200
+  rank: 3
+  times: Once
+  summary: Promote a lieutenant to mini-boss for good.
+  text: You can promote one of your lieutenants to a mini-boss. A promoted lieutenant will not be replaced, permanently reducing the number of lieutenants your gang has by 1. If this mini-boss dies, another will take its place as per normal rules.
+
+- name: Underboss
+  cost: 300
+  rank: 4
+  times: Once
+  summary: Promote a mini-boss to boss.
+  text: You can promote one of your mini-bosses to a boss, using the Boss row of the [Gang Customization](/cyberpunk/gangs/#gang-customization) table (a boss is treated as a mini-boss for gang upgrades which specify a tier). A promoted mini-boss will not be replaced, permanently reducing the number of mini-bosses your gang has by 1. If this boss dies, another will take its place as per normal rules, but will require 1 month to be replaced.

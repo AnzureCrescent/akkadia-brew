@@ -1,0 +1,115 @@
+---
+title: Alquimia
+description: Cómo funciona la alquimia, qué produce, los catalizadores, cómo elaborar una mezcla a partir de su fórmula, la tirada de alquimia y la recuperación, los Tiers, los modificadores y catalizadores adicionales, las pociones básicas, el aprendizaje, la DC de salvación, la alquimia limitada del herbolario y cómo lanzar pociones.
+srd: true
+sidebar:
+  label: Reglas de alquimia
+  order: 1.2
+---
+
+import AlchemyTable from '~/components/dnd/AlchemyTable.astro';
+
+La alquimia es un oficio cuyos resultados le interesan de algún modo a casi todo aventurero. Fuente de la siempre solicitada *potion of healing*, es un oficio versátil que alimenta (a veces literalmente) la vida de aventuras.
+
+No hacen falta muchas experiencias con los poderes de las pociones para que un aventurero se pregunte si podría arreglárselas hirviendo una *potion of healing* junto al estofado en la fogata de esa noche… claro que evitar que el resultado de algo así sea venenoso es más fácil de decir que de hacer.
+
+La alquimia suele ser una forma muy rápida de fabricar, pero esa velocidad trae un riesgo adicional: como en la mayoría de los oficios, todo se decide en una sola tirada, y un fallo puede hacer que se pierdan todos los materiales. Aunque muchas veces vale la pena correr ese riesgo en una temporada de aventuras ajetreada, considera [tomar 10](/dnd/standard-actions/#taking-10) cuando la velocidad no sea esencial.
+
+[Recetas de Alquimia](/dnd/crafting/alchemy-recipes/) contiene todas las fórmulas, y el [planificador de mezclas](/dnd/crafting/brew-planner/) muestra lo que puedes elaborar con los catalizadores que tienes.
+
+## Qué Produce la Alquimia
+
+La alquimia produce mezclas y tintas. El tipo de una mezcla depende de cómo la usas, no de su nombre: la chameleon concoction se bebe, así que es una poción.
+
+| Tipo | Cómo la usas |
+| :-- | :-- |
+| [Poción](/dnd/crafting/alchemy-recipes/?kind=potion) | La bebes. |
+| [Resina](/dnd/crafting/alchemy-recipes/?kind=resin) | Cubres con ella un arma o munición. |
+| [Brebaje](/dnd/crafting/alchemy-recipes/?kind=concoction) | Lo lanzas, lo viertes o lo abres, y hace efecto donde cae sin explotar. |
+| [Polvo](/dnd/crafting/alchemy-recipes/?kind=dust) | Lo lanzas o lo esparces. |
+| [Tinta](/dnd/crafting/alchemy-recipes/?kind=ink) | Escribes con ella. La tinta mágica guarda el conjuro de un pergamino. |
+| [Veneno](/dnd/crafting/alchemy-recipes/?kind=poison) | Daña a quien lo toca, lo traga, lo respira o es herido por un arma cubierta con él. |
+| [Droga](/dnd/crafting/alchemy-recipes/?kind=drug) | La tomas a propósito, por un efecto demasiado fuerte para una poción, a un precio que puede dañarte o matarte. |
+| [Explosivo](/dnd/crafting/alchemy-recipes/?kind=explosive) | Explota, y su estallido alcanza a las criaturas que lo rodean. |
+
+Todas las mezclas están en [Recetas de Alquimia](/dnd/crafting/alchemy-recipes/), sin importar qué tienda las venda. El tipo de una mezcla no decide si es mágica: las mezclas mágicas se compran con PdA en la [tienda mágica](/dnd/shops/magic-shop/), y las demás con oro, en [Equipo de Aventuras](/dnd/adventuring-gear/) y [Bombas](/dnd/weapons/bombs/).
+
+Los venenos y las drogas se hacen de la misma manera, con los mismos catalizadores y fórmulas, pero con las reglas de [venenos](/dnd/crafting/poisoncraft/) y un kit de envenenador en lugar de suministros de alquimista. El [jax](/dnd/magic-items/jax/) y la [potion of longevity](/dnd/magic-items/potion-of-longevity/) son drogas.
+
+## Herramientas y Característica
+
+La alquimia necesita suministros de alquimista: sin ellos, es imposible. Ser competente con ellos suma tu bonificador de competencia a la tirada de alquimia, y la alquimia usa tu modificador de Inteligencia o de Sabiduría, a tu elección.
+
+## Catalizadores
+
+La alquimia depende de nueve [catalizadores](/dnd/crafting/materials/catalysts/), y nada más puede entrar en una mezcla. El mismo catalizador se puede extraer de muchas materias primas, así que los alquimistas recogen, desentierran o cortan todo tipo de cosas para conseguirlos.
+
+<AlchemyTable kind="humors" />
+
+## Elaborar una Mezcla
+
+1. Comprueba que conoces la fórmula. Toda mezcla tiene una, y funciona como su receta: los catalizadores que lleva y cómo trabajarlos. Por ahora, todo el que puede elaborar mezclas conoce todas las fórmulas de [Recetas de Alquimia](/dnd/crafting/alchemy-recipes/). Con la fórmula escrita delante de ti, tienes +2 a la tirada de alquimia.
+2. Comprueba que tienes los catalizadores. La fórmula muestra el color y la cantidad de catalizadores que lleva. A la alquimia no le importa de dónde se extrajo un catalizador, solo que uses suficiente de cada uno, en las proporciones correctas.
+3. Elabórala y haz la tirada de alquimia. El Tier de la fórmula determina el tiempo y la DC (consulta [Fórmulas](#formulae)). Puedes elaborar durante una sesión si tu DM te lo permite; fuera de sesión, gastas tu [DT](/dnd/checkpoints-and-downtime/#downtime-dt) y declaras en el canal Mercado el DT y los catalizadores que usas. Si tienes éxito, haces una dosis, a menos que la fórmula diga otra cosa. Si fallas, la trabajaste muy poco o la mezclaste demasiado pronto, y el resultado no sirve.
+
+## La Tirada de Alquimia
+
+Cuando quieras trabajar en alquimia, tu tirada de alquimia es la siguiente:
+
+**Modificador de Alquimia** = tu bonificador de competencia con suministros de alquimista + tu modificador de Inteligencia o de Sabiduría (a tu elección) + tu bonificador de [Aprendizaje de Alquimia](#alchemy-training), si tienes + 2 (fórmula escrita)
+
+La DC es la de la fórmula, más la DC de cada [modificador alquímico](#alchemical-modifiers) y [catalizador adicional](#extra-catalysts) que añadas.
+
+### Éxito y Fallo
+
+Haces una sola tirada de alquimia, al final del trabajo. A diferencia de la herrería, la alquimia no se puede hacer por partes: elaboras la mezcla de una sentada, y una vez que empiezas, los catalizadores se gastan aunque pares antes de terminar.
+
+Si la tirada falla, los catalizadores y el tiempo se pierden, pero justo después del fallo tienes una oportunidad de salvar algo: haz otra tirada de alquimia contra la DC completa de la mezcla, con todos los modificadores y catalizadores adicionales que añadiste, y si tienes éxito recuperas uno de los catalizadores que usaste, incluidos los adicionales, a tu elección.
+
+***Tomar 10.*** Si tienes tiempo de sobra, puedes [tomar 10](/dnd/standard-actions/#taking-10): el trabajo lleva diez veces más tiempo, que se gasta como DT, y tu d20 cuenta como un 20.
+
+## Fórmulas
+
+El Tier de una fórmula es el Tier al que la elaboras, y determina la DC y el tiempo. En un objeto mágico, también es el Tier del objeto; una mezcla que se vende por oro, como una bomba, no ocupa ningún espacio de [loadout](/dnd/magic-items/rules/#your-loadout), sea cual sea el Tier de su fórmula.
+
+<AlchemyTable kind="tiers" />
+
+Todas las fórmulas están en [Recetas de Alquimia](/dnd/crafting/alchemy-recipes/).
+
+## Mejorar una Poción
+
+### Modificadores Alquímicos
+
+Los siguientes modificadores alquímicos se pueden aplicar a una poción. Los catalizadores que necesita un modificador se suman a los de la poción, y deben ser al menos del Tier de la poción.
+
+<AlchemyTable kind="modifiers" />
+
+### Catalizadores Adicionales
+
+Puedes añadir más catalizadores a cualquier poción, lo que aumenta su potencia de distintas maneras, aunque también sube la DC. Puedes añadir todos los que quieras, incluso el mismo catalizador más de una vez; la DC es el único límite.
+
+<AlchemyTable kind="catalysts" />
+
+### Pociones Básicas
+
+También puedes hacer una poción básica sin fórmula, usando solo catalizadores adicionales. Su DC base es 8. Una poción básica se hace con tres catalizadores distintos, y cada uno suma su DC; un catalizador que no aparece en la tabla de Catalizadores Adicionales no añade nada a la DC ni a la poción. La poción tiene el Tier de su catalizador más alto y lleva el tiempo de ese Tier.
+
+## Aprendizaje de Alquimia
+
+Cada rango de Aprendizaje de Alquimia te da un bonificador permanente de +2 a las tiradas de alquimia y de [venenos](/dnd/crafting/poisoncraft/), hasta +8 en Legendario. Entrenas para cada rango con un maestro, gastando el downtime y el oro que muestra [Entrenamiento](/dnd/crafting/#training).
+
+## Tiradas de Salvación de Alquimia
+
+Todo lo que hagas con alquimia que pida una tirada de salvación usa tu DC de Alquimia o la DC de su descripción, la que sea más alta, incluida la DC 11 de una [bomba](/dnd/weapons/bombs/). La DC se fija cuando se hace el objeto, según las características y la competencia de quien lo hizo, y no cambia después. Un objeto que compras conserva su propia DC.
+
+**DC de Alquimia** = 8 + tu bonificador de competencia con suministros de alquimista + tu modificador de Inteligencia o de Sabiduría (a tu elección)
+
+## Alquimia Limitada del Herbolario
+
+Aunque la herboristería se usa sobre todo para recolectar hierbas, una criatura competente con un kit de herboristería también tiene una competencia limitada para hacer pociones. Puedes usar tu competencia con un kit de herboristería en lugar de suministros de alquimista para hacer [*potions of healing*](/dnd/crafting/alchemy-recipes/#potion-of-healing), [antitoxin](/dnd/crafting/alchemy-recipes/#antitoxin) y [basic poison](/dnd/crafting/alchemy-recipes/#basic-poison).
+
+Cuando fabricas de esta manera, usas un kit de herboristería y tu competencia con él en lugar de suministros de alquimista. Funciona igual que con suministros de alquimista, y puedes añadir [catalizadores adicionales](#extra-catalysts).
+
+## Lanzar una Poción
+
+Una poción que hace daño cuando se rompe, como una que lleva [Choler](/dnd/crafting/materials/catalysts/#choler), se puede lanzar. Como acción, puedes lanzarla hasta a 20 pies, y se hace añicos al impactar. Haz un ataque a distancia contra una criatura o un objeto, tratando la poción como un arma improvisada. Si impactas, el objetivo recibe el daño de la poción.

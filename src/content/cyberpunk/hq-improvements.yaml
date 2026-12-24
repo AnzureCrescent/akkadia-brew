@@ -1,0 +1,409 @@
+# The Headquarters Improvements, on /cyberpunk/headquarters/improvements/ and in the HQ Planner.
+# Costs are personal IP (there is no HQ IP). See src/lib/cyberpunk/hq.ts.
+#   name:          the improvement
+#   helps:         for the filter: crew, cyberpets, exec, fixer, lawman, media, medtech, netrunner,
+#                  nomad, roboticist, rockerboy, solo, tech
+#   cost:          IP for the Improvement
+#   upgrade_cost:  IP for each Upgrade (leave it out if it has none)
+#   upgrades:      how many times it can be Upgraded, if more than once: a number, "beds" (up to the
+#                  home’s bedrooms) or "many" (no set number)
+#   slot:          it takes an HQ slot, unless the HQ also has the improvement named here
+#   upgrade_slot:  true if each Upgrade takes an HQ slot
+#   excludes:      an improvement it can’t be bought together with
+#   summary:       one line for the table
+#   text:          the Improvement’s rules
+#   upgrade:       the Upgrade’s rules
+# Text can use *italics*, **bold** and tables.
+
+- name: Armory
+  helps: [crew, solo]
+  cost: 100
+  upgrade_cost: 100
+  summary: Hide weapons in a locker and tune one to shrug off a fumble; upgraded, Solos make weapons like a Tech.
+  text: |-
+    Allows the crew to store weapons in a hidden locker. Finding it takes a DV17 Conceal/Reveal check, and opening it without its keycard takes a DV17 Electronics/Security Tech check.
+
+    Additionally, a crew member can spend a week of downtime to tune up a weapon to their specifications. They ignore the first Critical Failure (a natural 1) they roll on an attack with the Tuned weapon, though the roll is still treated as a 1 for all other purposes. The tune-up lasts until the next time they receive IP from the Group column after a mission is completed, or until they tune up this weapon again.
+  upgrade: When an Armory is upgraded, a Solo crew member can use Weapons Tech to Upgrade, Fabricate, and Invent Weapons and ammunition or Upgrade weapons as if they were a Tech using the Maker Role Ability (CP:R 148). Consider the Solo Upgrade, Fabrication, or Invention Expertise to be equal to their Combat Awareness for this purpose.
+
+- name: Bolt-Hole
+  helps: [crew]
+  cost: 100
+  upgrade_cost: 100
+  summary: A secret exit into the sewers or tunnels; upgraded, the whole HQ can seal itself in Lockdown Mode.
+  text: |-
+    A concealed exit is professionally installed in the HQ or Housing unit, leading to a nearby city infrastructure system like a sewer main, utility tunnel, or abandoned subway line. The entrance is disguised as a mundane feature (a maintenance panel, a reinforced closet wall, a section of flooring) and is designed for quiet, single-file passage.
+
+    The crew gains one secret and concealed exit from their HQ. Discovering the entrance from inside or the exit from outside requires a DV17 Conceal/Reveal or DV 21 Perception check. Using the tunnel allows the crew to emerge away from their HQ’s location, out of sight of anyone watching the main entrance.
+  upgrade: |-
+    The entire HQ or housing unit is retrofitted with a total environmental lockdown system. When activated, heavy steel and ceramic shutters slam down over all external windows and doors, the ventilation shifts to a closed-loop scrubber, and all external network connections are physically air-gapped. The HQ becomes a vault, and the Bolt-Hole becomes the only way in or out.
+
+    Activating or deactivating Lockdown Mode is an Action taken at a designated terminal within the HQ, or through a linked Agent. All standard external entrances and windows are sealed by shutters with 50 HP. While in Lockdown Mode, no wireless signals can enter or leave the HQ. The crew also cannot make remote calls or access the Data Pool wirelessly. The internal atmosphere recyclers provide 72 hours of breathable air. After this time, characters inside will begin to suffocate (CP:R 180). The clock pauses if the Lockdown is deactivated.
+
+- name: Combat Simulator
+  helps: [solo]
+  cost: 100
+  upgrade_cost: 100
+  summary: Solos get an extra Combat Awareness point; upgraded, a second one and an Excellent weapon.
+  text: With access to a Combat Simulator, Solos in the crew gain an additional point to use with their Combat Awareness role abilities.
+  upgrade: When a Combat Simulator is upgraded, Solos in the crew gain a second point to spend on their Combat Awareness abilities. Additionally, they can choose one of their weapons to treat as Excellent Quality as long as they are using it.
+
+- name: Command Centre
+  helps: [crew]
+  cost: 100
+  summary: Built-in comms gear for four, and +2 to the owner’s Tactics checks.
+  text: |-
+    Many a mercenary contract has fallen apart because a team lacked proper coordination and leadership. Disorganized edgerunners tossed together for an operation can often become a cohesive fighting force if one member is well versed in taking charge, but oftentimes they lack the experience, or equipment, to properly coordinate. Everyone’s seen that one guy with no radio communicator before. A Command Centre can help an edgerunner who wants to play team leader fix at least one of those problems.
+
+    A Command Centre comes with an Excellent Quality Agent, a Laptop, and a Radio Scanner/Music Player (Tech Upgraded to have city-wide range) built into the room when purchased. It also contains removable equipment: four Radio Communicators, four Scrambler/Descramblers, and four Virtuality Goggles (Tech Upgraded to appear as Mirrorshades, Sunglasses, or Glasses fashion, decided upon purchase).
+
+    All of the provided items are connected to a communications grid via the built-in Agent, Laptop, and Radio Scanner/Music Player, allowing for seamless communications among users as long as they remain within the Radio Scanner/Music Player’s range. This confers a +2 to all Tactics checks made by the owner of the Command Centre, or any other person who has been authorized as a priority user by the owner. Only one person other than the owner can benefit from this bonus at a time, and it takes a minute to transfer priority status to a different user. Other sets of Radio Communicators, Scrambler/Descramblers, and Virtuality (either Virtuality Goggles or via Cybereyes) can be synced temporarily with the Command Centre if the owner authorises it. Synced virtuality displays, if allowed by a user, allow users on the grid to view each others’ Biomonitor readouts, location, and (if connected to a Smart weapon or a weapon with a Smartgun Link) current rounds left in their magazine, if applicable.
+
+- name: Cyberpet Care Center
+  helps: [cyberpets, medtech]
+  cost: 100
+  upgrade_cost: 100
+  summary: A housing slot just for cyberpets; upgraded, cyberware can be installed in them here.
+  text: The Cyberpet Care Center adds a housing slot solely for use of cyberpets.
+  upgrade: The upgraded variant allows the HQ to count as a "specialized facility" for installing cyberware in a cyberpet (as seen in the Cyberpet DLC). The Cyberpet Care Center also treats the Medtech performing the installation meeting the required base in Science (Biology) when using this Upgrade to install cyberware. The Medtech performing the surgery does not need to be a resident of the HQ, however all pets that benefit from the Cyberpet Care Center must reside in the HQ.
+
+- name: Digital Media Room
+  helps: [crew, media]
+  cost: 100
+  upgrade_cost: 100
+  summary: +1 to Streetwise, Local Expert and Trading, and Medias reroll their rumors; upgraded, better rumors.
+  text: A Digital Media Room provides the crew with valuable information about the world around them and allows them to stay on the cutting edge of trends. This improvement grants a +1 to Streetwise, Local Expert (All), and Trading. In addition, Medias can reroll their rumors once per week.
+  upgrade: When a Digital Media Room is upgraded, all accuracy of all rumors a media receives are increased by 1 step.
+
+- name: Drone Rig
+  helps: [roboticist, tech, nomad]
+  cost: 100
+  upgrade_cost: 100
+  summary: +2 to Basic Tech and Electronics/Security when working there; upgraded, Roboticists make drone cores.
+  text: Drone Rig is a junkyard-like space full of destroyed machines, spare parts and gutted out circuitry and wiring in an amount that would spark creativity into anyone. When working in the Drone Rig, Roboticists, Techs and Nomads gain +2 bonus to Basic Tech and Electronics/Security Checks.
+  upgrade: When a Drone Rig is upgraded, a Roboticist crew member can use Electronics/Security to Upgrade, Fabricate and Invent Drone Cores and upgrades as if they were a Tech using the Maker Role Ability.
+
+- name: Evidence Wall
+  helps: [lawman, media]
+  cost: 100
+  upgrade_cost: 100
+  summary: +2 to investigation Skills for Lawmen and Medias; upgraded, +3 for Lawmen and more Credibility for Medias.
+  text: With access to an Evidence Wall, Lawmen and Medias gain a +2 bonus to Composition, Criminology, Cryptography, Deduction, Education, Forgery, Library Search, and Photograph/Film Checks as they apply to ongoing investigations.
+  upgrade: When the Evidence Wall is upgraded, the bonus increases to +3 for Lawmen. The bonus for Medias remains at +2 but their Credibility Rank temporarily increases by 1 for the purposes of Believability when they publish a story they’ve worked on with the help of the Evidence Wall.
+
+- name: Expanded Living Quarters
+  helps: [crew]
+  cost: 50
+  upgrade_cost: 50
+  upgrades: many
+  summary: Add a bedroom, a parking space or a common area, and one more with each upgrade.
+  text: |-
+    The Improvement for the crew that’s growing together and needs more space to call their own. It represents knocking down a wall to an adjacent, abandoned unit, renovating an unused floor, or building an extension. It’s all about making your shared space more livable.
+
+    When you purchase this improvement, choose one of the following benefits.
+
+    **Add a Bedroom.** You add one additional bedroom and a small, functional bathroom to your HQ. This increases the number of people who can live in the HQ without becoming fatigued due to being cramped by one.
+
+    **Add a Parking Space.** You secure one additional protected parking space for a vehicle.
+
+    **Add a Common Area.** You add a new communal room to the HQ, such as a living room, den, or workshop space. This does not grant the new room the functionality of other Home Improvements.
+
+    The crew cannot use this Improvement and its Upgrades to have more than double the number of original bedrooms, parking spaces, or common areas their housing type provides.
+  upgrade: When upgraded, you may choose an additional benefit (identical or different) from the options listed. This can be bought multiple times.
+
+- name: Garage
+  helps: [crew, nomad]
+  cost: 100
+  upgrade_cost: 100
+  summary: A Compact Groundcar the crew owns; upgraded, Nomads can re-spec their Moto choices.
+  text: |-
+    A Garage comes with a Compact Groundcar that is owned by the crew. The car can be improved by purchasing and installing Vehicle Upgrades, but it cannot be sold. It cannot benefit from a Nomad’s Moto Role Ability.
+
+    If the car is Destroyed Beyond Repair, this Improvement (and the Upgrade, if also purchased) is lost. Any IP spent on it is not refunded, and the Improvement must be purchased again to obtain a new vehicle.
+  upgrade: When the Garage is upgraded, Nomads gain an additional benefit. Assuming all of a Nomad’s vehicles are at full HP and in working condition, they can spend one week of downtime to re-spec the choices they made with their Moto Role Ability to date, swapping out Vehicle Upgrades or even entire Vehicles as desired.
+
+- name: Garden
+  helps: [crew]
+  cost: 100
+  upgrade_cost: 100
+  summary: 250eb off a generic prepak lifestyle; upgraded, 550eb off good prepak and fresh food.
+  text: A Garden provides the crew with everything they’ll need in order to live a more healthy lifestyle. This improvement lowers the cost of a generic prepak lifestyle by 250eb.
+  upgrade: When a Garden is upgraded, it also lowers the cost of a good prepak and fresh food lifestyle by 550eb.
+
+- name: Gym
+  helps: [crew]
+  cost: 100
+  upgrade_cost: 100
+  summary: A week of exercise gives +1 to BODY, REF or DEX; upgraded, to all three.
+  text: A Gym allows the crew to stay in shape. Less focused than a training room, it instead helps keep edgerunners performing at their best. If an edgerunner spends 1 week exercising in the gym, they gain a +1 to either their BODY, REFLEX, or DEXTERITY stat. This bonus cannot raise an edgerunner’s REFLEX or DEXTERITY above 8 or their BODY above 10, and this BODY increase does not affect their hit points. This bonus lasts for 1 week or until the crew next gains Base IP, whichever comes first.
+  upgrade: When a Gym is upgraded, the edgerunner no longer has to select a single stat, gaining the bonus to all three.
+
+- name: Holo-Deck
+  helps: [netrunner]
+  cost: 50
+  slot: Server Room
+  summary: Netrunners swap programs in ten minutes and make cyberdecks like a Tech.
+  text: |-
+    A technology developed out of the competitive netrunning scene, a Holo-Deck is a dedicated space and hardware suite designed for building and rebuilding decks on the fly.
+
+    Netrunners with a Holo-Deck only take ten minutes to install or uninstall a program or hardware option. In addition, a Netrunner crew member can use Electronics/Security Tech to Upgrade, Fabricate, and Invent Cyberdecks, Cyberdeck Hardware, and Cyberdeck Programs as if they were a Tech using the Maker Role Ability (see CP:R page 148). Consider the Netrunner’s Upgrade, Fabrication, or Invention Expertise to be equal to their Interface Rank for this purpose.
+
+    A Holo-Deck takes an HQ slot, unless the HQ also has a Server Room.
+
+- name: Kennel
+  helps: [cyberpets]
+  cost: 100
+  upgrade_cost: 100
+  upgrades: beds
+  upgrade_slot: true
+  excludes: Rent Reduction
+  summary: Halve one big cyberpet’s lifestyle and let pets share the HQ’s perks; each upgrade adds a pet bed.
+  text: The Kennel Improvement helps edgerunners care for their cyberpets. This Improvement is mutually exclusive with the Rent Reduction Improvement. You can halve the required lifestyle cost of one mini-boss or boss-level cyberpet you own and have proper space for. Additionally, any cyberpet with a Good Prepak or higher required lifestyle cost that you have proper space for can benefit from any Morale Boost (specifically the lifestyle cost reduction and upgrades 2,3,7, and potentially 10), Server Room, and Training Area improvements the HQ has.
+  upgrade: Each time the Kennel Improvement is upgraded, add another bed worth of space to the HQ only usable by cyberpets. The Kennel Improvement can be upgraded a number of times equal to the amount of beds in the HQ. Each Kennel Upgrade takes an HQ slot.
+
+- name: Lockup
+  helps: [crew, lawman]
+  cost: 100
+  upgrade_cost: 100
+  summary: A soundproof cell for one prisoner; upgraded, three cells and +2 to Lawmen’s Interrogation.
+  text: |-
+    A Lockup is a soundproof place where a crew can drag off a single character and keep them prisoner. When imprisoned in a Lockup, the character cannot escape unless they have BODY 13 or higher to break through the barriers holding them.
+
+    However, others can certainly come looking for them, so be warned.
+  upgrade: When Lockup is upgraded, up to three characters can be kept in separate cells. In addition, Lawmen gain a +2 bonus to Interrogation Checks when questioning a prisoner who has spent at least one day in the Lockup.
+
+- name: Lounge
+  helps: [fixer, media]
+  cost: 100
+  upgrade_cost: 100
+  summary: +2 to Fixers’ social checks in meetings there; upgraded, +2 to set up meetings.
+  text: During in-person meetings held in a Lounge, Fixers in the crew gain a +2 bonus to Bribery, Bureaucracy, Business, Conversation, Human Perception, Persuasion, and Trading Checks.
+  upgrade: When a Lounge is upgraded, Fixers and Medias gain a +2 to all Checks made to set-up an in-person meeting with anyone the GM determines falls under their Contacts and Clients (Fixers) or Access/Sources (Medias).
+
+- name: Medbay
+  helps: [crew, medtech]
+  cost: 100
+  upgrade_cost: 100
+  summary: The crew heals as if BODY were 2 higher and Medtechs get +2; upgraded, they make street drugs.
+  text: With access to a Medbay, members of the crew naturally heal as if their BODY was 2 points higher. Medtech crew members using a Medbay gain a +2 bonus to First Aid, Paramedic, and Surgery Skills Checks.
+  upgrade: When a Medbay is upgraded, a Medtech crew member can use Science (Chemistry) to Upgrade, Fabricate, and Invent Street Drugs as if they were a Tech using the Maker Role Ability (CP:R 148). Consider the Medtech’s Upgrade, Fabrication, or Invention Expertise to be equal to their Medical Tech Skill Level for this purpose.
+
+- name: Meditation Room
+  helps: [crew]
+  cost: 50
+  summary: +1 to the owner’s Concentration checks.
+  text: |-
+    You have made a place of peace and serenity for yourself. This could be a small garden, a special braindance suite, etcetera.
+
+    The owner of a Meditation Room gains a +1 bonus to Concentration checks. This bonus does not stack with Concentration bonuses gained from other sources.
+
+- name: Medlab
+  helps: [medtech]
+  cost: 50
+  slot: Medbay
+  summary: Medtechs re-spec their pharmaceuticals and make street drugs and poisons.
+  text: |-
+    A dedicated room for Medtechs to work on their pharmaceuticals (and other applications of their expertise).
+
+    With access to a Medlab, Medtech crew members can spend one week of downtime to re-spec their choices of Pharmaceutical taken via the Medical Tech (Pharmaceuticals) specialty. As part of this process, all pharmaceuticals in their inventory are discarded, regardless of the respec choices. In addition, a Medtech crew member can use Science (Chemistry) to Upgrade, Fabricate, and Invent Street Drugs and Poisons as if they were a Tech using the Maker Role Ability. Consider the Medtech’s Upgrade, Fabrication, or Invention Expertise to be equal to their Medical Tech Skill Level for this purpose.
+
+    A Medlab takes an HQ slot, unless the HQ also has a Medbay.
+
+- name: Morale Boost
+  helps: [crew]
+  cost: 100
+  upgrade_cost: 100
+  upgrades: 10
+  summary: '50eb off every crew member’s lifestyle, then up to ten upgrades: Humanity, healing, Luck, better hustles.'
+  text: |-
+    A Morale Boost is any improvement that improves the wellbeing of the crew and makes it more comfortable or improves its amenities. This represents your crew personalizing their space for fun rather than for reasons of utility.
+
+    This improvement is broad enough to cover most recreational and decorative upgrades, including arcade games, liquor cabinets, ping-pong tables, pool tables, saunas, home theaters, murals, basketball courts, claw-foot bathtubs, and antique fishnet leg lamps.
+
+    This Improvement reduces stress and, as a result, lowers the monthly Lifestyle Cost for all members of the crew by 50eb.
+  upgrade: |-
+    Morale Boost can be upgraded up to 10 times, each time providing a new benefit. The Morale Boost Upgrade table says what each one gives.
+
+    | Upgrade | Benefit |
+    | --- | --- |
+    | 1 | At the beginning of every month, each crew member can restore 1d6/2 Humanity, up to their Maximum Humanity as determined by their installed Cyberware. |
+    | 2 | Members of the crew naturally heal as if their BODY was 1 point higher. This stacks with the bonus provided by the Medbay Improvement. |
+    | 3 | The crew (including Exec Improved Team Members) increases their LUCK by 1. This is one of the only ways for an NPC to be given a Luck pool. |
+    | 4 | At the beginning of every month, each crew member can restore 1d6 Humanity, up to their Maximum Humanity, as determined by their installed cyberware. This replaces the benefit gained at the first Morale Boost Upgrade. |
+    | 5 | Fixer crew members gain a +2 to Trading Checks when negotiating to increase the pay per person for a job. Non-Fixer members of the crew can now haggle to increase pay per person per job by 20% as if they were a Fixer with Operator Rank 5, though they do not gain any bonus to their Trading Check. |
+    | 6 | While Hustling (see CP:R page 381), members of the crew can roll twice on the appropriate Hustle table and take whichever outcome they prefer. |
+    | 7 | The crew (including Exec Improved Team Members) increases their LUCK by an additional 1. |
+    | 8 | When Hustling (see CP:R page 381), members of the crew can roll twice on the appropriate Hustle table and gain the income from both rolls. This replaces the benefit gained at the sixth Morale Boost Upgrade. |
+    | 9 | At the beginning of every month, each crew member can roll 1d6 twice and take the highest result. They then add this number to their Humanity, raising it (up to their Maximum Humanity, as determined by their installed cyberware). This replaces the benefit gained at the fourth Morale Boost Upgrade. |
+    | 10 | Choose Your Own: Work with the GM to create a unique Morale Boost Benefit designed around the specific circumstances of your crew. |
+
+- name: Pet Hotel
+  helps: [cyberpets]
+  cost: 100
+  upgrade_cost: 100
+  summary: Counts as a bed for a cyberpet and gives +3 Animal Handling; upgraded, two beds and cheaper pets.
+  text: A pet hotel is treated as 1 bed for the purpose of housing a cyberpet. In addition, it grants a +3 to Animal Handling checks. If you have a workstation and a cool boss, you can make a cyberpet into a teammate, although this requires spending 50eb to purchase a small necktie for them.
+  upgrade: When the Pet Hotel is upgraded, it is treated as two beds for the purpose of housing cyberpets. In addition, the lifestyle cost of pets is reduced by 1 step (minimum kibble). If a pet has a 2x lifestyle cost such as a cyberbear, only one of those lifestyle costs is reduced.
+
+- name: Police Scanner
+  helps: [lawman]
+  cost: 100
+  upgrade_cost: 100
+  summary: A Lawman’s backup comes better armed; upgraded, they call it as if 3 Ranks higher.
+  text: |-
+    Whenever a Lawman uses the police scanner before heading out for a gig, they can make sure their backup is better supplied, granting it +2 to its Combat Number, +5 Hit Points, and +1 SP.
+
+    This effect lasts for 1 week or until the backup is successfully called, whichever comes first.
+  upgrade: When a Police Scanner is upgraded, Lawmen treat their rank as though it was 3 higher when calling backup.
+
+- name: Reinforced Construction
+  helps: [crew]
+  cost: 50
+  summary: SP11 walls and bulletproof windows.
+  text: The walls of the HQ are armoured to 11SP, and the windows replaced with Bulletproof Glass.
+
+- name: Rent Reduction
+  helps: [crew]
+  cost: 100
+  upgrade_cost: 100
+  upgrades: beds
+  excludes: Kennel
+  summary: Pay rent as if one row lower on the Real Estate table; each upgrade adds a bed.
+  text: The Rent Reduction Improvement gives edgerunners who live in their HQ a break on the rent. Treat the cost of the rent as if it were one category lower on the [Real Estate table](/cyberpunk/headquarters/#real-estate) (CP:R 378), skipping any row listed as “Given to you by a Corp.” The cost of rent for a Cube Hotel room drops to 100eb per month. Rent Reduction cannot be applied to a HQ with no monthly rent cost.
+  upgrade: |-
+    Each time the Rent Reduction Improvement is upgraded, add another bed (and possibly another room with the GM’s permission) to the HQ. This adds space for additional tenants without increasing the housing cost. Rent Reduction can be Upgraded multiple times but not past the point where the original number of beds is doubled.
+
+    For example, a Cargo Container cannot have more than two beds (one Upgrade), while a Two-Bedroom Apartment can have up to four beds (two Upgrades).
+
+- name: Robotics Department
+  helps: [roboticist]
+  cost: 100
+  upgrade_cost: 100
+  summary: A Roboticist and their BFF Practice to cut the Split Action penalty by one; upgraded, by two.
+  text: With access to a Robotics Department, Roboticist crew members and their BFF can use one week of downtime to Practice their tandem. When it’s Practiced, they reduce their Split Action penalty by one until the next time the crew receives IP from the Group column after a mission is completed.
+  upgrade: When a Robotics Department is upgraded, Roboticist crew member and their BFF can better Practice their tandem to reduce their Split Action penalty by two points instead of one.
+
+- name: Sealed Environment
+  helps: [crew]
+  cost: 50
+  upgrade_cost: 50
+  summary: Seal the HQ against gas and disease with two days of air; upgraded, a week.
+  text: The HQ can be sealed. As long as the HQ is sealed those inside are protected from harmful gasses and airborne pathogens. The air supply will last for two days at standard occupancy.
+  upgrade: The air supply will remain intact for a period of a full week, and automatic monitors will alert those inside to the quality of air outside.
+
+- name: Secure Vault
+  helps: [crew]
+  cost: 100
+  upgrade_cost: 50
+  summary: A biometric vault behind a 50 HP, SP18 door; upgraded, 100 HP.
+  text: |-
+    Perfect for the paranoid Solo (or the paranoid person in general), a Vault Room installs a secure room into your house - ideal for stashing one’s stash of weapons, illegal documents, self, or anything else you want to keep safe.
+
+    Adds a reinforced vault to the HQ, which can only be opened by the biometric key of a crew member. The Vault is secured by a 50HP 18SP door that requires a DV 24 Electronics/Security Tech or Pick Lock Check to open without permission. The Vault can also be hidden behind a false wall, in which case it requires a DV 24 Perception or DV 17 Conceal/Reveal Check to spot and is temperature and climate controlled.
+  upgrade: The Vault’s defences are improved. Its HP is increased to 100, and its armour cannot be halved by melee attacks.
+
+- name: Server Room
+  helps: [crew, netrunner]
+  cost: 100
+  upgrade_cost: 100
+  summary: 20,000eb of NET Architecture for the HQ; upgraded, Netrunners make cyberdecks.
+  text: The Headquarters now has a NET Architecture. Using Home Security 2045 (CP:R 217) and 20,000eb, create the perfect home defense for your crew. The only stipulation is that you won’t be able to resell or remove anything bought with this eb later and that you can’t keep any unspent funds.
+  upgrade: When a Server Room is upgraded, a Netrunner crew member can use Electronics/Security Tech to Upgrade, Fabricate, and Invent Cyberdecks, Cyberdeck Hardware, and Cyberdeck Programs as if they were a Tech using the Maker Role Ability (CP:R 148). Consider the Netrunner’s Upgrade, Fabrication, or Invention Expertise to be equal to their Interface Rank for this purpose.
+
+- name: Stable
+  helps: [crew, nomad]
+  cost: 100
+  upgrade_cost: 100
+  summary: A free horse; upgraded, a tougher chromed horse with a Nomad vehicle upgrade.
+  text: |-
+    A Stable not only makes you look refined, but also comes with a free Horse. The Horse has the following statistics:
+
+    **Combat Number** 10 · **SP** 0 · **HP** 30 · **MOVE and BODY** 10
+
+    **Weapon** Kick (Treat this as a Very Heavy Melee Weapon)
+
+    A horse can be given armor (this is a DLC after all), but the armor’s price category is raised by 1 step.
+  upgrade: |-
+    When a Stable is upgraded, the horse’s statistics change in the following ways:
+
+    **Combat Number** 12 · **SP** 0 · **HP** 40 · **MOVE and BODY** 12
+
+    **Weapon** Kick (Treat this as a Very Heavy Melee Weapon)
+
+    **Cyberware** Subdermal Armor, Grafted Muscle & Bone Lace
+
+    In addition, once per minute, the horse can make a Sprint action without using its action. A horse can also be treated as a car for the purpose of the following Nomad Upgrades: Onboard Flamethrower, Onboard Machine Gun, Heavy Chassis, Hover Upgrade. The horse automatically gains one of these upon the stable being upgraded.
+
+- name: Studio
+  helps: [rockerboy]
+  cost: 100
+  upgrade_cost: 100
+  summary: +2 to Rockerboys’ art checks there; upgraded, stacking bonuses on a long project.
+  text: While inside the Studio, a Rockerboy crew member gains a +2 bonus to their Acting, Composition, Dance, Play Instrument, Paint/Draw/Sculpt, and Photograph/Film Checks.
+  upgrade: |-
+    When the Studio is upgraded, Rockerboy crew members can spend one week of downtime to refine a particular artistic project and gain a +2 on the Acting, Composition, Play Instrument, Paint/Draw/Sculpt, and/or Photograph/Film Checks needed to create it. If they fail the Check, they can try again later, spending another week with an additional +2 stacked atop the already existing bonus. The Rockerboy can continue this pattern and stack bonuses until their project is completed, they abandon the project, or they roll a 1 (Fumble Recovery does not help if they also happen to be a Solo) on one of the Checks needed, in which case the bonuses from this refinement process vanish in a poof of frustration.
+
+    Ever wonder how Silverhand wrote Chippin’ In, or Eurodyne completed Second Conflict? Hard work and long swaths of studio time. Art has the potential to change the world, often in unexpected ways. Legendary (DV29) art always does. You won’t know how until it happens.
+
+    GMs are encouraged to consider the existence of such an art project for both narrative and mechanical purposes during play.
+
+    **Example:** Forty wants to lay down a killer track for her next album – her magnum opus. The GM rules she will need to succeed at three different DV29 Checks (Composition, Play Instrument (Guitar), and Play Instrument (Singing)). She spends a week in the studio, gaining a +2 bonus on those Skills. She fails all three Checks (with a 15, 18, and 21 respectively). She puts the work on hold to do a gig with her crew, then returns for another week of recording. Since this is the second week, the bonus increases to a +4! Still, she fails all three Checks again (a 16, 22, and 28, respectively). She’s so close, she can taste it!
+
+    Forty dives right into another week of recording, with a +6 bonus this time. Only she rolls a 1 on her Play Instrument (Singing) Check. Forty groans in frustration as her muse dies a bloody, bullet-riddled death. Her bonuses are lost as the work turns to garbage. She’ll have to start over from scratch if she wants to continue.
+
+- name: Training Area
+  helps: [crew, solo]
+  cost: 100
+  upgrade_cost: 100
+  summary: A week of Practice gives +1 to one combat Skill; upgraded, Solos Practice two.
+  text: |-
+    With access to a Training Area, a crew member can use one week of downtime to Practice one of the following Skills: Athletics, Archery, Autofire, Brawling, Evasion, Handgun, Heavy Weapons, Martial Arts, Melee Weapon, or Shoulder Arms.
+
+    When a Skill is Practiced, the crew member gains a +1 bonus on all Checks made using it until the next time the crew receives IP from the Group column after a mission is completed or until they Practice again.
+  upgrade: When a Training Area is upgraded, Solos using the area gain an additional benefit. They can select two different Skills from the above list. Both Skills are considered to be Practiced.
+
+- name: Vehicle Work Bay
+  helps: [crew]
+  cost: 50
+  upgrade_cost: 50
+  summary: Disguise a vehicle in 4 hours; upgraded, move upgrades between vehicles.
+  text: |-
+    A garage is enhanced with industrial vinyl printers, quick-mix paint sprayers, hydraulic panel presses, and a comprehensive set of tools for rapid alteration. It’s a professional-grade setup for changing a vehicle’s identity on the fly.
+
+    The crew can perform a Cosmetic Refit on a single vehicle. This process takes 4 hours of work and requires a successful DV15 Land Vehicle Tech. On a success, the vehicle’s colour, markings, and body features (like spoilers or trim) are altered. Any attempt to visually identify the vehicle as its former self (by eyewitnesses, law enforcement, or rival gangs) becomes an opposed check. The observer must beat the Land Vehicle Check result with their own Perception or Criminology Check.
+
+    This cosmetic change is temporary and can be reverted with another 4 hours of work (no check required). The check can only be attempted once off-table between games, and can be provided as a service.
+  upgrade: |-
+    The bay is retrofitted with advanced diagnostic tools, custom fabrication jigs, and machine-learning software that analyzes schematics from different vehicle types to find points of compatibility.
+
+    When upgraded, it allows a user to uninstall and install upgrades between vehicles of the same general type (Air, Land, or Sea).
+
+- name: Wardrobe
+  helps: [crew]
+  cost: 100
+  upgrade_cost: 100
+  summary: 2,000eb of clothes and +2 to grooming, style and disguise; upgraded, 10,000eb more and +1 Reputation.
+  text: The crew obtains a wardrobe which can be made up to 2,000eb of any type of clothing (including fashion armor).  In addition, all crew members gain +2 to Personal Grooming, Wardrobe/Style, and Acting checks (Acting checks require the crew member to be attempting to disguise themselves) while wearing anything from their Wardrobe. Any damaged clothing placed into the wardrobe is repaired as though it was placed into a Jeeves Executive Garment Bag.
+  upgrade: When a Wardrobe is upgraded, another 10,000eb of clothing can be added. In addition, members of the crew treat their reputation as 1 higher while wearing anything from the Wardrobe.
+
+- name: Workshop
+  helps: [tech]
+  cost: 100
+  upgrade_cost: 100
+  summary: Techs bank time on a second Maker project for free; upgraded, a third.
+  text: |-
+    Whenever a Tech crew member spends their time using Upgrade Expertise, Fabrication Expertise, or Invention Expertise Maker Specialties while in a Workshop, they may assign an equal amount of time to a second project without actually spending additional time on it.
+
+    **Example:** Torch spends one week using Upgrade Expertise to equip a Flamethrower with an Attachment Slot. Since he is in his HQ’s Workshop, he can also bank one week of time towards finishing the Compact Ground Car (a Super Luxury item) he is Fabricating.
+  upgrade: When a Workshop is upgraded, a Tech crew member can further assign an equal amount of time to a third project when they use the Workshop.
+
+- name: Workstation
+  helps: [exec]
+  cost: 100
+  upgrade_cost: 100
+  summary: One of an Exec’s Team Members joins the crew for IP and pay; upgraded, they never leave.
+  text: |-
+    A Workstation improves the efficiency and abilities of one of the Team Members of an Exec crew member (chosen when the Improvement is purchased). An Improved Team Member is considered a full member of the crew, gains IP whenever their Exec gains IP and should receive an equal share of the pay for any gigs they participate in. IP and cash are spent as the GM decides.
+
+    An Improved Team Member is loyal to their immediate boss, not the Corporation they work for, and follows the Exec to a new company if the crew member makes a switch. If access to the Workstation is lost, the Team Member can no longer gain IP or payment from jobs but does keep benefits gained due to past spending.
+  upgrade: When a Workstation is improved, Improved Team Members no longer use the Loyalty System (CP:R 154) to determine if they stay loyal. Instead, the Improved Team Member remains loyal no matter what and will only leave if their Exec actively betrays them. If an Upgraded Workstation is destroyed, removed, or otherwise lost, the crew must restore it before spending IP on any other Improvements or Upgrades. If the crew fails to do so, the Improved Team Member feels betrayed and leaves posthaste.

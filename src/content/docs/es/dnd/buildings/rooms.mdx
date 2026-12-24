@@ -1,0 +1,46 @@
+---
+title: Habitaciones
+description: Cómo construir una habitación, cuántos materiales y días requiere cada tipo, y qué hace cada habitación en una sesión y después de ella.
+sidebar:
+  label: Habitaciones
+  order: 3
+---
+
+import RoomFinder from '~/components/dnd/RoomFinder.astro';
+import RoomMods from '~/components/dnd/RoomMods.astro';
+
+Una habitación va en una [estructura](/dnd/buildings/structures/) a la que le queden suficientes Puntos de Espacio. La que viene con una estructura ya está construida cuando la terminas y no cuesta nada.
+
+## Construir una Habitación
+
+Lo que requiere una habitación depende de su tipo:
+
+| Tipo | Puntos de Espacio | Materiales de Tier 1 | Trabajo |
+| :-- | --: | --: | --: |
+| Simple | 1 | 26 | 6 días |
+| Equipada | 1 | 96 | 8 días |
+| Grande | 2 | 192 | 16 días |
+| Muelle, para barcos o aeronaves | 2 | 400 | 24 días |
+| Planar | 2 | 670 | 30 días |
+
+Una habitación simple es poco más que paredes y muebles, como los calabozos. Una equipada tiene herramientas, mercancías o magia con las que trabajar, como la herrería, la taberna o la capilla, y la mayoría de las habitaciones son de este tipo. Las planares son la confluencia de portales y los muelles planares.
+
+***Materiales.*** Cada habitación nombra los tipos de los que está hecha. Puedes usar cualquier mezcla de ellos, de cualquier Tier, sumados por su [valor](/dnd/crafting/#material-value), igual que con una estructura.
+
+***Trabajo.*** Cada DT es un día, repartido entre todos los que ayudan.
+
+***Seguidores.*** Una habitación terminada necesita un [seguidor](/dnd/buildings/followers/#running-a-room) por cada Punto de Espacio que ocupa. Sin ellos está cerrada.
+
+Tú decides cómo se ve una habitación: un laboratorio de alquimista puede ser una botica o la cabaña de un herbolario, y funciona igual. Algunas habitaciones necesitan algo primero, como una costa para los muelles marítimos o conocimientos de aeronaves para los muelles aéreos. Si nadie a tu alrededor sabe cómo construir una, ese conocimiento hay que encontrarlo, en tierras lejanas, en secretos antiguos o investigando, si el DM lo permite.
+
+## Modificaciones de Habitaciones
+
+Una modificación mejora una habitación. Puedes añadirla mientras se construye la habitación, y sus días de trabajo se suman a los de la habitación, o a una habitación terminada, que se cierra hasta que acaba el trabajo. No ocupa Puntos de Espacio ni necesita un seguidor propio.
+
+<RoomMods />
+
+## Las Habitaciones
+
+Elige tu clase para ver qué habitaciones hacen más por ti. Una fila se abre para mostrar lo que hace la habitación, y su nombre lleva a la página de la habitación.
+
+<RoomFinder />

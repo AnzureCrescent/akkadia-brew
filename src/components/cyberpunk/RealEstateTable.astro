@@ -1,0 +1,32 @@
+---
+/**
+ * The Real Estate table on /cyberpunk/headquarters/, from REAL_ESTATE in src/lib/cyberpunk/hq.ts (the HQ
+ * Planner reads the same list). Only the columns a Headquarters needs.
+ */
+import { REAL_ESTATE, eb, type Home } from '../../lib/cyberpunk/hq';
+
+const na = (n: number | null) => (n == null ? 'N/A' : String(n));
+const rows = (corp: boolean) => REAL_ESTATE.filter((h) => h.corp === corp);
+const cells = (h: Home) => [
+	['Monthly rent', h.rent == null ? 'N/A' : eb(h.rent)],
+	['Bedrooms', String(h.bedrooms)],
+	['Max inhabitants', na(h.inhabitants)],
+	['Secure parking', na(h.parking)],
+	['HQ slots', String(h.hqSlots)],
+];
+---
+
+<div class="ab-scroll">
+	<table class="ab-table ab-stack ab-estate">
+		<thead>
+			<tr><th>Real Estate</th><th>Monthly rent</th><th>Bedrooms</th><th>Max inhabitants</th><th>Secure parking</th><th>HQ slots</th></tr>
+		</thead>
+		<tbody>
+			{rows(false).map((h) => <tr><td>{h.name}</td>{cells(h).map(([l, v]) => <td data-l={l}>{v}</td>)}</tr>)}
+		</tbody>
+		<tbody>
+			<tr class="ab-estate__group"><th colspan="6">Corporate Provided House Options</th></tr>
+			{rows(true).map((h) => <tr><td>{h.name}</td>{cells(h).map(([l, v]) => <td data-l={l}>{v}</td>)}</tr>)}
+		</tbody>
+	</table>
+</div>

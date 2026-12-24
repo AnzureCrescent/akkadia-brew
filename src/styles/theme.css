@@ -6240,3 +6240,200 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	display: table;
 	width: auto;
 }
+
+/* 21. Final Fantasy RPG book pages (/ffrpg/): the chapter and race quotes, the book's example and
+   clarification boxes as blue menu windows, a race's Vital Data, and the Advantages and Disadvantages
+   table (the ab-inv table, with a small Advantage / Disadvantage tag under each name). */
+:root[data-sys='ffrpg'] .sl-markdown-content .ab-ff-quote {
+	margin: 1.5rem auto;
+	max-width: 32rem;
+	text-align: center;
+}
+:root[data-sys='ffrpg'] .sl-markdown-content .ab-ff-quote blockquote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-family: var(--ab-display);
+	font-size: 1.2rem;
+	line-height: 1.45;
+	color: var(--ab-ink);
+}
+:root[data-sys='ffrpg'] .sl-markdown-content .ab-ff-quote figcaption {
+	margin-top: 0.4rem;
+	color: var(--ab-muted);
+	font-size: 0.95rem;
+}
+:root[data-sys='ffrpg'] .sl-markdown-content .ab-ff-quote figcaption::before {
+	content: '— ';
+}
+:root[data-sys='ffrpg'] .sl-markdown-content :is(.ab-ff-box, .ab-ff-vital) {
+	background: linear-gradient(180deg, #2a52b8, #0f1f66);
+	border: 2px solid #dfe7ff;
+	border-radius: 8px;
+	color: #eef2ff;
+}
+:root[data-sys='ffrpg'] .sl-markdown-content .ab-ff-box {
+	padding: 0.4rem 1.25rem 0.9rem;
+}
+:root[data-sys='ffrpg'] .sl-markdown-content .ab-ff-box .ab-note__title {
+	font-family: var(--ab-display);
+	color: #ffffff;
+	text-transform: none;
+	letter-spacing: 0;
+}
+:root[data-sys='ffrpg'] .sl-markdown-content .ab-ff-box :is(table, th, td) {
+	border-color: rgba(223, 231, 255, 0.35);
+}
+:root[data-sys='ffrpg'] .sl-markdown-content .ab-ff-vital {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: 0.35rem 1.25rem;
+	padding: 0.9rem 1.25rem;
+}
+:root[data-sys='ffrpg'] .sl-markdown-content .ab-ff-vital > * {
+	margin: 0;
+	padding: 0;
+}
+:root[data-sys='ffrpg'] .sl-markdown-content .ab-ff-vital dt {
+	font-family: var(--ab-display);
+	color: #ffffff;
+}
+:root[data-sys='ffrpg'] .ab-ff-ages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.2rem 1rem;
+	margin-top: 0.15rem;
+	color: #d5def8;
+}
+:root[data-sys='ffrpg'] .ab-ff-kind {
+	display: block;
+	margin-top: 0.1rem;
+	color: var(--ab-muted);
+	font-size: 0.85rem;
+	font-weight: 400;
+}
+@media (max-width: 40rem) {
+	:root[data-sys='ffrpg'] .sl-markdown-content .ab-ff-vital {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.1rem;
+	}
+	:root[data-sys='ffrpg'] .sl-markdown-content .ab-ff-vital dd + dt {
+		margin-top: 0.5rem;
+	}
+}
+@media (max-width: 40rem) {
+	:root[data-sys='ffrpg'] .sl-markdown-content table :is(th, td) {
+		padding-inline: 0.45rem;
+	}
+}
+
+/* 22. Cyberpunk Headquarters, businesses and gangs: the HQ Improvements and Gang Upgrades tables
+   (HqImprovements.astro, GangUpgrades.astro, both the ab-inv table of section 20), the Real Estate table
+   (RealEstateTable.astro), the Business Sizes and gang member tables (businesses.mdx, gangs.mdx), and the
+   HQ Planner (HqPlanner.astro, on the ab-plan styles of section 19). */
+.sl-markdown-content .ab-inv-table--hq .ab-inv-row {
+	grid-template-columns: minmax(9.5rem, 1fr) minmax(6.5rem, 0.6fr) minmax(7rem, 0.8fr) minmax(0, 2.2fr);
+}
+.sl-markdown-content .ab-inv-table--gang .ab-inv-row {
+	grid-template-columns: minmax(9rem, 1fr) 3rem minmax(6rem, 0.65fr) minmax(7rem, 0.75fr) minmax(0, 2fr);
+}
+.sl-markdown-content .ab-hq__ip small {
+	display: block;
+	margin: 0;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content :is(.ab-hq__helps, .ab-hq__none) {
+	color: var(--ab-muted);
+}
+.sl-markdown-content .ab-inv-table--gang .ab-inv__body table {
+	display: table;
+	width: auto;
+}
+.sl-markdown-content :is(.ab-estate, .ab-biz, .ab-gangtier) {
+	display: table;
+	width: 100%;
+	font-size: 0.9375rem;
+}
+.sl-markdown-content :is(.ab-biz, .ab-gangtier) td {
+	vertical-align: top;
+}
+.sl-markdown-content :is(.ab-biz, .ab-gangtier) td small {
+	display: block;
+	margin: 0.1rem 0 0;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-estate .ab-estate__group th {
+	padding-top: 0.9rem;
+	color: var(--ab-acc);
+	font-size: 0.8125rem;
+	text-align: start;
+	background: none;
+}
+.sl-markdown-content .ab-gangtier td {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-table.ab-gangtier th {
+	vertical-align: bottom;
+	white-space: normal;
+}
+.sl-markdown-content .ab-table.ab-gangtier td:first-child {
+	white-space: normal;
+}
+.sl-markdown-content .ab-gangtier :is(th, td):first-child {
+	position: sticky;
+	left: 0;
+	background: var(--ab-bg);
+}
+.sl-markdown-content .ab-hqplan .ab-plan__empty {
+	color: var(--ab-muted);
+}
+.sl-markdown-content .ab-hqplan__tick {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-hqplan__count input {
+	width: 4rem;
+	min-height: 2.25rem;
+}
+.sl-markdown-content .ab-hqplan__count small {
+	display: inline;
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	font-weight: 400;
+}
+@media (max-width: 40rem) {
+	/* The IP and who it helps share a line under the name: "100 · 100 · Solo". */
+	.sl-markdown-content .ab-inv-table :is(.ab-hq__ip, .ab-hq__helps) {
+		display: inline;
+		margin-top: 0.15rem;
+		font-size: 0.875rem;
+	}
+	.sl-markdown-content .ab-inv-table .ab-hq__ip {
+		display: block;
+		padding-inline-start: 1.1rem;
+	}
+	.sl-markdown-content .ab-inv-table .ab-hq__ip small {
+		display: inline;
+		margin-inline-start: 0.35rem;
+	}
+	.sl-markdown-content .ab-inv-table--hq .ab-hq__ip::before {
+		content: 'IP ';
+		color: var(--ab-muted);
+	}
+	.sl-markdown-content .ab-inv-table--hq .ab-hq__helps {
+		display: block;
+		padding-inline-start: 1.1rem;
+	}
+	.sl-markdown-content .ab-inv-table--gang :is(.ab-hq__ip, .ab-hq__helps) {
+		display: block;
+		padding-inline-start: 1.1rem;
+	}
+	.sl-markdown-content .ab-inv-table--gang :is(.ab-hq__ip, .ab-hq__helps)::before {
+		content: attr(data-l) ': ';
+		color: var(--ab-muted);
+	}
+}

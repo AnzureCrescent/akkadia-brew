@@ -5,6 +5,30 @@
 #   link:   the page it points to, starting with /
 
 - date: 2026-12-24
+  system: cyberpunk
+  title: Headquarters, businesses and gangs
+  link: /cyberpunk/headquarters/
+  note: "Crews can build a Headquarters now. There's no HQ IP anymore: every improvement costs your own IP, 50 or 100, split however the crew likes, and the HQ Planner adds up the IP, HQ slots and rent for you. Businesses and Gangs have pages of their own, from a garage business to a Neocorp, and from ten mooks to an underboss."
+
+- date: 2026-12-24
+  system: ffrpg
+  title: Final Fantasy RPG rules
+  link: /ffrpg/
+  note: "Final Fantasy RPG has its first pages, with the 3rd edition rules as the book has them: the Playguide, Character Creation with Advancement, and all fifteen races. Advantages and Disadvantages are one table you can search and filter, and each row opens to its rules. Jobs, Skills, Equipment and the rest come next."
+
+- date: 2026-12-24
+  system: dnd
+  title: Crafting and Buildings in Spanish
+  link: /es/dnd/crafting/
+  note: "The Spanish side of D&D now covers Magic Item Rules, Crafting, and Buildings. That includes the tables: every room, structure, recipe, brew, and weapon or armor modification reads in Spanish, and you can search and filter them in Spanish too. The names of items, modifications, and catalysts stay in English, so they match your sheet. The planners are still in English."
+
+- date: 2026-12-24
+  system: cyberpunk
+  title: Hustle tables
+  link: /cyberpunk/roles/
+  note: "Every new role has its own Hustle table now. The Courier, Grifter, Private Detective and Streetpunk got their first ones, and the Arasaka Assassin and Militech Mercenary each got a new table instead of the one they shared. Roll 1d6 for each week you spend hustling and read your Rank's column."
+
+- date: 2026-12-24
   system: dnd
   title: House Rules in Spanish
   link: /es/dnd/

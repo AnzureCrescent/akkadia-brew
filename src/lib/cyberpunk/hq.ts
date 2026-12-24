@@ -1,0 +1,194 @@
+import { getCollection } from 'astro:content';
+import { failOnProblems, findDuplicates } from '../checks';
+import { slugify } from '../slug';
+import { withBase } from '../url';
+
+/**
+ * Headquarters: the improvements (src/content/cyberpunk/hq-improvements.yaml), the Real Estate table
+ * and the gang upgrades (src/content/cyberpunk/gang-upgrades.yaml). Everything costs personal IP;
+ * there is no HQ IP.
+ */
+
+export const HQ_PAGE = 'cyberpunk/headquarters/';
+export const IMPROVEMENTS_PAGE = 'cyberpunk/headquarters/improvements/';
+export const PLANNER_PAGE = 'cyberpunk/headquarters/planner/';
+
+/** The filter's options: what an improvement's helps: can name, in the order they show. */
+export const HELPS: { key: string; label: string }[] = [
+	{ key: 'crew', label: 'Whole crew' },
+	{ key: 'cyberpets', label: 'Cyberpets' },
+	{ key: 'exec', label: 'Exec' },
+	{ key: 'fixer', label: 'Fixer' },
+	{ key: 'lawman', label: 'Lawman' },
+	{ key: 'media', label: 'Media' },
+	{ key: 'medtech', label: 'Medtech' },
+	{ key: 'netrunner', label: 'Netrunner' },
+	{ key: 'nomad', label: 'Nomad' },
+	{ key: 'roboticist', label: 'Roboticist' },
+	{ key: 'rockerboy', label: 'Rockerboy' },
+	{ key: 'solo', label: 'Solo' },
+	{ key: 'tech', label: 'Tech' },
+];
+
+/**
+ * The Real Estate table, from the catalog's Lifestyle & Housing. Only the columns a Headquarters needs:
+ * the slots for houseware and the Humanity column wait for the housing rules. rent is null where a
+ * Corp gives you the home.
+ */
+export interface Home {
+	id: string;
+	name: string;
+	rent: number | null;
+	bedrooms: number;
+	/** null where the table says N/A. */
+	inhabitants: number | null;
+	parking: number | null;
+	hqSlots: number;
+	corp: boolean;
+}
+const home = (name: string, rent: number | null, bedrooms: number, inhabitants: number | null, parking: number | null, hqSlots: number, corp = false): Home => ({
+	id: slugify(name),
+	name,
+	rent,
+	bedrooms,
+	inhabitants,
+	parking,
+	hqSlots,
+	corp,
+});
+export const REAL_ESTATE: Home[] = [
+	home('Living Homeless on the Streets', 0, 0, null, null, 0),
+	home('Cube Hotel', 500, 1, 1, 0, 0),
+	home('Cargo Container', 1000, 1, 1, 1, 0),
+	home('Studio Apartment', 1500, 1, 1, 3, 2),
+	home('Two Bedroom Apartment', 2500, 2, 2, 4, 3),
+	home('Upscale Conapt', 7500, 3, 3, 5, 4),
+	home('Luxury Penthouse', 15000, 4, 4, 6, 6),
+	home('Corporate Conapt', null, 2, 2, 1, 0, true),
+	home('Corporate Beaverville', null, 4, 4, 2, 2, true),
+	home('Beaverville Mansion', null, 5, 5, 4, 4, true),
+];
+
+/** The rent with Rent Reduction: one row lower, skipping the Corp homes, and 100eb for a Cube Hotel. null if it can't apply. */
+export function reducedRent(h: Home): number | null {
+	if (!h.rent) return null;
+	if (h.id === 'cube-hotel') return 100;
+	const rented = REAL_ESTATE.filter((x) => !x.corp);
+	return rented[rented.findIndex((x) => x.id === h.id) - 1].rent;
+}
+
+export const eb = (n: number) => `${n.toLocaleString('en-US')}eb`;
+
+export interface Improvement {
+	name: string;
+	anchor: string;
+	href: string;
+	helps: string[];
+	cost: number;
+	upgradeCost?: number;
+	/** How many times it can be Upgraded: a number, 'beds' or 'many'. 0 if it has no Upgrade. */
+	upgrades: number | 'beds' | 'many';
+	/** It takes an HQ slot unless the HQ has this improvement too. */
+	slot?: string;
+	upgradeSlot: boolean;
+	excludes?: string;
+	summary: string;
+	html: string;
+	upgradeHtml: string;
+	/** Everything in it as plain lower-case text, for the search. */
+	search: string;
+}
+
+/** Lower case, with no tags or accents. */
+export const plain = (s: string) =>
+	s
+		.replace(/<[^>]+>/g, ' ')
+		.replace(/&[a-z#0-9]+;/gi, ' ')
+		.normalize('NFKD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.replace(/[’‘]/g, "'")
+		.replace(/\s+/g, ' ')
+		.toLowerCase();
+
+/** "100 IP", or with its Upgrade: how the table and the open row show the price. */
+export function upgradeNote(i: Pick<Improvement, 'upgrades'>): string {
+	if (i.upgrades === 10) return 'up to 10 times';
+	if (i.upgrades === 'beds') return 'once per bed';
+	if (i.upgrades === 'many') return 'any number of times';
+	return '';
+}
+
+export async function getImprovements(): Promise<Improvement[]> {
+	const where = 'src/content/cyberpunk/hq-improvements.yaml';
+	const entries = (await getCollection('cpHqImprovements')).sort((a, b) => Number(a.id) - Number(b.id));
+	const problems = findDuplicates(
+		entries.map((e) => ({ name: e.data.name, where: `${where} (${e.data.name})` })),
+		'HQ improvement',
+		'Each improvement gets its own row, found by its name.',
+	);
+	const names = new Set(entries.map((e) => e.data.name));
+	const known = new Set(HELPS.map((h) => h.key));
+	for (const { data: d } of entries) {
+		for (const h of d.helps) if (!known.has(h)) problems.push(`${d.name}: helps: names "${h}", which isn't in HELPS in src/lib/cyberpunk/hq.ts.`);
+		for (const [field, other] of [['slot', d.slot], ['excludes', d.excludes]] as const)
+			if (other && !names.has(other)) problems.push(`${d.name}: ${field}: names "${other}", which isn't an improvement.`);
+		if ((d.upgrade == null) !== (d.upgrade_cost == null)) problems.push(`${d.name}: give it both upgrade_cost: and upgrade:, or neither.`);
+		if (d.upgrades != null && d.upgrade == null) problems.push(`${d.name}: upgrades: is set but it has no upgrade:.`);
+	}
+	failOnProblems(where, problems);
+
+	return entries.map((e) => {
+		const d = e.data;
+		const html = e.rendered?.html ?? '';
+		const upgradeHtml = d.html?.upgrade ?? '';
+		const anchor = slugify(d.name);
+		return {
+			name: d.name,
+			anchor,
+			href: withBase(`${IMPROVEMENTS_PAGE}#${anchor}`),
+			helps: d.helps,
+			cost: d.cost,
+			upgradeCost: d.upgrade_cost,
+			upgrades: d.upgrade == null ? 0 : (d.upgrades ?? 1),
+			slot: d.slot,
+			upgradeSlot: d.upgrade_slot ?? false,
+			excludes: d.excludes,
+			summary: d.summary,
+			html,
+			upgradeHtml,
+			search: plain([d.name, d.summary, html, upgradeHtml].join(' ')),
+		};
+	});
+}
+
+export interface GangUpgrade {
+	name: string;
+	anchor: string;
+	cost: number;
+	rank?: number;
+	times: string;
+	summary: string;
+	html: string;
+}
+
+export async function getGangUpgrades(): Promise<GangUpgrade[]> {
+	const where = 'src/content/cyberpunk/gang-upgrades.yaml';
+	const entries = (await getCollection('cpGangUpgrades')).sort((a, b) => Number(a.id) - Number(b.id));
+	failOnProblems(
+		where,
+		findDuplicates(
+			entries.map((e) => ({ name: e.data.name, where: `${where} (${e.data.name})` })),
+			'gang upgrade',
+			'Each upgrade gets its own row, found by its name.',
+		),
+	);
+	return entries.map((e) => ({
+		name: e.data.name,
+		anchor: slugify(e.data.name),
+		cost: e.data.cost,
+		rank: e.data.rank,
+		times: e.data.times,
+		summary: e.data.summary,
+		html: e.rendered?.html ?? '',
+	}));
+}

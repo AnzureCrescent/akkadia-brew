@@ -1,0 +1,115 @@
+---
+/**
+ * The HQ Improvements page: a search box and a "Helps" filter, then a table of every improvement whose
+ * rows open to the Improvement's and the Upgrade's rules. The improvements are
+ * src/content/cyberpunk/hq-improvements.yaml (see src/lib/cyberpunk/hq.ts). Each row is a <details>, so
+ * it opens without JavaScript, and a link to #<improvement> opens that row.
+ */
+import { HELPS, getImprovements, upgradeNote } from '../../lib/cyberpunk/hq';
+
+const improvements = await getImprovements();
+const label = Object.fromEntries(HELPS.map((h) => [h.key, h.label]));
+const helpsText = (keys: string[]) => keys.map((k) => label[k]).join(', ');
+---
+
+<div class="ab-inv-tools" data-hq-tools hidden data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input class="ab-input" type="search" data-q placeholder="Search, e.g. Humanity or cyberdeck" aria-label="Search improvements" />
+	</div>
+	<div class="ab-inv-tools__pacts">
+		<span class="ab-inv-tools__label" id="hq-label">Helps</span>
+		<div class="ab-chips" role="group" aria-labelledby="hq-label">
+			{HELPS.map((h) => <button type="button" class="ab-chip" data-chip={h.key} aria-pressed="false">{h.label}</button>)}
+		</div>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<p class="ab-inv-tools__empty" data-empty hidden>No improvement fits all of that. Try fewer filters.</p>
+</div>
+
+<div class="ab-inv-table ab-inv-table--hq" data-hq-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Improvement</span>
+		<span>IP · Upgrade</span>
+		<span>Helps</span>
+		<span>What it does</span>
+	</div>
+	{
+		improvements.map((i) => (
+			<details class="ab-inv" id={i.anchor} data-helps={i.helps.join(' ')} data-text={i.search}>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">{i.name}</span>
+					<span class="ab-hq__ip">
+						<b>{i.cost}</b>
+						{i.upgradeCost ? <> · {i.upgradeCost}</> : <span class="ab-hq__none"> · —</span>}
+						{upgradeNote(i) && <small>{upgradeNote(i)}</small>}
+					</span>
+					<span class="ab-hq__helps">{helpsText(i.helps)}</span>
+					<span class="ab-inv__sum">{i.summary}</span>
+				</summary>
+				<div class="ab-inv__body">
+					<div class="ab-move">
+						<p class="ab-move__name">Improvement · {i.cost} IP</p>
+						<Fragment set:html={i.html} />
+					</div>
+					{i.upgradeCost && (
+						<div class="ab-move">
+							<p class="ab-move__name">
+								Upgrade · {i.upgradeCost} IP{upgradeNote(i) && `, ${upgradeNote(i)}`}
+							</p>
+							<Fragment set:html={i.upgradeHtml} />
+						</div>
+					)}
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	const tools = document.querySelector<HTMLElement>('[data-hq-tools]');
+	if (tools) {
+		const table = document.querySelector<HTMLElement>('[data-hq-table]')!;
+		const items = [...table.querySelectorAll<HTMLDetailsElement>('details.ab-inv')];
+		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
+		const chips = [...tools.querySelectorAll<HTMLButtonElement>('[data-chip]')];
+		const count = tools.querySelector<HTMLElement>('[data-count]')!;
+		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
+		let who = '';
+
+		function draw() {
+			const words = q.value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase().split(/\s+/).filter(Boolean);
+			for (const item of items) {
+				const fits = words.every((w) => item.dataset.text!.includes(w)) && (!who || item.dataset.helps!.split(' ').includes(who));
+				// A row opened from a link stays, whatever the filters say.
+				item.hidden = !fits && !item.hasAttribute('data-pinned');
+			}
+			const shown = items.filter((i) => !i.hidden).length;
+			table.hidden = shown === 0;
+			empty.hidden = shown > 0;
+			count.textContent = shown === items.length ? `${shown} improvements` : `${shown} of ${items.length} shown`;
+		}
+
+		/** Opens the row a #link points at, and keeps it shown even if the filters hide it. */
+		function openFromHash() {
+			const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			for (const i of items) i.toggleAttribute('data-pinned', i === target);
+			draw();
+			if (target instanceof HTMLDetailsElement && items.includes(target)) {
+				target.open = true;
+				target.scrollIntoView({ block: 'start' });
+			}
+		}
+
+		tools.hidden = false;
+		q.addEventListener('input', draw);
+		tools.addEventListener('click', (e) => {
+			const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-chip]');
+			if (!b) return;
+			who = who === b.dataset.chip ? '' : b.dataset.chip!;
+			for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.chip === who));
+			draw();
+		});
+		window.addEventListener('hashchange', openFromHash);
+		openFromHash();
+	}
+</script>

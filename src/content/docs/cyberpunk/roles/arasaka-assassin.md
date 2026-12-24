@@ -233,9 +233,9 @@ Roll 1d6 for each week you spend hustling.
 
 | Roll | What you did that week | Rank 1–4 | Rank 5–7 | Rank 8–10 |
 | --- | --- | --- | --- | --- |
-| 1 | Received a special bonus from your boss. | 200eb | 300eb | 600eb |
-| 2 | Successfully eliminated a business threat. | 300eb | 500eb | 800eb |
-| 3 | Your identity was nearly exposed; you lay low. | 0eb | 100eb | 300eb |
-| 4 | Obtained useful information and sold it. | 200eb | 300eb | 600eb |
-| 5 | Properly handled secretarial duties and got paid. | 200eb | 300eb | 600eb |
-| 6 | Stole secrets from rival organizations and earned a reward. | 200eb | 300eb | 600eb |
+| 1 | Shadowed an Exec for a week and identified the second team tailing her. | 200eb | 300eb | 600eb |
+| 2 | Zeroed a defecting weapons designer before his new employers could collect him. | 300eb | 500eb | 800eb |
+| 3 | A former bodyguard recognized your walk. You spent the rest of the week lying low. | 0eb | 100eb | 300eb |
+| 4 | Slipped into a board meeting and recorded the vote that never made the minutes. | 200eb | 300eb | 600eb |
+| 5 | Intimidated a Corporate executive into withdrawing a lawsuit. | 200eb | 300eb | 600eb |
+| 6 | Recovered a stolen data shard before its owner woke up and reported it missing. | 200eb | 300eb | 600eb |

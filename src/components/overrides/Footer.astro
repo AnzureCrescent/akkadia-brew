@@ -9,13 +9,23 @@ import { isEs } from '../../lib/es';
 
 const es = isEs(Astro.url.pathname);
 const { srd } = Astro.locals.starlightRoute.entry.data;
+// Every Final Fantasy RPG page carries the book's credit and license (CC BY-NC-SA 3.0, which asks for the same license on what's shared).
+const ffrpg = /\/ffrpg(\/|$)/.test(Astro.url.pathname);
 ---
 
 <DefaultFooter />
 <div class="ab-site-footer">
 	<strong>Akkadia Brew</strong>
 	<span>{es ? 'Reglas de la casa para nuestras mesas.' : 'House rules for our tables.'}</span>
-	{es && <span>Si algo no coincide con la versión en inglés, vale la versión en inglés.</span>}
+	{
+		ffrpg && (
+			<p class="ab-srd" data-pagefind-ignore>
+				The Final Fantasy RPG 3rd edition rules on these pages are by Returner Games, Inc. (<a href="https://ffrpg.net/">ffrpg.net</a>),
+				laid out for this site and shared, as these pages are, under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported license (<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">creativecommons.org/licenses/by-nc-sa/3.0</a>).
+				Final Fantasy belongs to Square Enix; neither has any part in this site.
+			</p>
+		)
+	}
 	{
 		srd && (
 			<p class="ab-srd" data-pagefind-ignore>

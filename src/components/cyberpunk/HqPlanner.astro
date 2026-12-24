@@ -1,0 +1,198 @@
+---
+/**
+ * The HQ Planner: pick a home from the Real Estate table, add improvements and their upgrades, and see the
+ * IP it all costs, what each crew member pays if they split it evenly, the HQ slots it takes, and the rent.
+ * The plan is kept on this device. Data: src/lib/cyberpunk/hq.ts (the same lists as the improvements page
+ * and the Real Estate table).
+ */
+import { REAL_ESTATE, getImprovements, reducedRent, upgradeNote } from '../../lib/cyberpunk/hq';
+const improvements = await getImprovements();
+const id = (name?: string) => improvements.find((i) => i.name === name)?.anchor ?? '';
+const data = {
+	homes: REAL_ESTATE.map((h) => ({ id: h.id, name: h.name, rent: h.rent, reduced: reducedRent(h), beds: h.bedrooms, slots: h.hqSlots })),
+	improvements: improvements.map((i) => ({
+		id: i.anchor,
+		name: i.name,
+		href: i.href,
+		cost: i.cost,
+		up: i.upgradeCost ?? 0,
+		times: i.upgrades,
+		note: upgradeNote(i),
+		slot: id(i.slot),
+		slotName: i.slot ?? '',
+		upSlot: i.upgradeSlot,
+		excludes: id(i.excludes),
+	})),
+};
+---
+
+<div class="ab-forge ab-plan ab-hqplan" data-ab-hqplan data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<label class="ab-select"><span>Home</span>
+			<select data-home aria-label="Home">
+				{REAL_ESTATE.map((h) => <option value={h.id} selected={h.id === 'two-bedroom-apartment'}>{h.name}</option>)}
+			</select>
+		</label>
+		<label class="ab-num"><span>Crew members paying</span><input type="number" min="1" max="12" value="4" inputmode="numeric" data-crew aria-label="Crew members paying" /></label>
+		<label class="ab-num"><span>HQ slots your businesses use</span><input type="number" min="0" max="12" inputmode="numeric" placeholder="0" data-biz aria-label="HQ slots your businesses use" /></label>
+	</div>
+	<div class="ab-finder__tools">
+		<label class="ab-select"><span>Add an improvement</span>
+			<select data-add aria-label="Add an improvement"><option value="">Choose…</option></select>
+		</label>
+		<button type="button" class="ab-chip ab-chip--quiet" data-reset>Start over</button>
+	</div>
+	<table class="ab-table ab-stack ab-plan__list">
+		<thead><tr><th>Improvement</th><th>Cost</th><th>Upgrades</th><th>IP</th><th>HQ slots</th><th></th></tr></thead>
+		<tbody data-list></tbody>
+	</table>
+	<p class="ab-plan__empty" data-empty>Nothing yet. Add an improvement to start.</p>
+	<p class="ab-plan__warn" data-warn hidden></p>
+	<div class="ab-stats">
+		<div class="ab-stat"><b>IP in all</b><span data-total></span></div>
+		<div class="ab-stat"><b data-each-label>Each pays, split evenly</b><span data-each></span></div>
+		<div class="ab-stat"><b>HQ slots</b><span data-slots></span></div>
+		<div class="ab-stat"><b>Rent a month</b><span data-rent></span></div>
+	</div>
+	<script type="application/json" data-hq-data set:html={JSON.stringify(data)} />
+</div>
+
+<script>
+	interface Home { id: string; name: string; rent: number | null; reduced: number | null; beds: number; slots: number }
+	interface Imp { id: string; name: string; href: string; cost: number; up: number; times: number | 'beds' | 'many'; note: string; slot: string; slotName: string; upSlot: boolean; excludes: string }
+	interface Pick { id: string; n: number }
+	const box = document.querySelector<HTMLElement>('[data-ab-hqplan]');
+	if (box) {
+		const D: { homes: Home[]; improvements: Imp[] } = JSON.parse(box.querySelector('[data-hq-data]')!.textContent!);
+		const $ = <T extends Element = HTMLElement>(s: string) => box.querySelector<T>(s)!;
+		const KEY = 'akkadia-hq-plan';
+		const homeSel = $<HTMLSelectElement>('[data-home]');
+		const crew = $<HTMLInputElement>('[data-crew]');
+		const biz = $<HTMLInputElement>('[data-biz]');
+		const add = $<HTMLSelectElement>('[data-add]');
+		const num = (i: HTMLInputElement, min: number, max: number) => Math.max(min, Math.min(max, Math.floor(Number(i.value) || 0)));
+		const imp = (id: string) => D.improvements.find((x) => x.id === id)!;
+		const eb = (n: number) => `${n.toLocaleString('en-US')}eb`;
+		let picks: Pick[] = [];
+
+		const home = () => D.homes.find((h) => h.id === homeSel.value) ?? D.homes[0];
+		/** The most Upgrades an improvement can have in this home. */
+		const most = (i: Imp) => (i.times === 'beds' ? home().beds : i.times === 'many' ? 20 : i.times);
+		const has = (id: string) => picks.some((p) => p.id === id);
+		/** Why it can't be added right now, or ''. */
+		const blocked = (i: Imp) => {
+			if (has(i.id)) return 'already there';
+			if (i.excludes && has(i.excludes)) return `can’t with ${imp(i.excludes).name}`;
+			if (i.id === 'rent-reduction' && !home().rent) return 'this home has no rent';
+			return '';
+		};
+
+		const save = () => {
+			try {
+				localStorage.setItem(KEY, JSON.stringify({ h: homeSel.value, c: crew.value, b: biz.value, p: picks }));
+			} catch {}
+		};
+		const load = () => {
+			try {
+				const v = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+				if (!v) return;
+				if (D.homes.some((h) => h.id === v.h)) homeSel.value = v.h;
+				crew.value = v.c || '4';
+				biz.value = v.b ?? '';
+				picks = (v.p ?? []).filter((p: Pick) => D.improvements.some((i) => i.id === p.id));
+			} catch {}
+		};
+
+		const draw = () => {
+			const h = home();
+			for (const p of picks) p.n = Math.max(0, Math.min(most(imp(p.id)), p.n));
+			add.innerHTML =
+				'<option value="">Choose…</option>' +
+				D.improvements
+					.map((i) => {
+						const why = blocked(i);
+						return `<option value="${i.id}"${why ? ' disabled' : ''}>${i.name} (${i.cost} IP)${why ? `, ${why}` : ''}</option>`;
+					})
+					.join('');
+
+			let total = 0;
+			let slots = num(biz, 0, 12);
+			const rows = picks.map((p, k) => {
+				const i = imp(p.id);
+				const ip = i.cost + p.n * i.up;
+				const s = (i.slot && !has(i.slot) ? 1 : 0) + (i.upSlot ? p.n : 0);
+				total += ip;
+				slots += s;
+				const max = most(i);
+				const control = !i.up
+					? '<span class="ab-plan__none">—</span>'
+					: max === 1
+						? `<label class="ab-hqplan__tick"><input type="checkbox" data-n="${k}"${p.n ? ' checked' : ''} /> ${i.up} IP</label>`
+						: `<label class="ab-num ab-hqplan__count"><input type="number" min="0" max="${max}" value="${p.n}" inputmode="numeric" data-n="${k}" aria-label="${i.name} upgrades" /><small>× ${i.up} IP${i.times === 'many' ? '' : `, up to ${max}`}</small></label>`;
+				const slotNote = i.slot ? (has(i.slot) ? `<small>free with ${i.slotName}</small>` : `<small>none with ${i.slotName}</small>`) : i.upSlot ? '<small>one per upgrade</small>' : '';
+				return (
+					`<tr><td><a href="${i.href}">${i.name}</a></td><td data-l="Cost">${i.cost} IP</td><td data-l="Upgrades">${control}</td>` +
+					`<td data-l="IP"><b>${ip}</b></td><td data-l="HQ slots">${s}${slotNote}</td>` +
+					`<td class="ab-plan__drop"><button type="button" data-drop="${k}" aria-label="Remove ${i.name}">×</button></td></tr>`
+				);
+			});
+			$('[data-list]').innerHTML = rows.join('');
+			$('[data-empty]').hidden = picks.length > 0;
+			($('.ab-plan__list') as HTMLElement).hidden = picks.length === 0;
+
+			const people = num(crew, 1, 12);
+			$('[data-total]').textContent = `${total.toLocaleString('en-US')} IP`;
+			$('[data-each-label]').textContent = people === 1 ? 'You pay' : 'Each pays, split evenly';
+			$('[data-each]').textContent = people === 1 ? `${total} IP` : `${Math.ceil(total / people)} IP`;
+			$('[data-slots]').textContent = `${slots} of ${h.slots}`;
+			const reduced = has('rent-reduction') && h.reduced != null;
+			$('[data-rent]').textContent = h.rent == null ? 'Given by a Corp' : reduced ? `${eb(h.reduced!)} (was ${eb(h.rent)})` : eb(h.rent);
+
+			const warn: string[] = [];
+			if (slots > h.slots) warn.push(`That takes ${slots} HQ slots, and a ${h.name} has ${h.slots}.`);
+			if (has('rent-reduction') && !h.rent) warn.push('Rent Reduction can’t be applied to a home with no rent.');
+			const w = $('[data-warn]');
+			w.textContent = warn.join(' ');
+			w.hidden = warn.length === 0;
+			save();
+		};
+
+		load();
+		draw();
+		homeSel.addEventListener('change', draw);
+		crew.addEventListener('input', draw);
+		biz.addEventListener('input', draw);
+		add.addEventListener('change', () => {
+			if (add.value) picks.push({ id: add.value, n: 0 });
+			draw();
+			add.focus();
+		});
+		box.addEventListener('input', (e) => {
+			const t = e.target as HTMLInputElement;
+			if (t.dataset.n == null || t.type !== 'number') return;
+			picks[Number(t.dataset.n)].n = num(t, 0, Number(t.max));
+			draw();
+			box.querySelector<HTMLInputElement>(`[data-n="${t.dataset.n}"]`)?.focus();
+		});
+		box.addEventListener('change', (e) => {
+			const t = e.target as HTMLInputElement;
+			if (t.dataset.n == null || t.type !== 'checkbox') return;
+			picks[Number(t.dataset.n)].n = t.checked ? 1 : 0;
+			draw();
+		});
+		box.addEventListener('click', (e) => {
+			const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-drop]');
+			if (b) {
+				picks.splice(Number(b.dataset.drop), 1);
+				draw();
+			}
+			if ((e.target as HTMLElement).closest('[data-reset]')) {
+				picks = [];
+				homeSel.value = 'two-bedroom-apartment';
+				crew.value = '4';
+				biz.value = '';
+				draw();
+			}
+		});
+	}
+</script>

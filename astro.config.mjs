@@ -490,6 +490,16 @@ export default defineConfig({
 							],
 						},
 						{
+							label: 'Headquarters',
+							items: [
+								{ label: 'Headquarters rules', slug: 'cyberpunk/headquarters' },
+								{ label: 'HQ planner', slug: 'cyberpunk/headquarters/planner' },
+								{ label: 'Improvements', slug: 'cyberpunk/headquarters/improvements' },
+							],
+						},
+						{ label: 'Businesses', slug: 'cyberpunk/businesses' },
+						{ label: 'Gangs', slug: 'cyberpunk/gangs' },
+						{
 							label: 'Coming later',
 							items: [
 								soon('Neuralware', '/cyberpunk/#coming-later'),
@@ -504,12 +514,25 @@ export default defineConfig({
 					label: 'Final Fantasy RPG',
 					items: [
 						{ label: 'Overview', slug: 'ffrpg' },
+						{ label: 'Playguide', slug: 'ffrpg/playguide' },
+						{
+							label: 'Character Creation',
+							items: [
+								{ label: 'Creating a character', slug: 'ffrpg/character-creation' },
+								{ label: 'Advantages and Disadvantages', slug: 'ffrpg/advantages-and-disadvantages' },
+								{ label: 'Advancement', slug: 'ffrpg/advancement' },
+							],
+						},
+						{ label: 'Races', collapsed: true, items: [{ autogenerate: { directory: 'ffrpg/races' } }] },
 						{
 							label: 'Coming later',
 							items: [
 								soon('Jobs', '/ffrpg/#coming-later'),
-								soon('Abilities', '/ffrpg/#coming-later'),
+								soon('Skills', '/ffrpg/#coming-later'),
 								soon('Equipment', '/ffrpg/#coming-later'),
+								soon('Combat', '/ffrpg/#coming-later'),
+								soon('Magic', '/ffrpg/#coming-later'),
+								soon('Adventuring', '/ffrpg/#coming-later'),
 								soon('Bestiary', '/ffrpg/#coming-later'),
 							],
 						},

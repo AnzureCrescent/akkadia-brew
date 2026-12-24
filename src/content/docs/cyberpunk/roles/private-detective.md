@@ -104,3 +104,16 @@ Street Rats and Edgerunners start with the same things.
 **Outfit:** Agent, Bug Detector, Computer, Disposable Phone x2, Generic Chic: Contacts, Jewelry, Mirrorshades, Footwear, Jacket, Bottoms, Top
 
 **Cyberware:** Cyberaudio Suite, Internal Agent, Subdermal Pocket, Voice Stress Analyzer or Amplified Hearing. Total Humanity Loss: 16 (-2 EMP)
+
+### Hustle
+
+Roll 1d6 for each week you spend hustling.
+
+| Roll | What you did that week | Rank 1–4 | Rank 5–7 | Rank 8–10 |
+| --- | --- | --- | --- | --- |
+| 1 | Tailed a suspected cheater to a braindance studio. His wife recognized the director. | 100eb | 200eb | 500eb |
+| 2 | Tracked down a Fixer’s missing debtor by following his favorite food truck. | 200eb | 300eb | 600eb |
+| 3 | Matched the serial numbers on a shipment of used cyberware to a clinic’s patient records for a Media. | 200eb | 300eb | 600eb |
+| 4 | Spent six nights watching a conapt. Your client had the right unit in the wrong tower. | 0eb | 100eb | 300eb |
+| 5 | Found a missing dockworker in a clinic that had admitted her under her old name. | 200eb | 300eb | 600eb |
+| 6 | Got an Exec clear shots of his rival handing a payoff to the union rep. | 300eb | 500eb | 800eb |

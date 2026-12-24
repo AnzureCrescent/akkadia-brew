@@ -1,0 +1,54 @@
+---
+title: Armas y Armaduras
+description: Los tres pasos para hacer un arma o una armadura, las tablas de creación, los modificadores de material y los planos.
+sidebar:
+  order: 2
+---
+
+import ForgeTable from '~/components/dnd/ForgeTable.astro';
+
+Hacer armas y armaduras es el sistema central de la [herrería](/dnd/crafting/smithing/), ya que las armas y las armaduras se pueden cambiar mientras se hacen, tanto con las nuevas propiedades que les das como con el material del que están hechas.
+
+Por eso, hacer un arma o una armadura lleva tres pasos:
+
+1. **Elige el objeto.** Cuesta la mitad del precio del objeto. Busca su tiempo y su DC en la tabla de [Creación de Armas](#weapon-creation) o de [Creación de Armaduras](#armor-creation).
+2. **Añade modificaciones.** Suma el costo, la DC y el tiempo adicional de cada modificación que le pongas ([modificaciones de armas](/dnd/crafting/weapon-modifications/), [modificaciones de armaduras](/dnd/crafting/armor-modifications/)).
+3. **Elige un material.** Si usas un material que da una propiedad especial, multiplica el resultado por los modificadores de ese material (consulta [Modificadores de Material](#material-modifiers)).
+
+Pagas el total en materiales, y cada uno cuenta por el valor de su Tier (consulta [Valor de los Materiales](/dnd/crafting/#material-value)). Las armas y las armaduras no tienen Tier, así que puedes juntar materiales de cualquier Tier hasta cubrir el costo.
+
+Si haces el objeto con un material con nombre propio, todo él tiene que ser de ese material. Una plate armor de adamantine cuesta 1,500 gp, por ejemplo, así que podrías usar un adamantine de Tier 4 y uno de Tier 3, o quince de Tier 2. La única excepción es una modificación que nombra con qué se paga, como el lingote de plata de [Silvered](/dnd/crafting/weapon-modifications/#silvered).
+
+El [planificador de forja](/dnd/crafting/forge-planner/) lo calcula por ti.
+
+## Qué Puedes Hacer
+
+Puedes hacer las armas y armaduras del *Player's Handbook*, además de las [armas](/dnd/weapons/) y la [armadura avanzada](/dnd/armor/) de este sitio, cuyas páginas explican sus propiedades y cómo funcionan.
+
+Para hacer un objeto exótico, necesitas conocerlo, tener un plano de él o ser competente con el arma o la armadura exótica que quieres hacer.
+
+## Creación de Armas
+
+<ForgeTable kind="weapon" />
+
+Los arcos, las ballestas, las armas de fuego, las armas arrojadizas y las switch weapons todavía no están en esta tabla.
+
+## Creación de Armaduras
+
+<ForgeTable kind="armor" />
+
+En la armadura avanzada, cada componente lleva el tiempo y la DC de su propia estructura, y cuesta la mitad de su propio precio.
+
+## Modificadores de Material
+
+El modificador de DC de un material se suma a la DC, y su costo y su tiempo se multiplican. Lo que cada material le hace al objeto está en su página, en [Materiales](/dnd/crafting/materials/).
+
+<ForgeTable kind="materials" />
+
+## Planos (Blueprints)
+
+Un herrero puede hacer planos para que sea más fácil fabricar objetos:
+
+- **Hacer un Plano.** Hacer el plano de un objeto concreto cuesta 1 DT y una [tinta mágica](/dnd/crafting/alchemy-recipes/?kind=ink). El Tier de la tinta depende del rango más alto entre las modificaciones del objeto: Tier 1 para Aprendiz, Tier 2 para Oficial, Tier 3 para Maestro y Tier 4 para Legendario. Un objeto que solo tiene modificaciones de rango Básico, o ninguna, lleva tinta de Tier 1. Un objeto hecho a partir de un plano tiene su DC de fabricación reducida en 1. Un plano hecho a partir de otro plano no reduce la DC.
+- **Usar un Plano.** Antes de hacer un objeto a partir de un plano, debes gastar 1 DT más estudiando el diseño y preparándote. Esta preparación no reduce más la DC; solo es necesaria para usar el plano.
+- **Mejorar un Plano.** Si haces un nuevo plano a partir de un objeto que ya se hizo con un plano, el nuevo diseño puede reducir la DC en 1 más, pero solo si incluye una mejora que suba la DC base del objeto. Es decir, un plano tiene que mostrar un progreso real y más exigente para justificar otra reducción.

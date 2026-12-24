@@ -94,6 +94,8 @@ const plain = (html: string) =>
 </div>
 
 <script>
+	import { searchable, t } from '../../lib/es-client';
+
 	const tools = document.querySelector<HTMLElement>('[data-ab-recipe-tools]');
 	if (tools) {
 		const table = document.querySelector<HTMLElement>('[data-ab-recipe-table]')!;
@@ -104,6 +106,7 @@ const plain = (html: string) =>
 		const count = tools.querySelector<HTMLElement>('[data-count]')!;
 		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
 		const total = items.length;
+		searchable(items);
 		let kind = '';
 
 		function draw() {
@@ -121,7 +124,7 @@ const plain = (html: string) =>
 			const shown = items.filter((i) => !i.hidden).length;
 			table.hidden = shown === 0;
 			empty.hidden = shown > 0;
-			count.textContent = shown === total ? `${total} recipes` : `${shown} of ${total} shown`;
+			count.textContent = shown === total ? `${total} ${t('recipes', 'recetas')}` : t(`${shown} of ${total} shown`, `${shown} de ${total}`);
 		}
 
 		function setKind(value: string) {

@@ -86,3 +86,16 @@ Street Rats and Edgerunners start with the same things.
 **Outfit:** Agent, Bug Detector, Computer, Disposable Phone x2, Generic Chic: Contacts, Jewelry, Leisurewear: Mirrorshades, Urbanflash: Footwear, Jacket, Bottoms, Top
 
 **Cyberware:** Amplified Hearing or Voice Stress Analyzer, Cyberaudio Suite. Total Humanity Loss: 10 (-1 EMP)
+
+### Hustle
+
+Roll 1d6 for each week you spend hustling.
+
+| Roll | What you did that week | Rank 1–4 | Rank 5–7 | Rank 8–10 |
+| --- | --- | --- | --- | --- |
+| 1 | Sold backstage passes to a Rockerboy’s farewell show. He retired last year. | 200eb | 300eb | 600eb |
+| 2 | Spent the week losing small pots to get invited to a high-stakes game. The host got flatlined. | 0eb | 100eb | 300eb |
+| 3 | Lifted a collector’s prize guitar while the movers packed up his penthouse. | 200eb | 300eb | 600eb |
+| 4 | Took a crew of off-duty bodyguards for everything they brought to the card table. | 200eb | 300eb | 600eb |
+| 5 | Cracked a dead bookie’s safe. His little black book fetched more than the cash inside. | 300eb | 500eb | 800eb |
+| 6 | Worked the line outside a packed club and fenced a handful of Agents. | 100eb | 200eb | 500eb |
