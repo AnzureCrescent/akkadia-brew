@@ -1,0 +1,32 @@
+---
+title: Mago
+description: Las dos formas de jugar un mago en el servidor, y el Magíster y el Matemago.
+sidebar:
+  label: Resumen del mago
+  order: 0
+---
+
+import SectionCards from '~/components/SectionCards.astro';
+import Subclasses from '~/components/dnd/Subclasses.astro';
+
+Hay dos formas de jugar un mago en el servidor: el mago de los libros, o el Mago Alterno, una versión distinta de la clase, enlazada abajo.
+
+Este compendio también añade dos Tradiciones Arcanas nuevas: el Magíster y el Matemago, cada una en su propia página.
+
+## Mago Alterno
+
+<SectionCards
+	cards={[
+		{
+			title: 'Mago Alterno',
+			text: 'La clase en sí, en GMBinder (en inglés).',
+			href: 'https://www.gmbinder.com/share/-NxomHzOkjhnZpQIZ4e4',
+		},
+	]}
+/>
+
+El Mago Alterno elige su Tradición Arcana a nivel 3 y obtiene rasgos de tradición a los niveles 3, 6, 10 y 14, así que recibe a nivel 3 los rasgos de nivel 2 de cada tradición. El mago de los libros los obtiene a nivel 2, incluidos los del Matemago. El Mago Alterno no tiene Recuperación Arcana: donde el Matemago recupera usos de Matemágica con Recuperación Arcana, un Mago Alterno usa Recuperación Estudiosa.
+
+## Tradiciones Arcanas
+
+<Subclasses class="Wizard" />

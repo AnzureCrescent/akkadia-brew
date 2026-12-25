@@ -9,9 +9,12 @@
  * item's page (a variant's name, its row there). Data: src/content/dnd/consumables.yaml, scrolls.yaml,
  * through src/lib/dnd/magic-items.ts.
  */
+import { alphabetical, isEs, translator } from '../../lib/es';
 import { POISON_TYPES } from '../../lib/dnd/alchemy-recipes';
 import { BOOKS, CATEGORIES, KINDS, getMagicItems, priceText, type KindKey } from '../../lib/dnd/magic-items';
 
+const abc = alphabetical(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
 interface Props {
 	kind?: KindKey;
 }
@@ -30,8 +33,21 @@ const groups = shop
 	? kinds.map((k) => ({ id: k.key, label: k.label, rows: items.filter((i) => i.kind === k.key) }))
 	: tiers.map((t) => ({ id: String(t), label: `Tier ${t}`, rows: items.filter((i) => i.tier === t) }));
 const what = shop ? 'items' : (kinds[0]?.label.toLowerCase() ?? 'items');
+/** On the Spanish side, an item can also be found by the Spanish word for its type or its name's kind of thing. */
+const ES_WORDS: [RegExp, string][] = [
+	[/potion|philter|elixir|draught/, 'poción'], [/poison/, 'veneno'], [/scroll/, 'pergamino'], [/rune/, 'runa'], [/\bring\b/, 'anillo'],
+	[/weapon/, 'arma'], [/armor/, 'armadura'], [/shield/, 'escudo'], [/arrow/, 'flecha'], [/ammunition/, 'munición'], [/\bwand/, 'varita'],
+	[/\bstaff/, 'bastón'], [/\brod\b/, 'vara'], [/wondrous/, 'objeto maravilloso'], [/cloak/, 'capa'], [/amulet/, 'amuleto'], [/\bhat\b/, 'sombrero'],
+	[/lantern/, 'linterna'], [/\bbow\b/, 'arco'], [/\bhealing\b/, 'curación'], [/concoction/, 'brebaje'], [/explosive/, 'explosivo'],
+	[/resin/, 'resina'], [/\boil\b/, 'aceite'], [/\bdust\b/, 'polvo'], [/drug/, 'droga'], [/instrument/, 'instrumento'],
+];
+const es = isEs(Astro.url.pathname);
+const spanishWords = (i: (typeof items)[number]) => {
+	const about = `${i.name} ${i.type} ${i.category}`.toLowerCase();
+	return ES_WORDS.filter(([english]) => english.test(about)).map(([, word]) => `${word} ${word.normalize('NFD').replace(/[\u0300-\u036f]/g, '')}`);
+};
 const searchText = (i: (typeof items)[number]) =>
-	[i.name, i.type, i.category, i.kindLabel, i.summary, i.book, i.bookName, ...i.tags, i.html.replace(/<[^>]+>/g, ' ')]
+	[i.name, i.type, i.category, i.kindLabel, i.summary, i.book, i.bookName, ...i.tags, ...(es ? spanishWords(i) : []), i.html.replace(/<[^>]+>/g, ' ')]
 		.join(' ')
 		.replace(/\s+/g, ' ')
 		.toLowerCase()
@@ -152,7 +168,7 @@ const searchText = (i: (typeof items)[number]) =>
 									{g.label}
 								</th>
 							</tr>
-							{g.rows.map((i) => (
+							{abc(g.rows, (i) => i.sortName).map((i) => (
 								<tr
 									data-row
 									data-group-of={shop ? i.kind : String(i.tier)}
@@ -160,7 +176,7 @@ const searchText = (i: (typeof items)[number]) =>
 									data-tier={i.tier}
 									data-cat={i.category}
 									data-poison={poisonOf(i.type)}
-									data-name={i.sortName}
+									data-name={es ? tr(i.name).toLowerCase() : i.sortName}
 									data-price={i.price ?? ''}
 									data-book={i.book}
 									data-text={searchText(i)}
@@ -204,6 +220,8 @@ const searchText = (i: (typeof items)[number]) =>
 </div>
 
 <script>
+	import { plain, searchable, spanish, t } from '../../lib/es-client';
+
 	for (const root of document.querySelectorAll<HTMLElement>('.ab-mifinder')) {
 		const body = root.querySelector('tbody')!;
 		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tr[data-row]')];
@@ -214,6 +232,7 @@ const searchText = (i: (typeof items)[number]) =>
 		const max = root.querySelector<HTMLInputElement>('[data-max]')!;
 		const sort = root.querySelector<HTMLSelectElement>('[data-sort]')!;
 		const count = root.querySelector<HTMLElement>('[data-count]')!;
+		searchable(rows);
 		const original = [...body.children];
 		const picked: Record<string, string> = { kind: '', tier: '', cat: '', poison: '' };
 		const poisonRow = root.querySelector<HTMLElement>('[data-poisons]');
@@ -236,7 +255,7 @@ const searchText = (i: (typeof items)[number]) =>
 		}
 
 		function draw() {
-			const words = q.value.toLowerCase().replace(/[‘’]/g, "'").split(/\s+/).filter(Boolean);
+			const words = (spanish ? plain(q.value) : q.value.toLowerCase()).replace(/[‘’]/g, "'").split(/\s+/).filter(Boolean);
 			const top = max.value === '' ? Infinity : Number(max.value);
 			const byPoison = picked.cat === 'Poison';
 			if (poisonRow) poisonRow.hidden = !byPoison;
@@ -260,7 +279,7 @@ const searchText = (i: (typeof items)[number]) =>
 			}
 			for (const g of groups) g.hidden = sort.value !== 'group' || !shownIn.has(g.dataset.group!);
 			empty.hidden = shown > 0;
-			count.textContent = `${shown} of ${rows.length}`;
+			count.textContent = `${shown} ${t('of', 'de')} ${rows.length}`;
 		}
 
 		for (const attr of ['kind', 'tier', 'cat', 'poison']) {

@@ -1,0 +1,43 @@
+---
+title: Alquimista
+description: Científicos de lo volátil que lanzan bombas, preparan pociones con dados de reactivo, hacen descubrimientos y se especializan en uno de siete Campos de Estudio.
+sidebar:
+  label: Resumen del alquimista
+  order: 0
+---
+
+import SectionCards from '~/components/SectionCards.astro';
+import Subclasses from '~/components/dnd/Subclasses.astro';
+import ClassGlance from '~/components/dnd/ClassGlance.astro';
+
+<ClassGlance
+	cells={[
+		['Dado de Golpe', 'd6'],
+		['Características clave', 'Int, luego Des'],
+		['Tiradas de salvación', 'Destreza, Inteligencia'],
+		['Armadura', 'Armadura ligera'],
+		['Armas', 'Armas simples, bombas'],
+		['Papel', 'Bombas y pociones', '/dnd/classes/alchemist/class-features/#bombs'],
+	]}
+/>
+
+<SectionCards
+	cards={[
+		{
+			title: 'Rasgos de Clase',
+			text: 'La tabla de clase, puntos de golpe, competencias, equipo, bombas y sus fórmulas, pociones de reactivo y todos los rasgos del nivel 1 al 20.',
+			href: '/dnd/classes/alchemist/class-features/',
+		},
+		{
+			title: 'Descubrimientos',
+			text: 'Todos los descubrimientos en una sola tabla que puedes filtrar, y las mezclas que abren algunos de ellos.',
+			href: '/dnd/classes/alchemist/discoveries/',
+		},
+	]}
+/>
+
+## Campos de Estudio
+
+Todos los alquimistas aprenden lo básico de su ciencia: los elementos, las reacciones químicas y las fórmulas alquímicas. Más allá de eso, los alquimistas eligen una especialidad que practican e investigan a fondo. Algunos se centran en las artes curativas y otros en la destrucción, mientras que otros se dedican a la investigación o a preparar pociones. Los campos de estudio son tan variados como los alquimistas que los investigan, y sus aplicaciones son igual de diversas. Los siguientes están disponibles, cada uno en su propia página.
+
+<Subclasses class="Alchemist" />

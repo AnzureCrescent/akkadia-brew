@@ -27,13 +27,22 @@ import { getDnd } from '../../lib/dnd/data';
 import { armorRow, armorState, getForging, halfPrice, SCALING_PAGE, weaponDice, weaponRow, weaponState } from '../../lib/dnd/forging';
 import { RANKS, signed, TIER_VALUES } from '../../lib/dnd/forge-fit';
 import { getMaterials } from '../../lib/dnd/materials';
+import { isEs, translator } from '../../lib/es';
 import { withBase } from '../../lib/url';
 
 const [dnd, armor, forging, materials] = await Promise.all([getDnd(), getArmor(), getForging(), getMaterials()]);
 
 /** What the item search looks in, lowercased: every typed word must appear in it. */
+const es = isEs(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
+/** On the Spanish side the search also takes the Spanish words, with or without accents. */
+const both = (parts: (string | undefined)[]) => {
+	if (!es) return parts;
+	const spanish = parts.flatMap((p) => (p ? [tr(p), tr(p[0].toUpperCase() + p.slice(1))] : []));
+	return [...parts, ...spanish, ...spanish.map((s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))];
+};
 const searchText = (parts: (string | undefined)[]) =>
-	parts.filter(Boolean).join(' ').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').toLowerCase();
+	both(parts).filter(Boolean).join(' ').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').toLowerCase();
 
 const weaponItems = [...dnd.groups]
 	.sort((a, b) => a.order - b.order)
@@ -45,7 +54,7 @@ const weaponItems = [...dnd.groups]
 				const row = weaponRow(w, forging.weaponRows);
 				return {
 					id: `w:${g.id}/${w.slug}`,
-					name: w.title,
+					name: tr(w.title),
 					text: searchText([
 						w.title,
 						w.name,
@@ -55,10 +64,10 @@ const weaponItems = [...dnd.groups]
 						w.damage,
 						...[...w.properties, ...w.table.grants, ...g.grants].map((t) => t.name),
 					]),
-					price: w.cost,
+					price: tr(w.cost),
 					half: halfPrice(w.cost),
-					row: row ? { name: row.name, hours: row.hours, dc: row.dc } : null,
-					missing: row ? undefined : g.name,
+					row: row ? { name: tr(row.name), hours: row.hours, dc: row.dc } : null,
+					missing: row ? undefined : tr(g.name),
 					state: weaponState(w),
 					...weaponDice(w),
 				};
@@ -75,22 +84,23 @@ const armorItems = [...armor.slots]
 				const row = armorRow(p, forging.armorRows);
 				return {
 					id: `a:${s.id}/${p.slug}`,
-					name: p.name,
+					name: tr(p.name),
 					text: searchText([p.name, s.name, s.label, 'armor', p.structure.name, ...p.properties.map((t) => t.name)]),
-					price: p.cost,
+					price: tr(p.cost),
 					half: halfPrice(p.cost),
-					row: row ? { name: row.name, hours: row.hours, dc: row.dc } : null,
-					missing: row ? undefined : s.name,
+					row: row ? { name: tr(row.name), hours: row.hours, dc: row.dc } : null,
+					missing: row ? undefined : tr(s.name),
 					state: armorState(p),
 				};
 			}),
 	}));
 const toMod = (m: (typeof forging.weaponMods)[number]) => ({
-	name: m.name,
+	name: tr(m.name),
 	rank: m.rank,
+	rankLabel: tr(m.rank),
 	dc: m.dc,
 	cost: m.cost,
-	costLabel: m.costLabel,
+	costLabel: m.costLabel && tr(m.costLabel),
 	paidIn: m.paidIn,
 	hours: m.hours,
 	fits: m.fits,
@@ -108,9 +118,9 @@ const data = {
 		[...weaponItems, ...armorItems].flatMap((g) => g.items.map(({ text: _text, ...i }) => [i.id, i])),
 	),
 	mods: { weapon: weaponMods.map(toMod), armor: armorMods.map(toMod) },
-	materials: mats.map((m) => ({ name: m.name, dc: m.dc!, cost: m.cost!, time: m.time! })),
-	scaling: withBase(SCALING_PAGE),
-	takeTen: withBase('dnd/standard-actions/#taking-10'),
+	materials: mats.map((m) => ({ name: tr(m.name), en: m.name, dc: m.dc!, cost: m.cost!, time: m.time! })),
+	scaling: withBase((es ? 'es/' : '') + SCALING_PAGE.replace(/^\//, '')),
+	takeTen: withBase(`${es ? 'es/' : ''}dnd/standard-actions/#taking-10`),
 };
 const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.costLabel].filter(Boolean).join(' · ');
 ---
@@ -161,7 +171,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 		<label class="ab-select">
 			<span>Helpers</span>
 			<select data-helpers aria-label="Helpers">
-				<option value="0">None</option>
+				<option value="0">{es ? 'Ninguno' : 'None'}</option>
 				<option value="1">One</option>
 				<option value="2">Two</option>
 			</select>
@@ -184,7 +194,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 								<label class="ab-forge__mod" data-kind={kind} data-i={(kind === 'weapon' ? weaponMods : armorMods).indexOf(m)}>
 									<input type="checkbox" />
 									<a href={m.href} target="_blank" rel="noopener">
-										{m.name}
+										<span translate="no">{m.name}</span>
 									</a>
 									<small>{modLabel(m)}</small>
 								</label>
@@ -250,6 +260,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 </div>
 
 <script>
+	import { t as say } from '../../lib/es-client';
 	import { apply, damageChange, fewestMaterials, fits, gp, inkTier, signed, TIER_VALUES, times, type ForgeState, type ModCondition, type ModGives } from '../../lib/dnd/forge-fit';
 
 	interface Item {
@@ -266,6 +277,8 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 	interface ModData {
 		name: string;
 		rank: string;
+		/** The rank in the page's language. */
+		rankLabel: string;
 		dc: number;
 		cost: number;
 		costLabel?: string;
@@ -278,7 +291,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 	interface Data {
 		items: Record<string, Item>;
 		mods: { weapon: ModData[]; armor: ModData[] };
-		materials: { name: string; dc: number; cost: number; time: number }[];
+		materials: { name: string; en: string; dc: number; cost: number; time: number }[];
 		scaling: string;
 		takeTen: string;
 	}
@@ -300,7 +313,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 		const labels = [...box.querySelectorAll<HTMLLabelElement>('.ab-forge__mod')];
 		const ranks = [...box.querySelectorAll<HTMLElement>('.ab-forge__rank')];
 
-		const hours = (h: number) => `${Math.round(h * 10) / 10} hours`;
+		const hours = (h: number) => `${Math.round(h * 10) / 10} ${say('hours', 'horas')}`;
 		const dt = (h: number) => Math.ceil(h / 8);
 
 		/** Unticks picked modifications that don't fit with the others, then shows only the ones that fit. */
@@ -332,7 +345,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 				if (!ok && l.dataset.kind === kind) hiddenCount++;
 			}
 			for (const r of ranks) r.hidden = r.dataset.kind !== kind || ![...r.querySelectorAll('label')].some((l) => !l.hidden);
-			modsNote.textContent = hiddenCount ? `(${hiddenCount} more need a different item or another modification first)` : '';
+			modsNote.textContent = hiddenCount ? say(`(${hiddenCount} more need a different item or another modification first)`, `(${hiddenCount} más necesitan otro objeto u otra modificación primero)`) : '';
 			return picked.map((l) => list[Number(l.dataset.i)]);
 		}
 
@@ -340,7 +353,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 		function row(cells: string[], cls?: string) {
 			const tr = document.createElement('tr');
 			if (cls) tr.className = cls;
-			const heads = ['Step', 'Cost', 'DC', 'Time'];
+			const heads = [say('Step', 'Paso'), say('Cost', 'Costo'), 'DC', say('Time', 'Tiempo')];
 			cells.forEach((c, i) => {
 				const td = document.createElement('td');
 				td.textContent = c;
@@ -359,7 +372,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			modsBox.hidden = !item;
 			if (!item) {
 				hint.hidden = false;
-				hint.textContent = 'Choose an item to see what it takes to make.';
+				hint.textContent = say('Choose an item to see what it takes to make.', 'Elige un objeto para ver qué hace falta para hacerlo.');
 				out.hidden = true;
 				return;
 			}
@@ -367,8 +380,11 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			if (!item.row || item.half === null) {
 				hint.hidden = false;
 				hint.textContent = item.row
-					? `${item.name} has no price to work from.`
-					: `${item.missing} aren't in the Weapon Creation table yet, so there's no time or DC to work from.`;
+					? say(`${item.name} has no price to work from.`, `${item.name} no tiene un precio del que partir.`)
+					: say(
+							`${item.missing} aren't in the Weapon Creation table yet, so there's no time or DC to work from.`,
+							`Este grupo (${item.missing}) todavía no está en la tabla de Creación de Armas, así que no hay tiempo ni CD de los que partir.`,
+						);
 				out.hidden = true;
 				return;
 			}
@@ -381,18 +397,18 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			const own: { name: string; paidIn: string; cost: number }[] = [];
 			let dc = item.row.dc;
 			let time = item.row.hours;
-			row([`1. ${item.name}`, `${gp(item.half)} gp`, String(item.row.dc), hours(item.row.hours)]);
-			row([`Half its price of ${item.price}; time and DC for ${item.row.name.toLowerCase()}.`], 'ab-forge__note');
+			row([`1. ${item.name}`, `${gp(item.half)} ${say('gp', 'po')}`, String(item.row.dc), hours(item.row.hours)]);
+			row([say(`Half its price of ${item.price}; time and DC for ${item.row.name.toLowerCase()}.`, `La mitad de su precio de ${item.price}; tiempo y CD de ${item.row.name.toLowerCase()}.`)], 'ab-forge__note');
 			picked.forEach((m, i) => {
 				cost += m.cost;
 				if (m.paidIn) own.push({ name: m.name, paidIn: m.paidIn, cost: m.cost });
 				dc += m.dc;
 				time += m.hours;
 				row([
-					`${i === 0 ? '2. ' : ''}${m.name} (${m.rank})`,
+					`${i === 0 ? '2. ' : ''}${m.name} (${m.rankLabel})`,
 					m.costLabel ?? '—',
 					signed(m.dc),
-					m.hours ? `+${m.hours} hours` : '—',
+					m.hours ? `+${m.hours} ${say('hours', 'horas')}` : '—',
 				]);
 			});
 			const mat = matSel.value === '' ? undefined : data.materials[Number(matSel.value)];
@@ -407,39 +423,45 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			if (blueprint.checked) {
 				dc -= 1;
 				studyDt = 1;
-				row(['From a blueprint', '—', '−1', '+1 DT to study it']);
-				row([`Making that blueprint takes 1 DT and a Tier ${inkTier(picked.map((m) => m.rank))} magic ink, once.`], 'ab-forge__note');
+				row([say('From a blueprint', 'Con un plano'), '—', '−1', say('+1 DT to study it', '+1 TL para estudiarlo')]);
+				const ink = inkTier(picked.map((m) => m.rank));
+				row([say(`Making that blueprint takes 1 DT and a Tier ${ink} magic ink, once.`, `Hacer ese plano cuesta 1 TL y una tinta mágica de Grado ${ink}, una sola vez.`)], 'ab-forge__note');
 			}
 			if (smithy.checked) {
 				cost /= 2;
 				for (const o of own) o.cost /= 2;
 				time /= 2;
-				row(['In a smithy', '½ the cost', '—', '½ the time']);
+				row([say('In a smithy', 'En una herrería'), say('½ the cost', '½ del costo'), '—', say('½ the time', '½ del tiempo')]);
 			}
 			const helpers = Number(helpSel.value);
 			if (helpers) {
 				time /= helpers + 1;
-				row([helpers === 1 ? 'One helper' : 'Two helpers', '—', '—', `${helpers === 1 ? '½' : '⅓'} of the time${smithy.checked ? ' left' : ''}`]);
+				row([helpers === 1 ? say('One helper', 'Un ayudante') : say('Two helpers', 'Dos ayudantes'), '—', '—', `${helpers === 1 ? '½' : '⅓'} ${say(`of the time${smithy.checked ? ' left' : ''}`, `del tiempo${smithy.checked ? ' restante' : ''}`)}`]);
 			}
 			cost = Math.max(0, cost);
 			const days = dt(time) + studyDt;
 			const timeText = studyDt
-				? `${hours(time)} (${dt(time)} DT) + 1 DT to study: ${days} DT`
-				: `${hours(time)}: ${days} DT`;
-			row(['Total', `${gp(cost)} gp`, String(dc), timeText], 'ab-forge__total');
-			$('[data-total-cost]').textContent = `${gp(cost)} gp`;
+				? `${hours(time)} (${dt(time)} ${say('DT', 'TL')}) + 1 ${say('DT to study', 'TL de estudio')}: ${days} ${say('DT', 'TL')}`
+				: `${hours(time)}: ${days} ${say('DT', 'TL')}`;
+			row(['Total', `${gp(cost)} ${say('gp', 'po')}`, String(dc), timeText], 'ab-forge__total');
+			$('[data-total-cost]').textContent = `${gp(cost)} ${say('gp', 'po')}`;
 			$('[data-total-dc]').textContent = String(dc);
-			$('[data-total-time]').textContent = `${days} DT`;
-			const apart = own.filter((o) => o.paidIn !== mat?.name);
+			$('[data-total-time]').textContent = `${days} ${say('DT', 'TL')}`;
+			const apart = own.filter((o) => o.paidIn !== mat?.en);
 			pay = { cost: Math.max(0, cost - apart.reduce((n, o) => n + o.cost, 0)), name: mat?.name };
 			$('[data-pay-own]').hidden = apart.length === 0;
 			$('[data-pay-own]').textContent = apart.length
-				? `On top of that, ${apart.map((o) => `${o.name} takes ${gp(o.cost)} gp of ${o.paidIn}`).join(', and ')}.`
+				? say(
+						`On top of that, ${apart.map((o) => `${o.name} takes ${gp(o.cost)} gp of ${o.paidIn}`).join(', and ')}.`,
+						`Además, ${apart.map((o) => `${o.name} requiere ${gp(o.cost)} po de ${paidInEs(o.paidIn)}`).join(', y ')}.`,
+					)
 				: '';
 			drawPay();
 			drawTakeTen(time, studyDt, dc);
 			drawDamage(item, picked);
 		}
+
+		const paidInEs = (s: string) => ({ silver: 'plata', 'the proper ingot': 'el lingote adecuado', ingots: 'lingotes' })[s] ?? s;
 
 		// Paying for It: the materials you have, by Tier, against the cost.
 		let pay: { cost: number; name?: string } = { cost: 0 };
@@ -453,22 +475,25 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 		function drawPay() {
 			$('[data-pay]').hidden = pay.cost <= 0;
 			for (const c of payCols) c.hidden = Number(c.dataset.payCol) < lowest();
-			$('[data-pay-name]').textContent = pay.name ?? 'Materials';
+			$('[data-pay-name]').textContent = pay.name ?? say('Materials', 'Materiales');
 			const have = payIn.reduce((n, i, t) => (t < lowest() ? n : n + amount(i) * TIER_VALUES[t]), 0);
 			for (const i of payIn) i.classList.toggle('is-set', amount(i) > 0);
 			const over = have - pay.cost;
 			$('[data-pay-status]').textContent =
 				have === 0
-					? `You need ${gp(pay.cost)} gp of ${inText(pay.name ?? 'materials')}. Put in what you have.`
+					? say(`You need ${gp(pay.cost)} gp of ${inText(pay.name ?? 'materials')}. Put in what you have.`, `Necesitas ${gp(pay.cost)} po de ${inText(pay.name ?? 'materiales')}. Pon lo que tienes.`)
 					: over < 0
-						? `You have ${gp(have)} of ${gp(pay.cost)} gp: ${gp(-over)} gp missing.`
+						? say(`You have ${gp(have)} of ${gp(pay.cost)} gp: ${gp(-over)} gp missing.`, `Tienes ${gp(have)} de ${gp(pay.cost)} po: faltan ${gp(-over)} po.`)
 						: over === 0
-							? `You have ${gp(have)} gp, exactly the cost.`
-							: `You have ${gp(have)} gp, enough for the ${gp(pay.cost)} gp. The extra ${gp(over)} gp is lost.`;
+							? say(`You have ${gp(have)} gp, exactly the cost.`, `Tienes ${gp(have)} po, exactamente el costo.`)
+							: say(`You have ${gp(have)} gp, enough for the ${gp(pay.cost)} gp. The extra ${gp(over)} gp is lost.`, `Tienes ${gp(have)} po, suficiente para los ${gp(pay.cost)} po. Los ${gp(over)} po que sobran se pierden.`);
 			const best = fewestMaterials(pay.cost, lowest());
 			const total = best.reduce((n, c, t) => n + c * TIER_VALUES[t], 0);
-			const parts = best.map((c, t) => (c ? `${c} of Tier ${t}` : '')).filter(Boolean).reverse();
-			$('[data-pay-best]').textContent = `The fewest that cover it: ${parts.join(', ')}${total > pay.cost ? ` (${gp(total - pay.cost)} gp over)` : ', exactly'}.`;
+			const parts = best.map((c, t) => (c ? `${c} ${say('of Tier', 'de Grado')} ${t}` : '')).filter(Boolean).reverse();
+			$('[data-pay-best]').textContent = say(
+				`The fewest that cover it: ${parts.join(', ')}${total > pay.cost ? ` (${gp(total - pay.cost)} gp over)` : ', exactly'}.`,
+				`Lo mínimo que lo cubre: ${parts.join(', ')}${total > pay.cost ? ` (sobran ${gp(total - pay.cost)} po)` : ', exacto'}.`,
+			);
 		}
 
 		/** Taking 10 (Standard Actions): ten times the work, and the d20 counts as a 20. Studying a blueprint isn't the check, so it isn't multiplied. */
@@ -476,11 +501,14 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			const t10 = time * 10;
 			const link = document.createElement('a');
 			link.href = data.takeTen;
-			link.textContent = 'Taking 10';
-			const study = studyDt ? ` + 1 DT to study the blueprint` : '';
+			link.textContent = say('Taking 10', 'Tomar 10');
+			const study = studyDt ? say(' + 1 DT to study the blueprint', ' + 1 TL para estudiar el plano') : '';
 			$('[data-t10]').replaceChildren(
 				link,
-				`: ${hours(t10)} (${dt(t10)} DT)${study}, and the d20 counts as a 20, ${dc > 20 ? `so a smithing modifier of ${signed(dc - 20)} or more succeeds` : 'enough for this DC on its own'}.`,
+				say(
+					`: ${hours(t10)} (${dt(t10)} DT)${study}, and the d20 counts as a 20, ${dc > 20 ? `so a smithing modifier of ${signed(dc - 20)} or more succeeds` : 'enough for this DC on its own'}.`,
+					`: ${hours(t10)} (${dt(t10)} TL)${study}, y el d20 cuenta como un 20, ${dc > 20 ? `así que tienes éxito con un modificador de herrería de ${signed(dc - 20)} o más` : 'suficiente por sí solo para esta CD'}.`,
+				),
 			);
 		}
 
@@ -497,12 +525,20 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			if (item.state.kind !== 'weapon' || !picked.some((m) => m.dieSteps)) return;
 			const link = document.createElement('a');
 			link.href = data.scaling;
-			link.textContent = 'Damage Scaling';
-			const moved = steps === 0 ? 'The changes cancel out' : `${steps > 0 ? 'Up' : 'Down'} ${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'step' : 'steps'}`;
+			link.textContent = say('Damage Scaling', 'Escalado de Daño');
+			const moved = say(
+				steps === 0 ? 'The changes cancel out' : `${steps > 0 ? 'Up' : 'Down'} ${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'step' : 'steps'}`,
+				steps === 0 ? 'Los cambios se anulan' : `${steps > 0 ? 'Sube' : 'Baja'} ${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'paso' : 'pasos'}`,
+			);
+			const versatile = (s: string) => say(s, s.replace('versatile', 'Versatile'));
 			if (change) {
-				note.append(`Damage: ${change.from} → ${change.to}. ${moved} on the `, link, '.');
+				note.append(say(`Damage: ${change.from} → ${change.to}. ${moved} on the `, `Daño: ${versatile(change.from)} → ${versatile(change.to)}. ${moved} en el `), link, '.');
 			} else {
-				note.append(`Damage: ${item.dice ?? 'this weapon’s damage'} isn’t on the `, link, ', so ask your DM what the modifications do to it.');
+				note.append(
+					say(`Damage: ${item.dice ?? 'this weapon’s damage'} isn’t on the `, `Daño: ${item.dice ?? 'el daño de esta arma'} no está en el `),
+					link,
+					say(', so ask your DM what the modifications do to it.', ', así que pregúntale a tu DJ qué le hacen las modificaciones.'),
+				);
 			}
 			note.hidden = false;
 		}

@@ -1,0 +1,16 @@
+---
+/**
+ * One page per armor piece in Spanish: the English page (src/pages/dnd/armor/) with its words changed.
+ * Address: /es/dnd/armor/<slot>/<piece>/, e.g. /es/dnd/armor/overlay/breastplate/
+ */
+import ArmorPage from '../../../../../components/dnd/ArmorPage.astro';
+import { getArmor } from '../../../../../lib/dnd/armor';
+
+export async function getStaticPaths() {
+	const armor = await getArmor();
+	return armor.pieces.map((p) => ({ params: { slot: p.slot.id, piece: p.slug } }));
+}
+const { slot, piece } = Astro.params;
+---
+
+<ArmorPage slot={slot!} piece={piece!} />

@@ -1,0 +1,227 @@
+---
+title: Caballero Feérico
+description: Un Arquetipo Marcial para los campeones juramentados de los Cortes Feéricas, que lanzan los conjuros de su Corte e invocan su bendición en la batalla.
+srd: true
+sidebar:
+  order: 2
+---
+
+import CourtPicker from '~/components/dnd/CourtPicker.astro';
+
+Campeones de los Cortes Feéricas, centinelas juramentados y representantes de sus respectivos Señores y Damas. Los Caballeros Feéricos entrenan sin descanso durante años para dominar la magia potente pero caprichosa de los feéricos. Son capaces de manifestar la esencia de su Corte y tienen una mente fortificada. Son todo un espectáculo en combate, y muestran la gracia feérica en cada paso.
+
+<CourtPicker />
+
+## Cortesano Feérico
+
+*Rasgo de Caballero Feérico de nivel 3*
+
+Cuando obtienes este arquetipo, elige un Corte Feérica entre Otoño, Primavera, Estrella, Verano e Invierno. Te conviertes en miembro de ese Corte y obtienes ciertos beneficios según la que hayas elegido, como se describe en tus rasgos de clase. Además, aprendes a hablar, leer y escribir silvano, y cada vez que haces una prueba de Carisma al interactuar con hadas, tienes ventaja en la tirada.
+
+## Magia de la Corte
+
+*Rasgo de Caballero Feérico de nivel 3*
+
+Obtienes la capacidad de lanzar una cantidad limitada de conjuros asociados con tu Corte cuando alcanzas ciertos niveles en esta clase, como muestra la tabla Conjuros de los Cortes.
+
+Puedes lanzar cada uno de tus conjuros de Corte una vez, sin proporcionar componentes materiales, y recuperas la capacidad de hacerlo cuando terminas un descanso largo. Además, cuando usas tu rasgo Segundo Aliento, puedes elegir recuperar la capacidad de lanzar algunos de tus conjuros de Corte con este rasgo. Los conjuros elegidos pueden sumar un nivel igual o menor que la mitad de tu bonificador de competencia (redondeada hacia arriba).
+
+Carisma es tu característica para lanzar tus conjuros de Corte. Usas tu Carisma cada vez que un conjuro de Corte se refiere a tu característica para lanzar conjuros. Además, usas tu modificador de Carisma para fijar la CD de salvación de un conjuro de Corte que lances y cuando haces una tirada de ataque con uno. Si un rasgo de este arquetipo exige una tirada de salvación, también usas para ella tu CD de salvación de Magia de la Corte.
+
+<p class="ab-formula">**CD de salvación de Magia de la Corte** = 8 + tu bonificador de competencia + tu modificador de Carisma</p>
+
+<p class="ab-formula">**Modificador de ataque de Magia de la Corte** = tu bonificador de competencia + tu modificador de Carisma</p>
+
+<p class="ab-table-title">Conjuros de Corte</p>
+
+<div class="ab-court-spells">
+
+| Nivel de Guerrero | Conjuros del Corte de Verano | Conjuros del Corte de Otoño | Conjuros del Corte de Invierno | Conjuros del Corte de Primavera | Conjuros del Corte de Estrella |
+|:-------------:|:--------------------|:--------------------|:--------------------|:--------------------|:------------------|
+| 3 | *manos ardientes*, *heroísmo* | *perdición*, *hechizar persona* | *nube de niebla*, [*aliento glacial*](/dnd/spells/1st-level/glacial-breath/) | *bendición*, *enmarañar* | *fuego feérico*, *saeta guía* |
+| 7 | *castigo marcador*, *esfera de llamas* | *detectar pensamientos*, *cautivar* | *oscuridad*, [*estallido de hielo*](/dnd/spells/2nd-level/ice-blast/) | *agrandar/reducir*, *restablecimiento menor* | *invisibilidad*, *rayo de luna* |
+| 13 | *luz del día*, *bola de fuego* | *imponer maldición*, *compulsión* | *miedo*, *tormenta de aguanieve* | *crecimiento vegetal*, *levantar maldición* | *intermitencia*, *indetectable* |
+| 19 | *muro de fuego* | *marchitar* | *tormenta de hielo* | *conjurar seres del bosque* | *invisibilidad mejorada* |
+
+</div>
+
+### Magia de la Corte por Nivel
+
+Cuántos conjuros de Corte tienes a cada nivel, y cuántos niveles de conjuro puede devolver un uso de Segundo Aliento. Cada fila se suma a las de arriba.
+
+<div class="ab-scroll">
+<table class="ab-table ab-stack ab-court-levels">
+<thead>
+<tr><th>Nivel</th><th>Conjuros de Corte nuevos</th><th>Segundo Aliento devuelve</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>3–4</td>
+<td data-l="Conjuros nuevos">Dos conjuros de nivel 1</td>
+<td data-l="Second Wind">1 nivel: un conjuro de nivel 1</td>
+</tr>
+<tr>
+<td>5–6</td>
+<td data-l="Conjuros nuevos">Ninguno</td>
+<td data-l="Second Wind">2 niveles: ambos conjuros de nivel 1</td>
+</tr>
+<tr>
+<td>7–9</td>
+<td data-l="Conjuros nuevos">Dos conjuros de nivel 2</td>
+<td data-l="Second Wind">2 niveles: dos conjuros de nivel 1, o uno de nivel 2</td>
+</tr>
+<tr>
+<td>10–12<small><a href="#expanded-fey-magic">Magia Feérica Ampliada</a></small></td>
+<td data-l="Conjuros nuevos">Un conjuro de nivel 1 y uno de nivel 2 de otro Corte</td>
+<td data-l="Second Wind">2 niveles</td>
+</tr>
+<tr>
+<td>13–14</td>
+<td data-l="Conjuros nuevos">Dos conjuros de nivel 3</td>
+<td data-l="Second Wind">3 niveles: un conjuro de nivel 3, uno de 2 y uno de 1, o tres conjuros de nivel 1</td>
+</tr>
+<tr>
+<td>15–18<small><a href="#expanded-fey-magic">Magia Feérica Ampliada</a></small></td>
+<td data-l="Conjuros nuevos">Un conjuro de nivel 3 de otro Corte</td>
+<td data-l="Second Wind">3 niveles</td>
+</tr>
+<tr>
+<td>19–20</td>
+<td data-l="Conjuros nuevos">Un conjuro de nivel 4</td>
+<td data-l="Second Wind">3 niveles; tu conjuro de nivel 4 solo vuelve con un descanso largo</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="ab-table-note">La mitad de tu bonificador de competencia, redondeada hacia arriba: 1 mientras es +2, 2 mientras es +3 o +4, 3 mientras es +5 o +6. Segundo Aliento se puede usar una vez por descanso corto o largo; el Guerrero Alterno obtiene un segundo uso a nivel 14.</p>
+
+## Bendición de la Corte
+
+*Rasgo de Caballero Feérico de nivel 3*
+
+Por tu servicio, has recibido la bendición de tu Corte. Como acción adicional, puedes invocar la bendición de tu Corte y obtener ciertos beneficios, detallados abajo, que duran 1 minuto.
+
+<div class="ab-traits">
+
+<p data-court="autumn">***Otoño.*** La primera vez en un turno que una criatura te elige como objetivo de un ataque, primero debe hacer una tirada de salvación de Sabiduría. Si la falla, la criatura debe elegir un nuevo objetivo o perder el ataque. Cuando alcanzas el nivel 10 en esta clase, puedes elegir tú el nuevo objetivo del ataque. Debe ser una criatura distinta del atacante a la que el ataque pueda llegar.</p>
+
+<p data-court="autumn">Además, cuando impactas a una criatura con un ataque con arma, puedes obligarla a hacer una tirada de salvación de Constitución. Si la falla, queda envenenada hasta el inicio de su próximo turno.</p>
+
+<p data-court="spring">***Primavera.*** Canalizas las energías revitalizantes del Corte de Primavera. Al inicio de cada uno de tus turnos, obtienes puntos de golpe temporales iguales a tu modificador de Carisma. Cuando alcanzas el nivel 10 en esta clase, los puntos de golpe temporales aumentan al doble de tu modificador de Carisma.</p>
+
+<p data-court="spring">Además, cuando impactas a una criatura con un ataque con arma, puedes obligarla a hacer una tirada de salvación de Destreza. Si la falla, su velocidad se reduce a la mitad hasta el inicio de su próximo turno.</p>
+
+<p data-court="star">***Estrella.*** Canalizas la luz del Corte de Estrella. Emites luz brillante en un radio de 10 pies a tu alrededor y luz tenue 10 pies más allá. Las demás criaturas dentro del área de luz brillante no pueden beneficiarse de ser invisibles. Cuando alcanzas el nivel 10 en esta clase, las criaturas de tu elección que empiecen su turno en el área de luz brillante deben superar una tirada de salvación de Constitución o quedan cegadas hasta el inicio de su próximo turno.</p>
+
+<p data-court="star">Además, cuando impactas a una criatura con un ataque con arma, puedes marcarla mágicamente con luz estelar hasta el inicio de tu próximo turno. La próxima tirada de ataque contra el objetivo marcado tiene ventaja y consume la marca. Una criatura no puede ser marcada más de una vez durante un turno.</p>
+
+<p data-court="summer">***Verano.*** Canalizas la magia ardiente y ferviente del Corte de Verano. Tu velocidad aumenta en 10 pies, tu alcance aumenta en 5 pies, y tienes ventaja en las pruebas de Destreza (Acrobacias) y Fuerza (Atletismo).</p>
+
+<p data-court="summer">Además, tus ataques con arma pueden hacer 1d4 de daño de fuego extra a un objetivo al impactar. El daño extra aumenta a 1d6 cuando alcanzas el nivel 10 en esta clase, y a 1d8 cuando alcanzas el nivel 15.</p>
+
+<p data-court="winter">***Invierno.*** Canalizas las magias desgarradoras del Corte de Invierno. Cuando otra criatura que puedas ver a 60 pies o menos de ti hace una tirada de ataque, una tirada de salvación o una prueba de característica, puedes usar tu reacción para que la tirada tenga desventaja.</p>
+
+<p data-court="winter">Además, una vez en cada uno de tus turnos, cuando impactas a una criatura con un ataque con arma, puedes obligarla a hacer una tirada de salvación de Sabiduría. Si la falla, recibe daño psíquico igual a tu modificador de Carisma y queda asustada de ti hasta el final de tu próximo turno. El daño psíquico aumenta al doble de tu modificador de Carisma cuando alcanzas el nivel 10 en esta clase.</p>
+
+</div>
+
+Puedes invocar la bendición de tu Corte una cantidad de veces igual a tu bonificador de competencia, y recuperas todos los usos gastados cuando terminas un descanso largo.
+
+## Señor Feérico
+
+*Rasgo de Caballero Feérico de nivel 7*
+
+La magia feérica te altera. Obtienes competencia en las tiradas de salvación de Sabiduría. Si ya tienes esta competencia, obtienes en su lugar competencia en las tiradas de salvación de Inteligencia o de Carisma (a tu elección).
+
+Además, sumas tu modificador de Carisma a cualquier prueba de Sabiduría (Perspicacia) que hagas.
+
+## Magia Feérica Ampliada
+
+*Rasgo de Caballero Feérico de nivel 10*
+
+Aprendes a aprovechar el poder de otros cortes. Elige de la tabla Conjuros de los Cortes un conjuro de nivel 1 y uno de nivel 2 asociados con un Corte que no sea la tuya. Los conjuros elegidos se convierten para ti en conjuros de Corte. Cuando alcanzas el nivel 15 en esta clase, también puedes elegir un conjuro de nivel 3 de un Corte que no sea la tuya para que se convierta en conjuro de Corte.
+
+Además, puedes lanzar *encontrar corcel* una vez, y recuperas la capacidad de hacerlo cuando terminas un descanso largo. Carisma es tu característica para lanzar este conjuro, y cuando lo lanzas con este rasgo, el tipo de la montura que invocas es siempre hada.
+
+<div class="ab-note ab-note--box ab-spell-brief">
+<p class="ab-note__title">Encontrar corcel en breve</p>
+<p>Un conjuro de conjuración de nivel 2 del <em>Manual del Jugador</em>, un conjuro de paladín. Lanzarlo toma 10 minutos, una palabra y un gesto. La montura aparece a 30 pies o menos.</p>
+<p>Es un espíritu con la forma que elijas, como un caballo de guerra, un poni, un camello, un alce o un mastín (el DJ puede permitir otras). Tiene las estadísticas de ese animal, y con este rasgo su tipo es hada. Si su Inteligencia es 5 o menos, pasa a ser 6, y entiende un idioma que hables.</p>
+<p>Te sirve de montura dentro y fuera del combate. Mientras la montas, un conjuro que lances y que solo te tenga a ti como objetivo también puede afectar a tu montura. Puedes hablar con ella telepáticamente a 1 milla o menos, y solo puedes tener una montura así a la vez.</p>
+<p>Permanece hasta que cae a 0 puntos de golpe o la haces desaparecer con una acción; lanzar el conjuro otra vez trae de vuelta a la misma montura con todos sus puntos de golpe.</p>
+</div>
+
+## Bendición Mayor de la Corte
+
+*Rasgo de Caballero Feérico de nivel 15*
+
+Cuando usas tu acción adicional para invocar tu bendición con tu rasgo [Bendición de la Corte](#courts-blessing), y como acción adicional en los turnos siguientes mientras la bendición está activa, puedes teletransportarte a un espacio desocupado que puedas ver a 30 pies o menos de ti.
+
+Puedes teletransportarte así una cantidad de veces igual a tu bonificador de competencia, y recuperas todos los usos gastados cuando terminas un descanso largo.
+
+## Campeón Feérico
+
+*Rasgo de Caballero Feérico de nivel 18*
+
+Cuando usas tu Oleada de Acción, un destello de poderosa magia feérica brota de ti antes o después de la acción adicional que te da (a tu elección). El destello se manifiesta de una forma distinta según tu Corte, como se describe abajo.
+
+<div class="ab-traits">
+
+<p data-court="autumn">***Otoño.*** Las criaturas de tu elección a 30 pies o menos de ti deben hacer una tirada de salvación de Constitución. Si la falla, una criatura recibe daño necrótico igual a tu nivel de guerrero y tiene desventaja en las tiradas de salvación de Fuerza y Destreza hasta el final de su próximo turno. Si la supera, recibe la mitad del daño y no sufre esa desventaja.</p>
+
+<p data-court="spring">***Primavera.*** Las criaturas de tu elección a 30 pies o menos de ti recuperan puntos de golpe iguales a tu nivel de guerrero + tu modificador de Carisma. Cuando restauras puntos de golpe a una criatura así, puedes elegir terminar una de las siguientes condiciones que la afecten: cegado, ensordecido, paralizado o envenenado.</p>
+
+<p data-court="star">***Estrella.*** Las criaturas de tu elección a 30 pies o menos de ti deben hacer una tirada de salvación de Constitución. Si la falla, una criatura recibe daño radiante igual a tu nivel de guerrero y queda marcada con luz estelar como se describe en tu rasgo [Bendición de la Corte](#courts-blessing). Si la supera, recibe la mitad del daño y no queda marcada.</p>
+
+<p data-court="summer">***Verano.*** Las criaturas de tu elección a 30 pies o menos de ti deben hacer una tirada de salvación de Destreza. Si la falla, una criatura recibe daño de fuego igual a tu nivel de guerrero y queda aturdida hasta el inicio de su próximo turno. Si la supera, recibe la mitad del daño y no queda aturdida.</p>
+
+<p data-court="winter">***Invierno.*** Las criaturas de tu elección a 30 pies o menos de ti deben hacer una tirada de salvación de Sabiduría. Si la falla, una criatura recibe daño psíquico igual a tu nivel de guerrero y debe usar de inmediato su reacción, si la tiene disponible, para caer derribada y soltar los objetos que sostenga. Si la supera, recibe la mitad del daño y no cae derribada ni suelta lo que sostiene.</p>
+
+</div>
+
+## Los Cortes de un Vistazo
+
+Lo que te da cada Corte, en breve. La bendición dura 1 minuto; Campeón Feérico destella cada vez que usas Oleada de Acción, sobre las criaturas que elijas a 30 pies o menos.
+
+<div class="ab-scroll">
+<table class="ab-table ab-stack ab-courts">
+<thead>
+<tr><th>Corte</th><th>Bendición<small>Nivel 3</small></th><th>Al impactar con un arma<small>Nivel 3</small></th><th>Campeón Feérico<small>Nivel 18</small></th></tr>
+</thead>
+<tbody>
+<tr data-court-row="autumn">
+<td>Otoño</td>
+<td data-l="Bendición">La primera criatura en cada turno que te elige como objetivo de un ataque debe elegir otro o perder el ataque (Sabiduría). Desde el nivel 10, tú eliges el nuevo objetivo.</td>
+<td data-l="Al impactar">Envenenado hasta el inicio de su próximo turno (Constitución).</td>
+<td data-l="Fey Champion">Daño necrótico igual a tu nivel de guerrero, y desventaja en las salvaciones de Fuerza y Destreza hasta el final de su próximo turno (Constitución, la mitad y sin desventaja si la supera).</td>
+</tr>
+<tr data-court-row="spring">
+<td>Primavera</td>
+<td data-l="Bendición">Puntos de golpe temporales iguales a tu modificador de Carisma al inicio de cada uno de tus turnos, el doble desde el nivel 10.</td>
+<td data-l="Al impactar">Velocidad a la mitad hasta el inicio de su próximo turno (Destreza).</td>
+<td data-l="Fey Champion">Cura tu nivel de guerrero + tu modificador de Carisma, y puede terminar cegado, ensordecido, paralizado o envenenado en cada criatura curada.</td>
+</tr>
+<tr data-court-row="star">
+<td>Estrella</td>
+<td data-l="Bendición">Luz brillante en 10 pies, tenue 10 más; nadie más en la luz brillante puede beneficiarse de ser invisible. Desde el nivel 10, las criaturas que elijas que empiecen su turno en ella quedan cegadas (Constitución).</td>
+<td data-l="Al impactar">Una marca de luz estelar: la próxima tirada de ataque contra él tiene ventaja.</td>
+<td data-l="Fey Champion">Daño radiante igual a tu nivel de guerrero, y una marca de luz estelar (Constitución, la mitad y sin marca si la supera).</td>
+</tr>
+<tr data-court-row="summer">
+<td>Verano</td>
+<td data-l="Bendición">+10 pies de velocidad, +5 pies de alcance, y ventaja en las pruebas de Acrobacias y Atletismo.</td>
+<td data-l="Al impactar">+1d4 de daño de fuego, 1d6 desde el nivel 10 y 1d8 desde el 15 (sin salvación).</td>
+<td data-l="Fey Champion">Daño de fuego igual a tu nivel de guerrero, y aturdido hasta el inicio de su próximo turno (Destreza, la mitad y sin aturdir si la supera).</td>
+</tr>
+<tr data-court-row="winter">
+<td>Invierno</td>
+<td data-l="Bendición">Reacción: una criatura que puedas ver a 60 pies o menos tiene desventaja en una tirada de ataque, tirada de salvación o prueba de característica.</td>
+<td data-l="Al impactar">Una vez por turno: daño psíquico igual a tu modificador de Carisma (el doble desde el nivel 10), y asustado de ti hasta el final de tu próximo turno (Sabiduría).</td>
+<td data-l="Fey Champion">Daño psíquico igual a tu nivel de guerrero, y usa su reacción para caer derribado y soltar lo que sostiene (Sabiduría, la mitad y ninguna de las dos cosas si la supera).</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="ab-table-note">La característica entre paréntesis es la tirada de salvación, siempre contra tu CD de salvación de Magia de la Corte. Puedes invocar la bendición una cantidad de veces igual a tu bonificador de competencia por descanso largo, y desde el nivel 15 cada invocación puede teletransportarte (<a href="#greater-blessing-of-the-court">Bendición Mayor de la Corte</a>). Los conjuros de tu Corte están en la tabla <a href="#court-magic">Conjuros de los Cortes</a>.</p>

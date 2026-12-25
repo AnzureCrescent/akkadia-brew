@@ -1,0 +1,33 @@
+---
+/**
+ * One page per graft with text (every one of the server's own, and book grafts given text), built
+ * from src/content/dnd/grafts/tier-<n>.yaml, with a tab for each tier it's sold at. Address:
+ * /dnd/grafts/<graft>/, and /dnd/grafts/<graft>/#tier-ii opens a tier. Book grafts with no text
+ * have no page: the finder gives their book.
+ *
+ * Used by src/pages/dnd/grafts/[graft].astro and src/pages/es/dnd/grafts/[graft].astro. The Spanish page is this one
+ * with its words changed: from src/content/es/dnd/ (names.yaml and tables/), put in by src/middleware.ts.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import GraftBlock from './GraftBlock.astro';
+import { getGrafts } from '../../lib/dnd/grafts';
+import { isEs, translator } from '../../lib/es';
+
+interface Props {
+	graft: string;
+}
+const es = isEs(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
+const { families, overviewHref, rulesHref } = await getGrafts();
+const family = families.find((f) => f.slug === Astro.props.graft)!;
+const kind = es
+	? family.rows.length > 1 ? `Injerto · Grados ${family.tiers.replace(' and ', ' y ')}` : `Injerto de Grado ${family.tiers}`
+	: family.rows.length > 1 ? `Graft · Tiers ${family.tiers}` : `Tier ${family.tiers} graft`;
+---
+
+<StarlightPage frontmatter={{ title: tr(family.name), description: tr(family.rows[0].effect), tableOfContents: false }}>
+	<p class="ab-eyebrow">
+		<em>{kind}</em> · <a href={overviewHref}>{es ? 'Todos los injertos' : 'All grafts'}</a> · <a href={rulesHref}>{es ? 'Reglas de los injertos' : 'Grafting rules'}</a>
+	</p>
+	<GraftBlock family={family} />
+</StarlightPage>

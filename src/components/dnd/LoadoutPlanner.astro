@@ -15,36 +15,39 @@
 import { slugify } from '../../lib/slug';
 import { GRAFT_RENAMES, getGrafts, type GraftRow } from '../../lib/dnd/grafts';
 import { getMagicItems } from '../../lib/dnd/magic-items';
+import { isEs, translator } from '../../lib/es';
 import { withBase } from '../../lib/url';
 
+const es = isEs(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
 const { rows, families, overviewHref } = await getGrafts();
 const magic = await getMagicItems();
 /** Magic items on the site, suggested by name for their kind. */
-const known = magic.items.map((i) => ({ k: magic.kinds.find((k) => k.key === i.kind)!.planner, n: i.name, t: i.tier }));
+const known = magic.items.map((i) => ({ k: magic.kinds.find((k) => k.key === i.kind)!.planner, n: tr(i.name), t: i.tier }));
 const RULES = withBase('/dnd/magic-items/rules/');
 
 const tierOf = (r: GraftRow) => ({ t: r.tier, l: r.label });
 const grafts = [
 	...families.map((f) => ({
 		id: f.slug,
-		name: f.name,
+		name: tr(f.name),
 		href: f.href,
 		stack: f.rows.some((r) => r.stackable),
 		tiers: f.rows.map(tierOf),
 	})),
 	...rows
 		.filter((r) => !r.family)
-		.map((r) => ({ id: slugify(r.name), name: r.name, href: '', stack: r.stackable, tiers: [tierOf(r)] })),
-].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+		.map((r) => ({ id: slugify(r.name), name: tr(r.name), href: '', stack: r.stackable, tiers: [tierOf(r)] })),
+].sort((a, b) => a.name.localeCompare(b.name));
 
 const range = (g: (typeof grafts)[number]) =>
-	`${g.name} (${g.tiers.length > 1 ? `Tiers ${g.tiers[0].l}–${g.tiers.at(-1)!.l}` : `Tier ${g.tiers[0].l}`})`;
+	`${g.name} (${g.tiers.length > 1 ? `${tr('Tiers')} ${g.tiers[0].l}–${g.tiers.at(-1)!.l}` : `${tr('Tier')} ${g.tiers[0].l}`})`;
 
 const KINDS = [
-	{ key: 'c', label: 'Consumables', one: 'Consumable' },
-	{ key: 's', label: 'Scrolls and runes', one: 'Scroll or rune' },
-	{ key: 'p', label: 'Permanent items', one: 'Permanent item' },
-	{ key: 'g', label: 'Grafts', one: 'Graft' },
+	{ key: 'c', label: es ? 'Consumibles' : 'Consumables', one: es ? 'Consumible' : 'Consumable' },
+	{ key: 's', label: es ? 'Pergaminos y runas' : 'Scrolls and runes', one: es ? 'Pergamino o runa' : 'Scroll or rune' },
+	{ key: 'p', label: es ? 'Objetos permanentes' : 'Permanent items', one: es ? 'Objeto permanente' : 'Permanent item' },
+	{ key: 'g', label: es ? 'Injertos' : 'Grafts', one: es ? 'Injerto' : 'Graft' },
 ];
 const ordinal = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
 const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, known }).replace(/</g, '\\u003c');
@@ -62,7 +65,7 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 					<label class="ab-select">
 						<span>Your level</span>
 						<select data-level>
-							{Array.from({ length: 20 }, (_, i) => <option value={i + 1}>{ordinal(i + 1)}</option>)}
+							{Array.from({ length: 20 }, (_, i) => <option value={i + 1}>{es ? i + 1 : ordinal(i + 1)}</option>)}
 						</select>
 					</label>
 					<span class="ab-loadout__tierline" data-tierline></span>
@@ -155,6 +158,8 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 </div>
 
 <script>
+	import { t as say } from '../../lib/es-client';
+
 	type Kind = 'c' | 's' | 'p' | 'g';
 	type Graft = { id: string; name: string; href: string; stack: boolean; tiers: { t: number; l: string }[] };
 	type Item = { k: Kind; t: number; q: number; a: boolean; n: string };
@@ -165,7 +170,9 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 	const SLOTS = [0, 1, 3, 6, 10];
 	const tierOf = (level: number) => (level < 5 ? 1 : level < 11 ? 2 : level < 17 ? 3 : 4);
 	const ordinal = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
-	const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+	/** "5th level", "Nivel 5" */
+	const levelText = (n: number) => say(`${ordinal(n)} level`, `Nivel ${n}`);
+	const slotText = (n: number) => `${n} ${n === 1 ? say('slot', 'espacio') : say('slots', 'espacios')}`;
 	const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 	const clean = (s: string) => s.replace(/[~\n\r]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
 	// For comparing names: case aside, and a typed ' matching the site's ’ ("Lady's Veil").
@@ -197,7 +204,7 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 
 		const graftTier = (g: Graft, t: number) => g.tiers.find((x) => x.t === t) ?? g.tiers[0];
 		const nameOf = (it: Item) => (it.k === 'g' ? (byId.get(it.n)?.name ?? it.n) : it.n);
-		const tierText = (it: Item) => (it.k === 'g' ? `Tier ${graftTier(byId.get(it.n)!, it.t).l}` : `Tier ${it.t}`);
+		const tierText = (it: Item) => (it.k === 'g' ? `${say('Tier', 'Grado')} ${graftTier(byId.get(it.n)!, it.t).l}` : `${say('Tier', 'Grado')} ${it.t}`);
 		const slotsOf = (it: Item) => it.t * it.q;
 		const countable = (it: Item) => it.k !== 'g' && it.t > 0;
 
@@ -263,23 +270,23 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 			const slots = slotsOf(it);
 			const tierCtl = g
 				? g.tiers.length > 1
-					? `<label class="ab-select"><span>Tier</span><select data-t="${i}">${g.tiers
+					? `<label class="ab-select"><span>${say('Tier', 'Grado')}</span><select data-t="${i}">${g.tiers
 							.map((x) => `<option value="${x.t}"${x.t === it.t ? ' selected' : ''}>${x.l}</option>`)
 							.join('')}</select></label>`
 					: ''
-				: `<label class="ab-select"><span>Tier</span><select data-t="${i}">${[0, 1, 2, 3, 4]
+				: `<label class="ab-select"><span>${say('Tier', 'Grado')}</span><select data-t="${i}">${[0, 1, 2, 3, 4]
 						.map((t) => `<option value="${t}"${t === it.t ? ' selected' : ''}>${t}</option>`)
 						.join('')}</select></label>`;
 			const countCtl = countable(it)
-				? `<label class="ab-select"><span>Count</span><select data-q="${i}">${Array.from({ length: 10 }, (_, n) => n + 1)
+				? `<label class="ab-select"><span>${say('Count', 'Cantidad')}</span><select data-q="${i}">${Array.from({ length: 10 }, (_, n) => n + 1)
 						.map((n) => `<option value="${n}"${n === it.q ? ' selected' : ''}>${n}</option>`)
 						.join('')}</select></label>`
 				: '';
 			return `<li class="ab-prow">
 				<div class="ab-prow__head">${name}${it.q > 1 ? ` <span class="ab-prow__slot">×${it.q}</span>` : ''}<span class="ab-prow__slot">${tierText(it)}</span>
-					<b class="ab-prow__cost">${slots ? plural(slots, 'slot') : 'Free'}</b>
-					<button type="button" class="ab-prow__x" data-x="${i}" aria-label="Remove ${esc(nameOf(it))}">×</button></div>
-				<div class="ab-prow__controls">${tierCtl}${countCtl}<label class="ab-check"><input type="checkbox" data-a="${i}"${it.a ? ' checked' : ''} /> Attuned</label></div>
+					<b class="ab-prow__cost">${slots ? slotText(slots) : say('Free', 'Gratis')}</b>
+					<button type="button" class="ab-prow__x" data-x="${i}" aria-label="${say('Remove', 'Quitar')} ${esc(nameOf(it))}">×</button></div>
+				<div class="ab-prow__controls">${tierCtl}${countCtl}<label class="ab-check"><input type="checkbox" data-a="${i}"${it.a ? ' checked' : ''} /> ${say('Attuned', 'Sintonizado')}</label></div>
 			</li>`;
 		}
 
@@ -287,8 +294,8 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 			const tier = tierOf(level);
 			const slots = SLOTS[tier];
 			levelSel.value = String(level);
-			$('[data-tierline]').textContent = `Tier ${tier} character: ${plural(slots, 'slot')} in each kind.`;
-			$('[data-big]').textContent = `Tier ${tier}`;
+			$('[data-tierline]').textContent = `${say(`Tier ${tier} character`, `Personaje de Grado ${tier}`)}: ${slotText(slots)} ${say('in each kind', 'en cada tipo')}.`;
+			$('[data-big]').textContent = `${say('Tier', 'Grado')} ${tier}`;
 
 			const used = {} as Record<Kind, number>;
 			for (const k of data.kinds) {
@@ -314,11 +321,11 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 			const overKinds = data.kinds.filter((k) => used[k.key] > slots);
 			const attuned = items.filter((it) => it.a).length;
 			$('[data-sub]').textContent = !items.length
-				? `${ordinal(level)} level: ${plural(slots, 'slot')} in each kind. Add an item to start.`
+				? `${levelText(level)}: ${slotText(slots)} ${say('in each kind. Add an item to start.', 'en cada tipo. Añade un objeto para empezar.')}`
 				: overKinds.length
-					? `${ordinal(level)} level. Over in ${plural(overKinds.length, 'kind')}.`
-					: `${ordinal(level)} level. Everything fits.`;
-			$('[data-attuned]').textContent = `Attuned to ${attuned} of 3.`;
+					? `${levelText(level)}. ${say(`Over in ${overKinds.length} ${overKinds.length === 1 ? 'kind' : 'kinds'}`, `Te pasas en ${overKinds.length} ${overKinds.length === 1 ? 'tipo' : 'tipos'}`)}.`
+					: `${levelText(level)}. ${say('Everything fits', 'Todo cabe')}.`;
+			$('[data-attuned]').textContent = say(`Attuned to ${attuned} of 3.`, `Sintonizado con ${attuned} de 3.`);
 
 			// Warnings.
 			const warn: string[] = [];
@@ -326,8 +333,14 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 				const extra = used[k.key] - slots;
 				warn.push(
 					k.key === 'g'
-						? `<b>Grafts</b> take ${used.g} of ${plural(slots, 'slot')}. Grafts installed in you always count, so these don’t fit.`
-						: `<b>${k.label}</b> take ${used[k.key]} of ${plural(slots, 'slot')}: leave ${extra === 1 ? '1 slot’s' : `${extra} slots’`} worth at home.`,
+						? say(
+								`<b>Grafts</b> take ${used.g} of ${slotText(slots)}. Grafts installed in you always count, so these don’t fit.`,
+								`Los <b>injertos</b> ocupan ${used.g} de ${slotText(slots)}. Los injertos que tienes instalados siempre cuentan, así que estos no caben.`,
+							)
+						: say(
+								`<b>${k.label}</b> take ${used[k.key]} of ${slotText(slots)}: leave ${extra === 1 ? '1 slot’s' : `${extra} slots’`} worth at home.`,
+								`<b>${k.label}</b>: ocupan ${used[k.key]} de ${slotText(slots)}. Deja en casa ${slotText(extra)}.`,
+							),
 				);
 			}
 			const zero = new Map<string, number>();
@@ -339,10 +352,13 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 				if (n > 1) {
 					const it = items.find((x) => x.t === 0 && `${x.k}:${fold(nameOf(x))}` === key)!;
 					warn.push(
-						`<b>${esc(nameOf(it))}</b> is in your loadout ${n} times. Tier 0 items are free, but you can’t bring two of the same item.`,
+						say(
+							`<b>${esc(nameOf(it))}</b> is in your loadout ${n} times. Tier 0 items are free, but you can’t bring two of the same item.`,
+							`<b>${esc(nameOf(it))}</b> está ${n} veces en tu equipamiento. Los objetos de Grado 0 son gratis, pero no puedes traer dos del mismo objeto.`,
+						),
 					);
 				}
-			if (attuned > 3) warn.push(`You’re attuned to ${attuned} items: you can be attuned to no more than three.`);
+			if (attuned > 3) warn.push(say(`You’re attuned to ${attuned} items: you can be attuned to no more than three.`, `Estás sintonizado con ${attuned} objetos: no puedes estarlo con más de tres.`));
 			$('[data-warn]').innerHTML = warn.map((w) => `<li>${w}</li>`).join('');
 
 			// The same list on the page, with the bold shown instead of Discord's asterisks.
@@ -350,21 +366,21 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 				.split('\n')
 				.map((l) => `<p>${esc(l).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>`)
 				.join('');
-			$('[data-mini]').innerHTML = `<b>Tier ${tier}${overKinds.length ? ' · over' : ''}</b><span>${data.kinds.map((k) => `${k.label.split(' ')[0]} ${used[k.key]}/${slots}`).join(' · ')}</span>`;
+			$('[data-mini]').innerHTML = `<b>${say('Tier', 'Grado')} ${tier}${overKinds.length ? say(' · over', ' · te pasas') : ''}</b><span>${data.kinds.map((k) => `${k.label.split(' ')[0]} ${used[k.key]}/${slots}`).join(' · ')}</span>`;
 		}
 
 		// The list to paste before a session, in Discord's bold.
 		function text() {
 			const tier = tierOf(level);
 			const slots = SLOTS[tier];
-			const lines = [`**Loadout** · ${ordinal(level)} level (Tier ${tier})`];
+			const lines = [`**${say('Loadout', 'Equipamiento')}** · ${levelText(level)} (${say('Tier', 'Grado')} ${tier})`];
 			for (const k of data.kinds) {
 				const mine = items.filter((it) => it.k === k.key);
 				const used = mine.reduce((s, it) => s + slotsOf(it), 0);
 				const list = mine.map(
-					(it) => `${nameOf(it)}${it.q > 1 ? ` ×${it.q}` : ''} (${tierText(it)}${it.a ? ', attuned' : ''})`,
+					(it) => `${nameOf(it)}${it.q > 1 ? ` ×${it.q}` : ''} (${tierText(it)}${it.a ? say(', attuned', ', sintonizado') : ''})`,
 				);
-				lines.push(`**${k.label}** (${used}/${slots}): ${list.length ? list.join(', ') : 'none'}`);
+				lines.push(`**${k.label}** (${used}/${slots}): ${list.length ? list.join(', ') : say('none', 'ninguno')}`);
 			}
 			return lines.join('\n');
 		}
@@ -454,13 +470,13 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 					await navigator.clipboard.writeText(what());
 					btn.textContent = done;
 				} catch {
-					btn.textContent = 'Couldn’t copy: select it by hand';
+					btn.textContent = say('Couldn’t copy: select it by hand', 'No se pudo copiar: selecciónalo a mano');
 				}
 				setTimeout(() => (btn.textContent = idle), 2500);
 			});
 		};
-		copier($<HTMLButtonElement>('[data-copy-text]'), text, 'Loadout copied');
-		copier($<HTMLButtonElement>('[data-copy-link]'), () => location.href, 'Link copied');
+		copier($<HTMLButtonElement>('[data-copy-text]'), text, say('Loadout copied', 'Loadout copiado'));
+		copier($<HTMLButtonElement>('[data-copy-link]'), () => location.href, say('Link copied', 'Enlace copiado'));
 
 		load();
 		showAdd();

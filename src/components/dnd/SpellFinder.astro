@@ -9,7 +9,9 @@ import { slugify } from '../../lib/slug';
 import SpellName from './SpellName.astro';
 import SpellSource from './SpellSource.astro';
 import SpellTradition from './SpellTradition.astro';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 const { levels, spells, sources, classes, access, rulesHref } = await getSpells();
 const traditions = [...new Set(spells.flatMap((s) => (s.tradition ? [s.tradition] : [])))].sort((a, b) =>
 	a.localeCompare(b),
@@ -103,7 +105,7 @@ const searchText = (s: (typeof spells)[number]) =>
 			</thead>
 			<tbody>
 				{
-					spells.map((s) => (
+					abc(spells, (s) => s.name, 'spell').map((s) => (
 						<tr
 							data-level={s.level}
 							data-trad={s.tradition ?? 'none'}
@@ -135,8 +137,11 @@ const searchText = (s: (typeof spells)[number]) =>
 </div>
 
 <script>
+	import { searchable, t } from '../../lib/es-client';
+
 	for (const root of document.querySelectorAll<HTMLElement>('.ab-sfinder')) {
 		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr:not(.ab-empty)')];
+		searchable(rows);
 		const empty = root.querySelector<HTMLTableRowElement>('.ab-empty')!;
 		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
 		const cls = root.querySelector<HTMLSelectElement>('[data-class]')!;
@@ -162,7 +167,7 @@ const searchText = (s: (typeof spells)[number]) =>
 			}
 			for (const n of notes) n.hidden = n.dataset.for !== cls.value;
 			empty.hidden = shown > 0;
-			count.textContent = `${shown} of ${rows.length}`;
+			count.textContent = `${shown} ${t('of', 'de')} ${rows.length}`;
 		}
 
 		root.addEventListener('click', (e) => {

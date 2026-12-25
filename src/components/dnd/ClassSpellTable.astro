@@ -12,7 +12,9 @@ import { getClassSpells, levelHeading } from '../../lib/dnd/class-spells';
 import SpellName from './SpellName.astro';
 import SpellSource from './SpellSource.astro';
 import SpellTradition from './SpellTradition.astro';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 interface Props {
 	class: string;
 	level: number;
@@ -38,7 +40,7 @@ const heading = levelHeading(level);
 			</thead>
 			<tbody>
 				{
-					rows.map((r) => {
+					abc(rows, (r) => r.name, 'spell').map((r) => {
 						const groups = r.from.filter((f) => f.kind === 'group');
 						const only = groups.length === r.from.length && groups.length === 1 ? groups[0].key : undefined;
 						return (
@@ -48,7 +50,7 @@ const heading = levelHeading(level);
 								data-only={only}
 								data-text={r.text}
 							>
-								<td data-l="Spell">{r.spell ? <SpellName spell={r.spell} /> : <span class="ab-cspells__name">{r.name}</span>}</td>
+								<td data-l="Spell">{r.spell ? <SpellName spell={r.spell} /> : <span class="ab-cspells__name" translate="no" data-names="spell">{r.name}</span>}</td>
 								<td data-l="School">
 									{r.school ?? '—'}
 									{r.spell?.tradition && (

@@ -1,0 +1,30 @@
+---
+title: Monturas y Vehículos
+description: Monturas y otros animales con su velocidad y capacidad de carga, sillas de montar, bardas y vehículos de tiro, y botes y barcos.
+srd: true
+tableOfContents: false
+---
+
+import GearTable from '~/components/dnd/GearTable.astro';
+
+Una buena montura puede ayudarte a moverte más rápido por tierras salvajes, pero su propósito principal es cargar el equipo que de otro modo te haría ir más lento.
+
+## Monturas y Otros Animales
+
+La tabla muestra la velocidad y la capacidad de carga base de cada animal. Existen monturas distintas de las que aparecen aquí, pero son raras y normalmente no se pueden comprar. Entre ellas hay monturas voladoras (pegasos, grifos, hipogrifos y animales parecidos) e incluso monturas acuáticas (caballitos de mar gigantes, por ejemplo). Conseguir una montura así suele significar hacerte con un huevo y criar a la criatura tú mismo, hacer un trato con un ser poderoso o negociar con la propia montura.
+
+<GearTable page="mounts" section="Mounts and Other Animals" name="Animal" columns={['cost', 'speed', 'carries']} />
+
+## Arreos, Arneses y Vehículos de Tiro
+
+Un animal que tira de un carruaje, un carro, una cuadriga, un trineo o una carreta puede mover un peso de hasta cinco veces su capacidad de carga base, incluido el peso del vehículo. Si varios animales tiran del mismo vehículo, pueden sumar sus capacidades de carga.
+
+***Competencia con Vehículos.*** Si tienes competencia con cierto tipo de vehículo (terrestre o acuático), puedes sumar tu bonificador de competencia a cualquier prueba que hagas para controlar ese tipo de vehículo en circunstancias difíciles.
+
+<GearTable page="mounts" section="Tack, Harness, and Drawn Vehicles" name="Objeto" text="Qué hace" />
+
+## Vehículos Acuáticos
+
+***Embarcaciones de Remos.*** Las barcazas de quilla y los botes de remos se usan en lagos y ríos. Si van río abajo, suma la velocidad de la corriente (normalmente 3 millas por hora) a la velocidad del vehículo. Estos vehículos no pueden ir a remo contra una corriente considerable, pero animales de tiro en la orilla pueden arrastrarlos río arriba. Un bote de remos pesa 100 libras, por si los aventureros lo cargan por tierra.
+
+<GearTable page="mounts" section="Waterborne Vehicles" name="Embarcación" columns={['cost', 'speed']} />

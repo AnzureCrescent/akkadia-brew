@@ -9,46 +9,46 @@ sidebar:
 
 import RecipeFinder from '~/components/dnd/RecipeFinder.astro';
 
-Todos los banquetes, raciones y bocadillos que puedes cocinar, siguiendo las reglas de [Cocina](/dnd/crafting/cooking/). Cuando una receta pide un material, como "1 material (Tier 1)", sirve cualquier ingrediente de cocina de ese Tier. Abre una fila para leer lo que hace la comida, o elige los ingredientes que tienes para ver qué puedes hacer.
+Todos los banquetes, raciones y bocadillos que puedes cocinar, siguiendo las reglas de [Cocina](/dnd/crafting/cooking/). Cuando una receta pide un material, como "1 material (Grado 1)", sirve cualquier ingrediente de cocina de ese Grado. Abre una fila para leer lo que hace la comida, o elige los ingredientes que tienes para ver qué puedes hacer.
 
 <RecipeFinder />
 
 ## Dones de Criaturas
 
-Un Banquete de Carne puede dar a quienes lo comen un rasgo de la criatura con la que se hizo, siempre que el Tier del banquete sea al menos el del don. Cada don funciona como está escrito en el perfil de esa criatura, con sus propios números; los ejemplos de abajo son del SRD.
+Un Banquete de Carne puede dar a quienes lo comen un rasgo de la criatura con la que se hizo, siempre que el Grado del banquete sea al menos el del don. Cada don funciona como está escrito en el perfil de esa criatura, con sus propios números; los ejemplos de abajo son del DRS.
 
-| Don | Tier mínimo | En breve |
+| Don | Grado mínimo | En breve |
 | :-- | :-- | :-- |
-| <span id="hold-breath">Hold Breath</span> | 1 | *Lizardfolk:* puede contener la respiración durante 15 minutos. |
-| <span id="keen-senses">Keen Senses</span> | 1 | *Wolf (Keen Hearing and Smell):* tiene ventaja en las pruebas de Sabiduría (Percepción) que dependen del oído o el olfato. *Hawk (Keen Sight):* tiene ventaja en las pruebas de Sabiduría (Percepción) que dependen de la vista. |
-| <span id="pounce">Pounce</span> | 1 | *Tiger:* si se mueve al menos 20 pies en línea recta hacia una criatura y luego la golpea con un ataque de garra en el mismo turno, ese objetivo debe superar una tirada de salvación de Fuerza DC 13 o queda derribado. Si el objetivo está derribado, el tigre puede hacer un ataque de mordisco contra él como acción adicional. |
-| <span id="stone-camouflage">Stone Camouflage</span> | 1 | *Grick:* tiene ventaja en las pruebas de Destreza (Sigilo) para esconderse en terreno rocoso. |
-| <span id="amphibious-water-breathing">Amphibious/Water Breathing</span> | 2 | *Merfolk (Amphibious):* puede respirar aire y agua. *Hunter shark (Water Breathing):* solo puede respirar bajo el agua. |
-| <span id="web-walker">Web Walker</span> | 2 | *Giant spider:* ignora las restricciones de movimiento causadas por las telarañas. |
-| <span id="pack-tactics">Pack Tactics</span> | 3 | *Wolf:* tiene ventaja en una tirada de ataque contra una criatura si al menos uno de sus aliados está a 5 pies o menos de esa criatura y el aliado no está incapacitado. |
-| <span id="spider-climb">Spider Climb</span> | 3 | *Giant spider:* puede trepar por superficies difíciles, incluso boca abajo por los techos, sin necesidad de hacer una prueba de característica. |
-| <span id="magic-resistance">Magic Resistance</span> | 4 | *Unicorn:* tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos. |
-| <span id="regeneration">Regeneration</span> | 4 | *Troll:* recupera 10 puntos de golpe al inicio de su turno. Si recibe daño de ácido o de fuego, este rasgo no funciona al inicio de su próximo turno. El trol solo muere si empieza su turno con 0 puntos de golpe y no se regenera. |
-| <span id="shapechanger-mimic">Shapechanger (Mimic)</span> | 4 | *Mimic:* puede usar su acción para transformarse en un objeto o volver a su forma verdadera y amorfa. Sus estadísticas son las mismas en cada forma. El equipo que lleva puesto o carga no se transforma. Vuelve a su forma verdadera si muere. |
+| <span id="hold-breath">Contener la Respiración</span> | 1 | *Gente Lagarto:* puede contener la respiración durante 15 minutos. |
+| <span id="keen-senses">Sentidos Agudos</span> | 1 | *Lobo (Oído y Olfato Agudos):* tiene ventaja en las pruebas de Sabiduría (Percepción) que dependen del oído o el olfato. *Halcón (Vista Aguda):* tiene ventaja en las pruebas de Sabiduría (Percepción) que dependen de la vista. |
+| <span id="pounce">Abalanzarse</span> | 1 | *Tigre:* si se mueve al menos 20 pies en línea recta hacia una criatura y luego la golpea con un ataque de garra en el mismo turno, ese objetivo debe superar una tirada de salvación de Fuerza CD 13 o queda derribado. Si el objetivo está derribado, el tigre puede hacer un ataque de mordisco contra él como acción adicional. |
+| <span id="stone-camouflage">Camuflaje en Piedra</span> | 1 | *Grick:* tiene ventaja en las pruebas de Destreza (Sigilo) para esconderse en terreno rocoso. |
+| <span id="amphibious-water-breathing">Anfibio/Respirar Bajo el Agua</span> | 2 | *Gente del Mar (Anfibio):* puede respirar aire y agua. *Tiburón cazador (Respirar Bajo el Agua):* solo puede respirar bajo el agua. |
+| <span id="web-walker">Caminante de Telarañas</span> | 2 | *Araña gigante:* ignora las restricciones de movimiento causadas por las telarañas. |
+| <span id="pack-tactics">Tácticas de Manada</span> | 3 | *Lobo:* tiene ventaja en una tirada de ataque contra una criatura si al menos uno de sus aliados está a 5 pies o menos de esa criatura y el aliado no está incapacitado. |
+| <span id="spider-climb">Trepar cual Arácnido</span> | 3 | *Araña gigante:* puede trepar por superficies difíciles, incluso boca abajo por los techos, sin necesidad de hacer una prueba de característica. |
+| <span id="magic-resistance">Resistencia Mágica</span> | 4 | *Unicornio:* tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos. |
+| <span id="regeneration">Regeneración</span> | 4 | *Troll:* recupera 10 puntos de golpe al inicio de su turno. Si recibe daño de ácido o de fuego, este rasgo no funciona al inicio de su próximo turno. El trol solo muere si empieza su turno con 0 puntos de golpe y no se regenera. |
+| <span id="shapechanger-mimic">Cambiaformas (Mímico)</span> | 4 | *Mímico:* puede usar su acción para transformarse en un objeto o volver a su forma verdadera y amorfa. Sus estadísticas son las mismas en cada forma. El equipo que lleva puesto o carga no se transforma. Vuelve a su forma verdadera si muere. |
 
 ## Conjuros en Breve
 
 <div class="ab-note ab-note--box ab-spell-brief" id="heroes-feast-in-brief">
-<p class="ab-note__title"><em>Heroes' feast</em> en breve</p>
-<p>Un conjuro de nivel 6 del <em>Player's Handbook</em>. Comer el banquete lleva 1 hora, y sus beneficios empiezan cuando termina esa hora. Pueden compartirlo hasta doce criaturas además de quien lo lanza.</p>
+<p class="ab-note__title"><em>Festín de los héroes</em> en breve</p>
+<p>Un conjuro de nivel 6 del <em>Manual del Jugador</em>. Comer el banquete lleva 1 hora, y sus beneficios empiezan cuando termina esa hora. Pueden compartirlo hasta doce criaturas además de quien lo lanza.</p>
 <p>Cada criatura que come se cura de todas las enfermedades y venenos, se vuelve inmune al veneno y a quedar asustada, y hace todas las tiradas de salvación de Sabiduría con ventaja. Sus puntos de golpe máximos también aumentan en 2d10, y gana esa misma cantidad de puntos de golpe. Estos beneficios duran 24 horas.</p>
 </div>
 
 <div class="ab-note ab-note--box ab-spell-brief" id="alter-self-in-brief">
-<p class="ab-note__title"><em>Alter self</em> en breve</p>
-<p>Un conjuro de nivel 2 del <em>Player's Handbook</em>; lanzado normalmente, necesita concentración y dura hasta 1 hora. Adoptas una forma distinta, con una de tres opciones, y puedes cambiar a otra como acción:</p>
+<p class="ab-note__title"><em>Alterar el propio aspecto</em> en breve</p>
+<p>Un conjuro de nivel 2 del <em>Manual del Jugador</em>; lanzado normalmente, necesita concentración y dura hasta 1 hora. Adoptas una forma distinta, con una de tres opciones, y puedes cambiar a otra como acción:</p>
 <p><strong>Adaptación Acuática.</strong> Puedes respirar bajo el agua y tienes una velocidad nadando igual a tu velocidad caminando.</p>
 <p><strong>Cambiar de Aspecto.</strong> Decides cómo te ves, desde la altura y el peso hasta la cara, la voz, el pelo y el color, pero no tu tamaño ni tu forma básica, y ninguna de tus estadísticas cambia. Puedes volver a cambiar de aspecto como acción.</p>
 <p><strong>Armas Naturales.</strong> Te crecen garras, colmillos, cuernos u otra arma natural. Tus ataques sin armas hacen 1d6 de daño contundente, perforante o cortante, eres competente con ellos, y son mágicos, con un bonificador de +1 a las tiradas de ataque y de daño.</p>
 </div>
 
 <div class="ab-note ab-note--box ab-spell-brief" id="haste-in-brief">
-<p class="ab-note__title"><em>Haste</em> en breve</p>
-<p>Un conjuro de nivel 3 del <em>Player's Handbook</em>. Mientras dura, tu velocidad se duplica, obtienes un bonificador de +2 a la AC, tienes ventaja en las tiradas de salvación de Destreza y obtienes una acción más en cada uno de tus turnos, que solo puedes usar para Atacar (un solo ataque con arma), Correr, Destrabarte, Esconderte o Usar un Objeto.</p>
+<p class="ab-note__title"><em>Celeridad</em> en breve</p>
+<p>Un conjuro de nivel 3 del <em>Manual del Jugador</em>. Mientras dura, tu velocidad se duplica, obtienes un bonificador de +2 a la CA, tienes ventaja en las tiradas de salvación de Destreza y obtienes una acción más en cada uno de tus turnos, que solo puedes usar para Atacar (un solo ataque con arma), Correr, Destrabarte, Esconderte o Usar un Objeto.</p>
 <p>Cuando termina, no puedes moverte ni realizar acciones hasta después de tu próximo turno, mientras te invade una ola de letargo.</p>
 </div>

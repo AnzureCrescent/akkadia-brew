@@ -1,0 +1,66 @@
+---
+title: Armadura
+description: Armadura avanzada para la Torre de Akkadia, hecha por capas, con un creador de conjuntos, tablas de armadura y propiedades.
+---
+
+import ArmorLayers from '~/components/dnd/ArmorLayers.astro';
+import ArmorStructures from '~/components/dnd/ArmorStructures.astro';
+import MagicArmor from '~/components/dnd/MagicArmor.astro';
+import SectionCards from '~/components/SectionCards.astro';
+
+Aquí están reunidas todas las piezas de armadura que se usan en la Torre de Akkadia: el sistema de armadura avanzada, sus capas y estructuras, las tablas de armadura y las propiedades que hacen funcionar cada pieza. La armadura avanzada existe junto a la armadura del *Manual del Jugador*. Para hacerla tú, con un material con nombre propio o con modificaciones, mira [Armas y Armaduras](/dnd/crafting/weapons-and-armor/) en Fabricación.
+
+## Armadura Avanzada
+
+En la Torre de Akkadia puedes usar el sistema de armadura avanzada que se presenta aquí, además de la armadura estándar del *Manual del Jugador*. Los dos sistemas son totalmente intercambiables, así que puedes elegir el que mejor le quede a tu personaje. Sin embargo, un personaje solo puede usar uno de ellos: no puedes combinar los dos sistemas en el mismo personaje.
+
+El sistema de armadura avanzada es más detallado y flexible que el estándar. Permite más personalización, incluido mezclar distintos tipos de armadura en las partes de un conjunto. Puedes crear un conjunto adaptado a las preferencias y al estilo de lucha de tu personaje, equilibrando la protección y la movilidad con más precisión.
+
+Cada pieza de armadura, como un casco, un peto, un par de brazales o una capa, se elige por separado, lo que permite una gran variedad de combinaciones. Puedes diseñar tu equipo para que sea lo más eficaz posible en las circunstancias de una aventura o ante los retos que enfrentes.
+
+### Las Penalizaciones Anulan los Bonificadores
+
+Las penalizaciones que impone un componente de armadura no se cancelan con los bonificadores de otro; los anulan. Por ejemplo, si un componente te da desventaja en las pruebas de Destreza (Sigilo) y otro te da ventaja, los dos no se cancelan: tienes desventaja. Esto mantiene coherentes y equilibradas las interacciones entre componentes, y evita que las combinaciones hagan a un personaje demasiado poderoso o incoherente.
+
+## Capas de Armadura
+
+La armadura avanzada se compone de capas de protección que, combinadas, te dan tu Clase de Armadura y otras cualidades. Puedes llevar un componente de armadura en cada una de las tres capas principales (capa interior, capa media y capa exterior), más una capa y un componente suplementario para la cabeza, las manos y las zonas vitales, uno para cada uno.
+
+<div class="ab-note ab-note--box">
+
+<p class="ab-note__title">Crear un Conjunto</p>
+
+Puedes llevar un componente en cada una de estas ranuras: **capa interior**, **capa media**, **capa exterior**, **capa**, **cabeza**, **manos** y **zonas vitales**.
+
+**Clase de Armadura** = 10 + el bonificador a CA de cada componente de armadura que llevas + tu modificador de Destreza, según lo permita la estructura de tu armadura (mira [Estructura de la Armadura](#armor-structure))
+
+Un escudo suma su bonificador a tu CA como siempre.
+
+</div>
+
+<ArmorLayers />
+
+## Estructura de la Armadura
+
+La estructura de una armadura es su material principal y cómo afecta a tu movilidad. Cada estructura necesita su propia competencia con armadura. Cuando llevas componentes de armadura de distintas estructuras, las reglas de la estructura más rígida se aplican al bonificador de Destreza de tu armadura.
+
+<ArmorStructures />
+
+## Armadura Mágica
+
+La armadura mágica funciona de otra manera en este sistema. Cada capa de armadura mágica aplica su bonificador de mejora a la propiedad característica de esa capa:
+
+<MagicArmor />
+
+Esto hace que la armadura mágica encaje en el sistema con más flexibilidad, le da a cada capa su propio beneficio y facilita personalizar y optimizar tus defensas.
+
+## Tablas y Herramientas
+
+<SectionCards
+	cards={[
+		{ title: 'Creador de Conjuntos', text: 'Elige una pieza para cada ranura y mira tu CA, tu reducción de daño, tus penalizaciones y el costo.', href: '/dnd/armor/builder/' },
+		{ title: 'Todas las Armaduras', text: 'Todas las piezas en una tabla, filtradas por ranura, estructura o propiedad.', href: '/dnd/armor/all/' },
+		{ title: 'Tablas de Armadura', text: 'Las siete tablas, desde capa interior hasta zonas vitales.', href: '/dnd/armor/tables/' },
+		{ title: 'Propiedades de Armadura', text: 'Todas las propiedades de la A a la Z, y el orden de la reducción de daño.', href: '/dnd/armor/properties/' },
+	]}
+/>

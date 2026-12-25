@@ -1,10 +1,11 @@
 /**
- * Marks the line under each class or subclass feature's heading, like "*3rd-level Porter feature*",
+ * Marks the line under each class or subclass feature's heading, like "*3rd-level Porter feature*"
+ * ("*Rasgo de Porter de nivel 3*" in Spanish),
  * with the class ab-feature-line, so it can be styled as a quiet label (theme.css, section 15).
  * Only a paragraph that is nothing but that italic line is marked.
  * (A hast plugin for Astro's Markdown processor, Sätteri, like base-links.mjs.)
  */
-const LINE = /^\d+(?:st|nd|rd|th)-level .+ feature(?: \(.+\))?$/;
+const LINE = /^(?:\d+(?:st|nd|rd|th)-level .+ feature|Rasgo de .+ de nivel \d+)(?: \(.+\))?$/;
 
 export function featureLines() {
 	return {

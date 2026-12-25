@@ -11,7 +11,9 @@
 import type { Invocation } from '../../lib/dnd/invocations';
 import { INVOCATIONS_PAGE, PACTS } from '../../lib/dnd/invocations';
 import { withBase } from '../../lib/url';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 interface Props {
 	rows: Invocation[];
 	/** Give each row its invocation's name as an id (default true). */
@@ -41,7 +43,7 @@ const plain = (html: string) =>
 		<span>What it does</span>
 	</div>
 	{
-		rows.map((i) => (
+		abc(rows, (i) => i.name).map((i) => (
 			<details
 				class="ab-inv"
 				id={ids ? i.anchor : undefined}
@@ -52,7 +54,7 @@ const plain = (html: string) =>
 				data-text={plain(`${i.name} ${i.prerequisite ?? ''} ${i.summaryHtml} ${i.html}`)}
 			>
 				<summary class="ab-inv-row">
-					<span class="ab-inv__name">{i.name}</span>
+					<span class="ab-inv__name" translate="no">{i.name}</span>
 					<span class={i.shortPrerequisite ? 'ab-inv__pre' : 'ab-inv__pre ab-inv__pre--none'}>{i.shortPrerequisite || '—'}</span>
 					<span class="ab-inv__sum" set:html={i.summaryHtml} />
 				</summary>

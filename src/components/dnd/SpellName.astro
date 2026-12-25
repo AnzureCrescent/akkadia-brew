@@ -13,7 +13,7 @@ const { spell } = Astro.props;
 const { rulesHref } = await getSpells();
 ---
 
-<a class="ab-weapon-link ab-spell-link" href={spell.href}>{spell.name}</a>
+<a class="ab-weapon-link ab-spell-link" href={spell.href}><span translate="no" data-names="spell">{spell.name}</span></a>
 {
 	spell.alt && (
 		<a class="ab-badge ab-badge--alt" href={`${rulesHref}#alt-spells`} title="An alternate version of a spell that already exists">

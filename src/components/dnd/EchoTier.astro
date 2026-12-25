@@ -7,14 +7,16 @@
 import { failOnProblems } from '../../lib/checks';
 import { echoInline, getEchoes, priceText } from '../../lib/dnd/echoes';
 import EchoLevel from './EchoLevel.astro';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 const { entry } = Astro.locals.starlightRoute;
 const { tiers, finderHref, stressHref } = await getEchoes();
-const tier = tiers.find((t) => entry.id === `dnd/echoes/${t.key}`);
+const tier = tiers.find((t) => entry.id.replace(/^es\//, '') === `dnd/echoes/${t.key}`);
 if (!tier) {
 	failOnProblems(entry.filePath ?? entry.id, ['<EchoTier /> is on this page, but the page has no "echoes:" line in its frontmatter.']);
 }
-const { echoes } = tier!;
+const echoes = abc(tier!.echoes, (e) => e.name);
 ---
 
 <p class="ab-lead">

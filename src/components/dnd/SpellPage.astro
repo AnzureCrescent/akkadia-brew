@@ -1,0 +1,36 @@
+---
+/**
+ * A spell's own page, in either language:
+ *   src/pages/dnd/spells/[level]/[spell].astro and src/pages/es/dnd/spells/[level]/[spell].astro.
+ * The Spanish one is the same page: its words come from src/content/es/dnd/ (names.yaml for the name,
+ * tables/spells.yaml for the rest), put in by src/middleware.ts.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import SpellBlock from './SpellBlock.astro';
+import { getSpells, spellKind } from '../../lib/dnd/spells';
+import { isEs, translator } from '../../lib/es';
+
+interface Props {
+	level: string;
+	spell: string;
+}
+const { spells } = await getSpells();
+const spell = spells.find((s) => s.page.key === Astro.props.level && s.anchor === Astro.props.spell)!;
+const tr = translator(Astro.url.pathname);
+/** "Nigromancia de nivel 2 (hemomancia)", "Truco de evocación", "Conjuro de nivel 5". */
+const kindEs = () => {
+	const school = spell.school && tr(spell.school);
+	const words = spell.level === 0 ? `Truco${school ? ` de ${school.toLowerCase()}` : ''}` : `${school ?? 'Conjuro'} de nivel ${spell.level}`;
+	return spell.tradition ? `${words} (${tr(spell.tradition)})` : words;
+};
+const es = isEs(Astro.url.pathname);
+const kind = es ? kindEs() : spellKind(spell);
+const description = spell.summary ? tr(spell.summary) : `${kind}, ${es ? 'de' : 'from'} ${tr(spell.source.name)}.`;
+---
+
+<StarlightPage frontmatter={{ title: tr(spell.name, 'spell'), description, tableOfContents: false }}>
+	<p class="ab-eyebrow">
+		<em>{kind[0].toUpperCase() + kind.slice(1)}</em> · <a href={spell.page.href}>{spell.page.title}</a>
+	</p>
+	<SpellBlock spell={spell} />
+</StarlightPage>

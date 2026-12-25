@@ -1,0 +1,81 @@
+---
+title: Reglas de Lanzamiento
+description: De dónde vienen los conjuros, las tradiciones restringidas y la hemomancia, las variantes de conjuros y qué clases tienen acceso ampliado.
+sidebar:
+  label: Reglas de lanzamiento
+  order: 1
+---
+
+import SpellSources from '~/components/dnd/SpellSources.astro';
+import HemomancyCosts from '~/components/dnd/HemomancyCosts.astro';
+import ExpandedAccessList from '~/components/dnd/ExpandedAccessList.astro';
+
+Cada conjuro de este compendio se añade a las listas de conjuros de las clases y subclases que le da su libro. Los conjuros caseros indican sus clases en su propia ficha. Para ver todos los conjuros de la lista de tu clase, elige tu clase en el buscador del [Resumen de conjuros](/dnd/spells/#find-a-spell).
+
+## Fuentes
+
+<SpellSources />
+
+### Conjuros ALT
+
+Un conjuro marcado **ALT** es una versión alternativa de un conjuro que ya existe en el juego. Si usas esta lista ampliada, usas automáticamente la versión ALT de todo conjuro que tenga una.
+
+## Tradiciones Especializadas
+
+Algunos conjuros llevan una etiqueta que marca una tradición mágica única: cronomancia, hechicería de piedra fulgente, graviturgia, hemomancia o Renacimiento. Las tradiciones son más específicas que las escuelas de magia, y solo los personajes con el entrenamiento adecuado o una afinidad innata pueden usar sus conjuros.
+
+***Acceso Restringido.*** No basta con tener un conjuro de tradición en tu lista de conjuros. Solo puedes aprenderlo o prepararlo si se cumple una de estas condiciones:
+
+- Tu clase, subclase o una dote te da acceso explícito a su tradición. Por ejemplo, la escuela de mago adecuada puede dar cronomancia o graviturgia, y una dote puede dar hemomancia.
+- Obtienes un rasgo, una dote o un don que te permite aprender o preparar conjuros de esa tradición.
+
+***Excepción de los Pergaminos.*** Cualquier lanzador de conjuros puede lanzar estos conjuros desde un pergamino de conjuro.
+
+## Hemomancia
+
+Los conjuros con la etiqueta de hemomancia se alimentan de tus propios puntos de golpe. Gastar puntos de golpe así te hace daño necrótico igual a la cantidad gastada, y este daño no se puede reducir de ninguna manera. No puedes usar puntos de golpe temporales para lanzar conjuros de hemomancia. Hay dos tipos de conjuros de hemomancia, y la ficha de cada conjuro dice de qué tipo es. Cuántos puntos de golpe puedes gastar depende del nivel del conjuro, como muestra la tabla Costos de Hemomancia.
+
+<HemomancyCosts />
+
+***Espacios de Nivel Superior.*** Si lanzas un conjuro de hemomancia con un espacio de conjuro de nivel superior, usa la fila del nivel del espacio. Por ejemplo, un conjuro de precio de sangre de nivel 1 lanzado con un espacio de nivel 3 cuesta al menos 7 puntos de golpe, y puedes gastar hasta 20.
+
+### Conjuros de Precio de Sangre
+
+Un conjuro de hemomancia cuyo texto te dice que gastes puntos de golpe tiene un precio de sangre, y su texto dice para qué sirven esos puntos de golpe. Cuando lo lanzas, debes gastar una cantidad de puntos de golpe entre el mínimo y el máximo de su nivel. Por ejemplo, si lanzas un conjuro de precio de sangre de nivel 2, debes gastar al menos 4 puntos de golpe, pero puedes elegir gastar hasta 15 para potenciarlo.
+
+### Conjuros Etiquetados
+
+Un conjuro de hemomancia cuyo texto no pide puntos de golpe no cuesta ninguno. Cuando lo lanzas, puedes elegir gastar puntos de golpe para potenciarlo, hasta el máximo de su nivel. Por cada punto de golpe que gastes, puedes hacer una de estas cosas:
+
+- Sumar 1 de daño necrótico al efecto del conjuro.
+- Aumentar en 1 punto de golpe la curación que da el conjuro.
+
+Este daño o curación adicional se aplica después de resolver el efecto principal del conjuro. El daño adicional siempre es necrótico, a menos que el conjuro indique otro tipo.
+
+### Trucos de Hemomancia
+
+La tabla no tiene una fila para los trucos. Un truco de hemomancia cuesta solo lo que dice su propio texto (*sangría* cuesta 1 punto de golpe), y no se puede potenciar.
+
+## Variantes de Conjuros
+
+Las variantes de conjuros son versiones alternativas de conjuros que ya existen, pensadas para ofrecer nuevas opciones de temática y de daño sin sobrecargar la lista de conjuros normal de una clase. Cada variante parte de un conjuro existente y cambia uno o más de sus elementos: tipo de daño, escuela de magia, tirada de salvación, componente verbal o material, o alcance. Una variante siempre se trata como un conjuro aparte. Aprender o preparar una variante reemplaza al conjuro original en tu lista de conjuros, y no te da acceso a otras variantes del mismo conjuro.
+
+***Crear una Variante.*** Crear una variante nueva requiere cinco días de trabajo y 25 po de tinta adecuada por nivel del conjuro que se modifica. Los trucos cuentan como nivel 0 y requieren un día de trabajo y 10 po de tinta. Mientras la diseñas, el nombre y la mecánica del nuevo conjuro deben tener sentido: si el concepto no es viable dentro de la teoría arcana, la variante no se puede formular.
+
+***Revisión del Equipo.*** Una vez terminada, la variante se presenta en el mercado, donde el equipo evalúa su viabilidad, coherencia y equilibrio. Si la variante se rechaza, no se devuelven los días de trabajo ni la tinta. Si se acepta, sus dados de daño se pueden ajustar hacia arriba o hacia abajo para compensar el cambio de tipo de daño y mantenerla equilibrada, sin afectar las tiradas de salvación ni los efectos secundarios del conjuro original. Cualquier bonificador o reducción que tengas al costo de copiar conjuros o fabricar pergaminos también se aplica a los días de trabajo y la tinta que cuesta una variante.
+
+***Encontrar Variantes.*** Las variantes se pueden encontrar en pergaminos, en tomos arcanos y en objetos mágicos. Los DJ pueden incluirlas en las listas de conjuros de los monstruos u otorgarlas como tesoro, ganchos de historia o recompensas de aventura, para que los jugadores descubran y adquieran nuevas versiones de conjuros a lo largo de la campaña.
+
+### Nuevos Componentes Materiales
+
+La mayoría de las variantes conservan los componentes materiales del conjuro original. Sin embargo, el jugador o el miembro del equipo que revisa el conjuro al crearse puede reemplazar esos componentes por otros que encajen mejor con el tema de la variante, siempre que el costo mínimo en po sea el mismo. Por ejemplo, una variante de *círculo de muerte* podría requerir un polvo ceremonial distinto, pero sigue requiriendo materiales por valor de al menos 500 po.
+
+Esto da a los lanzadores especializados un sistema ordenado de innovación mágica que equilibra la creatividad y el rigor, y amplía las posibilidades narrativas y tácticas del juego.
+
+## Acceso Ampliado
+
+Estas clases pueden aprender conjuros de los libros de arriba mediante las reglas de abajo, para que nadie tenga que comparar cada conjuro nuevo con cada clase. Solo aparecen las clases y subclases conocidas hasta ahora; si falta alguna, avisa al equipo para que se actualice la lista. Los conjuros que ya están en la lista original de una clase no cuentan.
+
+<ExpandedAccessList />
+
+Los conjuros de tradición siguen requiriendo acceso a su tradición; ver [Tradiciones Especializadas](#specialized-traditions). El buscador del [Resumen de conjuros](/dnd/spells/#find-a-spell) aplica estas reglas cuando eliges tu clase.

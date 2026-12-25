@@ -1,0 +1,14 @@
+---
+/**
+ * One page per room in Spanish. Address: /es/dnd/buildings/rooms/<room>/. See src/components/dnd/RoomPage.astro.
+ */
+import RoomPage from '../../../../../components/dnd/RoomPage.astro';
+import { getBuildings } from '../../../../../lib/dnd/buildings';
+
+export async function getStaticPaths() {
+	return (await getBuildings()).rooms.map((r) => ({ params: { room: r.anchor } }));
+}
+const { room } = Astro.params;
+---
+
+<RoomPage room={room!} />

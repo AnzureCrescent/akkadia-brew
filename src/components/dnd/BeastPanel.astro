@@ -7,23 +7,30 @@
  * name: the stat block's name, as the features write it. tag: a few words for its tab.
  * grows={false}: no "At higher levels" box, for a stat block no later feature changes
  * (the Circle of Roots' awakened plants).
+ * anchor: on a Spanish page, the English name's anchor ("fierce-beast"), so links work in both languages.
  */
 import { beastGrowth } from '../../lib/dnd/classes';
 import { ordinal } from '../../lib/dnd/feats';
 import { graftInline } from '../../lib/dnd/grafts';
+import { isEs } from '../../lib/es';
 import { slugify } from '../../lib/slug';
 
 interface Props {
 	name: string;
 	tag?: string;
 	grows?: boolean;
+	anchor?: string;
 }
 
-const { name, tag = '', grows = true } = Astro.props;
-const growth = grows ? beastGrowth(Astro.locals.starlightRoute.entry, name) : [];
+const { name, tag = '', grows = true, anchor = slugify(name) } = Astro.props;
+const es = isEs(Astro.url.pathname);
+const { entry, headings } = Astro.locals.starlightRoute;
+const growth = grows ? beastGrowth(entry, name) : [];
+/** The heading's own anchor: on a Spanish page it's the English one. */
+const anchorOf = (g: (typeof growth)[number]) => headings.find((h) => h.text === g.feature)?.slug ?? g.slug;
 ---
 
-<section class="ab-beast" id={slugify(name)} data-beast={name} data-tag={tag}>
+<section class="ab-beast" id={anchor} data-beast={name} data-tag={tag}>
 	<slot />
 	{
 		grows && (
@@ -33,7 +40,7 @@ const growth = grows ? beastGrowth(Astro.locals.starlightRoute.entry, name) : []
 					{growth.map((g) => (
 						<>
 							<dt>
-								{ordinal(g.level)} level: <a href={`#${g.slug}`}>{g.feature}</a>
+								{es ? `Nivel ${g.level}` : `${ordinal(g.level)} level`}: <a href={`#${anchorOf(g)}`}>{g.feature}</a>
 							</dt>
 							<dd set:html={[...g.common, g.own].map((p) => graftInline(p)).join(' ')} />
 						</>

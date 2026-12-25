@@ -7,7 +7,9 @@
 import { getDnd } from '../../lib/dnd/data';
 import { ECHO_USES, echoInline, getEchoes } from '../../lib/dnd/echoes';
 import { slugify } from '../../lib/slug';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 const dnd = await getDnd();
 const { echoes, tiers } = await getEchoes();
 const groups = dnd.groups.filter((g) => g.type !== 'Switch');
@@ -93,7 +95,7 @@ const searchText = (e: (typeof echoes)[number]) =>
 			</thead>
 			<tbody>
 				{
-					echoes.map((e, i) => (
+					abc(echoes, (e) => e.name).map((e, i) => (
 						<tr data-i={i} data-tier={e.tier.tier} data-use={slugify(e.uses)} data-text={searchText(e)}>
 							<td data-l="Echo">
 								<a class="ab-weapon-link" href={e.href}>
@@ -123,12 +125,15 @@ const searchText = (e: (typeof echoes)[number]) =>
 </div>
 
 <script>
+	import { searchable, t } from '../../lib/es-client';
+
 	for (const root of document.querySelectorAll<HTMLElement>('.ab-efinder')) {
 		const { fits, forms } = JSON.parse(root.querySelector('[data-fits]')!.textContent || '{}') as {
 			fits: Record<string, number[]>;
 			forms: Record<string, Record<string, string>>;
 		};
 		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr:not(.ab-empty)')];
+		searchable(rows);
 		const empty = root.querySelector<HTMLTableRowElement>('.ab-empty')!;
 		const weapon = root.querySelector<HTMLSelectElement>('[data-weapon]')!;
 		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
@@ -153,10 +158,10 @@ const searchText = (e: (typeof echoes)[number]) =>
 				if (ok) shown++;
 				const note = row.querySelector<HTMLElement>('.ab-efinder__form')!;
 				note.hidden = !form[i];
-				note.textContent = form[i] ? `In its ${form[i]}` : '';
+				note.textContent = form[i] ? `${t('In its', 'En su')} ${form[i]}` : '';
 			}
 			empty.hidden = shown > 0;
-			count.textContent = `${shown} of ${rows.length}`;
+			count.textContent = `${shown} ${t('of', 'de')} ${rows.length}`;
 		}
 
 		root.addEventListener('click', (e) => {

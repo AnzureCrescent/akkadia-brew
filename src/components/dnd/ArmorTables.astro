@@ -4,8 +4,10 @@
  * Data: src/content/dnd/armor/<slot>.yaml. A new slot file shows up here by itself.
  */
 import { getArmor } from '../../lib/dnd/armor';
+import { isEs, structure } from '../../lib/es';
 import ArmorPropertyTags from './ArmorPropertyTags.astro';
 
+const es = isEs(Astro.url.pathname);
 const armor = await getArmor();
 ---
 
@@ -34,7 +36,7 @@ const armor = await getArmor();
 										{p.name}
 									</a>
 								</td>
-								<td data-l="Structure">{p.structure.name}</td>
+								<td data-l="Structure">{structure(es, p.structure.name)}</td>
 								<td data-l="Cost" class="ab-c">{p.cost}</td>
 								<td data-l="AC" class="ab-c">{p.ac}</td>
 								<td data-l="Strength" class="ab-c">{p.strength}</td>

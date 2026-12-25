@@ -4,7 +4,9 @@
  * and by any words in its name, prerequisite or summary.
  */
 import { getFeats, inlineMarkdown, ordinal } from '../../lib/dnd/feats';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 const { groups, feats } = await getFeats();
 const searchText = (f: (typeof feats)[number]) =>
 	[f.name, f.group.label, f.prerequisite, f.shortPrerequisite, f.asi, f.summary].filter(Boolean).join(' ').toLowerCase();
@@ -44,7 +46,7 @@ const searchText = (f: (typeof feats)[number]) =>
 			</thead>
 			<tbody>
 				{
-					feats.map((f) => (
+					abc(feats, (f) => f.name).map((f) => (
 						<tr data-group={f.group.key} data-level={f.level ?? ''} data-text={searchText(f)}>
 							<td data-l="Feat">
 								<a class="ab-weapon-link" href={f.href}>
@@ -69,8 +71,11 @@ const searchText = (f: (typeof feats)[number]) =>
 </div>
 
 <script>
+	import { searchable, t } from '../../lib/es-client';
+
 	for (const root of document.querySelectorAll<HTMLElement>('.ab-ffinder')) {
 		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr:not(.ab-empty)')];
+		searchable(rows);
 		const empty = root.querySelector<HTMLTableRowElement>('.ab-empty')!;
 		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
 		const level = root.querySelector<HTMLSelectElement>('[data-level]')!;
@@ -89,7 +94,7 @@ const searchText = (f: (typeof feats)[number]) =>
 				if (ok) shown++;
 			}
 			empty.hidden = shown > 0;
-			count.textContent = `${shown} of ${rows.length}`;
+			count.textContent = `${shown} ${t('of', 'de')} ${rows.length}`;
 		}
 
 		root.addEventListener('click', (e) => {

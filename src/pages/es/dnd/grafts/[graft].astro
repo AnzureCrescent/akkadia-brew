@@ -1,0 +1,15 @@
+---
+/**
+ * One page per graft in Spanish with text. Address: /es/dnd/grafts/<graft>/. See src/components/dnd/GraftPage.astro.
+ */
+import GraftPage from '../../../../components/dnd/GraftPage.astro';
+import { getGrafts } from '../../../../lib/dnd/grafts';
+
+export async function getStaticPaths() {
+	const { families } = await getGrafts();
+	return families.map((f) => ({ params: { graft: f.slug } }));
+}
+const { graft } = Astro.params;
+---
+
+<GraftPage graft={graft!} />

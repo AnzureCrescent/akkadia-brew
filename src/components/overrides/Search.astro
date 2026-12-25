@@ -1,19 +1,10 @@
 ---
 /**
- * Starlight's search. On the Spanish side it also looks through the English pages, since most of
- * the site (spells, weapons, items...) is only in English.
+ * Starlight's search. Each language searches only its own pages: English search never returns a Spanish
+ * page, and Spanish search never returns an English one. A spell, weapon or item without a Spanish page
+ * of its own is found through the Spanish list or table it's in.
  */
 import DefaultSearch from '@astrojs/starlight/components/Search.astro';
 ---
 
 <DefaultSearch {...Astro.props} />
-
-<script>
-	import { pagefindUserConfig } from 'virtual:starlight/pagefind-config';
-
-	if (document.documentElement.lang === 'es') {
-		// The "/." is needed: the search skips an index at the same address as its own, and both languages share one folder.
-		const bundlePath = import.meta.env.BASE_URL.replace(/\/$/, '') + '/./pagefind/';
-		Object.assign(pagefindUserConfig, { mergeIndex: [{ bundlePath, baseUrl: import.meta.env.BASE_URL, language: 'en' }] });
-	}
-</script>

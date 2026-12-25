@@ -28,15 +28,22 @@
 </div>
 
 <script>
+	import { t as say } from '../../lib/es-client';
+
 	type DamageType = 'bludgeoning' | 'piercing' | 'slashing';
 	interface ArmorSet {
 		reduction: Record<DamageType, { amount: number; from: string[] }>;
 		coverage: number;
 		soak?: { type: DamageType; amount: number; from: string };
 	}
+	const WORD: Record<DamageType, string> = {
+		bludgeoning: say('bludgeoning', 'contundente'),
+		piercing: say('piercing', 'perforante'),
+		slashing: say('slashing', 'cortante'),
+	};
 	const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 	const list = (names: string[]) =>
-		names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+		names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} ${say('and', 'y')} ${names.at(-1)}`;
 
 	for (const root of document.querySelectorAll<HTMLElement>('.ab-hit')) {
 		const dmgIn = root.querySelector<HTMLInputElement>('[data-dmg]')!;
@@ -50,7 +57,7 @@
 		function draw() {
 			const start = Math.max(0, Math.round(Number(dmgIn.value)) || 0);
 			const out: string[] = [];
-			out.push(`<li><b>Damage.</b> ${start} ${type}.</li>`);
+			out.push(`<li><b>${say('Damage.', 'Daño.')}</b> ${start} ${say('', 'de daño ')}${WORD[type]}.</li>`);
 
 			// Step 2: damage reduction, then Coverage at the same step.
 			let left = start;
@@ -58,46 +65,46 @@
 			const step2: string[] = [];
 			if (dr && dr.amount) {
 				left = Math.max(0, left - dr.amount);
-				step2.push(`−${dr.amount} from damage reduction (${esc(list(dr.from))}).`);
+				step2.push(`−${dr.amount} ${say('from damage reduction', 'por reducción de daño')} (${esc(list(dr.from))}).`);
 			} else {
-				step2.push(`No damage reduction against ${type}.`);
+				step2.push(`${say('No damage reduction against', 'Sin reducción contra daño')} ${WORD[type]}.`);
 			}
 			const coverage = set?.coverage ?? 0;
 			const cov = Math.floor(coverage / 2);
 			if (cov && magicalIn.checked) {
-				step2.push(`Coverage doesn’t reduce magical damage.`);
+				step2.push(say('Coverage doesn’t reduce magical damage.', 'Cobertura no reduce el daño mágico.'));
 			} else if (cov) {
 				left = Math.max(0, left - cov);
-				step2.push(`−${cov} from Coverage ${coverage}.`);
+				step2.push(`−${cov} ${say('from Coverage', 'por Cobertura')} ${coverage}.`);
 			} else if (coverage) {
-				step2.push(`Coverage ${coverage} isn’t enough: it takes 2 points to reduce 1.`);
+				step2.push(say(`Coverage ${coverage} isn’t enough: it takes 2 points to reduce 1.`, `Cobertura ${coverage} no basta: hacen falta 2 puntos para reducir 1.`));
 			}
-			out.push(`<li><b>Damage reduction and Coverage.</b> ${step2.join(' ')} <span class="ab-hit__left">${left} left.</span></li>`);
+			out.push(`<li><b>${say('Damage reduction and Coverage.', 'Reducción de daño y Cobertura.')}</b> ${step2.join(' ')} <span class="ab-hit__left">${say(`${left} left`, `Quedan ${left}`)}.</span></li>`);
 
 			// Step 3: soak, only if the damage left is 10 or more.
 			const soak = set?.soak;
 			let step3: string;
 			if (!soak || soak.type !== type) {
-				step3 = `No soak against ${type}.`;
+				step3 = `${say('No soak against', 'Sin absorción contra daño')} ${WORD[type]}.`;
 			} else if (left >= 10) {
 				left = Math.max(0, left - soak.amount);
-				step3 = `${left + soak.amount} is 10 or more: −${soak.amount} (${esc(soak.from)}).`;
+				step3 = `${left + soak.amount} ${say('is 10 or more', 'es 10 o más')}: −${soak.amount} (${esc(soak.from)}).`;
 			} else {
-				step3 = `${left} is less than 10, so ${esc(soak.from)} doesn’t soak it.`;
+				step3 = say(`${left} is less than 10, so ${esc(soak.from)} doesn’t soak it.`, `${left} es menos de 10, así que ${esc(soak.from)} no lo absorbe.`);
 			}
-			out.push(`<li><b>Soak.</b> ${step3} <span class="ab-hit__left">${left} left.</span></li>`);
+			out.push(`<li><b>${say('Soak.', 'Absorción.')}</b> ${step3} <span class="ab-hit__left">${say(`${left} left`, `Quedan ${left}`)}.</span></li>`);
 
 			// Step 4: resistance halves what's left, rounded down.
 			if (resistIn.checked) {
 				const half = Math.floor(left / 2);
-				out.push(`<li><b>Resistance.</b> Half of ${left}, rounded down. <span class="ab-hit__left">${half} left.</span></li>`);
+				out.push(`<li><b>${say('Resistance.', 'Resistencia.')}</b> ${say(`Half of ${left}, rounded down.`, `La mitad de ${left}, redondeando hacia abajo.`)} <span class="ab-hit__left">${say(`${half} left`, `Quedan ${half}`)}.</span></li>`);
 				left = half;
 			} else {
-				out.push(`<li><b>Resistance.</b> None.</li>`);
+				out.push(`<li><b>${say('Resistance.', 'Resistencia.')}</b> ${say('None.', 'Ninguna.')}</li>`);
 			}
 
 			steps.innerHTML = out.join('');
-			total.innerHTML = `You take <strong>${left}</strong> ${type} damage${start ? ` (${start - left} stopped)` : ''}.`;
+			total.innerHTML = `${say(`You take <strong>${left}</strong> ${type} damage`, `Recibes <strong>${left}</strong> de daño ${WORD[type]}`)}${start ? ` (${say(`${start - left} stopped`, `detuviste ${start - left}`)})` : ''}.`;
 		}
 
 		root.addEventListener('click', (e) => {

@@ -59,10 +59,13 @@ const fromChips: [string, string][] = [
 </div>
 
 <script>
+	import { searchable, t } from '../../lib/es-client';
+
 	const tools = document.querySelector<HTMLElement>('[data-ab-cspell-tools]');
 	if (tools) {
 		const sections = [...document.querySelectorAll<HTMLElement>('.ab-cspells')];
 		const rows = sections.flatMap((s) => [...s.querySelectorAll<HTMLTableRowElement>('tbody tr')]);
+		searchable(rows);
 		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
 		const count = tools.querySelector<HTMLElement>('[data-count]')!;
 		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
@@ -96,7 +99,7 @@ const fromChips: [string, string][] = [
 			const needPick = from === 'group' && !picked.length && Boolean(pickFirst);
 			empty.hidden = shown > 0 || needPick;
 			if (pickFirst) pickFirst.hidden = !needPick;
-			count.textContent = `${shown} ${shown === 1 ? 'spell' : 'spells'}`;
+			count.textContent = `${shown} ${shown === 1 ? t('spell', 'conjuro') : t('spells', 'conjuros')}`;
 		}
 
 		tools.addEventListener('click', (e) => {

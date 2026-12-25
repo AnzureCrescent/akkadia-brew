@@ -1,0 +1,18 @@
+---
+title: Creador de Conjuntos
+description: Crea un conjunto de armadura avanzada y mira tu CA, tu reducción de daño, tu Cobertura, tus penalizaciones, tus competencias, su costo y su peso.
+tableOfContents: false
+---
+
+import ArmorBuilder from '~/components/dnd/ArmorBuilder.astro';
+import TakeAHit from '~/components/dnd/TakeAHit.astro';
+
+Elige una pieza para cada ranura que quieras llenar, y después pon tus puntuaciones de Fuerza y Destreza. El creador suma tu Clase de Armadura, el daño que detiene tu conjunto y todas las reglas que pone en juego, según las reglas de [Armadura Avanzada](/dnd/armor/). Tus elecciones se guardan en la dirección de la página, así que puedes copiar el enlace para compartir tu conjunto.
+
+<ArmorBuilder />
+
+## Recibir un Golpe
+
+Escribe el daño de un golpe y elige su tipo para ver cuánto atraviesa tu conjunto, paso a paso, según el [Orden de la Reducción de Daño](/dnd/armor/properties/#order-of-damage-reduction).
+
+<TakeAHit />

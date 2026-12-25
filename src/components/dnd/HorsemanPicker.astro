@@ -25,7 +25,7 @@ const HORSEMEN = ['Pestilence', 'War', 'Famine', 'Death'];
 		<button type="button" class="ab-chip" data-pick="" aria-pressed="true">All</button>
 		{
 			HORSEMEN.map((h) => (
-				<button type="button" class="ab-chip" data-pick={h.toLowerCase()} aria-pressed="false">
+				<button type="button" class="ab-chip" data-pick={h.toLowerCase()} aria-pressed="false" translate="no">
 					{h}
 				</button>
 			))
@@ -41,7 +41,10 @@ const HORSEMEN = ['Pestilence', 'War', 'Famine', 'Death'];
 		const NAMES = { pestilence: 'Pestilence', war: 'War', famine: 'Famine', death: 'Death' };
 		const box = document.currentScript && document.currentScript.previousElementSibling;
 		if (!box || !box.matches('[data-ab-horseman-picker]')) return;
+		const es = document.documentElement.lang === 'es';
 		const note = box.querySelector('[data-horseman-note]');
+		if (es) box.querySelector('[data-pick=""]').textContent = 'Todos';
+		if (es) Object.assign(NAMES, { pestilence: 'Peste', war: 'Guerra', famine: 'Hambre', death: 'Muerte' });
 		const allNote = note.innerHTML;
 		const read = () => {
 			try {
@@ -59,7 +62,9 @@ const HORSEMEN = ['Pestilence', 'War', 'Famine', 'Death'];
 				b.setAttribute('aria-pressed', String(b.dataset.pick === v));
 			}
 			note.innerHTML = v
-				? `Showing ${NAMES[v]} only. Choose All to see the other three, or compare them in <a href="#horsemen-at-a-glance">Horsemen at a Glance</a>.`
+				? es
+				? `Se muestra solo ${NAMES[v]}. Elige Todos para ver a los otros tres, o compáralos en <a href="#horsemen-at-a-glance">Los Jinetes de un Vistazo</a>.`
+				: `Showing ${NAMES[v]} only. Choose All to see the other three, or compare them in <a href="#horsemen-at-a-glance">Horsemen at a Glance</a>.`
 				: allNote;
 		};
 		box.addEventListener('click', (e) => {

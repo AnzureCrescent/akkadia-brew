@@ -1,0 +1,31 @@
+---
+title: Tiendas
+description: Dónde se compran los objetos en la Torre de Akkadia, la tienda mágica, la tienda temporal y las tiendas de cada plano.
+sidebar:
+  label: Resumen de tiendas
+  order: 0
+---
+
+import SectionCards from '~/components/SectionCards.astro';
+
+Los objetos mágicos se compran con [Piedras de Alma (PdA)](/dnd/checkpoints-and-downtime/#soul-stones-pda) y se declaran en el canal Mercado del servidor, como explica [Comprar Objetos Mágicos](/dnd/magic-items/rules/#buying-magic-items).
+
+## Las Tiendas
+
+<SectionCards
+	cards={[
+		{
+			title: 'Tienda Mágica',
+			text: 'Todos los objetos mágicos en las existencias de la Torre, con su precio en PdA.',
+			href: '/dnd/shops/magic-shop/',
+		},
+		{
+			title: 'Tienda Temporal',
+			text: 'Abre solo por tiempo limitado, según lo que hagan los jugadores. Cerrada por ahora.',
+		},
+		{
+			title: 'Tiendas Planares',
+			text: 'Las tiendas cotidianas de cada plano, como las de Tepest y Barovia. Llegarán más adelante.',
+		},
+	]}
+/>

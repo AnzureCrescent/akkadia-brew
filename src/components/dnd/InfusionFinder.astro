@@ -19,7 +19,9 @@
 import { getInfusions, INFUSION_KINDS } from '../../lib/dnd/infusions';
 import { ordinal } from '../../lib/dnd/feats';
 import { slugify } from '../../lib/slug';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 const rows = await getInfusions();
 const kinds = INFUSION_KINDS.filter((k) => rows.some((i) => i.kind === k));
 // Artificers infuse items from 2nd level on.
@@ -103,7 +105,7 @@ const plain = (html: string) =>
 		<span>What it does</span>
 	</div>
 	{
-		rows.map((i) => (
+		abc(rows, (i) => i.name).map((i) => (
 			<details
 				class="ab-inv"
 				id={i.anchor}
@@ -113,7 +115,7 @@ const plain = (html: string) =>
 				data-text={plain(`${i.name} ${i.item} ${i.attunement ? 'requires attunement' : ''} ${i.effectHtml} ${i.html}`)}
 			>
 				<summary class="ab-inv-row">
-					<span class="ab-inv__name">{i.name}</span>
+					<span class="ab-inv__name" translate="no">{i.name}</span>
 					<span class={i.level > 2 ? 'ab-inv__pre' : 'ab-inv__pre ab-inv__pre--none'}>{i.level > 2 ? `${ordinal(i.level)} level` : '—'}</span>
 					<span class="ab-inv__item">
 						{i.item}
@@ -128,10 +130,13 @@ const plain = (html: string) =>
 </div>
 
 <script>
+	import { searchable, t } from '../../lib/es-client';
+
 	const tools = document.querySelector<HTMLElement>('[data-ab-inf-tools]');
 	if (tools) {
 		const table = document.querySelector<HTMLElement>('[data-ab-inf-table]')!;
 		const items = [...table.querySelectorAll<HTMLDetailsElement>('details.ab-inv')];
+		searchable(items);
 		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
 		const kind = tools.querySelector<HTMLSelectElement>('[data-kind]')!;
 		const attune = tools.querySelector<HTMLSelectElement>('[data-attune]')!;
@@ -152,7 +157,7 @@ const plain = (html: string) =>
 			const shown = items.filter((i) => getComputedStyle(i).display !== 'none').length;
 			table.hidden = shown === 0;
 			empty.hidden = shown > 0;
-			count.textContent = shown === total ? `${total} infusions` : `${shown} of ${total} shown`;
+			count.textContent = shown === total ? `${total} ${t('infusions', 'infusiones')}` : t(`${shown} of ${total} shown`, `${shown} de ${total}`);
 		}
 
 		/** Opens the row a #link points at, and keeps it shown even if the filters hide it. */

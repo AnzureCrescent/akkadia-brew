@@ -1,42 +1,14 @@
 ---
 /**
- * One page per structure, built from src/content/dnd/structures.yaml by src/lib/dnd/buildings.ts. Address:
- * /dnd/buildings/structures/<structure>/. The sidebar marks Structures (src/route-middleware.ts).
+ * One page per structure. Address: /dnd/buildings/structures/<structure>/. See src/components/dnd/StructurePage.astro.
  */
-import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import BuildCost from '../../../../components/dnd/BuildCost.astro';
-import { getBuildings, PLANNER_PAGE, STRUCTURES_PAGE } from '../../../../lib/dnd/buildings';
-import { withBase } from '../../../../lib/url';
+import StructurePage from '../../../../components/dnd/StructurePage.astro';
+import { getBuildings } from '../../../../lib/dnd/buildings';
 
 export async function getStaticPaths() {
 	return (await getBuildings()).structures.map((s) => ({ params: { structure: s.anchor } }));
 }
-
-const s = (await getBuildings()).structures.find((x) => x.anchor === Astro.params.structure)!;
-const room = s.room === 'any' ? undefined : s.room;
+const { structure } = Astro.params;
 ---
 
-<StarlightPage frontmatter={{ title: s.name, description: s.flavor, tableOfContents: false }}>
-	<p class="ab-eyebrow">
-		<em>Structure</em> · <a href={withBase(STRUCTURES_PAGE)}>All structures</a> · <a href={withBase(`${PLANNER_PAGE}?s=${s.anchor}`)}>Plan this one</a>
-	</p>
-	<p class="ab-flavor">{s.flavor}</p>
-	<div class="ab-broom" set:html={s.html} />
-	<div class="ab-spell__stats">
-		<div><b>Space Points</b><span>{s.points}</span></div>
-		<div><b>Work</b><span>{s.work} days</span></div>
-		<div><b>Followers</b><span>{s.points > 1 && 'Up to '}{s.points}</span></div>
-		<div><b>Free room</b><span>{room ? <a href={room.href}>{room.name}</a> : s.room === 'any' ? 'Any room' : 'None'}</span></div>
-	</div>
-	<div class="ab-bfacts">
-		<BuildCost rows={[{ type: s.bill.materials[0][0], value: s.bill.value }]} />
-	</div>
-	{room && (
-		<>
-			<h2>Its Free Room</h2>
-			<div class="ab-broom">
-				<p><a href={room.href}><b>{room.name}</b></a>. <Fragment set:html={room.summaryHtml} /></p>
-			</div>
-		</>
-	)}
-</StarlightPage>
+<StructurePage structure={structure!} />

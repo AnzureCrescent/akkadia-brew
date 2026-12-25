@@ -4,14 +4,24 @@
  *   <RaceCards show="races" />     new races (pages with race:)
  *   <RaceCards show="book" />      official races written out here (race: with a book:)
  *   <RaceCards show="subraces" />  new subraces for official races (pages with subraces_for:)
+ * On the Spanish side, a race with a Spanish page shows that page's frontmatter.
  * A new page in src/content/docs/dnd/races/ shows up here by itself.
  */
+import { getCollection } from 'astro:content';
+import { isEs } from '../../lib/es';
 import { getRaces, raceHref } from '../../lib/dnd/races';
 
 interface Props {
 	show: 'races' | 'book' | 'subraces';
 }
-const { races, official } = await getRaces();
+const es = isEs(Astro.url.pathname);
+const data = await getRaces();
+const spanish = es ? await getCollection('docs', (p) => p.id.startsWith('es/dnd/races/')) : [];
+/** The page, with the Spanish page's words on the Spanish side. Its id stays the English one, for the link. */
+const local = <T extends (typeof data.races)[number]>(p: T): T => ({ ...p, data: spanish.find((s) => s.id === `es/${p.id}`)?.data ?? p.data });
+const races = data.races.map(local);
+const official = data.official.map(local);
+const subracesWord = es ? 'Subrazas' : 'Subraces';
 const { show } = Astro.props;
 const shown = races.filter((p) => Boolean(p.data.race!.book) === (show === 'book'));
 const names = (subs?: { name: string }[]) => (subs ?? []).map((s) => s.name).join(', ');
@@ -30,7 +40,7 @@ const names = (subs?: { name: string }[]) => (subs ?? []).map((s) => s.name).joi
 							</b>
 							<span>{r.summary}</span>
 							{(p.data.subraces?.length ?? 0) > 0 && (
-								<span class="ab-race-card__subs">Subraces: {names(p.data.subraces)}</span>
+								<span class="ab-race-card__subs">{subracesWord}: {names(p.data.subraces)}</span>
 							)}
 							{r.book && <span class="ab-race-card__subs">{r.book}</span>}
 							<span class="ab-race-card__stats">
@@ -45,11 +55,11 @@ const names = (subs?: { name: string }[]) => (subs ?? []).map((s) => s.name).joi
 					<a class="ab-card ab-race-card" href={raceHref(p)}>
 						<b>
 							{p.data.subraces_for!.race}
-							<span class="ab-badge">{p.data.subraces?.length ?? 0} subraces</span>
+							<span class="ab-badge">{p.data.subraces?.length ?? 0} {subracesWord.toLowerCase()}</span>
 						</b>
 						<span>{p.data.subraces_for!.summary}</span>
 						{(p.data.subraces?.length ?? 0) > 0 && (
-							<span class="ab-race-card__subs">Subraces: {names(p.data.subraces)}</span>
+							<span class="ab-race-card__subs">{subracesWord}: {names(p.data.subraces)}</span>
 						)}
 					</a>
 				))

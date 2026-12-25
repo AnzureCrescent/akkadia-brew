@@ -1,0 +1,225 @@
+---
+title: Senda de lo Primigenio
+description: Una Senda Primigenia para bárbaros cuya furia llama a su lado a una bestia ancestral, con tres bestias para elegir, cada una con su propio bloque de estadísticas.
+sidebar:
+  order: 3
+---
+
+import BeastTabs from '~/components/dnd/BeastTabs.astro';
+import BeastPanel from '~/components/dnd/BeastPanel.astro';
+
+La furia primordial de los bárbaros que recorren la Senda de lo Primigenio les permite aprovechar una conexión profunda con las tierras salvajes de donde provienen, y su furia llama a su lado a bestias ancestrales en la batalla.
+
+## Compañero Primigenio
+
+*Rasgo de Primigenio de nivel 3*
+
+Tu conexión innata con la naturaleza invoca a tu lado a una Bestia Primigenia cuya fuerza refleja tu propia destreza. Elige su bloque de estadísticas: [Bestia Emboscadora](#ambushing-beast), [Bestia Feroz](#fierce-beast) o [Bestia Centinela](#sentinel-beast). También eliges qué tipo de animal es, uno apropiado para el bloque.
+
+La Bestia Primigenia es amistosa contigo y con tus aliados y obedece tus órdenes. Desaparece si mueres.
+
+***La Bestia en Combate.*** En combate, la bestia actúa durante tu turno. Puede moverse y usar su reacción por su cuenta, pero la única acción que realiza es la de Esquivar, a menos que uses una acción adicional para ordenarle que realice una acción de su bloque de estadísticas o alguna otra. También puedes sacrificar uno de tus ataques cuando realizas la acción de Atacar para ordenar a la bestia que use su Golpe (Golpe Emboscador, Golpe Feroz o Golpe del Centinela). Si estás incapacitado, la bestia actúa por su cuenta y no está limitada a la acción de Esquivar.
+
+***Restaurar o Reemplazar a la Bestia.*** Si la bestia ha muerto en la última hora, puedes realizar un ritual de 10 minutos, durante el cual debes permanecer a 5 pies o menos de ella. Al final del ritual, la bestia vuelve a la vida con todos sus puntos de golpe.
+
+Cada vez que terminas un descanso largo, puedes invocar a una Bestia Primigenia distinta, que aparece en un espacio desocupado a 5 pies o menos de ti. Si ya tienes una Bestia Primigenia de este rasgo, la anterior desaparece cuando aparece la nueva.
+
+### Bloques de Estadísticas de Compañero Primigenio
+
+Los siguientes bloques de estadísticas están disponibles cuando invocas a tu Compañero Primigenio.
+
+<BeastTabs>
+
+<BeastPanel name="Bestia Emboscadora" anchor="ambushing-beast" tag="Rápida, derriba">
+
+<div class="ab-statblock">
+
+<p class="ab-statblock__name">Bestia Emboscadora</p>
+
+<p class="ab-statblock__type">Bestia Pequeña</p>
+
+---
+
+**Clase de Armadura** 11 + tu modificador de Constitución
+
+**Puntos de Golpe** 4 + cuatro veces tu nivel de bárbaro (la Bestia Emboscadora tiene una cantidad de Dados de Golpe [d6] igual a tu nivel de bárbaro)
+
+**Velocidad** 50 pies, trepar o nadar 40 pies (a tu elección cuando invocas a la Bestia Emboscadora)
+
+---
+
+| FUE | DES | CON | INT | SAB | CAR |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 16 (+3) | 15 (+2) | 13 (+1) | 8 (−1) | 15 (+2) | 9 (−1) |
+
+---
+
+**Sentidos** visión en la oscuridad 60 pies, Percepción pasiva 12
+
+**Idiomas** entiende los idiomas que conoces
+
+**Desafío** — (0 PX)
+
+**Bonificador de Competencia** igual al tuyo
+
+---
+
+***Vínculo Primigenio.*** Suma tu bonificador de competencia a cualquier prueba de característica o tirada de salvación que haga la Bestia Emboscadora.
+
+***Bestia Desenfrenada.*** Mientras estás en furia, el tamaño de la Bestia Emboscadora aumenta en 1 categoría si está en un espacio lo bastante grande, y sus ataques usan un d10 como dado de daño en vez de un d6. Esta transformación dura hasta que termine tu furia.
+
+***Ágil.*** La Bestia Emboscadora tiene ventaja en las tiradas de salvación de Destreza a menos que esté incapacitada.
+
+<p class="ab-statblock__section">Acciones</p>
+
+***Golpe Emboscador.*** *Ataque con Arma Cuerpo a Cuerpo:* tu modificador de Fuerza + tu bonificador de competencia para impactar, alcance 5 pies, un objetivo. *Impacto:* 1d6 + 2 + tu modificador de Constitución de daño cortante o perforante (a tu elección).
+
+Si la Bestia Emboscadora se movió al menos 30 pies en línea recta hacia el objetivo antes del impacto, añade otro dado a la tirada de daño, y el objetivo cae derribado si no es más de 1 categoría de tamaño mayor que ella.
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Bestia Feroz" anchor="fierce-beast" tag="Más ataques">
+
+<div class="ab-statblock">
+
+<p class="ab-statblock__name">Bestia Feroz</p>
+
+<p class="ab-statblock__type">Bestia Pequeña</p>
+
+---
+
+**Clase de Armadura** 12 + tu modificador de Constitución
+
+**Puntos de Golpe** 5 + cinco veces tu nivel de bárbaro (la Bestia Feroz tiene una cantidad de Dados de Golpe [d8] igual a tu nivel de bárbaro)
+
+**Velocidad** 40 pies, trepar o nadar 30 pies (a tu elección cuando invocas a la Bestia Feroz)
+
+---
+
+| FUE | DES | CON | INT | SAB | CAR |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 16 (+3) | 13 (+1) | 15 (+2) | 6 (−2) | 14 (+2) | 9 (−1) |
+
+---
+
+**Sentidos** visión en la oscuridad 60 pies, Percepción pasiva 12
+
+**Idiomas** entiende los idiomas que conoces
+
+**Desafío** — (0 PX)
+
+**Bonificador de Competencia** igual al tuyo
+
+---
+
+***Vínculo Primigenio.*** Suma tu bonificador de competencia a cualquier prueba de característica o tirada de salvación que haga la Bestia Feroz.
+
+***Bestia Desenfrenada.*** Mientras estás en furia, el tamaño de la Bestia Feroz aumenta en hasta 2 categorías si está en un espacio lo bastante grande, y sus ataques usan un d8 como dado de daño en vez de un d4. Esta transformación dura hasta que termine tu furia.
+
+***Implacable.*** Cuando usas una acción adicional para prolongar tu furia, puedes dar órdenes a tu Bestia Feroz como parte de esa acción adicional.
+
+<p class="ab-statblock__section">Acciones</p>
+
+***Golpe Feroz.*** *Ataque con Arma Cuerpo a Cuerpo:* tu modificador de Fuerza + tu bonificador de competencia para impactar, alcance 5 pies, un objetivo. *Impacto:* 1d4 + 3 + tu modificador de Constitución de daño cortante o perforante (a tu elección).
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Bestia Centinela" anchor="sentinel-beast" tag="La más resistente, protege aliados">
+
+<div class="ab-statblock">
+
+<p class="ab-statblock__name">Bestia Centinela</p>
+
+<p class="ab-statblock__type">Bestia Pequeña</p>
+
+---
+
+**Clase de Armadura** 13 + tu modificador de Constitución
+
+**Puntos de Golpe** 6 + seis veces tu nivel de bárbaro (la Bestia Centinela tiene una cantidad de Dados de Golpe [d10] igual a tu nivel de bárbaro)
+
+**Velocidad** 40 pies
+
+---
+
+| FUE | DES | CON | INT | SAB | CAR |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 14 (+2) | 13 (+1) | 16 (+3) | 6 (−2) | 14 (+2) | 10 (+0) |
+
+---
+
+**Resistencias al Daño** una entre contundente, perforante o cortante (a tu elección cuando invocas a la Bestia Centinela)
+
+**Sentidos** visión en la oscuridad 60 pies, Percepción pasiva 12
+
+**Idiomas** entiende los idiomas que conoces
+
+**Desafío** — (0 PX)
+
+**Bonificador de Competencia** igual al tuyo
+
+---
+
+***Vínculo Primigenio.*** Suma tu bonificador de competencia a cualquier prueba de característica o tirada de salvación que haga la Bestia Centinela.
+
+***Bestia Desenfrenada.*** Mientras estás en furia, el tamaño de la Bestia Centinela aumenta en hasta 2 categorías si está en un espacio lo bastante grande, y sus ataques usan un d6 como dado de daño en vez de un d4. Esta transformación dura hasta que termine tu furia.
+
+<p class="ab-statblock__section">Acciones</p>
+
+***Golpe del Centinela.*** *Ataque con Arma Cuerpo a Cuerpo:* tu modificador de Fuerza + tu bonificador de competencia para impactar, alcance 5 pies, un objetivo. *Impacto:* 1d4 + 2 + tu modificador de Constitución de daño contundente o perforante (a tu elección).
+
+<p class="ab-statblock__section">Reacciones</p>
+
+***Reprensión del Centinela.*** Cuando una criatura a 5 pies o menos de la Bestia Centinela impacta con un ataque a otra criatura que no sea ella, la Bestia Centinela hace un ataque de oportunidad contra esa criatura.
+
+</div>
+
+</BeastPanel>
+
+</BeastTabs>
+
+## Habla Salvaje
+
+*Rasgo de Primigenio de nivel 3*
+
+Puedes lanzar *hablar con los animales*, pero solo como ritual. Además, te beneficias de los efectos de *hablar con los animales* mientras estás en furia, lo hayas lanzado antes o no.
+
+## Vínculo Primigenio
+
+*Rasgo de Primigenio de nivel 6*
+
+Cuando usas Ataque Temerario, tu Bestia Primigenia también se beneficia de sus efectos.
+
+Además, cada vez que la bestia impacta con una tirada de ataque y hace daño, puede hacer, a tu elección, daño de fuerza o uno de sus tipos de daño normales.
+
+## Furia de la Naturaleza
+
+*Rasgo de Primigenio de nivel 10*
+
+Cuando ordenas a tu Bestia Primigenia que realice la acción de Atacar, la bestia puede hacer dos ataques en vez de uno.
+
+Además, la bestia obtiene otro beneficio según su bloque de estadísticas:
+
+***Bestia Emboscadora.*** La bestia tiene ventaja en las tiradas de iniciativa, y como parte de la acción adicional que usas para entrar en furia, puede moverse hasta la mitad de su velocidad.
+
+***Bestia Feroz.*** La bestia obtiene un bonificador al daño de sus ataques igual a tu bonificador de daño de furia.
+
+***Bestia Centinela.*** Cada vez que usas Ataque Temerario, una proeza o un [Eco de Batalla](/dnd/echoes/), la bestia también se beneficia de sus efectos.
+
+## Físico Primigenio
+
+*Rasgo de Primigenio de nivel 14*
+
+El tamaño de tu Bestia Primigenia aumenta a Mediano.
+
+Además, la bestia obtiene otro beneficio según su bloque de estadísticas:
+
+***Bestia Emboscadora.*** Un ataque que la bestia haga contra un objetivo derribado hace un golpe crítico con un 19 o 20.
+
+***Bestia Feroz.*** Cuando usas Ataque Temerario y ordenas a la bestia que realice una acción, también puedes ordenarle que haga un ataque con su Golpe Feroz como acción adicional.
+
+***Bestia Centinela.*** La bestia se beneficia de Furia Implacable cuando cae a 0 puntos de golpe mientras estás en furia.

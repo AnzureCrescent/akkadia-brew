@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../checks';
-import { splitConditions } from '../condition-links.mjs';
+import { CONDITION_WORDS_ES, splitConditions } from '../condition-links.mjs';
 import { slugify } from '../slug';
 import { withBase } from '../url';
 
@@ -437,7 +437,7 @@ function marksToTags(html: string): string {
 }
 
 /** Links the first mention of each condition, never inside a link or removed words. */
-function linkConditions(html: string, linked: Set<string>): string {
+function linkConditions(html: string, linked: Set<string>, es: boolean): string {
 	let inLink = false;
 	let inDel = false;
 	return html
@@ -451,7 +451,7 @@ function linkConditions(html: string, linked: Set<string>): string {
 				return piece;
 			}
 			if (inLink || inDel || !piece) return piece;
-			return splitConditions(piece, linked, undefined)
+			return splitConditions(piece, linked, undefined, es ? CONDITION_WORDS_ES : undefined)
 				.map((part: string | { word: string; anchor: string }) =>
 					typeof part === 'string'
 						? part
@@ -473,7 +473,7 @@ export interface GraftChanges {
  * words in <ins> and dropped words in <del>, and a paragraph that's gone comes back as a
  * struck-out "ab-gone" one where it was. The page shows or hides the marks.
  */
-export function graftHtml(text: string, below?: string): { html: string; changed: number } {
+export function graftHtml(text: string, below?: string, es = false): { html: string; changed: number } {
 	const now = blocks(text);
 	const old = below ? blocks(below) : [];
 	type Out = { kind: BlockKind; cls?: 'ab-new' | 'ab-changed' | 'ab-gone'; raw: string };
@@ -546,7 +546,7 @@ export function graftHtml(text: string, below?: string): { html: string; changed
 			list = b.kind;
 		}
 		const tag = b.kind === 'p' ? 'p' : 'li';
-		const body = linkConditions(marksToTags(inline(b.raw)), linked);
+		const body = linkConditions(marksToTags(inline(b.raw)), linked, es);
 		html += `<${tag}${b.cls ? ` class="${b.cls}"` : ''}>${body}</${tag}>`;
 	}
 	if (list) html += `</${list}>`;

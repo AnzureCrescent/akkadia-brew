@@ -12,7 +12,9 @@ import { failOnProblems } from '../../lib/checks';
 import { getInvocations, PACTS } from '../../lib/dnd/invocations';
 import { ordinal } from '../../lib/dnd/feats';
 import InvocationTable from './InvocationTable.astro';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 interface Props {
 	/** A key of PACTS in src/lib/dnd/invocations.ts: "doll". */
 	pact: string;
@@ -34,9 +36,9 @@ const rows = levels.flatMap((l) => l.invocations).filter((i) => i.pacts.includes
 			<div class="ab-pact-invs">
 				<p class="ab-pact-invs__title">Invocations for this pact</p>
 				<ul>
-					{rows.map((i) => (
+					{abc(rows, (i) => i.name).map((i) => (
 						<li>
-							<a href={i.href}>{i.name}</a>
+							<a href={i.href}><span translate="no">{i.name}</span></a>
 							<small>{i.level ? `${ordinal(i.level)} level` : 'any level'}</small>
 						</li>
 					))}

@@ -349,13 +349,6 @@ h1#_top,
 	white-space: nowrap;
 	padding-inline: 0.625rem;
 }
-/* The English name beside a Spanish heading: "Finta Feint". */
-.sl-markdown-content h3 .ab-en {
-	margin: 0 0 0 0.35em;
-	font-size: 0.75em;
-	font-weight: 400;
-	color: var(--ab-muted);
-}
 /* Phone menu: icon and name ("Dark mode"). */
 .mobile-preferences .ab-mode {
 	margin-block: 0.75rem;
@@ -3320,6 +3313,30 @@ a.ab-stat:hover {
 }
 .sl-markdown-content .ab-dragon-colors td[data-l='Breath'] {
 	white-space: nowrap;
+}
+
+/* Spanish runs longer, so the speeds and attacks may wrap there. */
+[lang='es'] .sl-markdown-content :is(.ab-dragon-levels td:nth-child(2) .ab-line, .ab-dragon-levels__attacks li) {
+	white-space: normal;
+}
+[lang='es'] .sl-markdown-content .ab-dragon-levels__attacks {
+	min-width: 7.5rem;
+}
+[lang='es'] .sl-markdown-content .ab-dragon-levels {
+	font-size: 0.85rem;
+}
+[lang='es'] .sl-markdown-content .ab-dragon-levels th {
+	white-space: normal;
+}
+[lang='es'] .sl-markdown-content .ab-dragon-levels td:first-child small {
+	min-width: 5.25rem;
+}
+
+/* The Spanish names of subclasses and features are longer: they may break at a hyphen. */
+[lang='es'] .sl-markdown-content .ab-subclass-table :is(th:not(:first-child), td a) {
+	white-space: normal;
+	hyphens: auto;
+	overflow-wrap: break-word;
 }
 
 /* Circle of Cataclysm: each element's form, its 14th-level power, and both together. */

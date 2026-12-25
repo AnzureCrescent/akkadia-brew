@@ -10,6 +10,7 @@ import type { ArmorPiece } from '../../lib/dnd/armor';
 import type { Weapon } from '../../lib/dnd/data';
 import { armorRow, FORGE_PAGE, getForging, halfPrice, PLANNER_PAGE, weaponRow } from '../../lib/dnd/forging';
 import { gp } from '../../lib/dnd/forge-fit';
+import { isEs, translator } from '../../lib/es';
 import { withBase } from '../../lib/url';
 
 interface Props {
@@ -25,11 +26,29 @@ const id = weapon ? `w:${weapon.group.id}/${weapon.slug}` : `a:${piece!.slot.id}
 const planner = withBase(`${PLANNER_PAGE}?item=${encodeURIComponent(id)}`);
 const rules = withBase(FORGE_PAGE);
 const noun = weapon ? 'weapon' : 'component';
+const es = isEs(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
+/** The table row, in Spanish: "hachas marciales". "Other" is a weapon in no other row. */
+const rowEs = row && (row.name === 'Other' ? 'otras armas' : tr(row.name).toLowerCase());
 ---
 
 <h2 id="crafting">Crafting</h2>
 {
-	row && half !== null ? (
+	es ? (
+		row && half !== null ? (
+			<p>
+				Fabricar {weapon ? 'esta arma' : 'este componente'} requiere materiales por valor de <strong>{gp(half)} po</strong> (la
+				mitad de su precio), <strong>{row.hours} horas</strong> y una tirada de <strong>CD {row.dc}</strong> ({rowEs} en las
+				tablas de <a href={rules}>Armas y Armaduras</a>). El <a href={planner}>Planificador de Forja</a> le añade un material y
+				modificaciones.
+			</p>
+		) : (
+			<p>
+				La tabla Creación de Armas todavía no incluye este grupo ({tr(weapon!.group.name)}), así que no hay tiempo ni CD para
+				fabricar esta arma. Consulta <a href={rules}>Armas y Armaduras</a>.
+			</p>
+		)
+	) : row && half !== null ? (
 		<p>
 			Making this {noun} takes materials worth <strong>{gp(half)} gp</strong> (half its price),{' '}
 			<strong>{row.hours} hours</strong>, and a <strong>DC {row.dc}</strong> check ({row.name.toLowerCase()} on the{' '}

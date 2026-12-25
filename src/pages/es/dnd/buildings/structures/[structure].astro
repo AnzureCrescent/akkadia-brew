@@ -1,0 +1,14 @@
+---
+/**
+ * One page per structure in Spanish. Address: /es/dnd/buildings/structures/<structure>/. See src/components/dnd/StructurePage.astro.
+ */
+import StructurePage from '../../../../../components/dnd/StructurePage.astro';
+import { getBuildings } from '../../../../../lib/dnd/buildings';
+
+export async function getStaticPaths() {
+	return (await getBuildings()).structures.map((s) => ({ params: { structure: s.anchor } }));
+}
+const { structure } = Astro.params;
+---
+
+<StructurePage structure={structure!} />

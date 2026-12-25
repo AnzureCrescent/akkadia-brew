@@ -1,65 +1,14 @@
 ---
 /**
- * One page per room, built from src/content/dnd/rooms.yaml by src/lib/dnd/buildings.ts. Address:
- * /dnd/buildings/rooms/<room>/. What it's like, what it takes to build, then what it does: always, for
- * the session, and after it. The sidebar marks Rooms (src/route-middleware.ts).
+ * One page per room. Address: /dnd/buildings/rooms/<room>/. See src/components/dnd/RoomPage.astro.
  */
-import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import BuildCost from '../../../../components/dnd/BuildCost.astro';
-import { FOLLOWERS_PAGE, getBuildings, ROOM_KINDS, ROOMS_PAGE } from '../../../../lib/dnd/buildings';
-import { withBase } from '../../../../lib/url';
+import RoomPage from '../../../../components/dnd/RoomPage.astro';
+import { getBuildings } from '../../../../lib/dnd/buildings';
 
 export async function getStaticPaths() {
 	return (await getBuildings()).rooms.map((r) => ({ params: { room: r.anchor } }));
 }
-
-const { rooms, mods } = await getBuildings();
-const r = rooms.find((x) => x.anchor === Astro.params.room)!;
-const anyRoom = mods.filter((m) => !m.room.href);
-const plain = (h: string) => h.replace(/<[^>]+>/g, '');
+const { room } = Astro.params;
 ---
 
-<StarlightPage frontmatter={{ title: r.name, description: plain(r.summaryHtml), tableOfContents: false }}>
-	<p class="ab-eyebrow">
-		<em>{ROOM_KINDS[r.kind].name} room</em> · <a href={withBase(ROOMS_PAGE)}>All rooms</a>
-	</p>
-	<p class="ab-flavor">{r.flavor}</p>
-	<div class="ab-spell__stats">
-		<div><b>Space Points</b><span>{r.points}</span></div>
-		<div><b>Work</b><span>{r.work} days</span></div>
-		<div><b>Followers</b><span>{r.points}</span></div>
-		<div><b>Trade</b><span><a href={withBase(`${FOLLOWERS_PAGE}#trades`)}>{r.trade[0].toUpperCase() + r.trade.slice(1)}</a></span></div>
-	</div>
-	<div class="ab-bfacts">
-		<BuildCost rows={[{ type: r.bill.materials[0][0], value: r.bill.value }]} />
-		{r.home.length > 0 && <p><b>Class room:</b> {r.home.join(', ')}</p>}
-		{r.needs && <p><b>Needs:</b> {r.needs}</p>}
-		{r.also && <p><b>Can also be:</b> {r.also}</p>}
-		{r.freeIn.length > 0 && <p><b>Free with:</b> {r.freeIn.map((s, i) => <>{i > 0 && ', '}<a href={s.href}>{s.name}</a></>)}</p>}
-		{r.many && <p>It can be built more than once.</p>}
-		{anyRoom.length > 0 && <p><b>Modifications for any room:</b> {anyRoom.map((m, i) => <>{i > 0 && ', '}<a href={m.href}>{m.name}</a></>)}</p>}
-	</div>
-	<h2>What It Does</h2>
-	<div class="ab-broom">
-		{r.textHtml && <Fragment set:html={r.textHtml} />}
-		{(r.beforeHtml || r.boons.length > 0) && (
-			<>
-				<h3>For the session</h3>
-				{r.beforeHtml && <Fragment set:html={r.beforeHtml} />}
-				{r.boons.map((b) => <p set:html={`<b>${b.whoHtml}.</b> ${b.getsHtml}`} />)}
-			</>
-		)}
-		{r.afterHtml && (
-			<>
-				<h3>After the session</h3>
-				<Fragment set:html={r.afterHtml} />
-			</>
-		)}
-		{r.mods.length > 0 && (
-			<>
-				<h3>Modifications</h3>
-				{r.mods.map((m) => <p><a href={m.href}><b>{m.name}</b></a>. <Fragment set:html={m.summaryHtml} /></p>)}
-			</>
-		)}
-	</div>
-</StarlightPage>
+<RoomPage room={room!} />

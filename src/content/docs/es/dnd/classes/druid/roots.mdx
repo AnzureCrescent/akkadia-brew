@@ -1,0 +1,188 @@
+---
+title: Círculo de las Raíces
+description: Un Círculo Druídico para herbolarios que preparan remedios naturales para sanar y curar, enredan a los enemigos sin concentrarse y despiertan a una planta como aliada.
+srd: true
+sidebar:
+  order: 3
+---
+
+import BeastTabs from '~/components/dnd/BeastTabs.astro';
+import BeastPanel from '~/components/dnd/BeastPanel.astro';
+
+*Manifiesta la capacidad de las plantas para sanar y revitalizar*
+
+Los druidas del Círculo de las Raíces son herbolarios y botánicos que creen en el desarrollo de bosques frondosos y habitables donde los humanoides puedan vivir junto a la naturaleza y aprovechar sus poderes curativos. Creen que las plantas son la fuerza vital de toda otra vida y que son esenciales para los entornos habitables, no solo para las personas sino también para monstruos y animales.
+
+## Conjuros del Círculo de las Raíces
+
+*Rasgo de Raíces de nivel 2 (nivel 3 para el Druida Alterno)*
+
+Tu conexión con este círculo garantiza que siempre tengas listos ciertos conjuros. Cuando alcanzas un nivel de druida indicado en la tabla Conjuros de Círculo de las Raíces, desde entonces siempre tienes preparados los conjuros de esa fila.
+
+<p class="ab-table-title">Conjuros de Círculo de las Raíces</p>
+
+| Nivel de Druida | Conjuros |
+|:-----------:|:-------|
+| 3 | *piel robliza*, *enmarañar* |
+| 5 | *hablar con las plantas* |
+| 7 | *conjurar seres del bosque* |
+| 9 | *zancada arbórea* |
+
+<div class="ab-note ab-note--box ab-grows">
+	<p class="ab-note__title">A niveles superiores</p>
+	<dl>
+		<dt>Nivel 6: <a href="#deep-roots">Raíces Profundas</a></dt>
+		<dd>Una vez por descanso largo, puedes lanzar uno de estos conjuros sin gastar un espacio de conjuro. Tu <i>enmarañar</i> no necesita concentración, respeta a las criaturas que elijas y da a las demás desventaja en su primera salvación.</dd>
+	</dl>
+</div>
+
+## Remedio Natural
+
+*Rasgo de Raíces de nivel 2 (nivel 3 para el Druida Alterno)*
+
+Obtienes competencia con el kit de herbolario, y tu bonificador de competencia se duplica en cualquier prueba de característica que hagas con él para su propósito.
+
+Con tu kit de herbolario, puedes dedicar 10 minutos a hacer un remedio natural, que conserva su potencia durante 24 horas o hasta que se use. Puedes hacer dos remedios naturales, y recuperas la capacidad de hacerlos cuando terminas un descanso largo. Como acción, puedes aplicarte un remedio natural o aplicarlo a una criatura a 5 pies o menos de ti para hacer una de estas cosas:
+
+- Termina una enfermedad o una condición que afecte al objetivo. La condición puede ser cegado, ensordecido, paralizado o envenenado.
+- Reduce en 2 la [Fatiga](/dnd/exhaust-and-stress/#exhaust) del objetivo.
+- El objetivo recupera puntos de golpe iguales a 2d8 + tu nivel de druida.
+- El objetivo obtiene puntos de golpe temporales iguales a 1d8 + tu nivel de druida, que duran 1 hora.
+
+Puedes hacer tres remedios naturales desde el nivel 6, y cuatro desde el nivel 14.
+
+<div class="ab-note ab-note--box ab-grows">
+	<p class="ab-note__title">A niveles superiores</p>
+	<dl>
+		<dt>Nivel 6</dt>
+		<dd>Puedes hacer tres remedios naturales.</dd>
+		<dt>Nivel 10: <a href="#potent-remedy">Remedio Potente</a></dt>
+		<dd>Cada remedio da dos de las opciones en vez de una, y también puede terminar la condición de hechizado, asustado o petrificado.</dd>
+		<dt>Nivel 14</dt>
+		<dd>Puedes hacer cuatro remedios naturales.</dd>
+	</dl>
+</div>
+
+## Raíces Profundas
+
+*Rasgo de Raíces de nivel 6*
+
+Puedes lanzar uno de los conjuros de nivel 1 o superior que siempre tienes preparados de tus Conjuros de Círculo de las Raíces sin gastar un espacio de conjuro. Una vez que lo haces, no puedes volver a hacerlo hasta que termines un descanso largo.
+
+Además, cuando lanzas *enmarañar*, el conjuro no requiere concentración, y puedes elegir cualquier cantidad de criaturas. Una criatura elegida supera automáticamente su tirada de salvación contra el conjuro, y toda criatura no elegida tiene desventaja en su tirada de salvación inicial.
+
+## Remedio Potente
+
+*Rasgo de Raíces de nivel 10*
+
+Tus remedios naturales ganan potencia. Cada vez que se aplica uno, puedes elegir dos de las opciones de Remedio Natural en vez de una. Además, la opción de terminar una condición también puede terminar la de hechizado, asustado o petrificado.
+
+## Desarraigar
+
+*Rasgo de Raíces de nivel 14 (nivel 18 para el Druida Alterno)*
+
+Tu sintonía con las plantas te permite alzarlas como aliadas. Este rasgo funciona como el conjuro *despertar*, pero solo puede tener como objetivo a una planta, tiene un tiempo de lanzamiento de 1 minuto y no requiere componentes materiales. No hay límite de tiempo para que la planta despertada siga hechizada por ti, pero solo puedes tener una planta despertada a la vez.
+
+Tu planta despertada tiene resistencia al daño contundente, perforante y cortante, y siempre está bajo el efecto de *piel robliza*, que le da una CA de 17. Este efecto no se puede eliminar de ninguna forma.
+
+Una vez que usas este rasgo, o cuando muere tu planta despertada, no puedes volver a usarlo hasta que termines un descanso largo.
+
+### Bloques de Estadísticas de Plantas Despertadas
+
+El conjuro *despertar* deja que el DJ elija las estadísticas de una planta despertada, como las del arbusto despertado o el árbol despertado. Aquí están ambas, con los cambios de Desarraigar ya incluidos: CA 17 por *piel robliza*, y resistencia al daño contundente, perforante y cortante.
+
+<BeastTabs label="Planta despertada">
+
+<BeastPanel name="Arbusto Despertado" anchor="awakened-shrub" tag="Pequeño, se esconde como arbusto" grows={false}>
+
+<div class="ab-statblock">
+
+<p class="ab-statblock__name">Arbusto Despertado</p>
+
+<p class="ab-statblock__type">Planta Pequeña, sin alineamiento</p>
+
+---
+
+**Clase de Armadura** 17 (*piel robliza*, de Desarraigar)
+
+**Puntos de Golpe** 10 (3d6)
+
+**Velocidad** 20 pies
+
+---
+
+| FUE | DES | CON | INT | SAB | CAR |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 3 (−4) | 8 (−1) | 11 (+0) | 10 (+0) | 10 (+0) | 6 (−2) |
+
+---
+
+**Vulnerabilidades al Daño** fuego
+
+**Resistencias al Daño** contundente, perforante, cortante (de Desarraigar)
+
+**Sentidos** Percepción pasiva 10
+
+**Idiomas** un idioma que conozca su creador
+
+**Desafío** 0 (10 PX)
+
+---
+
+***Apariencia Falsa.*** Mientras el arbusto permanece inmóvil, no se distingue de un arbusto normal.
+
+<p class="ab-statblock__section">Acciones</p>
+
+***Zarpazo.*** *Ataque con Arma Cuerpo a Cuerpo:* +1 para impactar, alcance 5 pies, un objetivo. *Impacto:* 1 (1d4 − 1) de daño cortante.
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Árbol Despertado" anchor="awakened-tree" tag="Enorme, pega fuerte" grows={false}>
+
+<div class="ab-statblock">
+
+<p class="ab-statblock__name">Árbol Despertado</p>
+
+<p class="ab-statblock__type">Planta Enorme, sin alineamiento</p>
+
+---
+
+**Clase de Armadura** 17 (*piel robliza*, de Desarraigar)
+
+**Puntos de Golpe** 59 (7d12 + 14)
+
+**Velocidad** 20 pies
+
+---
+
+| FUE | DES | CON | INT | SAB | CAR |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 19 (+4) | 6 (−2) | 15 (+2) | 10 (+0) | 10 (+0) | 7 (−2) |
+
+---
+
+**Vulnerabilidades al Daño** fuego
+
+**Resistencias al Daño** contundente, perforante, cortante (de Desarraigar)
+
+**Sentidos** Percepción pasiva 10
+
+**Idiomas** un idioma que conozca su creador
+
+**Desafío** 2 (450 PX)
+
+---
+
+***Apariencia Falsa.*** Mientras el árbol permanece inmóvil, no se distingue de un árbol normal.
+
+<p class="ab-statblock__section">Acciones</p>
+
+***Golpetazo.*** *Ataque con Arma Cuerpo a Cuerpo:* +6 para impactar, alcance 10 pies, un objetivo. *Impacto:* 14 (3d6 + 4) de daño contundente.
+
+</div>
+
+</BeastPanel>
+
+</BeastTabs>

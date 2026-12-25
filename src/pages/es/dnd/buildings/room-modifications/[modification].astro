@@ -1,0 +1,14 @@
+---
+/**
+ * One page per room modification in Spanish. Address: /es/dnd/buildings/room-modifications/<modification>/. See src/components/dnd/RoomModificationPage.astro.
+ */
+import RoomModificationPage from '../../../../../components/dnd/RoomModificationPage.astro';
+import { getBuildings } from '../../../../../lib/dnd/buildings';
+
+export async function getStaticPaths() {
+	return (await getBuildings()).mods.map((m) => ({ params: { modification: m.anchor } }));
+}
+const { modification } = Astro.params;
+---
+
+<RoomModificationPage modification={modification!} />

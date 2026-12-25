@@ -2,11 +2,13 @@
 /** The Bombs table and every bomb's description. Data: src/content/dnd/bombs/*.md */
 import { render } from 'astro:content';
 import { getDnd } from '../../lib/dnd/data';
+import { alphabetical, isEs } from '../../lib/es';
 import { slugify } from '../../lib/slug';
 
+const abc = alphabetical(Astro.url.pathname);
 const dnd = await getDnd();
 const bombs = await Promise.all(
-	dnd.bombs.map(async (b) => ({ ...b.data, anchor: `${slugify(b.data.name)}-bomb`, Content: (await render(b)).Content })),
+	abc(dnd.bombs, (b) => b.data.name).map(async (b) => ({ ...b.data, anchor: `${slugify(b.data.name)}-bomb`, Content: (await render(b)).Content })),
 );
 ---
 
@@ -14,7 +16,7 @@ const bombs = await Promise.all(
 	<table class="ab-table ab-table--compact">
 		<thead>
 			<tr>
-				<th>Bomb</th>
+				<th>{isEs(Astro.url.pathname) ? 'Bomba' : 'Bomb'}</th>
 				<th class="ab-c">Cost</th>
 				<th>Damage</th>
 				<th class="ab-c">Save</th>
@@ -24,7 +26,7 @@ const bombs = await Promise.all(
 			{
 				bombs.map((b) => (
 					<tr>
-						<td>
+						<td translate="no">
 							<a class="ab-weapon-link" href={`#${b.anchor}`}>{b.name}</a>
 						</td>
 						<td class="ab-c">{b.cost}</td>

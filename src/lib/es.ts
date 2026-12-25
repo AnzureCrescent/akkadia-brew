@@ -18,6 +18,14 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
+import { getArmor } from './dnd/armor';
+import { getBuildings } from './dnd/buildings';
+import { getDnd } from './dnd/data';
+import { getEchoes } from './dnd/echoes';
+import { getGrafts } from './dnd/grafts';
+import { getMagicItems } from './dnd/magic-items';
+import { getSpells } from './dnd/spells';
+import { lookUp, NAMES, nameOf } from './es-tables.mjs';
 import { normalizePath, stripBase, withBase } from './url';
 
 /** Whether a page is on the Spanish side. */
@@ -31,14 +39,28 @@ export function toEnglish(href: string): string {
 }
 
 let slugs: Promise<Set<string>> | undefined;
-/** The D&D pages that have an /es/ address: every page in src/content/docs/dnd/. Item, spell and weapon pages don't. */
+/** The D&D pages that have an /es/ address: every page in src/content/docs/dnd/, and every page made from data (spells, weapons, armor, magic items, echoes, grafts, rooms, structures). */
 export function spanishAddresses(): Promise<Set<string>> {
-	const load = async () =>
-		new Set((await getCollection('docs')).map((d) => d.id).filter((id) => id === 'dnd' || id.startsWith('dnd/')));
+	const load = async () => {
+		const docs = (await getCollection('docs')).map((d) => d.id).filter((id) => id === 'dnd' || id.startsWith('dnd/'));
+		const { rooms, mods, structures } = await getBuildings();
+		const cards = [
+			...(await getSpells()).spells,
+			...(await getDnd()).weapons,
+			...(await getArmor()).pieces,
+			...(await getMagicItems()).pages,
+			...(await getEchoes()).echoes,
+			...(await getGrafts()).families,
+			...rooms,
+			...mods,
+			...structures,
+		];
+		return new Set([...docs, ...cards.map((c) => stripBase(c.href).replace(/\/$/, ''))]);
+	};
 	return import.meta.env.DEV ? load() : (slugs ??= load());
 }
 
-/** Where the language button goes. From a page with no Spanish address (a spell, a weapon), to the list it's in. */
+/** Where the language button goes. From a page with no Spanish address, to the list it's in. */
 export async function otherLanguage(pathname: string): Promise<string> {
 	if (isEs(pathname)) return toEnglish(pathname);
 	const known = await spanishAddresses();
@@ -63,13 +85,13 @@ const WORDS: Record<string, string> = {
 	'movement and action': 'Movimiento y acción',
 	'reaction or opportunity attack': 'Reacción o ataque de oportunidad',
 	'attack or opportunity attack': 'Ataque o ataque de oportunidad',
-	'not finesse': 'Sin Finesse',
+	'not finesse': 'Sin Sutil',
 	finesse: 'Finesse',
-	'finesse or parry': 'Finesse o Parry',
-	'reach or polearm': 'Reach o arma de asta',
+	'finesse or parry': 'Sutil o Parada',
+	'reach or polearm': 'Alcance o arma de asta',
 	bludgeoning: 'Contundente',
-	'piercing, not heavy or light': 'Perforante, sin Heavy ni Light',
-	'heavy or sundering': 'Heavy o Sundering',
+	'piercing, not heavy or light': 'Perforante, sin Pesada ni Ligera',
+	'heavy or sundering': 'Pesada o Quebradora',
 	'ranged weapon': 'Arma a distancia',
 	'free hand': 'Mano libre',
 	'restrained target': 'Objetivo apresado',
@@ -85,12 +107,78 @@ const WORDS: Record<string, string> = {
 /** say(true, 'Free hand') -> 'Mano libre' */
 export const say = (es: boolean, english: string) => (es ? (WORDS[english.toLowerCase()] ?? english) : english);
 
+const STRUCTURES: Record<string, string> = { Light: 'Ligera', Medium: 'Media', Heavy: 'Pesada' };
+/** An armor structure. Not in the dictionary, because Light and Heavy are weapon properties too. */
+export const structure = (es: boolean, english: string) => (es ? (STRUCTURES[english] ?? english) : english);
+
 let phrases: Record<string, string> | undefined;
-/** Every phrase in src/content/es/dnd/tables/. */
+/** Every phrase in src/content/es/dnd/tables/, and the names in names.yaml. */
 export function tableWords(): Record<string, string> {
 	const dir = join(process.cwd(), 'src/content/es/dnd/tables');
-	const load = () => Object.assign({}, ...readdirSync(dir).map((f) => parse(readFileSync(join(dir, f), 'utf8')) ?? {}));
+	const load = () =>
+		Object.assign({}, ...readdirSync(dir).map((f) => parse(readFileSync(join(dir, f), 'utf8')) ?? {}), {
+			[NAMES]: parse(readFileSync(join(dir, '../names.yaml'), 'utf8')),
+		});
 	return import.meta.env.DEV ? load() : (phrases ??= load());
+}
+
+let graftWords: Record<string, string> | undefined;
+/** A graft's text in Spanish, from src/content/es/dnd/graft-texts.yaml: paragraph by paragraph, item by item. */
+export function graftTextEs(text: string): string {
+	const file = join(process.cwd(), 'src/content/es/dnd/graft-texts.yaml');
+	if (!graftWords || import.meta.env.DEV) graftWords = parse(readFileSync(file, 'utf8')) as Record<string, string>;
+	const words = graftWords;
+	const out: string[] = [];
+	for (const chunk of text.trim().split(/\n\s*\n/)) {
+		const lines: string[] = [];
+		let para: string[] = [];
+		const flush = () => {
+			const whole = para.join(' ');
+			if (whole) lines.push(words[whole] ?? whole);
+			para = [];
+		};
+		for (const line of chunk.split('\n').map((l) => l.trim()).filter(Boolean)) {
+			const item = /^(- |\d+\. )(.*)$/.exec(line);
+			if (item) {
+				flush();
+				lines.push(item[1] + (words[item[2]] ?? item[2]));
+			} else para.push(line);
+		}
+		flush();
+		out.push(lines.join('\n'));
+	}
+	return out.join('\n\n');
+}
+
+/**
+ * For text a planner's script writes from the data: a function that puts a phrase or a name into Spanish
+ * on the Spanish side. `kind` is for a name two things share: tr('Light', 'spell') is Luz.
+ */
+export function translator(pathname: string): (phrase: string, kind?: string) => string {
+	if (!isEs(pathname)) return (phrase) => phrase;
+	const words = tableWords();
+	return (phrase, kind) => {
+		const key = phrase.replace(/[‘’]/g, "'");
+		return (kind && nameOf(words, key, kind)) || (lookUp(words, key) ?? phrase);
+	};
+}
+
+/**
+ * Lists written A to Z in English, A to Z in Spanish on the Spanish side. A list in parts (by level, then
+ * A to Z) keeps its parts: each stretch that was in order in English is put in order by itself.
+ *   const abc = alphabetical(Astro.url.pathname);   abc(spells, (s) => s.name, 'spell')
+ */
+export function alphabetical(pathname: string) {
+	const tr = translator(pathname);
+	return <T>(list: readonly T[], name: (item: T) => string, kind?: string): T[] => {
+		if (!isEs(pathname)) return [...list];
+		const parts: T[][] = [];
+		list.forEach((item, i) => {
+			if (i && name(list[i - 1]).localeCompare(name(item), 'en', { sensitivity: 'base' }) <= 0) parts.at(-1)!.push(item);
+			else parts.push([item]);
+		});
+		return parts.flatMap((part) => part.sort((a, b) => tr(name(a), kind).localeCompare(tr(name(b), kind), 'es', { sensitivity: 'base' })));
+	};
 }
 
 /* ---- Is a translation still up to date? ---- */

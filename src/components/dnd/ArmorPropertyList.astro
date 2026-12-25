@@ -2,10 +2,12 @@
 /** Every armor property, A to Z, with the pieces that have it. Data: src/content/dnd/armor-properties/*.md */
 import { render } from 'astro:content';
 import { getArmor } from '../../lib/dnd/armor';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 const armor = await getArmor();
 const items = await Promise.all(
-	armor.properties.map(async (p) => {
+	abc(armor.properties, (p) => p.name).map(async (p) => {
 		const { Content } = await render(p.entry);
 		const users = armor.pieces.filter((piece) => piece.properties.some((t) => armor.propertyByKey.get(t.key) === p));
 		return { p, Content, users };
@@ -20,7 +22,7 @@ const items = await Promise.all(
 {
 	items.map(({ p, Content, users }) => (
 		<section class="ab-property">
-			<h3 id={p.anchor}>
+			<h3 id={p.anchor} translate="no">
 				{p.name}
 				{p.special && <span class="ab-badge">Special · {p.special}</span>}
 			</h3>

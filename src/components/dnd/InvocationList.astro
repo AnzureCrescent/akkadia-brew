@@ -83,7 +83,7 @@ const pactRules = [
 		<div class="ab-chips" role="group" aria-labelledby="ab-inv-pacts-label">
 			{
 				PACTS.map((p) => (
-					<button type="button" class="ab-chip" data-pact={p.key} aria-pressed="false">
+					<button type="button" class="ab-chip" data-pact={p.key} aria-pressed="false" translate="no">
 						{p.name}
 					</button>
 				))
@@ -150,10 +150,13 @@ const pactRules = [
 <InvocationTable rows={rows} />
 
 <script>
+	import { searchable, t } from '../../lib/es-client';
+
 	const tools = document.querySelector<HTMLElement>('[data-ab-inv-tools]');
 	if (tools) {
 		const table = document.querySelector<HTMLElement>('[data-ab-inv-table]')!;
 		const items = [...document.querySelectorAll<HTMLDetailsElement>('details.ab-inv')];
+		searchable(items);
 		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
 		const works = tools.querySelector<HTMLSelectElement>('[data-works]')!;
 		const patron = tools.querySelector<HTMLSelectElement>('[data-patron]')!;
@@ -176,7 +179,7 @@ const pactRules = [
 			const shown = items.filter((i) => getComputedStyle(i).display !== 'none').length;
 			table.hidden = shown === 0;
 			empty.hidden = shown > 0;
-			count.textContent = shown === total ? `${total} invocations` : `${shown} of ${total} shown`;
+			count.textContent = shown === total ? `${total} ${t('invocations', 'invocaciones')}` : t(`${shown} of ${total} shown`, `${shown} de ${total}`);
 		}
 
 		/** Opens the row a #link points at, and keeps it shown even if the filters hide it. */

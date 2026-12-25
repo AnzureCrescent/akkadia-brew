@@ -1,0 +1,66 @@
+---
+title: Armas
+description: Armas avanzadas para la Torre de Akkadia, con sus competencias, grupos de armas, munición, bombas y propiedades.
+---
+
+import SectionCards from '~/components/SectionCards.astro';
+import WeaponGroupCards from '~/components/dnd/WeaponGroupCards.astro';
+
+Aquí están reunidas todas las armas que se usan en la Torre de Akkadia: armas avanzadas cuerpo a cuerpo y a distancia, armas cambiante, munición y bombas, seguidas de las propiedades que las hacen funcionar. Estas armas existen junto a las del *Manual del Jugador*. Para hacer una tú, con un material con nombre propio o con modificaciones, mira [Armas y Armaduras](/dnd/crafting/weapons-and-armor/) en Fabricación.
+
+¿Buscas un arma? [Todas las armas](/dnd/weapons/all/) las muestra todas en una tabla que puedes filtrar y ordenar, y la barra de búsqueda de arriba encuentra cualquier arma por su nombre.
+
+## Armas Avanzadas
+
+Este compendio presenta una variedad de armas adicionales para tus personajes. No sustituyen a las armas del *Manual del Jugador*; existen junto a ellas. Cuando consigues un arma, puedes elegir su versión estándar o la versión avanzada que se describe aquí.
+
+Ten en cuenta que estas armas suelen hacer más cosas que las básicas. Se espera que los jugadores aprendan lo que pueden hacer sus armas, en lugar de que el Director de Juego lo explique cada vez.
+
+Cada arma viene con propiedades que describen sus usos especiales, todas explicadas en [Propiedades de Armas](/dnd/weapons/properties/). Además, cada arma tiene su propia página, que explica por completo cada una de sus propiedades.
+
+### Cómo Leer las Tablas
+
+Las armas se agrupan por tipo, como hachas, hojas o armas de asta, y cada tipo se divide en armas simples, marciales y exóticas, cada una con su propia tabla. Las armas de fuego se agrupan por época, y toda arma de fuego es exótica. Dentro de cada tabla, las armas aparecen en orden alfabético, así que las variantes, como "Espada ancha" y "Espada bastarda", quedan una junto a otra.
+
+## Competencias con Armas
+
+Además de sus armas habituales, algunas clases han aprendido a empuñar otras. La tabla de Competencias Adicionales con Armas muestra las armas que estas clases añaden a sus competencias. Una palabra entre paréntesis reduce el grupo: *hojas (ligera)* significa hojas con la propiedad ligera.
+
+Las armas exóticas son un grado aparte. Ninguna clase es competente con ellas, y las líneas de esta tabla nunca las incluyen. Cada arma exótica se tiene que aprender por separado, de una en una, u obtenerse con una dote.
+
+| Clase | Armas adicionales |
+|:------|:--------|
+| Artífice | Todas las ballestas |
+| Bardo | Armas marciales (sutil) |
+| Clérigo | Armas flexibles (mayales), armas contundentes marciales |
+| Monje | Hojas (ligera), armas flexibles (cadenas), armas de asta (todas las lanzas), otras armas marciales a distancia (cerbatanas) |
+| Pícaro | Armas marciales (sutil) |
+| Hechicero | Hojas simples, armas arrojadizas simples, ballestas ligeras (estándar, doble y de repetición), armas de asta simples (no letal) |
+| Brujo | Armas flexibles marciales (cadenas) |
+| Mago | Hojas simples, armas arrojadizas simples, ballestas ligeras (estándar, doble y de repetición), armas de asta simples (no letal) |
+
+## Armas Cuerpo a Cuerpo
+
+<WeaponGroupCards type="Melee" />
+
+## Armas a Distancia
+
+Las armas a distancia se agrupan igual que las armas cuerpo a cuerpo, salvo las armas de fuego, que se agrupan por época. Los arcos, las ballestas, las cerbatanas, las hondas y las armas de fuego disparan la munición que aparece en [Munición](/dnd/weapons/ammunition/). Algunos grupos también dan propiedades adicionales a todas sus armas:
+
+- Las **armas arrojadizas** obtienen la propiedad [arrojadiza](/dnd/weapons/properties/#thrown).
+- Las **armas de fuego medievales** obtienen [encasquillamiento](/dnd/weapons/properties/#misfire) (2) y [quebradora](/dnd/weapons/properties/#sundering) (3).
+- Las **armas de fuego renacentistas** obtienen encasquillamiento (1) y [velocidad](/dnd/weapons/properties/#velocity).
+- Las **armas de fuego industriales y modernas** obtienen velocidad.
+
+<WeaponGroupCards type="Ranged" />
+
+## Equipo y Reglas
+
+<SectionCards
+	cards={[
+		{ title: 'Armas Cambiantes', text: 'Dos armas en una, que se cambian entre ataques.', href: '/dnd/weapons/switch/' },
+		{ title: 'Munición', text: 'Flechas, virotes, balas, perdigones, granadas y cohetes.', href: '/dnd/weapons/ammunition/' },
+		{ title: 'Bombas', text: 'Variantes de bomba y qué pasa cuando una bomba falla.', href: '/dnd/weapons/bombs/' },
+		{ title: 'Propiedades de Armas', text: 'Todas las propiedades de la A a la Z, con la CD de Maestría con Armas.', href: '/dnd/weapons/properties/' },
+	]}
+/>

@@ -37,12 +37,12 @@ const label = (id: string) => ABILITIES.find((a) => a.id === id)!;
 				{
 					affinities.map((a) => (
 						<tr data-ability={a.ability}>
-							<td>
+							<td translate="no">
 								<a class="ab-weapon-link" href={`#${a.anchor}`}>
 									{a.name}
 								</a>
 							</td>
-							<td data-l="Whetblade">
+							<td data-l="Whetblade" translate="no">
 								<a class="ab-prop" href={`#${a.whetblade.anchor}`}>
 									{a.whetblade.name.replace(/ Whetblade$/, '')}
 								</a>

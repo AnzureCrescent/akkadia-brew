@@ -26,7 +26,6 @@ const items = await Promise.all(
 		<section class="ab-option">
 			<h3 id={o.anchor}>
 				{spanish ?? o.name}
-				{spanish && spanish !== o.name && <small class="ab-en" lang="en">{o.name}</small>}
 			</h3>
 			<OptionCost line={o.uses} />
 			<Content />

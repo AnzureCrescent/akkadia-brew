@@ -1,0 +1,55 @@
+---
+/**
+ * One page per room modification, built from src/content/dnd/room-modifications.yaml by
+ * src/lib/dnd/buildings.ts. Address: /dnd/buildings/room-modifications/<modification>/. The sidebar marks
+ * Rooms, whose page lists them (src/route-middleware.ts).
+ *
+ * Used by src/pages/dnd/buildings/room-modifications/[modification].astro and src/pages/es/dnd/buildings/room-modifications/[modification].astro. The Spanish page is this one
+ * with its words changed: from src/content/es/dnd/ (names.yaml and tables/), put in by src/middleware.ts.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import BuildCost from './BuildCost.astro';
+import ModOptions from './ModOptions.astro';
+import { getBuildings, optionRange, ROOMS_PAGE } from '../../lib/dnd/buildings';
+import { withBase } from '../../lib/url';
+import { isEs, translator } from '../../lib/es';
+
+interface Props {
+	modification: string;
+}
+const es = isEs(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
+const m = (await getBuildings()).mods.find((x) => x.anchor === Astro.props.modification)!;
+const [low, high] = optionRange(m.options);
+const gp = (n: number) => n.toLocaleString('en-US');
+---
+
+<StarlightPage frontmatter={{ title: tr(m.name), description: tr(m.flavor), tableOfContents: false, srd: m.srd }}>
+	<p class="ab-eyebrow">
+		<em>Room modification</em> · <a href={withBase(`${ROOMS_PAGE}#room-modifications`)}>All room modifications</a>
+	</p>
+	<p class="ab-flavor">{m.flavor}</p>
+	<div class="ab-spell__stats">
+		<div><b>Room</b><span>{m.room.href ? <a href={m.room.href}>{m.room.name}</a> : m.room.name}</span></div>
+		<div><b>Work</b><span>{m.work} days</span></div>
+		<div><b>Space Points</b><span>{es ? 'Ninguno' : 'None'}</span></div>
+		<div><b>Followers</b><span>{es ? 'Ninguno' : 'None'}</span></div>
+	</div>
+	<div class="ab-bfacts">
+		{m.options.length > 0 ? (
+			es ? <p><b>Precio:</b> de {gp(low)} a {gp(high)} po <a href={withBase('dnd/crafting/#material-value')}>en materiales</a>, según {m.option === 'Trap' ? 'la trampa' : 'el conjuro'}</p> :
+			<p><b>Price:</b> {gp(low)} to {gp(high)} gp <a href={withBase('dnd/crafting/#material-value')}>worth</a> of materials, depending on the {m.option!.toLowerCase()}</p>
+		) : (
+			<BuildCost rows={m.materials} />
+		)}
+		{m.needs && (es ? <p>{tr(`Needs ${m.needs}`)}.</p> : <p><b>Needs:</b> {m.needs}</p>)}
+	</div>
+	<h2>What It Does</h2>
+	<div class="ab-broom" set:html={m.html} />
+	{m.options.length > 0 && (
+		<>
+			<h2>The {m.option}s</h2>
+			<ModOptions option={m.option!} options={m.options} />
+		</>
+	)}
+</StarlightPage>

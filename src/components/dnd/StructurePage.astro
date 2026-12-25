@@ -1,0 +1,47 @@
+---
+/**
+ * One page per structure, built from src/content/dnd/structures.yaml by src/lib/dnd/buildings.ts. Address:
+ * /dnd/buildings/structures/<structure>/. The sidebar marks Structures (src/route-middleware.ts).
+ *
+ * Used by src/pages/dnd/buildings/structures/[structure].astro and src/pages/es/dnd/buildings/structures/[structure].astro. The Spanish page is this one
+ * with its words changed: from src/content/es/dnd/ (names.yaml and tables/), put in by src/middleware.ts.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import BuildCost from './BuildCost.astro';
+import { getBuildings, PLANNER_PAGE, STRUCTURES_PAGE } from '../../lib/dnd/buildings';
+import { withBase } from '../../lib/url';
+import { isEs, translator } from '../../lib/es';
+
+interface Props {
+	structure: string;
+}
+const es = isEs(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
+const s = (await getBuildings()).structures.find((x) => x.anchor === Astro.props.structure)!;
+const room = s.room === 'any' ? undefined : s.room;
+---
+
+<StarlightPage frontmatter={{ title: tr(s.name), description: tr(s.flavor), tableOfContents: false }}>
+	<p class="ab-eyebrow">
+		<em>Structure</em> · <a href={withBase(STRUCTURES_PAGE)}>All structures</a> · <a href={withBase(`${PLANNER_PAGE}?s=${s.anchor}`)}>Plan this one</a>
+	</p>
+	<p class="ab-flavor">{s.flavor}</p>
+	<div class="ab-broom" set:html={s.html} />
+	<div class="ab-spell__stats">
+		<div><b>Space Points</b><span>{s.points}</span></div>
+		<div><b>Work</b><span>{s.work} days</span></div>
+		<div><b>Followers</b><span>{s.points > 1 && (es ? 'Hasta ' : 'Up to ')}{s.points}</span></div>
+		<div><b>Free room</b><span>{room ? <a href={room.href}>{room.name}</a> : s.room === 'any' ? 'Any room' : 'None'}</span></div>
+	</div>
+	<div class="ab-bfacts">
+		<BuildCost rows={[{ type: s.bill.materials[0][0], value: s.bill.value }]} />
+	</div>
+	{room && (
+		<>
+			<h2>Its Free Room</h2>
+			<div class="ab-broom">
+				<p><a href={room.href}><b>{tr(room.name)}</b></a>. <span set:html={room.summaryHtml} /></p>
+			</div>
+		</>
+	)}
+</StarlightPage>

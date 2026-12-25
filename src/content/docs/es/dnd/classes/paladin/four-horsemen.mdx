@@ -1,0 +1,241 @@
+---
+title: Juramento de los Cuatro Jinetes
+description: Un Juramento Sagrado para paladines que encarnan a Peste, Guerra, Hambre o Muerte, y anuncian el fin de una era para abrir paso a la siguiente.
+srd: true
+sidebar:
+  order: 1
+---
+
+import HorsemanPicker from '~/components/dnd/HorsemanPicker.astro';
+
+El Juramento de los Cuatro Jinetes llama a quienes encarnan las fuerzas primordiales de la destrucción y anuncian el fin de una era para abrir paso a la siguiente. Estos paladines son avatares de los Cuatro Jinetes: Peste, Guerra, Hambre y Muerte. Cada paladín elige uno de estos arquetipos y canaliza su poder para traer al mundo miedo, juicio y un cambio inevitable.
+
+<HorsemanPicker />
+
+## Principios de los Cuatro Jinetes
+
+Los paladines que juran el Juramento de los Cuatro Jinetes siguen estos principios, con ligeras variaciones según el Jinete elegido.
+
+***Inevitabilidad.*** Todo termina. Acepta esta verdad y úsala para guiar tu camino.
+
+***Equilibrio Mediante la Destrucción.*** La destrucción sin propósito es caos. Cada acto de ruina debe servir a un propósito mayor.
+
+***Alimenta el Ciclo.*** Reconoce tu papel en el ciclo cósmico de decadencia y renovación.
+
+***Juicio.*** Los fuertes deben ejercer el poder con responsabilidad; a los débiles se les debe dar la oportunidad de demostrar su valía.
+
+Cada Jinete añade un principio ligado a su aspecto:
+
+<p data-horseman="pestilence">***Peste.*** Difunde el conocimiento de la fragilidad del mundo y de la resistencia que hace falta para sobrevivir.</p>
+
+<p data-horseman="war">***Guerra.*** Esfuérzate por vencer toda oposición y demuestra que la fuerza es absoluta.</p>
+
+<p data-horseman="famine">***Hambre.*** Enseña a otros el valor del sustento negándoselo cuando sea necesario.</p>
+
+<p data-horseman="death">***Muerte.*** Asegúrate de que todo encuentre su descanso final cuando llegue su hora.</p>
+
+## Conjuros de Juramento
+
+*Rasgo de Cuatro Jinetes de nivel 3*
+
+Cuando haces este juramento, elige un Jinete del Apocalipsis del que sacar poder: Peste, Guerra, Hambre o Muerte.
+
+Obtienes conjuros de juramento a los niveles de paladín indicados en la tabla Conjuros de Juramento de los Cuatro Jinetes: los de la columna Todos y los de la columna de tu Jinete.
+
+<p class="ab-table-title">Conjuros de Juramento de los Cuatro Jinetes</p>
+
+<div class="ab-horsemen-spells">
+
+| Nivel de Paladín | Todos | Peste | Guerra | Hambre | Muerte |
+|:-------------:|:----|:-----------|:----|:-------|:------|
+| 3 | *causar miedo* | [*mala sangre*](/dnd/spells/1st-level/bad-blood/) | *castigo iracundo* | [*maldición putrefacta*](/dnd/spells/1st-level/rotting-curse/) | *rayo de enfermedad* |
+| 5 | *encontrar corcel* | [*vapores virulentos*](/dnd/spells/2nd-level/vicious-vapors/) | [*contraataque instantáneo*](/dnd/spells/2nd-level/instant-counter/) | *rayo de debilitamiento* | [*ola profana*](/dnd/spells/2nd-level/unholy-wave/) |
+| 9 | *manto del cruzado* | *nube apestosa* | *enemigos por doquier* | [*descomposición y desecación*](/dnd/spells/3rd-level/decay-and-desiccation/) | *toque vampírico* |
+| 13 | *castigo tambaleante* | *resplandor nauseabundo* | [*cortador dimensional*](/dnd/spells/4th-level/dimension-cutter/) | *marchitar* | [*guja de llama negra*](/dnd/spells/4th-level/black-flame-glaive/) |
+| 17 | *onda destructora* | *contagio* | [*arma vorpal*](/dnd/spells/5th-level/vorpal-weapon/) | [*maldición de impotencia*](/dnd/spells/5th-level/curse-of-impotence/) | [*maldición asesina*](/dnd/spells/5th-level/killing-curse/) |
+
+</div>
+
+## Canalizar Divinidad
+
+*Rasgo de Cuatro Jinetes de nivel 3*
+
+Obtienes las dos opciones siguientes de Canalizar Divinidad.
+
+<div class="ab-traits">
+
+***Heraldo de los Jinetes.*** Invocas la esencia de tu Jinete. El efecto depende del Jinete que elegiste:
+
+<ul>
+	<li data-horseman="pestilence">***Peste.*** Como acción, desatas una oleada de energía nociva. Cada criatura de tu elección que puedas ver a 10 pies o menos de ti debe superar una tirada de salvación de Constitución o queda envenenada durante 1 minuto. Mientras está envenenada así, una criatura recibe daño radiante o necrótico (a tu elección) igual a tu modificador de Carisma al inicio de cada uno de sus turnos.</li>
+	<li data-horseman="war">***Guerra.*** Como acción, emanas una presencia que enfurece. Cada criatura de tu elección que puedas ver a 30 pies o menos de ti debe superar una tirada de salvación de Sabiduría o enloquece de rabia. En cada uno de sus turnos mientras está así, la criatura debe usar su acción para atacar a la criatura más cercana que pueda ver. Si puede hacer más de un ataque (con Ataque Extra o Multiataque, por ejemplo), debe hacerlos todos, y pasa a la siguiente criatura más cercana cuando su objetivo actual cae a 0 puntos de golpe. Si tiene más de un objetivo posible, ataca a uno al azar. La criatura puede repetir la tirada al final de cada uno de sus turnos, y el efecto termina para ella si la supera. El efecto también termina si empieza su turno sin otras criaturas a 30 pies o menos de ella.</li>
+	<li data-horseman="famine">***Hambre.*** Como acción, maldices el área a 20 pies o menos de ti y creas una zona de escasez durante 1 minuto. La zona se mueve contigo. Cada criatura hostil en la zona debe superar una tirada de salvación de Constitución o tiene desventaja en las tiradas de ataque y las tiradas de salvación mientras esté en ella. Una criatura hace esta tirada solo una vez, la primera vez que está en la zona: cuando la creas, o la primera vez que entra en ella o empieza su turno ahí.</li>
+	<li data-horseman="death">***Muerte.*** Como acción adicional, marcas para juicio a una criatura que puedas ver a 30 pies o menos de ti, y aparece sobre ella una marca con forma de guadaña. Tienes ventaja en las tiradas de ataque contra la criatura durante 1 minuto, o hasta que caiga a 0 puntos de golpe o quede inconsciente. Si cae a 0 puntos de golpe antes de que acabe el minuto, puedes transferir la marca a otra criatura a 30 pies o menos de ti (sin requerir una acción).</li>
+</ul>
+
+***Golpe Apocalíptico.*** Cuando impactas a una criatura con un ataque con arma cuerpo a cuerpo, puedes usar tu Canalizar Divinidad para invocar el poder de tu Jinete. El objetivo recibe 2d10 de daño extra y sufre un efecto según tu Jinete:
+
+<ul>
+	<li data-horseman="pestilence">***Peste.*** El objetivo debe superar una tirada de salvación de Constitución o queda envenenado durante 1 minuto.</li>
+	<li data-horseman="war">***Guerra.*** El objetivo debe superar una tirada de salvación de Fuerza o cae derribado.</li>
+	<li data-horseman="famine">***Hambre.*** La velocidad del objetivo se reduce a 0 hasta el inicio de su próximo turno.</li>
+	<li data-horseman="death">***Muerte.*** El objetivo debe superar una tirada de salvación de Sabiduría o queda asustado durante 1 minuto.</li>
+</ul>
+
+</div>
+
+<p class="ab-table-note">Un Paladín Alterno, que no tiene Canalizar Divinidad, gasta 2 de Fervor Divino para usar una de estas opciones, y sus tiradas de salvación usan la CD de salvación de sus conjuros.</p>
+
+## Aura de los Jinetes
+
+*Rasgo de Cuatro Jinetes de nivel 7*
+
+Irradias un aura que refleja a tu Jinete. El aura se extiende 10 pies desde ti, y está activa mientras estés consciente.
+
+<div class="ab-traits">
+
+<p data-horseman="pestilence">***Peste.*** Cuando una criatura hostil empieza su turno en el aura, recibe daño de veneno igual a tu modificador de Carisma. Este daño aumenta al doble de tu modificador de Carisma a nivel 18.</p>
+
+<p data-horseman="war">***Guerra.*** Los aliados en el aura tienen ventaja en las tiradas de iniciativa y en las tiradas de salvación contra quedar asustados.</p>
+
+<p data-horseman="famine">***Hambre.*** Las criaturas hostiles en el aura no pueden recuperar puntos de golpe.</p>
+
+<p data-horseman="death">***Muerte.*** Cuando muere una criatura Pequeña o mayor a 10 pies o menos de ti, tú o un aliado en el aura obtiene puntos de golpe temporales iguales a tu modificador de Carisma + tu nivel de paladín.</p>
+
+</div>
+
+A nivel 18, el alcance de esta aura aumenta a 30 pies.
+
+## Juicio del Jinete
+
+*Rasgo de Cuatro Jinetes de nivel 15*
+
+Obtienes un beneficio según tu Jinete.
+
+<div class="ab-traits">
+
+<p data-horseman="pestilence">***Peste.*** Una criatura envenenada por ti tiene desventaja en las tiradas de salvación contra tus conjuros y capacidades.</p>
+
+<p data-horseman="war">***Guerra.*** Cuando te impacta un ataque cuerpo a cuerpo, puedes usar tu reacción para hacer un ataque con arma cuerpo a cuerpo con ventaja contra el atacante.</p>
+
+<p data-horseman="famine">***Hambre.*** Cuando una criatura a 10 pies o menos de ti hace una tirada de salvación, puedes usar tu reacción para imponer desventaja en la tirada.</p>
+
+<p data-horseman="death">***Muerte.*** Cuando te reducen a 0 puntos de golpe pero no mueres en el acto, puedes usar tu reacción para hacer un ataque con arma cuerpo a cuerpo. Si impacta, recuperas puntos de golpe iguales a la mitad del daño que hace.</p>
+
+</div>
+
+## Aspecto del Apocalipsis
+
+*Rasgo de Cuatro Jinetes de nivel 20*
+
+Como acción, puedes transformarte en un heraldo del apocalipsis. Durante 1 minuto, obtienes el siguiente beneficio según tu Jinete.
+
+<div class="ab-traits">
+
+<p data-horseman="pestilence">***Peste.*** Al inicio de cada uno de tus turnos, cada criatura de tu elección a 30 pies o menos de ti debe superar una tirada de salvación de Constitución contra la CD de salvación de tus conjuros de paladín o recibe 3d10 de daño necrótico y queda envenenada hasta el final de tu próximo turno.</p>
+
+<p data-horseman="war">***Guerra.*** Tus ataques con arma hacen un golpe crítico con un 18–20, y hacen 2d8 de daño radiante extra al impactar.</p>
+
+<p data-horseman="famine">***Hambre.*** Cuando impactas a una criatura con un ataque con arma cuerpo a cuerpo, debe superar una tirada de salvación de Constitución contra la CD de salvación de tus conjuros de paladín o gana 1 de [Fatiga](/dnd/exhaust-and-stress/#exhaust).</p>
+
+<p data-horseman="death">***Muerte.*** Tus ataques hacen 2d8 de daño necrótico extra al impactar, y cuando reduces a una criatura a 0 puntos de golpe, puedes alzarla como un zombi bajo tu control durante 1 hora. Usa el [bloque de estadísticas del zombi](#zombie) y obedece tus órdenes habladas.</p>
+
+</div>
+
+Una vez que usas este rasgo, no puedes volver a usarlo hasta que termines un descanso largo.
+
+<div data-horseman="death">
+
+### Zombi
+
+Las criaturas que alzas con Aspecto del Apocalipsis (Muerte) usan este bloque de estadísticas.
+
+<div class="ab-statblock">
+
+<p class="ab-statblock__name">Zombi</p>
+
+<p class="ab-statblock__type">Muerto viviente Mediano, neutral malvado</p>
+
+---
+
+**Clase de Armadura** 8
+
+**Puntos de Golpe** 22 (3d8 + 9)
+
+**Velocidad** 20 pies
+
+---
+
+| FUE | DES | CON | INT | SAB | CAR |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 13 (+1) | 6 (−2) | 16 (+3) | 3 (−4) | 6 (−2) | 5 (−3) |
+
+---
+
+**Tiradas de Salvación** Sab +0
+
+**Inmunidades al Daño** veneno
+
+**Inmunidades a Condiciones** envenenado
+
+**Sentidos** visión en la oscuridad 60 pies, Percepción pasiva 8
+
+**Idiomas** entiende todos los idiomas que hablaba en vida, pero no puede hablar
+
+**Desafío** 1/4 (50 PX)
+
+---
+
+***Fortaleza de Muerto Viviente.*** Si un daño reduce al zombi a 0 puntos de golpe, debe hacer una tirada de salvación de Constitución con una CD de 5 + el daño recibido, a menos que el daño sea radiante o de un golpe crítico. Si la supera, el zombi queda con 1 punto de golpe en su lugar.
+
+<p class="ab-statblock__section">Acciones</p>
+
+***Golpetazo.*** *Ataque con Arma Cuerpo a Cuerpo:* +3 para impactar, alcance 5 pies, un objetivo. *Impacto:* 4 (1d6 + 1) de daño contundente.
+
+</div>
+
+</div>
+
+## Los Jinetes de un Vistazo
+
+Lo que te da cada Jinete, en una línea por rasgo. El Heraldo y el Golpe usan cada uno tu Canalizar Divinidad.
+
+<div class="ab-scroll">
+<table class="ab-table ab-stack ab-horsemen">
+<thead>
+<tr><th>Jinete</th><th>Canalizar Divinidad<small>Nivel 3</small></th><th>Aura<small>Nivel 7</small></th><th>Juicio<small>Nivel 15</small></th><th>Aspecto<small>Nivel 20</small></th></tr>
+</thead>
+<tbody>
+<tr data-horseman-row="pestilence">
+<td>Peste</td>
+<td data-l="Channel Divinity"><b>Heraldo.</b> Acción: las criaturas que elijas a 10 pies o menos quedan envenenadas durante 1 minuto (Constitución) y reciben tu modificador de Carisma en daño radiante o necrótico cada turno.<span class="ab-horsemen__strike"><b>Golpe.</b> +2d10, envenenado durante 1 minuto (Constitución).</span></td>
+<td data-l="Aura">Los enemigos que empiecen su turno en ella reciben daño de veneno igual a tu modificador de Carisma, el doble desde el nivel 18.</td>
+<td data-l="Judgment">Las criaturas que hayas envenenado tienen desventaja en las salvaciones contra tus conjuros y capacidades.</td>
+<td data-l="Aspect">Al inicio de cada uno de tus turnos, las criaturas que elijas a 30 pies o menos reciben 3d10 de daño necrótico y quedan envenenadas (Constitución).</td>
+</tr>
+<tr data-horseman-row="war">
+<td>Guerra</td>
+<td data-l="Channel Divinity"><b>Heraldo.</b> Acción: las criaturas que elijas a 30 pies o menos enloquecen de rabia y atacan a la criatura más cercana (Sabiduría, se repite cada turno).<span class="ab-horsemen__strike"><b>Golpe.</b> +2d10, derribado (Fuerza).</span></td>
+<td data-l="Aura">Los aliados tienen ventaja en iniciativa y en las salvaciones contra quedar asustados.</td>
+<td data-l="Judgment">Reacción cuando te impacta un ataque cuerpo a cuerpo: ataca al atacante con ventaja.</td>
+<td data-l="Aspect">Golpes críticos con 18–20, y +2d8 de daño radiante en los impactos con arma.</td>
+</tr>
+<tr data-horseman-row="famine">
+<td>Hambre</td>
+<td data-l="Channel Divinity"><b>Heraldo.</b> Acción: una zona de 20 pies que se mueve contigo durante 1 minuto; los enemigos en ella tienen desventaja en ataques y salvaciones (Constitución, una vez cada uno).<span class="ab-horsemen__strike"><b>Golpe.</b> +2d10, y su velocidad es 0 hasta el inicio de su próximo turno (sin salvación).</span></td>
+<td data-l="Aura">Los enemigos en ella no pueden recuperar puntos de golpe.</td>
+<td data-l="Judgment">Reacción: da desventaja en una salvación hecha a 10 pies o menos de ti.</td>
+<td data-l="Aspect">Tus impactos cuerpo a cuerpo dan 1 de Fatiga (Constitución).</td>
+</tr>
+<tr data-horseman-row="death">
+<td>Muerte</td>
+<td data-l="Channel Divinity"><b>Heraldo.</b> Acción adicional: marca a una criatura a 30 pies o menos para tener ventaja en tus ataques contra ella durante 1 minuto; la marca pasa a otra cuando cae.<span class="ab-horsemen__strike"><b>Golpe.</b> +2d10, asustado durante 1 minuto (Sabiduría).</span></td>
+<td data-l="Aura">Cuando muere una criatura Pequeña o mayor a 10 pies o menos de ti, tú o un aliado obtiene tu modificador de Carisma + nivel de paladín en puntos de golpe temporales.</td>
+<td data-l="Judgment">Reacción cuando caes a 0 puntos de golpe: un ataque cuerpo a cuerpo que te cura la mitad de su daño.</td>
+<td data-l="Aspect">+2d8 de daño necrótico en tus ataques, y las criaturas que tumbas se alzan como tus zombis durante 1 hora.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="ab-table-note">La característica entre paréntesis es la tirada de salvación, siempre contra la CD de salvación de tus conjuros de paladín. Un Paladín Alterno paga 2 de Fervor Divino por el Heraldo o el Golpe. El aura llega a 10 pies, y a 30 pies desde el nivel 18. Aspecto del Apocalipsis dura 1 minuto, una vez por descanso largo.</p>

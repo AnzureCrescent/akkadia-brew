@@ -1,0 +1,16 @@
+---
+/**
+ * One card per spell in Spanish: the English page (src/pages/dnd/spells/) with its words changed.
+ * Address: /es/dnd/spells/<level>/<spell>/, e.g. /es/dnd/spells/1st-level/badberry/
+ */
+import SpellPage from '../../../../../components/dnd/SpellPage.astro';
+import { getSpells } from '../../../../../lib/dnd/spells';
+
+export async function getStaticPaths() {
+	const { spells } = await getSpells();
+	return spells.map((s) => ({ params: { level: s.page.key, spell: s.anchor } }));
+}
+const { level, spell } = Astro.params;
+---
+
+<SpellPage level={level!} spell={spell!} />

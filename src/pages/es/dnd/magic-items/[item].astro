@@ -1,0 +1,15 @@
+---
+/**
+ * One page per magic item in Spanish. Address: /es/dnd/magic-items/<item>/. See src/components/dnd/MagicItemPage.astro.
+ */
+import MagicItemPage from '../../../../components/dnd/MagicItemPage.astro';
+import { getMagicItems } from '../../../../lib/dnd/magic-items';
+
+export async function getStaticPaths() {
+	const { pages } = await getMagicItems();
+	return pages.map((i) => ({ params: { item: i.slug } }));
+}
+const { item } = Astro.params;
+---
+
+<MagicItemPage item={item!} />

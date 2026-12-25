@@ -1,0 +1,23 @@
+---
+title: Propiedades de Armadura
+description: Todas las propiedades de armadura de la A a la Z, qué piezas las tienen y el orden en que la armadura reduce el daño.
+---
+
+import ArmorPropertyList from '~/components/dnd/ArmorPropertyList.astro';
+
+Todas las propiedades que usa la armadura de este compendio aparecen aquí en orden alfabético. Un número o una palabra entre paréntesis después de una propiedad, como *cobertura (2)* o *absorción (perforante)*, es el valor que tiene para ese componente.
+
+## Todas las propiedades
+
+<ArmorPropertyList />
+
+## Orden de la Reducción de Daño
+
+Cuando recibes daño de un ataque, aplica tu armadura en este orden:
+
+1. Calcula el daño del arma y fíjate en su tipo: contundente, perforante o cortante.
+2. Si tienes reducción de daño contra ese tipo, réstala del total. Si el daño es no mágico, resta también 1 por cada 2 puntos de Cobertura que tengas.
+3. Si tienes absorción contra ese tipo, resta 1 si el daño restante es 10 o más.
+4. Si tienes resistencia a ese tipo de daño, recibes solo la mitad del daño restante.
+
+[Recibir un Golpe](/dnd/armor/builder/#take-a-hit), debajo del creador de conjuntos, recorre estos pasos con tu propio conjunto.

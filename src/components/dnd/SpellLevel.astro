@@ -10,14 +10,16 @@ import { getSpells } from '../../lib/dnd/spells';
 import SpellName from './SpellName.astro';
 import SpellSource from './SpellSource.astro';
 import SpellTradition from './SpellTradition.astro';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 const { entry } = Astro.locals.starlightRoute;
 const { levels } = await getSpells();
-const level = levels.find((l) => entry.id === `dnd/spells/${l.key}`);
+const level = levels.find((l) => entry.id.replace(/^es\//, '') === `dnd/spells/${l.key}`);
 if (!level) {
 	failOnProblems(entry.filePath ?? entry.id, ['<SpellLevel /> is on this page, but the page has no spells: lines in its frontmatter.']);
 }
-const { spells } = level!;
+const spells = abc(level!.spells, (s) => s.name, 'spell');
 const homebrew = spells.filter((s) => s.homebrew).length;
 const noun = level!.level === 0 ? 'cantrips' : 'spells';
 const lead = [

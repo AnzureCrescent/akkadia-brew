@@ -1,10 +1,14 @@
 ---
 /** Every armor piece in one table: search, filter by slot, structure and property, and sort by any column. */
 import { getArmor } from '../../lib/dnd/armor';
+import { alphabetical, isEs, structure, translator } from '../../lib/es';
 import ArmorPropertyTags from './ArmorPropertyTags.astro';
 
+const abc = alphabetical(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
+const es = isEs(Astro.url.pathname);
 const armor = await getArmor();
-const pieces = [...armor.pieces].sort((a, b) => a.name.localeCompare(b.name));
+const pieces = abc([...armor.pieces].sort((a, b) => a.name.localeCompare(b.name)), (p) => p.name);
 const usedProps = armor.properties.filter((p) =>
 	armor.pieces.some((piece) => piece.properties.some((t) => armor.propertyByKey.get(t.key) === p)),
 );
@@ -28,7 +32,7 @@ const searchText = (p: (typeof pieces)[number]) =>
 			<span>Property</span>
 			<select data-prop aria-label="Only pieces with this property">
 				<option value="">Any</option>
-				{usedProps.map((p) => <option value={p.id}>{p.name}</option>)}
+				{usedProps.map((p) => <option value={p.id} translate="no">{p.name}</option>)}
 			</select>
 		</label>
 		<span class="ab-count" data-count aria-live="polite"></span>
@@ -46,7 +50,7 @@ const searchText = (p: (typeof pieces)[number]) =>
 		{
 			['All', ...armor.structures.map((s) => s.name)].map((v) => (
 				<button type="button" class="ab-chip" data-chip="structure" data-value={v} aria-pressed={String(v === 'All')}>
-					{v === 'All' ? 'All structures' : v}
+					{v === 'All' ? 'All structures' : structure(es, v)}
 				</button>
 			))
 		}
@@ -73,7 +77,7 @@ const searchText = (p: (typeof pieces)[number]) =>
 							data-slot={p.slot.id}
 							data-structure={p.structure.name}
 							data-props={[...new Set(p.properties.map((t) => armor.propertyByKey.get(t.key)?.id).filter(Boolean))].join(' ')}
-							data-name={p.name.toLowerCase()}
+							data-name={tr(p.name).toLowerCase()}
 							data-slotkey={String(p.slot.order).padStart(2, '0')}
 							data-structurekey={String(['Light', 'Medium', 'Heavy'].indexOf(p.structure.name))}
 							data-ac={p.acBonus ? String(p.acBonus) : ''}
@@ -85,7 +89,7 @@ const searchText = (p: (typeof pieces)[number]) =>
 								<a class="ab-weapon-link" href={p.href}>{p.name}</a>
 							</td>
 							<td data-l="Slot">{p.slot.label}</td>
-							<td data-l="Structure">{p.structure.name}</td>
+							<td data-l="Structure">{structure(es, p.structure.name)}</td>
 							<td data-l="AC" class="ab-n">{p.ac}</td>
 							<td data-l="Cost" class="ab-n">{p.cost}</td>
 							<td data-l="Strength" class="ab-n">{p.strength}</td>
@@ -105,6 +109,8 @@ const searchText = (p: (typeof pieces)[number]) =>
 </div>
 
 <script>
+	import { plain, searchable, spanish, t as say } from '../../lib/es-client';
+
 	for (const root of document.querySelectorAll<HTMLElement>('.ab-afinder')) {
 		const tbody = root.querySelector('tbody')!;
 		const rows = [...tbody.querySelectorAll<HTMLTableRowElement>('tr:not(.ab-empty)')];
@@ -112,6 +118,7 @@ const searchText = (p: (typeof pieces)[number]) =>
 		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
 		const prop = root.querySelector<HTMLSelectElement>('[data-prop]')!;
 		const count = root.querySelector<HTMLElement>('[data-count]')!;
+		searchable(rows);
 		const state = { slot: 'All', structure: 'All', key: 'name', dir: 1 };
 		const TEXT = new Set(['name', 'slotkey', 'structurekey']);
 
@@ -122,7 +129,7 @@ const searchText = (p: (typeof pieces)[number]) =>
 		};
 
 		function draw() {
-			const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+			const terms = (spanish ? plain(q.value) : q.value.toLowerCase()).trim().split(/\s+/).filter(Boolean);
 			let shown = 0;
 			for (const row of rows) {
 				const ok =
@@ -146,7 +153,7 @@ const searchText = (p: (typeof pieces)[number]) =>
 			});
 			tbody.append(...rows, empty);
 			empty.hidden = shown > 0;
-			count.textContent = `${shown} of ${rows.length}`;
+			count.textContent = `${shown} ${say('of', 'de')} ${rows.length}`;
 			for (const th of root.querySelectorAll<HTMLElement>('th[data-col]')) {
 				const on = th.dataset.col === state.key;
 				th.setAttribute('aria-sort', on ? (state.dir > 0 ? 'ascending' : 'descending') : 'none');

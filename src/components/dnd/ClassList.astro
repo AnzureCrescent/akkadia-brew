@@ -6,7 +6,9 @@
 import { getCollection } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../../lib/checks';
 import { withBase } from '../../lib/url';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 const file = 'src/content/dnd/classes.yaml';
 const classes = (await getCollection('dndClasses'))
 	.map((c) => c.data)
@@ -24,7 +26,7 @@ failOnProblems(
 
 <div class="ab-cards">
 	{
-		classes.map((c) => {
+		abc(classes, (c) => c.name).map((c) => {
 			const inner = (
 				<>
 					<b>

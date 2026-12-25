@@ -1,0 +1,7 @@
+# What's only on an armor piece's own page. Property rules are in armor.yaml.
+# Sentences with a name in them are written in the component, as es ? Spanish : English.
+# English on the page: Spanish. See src/lib/es-tables.mjs.
+"When you wear pieces of different structures, the rules of the most rigid one apply to your Dexterity bonus. See <1>Armor Structure</1>.": "Cuando llevas piezas de distintas estructuras, a tu bonificador de Destreza se le aplican las reglas de la más rígida. Consulta <1>Estructura de Armadura</1>."
+"Try it on": "Pruébatela"
+"The <1>set builder</1> opens with this piece already picked, and shows your AC and everything else the full set does.": "El <1>creador de conjuntos</1> se abre con esta pieza ya elegida, y muestra tu CA y todo lo demás que hace el conjunto completo."
+"See <1>Magic Armor</1>.": "Consulta <1>Armadura Mágica</1>."

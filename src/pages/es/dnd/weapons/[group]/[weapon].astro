@@ -1,0 +1,16 @@
+---
+/**
+ * One page per weapon in Spanish: the English page (src/pages/dnd/weapons/) with its words changed.
+ * Address: /es/dnd/weapons/<group>/<weapon>/, e.g. /es/dnd/weapons/axes/greataxe/
+ */
+import WeaponPage from '../../../../../components/dnd/WeaponPage.astro';
+import { getDnd } from '../../../../../lib/dnd/data';
+
+export async function getStaticPaths() {
+	const dnd = await getDnd();
+	return dnd.weapons.map((w) => ({ params: { group: w.group.id, weapon: w.slug } }));
+}
+const { group, weapon } = Astro.params;
+---
+
+<WeaponPage group={group!} weapon={weapon!} />

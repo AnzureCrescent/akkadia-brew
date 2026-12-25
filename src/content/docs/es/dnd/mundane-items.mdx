@@ -1,0 +1,21 @@
+---
+title: Objetos Mundanos
+description: Los objetos mundanos ahora forman parte del Equipo de Aventuras.
+tableOfContents: false
+pagefind: false
+---
+
+{/* Only here so old links keep working: it sends /dnd/mundane-items/#basic-poison to the item's new place.
+    It isn't in the sidebar. */}
+
+Los objetos mundanos ahora forman parte del [Equipo de Aventuras](/dnd/adventuring-gear/). Las [hojas de afilar](/dnd/adventuring-gear/whetblades/) tienen su propia página, y el [maquillaje mórbido](/dnd/tools/#morbid-makeup) está con las herramientas.
+
+<script is:inline>{`
+	(() => {
+		const id = location.hash.slice(1);
+		const root = location.pathname.replace(/mundane-items\\/?$/, '');
+		const page = /^whetblades$|-whetblade$|-affinity$/.test(id) ? 'adventuring-gear/whetblades/' : /^(morbid-makeup|tools)$/.test(id) ? 'tools/' : 'adventuring-gear/';
+		const keep = id && !/^(whetblades|tools|price-list|adventuring-gear)$/.test(id);
+		if (root !== location.pathname) location.replace(root + page + (keep ? '#' + id : ''));
+	})();
+`}</script>

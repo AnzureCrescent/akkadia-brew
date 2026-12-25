@@ -1,0 +1,21 @@
+---
+title: Equipo de Aventuras
+description: Todo lo que lleva un aventurero además de armas, armaduras y magia, desde cuerdas y antorchas hasta los ácidos, venenos, artefactos y hojas de afilar del propio servidor, con precios y pesos.
+srd: true
+tableOfContents: false
+sidebar:
+  label: Todo el equipo
+---
+
+import GearTable from '~/components/dnd/GearTable.astro';
+
+Aquí está reunido todo lo que lleva un aventurero además de armas, armaduras y magia, el equipo de los libros y el del servidor juntos. Algunos objetos son del propio servidor, y otros se tomaron de otros libros y se ajustaron para funcionar juntos en el servidor. Cuando un objeto difiere de su original, la versión de aquí es la que se aplica.
+
+La [munición](/dnd/weapons/ammunition/) está con las armas, y las pociones de curación están en la [Tienda Mágica](/dnd/shops/magic-shop/). Las [herramientas](/dnd/tools/), las [monturas y los vehículos](/dnd/mounts-and-vehicles/) y las [mercancías](/dnd/trade-goods/) tienen sus propias secciones.
+
+<GearTable page="gear" finder name="Objeto" text="Qué hace">
+	<p slot="equipment-packs">Si estás comprando tu equipo inicial, puedes comprar un paquete por el precio que se muestra.</p>
+	<p slot="resins">Un arma solo tiene un recubrimiento a la vez. Una resina o un [veneno](/dnd/crafting/poisoncraft/#applying-a-poison) nuevo sustituye al que ya tenga.</p>
+	<p slot="poisons">[Venenos](/dnd/crafting/poisoncraft/) tiene las reglas para aplicar y usar venenos. Puedes comprar estos con oro, o con PdA en la [Tienda Mágica](/dnd/shops/magic-shop/), que también vende otros más fuertes. Los compres como los compres, son de [Grado 0](/dnd/magic-items/rules/#loadout-slots): no ocupan espacios de equipamiento, pero solo puedes traer uno de cada uno.</p>
+	<p slot="whetblades">Cómo funcionan las afinidades, y cómo aplicar una, está en [Hojas de Afilar](/dnd/adventuring-gear/whetblades/).</p>
+</GearTable>

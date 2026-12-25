@@ -27,11 +27,21 @@ const ffrpg = /\/ffrpg(\/|$)/.test(Astro.url.pathname);
 		)
 	}
 	{
-		srd && (
+		srd && !es && (
 			<p class="ab-srd" data-pagefind-ignore>
 				Adapted from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at{' '}
 				<a href="https://dnd.wizards.com/resources/systems-reference-document">https://dnd.wizards.com/resources/systems-reference-document</a>.
 				The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at{' '}
+				<a href="https://creativecommons.org/licenses/by/4.0/legalcode">https://creativecommons.org/licenses/by/4.0/legalcode</a>.
+			</p>
+		)
+	}
+	{
+		srd && es && (
+			<p class="ab-srd" data-pagefind-ignore>
+				Adaptado del Documento de Referencia del Sistema 5.1 (“DRS 5.1”) de Wizards of the Coast LLC, disponible en{' '}
+				<a href="https://dnd.wizards.com/resources/systems-reference-document">https://dnd.wizards.com/resources/systems-reference-document</a>.
+				El DRS 5.1 está bajo la Licencia Internacional Creative Commons Atribución 4.0, disponible en{' '}
 				<a href="https://creativecommons.org/licenses/by/4.0/legalcode">https://creativecommons.org/licenses/by/4.0/legalcode</a>.
 			</p>
 		)

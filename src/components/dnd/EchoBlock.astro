@@ -6,12 +6,15 @@
  */
 import { echoHtml, sheetExample, type Echo } from '../../lib/dnd/echoes';
 import { getEchoes, priceText } from '../../lib/dnd/echoes';
+import { isEs, translator } from '../../lib/es';
 import { withBase } from '../../lib/url';
 
 interface Props {
 	echo: Echo;
 }
 const { echo } = Astro.props;
+const es = isEs(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
 const { rulesHref, exhaustHref, stressHref } = await getEchoes();
 const stats: [string, string][] = [
 	['Tier', String(echo.tier.tier)],
@@ -28,10 +31,10 @@ for (const f of echo.fits) {
 	byGroup.get(g.id)!.items.push(f);
 }
 const count = echo.fits.length;
-const fitsLabel = [count ? `${count} ${count === 1 ? 'weapon' : 'weapons'}` : '', echo.shield ? 'shields' : '']
-	.filter(Boolean)
-	.join(' and ');
-const example = `${sheetExample(echo)} (${echo.name})`;
+const fitsLabel = es
+	? [count ? `${count} ${count === 1 ? 'arma' : 'armas'}` : '', echo.shield ? 'los escudos' : ''].filter(Boolean).join(' y ')
+	: [count ? `${count} ${count === 1 ? 'weapon' : 'weapons'}` : '', echo.shield ? 'shields' : ''].filter(Boolean).join(' and ');
+const example = `${tr(sheetExample(echo))} (${tr(echo.name)})`;
 ---
 
 <div class="ab-echo">
@@ -48,7 +51,7 @@ const example = `${sheetExample(echo)} (${echo.name})`;
 
 	<p class="ab-echo__for"><b>Applicable to:</b> {echo.applicable}</p>
 	<details class="ab-echo__fits">
-		<summary>Fits {fitsLabel}</summary>
+		<summary>{es ? 'Sirve para' : 'Fits'} {fitsLabel}</summary>
 		<dl>
 			{
 				[...byGroup.values()].map((g) => (
@@ -86,32 +89,66 @@ const example = `${sheetExample(echo)} (${echo.name})`;
 	<div class="ab-note ab-echo__using">
 		<p class="ab-echo__using-title"><strong>Using it</strong></p>
 		<ul>
-			<li>
-				Write it after the weapon’s name on your sheet, as in <strong>{example}</strong>, or it doesn’t count. See the{' '}
-				<a href={`${rulesHref}#quick-reference`}>Quick Reference</a>.
-			</li>
-			{
-				echo.unlimited ? (
-					<li>It doesn’t spend your echo uses, as its text says.</li>
-				) : (
+			{es && (
+				<>
 					<li>
-						Each use spends one of your echo <a href={`${rulesHref}#uses`}>uses</a>. Out of uses, it costs{' '}
-						<a href={exhaustHref}>{echo.tier.tier} Exhaust</a> each time.
+						Escríbelo después del nombre del arma en tu hoja, como en <strong>{example}</strong>, o no cuenta. Consulta la{' '}
+						<a href={`${rulesHref}#quick-reference`}>Referencia Rápida</a>.
 					</li>
-				)
-			}
-			<li class="ab-echo__stress" data-stress-tier={echo.tier.tier} data-long hidden>
-				At your level, each use also costs <strong data-stress-n></strong> <a href={stressHref}>stress</a>: it’s a Tier{' '}
-				{echo.tier.tier} echo, and you’re a Tier <span data-char-tier></span> character.
-			</li>
-			{
-				echo.duration && (
+					{
+						echo.unlimited ? (
+							<li>No gasta tus usos de ecos, como dice su texto.</li>
+						) : (
+							<li>
+								Cada vez que lo usas gastas uno de tus <a href={`${rulesHref}#uses`}>usos</a> de ecos. Si no te quedan usos,
+								cuesta <a href={exhaustHref}>{echo.tier.tier} de Fatiga</a> cada vez.
+							</li>
+						)
+					}
+					<li class="ab-echo__stress" data-stress-tier={echo.tier.tier} data-long hidden>
+						A tu nivel, cada uso cuesta también <strong data-stress-n></strong> de <a href={stressHref}>Estrés</a>: es un eco de
+						Grado {echo.tier.tier}, y tu personaje es de Grado <span data-char-tier></span>.
+					</li>
+					{
+						echo.duration && (
+							<li>
+								Mientras dura, no puedes concentrarte en conjuros, y usar otro eco con un efecto similar lo termina. Consulta{' '}
+								<a href={`${rulesHref}#uses`}>Usos</a>.
+							</li>
+						)
+					}
+				</>
+			)}
+			{!es && (
+				<>
 					<li>
-						While it lasts, you can’t concentrate on spells, and using another echo with a similar effect ends it. See{' '}
-						<a href={`${rulesHref}#uses`}>Uses</a>.
+						Write it after the weapon’s name on your sheet, as in <strong>{example}</strong>, or it doesn’t count. See the{' '}
+						<a href={`${rulesHref}#quick-reference`}>Quick Reference</a>.
 					</li>
-				)
-			}
+					{
+						echo.unlimited ? (
+							<li>It doesn’t spend your echo uses, as its text says.</li>
+						) : (
+							<li>
+								Each use spends one of your echo <a href={`${rulesHref}#uses`}>uses</a>. Out of uses, it costs{' '}
+								<a href={exhaustHref}>{echo.tier.tier} Exhaust</a> each time.
+							</li>
+						)
+					}
+					<li class="ab-echo__stress" data-stress-tier={echo.tier.tier} data-long hidden>
+						At your level, each use also costs <strong data-stress-n></strong> <a href={stressHref}>stress</a>: it’s a Tier{' '}
+						{echo.tier.tier} echo, and you’re a Tier <span data-char-tier></span> character.
+					</li>
+					{
+						echo.duration && (
+							<li>
+								While it lasts, you can’t concentrate on spells, and using another echo with a similar effect ends it. See{' '}
+								<a href={`${rulesHref}#uses`}>Uses</a>.
+							</li>
+						)
+					}
+				</>
+			)}
 		</ul>
 	</div>
 </div>

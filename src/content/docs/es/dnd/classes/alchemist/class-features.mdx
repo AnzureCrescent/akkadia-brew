@@ -1,0 +1,202 @@
+---
+title: Rasgos de Clase del Alquimista
+description: La tabla de clase del alquimista, puntos de golpe, competencias, equipo inicial, fórmulas de bomba, pociones de reactivo y todos los rasgos de clase del nivel 1 al 20.
+sidebar:
+  label: Rasgos de Clase
+  order: 1
+---
+
+import BombFormulae from '~/components/dnd/BombFormulae.astro';
+import ReagentPotions from '~/components/dnd/ReagentPotions.astro';
+
+<p class="ab-table-title">El Alquimista</p>
+
+<div class="ab-scroll">
+	<table class="ab-table ab-slots">
+		<thead>
+			<tr>
+				<th>Nivel</th>
+				<th>Bonif. de<br />Competencia</th>
+				<th>Rasgos</th>
+				<th>Fórmulas<br />Conocidas</th>
+				<th>Dados de<br />Reactivo</th>
+				<th>Descubrimientos<br />Conocidos</th>
+			</tr>
+		</thead>
+		<tbody>
+<tr><td><b>1</b></td><td class="ab-c">+2</td><td><a href="#bombs">Bombas</a>, <a href="#natural-philosopher">Filósofo Natural</a></td><td class="ab-c">—</td><td class="ab-c">—</td><td class="ab-c">—</td></tr>
+<tr><td><b>2</b></td><td class="ab-c">+2</td><td><a href="#bomb-formulae">Fórmulas de Bomba</a>, <a href="#field-of-study">Campo de Estudio</a></td><td class="ab-c">3</td><td class="ab-c">—</td><td class="ab-c">—</td></tr>
+<tr><td><b>3</b></td><td class="ab-c">+2</td><td><a href="#reagent">Reactivo</a></td><td class="ab-c">3</td><td class="ab-c">3d10</td><td class="ab-c">—</td></tr>
+<tr><td><b>4</b></td><td class="ab-c">+2</td><td><a href="#ability-score-improvement">Mejora de Característica</a>, <a href="#discoveries">Descubrimientos</a></td><td class="ab-c">3</td><td class="ab-c">4d10</td><td class="ab-c">2</td></tr>
+<tr><td><b>5</b></td><td class="ab-c">+3</td><td><a href="#flashbang">Destello Aturdidor</a></td><td class="ab-c">4</td><td class="ab-c">5d10</td><td class="ab-c">2</td></tr>
+<tr><td><b>6</b></td><td class="ab-c">+3</td><td>Rasgo de <a href="#field-of-study">Campo de Estudio</a></td><td class="ab-c">4</td><td class="ab-c">6d10</td><td class="ab-c">3</td></tr>
+<tr><td><b>7</b></td><td class="ab-c">+3</td><td><a href="#improved-potions">Pociones Mejoradas</a></td><td class="ab-c">5</td><td class="ab-c">7d10</td><td class="ab-c">3</td></tr>
+<tr><td><b>8</b></td><td class="ab-c">+3</td><td><a href="#ability-score-improvement">Mejora de Característica</a></td><td class="ab-c">5</td><td class="ab-c">8d10</td><td class="ab-c">3</td></tr>
+<tr><td><b>9</b></td><td class="ab-c">+4</td><td>—</td><td class="ab-c">6</td><td class="ab-c">9d10</td><td class="ab-c">4</td></tr>
+<tr><td><b>10</b></td><td class="ab-c">+4</td><td>Rasgo de <a href="#field-of-study">Campo de Estudio</a></td><td class="ab-c">6</td><td class="ab-c">10d10</td><td class="ab-c">4</td></tr>
+<tr><td><b>11</b></td><td class="ab-c">+4</td><td><a href="#evasion">Evasión</a></td><td class="ab-c">7</td><td class="ab-c">11d10</td><td class="ab-c">4</td></tr>
+<tr><td><b>12</b></td><td class="ab-c">+4</td><td><a href="#ability-score-improvement">Mejora de Característica</a></td><td class="ab-c">7</td><td class="ab-c">12d10</td><td class="ab-c">4</td></tr>
+<tr><td><b>13</b></td><td class="ab-c">+5</td><td>—</td><td class="ab-c">8</td><td class="ab-c">13d10</td><td class="ab-c">5</td></tr>
+<tr><td><b>14</b></td><td class="ab-c">+5</td><td><a href="#improved-potions">Pociones Mejoradas</a></td><td class="ab-c">8</td><td class="ab-c">14d10</td><td class="ab-c">5</td></tr>
+<tr><td><b>15</b></td><td class="ab-c">+5</td><td><a href="#blast-coating">Revestimiento Explosivo</a></td><td class="ab-c">9</td><td class="ab-c">15d10</td><td class="ab-c">5</td></tr>
+<tr><td><b>16</b></td><td class="ab-c">+5</td><td><a href="#ability-score-improvement">Mejora de Característica</a></td><td class="ab-c">9</td><td class="ab-c">16d10</td><td class="ab-c">5</td></tr>
+<tr><td><b>17</b></td><td class="ab-c">+6</td><td>—</td><td class="ab-c">10</td><td class="ab-c">17d10</td><td class="ab-c">6</td></tr>
+<tr><td><b>18</b></td><td class="ab-c">+6</td><td>Rasgo de <a href="#field-of-study">Campo de Estudio</a></td><td class="ab-c">10</td><td class="ab-c">18d10</td><td class="ab-c">6</td></tr>
+<tr><td><b>19</b></td><td class="ab-c">+6</td><td><a href="#ability-score-improvement">Mejora de Característica</a></td><td class="ab-c">11</td><td class="ab-c">19d10</td><td class="ab-c">6</td></tr>
+<tr><td><b>20</b></td><td class="ab-c">+6</td><td><a href="#philosophers-stone">Piedra Filosofal</a></td><td class="ab-c">11</td><td class="ab-c">20d10</td><td class="ab-c">6</td></tr>
+		</tbody>
+	</table>
+</div>
+
+Obtienes los siguientes rasgos de clase.
+
+## Puntos de Golpe
+
+<div class="ab-statlines">
+
+**Dados de Golpe:** 1d6 por nivel de alquimista
+
+**Puntos de Golpe a Nivel 1:** 6 + tu modificador de Constitución
+
+**Puntos de Golpe a Niveles Superiores:** 1d6 (o 4) + tu modificador de Constitución por cada nivel de alquimista después del 1
+
+</div>
+
+## Competencias
+
+<div class="ab-statlines">
+
+**Armadura:** Armadura ligera
+
+**Armas:** Armas simples, [bombas](/dnd/weapons/thrown/#exotic-thrown-weapons)
+
+**Herramientas:** Suministros de alquimista, kit de herbolario
+
+</div>
+
+<div class="ab-statlines">
+
+**Tiradas de Salvación:** Destreza, Inteligencia
+
+**Habilidades:** Elige tres entre Arcanos, Historia, Perspicacia, Medicina, Naturaleza, Percepción, Juego de Manos y Supervivencia
+
+</div>
+
+## Equipo
+
+Empiezas con el siguiente equipo, además del que te da tu trasfondo:
+
+- (*a*) una [ballesta ligera](/dnd/weapons/crossbows/crossbow-light-standard/) y 20 virotes o (*b*) cualquier arma simple
+- (*a*) un [paquete de explorador](/dnd/adventuring-gear/#explorers-pack) o (*b*) un [paquete de erudito](/dnd/adventuring-gear/#scholars-pack)
+- Suministros de alquimista y (*a*) un frasco de [ácido alquímico](/dnd/adventuring-gear/#alchemical-acid), (*b*) un frasco de [fuego alquímico](/dnd/adventuring-gear/#alchemical-fire) o (*c*) un frasco de [veneno básico](/dnd/adventuring-gear/#basic-poison)
+- Armadura de cuero y una [daga](/dnd/weapons/blades/dagger/)
+
+## Bombas
+
+A nivel 1, puedes crear [bombas](/dnd/weapons/thrown/#exotic-thrown-weapons) alquímicas volátiles con tus suministros de alquimista. Cada vez que tomas un descanso corto o largo, puedes crear una cantidad de bombas igual a 10 más el doble de tu nivel de alquimista. Para ti, el costo de los materiales necesarios es insignificante: no requieren catalizadores ni tirada de alquimia. Después de 24 horas, una bomba sin usar queda inerte.
+
+En vez de atacar con una bomba mediante la acción de Atacar, una vez por turno puedes realizar la acción de Usar un Objeto para cebar una bomba con reactivos explosivos y lanzarla, lo que aumenta su potencial explosivo y te permite hacer daño adicional. Cuando lo haces, puedes sumar tu modificador de Inteligencia, en vez del de Destreza, a la tirada de daño de la bomba. Además, cuando lanzas una bomba así, su daño aumenta en 1d10 al alcanzar el nivel 5 en esta clase (2d10), el nivel 11 (3d10) y el nivel 17 (4d10).
+
+***Tiradas de Salvación.*** Cuando tus bombas exigen una tirada de salvación, usan tu [CD de Alquimia](/dnd/crafting/alchemy/#alchemy-saving-throws), como cualquier bomba hecha con alquimia:
+
+<p class="ab-formula">**CD de Alquimia** = 8 + tu bonificador de competencia con suministros de alquimista + tu modificador de Inteligencia o de Sabiduría (a tu elección)</p>
+
+## Filósofo Natural
+
+Has aprendido muchas cosas sobre la alquimia durante tus estudios. Desde el nivel 1, puedes sumar la mitad de tu bonificador de competencia, redondeada hacia arriba, a cualquier prueba de característica que hagas para identificar hierbas, pociones, venenos u otras sustancias alquímicas, a cualquier prueba para [recolectar](/dnd/crafting/#gathering) catalizadores, y a cualquier tirada de [alquimia](/dnd/crafting/alchemy/#the-alchemy-check) o de [venenos](/dnd/crafting/poisoncraft/#making-a-poison). Este bonificador se acumula con tu bonificador de competencia normal, si ya lo sumaras.
+
+## Fórmulas de Bomba
+
+A nivel 2, tu investigación te ha dado a conocer nuevas formulaciones alquímicas para tus bombas. Elige tres fórmulas de bomba de la lista de abajo. Son tipos de bomba, no las [fórmulas](/dnd/crafting/alchemy/#formulae) de catalizadores que tiene toda mezcla alquímica. Una vez por turno, cuando realizas la acción de Usar un Objeto para lanzar una bomba, puedes aplicarle una fórmula que conozcas y convertirla en ese tipo de bomba. No puedes aplicar una fórmula a una bomba que ya es de otro tipo.
+
+Cuando alcanzas ciertos niveles en esta clase, aprendes fórmulas adicionales de tu elección, como muestra la columna Fórmulas Conocidas de la tabla El Alquimista. Además, cuando subes un nivel en esta clase, puedes elegir una de las fórmulas que conoces y reemplazarla por otra.
+
+Una fórmula que cambia los dados de daño de una bomba los cambia todos, incluidos los dados extra de tu nivel y tus [dados de reactivo](#reagent-dice). A nivel 5, por ejemplo, una bomba de ácido hace 2d4 de daño de ácido en vez de 2d10 de daño de fuego.
+
+Cuando aplicas la fórmula de aceite, la próxima vez que una criatura cubierta de aceite reciba daño de fuego, recibe 1d6 de daño de fuego extra por cada dado de daño de fuego tirado, hasta un máximo de dados extra igual a la mitad de tu nivel de alquimista (redondeada hacia arriba).
+
+<BombFormulae />
+
+## Campo de Estudio
+
+Aunque todos los alquimistas comparten una base de conocimientos, la mayoría se especializa en un campo de estudio concreto. Cuando alcanzas el nivel 2, eliges tu [campo de estudio](/dnd/classes/alchemist/#fields-of-study), que te da rasgos a los niveles 2, 6, 10 y 18.
+
+Una fórmula que te da tu campo de estudio no cuenta para la cantidad total de fórmulas que conoces.
+
+## Reactivo
+
+Desde el nivel 3, tienes una colección de potentes reactivos alquímicos, representada por una reserva de dados de reactivo, que puedes gastar para preparar pociones o aumentar el poder de tus explosivos.
+
+### Dados de Reactivo
+
+Empiezas con tres dados de reactivo, que son d10, y obtienes más a medida que subes de nivel en esta clase, como muestra la columna Dados de Reactivo de la tabla El Alquimista. Recuperas todos los dados de reactivo gastados cuando terminas un descanso largo.
+
+Cuando realizas la acción de Usar un Objeto para cebar y lanzar una bomba, puedes gastar una cantidad de dados de reactivo de hasta tu bonificador de competencia y sumarlos a la tirada de daño de la bomba.
+
+### Síntesis de Reactivos
+
+Cuando terminas un descanso corto, puedes recuperar todos los dados de reactivo gastados que no hayas usado para preparar pociones ni hacer otra cosa. Una vez que lo haces, no puedes volver a hacerlo hasta que termines un descanso largo.
+
+### Preparar Pociones
+
+Puedes dedicar 10 minutos y gastar cualquier cantidad de dados de reactivo para preparar pociones. Prepararlas así no requiere catalizadores ni tirada de alquimia, así que no puedes añadir [modificadores alquímicos ni catalizadores extra](/dnd/crafting/alchemy/#enhancing-a-potion) a estas pociones. Conservan su potencia hasta que terminas un descanso largo, después del cual quedan inertes, y no ocupan espacios de [equipamiento](/dnd/magic-items/rules/#your-loadout). Si una poción exige una tirada de salvación, usa tu CD de Alquimia o la CD de su descripción, la que sea mayor.
+
+Puedes preparar cualquier poción que se venda en la [Tienda Mágica](/dnd/shops/magic-shop/). Cuesta 1 dado de reactivo por cada 4 PdA de su precio, redondeado hacia arriba. Puedes preparar las pociones que cuestan 1 dado de reactivo a nivel 3, 2 dados a nivel 7, y 3 o más a nivel 14.
+
+<ReagentPotions />
+
+## Descubrimientos
+
+En el curso de tu investigación, has hecho varios descubrimientos sobre la naturaleza de la alquimia. A nivel 4, obtienes dos descubrimientos de tu elección de [Descubrimientos](/dnd/classes/alchemist/discoveries/). Cuando alcanzas ciertos niveles de alquimista, obtienes más descubrimientos de tu elección, como muestra la columna Descubrimientos Conocidos de la tabla El Alquimista.
+
+Además, cuando aprendes un nuevo descubrimiento, puedes elegir uno de los que conoces y reemplazarlo por otro que podrías aprender a ese nivel.
+
+## Mejora de Característica
+
+Cuando alcanzas el nivel 4, y otra vez a los niveles 8, 12, 16 y 19, puedes aumentar en 2 una puntuación de característica de tu elección, o aumentar en 1 dos puntuaciones de tu elección. Como siempre, no puedes subir una puntuación de característica por encima de 20 con este rasgo.
+
+Como alternativa, siendo alquimista, cuando obtienes una mejora de puntuación de característica, puedes elegir aprender en su lugar un nuevo [descubrimiento](#discoveries) cuyos requisitos cumplas.
+
+## Destello Aturdidor
+
+Desde el nivel 5, llevas una reserva de explosivos de conmoción que te ayudan a escapar de situaciones peligrosas. Como acción adicional, puedes lanzar uno de estos explosivos a tus pies para desorientar y distraer a los enemigos cercanos. Las criaturas a 5 pies o menos de ti no pueden usar reacciones hasta el inicio de su próximo turno.
+
+## Pociones Mejoradas
+
+A nivel 7, puedes [preparar pociones](#brewing-potions) que cuesten 2 dados de reactivo, y a nivel 14, las que cuesten 3 o más.
+
+## Evasión
+
+Desde el nivel 11, cuando sufres un efecto que te permite hacer una tirada de salvación de Destreza para recibir solo la mitad del daño, no recibes daño si la superas, y solo la mitad si la fallas.
+
+## Revestimiento Explosivo
+
+Desde el nivel 15, superas automáticamente las tiradas de salvación contra tus propias bombas y nunca recibes daño de ellas.
+
+## Piedra Filosofal
+
+A nivel 20, alcanzas el logro supremo de toda la alquimia: una piedra filosofal, una dinamo de energía alquímica en una joya resplandeciente del tamaño de un puño. Puedes construir tu piedra filosofal con tus suministros de alquimista, uno de cada uno de los nueve [catalizadores](/dnd/crafting/materials/catalysts/), todos de Grado 2 o superior, y 7 [TL](/dnd/checkpoints-and-downtime/#downtime-dt). No requiere tirada de alquimia. Solo puedes tener una piedra filosofal a la vez, y solo tú puedes obtener sus beneficios. Mientras poseas la piedra, obtienes los siguientes beneficios:
+
+- Cada vez que terminas un descanso corto, recuperas todos los dados de reactivo gastados.
+- Puedes preparar pociones con tus dados de reactivo como acción, en vez de en 10 minutos.
+- Envejeces 10 veces más lento de lo normal, y tu edad no se puede cambiar por medios mágicos.
+
+Además, aprendes la fórmula bomba nuclear, que no cuenta para la cantidad total de fórmulas que conoces.
+
+### Bomba Nuclear
+
+Si reemplazas el contenido explosivo de tu bomba por tu piedra filosofal, puedes convertirla en una bomba nuclear. Una bomba nuclear hace 10d10 + 100 de daño de fuerza en vez de su daño de fuego normal, tiene un radio de explosión de 1 milla y destruye por completo la piedra filosofal. Tu modificador de Inteligencia, los dados extra de tu nivel y tus dados de reactivo no se suman a este daño. No puedes vaciar una bomba nuclear para quitarle el radio de explosión, y una bomba que ya hayas vaciado no puede convertirse en una.
+
+Además, cada criatura dentro del radio de explosión que falla su tirada de salvación recibe todo el daño tirado de la bomba, o la mitad si la supera. Las criaturas a 60 pies o menos no pueden evitar este daño con Evasión ni con otros rasgos o conjuros.
+
+## Multiclase
+
+<div class="ab-statlines">
+
+**Puntuación de Característica Mínima.** Como personaje multiclase, debes tener una puntuación de Inteligencia de al menos 13 para tomar tu primer nivel en esta clase, o para tomar un nivel en otra clase si ya tienes niveles en esta.
+
+**Competencias Obtenidas.** Si alquimista no es tu clase inicial, obtienes las siguientes competencias cuando tomas tu primer nivel en ella: armadura ligera y [bombas](/dnd/weapons/thrown/#exotic-thrown-weapons).
+
+**CD de Alquimia.** Aunque no tengas competencia con suministros de alquimista, sumas tu bonificador de competencia a la CD de Alquimia de las bombas y pociones que haces con los rasgos de esta clase.
+
+</div>

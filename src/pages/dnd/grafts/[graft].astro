@@ -1,27 +1,15 @@
 ---
 /**
- * One page per graft with text (every one of the server's own, and book grafts given text), built
- * from src/content/dnd/grafts/tier-<n>.yaml, with a tab for each tier it's sold at. Address:
- * /dnd/grafts/<graft>/, and /dnd/grafts/<graft>/#tier-ii opens a tier. Book grafts with no text
- * have no page: the finder gives their book.
+ * One page per graft with text. Address: /dnd/grafts/<graft>/. See src/components/dnd/GraftPage.astro.
  */
-import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import GraftBlock from '../../../components/dnd/GraftBlock.astro';
+import GraftPage from '../../../components/dnd/GraftPage.astro';
 import { getGrafts } from '../../../lib/dnd/grafts';
 
 export async function getStaticPaths() {
 	const { families } = await getGrafts();
 	return families.map((f) => ({ params: { graft: f.slug } }));
 }
-
-const { families, overviewHref, rulesHref } = await getGrafts();
-const family = families.find((f) => f.slug === Astro.params.graft)!;
-const kind = family.rows.length > 1 ? `Graft · Tiers ${family.tiers}` : `Tier ${family.tiers} graft`;
+const { graft } = Astro.params;
 ---
 
-<StarlightPage frontmatter={{ title: family.name, description: family.rows[0].effect, tableOfContents: false }}>
-	<p class="ab-eyebrow">
-		<em>{kind}</em> · <a href={overviewHref}>All grafts</a> · <a href={rulesHref}>Grafting rules</a>
-	</p>
-	<GraftBlock family={family} />
-</StarlightPage>
+<GraftPage graft={graft!} />

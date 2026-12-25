@@ -2,12 +2,22 @@
 /** The "Combat options" section of a weapon page: the options this weapon's properties and damage allow. */
 import { getCombatOptions, optionsFor } from '../../lib/dnd/combat';
 import type { Weapon } from '../../lib/dnd/data';
+import { isEs, optionEs, say, translator } from '../../lib/es';
 import { withBase } from '../../lib/url';
 
 interface Props {
 	weapon: Weapon;
 }
-const fits = optionsFor(Astro.props.weapon, await getCombatOptions());
+const es = isEs(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
+const fits = await Promise.all(
+	optionsFor(Astro.props.weapon, await getCombatOptions()).map(async (f) => ({ ...f, spanish: es ? (await optionEs(f.option.id))?.data : undefined })),
+);
+/** "finesse property", "reach and heavy properties". */
+const properties = (names: string[]) =>
+	es
+		? `${names.length === 1 ? 'propiedad' : 'propiedades'} ${names.map((n) => tr(n)).join(' y ')}`
+		: `${names.join(' and ')} ${names.length === 1 ? 'property' : 'properties'}`;
 ---
 
 <h2 id="combat-options">Combat options</h2>
@@ -16,19 +26,19 @@ const fits = optionsFor(Astro.props.weapon, await getCombatOptions());
 		<>
 			<p>If you're proficient with it, this weapon meets the requirements of these combat options:</p>
 			<ul class="ab-optlist">
-				{fits.map(({ option: o, via }) => (
+				{fits.map(({ option: o, via, spanish }) => (
 					<li>
 						<a class="ab-weapon-link" href={o.href}>
-							{o.name}
+							{spanish?.name ?? o.name}
 						</a>
-						<span class="ab-badge">{o.cost}</span>
-						{o.superiority && <span class="ab-badge ab-badge--superiority">Superiority</span>}
+						<span class="ab-badge">{say(es, o.cost)}</span>
+						{o.superiority && <span class="ab-badge ab-badge--superiority">{say(es, 'Superiority')}</span>}
 						{via.length > 0 && (
 							<span class="ab-badge ab-badge--quiet">
-								{via.length === 1 ? `${via[0].name} property` : `${via.map((p) => p.name).join(' and ')} properties`}
+								{properties(via.map((p) => p.name))}
 							</span>
 						)}
-						<span class="ab-optlist__does">{o.summary}</span>
+						<span class="ab-optlist__does">{spanish?.summary ?? o.summary}</span>
 					</li>
 				))}
 			</ul>

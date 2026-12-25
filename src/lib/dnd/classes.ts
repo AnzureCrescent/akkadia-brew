@@ -55,6 +55,9 @@ export interface Subclass {
 export const FEATURE_LINE =
 	/^\*(\d+)(?:st|nd|rd|th)-level (.+?) feature(?: \((\d+)(?:st|nd|rd|th) level for the (.+?)\))?\*\s*$/;
 
+/** The same line on a Spanish page: *Rasgo de Path of the Primeval de nivel 10* */
+const FEATURE_LINE_ES = /^\*Rasgo de .+? de nivel (\d+)(?: \(.+\))?\*\s*$/;
+
 const fileOf = (p: Page) => p.filePath ?? `src/content/docs/${p.id}.mdx`;
 const byOrder = (a: Page, b: Page) =>
 	(a.data.sidebar.order ?? 0) - (b.data.sidebar.order ?? 0) || a.data.title.localeCompare(b.data.title);
@@ -137,7 +140,7 @@ export async function featuresOf(page: Page, pageHeadings?: Heading[]): Promise<
 
 /** Every subclass of a class, in sidebar order. */
 export async function getSubclasses(className: string): Promise<Subclass[]> {
-	const pages = (await getCollection('docs', (p) => p.data.subclass?.class === className)).sort(byOrder);
+	const pages = (await getCollection('docs', (p) => p.data.subclass?.class === className && !p.id.startsWith('es/'))).sort(byOrder);
 	failOnProblems(
 		`the ${className} subclass pages`,
 		findDuplicates(
@@ -199,7 +202,7 @@ export function beastGrowth(page: Page, beast: string): BeastGrowth[] {
 			.split(/\n\s*\n/)
 			.map((p) => p.trim().replace(/\s*\n\s*/g, ' '))
 			.filter(Boolean);
-		const line = paras[0] && FEATURE_LINE.exec(paras[0]);
+		const line = paras[0] && (FEATURE_LINE.exec(paras[0]) ?? FEATURE_LINE_ES.exec(paras[0]));
 		const lead = `***${beast}.***`;
 		const own = paras.find((p) => p.startsWith(lead));
 		if (line && own) {

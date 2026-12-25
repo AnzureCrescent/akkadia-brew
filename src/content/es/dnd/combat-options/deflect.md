@@ -7,4 +7,4 @@ Cuando una criatura que puedes ver hace un ataque cuerpo a cuerpo contra ti y ti
 
 Si eres competente con el arma que empuñas, tira sus dados de daño sin ningún modificador y reduce el daño del ataque en ese resultado.
 
-***Parry y Riposte.*** Un arma con la propiedad [Parry](/dnd/weapons/properties/#parry) o [Riposte](/dnd/weapons/properties/#riposte) cambia cómo funciona Desviar con ella. Consulta esas propiedades.
+***Parada y Contraataque.*** Un arma con la propiedad [Parada](/dnd/weapons/properties/#parry) o [Contraataque](/dnd/weapons/properties/#riposte) cambia cómo funciona Desviar con ella. Consulta esas propiedades.

@@ -1,16 +1,21 @@
 ---
 /** One card per spell level on the Spells overview: how many spells, and which ones are homebrew. */
 import { getSpells } from '../../lib/dnd/spells';
+import { alphabetical, isEs, translator } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 const { levels } = await getSpells();
+const es = isEs(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
+const and = es ? ' y ' : ' and ';
 const list = (names: string[]) =>
-	names.length <= 2 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+	names.length <= 2 ? names.join(and) : `${names.slice(0, -1).join(', ')}${and}${names.at(-1)}`;
 ---
 
 <div class="ab-cards ab-spell-cards">
 	{
 		levels.map((l) => {
-			const homebrew = l.spells.filter((s) => s.homebrew).map((s) => s.name);
+			const homebrew = l.spells.filter((s) => s.homebrew).map((s) => tr(s.name, 'spell'));
 			const noun = l.level === 0 ? 'cantrip' : 'spell';
 			return (
 				<a class="ab-card" href={l.href}>
@@ -20,7 +25,7 @@ const list = (names: string[]) =>
 							{l.spells.length} {l.spells.length === 1 ? noun : `${noun}s`}
 						</span>
 					</b>
-					<span>{homebrew.length ? `Homebrew: ${list(homebrew)}.` : `No homebrew ${noun}s at this level.`}</span>
+					<span>{homebrew.length ? `${es ? 'Caseros' : 'Homebrew'}: ${list(homebrew)}.` : `No homebrew ${noun}s at this level.`}</span>
 				</a>
 			);
 		})

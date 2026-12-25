@@ -1,0 +1,38 @@
+---
+title: Descubrimientos
+description: Los 28 descubrimientos del alquimista en una sola tabla, con filtros por nivel de alquimista y campo de estudio, y los brebajes, drogas, resinas, polvos y venenos que abren algunos de ellos.
+tableOfContents: false
+sidebar:
+  order: 2
+---
+
+import DiscoveryList from '~/components/dnd/DiscoveryList.astro';
+import ReagentPotions from '~/components/dnd/ReagentPotions.astro';
+
+Si un descubrimiento tiene requisitos, debes cumplirlos para aprenderlo. Puedes aprenderlo al mismo tiempo que cumples sus requisitos. Solo puedes aprender un descubrimiento una vez, a menos que se indique lo contrario.
+
+<DiscoveryList />
+
+## Mezclas de los Descubrimientos
+
+[Alquimia de Transformación](#alchemy-of-transformation), [Alquimia de Influencia](#alchemy-of-influence) y [Alquimia de Ascensión](#alchemy-of-ascendancy) te dejan cada uno gastar dados de reactivo en otro tipo de mezcla. Estas mezclas siguen las reglas de [Preparar Pociones](/dnd/classes/alchemist/class-features/#brewing-potions), y necesitan el mismo nivel de alquimista que una poción del mismo costo: nivel 3 para 1 dado de reactivo, nivel 7 para 2, y nivel 14 para 3 o más.
+
+Una mezcla que se vende en la Tienda Mágica cuesta 1 dado de reactivo por cada 4 PdA de su precio, redondeado hacia arriba. Una mezcla que se vende por oro cuesta 1 dado de reactivo en Grado 1, 2 en Grado 2, 4 en Grado 3 y 8 en Grado 4.
+
+[Envenenador](#poisoner) y [Envenenador Avanzado](#advanced-poisoner) hacen lo mismo con los venenos, a los mismos costos pero a cualquier nivel de alquimista: Envenenador prepara los que cuestan 1 o 2 dados de reactivo, y Envenenador Avanzado el resto. Los venenos básicos y toque mareante rinden dos dosis.
+
+### Brebajes
+
+<ReagentPotions kinds={['Concoction']} label="Brebaje" from={5} />
+
+### Drogas
+
+<ReagentPotions kinds={['Drug']} label="Droga" from={7} />
+
+### Resinas y Polvos
+
+<ReagentPotions kinds={['Resin', 'Dust']} label="Resina o polvo" from={9} />
+
+### Venenos
+
+<ReagentPotions kinds={['Poison']} label="Veneno" />

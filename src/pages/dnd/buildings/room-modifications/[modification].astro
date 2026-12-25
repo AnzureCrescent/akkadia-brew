@@ -1,49 +1,14 @@
 ---
 /**
- * One page per room modification, built from src/content/dnd/room-modifications.yaml by
- * src/lib/dnd/buildings.ts. Address: /dnd/buildings/room-modifications/<modification>/. The sidebar marks
- * Rooms, whose page lists them (src/route-middleware.ts).
+ * One page per room modification. Address: /dnd/buildings/room-modifications/<modification>/. See src/components/dnd/RoomModificationPage.astro.
  */
-import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import BuildCost from '../../../../components/dnd/BuildCost.astro';
-import ModOptions from '../../../../components/dnd/ModOptions.astro';
-import { getBuildings, optionRange, ROOMS_PAGE } from '../../../../lib/dnd/buildings';
-import { withBase } from '../../../../lib/url';
+import RoomModificationPage from '../../../../components/dnd/RoomModificationPage.astro';
+import { getBuildings } from '../../../../lib/dnd/buildings';
 
 export async function getStaticPaths() {
 	return (await getBuildings()).mods.map((m) => ({ params: { modification: m.anchor } }));
 }
-
-const m = (await getBuildings()).mods.find((x) => x.anchor === Astro.params.modification)!;
-const [low, high] = optionRange(m.options);
-const gp = (n: number) => n.toLocaleString('en-US');
+const { modification } = Astro.params;
 ---
 
-<StarlightPage frontmatter={{ title: m.name, description: m.flavor, tableOfContents: false, srd: m.srd }}>
-	<p class="ab-eyebrow">
-		<em>Room modification</em> · <a href={withBase(`${ROOMS_PAGE}#room-modifications`)}>All room modifications</a>
-	</p>
-	<p class="ab-flavor">{m.flavor}</p>
-	<div class="ab-spell__stats">
-		<div><b>Room</b><span>{m.room.href ? <a href={m.room.href}>{m.room.name}</a> : m.room.name}</span></div>
-		<div><b>Work</b><span>{m.work} days</span></div>
-		<div><b>Space Points</b><span>None</span></div>
-		<div><b>Followers</b><span>None</span></div>
-	</div>
-	<div class="ab-bfacts">
-		{m.options.length > 0 ? (
-			<p><b>Price:</b> {gp(low)} to {gp(high)} gp <a href={withBase('dnd/crafting/#material-value')}>worth</a> of materials, depending on the {m.option!.toLowerCase()}</p>
-		) : (
-			<BuildCost rows={m.materials} />
-		)}
-		{m.needs && <p><b>Needs:</b> {m.needs}</p>}
-	</div>
-	<h2>What It Does</h2>
-	<div class="ab-broom" set:html={m.html} />
-	{m.options.length > 0 && (
-		<>
-			<h2>The {m.option}s</h2>
-			<ModOptions option={m.option!} options={m.options} />
-		</>
-	)}
-</StarlightPage>
+<RoomModificationPage modification={modification!} />

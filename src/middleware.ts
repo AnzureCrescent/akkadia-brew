@@ -6,7 +6,7 @@
  */
 import { defineMiddleware } from 'astro:middleware';
 import { isEs, spanishAddresses, tableWords } from './lib/es';
-import { lookUp, mapPhrases } from './lib/es-tables.mjs';
+import { lookUp, mapPhrases, nameOf } from './lib/es-tables.mjs';
 import { withBase } from './lib/url';
 
 export const onRequest = defineMiddleware(async (context, next) => {
@@ -17,8 +17,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	let page = await response.text();
 	if (!context.locals.starlightRoute.isFallback) {
 		const words = tableWords();
-		page = page.replace(/<main[\s\S]*<\/main>/, (main) => mapPhrases(main, (phrase: string) => lookUp(words, phrase)));
+		const put = (html: string) =>
+			mapPhrases(html, (phrase: string, isName?: boolean, kind?: string) => (isName || kind ? nameOf(words, phrase, kind) : lookUp(words, phrase)));
+		page = page.replace(/<main[\s\S]*<\/main>/, put);
 	}
+	// The sidebar and "On this page" show names too: the classes, the weapons, the feats.
+	const names = tableWords();
+	page = page.replace(/<nav (?:class="sidebar|aria-labelledby="starlight__on-this-page)[\s\S]*?<\/nav>/g, (nav) => mapPhrases(nav, (phrase: string) => nameOf(names, phrase)));
 	const html = page.replace(/<a\s[^>]*>/g, (tag) =>
 		/\shreflang=/.test(tag)
 			? tag

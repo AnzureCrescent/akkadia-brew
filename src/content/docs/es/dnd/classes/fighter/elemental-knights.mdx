@@ -1,0 +1,430 @@
+---
+title: Caballeros Elementales
+description: Cuatro Arquetipos Marciales en una sola página, los Caballeros del Aire, de la Tierra, del Fuego y del Agua, que se vinculan con un elemento, lanzan sus conjuros con Dados de Golpe y pelean con sus técnicas.
+sidebar:
+  order: 3
+subclass:
+  class: Fighter
+  summary: Cuatro arquetipos, uno por elemento. Un Caballero del Aire, de la Tierra, del Fuego o del Agua lanza los conjuros de su elemento con Dados de Golpe y pelea con sus técnicas, potenciadas por Oleada de Acción y Segundo Aliento.
+  variants:
+    - key: air
+      name: Air Knight
+      summary: "Desvía flechas, empuja a los enemigos o los sacude con relámpagos, y se mueve más rápido, salta más lejos y cae con suavidad."
+    - key: earth
+      name: Earth Knight
+      summary: "Derriba a los enemigos y los clava en su sitio, cambia ventaja por golpes más pesados y termina siendo imposible de mover."
+    - key: fire
+      name: Fire Knight
+      summary: "Esparce motas de fuego de sus golpes sobre los enemigos cercanos, arruina su próximo ataque y se alza desde 0 puntos de golpe en un estallido de llamas."
+    - key: water
+      name: Water Knight
+      summary: "Congela las reacciones del enemigo con cada impacto, hace estallar hielo a su alrededor y se escabulle de los peores golpes."
+---
+
+import ElementPicker from '~/components/dnd/ElementPicker.astro';
+
+Cuatro Arquetipos Marciales, uno por cada elemento: el Caballero del Aire, el Caballero de la Tierra, el Caballero del Fuego y el Caballero del Agua. Un guerrero elige uno de ellos a nivel 3.
+
+<div class="ab-elemental">
+
+<ElementPicker />
+
+<div class="ab-knight" data-element="air">
+
+## Caballero del Aire
+
+Naciste con una afinidad con el elemento Aire, o la desarrollaste, y de hecho con la tormenta misma, y la has aceptado como parte de ti.
+
+Has ido entendiendo cómo usar esta conexión para sacar poder de ella, aumentar tu destreza en la pelea y volar cada vez más alto.
+
+## Secretos Elementales
+
+*Rasgo de Caballero del Aire de nivel 3*
+
+Cuando eliges este arquetipo a nivel 3, obtienes cierto control sobre el elemento Aire, y has aprendido a usarlo como magia.
+
+Aprendes el truco *ráfaga*, y el conjuro de la tabla que corresponda a tu nivel de clase. Si la tabla muestra más de un conjuro a un nivel concreto, eliges cuál aprender.
+
+Puedes lanzar una vez cada conjuro aprendido así sin gastar un espacio de conjuro ni proporcionar componentes materiales. Una vez que lo haces, debes terminar un descanso largo antes de volver a lanzar ese conjuro así. Además, como acción, puedes gastar una cantidad de Dados de Golpe igual al nivel de un conjuro para lanzarlo. Solo puedes gastar una cantidad de Dados de Golpe de hasta tu bonificador de competencia entre cada descanso largo.
+
+La forma en que eliges abordar Secretos Elementales determina cuál es tu modificador de característica para lanzar conjuros. Elige Sabiduría o Carisma; usas el modificador de la característica elegida para determinar tu modificador de ataque de conjuro y la CD de salvación de tus conjuros.
+
+<p class="ab-formula">**CD de salvación de conjuros** = 8 + tu bonificador de competencia + tu modificador de característica para lanzar conjuros</p>
+
+<p class="ab-formula">**Modificador de ataque de conjuro** = tu bonificador de competencia + tu modificador de característica para lanzar conjuros</p>
+
+<p class="ab-table-title">Conjuros de Aire</p>
+
+| Nivel | Conjuro |
+|:-----:|:------|
+| 3 | *onda atronadora* |
+| 7 | *ráfaga de viento* o *levitar* |
+| 10 | *relámpago* o *muro de viento* |
+| 15 | *esfera de tormenta* o *volar* (nivel 4) |
+| 18 | *conjurar elemental* (solo aire) o *controlar vientos* |
+
+## Técnicas de los Elementos
+
+*Rasgo de Caballero del Aire de nivel 3*
+
+A nivel 3, aprendes estas técnicas que dependen de tu conexión con el Aire.
+
+<div class="ab-traits">
+
+***Escudo Fantasma.*** Como reacción a que una criatura te elija como objetivo de un ataque con arma a distancia, puedes conectar con el aire que te rodea. Si lo haces, el aire forma un escudo que te protege de los proyectiles. Hasta el final del turno, obtienes un bonificador de +2 a la CA contra ataques con arma a distancia.
+
+***Aire Implacable.*** Cada vez que haces un golpe crítico o sacas el máximo en el dado o los dados de daño de un arma, puedes elegir empujar al objetivo 10 pies lejos de ti, si es una criatura no más de un tamaño mayor que tú, o sumar 1d4 + tu modificador de característica para lanzar conjuros de daño de relámpago a la tirada de daño.
+
+Desde el nivel 7, el dado de daño aumenta a 1d8, y a nivel 15 pasa a ser 1d12.
+
+</div>
+
+## Tocado por los Elementos
+
+*Rasgo de Caballero del Aire de nivel 7*
+
+Desde el nivel 7, la brisa te lleva adelante por voluntad propia. Tu velocidad de movimiento aumenta en 5 pies, y tienes ventaja en las tiradas de salvación de Constitución para evitar el [agotamiento](/dnd/exhaust-and-stress/#exhaust) por una marcha forzada.
+
+## Movimiento Elemental
+
+*Rasgo de Caballero del Aire de nivel 10*
+
+Desde el nivel 10, cada vez que usas tu Oleada de Acción, obtienes un beneficio que te concede el elemento Aire. Hasta el final de tu turno, puedes Correr como acción adicional, y tu distancia de salto se triplica.
+
+Además, aprendes la siguiente técnica.
+
+<div class="ab-traits">
+
+***Viento Entorpecedor.*** Una vez en cada uno de tus turnos, cuando impactas con un ataque con arma en el que tienes ventaja, puedes conjurar un viento que frena al objetivo. Hasta el inicio de tu próximo turno, su velocidad de movimiento se reduce en 10 pies. Si el objetivo está en el aire, se reduce en 30 pies.
+
+</div>
+
+## Reserva Elemental
+
+*Rasgo de Caballero del Aire de nivel 15*
+
+Desde el nivel 15, usas el Aire que te rodea para frenar tu caída. Puedes gastar un uso de tu rasgo Segundo Aliento como reacción a caer para lanzar *caída de pluma*.
+
+Además, hasta el final del turno, puedes moverte 5 pies en horizontal por cada 10 pies que caigas.
+
+## El Viento Incesante
+
+*Rasgo de Caballero del Aire de nivel 18*
+
+A nivel 18, has aprendido tanto a defenderte del Aire implacable como a dirigirlo para que se cuele por las defensas de otros. Tienes resistencia al daño de relámpago y de trueno, y el daño de relámpago y de trueno que haces ignora la resistencia.
+
+</div>
+
+<div class="ab-knight" data-element="earth">
+
+## Caballero de la Tierra
+
+Desde el día en que naciste, has tenido una conexión con el suelo mismo, y has aceptado esa parte de ti.
+
+Has estudiado todo lo relacionado con el elemento Tierra, y has ido entendiendo cómo imitarlo en combate y sacar poder de él para aumentar tu destreza en la pelea.
+
+## Secretos Elementales
+
+*Rasgo de Caballero de la Tierra de nivel 3*
+
+Cuando eliges este arquetipo a nivel 3, tu conexión con la Tierra te da magia para darle forma y dominarla.
+
+Aprendes el truco *moldear tierra*, y el conjuro de la tabla que corresponda a tu nivel de clase. Si la tabla muestra más de un conjuro a un nivel concreto, eliges cuál aprender.
+
+Puedes lanzar una vez cada conjuro aprendido así sin gastar un espacio de conjuro ni proporcionar componentes materiales. Una vez que lo haces, debes terminar un descanso largo antes de volver a lanzar ese conjuro así. Además, como acción, puedes gastar una cantidad de Dados de Golpe igual al nivel de un conjuro para lanzarlo. Solo puedes gastar una cantidad de Dados de Golpe de hasta tu bonificador de competencia entre cada descanso largo.
+
+La forma en que eliges abordar Secretos Elementales determina cuál es tu modificador de característica para lanzar conjuros. Elige Sabiduría o Carisma; usas el modificador de la característica elegida para determinar tu modificador de ataque de conjuro y la CD de salvación de tus conjuros.
+
+<p class="ab-formula">**CD de salvación de conjuros** = 8 + tu bonificador de competencia + tu modificador de característica para lanzar conjuros</p>
+
+<p class="ab-formula">**Modificador de ataque de conjuro** = tu bonificador de competencia + tu modificador de característica para lanzar conjuros</p>
+
+<p class="ab-table-title">Conjuros de Tierra</p>
+
+| Nivel | Conjuro |
+|:-----:|:------|
+| 3 | *temblor de tierra* |
+| 7 | *agrandar/reducir* o *atar a la tierra* |
+| 10 | *tierra en erupción* o *fundirse con la piedra* |
+| 15 | *moldear piedra* o *piel de piedra* |
+| 18 | *conjurar elemental* (solo tierra) o *muro de piedra* |
+
+## Técnicas de los Elementos
+
+*Rasgo de Caballero de la Tierra de nivel 3*
+
+A nivel 3, aprendes estas técnicas que imitan el poder de la Tierra.
+
+<div class="ab-traits">
+
+***Tierra Castigadora.*** Una vez en cada uno de tus turnos, cuando haces un ataque con arma, puedes elegir tener desventaja en el ataque. Si impactas, el objetivo debe hacer una tirada de salvación de Fuerza contra la CD de salvación de tus conjuros. Si la falla, lo derribas si es una criatura no más de un tamaño mayor que tú.
+
+***Tierra Brutal.*** Una vez en cada uno de tus turnos, cuando tienes ventaja en un ataque con arma, puedes elegir renunciar a la ventaja y atacar con normalidad. Si impactas, sumas a la tirada de daño otra vez el dado o los dados de daño del arma.
+
+</div>
+
+## Tocado por los Elementos
+
+*Rasgo de Caballero de la Tierra de nivel 7*
+
+Desde el nivel 7, tu estrecha conexión con la Tierra te ha dejado su marca, y tu metabolismo se ha vuelto más lento. Tienes ventaja en las salvaciones de Constitución contra quedar envenenado, y puedes sustentarte con la mitad de la cantidad normal de comida.
+
+## Movimiento Elemental
+
+*Rasgo de Caballero de la Tierra de nivel 10*
+
+Desde el nivel 10, cada vez que usas tu Oleada de Acción, la adrenalina que te recorre influye en el suelo bajo tus pies. Hasta el final de tu turno, ignoras el terreno difícil.
+
+Además, aprendes la siguiente técnica.
+
+<div class="ab-traits">
+
+***Tierra Apresadora.*** Una vez en cada uno de tus turnos, cuando impactas a una criatura con un ataque con arma, puedes ordenar al suelo bajo ella que se deforme y te obedezca. Si el objetivo es Grande o menor y está tocando el suelo, debe hacer una tirada de salvación de Fuerza contra la CD de salvación de tus conjuros. Si la falla, su movimiento se reduce a 0 hasta el inicio de tu próximo turno.
+
+</div>
+
+## Reserva Elemental
+
+*Rasgo de Caballero de la Tierra de nivel 15*
+
+Desde el nivel 15, cada vez que usas tu Segundo Aliento, tu cuerpo y tu mente quedan quietos e inquebrantables.
+
+La primera vez que fueras a recibir daño que no sea psíquico antes del final de tu próximo turno, se reduce en 1d12 + tu modificador de característica para lanzar conjuros.
+
+## La Montaña
+
+*Rasgo de Caballero de la Tierra de nivel 18*
+
+A nivel 18, te has vuelto sólido y firme como una gran montaña. No se te puede mover ni derribar contra tu voluntad, y cuentas como un tamaño mayor para la capacidad de carga, [agarrar](/dnd/standard-actions/#grappling), empujar y los rasgos de clase.
+
+</div>
+
+<div class="ab-knight" data-element="fire">
+
+## Caballero del Fuego
+
+Ya sea que nacieras con ella o la desarrollaras con el tiempo, tienes una furia y un deseo interiores más fuertes que la mayoría, y has desarrollado un parentesco con el elemento Fuego.
+
+Has profundizado en todo lo relacionado con el Fuego, y has aprendido a convertir tu furia y tu deseo para imitarlo dentro y fuera del combate.
+
+## Secretos Elementales
+
+*Rasgo de Caballero del Fuego de nivel 3*
+
+Cuando eliges este arquetipo a nivel 3, dominas el Fuego, y puedes usar magia relacionada con él.
+
+Aprendes el truco *controlar llamas*, y el conjuro de la tabla que corresponda a tu nivel de clase. Si la tabla muestra más de un conjuro a un nivel concreto, eliges cuál aprender.
+
+Puedes lanzar una vez cada conjuro aprendido así sin gastar un espacio de conjuro ni proporcionar componentes materiales. Una vez que lo haces, debes terminar un descanso largo antes de volver a lanzar ese conjuro así. Además, como acción, puedes gastar una cantidad de Dados de Golpe igual al nivel de un conjuro para lanzarlo. Solo puedes gastar una cantidad de Dados de Golpe de hasta tu bonificador de competencia entre cada descanso largo.
+
+La forma en que eliges abordar Secretos Elementales determina cuál es tu modificador de característica para lanzar conjuros. Elige Sabiduría o Carisma; usas el modificador de la característica elegida para determinar tu modificador de ataque de conjuro y la CD de salvación de tus conjuros.
+
+<p class="ab-formula">**CD de salvación de conjuros** = 8 + tu bonificador de competencia + tu modificador de característica para lanzar conjuros</p>
+
+<p class="ab-formula">**Modificador de ataque de conjuro** = tu bonificador de competencia + tu modificador de característica para lanzar conjuros</p>
+
+<p class="ab-table-title">Conjuros de Fuego</p>
+
+| Nivel | Conjuro |
+|:-----:|:------|
+| 3 | *manos ardientes* |
+| 7 | *esfera de llamas* o *pirotecnia* |
+| 10 | *luz del día* o *bola de fuego* |
+| 15 | *escudo de fuego* o *muro de fuego* |
+| 18 | *conjurar elemental* (solo fuego) o *inmolación* |
+
+## Técnicas de los Elementos
+
+*Rasgo de Caballero del Fuego de nivel 3*
+
+A nivel 3, aprendes estas técnicas que aprovechan tu conexión con el Fuego.
+
+<div class="ab-traits">
+
+***Llama Abrasadora.*** Cada vez que haces un golpe crítico o sacas el máximo en el dado o los dados de daño de un arma, una mota de fuego salta del objetivo a otra criatura de tu elección que puedas ver a 10 pies o menos de él. La segunda criatura recibe daño de fuego igual a tu modificador de característica para lanzar conjuros.
+
+Desde el nivel 7, esto crea dos motas de fuego, y a nivel 15 crea tres motas de fuego. Puedes dirigir más de una mota al mismo objetivo.
+
+***Calor Abrasador.*** Cuando haces un ataque con arma, puedes elegir tener desventaja en el ataque. Si impactas, el objetivo debe hacer una tirada de salvación de Constitución contra la CD de salvación de tus conjuros. Si la falla, tiene desventaja en su próximo ataque con arma.
+
+</div>
+
+## Tocado por los Elementos
+
+*Rasgo de Caballero del Fuego de nivel 7*
+
+Desde el nivel 7, tu trabajo para templar tu fuego interior te ha dejado su marca, y controlas la temperatura de tu cuerpo mejor que la mayoría. Cada vez que recibes daño de fuego, se reduce en una cantidad igual a tu modificador de característica para lanzar conjuros, y estás adaptado de forma natural a los climas cálidos.
+
+## Movimiento Ígneo
+
+*Rasgo de Caballero del Fuego de nivel 10*
+
+Desde el nivel 10, cada vez que usas tu Oleada de Acción, el fuego dentro de ti estalla y alimenta tu cuerpo. Hasta el final de tu turno, tu velocidad de movimiento aumenta en 15 pies.
+
+Además, aprendes la siguiente técnica.
+
+<div class="ab-traits">
+
+***Fuego Concentrado.*** Desde el nivel 10, puedes dirigir una o más de las motas de fuego de tu rasgo [Llama Abrasadora](#fire-techniques-of-the-elements) al objetivo de tu ataque con arma en vez de a otra criatura.
+
+</div>
+
+## Reserva Elemental
+
+*Rasgo de Caballero del Fuego de nivel 15*
+
+Desde el nivel 15, cada vez que usas tu Segundo Aliento, aumentas su efecto recurriendo a tu reserva interior de poder elemental, y tu fuego interior purga tu sangre. Puedes terminar un efecto sobre ti que te tenga envenenado o enfermo.
+
+## Alzamiento del Fénix
+
+*Rasgo de Caballero del Fuego de nivel 18*
+
+A nivel 18, cuando te reducen a 0 puntos de golpe pero no mueres en el acto, tu cuerpo expulsa energía elemental sin refinar que hace daño de fuego igual a tu modificador de característica para lanzar conjuros a cada otra criatura en un radio de 15 pies. Recuperas puntos de golpe iguales al daño total hecho.
+
+Una vez que se activa este rasgo, debes terminar un descanso largo antes de que se pueda volver a activar, y no puedes lanzar conjuros hasta que tomes un descanso corto o largo.
+
+</div>
+
+<div class="ab-knight" data-element="water">
+
+## Caballero del Agua
+
+El Agua te ha estado llamando desde el día en que naciste, y las olas que aplastan y acarician se han convertido en una amiga y aliada de confianza.
+
+Usas todos los aspectos del Agua, implacable pero justa, dentro y fuera del combate para mantenerte a flote a ti y a tus esperanzas.
+
+## Secretos Elementales
+
+*Rasgo de Caballero del Agua de nivel 3*
+
+Cuando eliges este arquetipo a nivel 3, el Agua está a tus órdenes, y tu magia proviene directamente de ella.
+
+Aprendes el truco *moldear agua*, y el conjuro de la tabla que corresponda a tu nivel de clase. Si la tabla muestra más de un conjuro a un nivel concreto, eliges cuál aprender.
+
+Puedes lanzar una vez cada conjuro aprendido así sin gastar un espacio de conjuro ni proporcionar componentes materiales. Una vez que lo haces, debes terminar un descanso largo antes de volver a lanzar ese conjuro así. Además, como acción, puedes gastar una cantidad de Dados de Golpe igual al nivel de un conjuro para lanzarlo. Solo puedes gastar una cantidad de Dados de Golpe de hasta tu bonificador de competencia entre cada descanso largo.
+
+La forma en que eliges abordar Secretos Elementales determina cuál es tu modificador de característica para lanzar conjuros. Elige Sabiduría o Carisma; usas el modificador de la característica elegida para determinar tu modificador de ataque de conjuro y la CD de salvación de tus conjuros.
+
+<p class="ab-formula">**CD de salvación de conjuros** = 8 + tu bonificador de competencia + tu modificador de característica para lanzar conjuros</p>
+
+<p class="ab-formula">**Modificador de ataque de conjuro** = tu bonificador de competencia + tu modificador de característica para lanzar conjuros</p>
+
+<p class="ab-table-title">Conjuros de Agua</p>
+
+| Nivel | Conjuro |
+|:-----:|:------|
+| 3 | *cuchillo de hielo* |
+| 7 | *contorno borroso* o *enjambre de bolas de nieve de Snilloc* |
+| 10 | *maremoto* o *muro de agua* |
+| 15 | *controlar agua* o *esfera acuosa* |
+| 18 | *conjurar elemental* (solo agua) o *torbellino marino* |
+
+## Técnicas de los Elementos
+
+*Rasgo de Caballero del Agua de nivel 3*
+
+A nivel 3, aprendes estas técnicas que incorporan tu conexión con el Agua.
+
+<div class="ab-traits">
+
+***Helar hasta los Huesos.*** Cuando impactas con un ataque con arma, puedes ordenar que se forme hielo sobre el objetivo y entorpezca sus movimientos. El objetivo no puede usar su reacción hasta el inicio de tu próximo turno.
+
+***Agua Brutal.*** Una vez en cada uno de tus turnos, cuando tienes ventaja en un ataque con arma, puedes sumar 1d4 + tu modificador de característica para lanzar conjuros de daño de frío a la tirada de daño.
+
+Desde el nivel 7, el dado de daño aumenta a 1d8, y a nivel 15 pasa a ser 1d12.
+
+</div>
+
+## Tocado por los Elementos
+
+*Rasgo de Caballero del Agua de nivel 7*
+
+Desde el nivel 7, el Agua es una amiga protectora que se resiste a dañarte. Cada vez que recibes daño de frío, se reduce en una cantidad igual a tu modificador de característica para lanzar conjuros, y estás adaptado de forma natural a los climas fríos.
+
+## Movimiento Elemental
+
+*Rasgo de Caballero del Agua de nivel 10*
+
+Desde el nivel 10, cada vez que usas tu Oleada de Acción, el Agua misma se ajusta a tu energía y te asegura el paso. Hasta el final de tu turno, obtienes la capacidad de moverte sobre líquidos sin caer durante el movimiento.
+
+Además, aprendes la siguiente técnica.
+
+<div class="ab-traits">
+
+***Hielo Explosivo.*** Cada vez que haces un golpe crítico o sacas el máximo en el dado o los dados de daño de un arma, esquirlas de hielo estallan desde el objetivo y hacen daño de frío igual a tu modificador de característica para lanzar conjuros a cada otra criatura a 10 pies o menos, excepto a ti.
+
+</div>
+
+## Reserva Elemental
+
+*Rasgo de Caballero del Agua de nivel 15*
+
+Desde el nivel 15, cada vez que usas tu Segundo Aliento, tu reserva interior de poder elemental te permite moverte con una gracia fluida. Puedes Destrabarte como parte de la misma acción adicional.
+
+## Flujo y Reflujo
+
+*Rasgo de Caballero del Agua de nivel 18*
+
+A nivel 18, tu conocimiento del Agua es tan vasto como el océano, y te has vuelto tan fugaz y escurridizo como la marea. Como reacción a que una criatura te haga un golpe crítico, puedes reducir a la mitad el daño que recibes y moverte de inmediato hasta 30 pies sin provocar ataques de oportunidad. Puedes usar este rasgo una cantidad de veces igual a tu modificador de característica para lanzar conjuros (mínimo una) antes de tener que terminar un descanso corto o largo.
+
+</div>
+
+## Los Elementos de un Vistazo
+
+Lo que obtiene cada caballero a cada nivel, en breve. Movimiento Elemental funciona cuando usas Oleada de Acción y trae una técnica nueva; Reserva Elemental funciona cuando usas Segundo Aliento. Todos los caballeros también aprenden un conjuro de su elemento a los niveles 7, 10, 15 y 18.
+
+<div class="ab-scroll">
+<table class="ab-table ab-stack ab-elements">
+<thead>
+<tr><th>Nivel</th><th data-el="air"><a href="#air-knight" data-pick="air">Aire</a></th><th data-el="earth"><a href="#earth-knight" data-pick="earth">Tierra</a></th><th data-el="fire"><a href="#fire-knight" data-pick="fire">Fuego</a></th><th data-el="water"><a href="#water-knight" data-pick="water">Agua</a></th></tr>
+</thead>
+<tbody>
+<tr>
+<td>3<small>Secretos Elementales</small></td>
+<td data-l="Air" data-el="air"><i>ráfaga</i>, <i>onda atronadora</i></td>
+<td data-l="Earth" data-el="earth"><i>moldear tierra</i>, <i>temblor de tierra</i></td>
+<td data-l="Fire" data-el="fire"><i>controlar llamas</i>, <i>manos ardientes</i></td>
+<td data-l="Water" data-el="water"><i>moldear agua</i>, <i>cuchillo de hielo</i></td>
+</tr>
+<tr>
+<td>3<small>Técnicas de los Elementos</small></td>
+<td data-l="Air" data-el="air">Una reacción para +2 a la CA contra ataques con arma a distancia. Un golpe crítico o una tirada máxima de daño empuja 10 pies o suma daño de relámpago.</td>
+<td data-l="Earth" data-el="earth">Ataca con desventaja para derribar. Renuncia a la ventaja a cambio de un dado de daño extra.</td>
+<td data-l="Fire" data-el="fire">Un golpe crítico o una tirada máxima de daño quema a otra criatura cercana. Ataca con desventaja para arruinar el próximo ataque del objetivo.</td>
+<td data-l="Water" data-el="water">Cada impacto impide la reacción del objetivo. La ventaja suma daño de frío.</td>
+</tr>
+<tr>
+<td>7<small>Tocado por los Elementos</small></td>
+<td data-l="Air" data-el="air">+5 pies de velocidad. Ventaja contra el agotamiento por una marcha forzada.</td>
+<td data-l="Earth" data-el="earth">Ventaja contra quedar envenenado. La mitad de comida.</td>
+<td data-l="Fire" data-el="fire">Menos daño de fuego. Cómodo en climas cálidos.</td>
+<td data-l="Water" data-el="water">Menos daño de frío. Cómodo en climas fríos.</td>
+</tr>
+<tr>
+<td>10<small>Movimiento Elemental</small></td>
+<td data-l="Air" data-el="air">Correr como acción adicional y el triple de salto. Viento Entorpecedor frena a un objetivo.</td>
+<td data-l="Earth" data-el="earth">Ignora el terreno difícil. Tierra Apresadora deja la velocidad de un objetivo en 0.</td>
+<td data-l="Fire" data-el="fire">+15 pies de velocidad. Fuego Concentrado dirige tus motas a tu propio objetivo.</td>
+<td data-l="Water" data-el="water">Muévete sobre líquidos. Hielo Explosivo hace estallar daño de frío alrededor del objetivo.</td>
+</tr>
+<tr>
+<td>15<small>Reserva Elemental</small></td>
+<td data-l="Air" data-el="air">Gasta un uso para lanzar <i>caída de pluma</i> como reacción, y planea mientras caes.</td>
+<td data-l="Earth" data-el="earth">Reduce el próximo daño que recibas en 1d12 + tu modificador de característica para lanzar conjuros.</td>
+<td data-l="Fire" data-el="fire">Termina un efecto que te tenga envenenado o enfermo.</td>
+<td data-l="Water" data-el="water">Te deja Destrabarte con la misma acción adicional.</td>
+</tr>
+<tr>
+<td>18</td>
+<td data-l="Air" data-el="air"><b>El Viento Incesante.</b> Resistencia al daño de relámpago y de trueno; el tuyo ignora la resistencia.</td>
+<td data-l="Earth" data-el="earth"><b>La Montaña.</b> No se te puede mover ni derribar, y cuentas como un tamaño mayor.</td>
+<td data-l="Fire" data-el="fire"><b>Alzamiento del Fénix.</b> A 0 puntos de golpe, quema a quienes te rodean y recupera puntos de golpe iguales al daño hecho.</td>
+<td data-l="Water" data-el="water"><b>Flujo y Reflujo.</b> Una reacción para reducir a la mitad un golpe crítico y moverte 30 pies.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="ab-table-note">Una tirada máxima de daño es cuando todos los dados de daño del arma muestran su número más alto. Las tiradas de salvación se hacen contra la CD de salvación de tus conjuros.</p>
+
+</div>

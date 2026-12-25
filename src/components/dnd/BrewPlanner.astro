@@ -15,6 +15,7 @@ import { getAlchemy } from '../../lib/dnd/alchemy';
 import { getBrews } from '../../lib/dnd/alchemy-recipes';
 import { signed } from '../../lib/dnd/forge-fit';
 import { getMaterials, materialHref } from '../../lib/dnd/materials';
+import { isEs, translator } from '../../lib/es';
 import { withBase } from '../../lib/url';
 
 const [{ modifiers, catalysts: extras }, brews, materials] = await Promise.all([getAlchemy(), getBrews(), getMaterials()]);
@@ -22,23 +23,33 @@ const cats = materials.filter((m) => m.type === 'Catalysts');
 const many = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const needsLabel = (m: (typeof modifiers)[number]) =>
 	m.needs ? `${m.needs.catalyst}, Tier ${m.needs.tier}+` : m.catalysts ? many(m.catalysts, 'more catalyst') : '';
+const es = isEs(Astro.url.pathname);
+const w = translator(Astro.url.pathname);
+/** An extra catalyst's effect, which is read after its dice: "+1d4 fire damage when…", "+1d4 de daño de fuego cuando…". */
+const effectText = (effect: string) => {
+	if (!es) return effect;
+	const s = w(effect[0].toUpperCase() + effect.slice(1));
+	return (s.startsWith('Daño') ? 'de ' : '') + s[0].toLowerCase() + s.slice(1);
+};
 const data = {
 	brews: brews.map((b) => ({
 		anchor: b.anchor,
-		name: b.name,
+		name: w(b.name),
 		kind: b.kind,
+		label: w(b.kind),
 		tier: b.tier,
 		dc: b.dc,
 		hours: b.hours,
 		makes: b.makes,
-		price: b.price,
+		price: w(b.price),
 		href: b.href,
 		formula: b.formula.map((f) => f.name),
 	})),
+	labels: Object.fromEntries(cats.map((c) => [c.name, w(c.name)])),
 	colors: Object.fromEntries(cats.map((c) => [c.name, c.color])),
 	modifiers: modifiers.map((m) => ({ name: m.name, dc: m.dc, catalysts: m.catalysts ?? 0, needs: m.needs ? { catalyst: m.needs.catalyst, tier: m.needs.tier } : null })),
-	extras: extras.map((c) => ({ name: c.name, effect: c.effect, dice: c.dice, dc: c.dc })),
-	takeTen: withBase('dnd/standard-actions/#taking-10'),
+	extras: extras.map((c) => ({ name: c.name, effect: effectText(c.effect), dice: c.dice, dc: c.dc })),
+	takeTen: withBase(`${es ? 'es/' : ''}dnd/standard-actions/#taking-10`),
 };
 ---
 
@@ -103,7 +114,7 @@ const data = {
 			<label class="ab-select">
 				<span>Helpers</span>
 				<select data-helpers aria-label="Helpers">
-					<option value="0">None</option>
+					<option value="0">{es ? 'Ninguno' : 'None'}</option>
 					<option value="1">One</option>
 					<option value="2">Two</option>
 				</select>
@@ -142,7 +153,7 @@ const data = {
 						</a>
 						<label class="ab-select ab-brew__tier">
 							<select data-x-tier aria-label={`${c.name}: Tier`}>
-								<option value="">None</option>
+								<option value="">{es ? 'Ninguno' : 'None'}</option>
 								{c.dice.map((d, t) => (
 									<option value={t + 1}>
 										Tier {t + 1}: +{d}, DC {signed(c.dc[t])}
@@ -173,6 +184,7 @@ const data = {
 </div>
 
 <script>
+	import { t as say } from '../../lib/es-client';
 	import { ALCHEMY_TIERS, BASIC_CATALYSTS, BASIC_DC, WRITTEN_FORMULA_BONUS, takeTenHours, toDt } from '../../lib/dnd/alchemy-calc';
 	import { signed } from '../../lib/dnd/forge-fit';
 
@@ -180,6 +192,8 @@ const data = {
 		anchor: string;
 		name: string;
 		kind: string;
+		/** The kind as it's shown, in the page's language. */
+		label: string;
 		tier: number;
 		dc: number;
 		hours: number;
@@ -190,6 +204,7 @@ const data = {
 	}
 	interface Data {
 		brews: BrewData[];
+		labels: Record<string, string>;
 		colors: Record<string, string>;
 		modifiers: { name: string; dc: number; catalysts: number; needs: { catalyst: string; tier: number } | null }[];
 		extras: { name: string; effect: string; dice: string[]; dc: number[] }[];
@@ -211,11 +226,11 @@ const data = {
 		const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 		const hours = (h: number) => {
 			const v = Math.round(h * 100) / 100;
-			return `${v} ${v === 1 ? 'hour' : 'hours'}`;
+			return `${v} ${v === 1 ? say('hour', 'hora') : say('hours', 'horas')}`;
 		};
 		const dots = (names: string[]) =>
-			names.map((n) => `<span class="ab-cat__swatch" data-color="${data.colors[n]}" title="${esc(n)}"></span>`).join('');
-		const meta = (b: BrewData) => [b.kind, `Tier ${b.tier}`, b.price, b.makes > 1 ? `makes ${b.makes}` : ''].filter(Boolean).join(' · ');
+			names.map((n) => `<span class="ab-cat__swatch" data-color="${data.colors[n]}" title="${esc(data.labels[n])}"></span>`).join('');
+		const meta = (b: BrewData) => [b.label, `${say('Tier', 'Grado')} ${b.tier}`, b.price, b.makes > 1 ? `${say('makes', 'rinde')} ${b.makes}` : ''].filter(Boolean).join(' · ');
 
 		/** What you have: inv[name][tier]. */
 		function readInv() {
@@ -243,7 +258,7 @@ const data = {
 		function drawCan() {
 			const inv = readInv();
 			const total = Object.values(inv).reduce((s, a) => s + a.reduce((x, y) => x + y, 0), 0);
-			$('[data-have]').textContent = total ? `${total} catalyst${total === 1 ? '' : 's'} in all` : '';
+			$('[data-have]').textContent = total ? say(`${total} catalyst${total === 1 ? '' : 's'} in all`, `${total} ${total === 1 ? 'catalizador' : 'catalizadores'} en total`) : '';
 			const can = data.brews
 				.map((b, i) => ({ b, i, k: times(b, inv) }))
 				.filter((x) => x.k > 0)
@@ -251,13 +266,13 @@ const data = {
 			const none = $<HTMLElement>('[data-none]');
 			none.hidden = can.length > 0;
 			none.textContent = total
-				? 'Nothing yet: none of the formulas fits what you have.'
-				: 'Put in the catalysts you have, and everything you can brew with them shows up here.';
+				? say('Nothing yet: none of the formulas fits what you have.', 'Nada todavía: ninguna de las fórmulas encaja con lo que tienes.')
+				: say('Put in the catalysts you have, and everything you can brew with them shows up here.', 'Pon los catalizadores que tienes, y aquí aparecerá todo lo que puedes elaborar con ellos.');
 			$<HTMLElement>('[data-can-box]').hidden = !can.length;
 			$('[data-can]').innerHTML = can
 				.map(({ b, i, k }) => {
-					const made = b.makes > 1 ? `${k} brew${k === 1 ? '' : 's'} (${k * b.makes})` : String(k);
-					return `<tr><td><a href="${b.href}">${esc(b.name)}</a><small class="ab-arecipes__meta">${esc(meta(b))}</small></td><td data-l="Formula"><span class="ab-recipe-formula">${dots(b.formula)}</span></td><td class="ab-n" data-l="DC · Time">DC ${b.dc} · ${hours(b.hours)}</td><td class="ab-n" data-l="You can make">${made}</td><td><button type="button" class="ab-arecipes__plan${picked === i ? ' is-on' : ''}" data-plan="${i}">Plan</button></td></tr>`;
+					const made = b.makes > 1 ? `${k} ${k === 1 ? say('brew', 'mezcla') : say('brews', 'mezclas')} (${k * b.makes})` : String(k);
+					return `<tr><td><a href="${b.href}">${esc(b.name)}</a><small class="ab-arecipes__meta">${esc(meta(b))}</small></td><td data-l="${say('Formula', 'Fórmula')}"><span class="ab-recipe-formula">${dots(b.formula)}</span></td><td class="ab-n" data-l="${say('DC · Time', 'CD · Tiempo')}">CD ${b.dc} · ${hours(b.hours)}</td><td class="ab-n" data-l="${say('You can make', 'Puedes hacer')}">${made}</td><td><button type="button" class="ab-arecipes__plan${picked === i ? ' is-on' : ''}" data-plan="${i}">${say('Plan', 'Planear')}</button></td></tr>`;
 				})
 				.join('');
 		}
@@ -277,12 +292,12 @@ const data = {
 			const basic = picked === 'basic';
 			const b = basic ? null : data.brews[picked as number];
 			const potion = basic || b!.kind === 'Potion';
-			$('[data-pname]').textContent = basic ? 'Basic potion' : b!.name;
-			$('[data-pmeta]').innerHTML = basic ? 'A potion with no formula, made only from extra catalysts.' : `${dots(b!.formula)} ${esc(meta(b!))}`;
+			$('[data-pname]').textContent = basic ? say('Basic potion', 'Poción básica') : b!.name;
+			$('[data-pmeta]').innerHTML = basic ? say('A potion with no formula, made only from extra catalysts.', 'Una poción sin fórmula, hecha solo con catalizadores adicionales.') : `${dots(b!.formula)} ${esc(meta(b!))}`;
 			for (const l of modLabels) l.hidden = !potion;
 			$<HTMLElement>('[data-notpotion]').hidden = potion;
 			$<HTMLElement>('[data-extras]').hidden = !potion;
-			$('[data-extras-note]').textContent = basic ? `(${BASIC_CATALYSTS} different kinds make a basic potion)` : '';
+			$('[data-extras-note]').textContent = basic ? say(`(${BASIC_CATALYSTS} different kinds make a basic potion)`, `(una poción básica lleva ${BASIC_CATALYSTS} tipos distintos)`) : '';
 
 			const picks = xRows
 				.map((r) => {
@@ -337,25 +352,31 @@ const data = {
 
 			const lines = [...effects].map(([name, dice]) => {
 				const c = data.extras.find((x) => x.name === name)!;
-				return `+${addDice(dice)} ${endo ? c.effect.replace('fire damage', 'cold damage') : c.effect}`;
+				return `+${addDice(dice)} ${endo ? c.effect.replace('fire damage', 'cold damage').replace('daño de fuego', 'daño de frío') : c.effect}`;
 			});
 			const effect = $<HTMLElement>('[data-effect]');
 			effect.hidden = !lines.length;
-			effect.textContent = lines.length ? `Adds ${lines.join('; ')}.` : '';
+			effect.textContent = lines.length ? `${say('Adds', 'Añade')} ${lines.join('; ')}.` : '';
 
 			// Taking 10: ten times the time, as DT, and the d20 counts as a 20.
 			const t10 = takeTenHours(time);
 			const link = document.createElement('a');
 			link.href = data.takeTen;
-			link.textContent = 'Taking 10';
+			link.textContent = say('Taking 10', 'Tomar 10');
 			const need = dc - 20 - written;
 			// Poisons and drugs are made with poisoncraft (a poisoner's kit), not alchemy.
-			const craft = b && (b.kind === 'Poison' || b.kind === 'Drug') ? 'a poisoncraft' : 'an alchemy';
+			const poison = b && (b.kind === 'Poison' || b.kind === 'Drug');
+			const craft = poison ? 'a poisoncraft' : 'an alchemy';
 			$('[data-t10]').replaceChildren(
 				link,
-				`: ${hours(t10)} (${toDt(t10)} DT), and the d20 counts as a 20, ${
-					need > 0 ? `so ${craft} modifier of ${signed(need)} or more${written ? ", counting the written formula's +2," : ''} succeeds` : 'enough for this DC on its own'
-				}.`,
+				say(
+					`: ${hours(t10)} (${toDt(t10)} DT), and the d20 counts as a 20, ${
+						need > 0 ? `so ${craft} modifier of ${signed(need)} or more${written ? ", counting the written formula's +2," : ''} succeeds` : 'enough for this DC on its own'
+					}.`,
+					`: ${hours(t10)} (${toDt(t10)} TL), y el d20 cuenta como un 20, ${
+						need > 0 ? `así que tienes éxito con un modificador de ${poison ? 'venenos' : 'alquimia'} de ${signed(need)} o más${written ? ', además del +2 de la fórmula escrita' : ''}` : 'suficiente por sí solo para esta CD'
+					}.`,
+				),
 			);
 		}
 

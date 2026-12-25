@@ -1,0 +1,13 @@
+---
+title: Planificador de Forja
+description: Elige un arma o una armadura, sus modificaciones y un material, y mira el costo total, la CD, el tiempo y el daño.
+tableOfContents: false
+sidebar:
+  order: 1.7
+---
+
+import ForgePlanner from '~/components/dnd/ForgePlanner.astro';
+
+Elige un objeto, un material y modificaciones para ver el costo total, la CD y el tiempo, siguiendo los tres pasos de [Armas y Armaduras](/dnd/crafting/weapons-and-armor/). Una modificación solo aparece cuando el objeto puede llevarla, así que algunas aparecen solo después de otra (Exótica necesita primero Obra Maestra, por ejemplo). El tiempo está en horas, redondeado hacia arriba a TL enteros. Debajo del total, pon los materiales que tienes y te dice cuánto falta. En un arma, también muestra el daño después de sus modificaciones, según el [Escalado de Daño](/dnd/crafting/smithing/#damage-scaling).
+
+<ForgePlanner />

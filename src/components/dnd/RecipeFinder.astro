@@ -13,7 +13,9 @@
  * #<recipe> opens that row, even if the filters hide it.
  */
 import { getRecipes, INGREDIENTS, RECIPE_KINDS } from '../../lib/dnd/recipes';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 const recipes = await getRecipes();
 const plural: Record<string, string> = { Feast: 'Feasts', Ration: 'Rations', Snack: 'Snacks' };
 const meta = (r: (typeof recipes)[number]) =>
@@ -64,7 +66,7 @@ const plain = (html: string) =>
 		<span>What it does</span>
 	</div>
 	{
-		recipes.map((r) => (
+		abc(recipes, (r) => r.name).map((r) => (
 			<details
 				class="ab-inv"
 				id={r.anchor}

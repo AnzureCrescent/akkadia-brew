@@ -11,7 +11,9 @@
 import { FIELDS, getDiscoveries } from '../../lib/dnd/alchemist';
 import { ordinal } from '../../lib/dnd/feats';
 import { slugify } from '../../lib/slug';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 const rows = await getDiscoveries();
 // Discoveries start at 4th level.
 const LEVELS = Array.from({ length: 17 }, (_, i) => i + 4);
@@ -88,7 +90,7 @@ const plain = (html: string) =>
 		<span>What it does</span>
 	</div>
 	{
-		rows.map((d) => (
+		abc(rows, (d) => d.name).map((d) => (
 			<details
 				class="ab-inv"
 				id={d.anchor}
@@ -97,7 +99,7 @@ const plain = (html: string) =>
 				data-text={plain(`${d.name} ${d.prerequisite ?? ''} ${d.summaryHtml} ${d.html}`)}
 			>
 				<summary class="ab-inv-row">
-					<span class="ab-inv__name">{d.name}</span>
+					<span class="ab-inv__name" translate="no">{d.name}</span>
 					<span class={d.short ? 'ab-inv__pre' : 'ab-inv__pre ab-inv__pre--none'}>{d.short || '—'}</span>
 					<span class="ab-inv__sum" set:html={d.summaryHtml} />
 				</summary>
@@ -115,10 +117,13 @@ const plain = (html: string) =>
 </div>
 
 <script>
+	import { searchable, t } from '../../lib/es-client';
+
 	const tools = document.querySelector<HTMLElement>('[data-ab-disc-tools]');
 	if (tools) {
 		const table = document.querySelector<HTMLElement>('[data-ab-disc-table]')!;
 		const items = [...table.querySelectorAll<HTMLDetailsElement>('details.ab-inv')];
+		searchable(items);
 		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
 		const count = tools.querySelector<HTMLElement>('[data-count]')!;
 		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
@@ -134,7 +139,7 @@ const plain = (html: string) =>
 			const shown = items.filter((i) => getComputedStyle(i).display !== 'none').length;
 			table.hidden = shown === 0;
 			empty.hidden = shown > 0;
-			count.textContent = shown === total ? `${total} discoveries` : `${shown} of ${total} shown`;
+			count.textContent = shown === total ? `${total} ${t('discoveries', 'descubrimientos')}` : t(`${shown} of ${total} shown`, `${shown} de ${total}`);
 		}
 
 		/** Opens the row a #link points at, and keeps it shown even if the filters hide it. */

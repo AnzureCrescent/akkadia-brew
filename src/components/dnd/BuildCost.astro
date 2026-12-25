@@ -3,16 +3,22 @@
  * The price of a structure, a room or a room modification on its own page: what its materials have to be
  * worth, in gp. The lists and the Building Planner turn it into materials of each Tier.
  */
+import { isEs, translator } from '../../lib/es';
 import { withBase } from '../../lib/url';
 interface Props {
 	rows: { type: string; value: number; href?: string }[];
 }
 const { rows } = Astro.props;
+const es = isEs(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
 ---
 
 <p>
-	<b>Price:</b>{' '}
-	{rows.map((r, i) => (
+	<b>{es ? 'Precio' : 'Price'}:</b>{' '}
+	{es && rows.map((r, i) => (
+		<>{i > 0 && ' y '}{r.value.toLocaleString('en-US')} po {i === 0 && <><a href={withBase('dnd/crafting/#material-value')}>en materiales</a> de </>}{i > 0 && 'de '}{r.href ? <a href={r.href}>{tr(r.type)}</a> : tr(r.type)}</>
+	))}
+	{!es && rows.map((r, i) => (
 		<>{i > 0 && ', and '}{r.value.toLocaleString('en-US')} gp {i === 0 ? <a href={withBase('dnd/crafting/#material-value')}>worth</a> : 'worth'} of {r.href ? <a href={r.href}>{r.type}</a> : r.type}</>
 	))}
 </p>

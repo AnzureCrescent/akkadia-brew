@@ -18,7 +18,9 @@
 import { getDnd } from '../../lib/dnd/data';
 import { getForging, modCostParts, weaponDice, weaponState } from '../../lib/dnd/forging';
 import { fits, RANKS } from '../../lib/dnd/forge-fit';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 interface Props {
 	kind: 'weapon' | 'armor';
 }
@@ -101,7 +103,7 @@ const plain = (html: string) =>
 		<span>What it does</span>
 	</div>
 	{
-		mods.map((m, i) => (
+		abc(mods, (m) => m.name).map((m, i) => (
 			<details
 				class="ab-inv"
 				id={m.anchor}
@@ -111,7 +113,7 @@ const plain = (html: string) =>
 				data-text={plain(`${m.name} ${m.rank} ${m.requiresHtml ?? ''} ${m.costLabel ?? ''} ${m.summaryHtml} ${m.html}`)}
 			>
 				<summary class="ab-inv-row">
-					<span class="ab-inv__name">{m.name}</span>
+					<span class="ab-inv__name" translate="no">{m.name}</span>
 					<span class="ab-inv__pre">
 						<b class="ab-mod__rank">{m.rank}</b>
 						{m.requiresHtml && <span class="ab-mod__req" set:html={` · ${m.requiresHtml}`} />}

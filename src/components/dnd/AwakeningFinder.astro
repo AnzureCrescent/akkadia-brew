@@ -103,7 +103,7 @@ const rules = [
 							data-text={r.name.toLowerCase().replace(/[’‘]/g, "'")}
 						>
 							<span>{r.name}</span>
-							<small>{r.groups.filter((k) => !forEveryone.has(k)).map((k) => names[k]).join(', ')}</small>
+							<small translate="no">{r.groups.filter((k) => !forEveryone.has(k)).map((k) => names[k]).join(', ')}</small>
 						</li>
 					))
 				}
@@ -152,6 +152,7 @@ const rules = [
 		const KEY = 'akkadia-dnd-awakening-race';
 		const HAS = 'akkadia-dnd-awakening-has';
 		const root = document.documentElement;
+		const es = root.lang === 'es';
 		const names = JSON.parse(box.dataset.names || '{}');
 		const q = box.querySelector('[data-q]');
 		const yours = box.querySelector('[data-yours]');
@@ -197,7 +198,7 @@ const rules = [
 			q.value = o ? o.dataset.name : '';
 			yours.replaceChildren();
 			if (o) {
-				yours.append(groups.length === 1 ? 'Your group: ' : 'Your groups: ');
+				yours.append(groups.length === 1 ? (es ? 'Tu grupo: ' : 'Your group: ') : es ? 'Tus grupos: ' : 'Your groups: ');
 				own.forEach((g, i) => {
 					if (i) yours.append(', ');
 					yours.append(link(g));
@@ -246,7 +247,7 @@ const rules = [
 						All
 					</button>
 					{withAwakenings.map((g) => (
-						<button type="button" class="ab-chip" data-chip={g.key} data-awk-group={g.key} aria-pressed="false">
+						<button type="button" class="ab-chip" data-chip={g.key} data-awk-group={g.key} aria-pressed="false" translate="no">
 							{g.name}
 						</button>
 					))}
@@ -262,8 +263,8 @@ const rules = [
 				{awakenings.map((a) => (
 					<details class="ab-inv" id={a.anchor} data-awk-group={a.groups.join(' ')} data-text={plain(`${a.name} ${a.summaryHtml} ${a.html}`)}>
 						<summary class="ab-inv-row">
-							<span class="ab-inv__name">{a.name}</span>
-							<span class="ab-inv__pre">{a.prerequisite}</span>
+							<span class="ab-inv__name" translate="no">{a.name}</span>
+							<span class="ab-inv__pre" translate={groups.some((g) => g.name === a.prerequisite) ? 'no' : undefined}>{a.prerequisite}</span>
 							<span class="ab-inv__sum" set:html={a.summaryHtml} />
 						</summary>
 						<div class="ab-inv__body">
@@ -320,6 +321,8 @@ const rules = [
 }
 
 <script>
+	import { t } from '../../lib/es-client';
+
 	// With the class, so the selector can never match <html> (which carries data-ab-awk).
 	const box = document.querySelector<HTMLElement>('.ab-awk-race[data-ab-awk-race]');
 	if (box) {
@@ -449,7 +452,7 @@ const rules = [
 			table.hidden = yours === 0;
 			empty.hidden = yours > 0;
 			const n = rows.length;
-			count.textContent = yours === n ? `${n} awakening${n === 1 ? '' : 's'}` : `${yours} of ${n} shown`;
+			count.textContent = yours === n ? `${n} awakening${n === 1 ? '' : 's'}` : t(`${yours} of ${n} shown`, `${yours} de ${n}`);
 		}
 
 		tools?.addEventListener('click', (e) => {

@@ -24,6 +24,8 @@ import { ordinal } from '../../lib/dnd/echoes';
 </div>
 
 <script>
+	import { spanish, t } from '../../lib/es-client';
+
 	const KEY = 'akkadia-dnd-level';
 	const STEPS: [number, number][] = [
 		[5, 1],
@@ -66,7 +68,7 @@ import { ordinal } from '../../lib/dnd/echoes';
 			const n = Number(d.dataset.n);
 			d.textContent = `${n + extra}d6`;
 			d.classList.toggle('is-up', extra > 0);
-			if (extra > 0) d.title = `${n}d6 + ${extra}d6 at ${ordinal(level)} level (Echo Damage)`;
+			if (extra > 0) d.title = `${n}d6 + ${extra}d6 ${spanish ? `a nivel ${level} (Daño de los Ecos)` : `at ${ordinal(level)} level (Echo Damage)`}`;
 			else d.removeAttribute('title');
 		}
 
@@ -77,17 +79,22 @@ import { ordinal } from '../../lib/dnd/echoes';
 				s.querySelector<HTMLElement>('[data-stress-n]')!.textContent = String(stress);
 				const ct = s.querySelector<HTMLElement>('[data-char-tier]');
 				if (ct) ct.textContent = String(tier);
-			} else s.textContent = `+${stress} stress`;
+			} else s.textContent = `+${stress} ${t('stress', 'de Estrés')}`;
 		}
 
 		for (const info of document.querySelectorAll<HTMLElement>('[data-level-info]')) {
 			info.textContent = level
 				? [
-						`Tier ${tier} character`,
-						`${pb} uses per short or long rest`,
-						extra ? `every d6 rolls +${extra}d6` : 'd6s as written until 5th level',
+						t(`Tier ${tier} character`, `Personaje de Grado ${tier}`),
+						t(`${pb} uses per short or long rest`, `${pb} usos por descanso corto o largo`),
+						extra
+							? t(`every d6 rolls +${extra}d6`, `cada d6 tira +${extra}d6`)
+							: t('d6s as written until 5th level', 'los d6 como están escritos hasta el nivel 5'),
 					].join(' · ')
-				: 'Choose your level to see each echo’s dice at your level, your uses and any stress.';
+				: t(
+						'Choose your level to see each echo’s dice at your level, your uses and any stress.',
+						'Elige tu nivel para ver los dados de cada eco a tu nivel, tus usos y el Estrés, si lo hay.',
+					);
 		}
 	}
 

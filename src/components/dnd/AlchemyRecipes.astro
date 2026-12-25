@@ -14,7 +14,9 @@
 import { ALCHEMY_TIERS } from '../../lib/dnd/alchemy-calc';
 import { BREW_KINDS, POISON_TYPES, getBrews, type Brew } from '../../lib/dnd/alchemy-recipes';
 import { withBase } from '../../lib/url';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 const brews = await getBrews();
 const kinds = BREW_KINDS.filter((k) => brews.some((b) => b.kind === k));
 const tiers = ALCHEMY_TIERS.filter((t) => brews.some((b) => b.tier === t.tier)).map((t) => t.tier);
@@ -75,7 +77,7 @@ const planner = withBase('dnd/crafting/brew-planner/');
 			</thead>
 			<tbody>
 				{
-					brews.map((b) => (
+					abc(brews, (b) => b.name).map((b) => (
 						<tr
 							id={b.anchor}
 							data-tier={b.tier}

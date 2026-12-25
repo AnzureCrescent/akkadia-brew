@@ -2,11 +2,16 @@
 /** Every weapon property, A to Z, with the weapons that have it. Data: src/content/dnd/properties/*.md */
 import { render } from 'astro:content';
 import { getDnd } from '../../lib/dnd/data';
+import { alphabetical, translator } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
 const dnd = await getDnd();
-const letters = [...new Set(dnd.properties.map((p) => p.name[0].toUpperCase()))];
+const properties = abc(dnd.properties, (p) => p.name);
+const letterOf = (p: (typeof properties)[number]) => tr(p.name)[0].normalize('NFD')[0].toUpperCase();
+const letters = [...new Set(properties.map(letterOf))];
 const items = await Promise.all(
-	dnd.properties.map(async (p) => {
+	properties.map(async (p) => {
 		const { Content } = await render(p.entry);
 		const users = dnd.weapons.filter((w) =>
 			[...w.properties, ...w.table.grants, ...w.group.grants].some((t) => dnd.propertyByKey.get(t.key) === p),
@@ -14,21 +19,21 @@ const items = await Promise.all(
 		return { p, Content, users };
 	}),
 );
-const firstOfLetter = new Set(letters.map((l) => dnd.properties.find((p) => p.name[0].toUpperCase() === l)!.id));
+const firstOfLetter = new Set(letters.map((l) => properties.find((p) => letterOf(p) === l)!.id));
 ---
 
 <nav class="ab-az" aria-label="Jump to letter">
 	{
 		letters.map((l) => (
-			<a href={`#${dnd.properties.find((p) => p.name[0].toUpperCase() === l)!.anchor}`}>{l}</a>
+			<a href={`#${properties.find((p) => letterOf(p) === l)!.anchor}`}>{l}</a>
 		))
 	}
 </nav>
 
 {
 	items.map(({ p, Content, users }) => (
-		<section class="ab-property" data-letter={firstOfLetter.has(p.id) ? p.name[0].toUpperCase() : undefined}>
-			<h3 id={p.anchor}>
+		<section class="ab-property" data-letter={firstOfLetter.has(p.id) ? letterOf(p) : undefined}>
+			<h3 id={p.anchor} translate="no">
 				{p.name}
 				{p.special && <span class="ab-badge">Special · {p.special}</span>}
 				{p.shield && <span class="ab-badge ab-badge--quiet">Shields</span>}

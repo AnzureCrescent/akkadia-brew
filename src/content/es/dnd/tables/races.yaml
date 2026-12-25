@@ -1,0 +1,8 @@
+# The at-a-glance strip on the race pages.
+# English on the page: Spanish. See src/lib/es-tables.mjs.
+"Ability scores": "Puntuaciones de característica"
+"Creature type": "Tipo de criatura"
+"Size": "Tamaño"
+"Speed": "Velocidad"
+"Languages": "Idiomas"
+"Subrace (choose one)": "Subraza (elige una)"

@@ -26,7 +26,7 @@ const COURTS = ['Autumn', 'Spring', 'Star', 'Summer', 'Winter'];
 		<button type="button" class="ab-chip" data-pick="" aria-pressed="true">All</button>
 		{
 			COURTS.map((c) => (
-				<button type="button" class="ab-chip" data-pick={c.toLowerCase()} aria-pressed="false">
+				<button type="button" class="ab-chip" data-pick={c.toLowerCase()} aria-pressed="false" translate="no">
 					{c}
 				</button>
 			))
@@ -42,7 +42,9 @@ const COURTS = ['Autumn', 'Spring', 'Star', 'Summer', 'Winter'];
 		const NAMES = { autumn: 'Autumn', spring: 'Spring', star: 'Star', summer: 'Summer', winter: 'Winter' };
 		const box = document.currentScript && document.currentScript.previousElementSibling;
 		if (!box || !box.matches('[data-ab-court-picker]')) return;
+		const es = document.documentElement.lang === 'es';
 		const note = box.querySelector('[data-court-note]');
+		if (es) Object.assign(NAMES, { autumn: 'Otoño', spring: 'Primavera', star: 'Estrella', summer: 'Verano', winter: 'Invierno' });
 		const allNote = note.innerHTML;
 		const read = () => {
 			try {
@@ -60,7 +62,9 @@ const COURTS = ['Autumn', 'Spring', 'Star', 'Summer', 'Winter'];
 				b.setAttribute('aria-pressed', String(b.dataset.pick === v));
 			}
 			note.innerHTML = v
-				? `Showing the ${NAMES[v]} Court only. Choose All to see the others, or compare them in <a href="#courts-at-a-glance">Courts at a Glance</a>.`
+				? es
+				? `Se muestra solo la Corte de ${NAMES[v]}. Elige Todas para ver las demás, o compáralas en <a href="#courts-at-a-glance">Las Cortes de un Vistazo</a>.`
+				: `Showing the ${NAMES[v]} Court only. Choose All to see the others, or compare them in <a href="#courts-at-a-glance">Courts at a Glance</a>.`
 				: allNote;
 		};
 		box.addEventListener('click', (e) => {

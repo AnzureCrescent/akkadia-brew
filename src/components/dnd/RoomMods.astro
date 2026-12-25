@@ -1,6 +1,9 @@
 ---
 /** Every room modification in one table, each name linking its page (Rooms → Room Modifications). Data: room-modifications.yaml. */
 import { getBuildings, inTier, optionRange } from '../../lib/dnd/buildings';
+import { alphabetical } from '../../lib/es';
+
+const abc = alphabetical(Astro.url.pathname);
 const { mods } = await getBuildings();
 /** "10 to 100, depending on the trap", for one whose options have their own prices. */
 const range = (m: (typeof mods)[number]) => {
@@ -15,7 +18,7 @@ const range = (m: (typeof mods)[number]) => {
 			<tr><th>Modification</th><th>Room</th><th>Tier 1 materials</th><th>Work</th><th>What it does</th></tr>
 		</thead>
 		<tbody>
-			{mods.map((m) => (
+			{abc(mods, (m) => m.name).map((m) => (
 				<tr id={m.anchor}>
 					<td><b><a href={m.href}>{m.name}</a></b></td>
 					<td data-l="Room">{m.room.href ? <a href={m.room.href}>{m.room.name}</a> : m.room.name}</td>

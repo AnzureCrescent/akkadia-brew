@@ -7,11 +7,13 @@
  */
 import { getBuildings } from '../../lib/dnd/buildings';
 import { TIER_VALUES } from '../../lib/dnd/forge-fit';
+import { translator } from '../../lib/es';
 import TierSwitch from './TierSwitch.astro';
 const { structures, rooms } = await getBuildings();
+const w = translator(Astro.url.pathname);
 const data = {
-	structures: structures.map((s) => ({ id: s.anchor, name: s.name, href: s.href, points: s.points, gp: s.bill.value, types: s.bill.materials[0][0], work: s.work, room: s.room === 'any' ? 'any' : (s.room?.anchor ?? '') })),
-	rooms: rooms.map((r) => ({ id: r.anchor, name: r.name, href: r.href, points: r.points, gp: r.bill.value, types: r.bill.materials[0][0], work: r.work, many: r.many })),
+	structures: structures.map((s) => ({ id: s.anchor, name: w(s.name), href: s.href, points: s.points, gp: s.bill.value, types: w(s.bill.materials[0][0]), work: s.work, room: s.room === 'any' ? 'any' : (s.room?.anchor ?? '') })),
+	rooms: rooms.map((r) => ({ id: r.anchor, name: w(r.name), href: r.href, points: r.points, gp: r.bill.value, types: w(r.bill.materials[0][0]), work: r.work, many: r.many })),
 	value: TIER_VALUES,
 };
 ---
@@ -20,7 +22,7 @@ const data = {
 	<div class="ab-finder__tools">
 		<label class="ab-select"><span>Structure</span>
 			<select data-structure data-param="s" aria-label="Structure">
-				{structures.map((s) => <option value={s.anchor} selected={s.name === 'Guildhall'}>{s.name} ({s.points})</option>)}
+				{structures.map((s) => <option value={s.anchor} selected={s.name === 'Guildhall'}>{w(s.name)} ({s.points})</option>)}
 			</select>
 		</label>
 		<label class="ab-select"><span>Starting from</span>
@@ -59,6 +61,8 @@ const data = {
 </div>
 
 <script>
+	import { t as say } from '../../lib/es-client';
+
 	interface Thing { id: string; name: string; href: string; points: number; gp: number; types: string; work: number; many?: boolean; room?: string }
 	interface Pick { id: string; done: boolean }
 	const box = document.querySelector<HTMLElement>('[data-ab-plan]');
@@ -76,7 +80,7 @@ const data = {
 		const num = (i: HTMLInputElement, min: number, max: number) => Math.max(min, Math.min(max, Math.floor(Number(i.value) || 0)));
 		const structure = (id: string) => D.structures.find((x) => x.id === id);
 		const room = (id: string) => D.rooms.find((r) => r.id === id)!;
-		const plural = (n: number, w: string) => `${n.toLocaleString('en-US')} ${w}${n === 1 ? '' : 's'}`;
+		const inDays = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? say('day', 'día') : say('days', 'días')}`;
 		let picks: Pick[] = [];
 		let built = false;
 
@@ -88,7 +92,7 @@ const data = {
 		const fillFrom = (keep: string) => {
 			const s = structure(sSel.value)!;
 			const l = D.structures.filter((x) => x.points < s.points);
-			from.innerHTML = '<option value="">Nothing yet</option>' + l.map((x) => `<option value="${x.id}">${x.name} (${x.points})</option>`).join('');
+			from.innerHTML = `<option value="">${say('Nothing yet', 'Nada todavía')}</option>` + l.map((x) => `<option value="${x.id}">${x.name} (${x.points})</option>`).join('');
 			from.value = l.some((x) => x.id === keep) ? keep : '';
 		};
 		const load = () => {
@@ -123,11 +127,11 @@ const data = {
 			const used = (freeId ? room(freeId).points : 0) + picks.reduce((n, p) => n + room(p.id).points, 0);
 			const left = s.points - used;
 			add.innerHTML =
-				'<option value="">Choose…</option>' +
+				`<option value="">${say('Choose…', 'Elige…')}</option>` +
 				D.rooms
 					.map((r) => {
 						const has = !r.many && (freeId === r.id || picks.some((p) => p.id === r.id));
-						return `<option value="${r.id}"${has || r.points > left ? ' disabled' : ''}>${r.name} (${r.points})${has ? ', already there' : ''}</option>`;
+						return `<option value="${r.id}"${has || r.points > left ? ' disabled' : ''}>${r.name} (${r.points})${has ? say(', already there', ', ya está') : ''}</option>`;
 					})
 					.join('');
 
@@ -135,30 +139,33 @@ const data = {
 			const count = (gp: number) => Math.ceil(gp / D.value[tier]).toLocaleString('en-US');
 			const line = (t: Thing, gp: number, days: number, done: boolean, i: number, note = '') =>
 				`<tr${done ? ' class="is-done"' : ''}><td><a href="${t.href}">${t.name}</a>${note}</td>` +
-				`<td data-l="Materials"><b>${count(gp)}</b> of Tier ${tier}<small>${t.types}</small></td><td data-l="Work">${plural(days, 'day')}</td><td data-l="Followers">${i < 0 ? '—' : t.points}</td>` +
-				`<td data-l="Built"><input type="checkbox" data-done="${i}"${done ? ' checked' : ''} aria-label="${t.name} is built" /></td>` +
-				`<td class="ab-plan__drop">${i < 0 ? '' : `<button type="button" data-drop="${i}" aria-label="Remove ${t.name}">×</button>`}</td></tr>`;
+				`<td data-l="${say('Materials', 'Materiales')}"><b>${count(gp)}</b> ${say('of Tier', 'de Grado')} ${tier}<small>${t.types}</small></td><td data-l="${say('Work', 'Trabajo')}">${inDays(days)}</td><td data-l="${say('Followers', 'Seguidores')}">${i < 0 ? '—' : t.points}</td>` +
+				`<td data-l="${say('Built', 'Construida')}"><input type="checkbox" data-done="${i}"${done ? ' checked' : ''} aria-label="${say(`${t.name} is built`, `${t.name}: construida`)}" /></td>` +
+				`<td class="ab-plan__drop">${i < 0 ? '' : `<button type="button" data-drop="${i}" aria-label="${say('Remove', 'Quitar')} ${t.name}">×</button>`}</td></tr>`;
 			const sGp = s.gp - (was?.gp ?? 0);
 			const sDays = s.work - (was?.work ?? 0);
 			$('[data-list]').innerHTML =
-				line(s, sGp, sDays, built, -1, was ? `<small>From a ${was.name.toLowerCase()}</small>` : '') +
-				(freeId ? `<tr><td><a href="${room(freeId).href}">${room(freeId).name}</a></td><td data-l="Materials">Free</td><td data-l="Work">—</td><td data-l="Followers">${room(freeId).points}</td><td></td><td></td></tr>` : '') +
+				line(s, sGp, sDays, built, -1, was ? `<small>${say('From a', 'Desde:')} ${was.name.toLowerCase()}</small>` : '') +
+				(freeId ? `<tr><td><a href="${room(freeId).href}">${room(freeId).name}</a></td><td data-l="${say('Materials', 'Materiales')}">${say('Free', 'Gratis')}</td><td data-l="${say('Work', 'Trabajo')}">—</td><td data-l="${say('Followers', 'Seguidores')}">${room(freeId).points}</td><td></td><td></td></tr>` : '') +
 				picks.map((p, i) => line(room(p.id), room(p.id).gp, room(p.id).work, p.done, i)).join('');
 
 			const warn = $('[data-warn]');
 			warn.hidden = left >= 0;
-			warn.textContent = `These rooms take ${used} Space Points, and the ${s.name.toLowerCase()} has ${s.points}.`;
-			$('[data-points]').textContent = `${used} of ${s.points}`;
+			warn.textContent = say(
+				`These rooms take ${used} Space Points, and the ${s.name.toLowerCase()} has ${s.points}.`,
+				`Estas habitaciones ocupan ${used} Puntos de Espacio, y esta estructura (${s.name}) tiene ${s.points}.`,
+			);
+			$('[data-points]').textContent = `${used} ${say('of', 'de')} ${s.points}`;
 			$('[data-crew]').textContent = String(used);
 
 			const todo = picks.filter((p) => !p.done).map((p) => room(p.id));
 			const gp = (built ? 0 : sGp) + todo.reduce((n, t) => n + t.gp, 0) - haves.reduce((n, i) => n + num(i, 0, 9999) * D.value[Number(i.dataset.have)], 0);
 			const days = Math.max(0, (built ? 0 : sDays) + todo.reduce((n, t) => n + t.work, 0) - num(worked, 0, 999));
-			$('[data-need]').textContent = gp > 0 ? `${count(gp)} of Tier ${tier}` : 'None';
-			$('[data-work]').textContent = plural(days, 'day');
+			$('[data-need]').textContent = gp > 0 ? `${count(gp)} ${say('of Tier', 'de Grado')} ${tier}` : say('None', 'Ninguno');
+			$('[data-work]').textContent = inDays(days);
 			const n = num(people, 1, 30);
-			$('[data-each-label]').textContent = n === 1 ? 'You spend' : 'Each of you spends';
-			$('[data-each]').textContent = `${Math.ceil(days / n)} DT`;
+			$('[data-each-label]').textContent = n === 1 ? say('You spend', 'Gastas') : say('Each of you spends', 'Cada uno gasta');
+			$('[data-each]').textContent = `${Math.ceil(days / n)} ${say('DT', 'TL')}`;
 		};
 		const change = () => {
 			draw();

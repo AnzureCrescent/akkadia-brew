@@ -11,7 +11,7 @@ import { getMaterials, TYPE_PAGES } from './lib/dnd/materials';
 import { getSpells } from './lib/dnd/spells';
 import { slugify } from './lib/slug';
 import { sectionFromPath } from './lib/systems';
-import { conditionEs, isEs, isStale, optionEs, toEnglish } from './lib/es';
+import { alphabetical, conditionEs, isEs, isStale, optionEs, toEnglish, translator } from './lib/es';
 import { stripBase, withBase } from './lib/url';
 
 // Both languages' addresses count as the same page here, so everything below works for /es/dnd/ too.
@@ -76,6 +76,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		const dnd = await getDnd();
 		const groupByHref = new Map(dnd.groups.map((g) => [normalizePath(g.href), g]));
 
+		const abc = alphabetical(context.url.pathname);
 		const expand = (entries: Entry[]): Entry[] =>
 			entries.map((e) => {
 				if (e.type === 'group') return { ...e, entries: expand(e.entries) };
@@ -88,7 +89,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 					badge: undefined,
 					entries: [
 						{ ...e, label: es ? 'Ver todas' : `All ${group.name.toLowerCase()}` },
-						...group.weapons.map((w) => ({
+						...abc(group.weapons, (w) => w.name).map((w) => ({
 							type: 'link' as const,
 							label: w.name,
 							href: w.href,
@@ -100,6 +101,16 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 				};
 			});
 		route.sidebar = expand(route.sidebar);
+		if (es) {
+			// The classes, A to Z by their Spanish names, after the overview.
+			const byName = (entries: Entry[]): Entry[] =>
+				entries.map((e) => {
+					if (e.type !== 'group') return e;
+					if (e.label !== 'Clases') return { ...e, entries: byName(e.entries) };
+					return { ...e, entries: [...e.entries.filter((c) => c.type === 'link'), ...abc(e.entries.filter((c) => c.type === 'group'), (c) => c.label)] };
+				});
+			route.sidebar = byName(route.sidebar);
+		}
 
 		// On a spell card (/dnd/spells/<level>/<spell>/), mark its level page so the Spells group opens there.
 		// Only links inside Spells count: the D&D Overview (/dnd/) also starts the address, but isn't current.
@@ -156,16 +167,17 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		// "On this page" for pages whose headings come from data rather than Markdown.
 		const toc = route.toc;
 		const rel = stripBase(normalizePath(context.url.pathname)).replace(/\/+$/, '');
+		const tr = translator(context.url.pathname);
 		const group = dnd.groups.find((g) => rel === `dnd/weapons/${g.id}`);
 		if (toc && group) {
 			for (const t of group.tables) {
 				if (t.heading === group.name) continue;
-				toc.items.push({ depth: 2, slug: t.anchor, text: t.heading, children: [] });
+				toc.items.push({ depth: 2, slug: t.anchor, text: tr(t.heading), children: [] });
 			}
 		}
 		if (toc && rel === 'dnd/weapons/bombs') {
 			const parent = toc.items.find((i) => i.slug === 'bomb-variants') ?? toc.items.at(-1)!;
-			for (const b of dnd.bombs) {
+			for (const b of abc(dnd.bombs, (b) => b.data.name)) {
 				parent.children.push({ depth: 3, slug: `${slugify(b.data.name)}-bomb`, text: `${b.data.name} Bomb`, children: [] });
 			}
 		}
@@ -181,16 +193,16 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		}
 		if (toc && rel.startsWith('dnd/feats/')) {
 			const group = (await getFeats()).groups.find((g) => rel === `dnd/feats/${g.key}`);
-			for (const f of group?.feats ?? []) toc.items.push({ depth: 2, slug: f.anchor, text: f.name, children: [] });
+			for (const f of abc(group?.feats ?? [], (f) => f.name)) toc.items.push({ depth: 2, slug: f.anchor, text: f.name, children: [] });
 		}
 		if (toc && rel === 'dnd/armor/tables') {
 			for (const slot of (await getArmor()).slots) {
-				toc.items.push({ depth: 2, slug: slot.anchor, text: slot.name, children: [] });
+				toc.items.push({ depth: 2, slug: slot.anchor, text: tr(slot.name), children: [] });
 			}
 		}
 		if (toc && rel === 'dnd/armor/properties') {
 			const parent = toc.items.find((i) => i.slug === 'all-properties') ?? toc.items.at(-1)!;
-			for (const p of (await getArmor()).properties) {
+			for (const p of abc((await getArmor()).properties, (p) => p.name)) {
 				parent.children.push({ depth: 3, slug: p.anchor, text: p.name, children: [] });
 			}
 		}
@@ -206,7 +218,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 			for (const w of (await getItems()).whetblades) parent.children.push({ depth: 3, slug: w.anchor, text: w.name, children: [] });
 		}
 		if (toc && rel === 'dnd/conditions') {
-			const conditions = await getConditions();
+			const conditions = abc(await getConditions(), (c) => c.name);
 			for (const item of toc.items) {
 				const group = item.slug === 'server-conditions' ? 'Server' : item.slug === 'core-conditions' ? 'Core' : undefined;
 				for (const c of conditions.filter((c) => c.group === group)) {
@@ -218,12 +230,12 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		if (toc && classSpells) {
 			for (const l of (await getClassSpells(classSpells.class)).levels) {
 				const h = levelHeading(l.level);
-				toc.items.push({ depth: 2, slug: h.slug, text: h.text, children: [] });
+				toc.items.push({ depth: 2, slug: h.slug, text: tr(h.text), children: [] });
 			}
 		}
 		if (toc && rel === 'dnd/weapons/properties') {
 			const parent = toc.items.find((i) => i.slug === 'all-properties') ?? toc.items.at(-1)!;
-			for (const p of dnd.properties) {
+			for (const p of abc(dnd.properties, (p) => p.name)) {
 				parent.children.push({ depth: 3, slug: p.anchor, text: p.name, children: [] });
 			}
 		}

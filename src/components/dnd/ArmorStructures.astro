@@ -1,8 +1,10 @@
 ---
 /** The Armor Structures table and the paragraph for each structure: <ArmorStructures />. Data: src/content/dnd/armor-structures.yaml */
 import { getArmor, prose } from '../../lib/dnd/armor';
+import { isEs, structure } from '../../lib/es';
 
 
+const es = isEs(Astro.url.pathname);
 const armor = await getArmor();
 ---
 
@@ -20,7 +22,7 @@ const armor = await getArmor();
 		{
 			armor.structures.map((s) => (
 				<tr>
-					<td>{s.name}</td>
+					<td>{structure(es, s.name)}</td>
 					<td>{s.frame}</td>
 					<td>{s.proficiency}</td>
 					<td>{s.dex}</td>

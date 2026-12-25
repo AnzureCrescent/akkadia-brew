@@ -1,0 +1,24 @@
+---
+title: Conjuros
+description: Todos los conjuros que añade la Torre de Akkadia, de trucos a nivel 9, con un buscador por clase, nivel, tradición y libro.
+sidebar:
+  label: Resumen de conjuros
+  order: 0
+---
+
+import SpellLevelCards from '~/components/dnd/SpellLevelCards.astro';
+import SpellFinder from '~/components/dnd/SpellFinder.astro';
+
+Aquí están reunidos todos los conjuros que la Torre de Akkadia añade al juego, tomados de libros de terceros y del contenido casero del propio servidor. Las reglas para aprender, lanzar y crear estos conjuros están en [Reglas de Lanzamiento](/dnd/spells/rules/). Cada conjuro tiene su ficha, cada nivel tiene una página con la lista de sus conjuros, y el buscador de abajo los busca todos.
+
+## Niveles de Conjuro
+
+<SpellLevelCards />
+
+## Buscar un Conjuro
+
+Elige tu clase, un nivel, una tradición o un libro, o escribe una palabra, para acotar la lista. Tu clase muestra todos los conjuros de su lista, incluidos los que obtiene por [Acceso Ampliado](/dnd/spells/rules/#expanded-access). Elige un conjuro para abrir su ficha: los conjuros caseros están escritos completos, y los demás muestran sus datos y la página que debes leer en su libro.
+
+**Fuente** es el libro del que viene un conjuro. Un conjuro con algo en la columna **Tradición** está restringido; ver [Tradiciones Especializadas](/dnd/spells/rules/#specialized-traditions). **ALT** marca una versión alternativa de un conjuro que ya existe.
+
+<SpellFinder />

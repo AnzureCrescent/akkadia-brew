@@ -12,7 +12,10 @@
 import { getGear, type GearPage } from '../../lib/dnd/gear';
 import { curly } from '../../lib/dnd/items';
 import { slugify } from '../../lib/slug';
+import { alphabetical, translator } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
 type Column = 'amount' | 'cost' | 'weight' | 'speed' | 'carries' | 'tier0';
 interface Props {
 	page: GearPage;
@@ -33,7 +36,7 @@ const all = (await getGear())[page];
 const key = (s: string) => slugify(s);
 const rows = section ? all.filter((r) => key(r.section) === key(section)) : all;
 if (!rows.length) throw new Error(`<GearTable page="${page}" section="${section}">: there's nothing in that section.`);
-const sections = [...new Set(rows.map((r) => r.section))].map((s) => ({ name: s, id: key(s), rows: rows.filter((r) => r.section === s) }));
+const sections = [...new Set(rows.map((r) => r.section))].map((s) => ({ name: s, id: key(s), rows: abc(rows.filter((r) => r.section === s), (r) => r.name) }));
 /** The line under a section's heading row, from the page. */
 const notes = new Map<string, string>();
 for (const s of sections) if (Astro.slots.has(s.id)) notes.set(s.id, await Astro.slots.render(s.id));
@@ -100,12 +103,12 @@ const cols = ['minmax(9.5rem, 1fr)', ...columns.map((c) => WIDTHS[c]), ...(text 
 							id={r.href ? undefined : r.anchor}
 							data-row={finder ? '' : undefined}
 							data-in={finder ? s.id : undefined}
-							data-name={finder ? r.name.toLowerCase() : undefined}
+							data-name={finder ? tr(r.name).toLowerCase() : undefined}
 							data-gp={finder && Number.isFinite(r.gp) ? r.gp : undefined}
 							data-text={finder ? r.search : undefined}
 						>
 							<Line class="ab-inv-row">
-								<span class="ab-inv__name">
+								<span class="ab-inv__name" translate="no">
 									{r.href ? <a href={r.href}>{r.name}</a> : r.name}
 									{r.note && <small>{r.note}</small>}
 								</span>
@@ -139,11 +142,14 @@ const cols = ['minmax(9.5rem, 1fr)', ...columns.map((c) => WIDTHS[c]), ...(text 
 </div>
 
 <script>
+	import { plain, searchable, spanish, t as say } from '../../lib/es-client';
+
 	const tools = document.querySelector<HTMLElement>('[data-ab-gear-tools]');
 	const table = document.querySelector<HTMLElement>('[data-ab-gear-table]');
 	if (tools && table) {
 		const rows = [...table.querySelectorAll<HTMLElement>('[data-row]')];
 		const groups = [...table.querySelectorAll<HTMLElement>('[data-group]')];
+		searchable(rows);
 		const original = [...table.children];
 		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
 		const sort = tools.querySelector<HTMLSelectElement>('[data-sort]')!;
@@ -153,7 +159,7 @@ const cols = ['minmax(9.5rem, 1fr)', ...columns.map((c) => WIDTHS[c]), ...(text 
 		let section = '';
 
 		function draw() {
-			const words = q.value.toLowerCase().replace(/[’‘]/g, "'").split(/[^a-z0-9'½+]+/).filter(Boolean);
+			const words = (spanish ? plain(q.value) : q.value.toLowerCase()).replace(/[’‘]/g, "'").split(/[^a-z0-9'½+]+/).filter(Boolean);
 			const shownIn = new Set<string>();
 			let shown = 0;
 			for (const r of rows) {
@@ -167,7 +173,7 @@ const cols = ['minmax(9.5rem, 1fr)', ...columns.map((c) => WIDTHS[c]), ...(text 
 			for (const g of groups) g.hidden = sort.value !== 'section' || !shownIn.has(g.dataset.group!);
 			table!.hidden = shown === 0;
 			empty.hidden = shown > 0;
-			count.textContent = shown === rows.length ? `${shown} items` : `${shown} of ${rows.length}`;
+			count.textContent = shown === rows.length ? `${shown} ${say('items', 'objetos')}` : `${shown} ${say('of', 'de')} ${rows.length}`;
 		}
 
 		function order() {

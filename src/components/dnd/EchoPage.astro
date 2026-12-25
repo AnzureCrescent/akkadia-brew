@@ -1,0 +1,32 @@
+---
+/**
+ * One page per echo, built from src/content/dnd/echoes/tier-<n>.yaml.
+ * Address: /dnd/echoes/<tier>/<echo>/, e.g. /dnd/echoes/tier-1/barbaric-roar/
+ *
+ * Used by src/pages/dnd/echoes/[tier]/[echo].astro and src/pages/es/dnd/echoes/[tier]/[echo].astro. The Spanish page is this one
+ * with its words changed: from src/content/es/dnd/ (names.yaml and tables/), put in by src/middleware.ts.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import EchoBlock from './EchoBlock.astro';
+import EchoLevel from './EchoLevel.astro';
+import { getEchoes } from '../../lib/dnd/echoes';
+import { isEs, translator } from '../../lib/es';
+
+interface Props {
+	tier: string;
+	echo: string;
+}
+const es = isEs(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
+const { echoes, overviewHref } = await getEchoes();
+const echo = echoes.find((e) => e.tier.key === Astro.props.tier && e.anchor === Astro.props.echo)!;
+---
+
+<StarlightPage frontmatter={{ title: tr(echo.name), description: tr(echo.summary.replace(/\*/g, '')), tableOfContents: false }}>
+	<p class="ab-eyebrow">
+		<em>{es ? `Eco de Batalla de Grado ${echo.tier.tier}` : `Tier ${echo.tier.tier} Echo of Battle`}</em> · <a href={echo.tier.href}>{es ? `Ecos de Grado ${echo.tier.tier}` : echo.tier.title}</a> ·{' '}
+		<a href={overviewHref}>{isEs(Astro.url.pathname) ? 'Todos los ecos' : 'All echoes'}</a>
+	</p>
+	<EchoLevel />
+	<EchoBlock echo={echo} />
+</StarlightPage>

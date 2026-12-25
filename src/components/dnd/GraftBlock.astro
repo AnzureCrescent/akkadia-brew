@@ -7,12 +7,15 @@
  * "Getting it installed", built from the Grafting rules (a symbiote's from its Symbiotes section).
  */
 import { BOOKS, graftHtml, priceText, type GraftFamily, getGrafts } from '../../lib/dnd/grafts';
+import { graftTextEs, isEs, translator } from '../../lib/es';
 import { withBase } from '../../lib/url';
 
 interface Props {
 	family: GraftFamily;
 }
 const { family } = Astro.props;
+const es = isEs(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
 const { rulesHref, exhaustHref, acpHref, downtimeHref, families } = await getGrafts();
 const multi = family.rows.length > 1;
 const first = family.rows[0];
@@ -20,7 +23,9 @@ const datajack = families.find((f) => f.slug === 'datajack');
 const loadoutHref = withBase('/dnd/magic-items/rules/#your-loadout');
 
 const panels = family.rows.map((row) => {
-	const { html, changed } = graftHtml(row.text!, row.below?.text);
+	const { html, changed } = es
+		? graftHtml(graftTextEs(row.text!), row.below?.text && graftTextEs(row.below.text), true)
+		: graftHtml(row.text!, row.below?.text);
 	const slot = row.type ? row.type[0].toUpperCase() + row.type.slice(1) : row.slot;
 	return {
 		row,
@@ -31,7 +36,7 @@ const panels = family.rows.map((row) => {
 			['Tier', row.label],
 			['Slot', slot],
 			['Price', priceText(row)],
-			['Installer', row.installer + (row.self ? ' (self)' : '')],
+			['Installer', es ? tr(row.installer) + (row.self && row.installer !== 'Itself' ? ' (tú mismo)' : '') : row.installer + (row.self ? ' (self)' : '')],
 			...(row.donor ? [['Donor', row.donor]] : []),
 			...(row.book !== 'HB' ? [['Source', BOOKS[row.book]]] : []),
 		] as [string, string][],
@@ -39,7 +44,12 @@ const panels = family.rows.map((row) => {
 	};
 });
 
-const who: Record<string, string> = {
+const who: Record<string, string> = es ? {
+	Medicine: 'alguien competente en Medicina',
+	'Tinker’s tools': 'alguien competente con herramientas de hojalatero',
+	Arcana: 'alguien competente en Arcano',
+	'Calligrapher’s supplies': 'alguien competente con suministros de calígrafo',
+} : {
 	Medicine: 'someone proficient in Medicine',
 	'Tinker’s tools': 'someone proficient with tinker’s tools',
 	Arcana: 'someone proficient in Arcana',
@@ -64,13 +74,13 @@ const symbiote = first.symbiote;
 							tabindex={i === 0 ? 0 : -1}
 							data-tab={row.anchor}
 						>
-							<b>Tier {row.label}</b>
+							<b>{es ? 'Grado' : 'Tier'} {row.label}</b>
 							<small>{priceText(row)}</small>
 						</button>
 					))}
 				</div>
 				<label class="ab-check ab-graft__marks">
-					<input type="checkbox" data-marks checked /> Mark what’s new at each tier
+					<input type="checkbox" data-marks checked /> {es ? 'Marcar lo nuevo en cada Grado' : 'Mark what’s new at each tier'}
 				</label>
 			</div>
 		)
@@ -96,22 +106,22 @@ const symbiote = first.symbiote;
 				<p class="ab-graft__tags">
 					{row.needs && (
 						<a class="ab-badge" href={row.needs.href}>
-							Requires a datajack
+							{es ? 'Requiere un conector de datos' : 'Requires a datajack'}
 						</a>
 					)}
 					{row.countsAs && (
 						<a class="ab-badge" href={row.countsAs.href}>
-							Counts as {row.countsAs.name} for awakenings
+							{es ? `Cuenta como ${tr(row.countsAs.name)} para los despertares` : `Counts as ${row.countsAs.name} for awakenings`}
 						</a>
 					)}
 					{row.symbiote && (
 						<a class="ab-badge" href={`${rulesHref}#symbiotes`}>
-							Symbiote
+							{es ? 'Simbionte' : 'Symbiote'}
 						</a>
 					)}
-					{row.attunement && <span class="ab-badge">Optional attunement</span>}
-					{row.self && <span class="ab-badge">You can install it yourself</span>}
-					{row.stackable && <span class="ab-badge">Stackable</span>}
+					{row.attunement && <span class="ab-badge">{es ? 'Sintonización opcional' : 'Optional attunement'}</span>}
+					{row.self && <span class="ab-badge">{es ? 'Puedes instalártelo tú mismo' : 'You can install it yourself'}</span>}
+					{row.stackable && <span class="ab-badge">{es ? 'Acumulable' : 'Stackable'}</span>}
 					{row.tags.map((t) => (
 						<span class="ab-badge ab-badge--quiet">{t}</span>
 					))}
@@ -120,13 +130,20 @@ const symbiote = first.symbiote;
 					<p class="ab-graft__since">
 						<span class="ab-graft__key" aria-hidden="true" />
 						<span>
-							Gold marks what’s new or changed since Tier {row.below.label}
-							{dropped ? '; struck-out words are what it dropped.' : '.'}
+							{es
+								? `El dorado marca lo nuevo o lo que cambió desde el Grado ${row.below.label}${dropped ? '; las palabras tachadas son lo que perdió.' : '.'}`
+								: `Gold marks what’s new or changed since Tier ${row.below.label}${dropped ? '; struck-out words are what it dropped.' : '.'}`}
 						</span>
 					</p>
 				)}
 				<div class="ab-graft__text" set:html={html} />
-				{row.below && (
+				{row.below && es && (
+					<p class="ab-graft__step">
+						<strong>Subir desde el Grado {row.below.label}</strong> cuesta {step} PdA, la diferencia entre los dos precios, y
+						cuenta como reemplazar un injerto (consulta <a href={`${rulesHref}#moving-up-a-tier`}>Subir de Grado</a>).
+					</p>
+				)}
+				{row.below && !es && (
 					<p class="ab-graft__step">
 						<strong>Moving up from Tier {row.below.label}</strong> costs {step} PdA, the difference between the two
 						prices, and counts as replacing a graft (see{' '}
@@ -137,77 +154,156 @@ const symbiote = first.symbiote;
 		))
 	}
 
-	<div class="ab-note ab-graft__install">
-		<p class="ab-graft__install-title"><strong>Getting it installed</strong></p>
-		<dl>
-			<dt>Who</dt>
-			<dd>
+	{es && (
+		<div class="ab-note ab-graft__install">
+			<p class="ab-graft__install-title"><strong>Cómo te lo instalan</strong></p>
+			<dl>
+				<dt>Quién</dt>
+				<dd>
+					{
+						symbiote ? (
+							<>
+								Nadie: un simbionte se une por su cuenta (consulta <a href={`${rulesHref}#symbiotes`}>Simbiontes</a>).
+							</>
+						) : first.self ? (
+							<>Puedes instalártelo tú mismo. Si no, {who[first.installer]}.</>
+						) : (
+							<>
+								{who[first.installer][0].toUpperCase() + who[first.installer].slice(1)} (consulta{' '}
+								<a href={`${rulesHref}#tools-and-proficiency`}>Herramientas y Competencia</a>).
+							</>
+						)
+					}
+					{
+						first.needs && datajack && (
+							<>
+								{' '}
+								Antes necesitas un <a href={datajack.href}>conector de datos</a>.
+							</>
+						)
+					}
+				</dd>
+				<dt>Dónde</dt>
+				<dd>
+					{symbiote
+						? 'En cualquier sitio: no necesita laboratorio.'
+						: 'En un laboratorio con un kit de sanador, suministros de alquimista y un bisturí.'}
+				</dd>
+				<dt>Tiempo</dt>
+				<dd>
+					1 hora si es tu primer injerto, 30 minutos si no. En Tiempo Libre, {symbiote ? 'la unión' : 'la cirugía'} ocupa un{' '}
+					<a href={downtimeHref}>TL</a> entero, por corta que sea.
+				</dd>
+				<dt>Costo</dt>
+				<dd>
+					La mitad de tus puntos de golpe actuales, 1d6 de <a href={exhaustHref}>Fatiga</a> y 8 <a href={acpHref}>PA</a>. Tu
+					primer injerto también te quita todos los Dados de Golpe.
+				</dd>
+				<dt>Después</dt>
+				<dd>
+					Sus capacidades no funcionan durante 24 horas. A partir de entonces, cuenta para tu{' '}
+					<a href={loadoutHref}>equipamiento</a> en cada sesión.
+				</dd>
+				{
+					symbiote && (
+						<>
+							<dt>Hambre</dt>
+							<dd>
+								Al inicio de cada sesión, comes 1 ración, más 1 por cada simbionte que tengas en el cuerpo. Por cada una que no
+								puedas comer, ganas 1 de <a href={exhaustHref}>Fatiga</a>.
+							</dd>
+						</>
+					)
+				}
+			</dl>
+			<p class="ab-graft__install-more">
 				{
 					symbiote ? (
 						<>
-							No one: a symbiote bonds itself (see <a href={`${rulesHref}#symbiotes`}>Symbiotes</a>).
+							<a href={`${rulesHref}#symbiotes`}>Simbiontes</a> tiene las reglas completas.
 						</>
-					) : first.self ? (
-						<>You can install it yourself. Otherwise, {who[first.installer]}.</>
 					) : (
 						<>
-							{who[first.installer][0].toUpperCase() + who[first.installer].slice(1)} (see{' '}
-							<a href={`${rulesHref}#tools-and-proficiency`}>Tools and Proficiency</a>).
+							<a href={`${rulesHref}#implanting-a-graft`}>Implantar un Injerto</a> tiene las reglas completas.
 						</>
 					)
 				}
+			</p>
+		</div>
+	)}
+	{!es && (
+		<div class="ab-note ab-graft__install">
+			<p class="ab-graft__install-title"><strong>Getting it installed</strong></p>
+			<dl>
+				<dt>Who</dt>
+				<dd>
+					{
+						symbiote ? (
+							<>
+								No one: a symbiote bonds itself (see <a href={`${rulesHref}#symbiotes`}>Symbiotes</a>).
+							</>
+						) : first.self ? (
+							<>You can install it yourself. Otherwise, {who[first.installer]}.</>
+						) : (
+							<>
+								{who[first.installer][0].toUpperCase() + who[first.installer].slice(1)} (see{' '}
+								<a href={`${rulesHref}#tools-and-proficiency`}>Tools and Proficiency</a>).
+							</>
+						)
+					}
+					{
+						first.needs && datajack && (
+							<>
+								{' '}
+								You need a <a href={datajack.href}>datajack</a> first.
+							</>
+						)
+					}
+				</dd>
+				<dt>Where</dt>
+				<dd>{symbiote ? 'Anywhere: it needs no laboratory.' : 'A laboratory with a healer’s kit, alchemist’s supplies, and a scalpel.'}</dd>
+				<dt>Time</dt>
+				<dd>
+					1 hour if it’s your first graft, 30 minutes if not. In downtime, {symbiote ? 'bonding' : 'surgery'} takes up a whole{' '}
+					<a href={downtimeHref}>DT</a>, however short.
+				</dd>
+				<dt>Cost</dt>
+				<dd>
+					Half your current hit points, 1d6 <a href={exhaustHref}>Exhaust</a>, and 8 <a href={acpHref}>ACP</a>. Your first
+					graft also takes all your Hit Dice.
+				</dd>
+				<dt>After</dt>
+				<dd>
+					Its abilities don’t work for 24 hours. From then on, it counts against your{' '}
+					<a href={loadoutHref}>loadout</a> in every session.
+				</dd>
 				{
-					first.needs && datajack && (
+					symbiote && (
 						<>
-							{' '}
-							You need a <a href={datajack.href}>datajack</a> first.
+							<dt>Hunger</dt>
+							<dd>
+								At the start of every session, you eat 1 ration, plus 1 more for each symbiote in your body. For each one
+								you can’t eat, you gain 1 <a href={exhaustHref}>Exhaust</a>.
+							</dd>
 						</>
 					)
 				}
-			</dd>
-			<dt>Where</dt>
-			<dd>{symbiote ? 'Anywhere: it needs no laboratory.' : 'A laboratory with a healer’s kit, alchemist’s supplies, and a scalpel.'}</dd>
-			<dt>Time</dt>
-			<dd>
-				1 hour if it’s your first graft, 30 minutes if not. In downtime, {symbiote ? 'bonding' : 'surgery'} takes up a whole{' '}
-				<a href={downtimeHref}>DT</a>, however short.
-			</dd>
-			<dt>Cost</dt>
-			<dd>
-				Half your current hit points, 1d6 <a href={exhaustHref}>Exhaust</a>, and 8 <a href={acpHref}>ACP</a>. Your first
-				graft also takes all your Hit Dice.
-			</dd>
-			<dt>After</dt>
-			<dd>
-				Its abilities don’t work for 24 hours. From then on, it counts against your{' '}
-				<a href={loadoutHref}>loadout</a> in every session.
-			</dd>
-			{
-				symbiote && (
-					<>
-						<dt>Hunger</dt>
-						<dd>
-							At the start of every session, you eat 1 ration, plus 1 more for each symbiote in your body. For each one
-							you can’t eat, you gain 1 <a href={exhaustHref}>Exhaust</a>.
-						</dd>
-					</>
-				)
-			}
-		</dl>
-		<p class="ab-graft__install-more">
-			{
-				symbiote ? (
-					<>
-						<a href={`${rulesHref}#symbiotes`}>Symbiotes</a> has the full rules.
-					</>
-				) : (
-					<>
-						<a href={`${rulesHref}#implanting-a-graft`}>Implanting a Graft</a> has the full rules.
-					</>
-				)
-			}
-		</p>
-	</div>
+			</dl>
+			<p class="ab-graft__install-more">
+				{
+					symbiote ? (
+						<>
+							<a href={`${rulesHref}#symbiotes`}>Symbiotes</a> has the full rules.
+						</>
+					) : (
+						<>
+							<a href={`${rulesHref}#implanting-a-graft`}>Implanting a Graft</a> has the full rules.
+						</>
+					)
+				}
+			</p>
+		</div>
+	)}
 </div>
 
 <script is:inline>

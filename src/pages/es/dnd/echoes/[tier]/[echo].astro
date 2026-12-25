@@ -1,0 +1,15 @@
+---
+/**
+ * One page per echo in Spanish. Address: /es/dnd/echoes/<tier>/<echo>/. See src/components/dnd/EchoPage.astro.
+ */
+import EchoPage from '../../../../../components/dnd/EchoPage.astro';
+import { getEchoes } from '../../../../../lib/dnd/echoes';
+
+export async function getStaticPaths() {
+	const { echoes } = await getEchoes();
+	return echoes.map((e) => ({ params: { tier: e.tier.key, echo: e.anchor } }));
+}
+const { tier, echo } = Astro.params;
+---
+
+<EchoPage tier={tier!} echo={echo!} />

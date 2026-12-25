@@ -6,6 +6,9 @@
  */
 import { getBuildings, GIVES, inTier, ROOM_KINDS, type Give } from '../../lib/dnd/buildings';
 import TierSwitch from './TierSwitch.astro';
+import { alphabetical } from '../../lib/es';
+
+const abc = alphabetical(Astro.url.pathname);
 const { rooms, classes } = await getBuildings();
 const plain = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').toLowerCase();
 const gives = (Object.keys(GIVES) as Give[]).filter((g) => rooms.some((r) => r.gives.includes(g)));
@@ -36,7 +39,7 @@ const gives = (Object.keys(GIVES) as Give[]).filter((g) => rooms.some((r) => r.g
 	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
 		<span>Room</span><span>Points</span><span>Materials</span><span>What it gives</span>
 	</div>
-	{rooms.map((r) => (
+	{abc(rooms, (r) => r.name).map((r) => (
 		<details
 			class="ab-inv"
 			id={r.anchor}

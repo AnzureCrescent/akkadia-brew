@@ -7,7 +7,10 @@
  * Data: src/content/dnd/grafts/.
  */
 import { AREAS, BOOKS, GRAFT_TAGS, getGrafts, graftInline } from '../../lib/dnd/grafts';
+import { alphabetical, translator } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
 const { rows, tiers } = await getGrafts();
 const installers = [...new Set(rows.map((r) => r.installer))].sort();
 const books = Object.keys(BOOKS).filter((b) => rows.some((r) => r.book === b));
@@ -108,7 +111,7 @@ const searchText = (r: (typeof rows)[number]) =>
 									<tr
 										data-row
 										data-tier={r.tier}
-										data-name={r.name.toLowerCase()}
+										data-name={tr(r.name).toLowerCase()}
 										data-price={r.price}
 										data-areas={r.areas.join(' ')}
 										data-installer={r.installer}
@@ -172,9 +175,12 @@ const searchText = (r: (typeof rows)[number]) =>
 </div>
 
 <script>
+	import { searchable, t } from '../../lib/es-client';
+
 	for (const root of document.querySelectorAll<HTMLElement>('.ab-gfinder')) {
 		const body = root.querySelector('tbody')!;
 		const rows = [...root.querySelectorAll<HTMLTableRowElement>('tr[data-row]')];
+		searchable(rows);
 		const groups = [...root.querySelectorAll<HTMLTableRowElement>('tr[data-group]')];
 		const empty = root.querySelector<HTMLTableRowElement>('.ab-empty')!;
 		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
@@ -226,7 +232,7 @@ const searchText = (r: (typeof rows)[number]) =>
 			}
 			for (const g of groups) g.hidden = sort.value !== 'tier' || !shownIn.has(g.dataset.group!);
 			empty.hidden = shown > 0;
-			count.textContent = `${shown} of ${rows.length}`;
+			count.textContent = `${shown} ${t('of', 'de')} ${rows.length}`;
 		}
 
 		const chips = (attr: string, set: (v: string) => void) => {

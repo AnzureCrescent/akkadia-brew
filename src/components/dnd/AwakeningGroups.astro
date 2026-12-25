@@ -24,7 +24,7 @@ const { groups } = await getAwakenings();
 			{
 				groups.map((g) => (
 					<tr id={g.anchor} data-group={g.key}>
-						<td>{g.name}</td>
+						<td translate="no">{g.name}</td>
 						<td data-l="Races">
 							{g.everyone && <span class="ab-awk-groups__all">Every race</span>}
 							{g.races.map((r, i) => (

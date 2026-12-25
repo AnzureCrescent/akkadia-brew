@@ -10,14 +10,16 @@ import { failOnProblems } from '../../lib/checks';
 import { getFeats } from '../../lib/dnd/feats';
 import FeatPrerequisite from './FeatPrerequisite.astro';
 import FeatTree from './FeatTree.astro';
+import { alphabetical } from '../../lib/es';
 
+const abc = alphabetical(Astro.url.pathname);
 const { entry } = Astro.locals.starlightRoute;
 const { groups } = await getFeats();
-const group = groups.find((g) => entry.id === `dnd/feats/${g.key}`);
+const group = groups.find((g) => entry.id.replace(/^es\//, '') === `dnd/feats/${g.key}`);
 if (!group) {
 	failOnProblems(entry.filePath ?? entry.id, ['<FeatList /> is on this page, but the page has no feats: lines in its frontmatter.']);
 }
-const items = await Promise.all(group!.feats.map(async (f) => ({ f, Content: (await render(f.entry)).Content })));
+const items = await Promise.all(abc(group!.feats, (f) => f.name).map(async (f) => ({ f, Content: (await render(f.entry)).Content })));
 ---
 
 <p class="ab-lead">{group!.intro}</p>

@@ -1,0 +1,213 @@
+---
+title: Camino de las Siete Bestias
+description: Una Tradición Monástica para monjes que pelean con estilos animales aprendidos de la naturaleza, del largo alcance de la grulla a las garras del tigre, y cambian entre ellos en plena pelea.
+sidebar:
+  order: 2
+---
+
+import BeastTabs from '~/components/dnd/BeastTabs.astro';
+import BeastPanel from '~/components/dnd/BeastPanel.astro';
+
+Mediante un estudio profundo de la naturaleza, los seguidores del Camino de las Siete Bestias desarrollan una colección de estilos de pelea de inspiración única. De las garras férreas del águila a los esquives diestros del mono, los monjes de esta tradición mezclan sus estilos mientras pelean, y los más hábiles pueden cambiar de estilo entre golpe y golpe.
+
+## Estilos Animales
+
+*Rasgo de Siete Bestias de nivel 3*
+
+Cuando eliges esta tradición, tu entrenamiento te lleva a dominar varios estilos de artes marciales inspirados en tus observaciones del mundo natural.
+
+Elige dos de los siguientes estilos: Grulla Voladora, Águila en Vuelo, Mantis Golpeadora, Mono Borracho, Serpiente de Colmillos y Tigre Agazapado. Cada estilo te da beneficios a ciertos niveles de monje, como se describe abajo.
+
+Cuando tiras iniciativa, puedes entrar en un estilo que conozcas. También puedes entrar en uno como acción adicional en tu turno. Obtienes los beneficios de un estilo durante 1 minuto, o hasta que entres en otro.
+
+Aprendes dos estilos más a nivel 6, y otros dos a nivel 11.
+
+<p class="ab-table-note">Un Monje Alterno aprende sus dos últimos estilos, y obtiene el beneficio de nivel 11 de cada estilo que conoce, a nivel 10. Los seis estilos están lado a lado en <a href="#styles-at-a-glance">Los Estilos de un Vistazo</a>, al final de esta página.</p>
+
+<BeastTabs label="Estilo animal">
+
+<BeastPanel name="Grulla Voladora" anchor="flying-crane" tag="Alcance, patadas" grows={false}>
+
+<p class="ab-style__name">Grulla Voladora</p>
+
+<div class="ab-traits">
+
+***Pico Largo (Nivel 3).*** El alcance de tus ataques sin armas aumenta en 5 pies, y pueden hacer daño perforante en vez de contundente.
+
+***Patada Voladora (Nivel 6).*** Cuando realizas la acción de Atacar en tu turno, puedes reemplazar uno de los ataques por una patada poderosa contra una criatura al alcance de tus ataques sin armas. Si impacta, la patada hace su daño normal, y el objetivo debe superar una tirada de salvación de Fuerza contra la CD de salvación de tu ki o es empujado 15 pies lejos de ti y cae derribado.
+
+***Golpe Vital (Nivel 11).*** Cuando una criatura falla un ataque cuerpo a cuerpo contra ti, puedes usar tu reacción y gastar 1 punto de ki para hacer un ataque con arma cuerpo a cuerpo contra ella. Si impacta, la criatura queda incapacitada hasta el final de su próximo turno.
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Águila en Vuelo" anchor="soaring-eagle" tag="Agarra, vuela" grows={false}>
+
+<p class="ab-style__name">Águila en Vuelo</p>
+
+<div class="ab-traits">
+
+***Puño Apresador (Nivel 3).*** Cuando impactas a una criatura con un ataque sin armas, puedes intentar [agarrarla](/dnd/standard-actions/#grappling) como parte del mismo ataque.
+
+***Llave Articular (Nivel 6).*** Cuando una criatura que tienes agarrada hace un ataque, puedes usar tu reacción para obligarla a hacer una tirada de salvación de Fuerza contra la CD de salvación de tu ki. Si la falla, queda incapacitada hasta el final de su próximo turno.
+
+***Paso Alado (Nivel 11).*** Al inicio de tu turno, puedes gastar 1 punto de ki para obtener una velocidad de vuelo igual a tu velocidad de caminar actual durante 1 minuto. El vuelo solo viene en ráfagas cortas: caes si terminas tu turno en el aire y nada más te sostiene.
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Mantis Golpeadora" anchor="striking-mantis" tag="Mueve enemigos, desvía" grows={false}>
+
+<p class="ab-style__name">Mantis Golpeadora</p>
+
+<div class="ab-traits">
+
+***Enganchar y Tirar (Nivel 3).*** Cuando impactas con un ataque sin armas a una criatura que no sea más de un tamaño mayor que tú, puedes moverla 5 pies en la dirección que elijas.
+
+***Desvío con Látigo (Nivel 6).*** Cuando te impacta un ataque cuerpo a cuerpo, puedes usar tu reacción para intentar desviarlo. Haz una prueba de Destreza enfrentada a la prueba de Destreza del atacante. Si ganas, el ataque falla. Si no, te impacta con normalidad.
+
+***Golpes Rodantes (Nivel 11).*** Cuando haces un golpe crítico con un ataque en tu turno, puedes gastar 1 punto de ki para hacer otro ataque contra el mismo objetivo como parte de la misma acción.
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Mono Borracho" anchor="drunken-monkey" tag="Se escabulle, desarma" grows={false}>
+
+<p class="ab-style__name">Mono Borracho</p>
+
+<div class="ab-traits">
+
+***Juego de Pies Ágil (Nivel 3).*** Cuando haces un ataque cuerpo a cuerpo sin armas, puedes moverte 5 pies sin usar tu velocidad y sin provocar ataques de oportunidad. No puedes moverte así si tu velocidad es 0, si estás derribado o si por otro motivo no puedes moverte.
+
+***Ladrón Embaucador (Nivel 6).*** Cuando eres el objetivo de un ataque cuerpo a cuerpo, puedes usar tu reacción para intentar desarmar al atacante. Después del ataque, haz una tirada de ataque enfrentada a la prueba de Fuerza (Atletismo) o Destreza (Acrobacias) del atacante. Tienes ventaja en la tirada si el ataque falló o si eres más grande que el atacante. Si ganas, la criatura suelta un objeto que sostenga, a tu elección.
+
+***Mono Perdido (Nivel 11).*** Cuando usas Ráfaga de Golpes, puedes reemplazar uno de sus ataques por la acción de Esquivar.
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Serpiente de Colmillos" anchor="fanged-snake" tag="Se esconde, envenena" grows={false}>
+
+<p class="ab-style__name">Serpiente de Colmillos</p>
+
+<div class="ab-traits">
+
+***Víbora Oculta (Nivel 3).*** Al inicio de tu turno, puedes volverte invisible hasta el inicio de tu próximo turno. Todo lo que lleves puesto o encima es invisible mientras esté contigo. La invisibilidad termina antes si usas algo de tu velocidad, hablas o usas una acción, una acción adicional o una reacción.
+
+***Vaivén de la Serpiente (Nivel 6).*** Cuando realizas la acción de Atacar en tu turno, puedes reemplazar uno de los ataques por un vaivén de serpiente que baja la guardia de una criatura que elijas a 5 pies o menos de ti. La criatura debe hacer una tirada de salvación de Sabiduría contra la CD de salvación de tu ki. Si la falla, hasta el final de tu turno, queda hechizada por ti y tienes ventaja en las tiradas de ataque contra ella.
+
+***Mordedura Venenosa (Nivel 11).*** Cuando impactas a una criatura con un ataque sin armas, puedes gastar 1 punto de ki para obligarla a superar una tirada de salvación de Constitución contra la CD de salvación de tu ki o queda envenenada durante 1 minuto. Mientras está envenenada así, la criatura recibe daño de veneno igual a una tirada de tu dado de artes marciales al inicio de cada uno de sus turnos. Puede repetir la tirada al final de cada uno de sus turnos, y el efecto termina para ella si la supera.
+
+</div>
+
+</BeastPanel>
+
+<BeastPanel name="Tigre Agazapado" anchor="crouching-tiger" tag="Pega más fuerte, derriba" grows={false}>
+
+<p class="ab-style__name">Tigre Agazapado</p>
+
+<div class="ab-traits">
+
+***Garras de Hierro (Nivel 3).*** Obtienes un bonificador de +2 a las tiradas de daño de tus ataques sin armas, y pueden hacer daño cortante en vez de contundente.
+
+***Salto Feral (Nivel 6).*** Cuando eres el objetivo de un ataque a distancia, puedes usar tu reacción y gastar 1 punto de ki para saltar hasta tu velocidad hacia el atacante. Si terminas este movimiento a 5 pies o menos de él, la criatura debe superar una tirada de salvación de Fuerza contra la CD de salvación de tu ki o cae derribada.
+
+***Barrido Bajo (Nivel 11).*** Cuando realizas la acción de Atacar en tu turno, puedes reemplazar uno de los ataques por una patada de barrido. Cada criatura de tu elección a 5 pies o menos de ti debe superar una tirada de salvación de Fuerza contra la CD de salvación de tu ki o cae derribada. Una criatura que falla la tirada por 5 o más además tiene su velocidad reducida a 0 hasta el final de su próximo turno.
+
+</div>
+
+</BeastPanel>
+
+</BeastTabs>
+
+<div class="ab-note ab-note--box ab-grows">
+	<p class="ab-note__title">A niveles superiores</p>
+	<dl>
+		<dt>Nivel 17: <a href="#strike-stance-shifting">Postura de Golpe Cambiante</a></dt>
+		<dd>Cuando impactas con un ataque sin armas, puedes cambiar a otro estilo que conozcas como parte de ese ataque, sin usar tu acción adicional.</dd>
+		<dt>Nivel 17: <a href="#the-seventh-beast">La Séptima Bestia</a></dt>
+		<dd>Aprendes un séptimo estilo, Dragón Oculto, y entras en él como en los demás.</dd>
+	</dl>
+</div>
+
+## Competencia Adicional
+
+*Rasgo de Siete Bestias de nivel 3*
+
+Obtienes competencia en la habilidad de Naturaleza. Si ya tienes competencia en ella, tu bonificador de competencia se duplica en cualquier prueba de característica que hagas con ella.
+
+## Postura de Golpe Cambiante
+
+*Rasgo de Siete Bestias de nivel 17*
+
+Cuando impactas con un ataque sin armas, puedes cambiar a otro estilo que conozcas como parte de ese ataque.
+
+## La Séptima Bestia
+
+*Rasgo de Siete Bestias de nivel 17*
+
+Tras dominar los seis estilos, recibes una revelación: el estilo Dragón Oculto. Puedes entrar en él como en tus otros estilos, y mientras estás en él, obtienes los siguientes beneficios:
+
+- Cuando impactas con un ataque sin armas, puede hacer daño de ácido, frío, fuego, relámpago o veneno (a tu elección) en vez de contundente.
+- Cuando reduces a una criatura a 0 puntos de golpe con un ataque, puedes usar tu reacción para recuperar los puntos de ki que gastaste en ese ataque.
+- Cuando impactas con un ataque sin armas, puedes gastar hasta 3 puntos de ki para potenciarlo. Tira un dado extra de artes marciales por cada punto de ki que gastes, y suma los dados a la tirada de daño. El ataque además hace daño de fuerza en vez de contundente.
+
+## Los Estilos de un Vistazo
+
+Lo que te da cada estilo, nivel por nivel. Estás en un estilo a la vez: entras en uno cuando tiras iniciativa o como acción adicional en tu turno, y dura 1 minuto o hasta que entres en otro.
+
+<div class="ab-scroll">
+<table class="ab-table ab-stack ab-style-glance">
+<thead>
+<tr><th>Estilo</th><th>Nivel 3</th><th>Nivel 6</th><th>Nivel 11<small>10 para el Monje Alterno</small></th></tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#flying-crane">Grulla Voladora</a></td>
+<td data-l="Nivel 3"><b>Pico Largo.</b> Tus ataques sin armas llegan 5 pies más lejos y pueden hacer daño perforante.</td>
+<td data-l="Nivel 6"><b>Patada Voladora.</b> Reemplaza un ataque por una patada: al impactar, salvación de Fuerza o es empujado 15 pies y cae derribado.</td>
+<td data-l="Nivel 11"><b>Golpe Vital.</b> Reacción y 1 de ki cuando una criatura falla cuerpo a cuerpo contra ti: atácala, y un impacto la incapacita hasta el final de su próximo turno.</td>
+</tr>
+<tr>
+<td><a href="#soaring-eagle">Águila en Vuelo</a></td>
+<td data-l="Nivel 3"><b>Puño Apresador.</b> Un impacto con un ataque sin armas también puede intentar agarrar al objetivo.</td>
+<td data-l="Nivel 6"><b>Llave Articular.</b> Reacción cuando ataca una criatura que tienes agarrada: salvación de Fuerza o queda incapacitada hasta el final de su próximo turno.</td>
+<td data-l="Nivel 11"><b>Paso Alado.</b> 1 de ki al inicio de tu turno: vuela a tu velocidad de caminar durante 1 minuto, pero caes si terminas un turno en el aire.</td>
+</tr>
+<tr>
+<td><a href="#striking-mantis">Mantis Golpeadora</a></td>
+<td data-l="Nivel 3"><b>Enganchar y Tirar.</b> Un impacto con un ataque sin armas mueve 5 pies a una criatura de hasta un tamaño mayor que tú.</td>
+<td data-l="Nivel 6"><b>Desvío con Látigo.</b> Reacción cuando te impacta un ataque cuerpo a cuerpo: pruebas enfrentadas de Destreza, y si ganas, falla.</td>
+<td data-l="Nivel 11"><b>Golpes Rodantes.</b> 1 de ki cuando haces un golpe crítico en tu turno: otro ataque contra el mismo objetivo.</td>
+</tr>
+<tr>
+<td><a href="#drunken-monkey">Mono Borracho</a></td>
+<td data-l="Nivel 3"><b>Juego de Pies Ágil.</b> Cada ataque cuerpo a cuerpo sin armas te deja moverte 5 pies gratis, sin provocar ataques de oportunidad.</td>
+<td data-l="Nivel 6"><b>Ladrón Embaucador.</b> Reacción cuando un ataque cuerpo a cuerpo te tiene como objetivo: una tirada enfrentada para que el atacante suelte un objeto.</td>
+<td data-l="Nivel 11"><b>Mono Perdido.</b> Reemplaza un ataque de Ráfaga de Golpes por la acción de Esquivar.</td>
+</tr>
+<tr>
+<td><a href="#fanged-snake">Serpiente de Colmillos</a></td>
+<td data-l="Nivel 3"><b>Víbora Oculta.</b> Invisible desde el inicio de tu turno hasta que te muevas, hables o uses una acción, acción adicional o reacción.</td>
+<td data-l="Nivel 6"><b>Vaivén de la Serpiente.</b> Reemplaza un ataque por un vaivén: salvación de Sabiduría o queda hechizada, con ventaja en tus ataques contra ella, hasta el final de tu turno.</td>
+<td data-l="Nivel 11"><b>Mordedura Venenosa.</b> 1 de ki al impactar: salvación de Constitución o queda envenenada durante 1 minuto, y recibe un dado de artes marciales de daño de veneno cada turno.</td>
+</tr>
+<tr>
+<td><a href="#crouching-tiger">Tigre Agazapado</a></td>
+<td data-l="Nivel 3"><b>Garras de Hierro.</b> +2 al daño de tus ataques sin armas, que puede ser cortante.</td>
+<td data-l="Nivel 6"><b>Salto Feral.</b> Reacción y 1 de ki cuando un ataque a distancia te tiene como objetivo: salta hasta tu velocidad hacia el atacante, y si caes junto a él, salvación de Fuerza o cae derribado.</td>
+<td data-l="Nivel 11"><b>Barrido Bajo.</b> Reemplaza un ataque por un barrido: las criaturas que elijas a 5 pies o menos hacen una salvación de Fuerza o caen derribadas, y si fallan por 5 o más su velocidad además es 0.</td>
+</tr>
+<tr>
+<td><a href="#the-seventh-beast">Dragón Oculto</a><small>Nivel 17, después de los seis</small></td>
+<td data-l="Nivel 17" colspan="3">Tus ataques sin armas pueden hacer daño de ácido, frío, fuego, relámpago o veneno. Usa tu reacción para recuperar el ki que gastaste en un ataque que deja a una criatura en 0 puntos de golpe. Gasta hasta 3 de ki en un impacto para sumar un dado de artes marciales por cada uno y hacer daño de fuerza.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="ab-table-note">Todas estas tiradas de salvación son contra la CD de salvación de tu ki. Desde el nivel 17, <a href="#strike-stance-shifting">Postura de Golpe Cambiante</a> también te deja cambiar a otro estilo que conozcas al impactar con un ataque sin armas.</p>

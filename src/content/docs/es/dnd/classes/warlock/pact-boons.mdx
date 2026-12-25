@@ -1,0 +1,158 @@
+---
+title: Dones del Pacto
+description: Cuatro dones del pacto nuevos para el brujo (la Capa, la Muñeca, el Escudo y el Corcel) y las invocaciones sobrenaturales que abre cada pacto.
+srd: true
+tableOfContents: false
+sidebar:
+  order: 3
+# The buttons at the top, in order, like on the English page.
+pactBoons:
+  - pact: cloak
+    summary: "Una capa de sombra, conjurada desde una gema, que cuenta como una armadura que sabes llevar y te da equipo común de entre sus pliegues."
+  - pact: doll
+    summary: "Una muñeca inquietante que camina sola, te deja ver y oír a través de ella y transmite tu maleficio."
+  - pact: shield
+    summary: "Un escudo que conjuras con la forma que quieras, o un escudo mágico vinculado a ti al que llamas desde el más allá."
+  - pact: steed
+    summary: "Encontrar corcel como ritual: una montura leal que haces desaparecer y vuelves a llamar a voluntad, y que comparte tus invocaciones."
+---
+
+import PactBoons from '~/components/dnd/PactBoons.astro';
+import PactInvocations from '~/components/dnd/PactInvocations.astro';
+
+Estos dones del pacto se añaden a las opciones del rasgo Don del Pacto, para el brujo de los libros.
+
+<PactBoons />
+
+<div class="ab-pact-panel" data-pact="cloak">
+
+## Pacto de la Capa
+
+Tu patrón ata a ti un collar de metal con una pequeña gema incrustada que vale 100 po. Como acción, puedes presionar esta gema para conjurar una capa negra que envuelve tu cuerpo y desprende volutas de sombra al moverse. Elige una armadura con la que tengas competencia y que valga menos que la gema. La capa tiene las mismas estadísticas que esa armadura, pero pesa la mitad y nunca impone desventaja en las pruebas de Destreza (Sigilo). La capa permanece hasta que la haces desaparecer como acción.
+
+Con un ritual de 1 hora, puedes reemplazar la gema incrustada por otra más valiosa, lo que te permite emular armaduras más valiosas.
+
+La gema no puede replicar armaduras mágicas. Mientras llevas otra armadura, puedes conjurar una capa sin peso que no se considera armadura, pero que otorga los demás beneficios de la capa.
+
+Mientras llevas la capa, puedes usar una acción adicional para sacar de ella equipo común, reconstruido con magia de sombras. Puedes invocar una cualquiera de estas cosas:
+
+<div class="ab-cloak-gear">
+
+- 20 municiones de cualquier tipo, en estuche o carcaj.
+- bolas de metal (bolsa de 1000)
+- polea y aparejo
+- abrojos (bolsa de 20)
+- 10 pies de cadena
+- kit de escalador
+- aparejos de pesca
+- trampa de caza
+- lámpara o linterna (con aceite)
+- lupa
+- grilletes
+- juego de comedor
+- 50 pies de cuerda
+- catalejo
+- yesquero
+- antorchas (3)
+- cualquier tipo de herramientas de artesano
+- kit de disfraz
+- kit de falsificación
+- herramientas de navegante
+- herramientas de ladrón
+
+</div>
+
+El DJ puede permitirte invocar otro equipo de utilidad parecida. El equipo dura hasta que lo haces desaparecer (sin requerir una acción) o hasta que vuelves a usar esta acción adicional. Se nota a simple vista que es mágico por las volutas de sombra que emanan de los objetos invocados.
+
+<PactInvocations pact="cloak" />
+
+</div>
+
+<div class="ab-pact-panel" data-pact="doll">
+
+## Pacto de la Muñeca
+
+Tu patrón te regala una muñeca o efigie infundida con un fragmento de su poder. Esta creación inquietante sirve como extensión de tu voluntad.
+
+La muñeca es un autómata Diminuto con CA 13, puntos de golpe iguales a tu nivel de brujo y la capacidad de moverse sola hasta 30 pies en tu turno. Comparte tu iniciativa y puede realizar la acción de Esquivar en su turno, a menos que le ordenes otra cosa (sin requerir una acción). La muñeca adopta la apariencia que elijas, pero siempre resulta algo perturbadora.
+
+- Mientras la muñeca esté a 5 pies o menos de ti, puedes usarla como foco para tus conjuros de brujo.
+- Como acción adicional, puedes ver y oír a través de la muñeca hasta el inicio de tu próximo turno.
+- Puedes lanzar *maleficio* a través de la muñeca, usándola como punto de origen.
+- Si destruyen la muñeca, puedes realizar un ritual de 1 hora para reconstruirla o reemplazarla.
+
+<div class="ab-note ab-note--box ab-spell-brief">
+<p class="ab-note__title">Maleficio en breve</p>
+<p>Un conjuro de encantamiento de nivel 1 del <em>Manual del Jugador</em>, en la lista de conjuros del brujo. Requiere una acción adicional, una palabra, un gesto y el ojo <span class="ab-plain">petrificado</span> de un tritón; su alcance es de 90 pies y dura hasta 1 hora con concentración.</p>
+<p>Maldices a una criatura que puedas ver. Cada vez que la impactas con un ataque, recibe 1d6 de daño necrótico adicional, y tiene desventaja en las pruebas de una característica de tu elección. Si cae a 0 puntos de golpe antes de que termine el conjuro, puedes usar una acción adicional en un turno posterior para maldecir a otra criatura.</p>
+<p>Lanzado con un espacio de nivel 3 o 4, dura hasta 8 horas; con un espacio de nivel 5 o superior, hasta 24 horas.</p>
+</div>
+
+<PactInvocations pact="doll" />
+
+</div>
+
+<div class="ab-pact-panel" data-pact="shield">
+
+## Pacto del Escudo
+
+Puedes usar tu acción para crear un escudo de pacto en tu mano vacía. Puedes elegir la forma exacta que toma cada vez que lo creas. Tienes competencia con él mientras lo empuñas.
+
+Tu escudo de pacto desaparece si está a más de 5 pies de ti durante 1 minuto o más. También desaparece si vuelves a usar este rasgo, si lo haces desaparecer (sin requerir una acción) o si mueres.
+
+Puedes transformar un escudo mágico en tu escudo de pacto realizando un ritual especial mientras lo sostienes. El ritual dura 1 hora y se puede hacer durante un descanso corto.
+
+Luego puedes hacer desaparecer el escudo, enviándolo a un espacio extradimensional, y aparece cada vez que creas tu escudo de pacto a partir de entonces. No puedes afectar así a un artefacto ni a un escudo con consciencia propia. El escudo deja de ser tu escudo de pacto si mueres, si realizas el ritual de 1 hora con otro escudo, o si usas un ritual de 1 hora para romper tu vínculo con él. El escudo aparece a tus pies si está en el espacio extradimensional cuando se rompe el vínculo.
+
+<PactInvocations pact="shield" />
+
+</div>
+
+<div class="ab-pact-panel" data-pact="steed">
+
+## Pacto del Corcel
+
+Tu patrón te concede una montura de confianza. Aprendes el conjuro *encontrar corcel*, y puedes lanzarlo como ritual. Cuando lo lanzas así, tiene los siguientes cambios:
+
+- Hacer desaparecer a la montura no cuesta una acción, y es solo temporal.
+- Puedes volver a invocar a la misma montura como acción adicional, y aparece en un espacio a 5 pies o menos de ti con los mismos puntos de golpe y condiciones que tenía al desaparecer.
+- Su tipo puede ser el mismo que el de tu patrón, si es distinto de las opciones indicadas.
+- Si empiezas tu turno montado en tu montura, esta obtiene puntos de golpe temporales iguales a tu modificador de Carisma.
+- Solo te cuesta 5 pies de movimiento montar o desmontar de esta montura.
+- Las invocaciones que solo te afectan a ti, como Uno con las Sombras, también se aplican a tu montura.
+
+<div class="ab-note ab-note--box ab-spell-brief">
+<p class="ab-note__title">Encontrar corcel en breve</p>
+<p>Un conjuro de conjuración de nivel 2 del <em>Manual del Jugador</em>, un conjuro de paladín. Lanzarlo toma 10 minutos, una palabra y un gesto; como ritual, toma 10 minutos más. La montura aparece a 30 pies o menos.</p>
+<p>Es un espíritu con la forma que elijas, como un caballo de guerra, un poni, un camello, un alce o un mastín (el DJ puede permitir otras). Tiene las estadísticas de ese animal, pero su tipo es celestial, hada o infernal, a tu elección. Si su Inteligencia es 5 o menos, pasa a ser 6, y entiende un idioma que hables.</p>
+<p>Te sirve de montura dentro y fuera del combate. Mientras la montas, un conjuro que lances y que solo te tenga a ti como objetivo también puede afectar a tu montura. Puedes hablar con ella telepáticamente a 1 milla o menos, y solo puedes tener una montura así a la vez.</p>
+<p>A 0 puntos de golpe desaparece; lanzar el conjuro otra vez trae de vuelta a la misma montura con todos sus puntos de golpe. Normalmente la haces desaparecer con una acción y se va; este pacto hace que eso sea gratis y te deja traerla de vuelta como acción adicional, tal como estaba.</p>
+</div>
+
+<PactInvocations pact="steed" />
+
+</div>
+
+## Otros Pactos
+
+Los otros pactos que nombran estas invocaciones. Sus reglas no están en este sitio.
+
+### Pacto del Filo
+
+<PactInvocations pact="blade" as="list" />
+
+### Pacto de la Cadena
+
+<PactInvocations pact="chain" as="list" />
+
+### Pacto del Talismán
+
+<PactInvocations pact="talisman" as="list" />
+
+### Pacto del Tomo
+
+<PactInvocations pact="tome" as="list" />
+
+### Pacto del Gatillo
+
+<PactInvocations pact="trigger" as="list" />

@@ -1,18 +1,24 @@
 ---
 /** Every weapon in one table: search, filter by type, tier and property, and sort by any column. */
 import { getDnd } from '../../lib/dnd/data';
+import { alphabetical, isEs, translator } from '../../lib/es';
 import PropertyTags from './PropertyTags.astro';
 
+const abc = alphabetical(Astro.url.pathname);
+const tr = translator(Astro.url.pathname);
 const dnd = await getDnd();
-const weapons = [...dnd.weapons].sort((a, b) => a.title.localeCompare(b.title));
+const weapons = abc([...dnd.weapons].sort((a, b) => a.title.localeCompare(b.title)), (w) => w.title);
 const allTags = (w: (typeof dnd.weapons)[number]) => [...w.properties, ...w.table.grants, ...w.group.grants];
 const usedProps = dnd.properties.filter((p) =>
 	dnd.weapons.some((w) => allTags(w).some((t) => dnd.propertyByKey.get(t.key) === p)),
 );
 const num = (n: number | null) => (n === null ? '' : String(n));
+const es = isEs(Astro.url.pathname);
+const ES: Record<string, string> = { Martial: 'Marcial', Exotic: 'Exótica', Renaissance: 'Renacentista', Modern: 'Moderna' };
+const word = (w: string) => (es ? (ES[w] ?? w) : w);
 // Firearms are exotic, and show their era too: "Exotic · Medieval".
 const tierOf = (w: (typeof weapons)[number]) =>
-	w.group.id === 'firearms' ? `Exotic · ${w.table.heading.replace(/ Firearms$/, '')}` : (w.tier ?? '—');
+	w.group.id === 'firearms' ? `${word('Exotic')} · ${word(w.table.heading.replace(/ Firearms$/, ''))}` : word(w.tier ?? '—');
 const searchText = (w: (typeof weapons)[number]) =>
 	[w.title, w.name, w.group.name, w.table.heading, w.damage, w.cost, w.properties.map((t) => t.raw).join(' ')]
 		.join(' ')
@@ -32,7 +38,7 @@ const searchText = (w: (typeof weapons)[number]) =>
 			<span>Property</span>
 			<select data-prop aria-label="Only weapons with this property">
 				<option value="">Any</option>
-				{usedProps.map((p) => <option value={p.id}>{p.name}</option>)}
+				{usedProps.map((p) => <option value={p.id} translate="no">{p.name}</option>)}
 			</select>
 		</label>
 		<span class="ab-count" data-count aria-live="polite"></span>
@@ -47,7 +53,7 @@ const searchText = (w: (typeof weapons)[number]) =>
 	<div class="ab-chips" role="group" aria-label="Tier">
 		{['All', 'Simple', 'Martial', 'Exotic'].map((v) => (
 			<button type="button" class="ab-chip" data-chip="tier" data-value={v} aria-pressed={String(v === 'All')}>
-				{v === 'All' ? 'All tiers' : v}
+				{v === 'All' ? 'All tiers' : word(v)}
 			</button>
 		))}
 	</div>
@@ -78,7 +84,7 @@ const searchText = (w: (typeof weapons)[number]) =>
 										.filter(Boolean),
 								),
 							].join(' ')}
-							data-name={w.title.toLowerCase()}
+							data-name={tr(w.title).toLowerCase()}
 							data-tierkey={tierOf(w)}
 							data-cost={num(w.sort.cost)}
 							data-damage={num(w.sort.damage)}
@@ -111,6 +117,8 @@ const searchText = (w: (typeof weapons)[number]) =>
 </div>
 
 <script>
+	import { plain, searchable, spanish, t as say } from '../../lib/es-client';
+
 	for (const root of document.querySelectorAll<HTMLElement>('.ab-finder')) {
 		const tbody = root.querySelector('tbody')!;
 		const rows = [...tbody.querySelectorAll<HTMLTableRowElement>('tr:not(.ab-empty)')];
@@ -118,6 +126,7 @@ const searchText = (w: (typeof weapons)[number]) =>
 		const q = root.querySelector<HTMLInputElement>('[data-q]')!;
 		const prop = root.querySelector<HTMLSelectElement>('[data-prop]')!;
 		const count = root.querySelector<HTMLElement>('[data-count]')!;
+		searchable(rows);
 		const state = { type: 'All', tier: 'All', key: 'name', dir: 1 };
 
 		const value = (row: HTMLTableRowElement, key: string): string | number => {
@@ -127,7 +136,7 @@ const searchText = (w: (typeof weapons)[number]) =>
 		};
 
 		function draw() {
-			const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+			const terms = (spanish ? plain(q.value) : q.value.toLowerCase()).trim().split(/\s+/).filter(Boolean);
 			let shown = 0;
 			for (const row of rows) {
 				const ok =
@@ -151,7 +160,7 @@ const searchText = (w: (typeof weapons)[number]) =>
 			});
 			tbody.append(...rows, empty);
 			empty.hidden = shown > 0;
-			count.textContent = `${shown} of ${rows.length}`;
+			count.textContent = `${shown} ${say('of', 'de')} ${rows.length}`;
 			for (const th of root.querySelectorAll<HTMLElement>('th[data-col]')) {
 				const on = th.dataset.col === state.key;
 				th.setAttribute('aria-sort', on ? (state.dir > 0 ? 'ascending' : 'descending') : 'none');

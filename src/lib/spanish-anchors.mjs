@@ -31,7 +31,12 @@ export function spanishAnchors() {
 			element: {
 				filter: ['h2', 'h3', 'h4'],
 				visit(node, ctx) {
-					if (ids[i]) ctx.setProperty(node, 'id', ids[i++]);
+					const id = ids[i++];
+					if (!id) return;
+					// A heading in an element's panel already has an anchor that starts with the element (element-headings.mjs).
+					const key = /^(air|earth|fire|water)-/.exec(String(node.properties?.id ?? ''))?.[1];
+					const own = id.replace(/-\d+$/, '');
+					ctx.setProperty(node, 'id', !key ? id : own.startsWith(`${key}-`) ? own : `${key}-${own}`);
 				},
 			},
 		};

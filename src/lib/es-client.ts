@@ -3,7 +3,8 @@ export const spanish = document.documentElement.lang === 'es';
 /** t('shown', 'mostradas') */
 export const t = (english: string, es: string) => (spanish ? es : english);
 
-const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').toLowerCase();
+/** Without accents, for matching what's typed: "poción" and "pocion". */
+export const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').toLowerCase();
 /** On the Spanish side, lets a search box find a row by its Spanish text too, with or without accents. */
 export function searchable(rows: HTMLElement[]) {
 	if (!spanish) return;
