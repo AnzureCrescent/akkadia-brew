@@ -6,6 +6,18 @@
 
 - date: 2026-12-25
   system: cyberpunk
+  title: Night City has ads now
+  link: /cyberpunk/
+  note: "The Cyberpunk pages have a new problem: advertising. Ricky wants to sell you an arm, Mittens wants your vote, and somebody in a hat wants you to turn around. Every page you open shows different ones, and they stay put while you read. Click one if you want it to answer."
+
+- date: 2026-12-25
+  system: cyberpunk
+  title: Cyberware
+  link: /cyberpunk/cyberware/
+  note: "The server's own cyberware has a page now, starting with five pieces: two audio hexes, an organ that halves the damage you take for a price, and two things to put in your cyberarm. Each one shows its cost and Humanity Loss, and its row opens to the rules. More goes up as we sort it."
+
+- date: 2026-12-25
+  system: cyberpunk
   title: Cyberpets
   link: /cyberpunk/cyberpets/
   note: "You can buy a Cyberpet now, from a 1,000eb rat to a gorilla that runs the NET with three cyberdecks. Every pet is on one table with its cost, its monthly Lifestyle and the beds it takes, and its row opens to a full sheet. The page also has the rules for keeping, training and chroming one."

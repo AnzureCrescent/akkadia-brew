@@ -5,6 +5,8 @@
  */
 import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
 import ConditionPopup from '../dnd/ConditionPopup.astro';
+import StreetScreens from '../cyberpunk/StreetScreens.astro';
+import { hasScreens } from '../../lib/cyberpunk/street-screens';
 import { isEs } from '../../lib/es';
 
 const es = isEs(Astro.url.pathname);
@@ -13,6 +15,7 @@ const { srd } = Astro.locals.starlightRoute.entry.data;
 const ffrpg = /\/ffrpg(\/|$)/.test(Astro.url.pathname);
 ---
 
+{hasScreens(Astro.url.pathname) && <StreetScreens />}
 <DefaultFooter />
 <div class="ab-site-footer">
 	<strong>Akkadia Brew</strong>

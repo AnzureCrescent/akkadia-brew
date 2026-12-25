@@ -1,0 +1,57 @@
+---
+/**
+ * The cyberware on /cyberpunk/cyberware/: one row each, in groups by where it goes, opening to its rules.
+ * The pieces are src/content/cyberpunk/cyberware.yaml (see src/lib/cyberpunk/cyberware.ts). A link to
+ * #<cyberware> opens that row.
+ */
+import { CYBERWARE_TYPES, getCyberware } from '../../lib/cyberpunk/cyberware';
+import { eb } from '../../lib/cyberpunk/hq';
+
+const pieces = await getCyberware();
+const groups = CYBERWARE_TYPES.map((t) => ({ ...t, pieces: pieces.filter((p) => p.type === t.key) })).filter((g) => g.pieces.length);
+---
+
+<div class="ab-inv-table ab-inv-table--pets ab-inv-table--ware" data-ware-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Cyberware</span>
+		<span>Cost</span>
+		<span>HL</span>
+		<span>What it does</span>
+	</div>
+	{
+		groups.map((g) => (
+			<>
+				<p class="ab-pets__group">{g.label}</p>
+				{g.pieces.map((p) => (
+					<details class="ab-inv" id={p.anchor}>
+						<summary class="ab-inv-row">
+							<span class="ab-inv__name">{p.name}</span>
+							<span class="ab-pets__fact" data-l="Cost">{eb(p.cost)}</span>
+							<span class="ab-pets__fact" data-l="HL">{p.average} ({p.hl})</span>
+							<span class="ab-inv__sum">{p.summary}</span>
+						</summary>
+						<div class="ab-inv__body">
+							<Fragment set:html={p.html} />
+							{p.install && <p class="ab-pets__source">Installed at a {p.install}.</p>}
+						</div>
+					</details>
+				))}
+			</>
+		))
+	}
+</div>
+
+<script>
+	const table = document.querySelector<HTMLElement>('[data-ware-table]');
+	if (table) {
+		const openFromHash = () => {
+			const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			if (target instanceof HTMLDetailsElement && table.contains(target)) {
+				target.open = true;
+				target.scrollIntoView({ block: 'start' });
+			}
+		};
+		window.addEventListener('hashchange', openFromHash);
+		openFromHash();
+	}
+</script>

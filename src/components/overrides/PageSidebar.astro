@@ -1,0 +1,8 @@
+---
+/** "On this page", with a fake ad under it on the Cyberpunk pages (StreetScreens.astro fills it). */
+import DefaultPageSidebar from '@astrojs/starlight/components/PageSidebar.astro';
+import { hasScreens } from '../../lib/cyberpunk/street-screens';
+---
+
+<DefaultPageSidebar />
+{hasScreens(Astro.url.pathname) && <div class="scr-slot sl-hidden lg:sl-block" data-shape="tall" data-pagefind-ignore />}

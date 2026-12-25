@@ -1237,6 +1237,43 @@ export const collections = {
 		}),
 	}),
 
+	/** src/content/cyberpunk/cyberware.yaml (see its header): the cyberware, in src/lib/cyberpunk/cyberware.ts. */
+	cpCyberware: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/cyberware.yaml'),
+		schema: z.strictObject({
+			name: text,
+			/** Its group (CYBERWARE_TYPES in src/lib/cyberpunk/cyberware.ts). */
+			type: z.enum(['fashionware', 'neuralware', 'cyberoptics', 'cyberaudio', 'internal', 'external', 'cyberarm', 'cyberfinger', 'cyberleg', 'borgware']),
+			cost: z.number().int().positive(),
+			/** The Humanity Loss dice. */
+			hl: z.string().regex(/^\d+d6$/),
+			install: z.enum(['Mall', 'Clinic', 'Hospital']).optional(),
+			/** One line for the table. */
+			summary: text,
+			text,
+		}),
+	}),
+
+	/** src/content/cyberpunk/street-screens.yaml (see its header): the fake ads, in src/lib/cyberpunk/street-screens.ts. */
+	cpStreetScreens: defineCollection({
+		loader: file('./src/content/cyberpunk/street-screens.yaml'),
+		schema: z.strictObject({
+			id: z.string().regex(/^[a-z0-9-]+$/),
+			photo: text.optional(),
+			source: text.optional(),
+			layout: z.enum(['top']).optional(),
+			pages: z.array(text).optional(),
+			brand: z.array(text).optional(),
+			headline: z.array(text).min(1),
+			line: z.array(text).optional(),
+			pair: z.boolean().optional(),
+			extra: text.optional(),
+			small: text.optional(),
+			logo: text.optional(),
+			click: text,
+		}),
+	}),
+
 	updates: defineCollection({
 		loader: file('./src/content/updates.yaml', {
 			parser: (raw) =>

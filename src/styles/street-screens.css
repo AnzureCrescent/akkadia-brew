@@ -1,0 +1,142 @@
+/* The fake ads on the Cyberpunk pages (src/content/cyberpunk/street-screens.yaml). They are called "street screens"
+   here because ad blockers hide anything named "ad". One block per ad, named after its id; no two share a look.
+   Inside an ad: .pic photo, .tx words (.k brand, .h headline, .s line, .x extra, .f small print, .b logo), .r answer.
+   .tall is the one beside the page, .wide the one between sections. A font shows only if it is imported here. */
+@import '@fontsource/bowlby-one/latin-400.css';
+@import '@fontsource/alfa-slab-one/latin-400.css';
+@import '@fontsource/chango/latin-400.css';
+@import '@fontsource/italiana/latin-400.css';
+@import '@fontsource/barlow-condensed/latin-400.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/vt323/latin-400.css';
+@import '@fontsource/bungee/latin-400.css';
+@import '@fontsource/baloo-2/latin-600.css';
+@import '@fontsource/playfair-display/latin-400.css';
+@import '@fontsource/playfair-display/latin-400-italic.css';
+@import '@fontsource/teko/latin-600.css';
+@import '@fontsource/quicksand/latin-600.css';
+@import '@fontsource/courier-prime/latin-400.css';
+@import '@fontsource/yellowtail/latin-400.css';
+@import '@fontsource/gloock/latin-400.css';
+@import '@fontsource/im-fell-english/latin-400.css';
+.scr-slot{container-type:inline-size;margin:0}
+.scr-slot[data-shape='wide']{margin:2.2rem 0 1rem;min-height:13rem}
+.scr-slot[data-shape='tall']{margin:.9rem var(--sl-sidebar-pad-x) 1rem;min-height:25rem;width:16rem;max-width:calc((100vw - var(--sl-sidebar-width) - 2*var(--sl-content-pad-x) - 2*var(--sl-sidebar-pad-x))*.25)}
+@media(max-width:30rem){.scr-slot[data-shape='wide']{min-height:16.5rem}}
+/* a long "On this page" scrolls by itself, so the screen under it stays in view */
+@media(min-width:72rem) and (min-height:46rem){.right-sidebar-panel:has(~.scr-slot){max-height:calc(100vh - var(--sl-nav-height) - 28.5rem);overflow-y:auto}}
+@media print{.scr-slot{display:none}}
+.scr,.scr *{box-sizing:border-box}
+.scr{position:relative;display:block;width:100%;overflow:hidden;padding:0;border:0;border-radius:2px;text-align:left;cursor:pointer;color:#fff;background:#111;font-family:'Barlow Condensed';line-height:1.2;isolation:isolate}
+.scr.tall{height:25rem}.scr.wide{height:13rem}
+.scr:focus-visible{outline:3px solid #3fe0d0;outline-offset:3px}
+:where(.scr span){margin:0;display:block}.scr .h b,.scr .x span{display:inline;font-weight:inherit;color:inherit}
+.scr .pic{position:absolute;inset:0;z-index:-1}.scr .pic img{width:100%;height:100%;object-fit:cover;display:block;margin:0;max-width:none}
+.scr .tx{position:absolute;inset:0;display:flex;flex-direction:column;padding:1rem}
+.scr .r{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1.4rem;font-size:1.35rem;background:#000e;color:#fff;opacity:0;pointer-events:none}
+.scr.hit .r{opacity:1}
+.scr .f{font-size:.82rem;opacity:.85}
+@media(prefers-reduced-motion:no-preference){
+.scr.in{animation:scrin .42s steps(5)}
+@keyframes scrin{0%{transform:translateX(-9px) skewX(8deg);filter:hue-rotate(160deg) contrast(2)}35%{transform:translateX(7px);clip-path:inset(22% 0 38% 0)}60%{transform:translateX(-4px);clip-path:inset(0 0 60% 0);filter:invert(1)}100%{transform:none;clip-path:inset(0)}}
+.scr-kiroshi .pic img{animation:eyep 7s infinite ease-in-out}@keyframes eyep{50%{transform:scale(1.07)}}
+.scr-ricky .x{animation:rk 1s infinite steps(1)}@keyframes rk{50%{background:#fff;color:#d1121c}}}
+/* Kiroshi: it is looking back */
+.scr-kiroshi{background:#000;font-family:'IBM Plex Mono';text-align:center}
+.scr-kiroshi .pic img{object-fit:contain;filter:hue-rotate(-12deg) contrast(1.15) brightness(.72)}
+.scr-kiroshi .tx{align-items:center;justify-content:center;padding:1.2rem}
+.scr-kiroshi .h{font-size:1.15rem;line-height:1.4;max-width:14rem;text-shadow:0 0 12px #000,0 0 4px #000}.scr-kiroshi .h b{font-size:2.4rem;line-height:1;display:block;color:#7dfff0}
+.scr-kiroshi .s{font-size:.9rem;margin-top:.5rem;max-width:13rem;text-shadow:0 0 8px #000,0 0 3px #000}
+.scr-kiroshi .k,.scr-kiroshi .f{position:absolute;left:1rem;right:1rem;font-size:.78rem}.scr-kiroshi .k{top:1rem;color:#7dfff0}.scr-kiroshi .f{bottom:.9rem}
+.scr-kiroshi.wide .pic{right:auto;width:13rem}.scr-kiroshi.wide{text-align:left}.scr-kiroshi.wide .tx{left:13.5rem;align-items:flex-start;padding-left:0}.scr-kiroshi.wide :is(.k,.f){position:static;margin:.6rem 0 0}.scr-kiroshi.wide .k{margin:0 0 .4rem}.scr-kiroshi.wide :is(.h,.s){max-width:none}.scr-kiroshi.wide .h b{display:inline;font-size:1.7rem}
+/* Ricky: bought the font at a gas station */
+.scr-ricky{background:#ffe100;color:#17110a;font-family:'Barlow Condensed'}
+.scr-ricky .pic{inset:0 0 38% 0}.scr-ricky .pic img{object-position:60% 40%;filter:saturate(1.5) contrast(1.2)}
+.scr-ricky .tx{justify-content:flex-end;padding:.8rem}
+.scr-ricky .k{position:absolute;top:0;left:0;right:0;background:#d1121c;color:#fff;font:400 .86rem/1.2 'Bowlby One';padding:.5rem .8rem}
+.scr-ricky .h{align-self:flex-start;font:400 1.55rem/1 'Bowlby One';color:#ffe100;background:#d1121c;padding:.45rem .6rem;transform:rotate(-3deg);margin-bottom:.9rem;box-shadow:4px 4px 0 #17110a}
+.scr-ricky .s{font-size:1.12rem;font-weight:600}.scr-ricky .f{font-size:.92rem;margin-top:.4rem;order:3}
+.scr-ricky .x{align-self:flex-start;background:#17110a;color:#ffe100;font-weight:600;font-size:1.05rem;padding:.15rem .5rem;margin-top:.5rem}
+.scr-ricky.wide .pic{inset:0 52% 0 0}.scr-ricky.wide .tx{left:48%}.scr-ricky.wide .h{margin-left:-2.6rem}.scr-ricky.wide .k{left:auto;right:0}.scr-ricky.wide .h{font-size:1.35rem}
+/* Mittens: a real campaign, sort of */
+.scr-mittens{background:#f4ecd8;color:#15305c;text-align:center;border:7px solid #15305c;font-family:'Alfa Slab One'}
+.scr-mittens .pic{inset:0 0 43% 0;background:#e9452f}.scr-mittens .pic img{filter:grayscale(1) contrast(1.5) brightness(1.1);mix-blend-mode:multiply;object-position:55% 30%}
+.scr-mittens .tx{justify-content:flex-end;align-items:center;padding:.8rem .7rem}
+.scr-mittens .k{font:600 .98rem 'Barlow Condensed'}.scr-mittens .h{font-size:1.75rem;line-height:1;color:#c9301d;margin:.15rem 0 .4rem}
+.scr-mittens .s{font:600 1.08rem/1.2 'Barlow Condensed'}.scr-mittens .f{font:400 .9rem 'Barlow Condensed';margin-top:.35rem}
+.scr-mittens .x{position:absolute;top:.6rem;right:.6rem;background:#15305c;color:#f4ecd8;font-size:.85rem;padding:.3rem .55rem}
+.scr-mittens.wide .pic{inset:0 56% 0 0}.scr-mittens.wide .tx{left:44%;justify-content:center}.scr-mittens.wide .x{position:static;margin-top:.5rem}
+/* PINK!: too much */
+.scr-pink{background:#ffb84d;color:#5b0a3c;font-family:Chango}
+.scr-pink .pic img{object-position:50% 60%}.scr-pink .pic{inset:0 0 22% 0}
+.scr-pink .tx{justify-content:flex-end;padding:0}
+.scr-pink .b{position:absolute;top:.6rem;left:.8rem;font-size:3.1rem;line-height:1;color:#ff2f92;-webkit-text-stroke:2px #fff;transform:rotate(-5deg)}
+.scr-pink .k{display:none}.scr-pink .h{background:#ff2f92;color:#fff;font-size:1.3rem;line-height:1.1;padding:.7rem .9rem .3rem}
+.scr-pink :is(.s,.f){background:#ff2f92;color:#fff;font-family:'Barlow Condensed';padding:0 .9rem;font-size:1.12rem;font-weight:600;opacity:1}.scr-pink .f{font-weight:400;font-size:.98rem;padding:.35rem .9rem .8rem}
+.scr-pink.wide .pic{inset:0 50% 0 0}.scr-pink.wide .tx{left:50%;background:#ff2f92;justify-content:center}.scr-pink.wide .b{color:#ffe45c;left:-1.4rem;top:.9rem;font-size:2.6rem}.scr-pink.wide .h{padding-top:3rem}
+/* Last Stop: tasteful */
+.scr-last-stop{background:#0e1630;font-family:'Barlow Condensed';text-align:center}
+.scr-last-stop .pic img{object-position:47% 50%}.scr-last-stop .tx{align-items:center;padding:1.3rem 1rem 1rem;background:linear-gradient(#0a1230d0,#0a123000 45%,#0a1230 88%)}
+.scr-last-stop .k{font-size:.98rem;color:#cfd8f5;order:-1}.scr-last-stop .h{font:400 1.75rem/1.12 Italiana;margin-top:.5rem}
+.scr-last-stop .s{margin-top:auto;font-size:1.08rem}.scr-last-stop .f{margin-top:.45rem;font-size:.95rem;color:#cfd8f5}
+.scr-last-stop.wide{text-align:left}.scr-last-stop.wide .pic{left:45%}.scr-last-stop.wide .tx{align-items:flex-start;background:linear-gradient(90deg,#0e1630 45%,#0e163000 80%);right:0;padding:1.2rem}.scr-last-stop.wide .tx>*{max-width:58%}
+/* shared plumbing: where the photo sits. Everything else is per ad */
+.l-top.tall .pic{inset:0 0 calc(100% - var(--p,54%)) 0}.l-top.tall .tx{top:var(--p,54%);padding:.8rem 1rem;justify-content:center}
+.l-top.wide .pic{inset:0 calc(100% - var(--w,40%)) 0 0}.l-top.wide .tx{left:var(--w,40%);justify-content:center;padding:1rem 1.3rem}
+.l-top .x,.l-bleed .x{align-self:flex-start}
+/* Goldie Cabs */
+.scr-goldie{background:#0d0b06;color:#0d0b06}.scr-goldie .pic{bottom:auto;height:58%}.scr-goldie .pic img{object-position:60% 80%;filter:contrast(1.1)}
+.scr-goldie .tx{top:50%;background:#ffc400;justify-content:center;border-top:12px solid;border-image:repeating-linear-gradient(90deg,#0d0b06 0 12px,#fff 12px 24px) 12}
+.scr-goldie .h{font:400 1.32rem/1.05 Bungee}.scr-goldie .s{font-size:1.15rem;font-weight:600;margin:.3rem 0}.scr-goldie .k{font-weight:600}.scr-goldie .x{position:absolute;top:-3.4rem;right:.8rem;background:#0d0b06;color:#ff5b3a;font:400 1.3rem VT323;padding:.1rem .6rem}
+.scr-goldie.wide .pic{height:auto;bottom:0;right:55%}.scr-goldie.wide .tx{top:0;left:45%;border-top:0;border-left:12px solid;border-image:repeating-linear-gradient(#0d0b06 0 12px,#fff 12px 24px) 12}.scr-goldie.wide .x{top:.7rem}.scr-goldie.wide .h{font-size:1.55rem}
+/* Panda Pal: friendly in every direction */
+.scr-panda-pal{--p:52%;background:#fff3e2;color:#7d1420;font-family:'Baloo 2'}.scr-panda-pal .pic img{object-position:45% 45%}
+.scr-panda-pal .h{font-size:1.45rem;line-height:1.05;font-weight:700;color:#c81e2e}.scr-panda-pal .k{font-size:.9rem}.scr-panda-pal .s{font-size:1rem;line-height:1.2;margin:.25rem 0}.scr-panda-pal .f{font-size:.84rem;line-height:1.2}
+.scr-panda-pal .x{position:absolute;top:-2.4rem;left:.9rem;background:#fff3e2;border-radius:1rem;padding:.1rem .8rem;font-size:.95rem;min-width:6.4rem}.scr-panda-pal.wide .x{top:1rem;left:auto;right:1rem;background:#c81e2e;color:#fff3e2}.scr-panda-pal.wide .h{font-size:1.8rem}
+/* Rosa */
+.scr-rosa{background:#2a1020;font-family:'Playfair Display'}.scr-rosa .pic img{object-position:46% 50%}.scr-rosa .tx{padding:1.2rem;background:linear-gradient(#2a1020d8,#2a102000 34%,#2a102000 48%,#2a1020f0 78%)}
+.scr-rosa .h{font-size:1.9rem;line-height:1.05;font-style:italic}.scr-rosa .k{order:2;color:#ff9c9c;font-size:.92rem;margin-top:.35rem}.scr-rosa .s{order:3;margin-top:auto;font-size:1.02rem;line-height:1.3}.scr-rosa .f{order:4;font-size:.86rem;margin-top:.4rem}
+.scr-rosa.wide .tx{background:linear-gradient(90deg,#2a1020 38%,#2a102000 66%)}.scr-rosa.wide .pic{left:30%}.scr-rosa.wide .tx>*{max-width:52%}.scr-rosa.wide .h{font-size:2.3rem}
+/* Meathouse */
+.scr-meathouse{background:#0f1416}.scr-meathouse .pic img{object-position:62% 40%;filter:grayscale(1) contrast(1.25)}.scr-meathouse .tx{justify-content:flex-end;background:linear-gradient(#0f141600 30%,#0f1416ee 66%)}
+.scr-meathouse .k{position:absolute;top:0;left:0;background:#ff4b14;color:#0f1416;font:600 1.35rem/1 Teko;padding:.45rem .8rem .3rem}.scr-meathouse .h{font:600 2.15rem/.86 Teko;text-transform:uppercase}.scr-meathouse .s{font-size:1.12rem;margin:.35rem 0 .2rem;color:#ff8a5e;font-weight:600}
+.scr-meathouse.wide .tx{background:linear-gradient(90deg,#0f1416 25%,#0f141600 75%)}.scr-meathouse.wide .tx>*{max-width:58%}.scr-meathouse.wide .pic img{object-position:60% 62%}.scr-meathouse.wide .h{font-size:2.4rem}
+/* Cookies: the banner you always click */
+.scr-cookies{background:#c98b4b;color:#1c1c1e;font-family:Arial,Helvetica,sans-serif}.scr-cookies .pic img{filter:brightness(.82)}
+.scr-cookies .tx{inset:auto 1rem 1rem;background:#fff;border-radius:10px;padding:1rem;box-shadow:0 10px 30px #0007}.scr-cookies .k{font-size:.78rem;color:#5b5b63}.scr-cookies .h{font-size:1.2rem;font-weight:700;margin:.3rem 0 .4rem}.scr-cookies .s{font-size:.92rem;line-height:1.35}
+.scr-cookies .x{display:grid;gap:.4rem;margin-top:.8rem}.scr-cookies i{font-style:normal;text-align:center;border-radius:6px;padding:.5rem .7rem;font-size:.88rem;background:#1d5bd8;color:#fff}.scr-cookies i+i{background:#e8e8ec;color:#1c1c1e}
+.scr-cookies.wide .tx{inset:1.4rem auto auto 50%;transform:translateX(-50%);width:min(33rem,92%)}.scr-cookies.wide .x{display:flex}
+/* Calmora */
+.scr-calmora{--p:55%;background:#e9edf8;color:#2a3170;font-family:Quicksand}.scr-calmora .pic img{object-position:50% 45%}.scr-calmora .k{font-size:.88rem;font-weight:600}.scr-calmora .h{font-size:1.3rem;line-height:1.12;font-weight:700;margin:.2rem 0}.scr-calmora .s{font-size:1.05rem;font-weight:600}
+.scr-calmora .x{margin-top:.6rem;width:100%;overflow:hidden;white-space:nowrap;font-size:.86rem;font-weight:600;align-self:stretch}.scr-calmora u{display:inline-block;text-decoration:none}.scr-calmora.wide .h{font-size:1.85rem}
+/* The man in the hat */
+.scr-follower{background:#101010;font-family:'Courier Prime'}.scr-follower .pic img{filter:contrast(1.25) brightness(.85);object-position:50% 30%}.scr-follower .tx{justify-content:flex-end;padding:1.1rem;background:linear-gradient(#10101000 38%,#101010f2 70%)}
+.scr-follower .k{position:absolute;top:1rem;background:#f2efe6;color:#101010;padding:.2rem .5rem;font-size:.88rem}.scr-follower .h{font-size:1.5rem;line-height:1.1;font-weight:700}.scr-follower .s{font-size:1rem;line-height:1.3;margin:.5rem 0}.scr-follower .f{font-size:.86rem;line-height:1.3}
+.scr-follower.wide .pic{left:52%}.scr-follower.wide .tx{background:linear-gradient(90deg,#101010 50%,#10101000 70%)}.scr-follower.wide .tx>*{max-width:56%}
+/* Quiet Acres: a postcard */
+.scr-quiet-acres{--p:60%;background:#fdf8ee;color:#7a2d12;border:9px solid #fdf8ee;text-align:center}.scr-quiet-acres .pic img{filter:saturate(1.25)}.scr-quiet-acres .tx{align-items:center;padding:.3rem .5rem!important}
+.scr-quiet-acres .k{font:400 1.25rem/1 Yellowtail}.scr-quiet-acres .h{font:400 2.5rem/1 Yellowtail;color:#c4451a}.scr-quiet-acres .s{font-size:1.12rem;font-weight:600;margin:.35rem 0 .2rem}.scr-quiet-acres .f{font-size:.98rem}.scr-quiet-acres.wide{--w:46%}.scr-quiet-acres.wide .h{font-size:3rem}
+/* The turtle: nobody is joking here */
+.scr-turtle{background:#05262e;font-family:Gloock}.scr-turtle .pic img{object-position:50% 55%;filter:brightness(1.15)}.scr-turtle .tx{padding:1.2rem;background:linear-gradient(#05262ee0,#05262e00 38%,#05262e00 52%,#05262ef0 82%)}
+.scr-turtle .k{font:400 1rem 'Barlow Condensed'}.scr-turtle .h{font-size:1.9rem;line-height:1.05;margin-top:.3rem}.scr-turtle .s{margin-top:auto;font:400 1.15rem/1.25 'Barlow Condensed'}.scr-turtle .f{font:400 1rem 'Barlow Condensed';margin-top:.35rem}
+.scr-turtle.wide .pic{left:40%}.scr-turtle.wide .tx{background:linear-gradient(90deg,#05262e 40%,#05262e00 64%)}.scr-turtle.wide .tx>*{max-width:46%}
+/* Osei & Daughter */
+.scr-osei{background:#10181a;font-family:'IM Fell English';color:#1a1712}.scr-osei .pic{bottom:44%}.scr-osei .pic img{object-position:35% 40%}
+.scr-osei .tx{top:46%;left:.8rem;right:.8rem;bottom:.8rem;background:#f1e9d6;padding:.9rem 1rem;justify-content:center;box-shadow:0 3px 14px #0009}.scr-osei .k{font-size:.98rem;color:#8d2a1c}.scr-osei .h{font-size:1.42rem;line-height:1.05;margin:.2rem 0 .35rem}.scr-osei .s{font-size:1.02rem;line-height:1.2}.scr-osei .f{font-size:.9rem;margin-top:.3rem;font-style:italic}
+.scr-osei.wide .pic{bottom:0;right:40%}.scr-osei.wide .tx{top:.9rem;bottom:.9rem;right:.9rem;left:44%;padding:1rem 1.3rem}.scr-osei.wide .h{font-size:1.75rem}
+.scr .x i{margin:0!important}
+.scr-rosa.tall .pic{top:21%;bottom:30%}.scr-rosa.tall .pic img{object-position:42% 50%}.scr-rosa.tall .tx{background:linear-gradient(#2a1020 21%,#2a102000 32%,#2a102000 56%,#2a1020 70%)}
+@media(prefers-reduced-motion:no-preference){
+.scr-calmora u{animation:pillx 26s linear infinite}@keyframes pillx{to{transform:translateX(-50%)}}}
+/* phones: the banner grows */
+@container (max-width:30rem){.scr.wide{height:16.5rem}
+.scr-kiroshi.wide .pic{width:9rem}.scr-kiroshi.wide .tx{left:9.5rem}.scr-kiroshi.wide .h{font-size:1rem}
+.scr-ricky.wide .h{font-size:1rem;margin-top:1.6rem}.scr-ricky.wide .s{font-size:1rem}.scr-ricky.wide .k{font-size:.7rem}.scr-mittens.wide .h{font-size:1.45rem}.scr-pink.wide .b{font-size:2.1rem}.scr-pink.wide .h{font-size:1.1rem}.scr-last-stop.wide .tx>*{max-width:72%}.scr-last-stop.wide .h{font-size:1.45rem}
+.l-top.wide{--w:36%}.l-top.wide .tx{padding:.8rem}
+.scr:is(.scr-panda-pal,.scr-calmora).wide .h{font-size:1.3rem;max-width:none}.scr-panda-pal.wide .x{top:auto;bottom:.6rem;right:auto;left:-6.6rem}
+.scr:is(.scr-rosa,.scr-turtle,.scr-follower,.scr-meathouse).wide .tx>*{max-width:62%}.scr:is(.scr-rosa,.scr-turtle).wide .h{font-size:1.5rem}.scr-meathouse.wide .h{font-size:1.75rem}.scr-follower.wide .h{font-size:1.25rem}
+.scr-goldie.wide .h{font-size:1.1rem}.scr-goldie.wide .x{top:auto;bottom:.7rem;right:auto;left:-8rem}.scr-quiet-acres.wide .h{font-size:2rem}.scr-quiet-acres.wide{--w:38%}.scr-osei.wide .tx{left:30%;padding:.8rem}.scr-osei.wide .h{font-size:1.3rem}.scr-cookies.wide .tx{top:1rem}}
+/* small laptops: the one beside the page gets narrow */
+@container (max-width:14.5rem){.scr-pink.tall .b{font-size:2.45rem}.scr-osei.tall .tx{top:34%;padding:.8rem}.scr-osei.tall .pic{bottom:58%}.scr-osei.tall .h{font-size:1.25rem}.scr-osei.tall .s{font-size:.98rem}
+.scr-ricky.tall .h{font-size:1.12rem}.scr-mittens.tall .pic{bottom:50%}.scr-mittens.tall .h{font-size:1.5rem}}

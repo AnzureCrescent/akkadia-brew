@@ -6461,6 +6461,10 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-inv-table--pets .ab-inv-row {
 	grid-template-columns: minmax(10rem, 1.15fr) 5rem minmax(7.5rem, 0.85fr) 3rem 2.75rem minmax(0, 1.9fr);
 }
+/* Cyberware (Cyberware.astro) is the same table with fewer columns. */
+.sl-markdown-content .ab-inv-table--ware .ab-inv-row {
+	grid-template-columns: minmax(10rem, 1fr) 5rem 5.5rem minmax(0, 2.4fr);
+}
 .sl-markdown-content .ab-inv-table--pets .ab-pets__group {
 	padding: 0.45rem 0.75rem;
 	border-top: 1px solid var(--ab-line);

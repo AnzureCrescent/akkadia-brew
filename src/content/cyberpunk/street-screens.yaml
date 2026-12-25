@@ -1,0 +1,249 @@
+# The fake ads on the Cyberpunk pages. Each page visit shows different ones; nothing changes while you read.
+# In the code they are "street screens", because ad blockers hide anything named "ad": keep it that way.
+# One goes under "On this page", one between two sections of the page. To take an ad off, delete its entry.
+#
+#   id:       its name; its look is the .scr-<id> block in src/styles/street-screens.css
+#   photo:    a file in src/assets/street-screens/ (leave it out for an ad with no picture). Any size: the site shrinks it.
+#   source:   where the photo comes from and its license. The site doesn't show it; the build asks for it.
+#   layout:   "top" puts the photo above the words (beside them in the wide banner). Without it the photo fills the ad.
+#   pages:    words from the addresses of pages where it should show more often (gangs, cyberpets…)
+#   brand:    the small line with who is selling
+#   headline, line: one or more versions; a visit picks one of each, never the same one twice in a row
+#   pair:     true keeps each headline with the line in the same place on its list
+#   extra:    a live bit or special HTML (see LIVE in src/lib/cyberpunk/street-screens-client.ts)
+#   small:    the small print.  logo: the brand written big.  click: what the ad answers when you click it
+
+- id: kiroshi
+  photo: eye.jpg
+  source: "Fundus photograph by Mikael Häggström, CC0, from the scikit-image samples"
+  pages: [cyberware]
+  brand:
+    - "Kiroshi Optics"
+  headline:
+    - "You have looked at this ad for <b data-sec>0</b> seconds."
+  line:
+    - "So have we."
+    - "Your left eye gave up at second two. Upgrade it."
+  small: "Blinking is available on the paid plan."
+  click: "Pupil dilation noted."
+
+- id: ricky
+  photo: raccoon.jpg
+  source: "Raccoon by Derrick Coetzee, public domain, from the SciPy samples"
+  pages: [cyberware, gangs]
+  brand:
+    - "Ricky’s pre-owned chrome"
+  headline:
+    - "STILL WARM!"
+    - "ARMS! ARMS! ARMS!"
+    - "BUY ONE LEG, GET THE OTHER ONE BACK!"
+  line:
+    - "I don’t ask where you got the money. You don’t ask me to rinse the blood out."
+  extra: "Deal ends in 0:<span data-down>09</span>"
+  small: "No refunds. No receipts. No Ricky, if anybody asks."
+  click: "RICKY SEES YOU. RICKY LIKES YOUR ELBOWS."
+
+- id: mittens
+  photo: cat.jpg
+  source: "Chelsea by Stefan van der Walt, CC0, from the scikit-image samples"
+  pages: [cyberpets]
+  brand:
+    - "For a better Night City"
+  headline:
+    - "Mittens for Mayor"
+  line:
+    - "The other guys were bought. Mittens was a rescue."
+    - "Never took a bribe he couldn’t eat."
+    - "He has seen what you people do at night."
+  extra: "Polling at <span data-poll>41</span>%"
+  small: "Paid for by the Committee to Elect a Cat."
+  click: "Mittens has knocked your vote off the table."
+
+- id: pink
+  photo: cone.jpg
+  source: "MDN shared assets (github.com/mdn/shared-assets), a CC0 or permissive collection; the photographer is not named"
+  pages: [businesses]
+  brand:
+    - "New!"
+  headline:
+    - "Now with a flavor!"
+    - "It’s cold! It’s pink!"
+  line:
+    - "Our scientists have read about strawberries."
+    - "Kids love it. We stopped asking adults."
+  small: "If PINK! is warm, leave the room."
+  logo: "PINK!"
+  click: "PINK! KNOWS WHERE YOU LIVE!"
+
+- id: last-stop
+  photo: rocket.jpg
+  source: "SpaceX, public domain, from the scikit-image samples"
+  pages: [cleaner, arasaka-assassin]
+  brand:
+    - "Last Stop Orbital Funerals"
+  headline:
+    - "Finally get out of Night City."
+    - "He always said he’d leave this town."
+  line:
+    - "Ashes, remains and most cyberware accepted. We launch on Tuesdays."
+    - "Window seats for the deceased. Family may wave from the parking lot."
+  small: "Living passengers: ask about our discretion package."
+  click: "We’ve saved you a Tuesday."
+
+- id: goldie
+  photo: cab.jpg
+  source: "Dan McCoy, EPA Documerica, August 1973, US government photo"
+  pages: [courier, gangs]
+  brand:
+    - "Goldie Cabs"
+  headline:
+    - "We stop for red lights."
+    - "Get in. Don’t explain."
+  line:
+    - "We don’t stop for anything else."
+    - "The driver didn’t see a thing. He says so to everyone."
+  pair: true
+  extra: "Meter: <span data-meter>4.10</span>eb"
+  small: "Bleeding fee applies to the back seat only."
+  click: "You’re already being charged for this."
+
+- id: panda-pal
+  photo: panda.jpg
+  source: "Pablo Stanley, lummi.ai, AI-made"
+  layout: top
+  pages: [cyberpets, headquarters]
+  brand:
+    - "Arasaka Home"
+  headline:
+    - "Panda Pal loves your child."
+    - "Panda Pal heard that."
+  line:
+    - "He plays songs. He tells stories. He takes notes."
+    - "His bedtime stories are personal. Very personal."
+  extra: "Listening<span data-dots>...</span>"
+  small: "Unplugging Panda Pal ends the warranty and hurts his feelings."
+  click: "Panda Pal will tell Mommy you clicked."
+
+- id: rosa
+  photo: flower.jpg
+  source: "rawpixel.com/image/8799471, CC0"
+  pages: [gangs]
+  brand:
+    - "Rosa’s Apology Flowers"
+  headline:
+    - "What did you do?"
+    - "She already knows."
+  line:
+    - "Three sizes: Late, Drunk, and Arson."
+    - "Same-day delivery. Next-day, if you’re still planning it."
+  small: "Card says whatever you want."
+  click: "Rosa thinks you should get the big one."
+
+- id: meathouse
+  photo: gym.jpg
+  source: "pxhere.com/en/photo/1537247, CC0"
+  pages: [martial-arts]
+  brand:
+    - "Meathouse Gym"
+  headline:
+    - "Your arms are chrome. Your back isn’t."
+    - "Lift with what you’ve got left."
+  line:
+    - "Free weights for people with paid-for parts."
+    - "No mirrors. No music. Coach Bibi is the music."
+  small: "If your arm comes off, re-rack it."
+  click: "Coach Bibi: did I say stop?"
+
+- id: cookies
+  photo: cookie.jpg
+  source: "Automattic theme Batch: Pexels or Midjourney, its credits do not say which"
+  pages: [businesses]
+  brand:
+    - "NetWatch-approved notice"
+  headline:
+    - "This page uses cookies."
+    - "We value your privacy."
+  line:
+    - "They’ve been in your kitchen. They know about the second dinner."
+    - "We had it valued. It came to 0.40eb."
+  pair: true
+  extra: "<i>Accept all</i><i>Accept all, but sadly</i>"
+  click: "Accepted. You also accepted for everyone you live with."
+
+- id: calmora
+  photo: pill.jpg
+  source: "Automattic theme Goodskin, AI-made (Midjourney)"
+  layout: top
+  pages: [cyberware]
+  brand:
+    - "Biotechnica Wellness"
+  headline:
+    - "Ask your doctor about Calmora."
+    - "Feel fine about it."
+  line:
+    - "Your doctor is on it."
+    - "Whatever it was. It’s fine now."
+  pair: true
+  extra: "<u>Side effects include calm, very calm, whistling, a second calm, loss of birthday, trusting pigeons, and side effects. Side effects include calm, very calm, whistling, a second calm, loss of birthday, trusting pigeons, and side effects.</u>"
+  click: "There you go. Isn’t that better."
+
+- id: follower
+  photo: tail.jpg
+  source: "Saint Louis Art Museum, slam.org/collection/objects/62642, CC0"
+  pages: [private-detective, grifter]
+  brand:
+    - "Inquiries, private"
+  headline:
+    - "I follow people."
+    - "Everybody goes somewhere on Thursdays."
+  line:
+    - "<span data-late=\"Nice shirt, by the way.\">Husbands, wives, couriers, ghosts.</span>"
+    - "<span data-late=\"You read slower than your wife said.\">Photos in a week. Answers cost more.</span>"
+  small: "Don’t call. Stand by a window and I’ll be in touch."
+  click: "Turn around."
+
+- id: quiet-acres
+  photo: house.jpg
+  source: "rawpixel.com/image/430392, CC0"
+  layout: top
+  pages: [headquarters]
+  brand:
+    - "Greetings from"
+  headline:
+    - "Quiet Acres"
+  line:
+    - "Homes with a lawn. The lawn is armed."
+    - "A gated community. The gate has a kill count."
+    - "Safe enough to leave your door unlocked. We’d know if you did."
+  small: "Militech patrols every hour."
+  click: "Your application upset the neighbors."
+
+- id: turtle
+  photo: turtle.jpg
+  source: "Aleksei Bakulin, stocksnap.io/photo/diving-snorkeling-RUKEU2R518, CC0"
+  pages: [cyberpets]
+  brand:
+    - "Night City Public Aquarium"
+  headline:
+    - "We have a turtle."
+    - "He was here before the city."
+  line:
+    - "Tuesdays and Saturdays. He’s a hundred and forty. Be nice."
+    - "Children free. Adults, bring something to say to him."
+  small: "Please stop asking us if he’s real. He can hear you."
+  click: "He looked at you. That’s rare."
+
+- id: osei
+  photo: letter.jpg
+  source: "Sergey Zolkin, unsplash.com/photos/E0Spm6XXn2Y, free license"
+  pages: [businesses]
+  brand:
+    - "Osei & Daughter, Letters"
+  headline:
+    - "Nobody can hack an envelope."
+    - "Say it on paper."
+  line:
+    - "We type it, seal it, and walk it across town. Then we forget it."
+    - "Love, threats, wills. Same price per page."
+  small: "Replies are held for a week. Longer, if you’re hiding."
+  click: "Miss Osei is waiting for you to start."

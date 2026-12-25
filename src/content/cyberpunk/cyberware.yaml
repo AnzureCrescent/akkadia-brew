@@ -1,0 +1,50 @@
+# The cyberware, on /cyberpunk/cyberware/. Each row opens to its rules. See src/lib/cyberpunk/cyberware.ts.
+#   name:     the cyberware
+#   type:     where it goes, which is the group it shows in: fashionware, neuralware, cyberoptics, cyberaudio,
+#             internal, external, cyberarm, cyberfinger, cyberleg or borgware (a group with nothing in it doesn't show)
+#   cost:     eurobucks
+#   hl:       the Humanity Loss dice, like 2d6 (the average is worked out)
+#   install:  Mall, Clinic or Hospital, if it's decided
+#   summary:  one line for the table
+#   text:     the rules
+# Text can use *italics*, **bold** and links. Pieces show in the order they are in here, inside their group.
+
+- name: Disarming Hex
+  type: cyberaudio
+  cost: 3000
+  hl: 2d6
+  summary: A ping that makes a target drop their weapon, once every 10 minutes.
+  text: |-
+    **Cyberaudio Option.** Once every 10 minutes, as an Action, you can use a high-frequency ping that neurologically forces a target within 50 m/yds to drop their weapon. This cannot affect a target with an installed Level Damper.
+
+- name: Slowing Hex
+  type: cyberaudio
+  cost: 1000
+  hl: 2d6
+  summary: A ping that stops a target from running and takes 2 off their MOVE, once every 10 minutes.
+  text: |-
+    **Cyberaudio Option.** Once every 10 minutes, as an Action, you can use a high-frequency ping that neurologically forces a target within 50 m/yds to become sluggish. They cannot take the Run Action and their MOVE is decreased by 2 until the end of their next turn. This cannot affect a target with an installed Level Damper.
+
+- name: Blood Reliquary
+  type: internal
+  cost: 2000
+  hl: 4d6
+  summary: Halve the HP you lose, then pay 1d6 HP at the start of your next turn.
+  text: |-
+    **Internal Cyberware.** Whenever you lose HP, you can elect to halve that HP loss. At the start of your next turn after halving HP loss, you lose 1d6 HP (this loss cannot be halved). This effect can stack: each time you halve HP loss before your next turn adds another 1d6.
+
+- name: Rebuttal
+  type: cyberarm
+  cost: 100
+  hl: 1d6
+  summary: Evade a melee attack and Choke whoever threw it, for free.
+  text: |-
+    **Cyberarm Option.** Whenever you successfully evade a melee attack using a Skill that is not Evasion, you can instantly take a free Choke Action against your attacker, even if you aren’t in a Grapple with them. You can only trigger this effect off of the Evasion Skill if you took a -2 penalty to your Check. This effect has a one minute cooldown.
+
+- name: Titanic Magazine
+  type: cyberarm
+  cost: 500
+  hl: 2d6
+  summary: Hook a weapon to your arm to double its magazine. Drop it and the ammo spills.
+  text: |-
+    **Cyberarm Option.** As an Action, you can connect any (non-rocket launcher) weapon to this cyberware, doubling its magazine. However, if your weapon is disarmed or dropped from your hands, all of its ammo will spill out uselessly.

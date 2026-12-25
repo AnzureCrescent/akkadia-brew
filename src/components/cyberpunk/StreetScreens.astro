@@ -1,0 +1,15 @@
+---
+/**
+ * The fake ad between two sections of a Cyberpunk page, and the script that fills it and the one under
+ * "On this page" (PageSidebar.astro). The ads are in src/content/cyberpunk/street-screens.yaml.
+ */
+import '../../styles/street-screens.css';
+import { withBase } from '../../lib/url';
+---
+
+<div class="scr-slot" data-shape="wide" data-src={withBase('cyberpunk/street-screens.json')} data-pagefind-ignore></div>
+
+<script>
+	import { start } from '../../lib/cyberpunk/street-screens-client';
+	start();
+</script>

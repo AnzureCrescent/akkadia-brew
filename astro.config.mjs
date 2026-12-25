@@ -150,6 +150,7 @@ export default defineConfig({
 				Search: './src/components/overrides/Search.astro',
 				Hero: './src/components/overrides/Hero.astro',
 				Footer: './src/components/overrides/Footer.astro',
+				PageSidebar: './src/components/overrides/PageSidebar.astro',
 			},
 			routeMiddleware: './src/route-middleware.ts',
 			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
@@ -489,6 +490,7 @@ export default defineConfig({
 								{ label: 'Styles', slug: 'cyberpunk/martial-arts/styles' },
 							],
 						},
+						{ label: 'Cyberware', slug: 'cyberpunk/cyberware' },
 						{
 							label: 'Headquarters',
 							items: [
@@ -503,7 +505,6 @@ export default defineConfig({
 						{
 							label: 'Coming later',
 							items: [
-								soon('Neuralware', '/cyberpunk/#coming-later'),
 								soon('Weapons', '/cyberpunk/#coming-later'),
 								soon('Armor', '/cyberpunk/#coming-later'),
 								soon('Netrunning', '/cyberpunk/#coming-later'),
