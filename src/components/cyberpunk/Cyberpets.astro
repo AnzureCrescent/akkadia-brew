@@ -1,0 +1,67 @@
+---
+/**
+ * The cyberpets on /cyberpunk/cyberpets/: one row each, opening to its flavor and its sheet (PetSheet.astro).
+ * The pets are src/content/cyberpunk/cyberpets.yaml (see src/lib/cyberpunk/cyberpets.ts). A link to #<pet>
+ * opens that row.
+ */
+import PetSheet from './PetSheet.astro';
+import { LINES, getCyberpets } from '../../lib/cyberpunk/cyberpets';
+import { eb } from '../../lib/cyberpunk/hq';
+
+const pets = await getCyberpets();
+---
+
+<div class="ab-inv-table ab-inv-table--pets" data-pet-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Cyberpet</span>
+		<span>Cost</span>
+		<span>Lifestyle</span>
+		<span>Beds</span>
+		<span>Slots</span>
+		<span>What you get</span>
+	</div>
+	{
+		LINES.map((line) => (
+			<>
+				<p class="ab-pets__group">{line.label}</p>
+				{pets
+					.filter((p) => p.line === line.key)
+					.map((p) => (
+						<details class="ab-inv" id={p.anchor}>
+							<summary class="ab-inv-row">
+								<span class="ab-inv__name">{p.name}</span>
+								<span class="ab-pets__fact" data-l="Cost">{eb(p.cost)}</span>
+								<span class="ab-pets__fact" data-l="Lifestyle">
+									{p.lifestyle}
+									{p.lifestyles && ` x${p.lifestyles}`} <small>{eb(p.month)} a month</small>
+								</span>
+								<span class="ab-pets__fact" data-l="Beds">{p.beds}</span>
+								<span class="ab-pets__fact" data-l="Cyberware slots">{p.slots}</span>
+								<span class="ab-inv__sum">{p.summary}</span>
+							</summary>
+							<div class="ab-inv__body">
+								<div class="ab-pets__flavor" set:html={p.html} />
+								{p.source && <p class="ab-pets__source">Numbers and rules from {p.source}.</p>}
+								<PetSheet pet={p} />
+							</div>
+						</details>
+					))}
+			</>
+		))
+	}
+</div>
+
+<script>
+	const table = document.querySelector<HTMLElement>('[data-pet-table]');
+	if (table) {
+		const openFromHash = () => {
+			const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			if (target instanceof HTMLDetailsElement && table.contains(target)) {
+				target.open = true;
+				target.scrollIntoView({ block: 'start' });
+			}
+		};
+		window.addEventListener('hashchange', openFromHash);
+		openFromHash();
+	}
+</script>

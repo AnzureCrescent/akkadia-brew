@@ -1,0 +1,98 @@
+---
+/**
+ * A cyberpet's sheet, inside its row on /cyberpunk/cyberpets/ (Cyberpets.astro). Everything on it comes from
+ * src/content/cyberpunk/cyberpets.yaml. The styles are theme.css section 23.
+ */
+import { meleeSP, shown, splitList, type Cyberpet } from '../../lib/cyberpunk/cyberpets';
+
+interface Props {
+	pet: Cyberpet;
+}
+const { pet } = Astro.props;
+/** Escapes the text, then does **bold**, *italics* and \*. */
+const inline = (s: string) =>
+	s
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/\\\*/g, '&#42;')
+		.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+		.replace(/\*(.+?)\*/g, '<em>$1</em>');
+const skills = splitList(pet.skills).map((s) => s.match(/^(.*) (\d+)$/)?.slice(1) ?? [s, '']);
+const armor = [
+	['Head', pet.head],
+	['Body', pet.body],
+] as const;
+---
+
+<div class="ab-sheet">
+	<div class="ab-sheet__top">
+		<div class="ab-sheet__who">
+			<p class="ab-sheet__name">{pet.name}</p>
+			<p>{pet.level}{pet.role && ` • ${pet.role}`}</p>
+		</div>
+		<dl class="ab-sheet__saves">
+			<div><dt>Seriously Wounded</dt><dd>{shown(pet.wounded)}</dd></div>
+			<div><dt>Death Save</dt><dd>{shown(pet.death)}</dd></div>
+		</dl>
+		<p class:list={['ab-sheet__hp', { 'ab-sheet__hp--two': typeof pet.hp !== 'number' }]}><span>HP</span> <b>{shown(pet.hp)}</b></p>
+	</div>
+	{pet.variants && <p class="ab-sheet__versions">Where there are two numbers, the first is the {pet.variants[0]} and the second the {pet.variants[1]}.</p>}
+
+	<p class="ab-sheet__bar">Stats</p>
+	<dl class="ab-sheet__stats">
+		{Object.entries(pet.stats).map(([k, v]) => <div><dt>{k}</dt><dd>{shown(v)}</dd></div>)}
+	</dl>
+
+	<p class="ab-sheet__bar">Attacks</p>
+	<table>
+		<thead><tr><th>Weapon</th><th>Base</th><th>ROF</th><th>Damage</th><th class="ab-sheet__kind">Type</th></tr></thead>
+		<tbody>
+			{pet.attacks.map((a) => (
+				<tr>
+					<td>{a.name}</td>
+					<td>{a.skill && a.base != null ? `${a.skill} ` : ''}<b>{a.base ?? '—'}</b></td>
+					<td><b>{a.rof}</b></td>
+					<td><b>{a.dmg ?? '—'}</b></td>
+					<td class="ab-sheet__kind">{a.ranged ? 'Ranged' : 'Melee'}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+
+	<p class="ab-sheet__bar">Armor</p>
+	<table>
+		<thead><tr><th>Location</th><th>SP</th><th>SP against melee and charged tech</th></tr></thead>
+		<tbody>
+			{armor.map(([where, a]) => (
+				<tr>
+					<td><b>{where}</b> {a?.armor ?? 'None'}</td>
+					<td><b>{a?.sp ?? '—'}</b></td>
+					<td><b>{a ? meleeSP(a.sp) : '—'}</b></td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+
+	<p class="ab-sheet__bar">Skill bases</p>
+	<p class="ab-sheet__list">{skills.map(([s, n]) => <><span>{s} <b>{n}</b></span> </>)}</p>
+
+	{pet.gear && (
+		<>
+			<p class="ab-sheet__bar">Gear</p>
+			<div class="ab-sheet__text">{pet.gear.map((g) => <p set:html={inline(g)} />)}</div>
+		</>
+	)}
+
+	<p class="ab-sheet__bar">Cyberware</p>
+	<p class="ab-sheet__text" set:html={pet.cyberware ? inline(pet.cyberware) : 'None'} />
+	{pet.notes?.map((n) => <p class="ab-sheet__note" set:html={inline(n)} />)}
+
+	{pet.abilities && (
+		<>
+			<p class="ab-sheet__bar">Abilities</p>
+			<div class="ab-sheet__text">
+				{pet.abilities.map((a) => <p set:html={`<strong>${a.name}${a.only ? ` (${a.only})` : ''}.</strong> ${inline(a.text)}`} />)}
+			</div>
+		</>
+	)}
+</div>

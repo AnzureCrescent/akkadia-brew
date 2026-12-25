@@ -499,6 +499,7 @@ export default defineConfig({
 						},
 						{ label: 'Businesses', slug: 'cyberpunk/businesses' },
 						{ label: 'Gangs', slug: 'cyberpunk/gangs' },
+						{ label: 'Cyberpets', slug: 'cyberpunk/cyberpets' },
 						{
 							label: 'Coming later',
 							items: [

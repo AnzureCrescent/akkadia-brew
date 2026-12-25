@@ -447,6 +447,9 @@ function markdownListLoader(path: string, fields: string[] = []): Loader {
 /** The types of material a room can be built with. */
 const buildingType = z.enum(['Wood', 'Stone', 'Metal', 'Cloth', 'Gems', 'Essences', 'Catalysts', 'Cooking ingredients']);
 
+/** A number on a cyberpet's sheet, or one for each of its two versions. */
+const petNumber = z.union([z.number().int().positive(), z.tuple([z.number().int().positive(), z.number().int().positive()])]);
+
 export const collections = {
 	/** src/content/i18n/es.json: Starlight's own words in Spanish, where ours differ. */
 	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
@@ -1194,6 +1197,42 @@ export const collections = {
 			/** How often it can be taken, in a few words. */
 			times: text,
 			summary: text,
+			text,
+		}),
+	}),
+
+	/** src/content/cyberpunk/cyberpets.yaml (see its header): the cyberpets and their sheets, in src/lib/cyberpunk/cyberpets.ts. */
+	cpCyberpets: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/cyberpets.yaml'),
+		schema: z.strictObject({
+			name: text,
+			line: z.enum(['biotechnica', 'akkadia']),
+			/** The book its numbers and rules come from. */
+			source: text.optional(),
+			cost: z.number().int().positive(),
+			lifestyle: z.enum(['Generic Prepak', 'Good Prepak', 'Fresh Food']),
+			lifestyles: z.number().int().min(2).optional(),
+			slots: z.number().int().nonnegative(),
+			level: z.string().regex(/^(Hardened )?(Mook|Lieutenant|Mini-Boss|Boss)$/),
+			role: text.optional(),
+			variants: z.tuple([text, text]).optional(),
+			hp: petNumber,
+			wounded: petNumber,
+			death: petNumber,
+			stats: z.strictObject({ INT: petNumber, REF: petNumber, DEX: petNumber, TECH: petNumber, COOL: petNumber, WILL: petNumber, MOVE: petNumber, BODY: petNumber, EMP: petNumber }),
+			attacks: z
+				.array(z.strictObject({ name: text, base: z.number().int().optional(), skill: text.optional(), rof: z.number().int().positive(), dmg: text.optional(), ranged: z.boolean().optional() }))
+				.min(1),
+			head: z.strictObject({ armor: text, sp: z.number().int().positive() }).optional(),
+			body: z.strictObject({ armor: text, sp: z.number().int().positive() }).optional(),
+			skills: text,
+			gear: z.array(text).optional(),
+			cyberware: text.optional(),
+			abilities: z.array(z.strictObject({ name: text, only: text.optional(), text })).optional(),
+			notes: z.array(text).optional(),
+			/** One line for the table. */
+			summary: text,
+			/** The flavor, in Markdown. */
 			text,
 		}),
 	}),

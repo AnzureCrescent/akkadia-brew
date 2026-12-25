@@ -1,0 +1,426 @@
+# The cyberpets, on /cyberpunk/cyberpets/. Each row opens to the pet's sheet. See src/lib/cyberpunk/cyberpets.ts.
+#   name:       the pet
+#   line:       biotechnica (the original line) or akkadia (the server's own)
+#   cost:       eurobucks
+#   lifestyle:  Generic Prepak, Good Prepak or Fresh Food; lifestyles: how many it needs a month, if more than one
+#   slots:      free cyberware slots
+#   level:      Mook, Lieutenant, Mini-Boss or Boss, with Hardened before it if it is (the level gives its beds)
+#   role:       its Role and Rank, if it has one
+#   variants:   the names of its two versions, if it has two; hp, wounded and a STAT can then be [first, second]
+#   hp, wounded (Seriously Wounded), death (Death Save), stats
+#   attacks:    name, base (the number it adds to 1d10), skill (if it's worth saying), rof, dmg, and ranged: true
+#               if it isn't a melee attack; leave out what it doesn't have
+#   head, body: its armor and SP. The SP against melee and charged tech attacks is worked out: half, rounded up.
+#   skills, gear, cyberware
+#   source:     where its numbers and rules come from, if it's from a book: the book, and the page if known
+#   abilities:  name and text, and only: if just one of its two versions has it
+#   notes:      the small print under the sheet
+#   summary:    one line for the table
+#   text:       the flavor
+# text, abilities and notes can use *italics*, **bold** and links.
+
+- name: Datarabbit
+  line: biotechnica
+  source: Your New Best Friend (Cyberpet DLC), page 4
+  cost: 1000
+  lifestyle: Generic Prepak
+  slots: 2
+  level: Mook
+  hp: 10
+  wounded: 5
+  death: 5
+  stats: { INT: 2, REF: 8, DEX: 8, TECH: 2, COOL: 2, WILL: 2, MOVE: 10, BODY: 3, EMP: 2 }
+  attacks:
+    - { name: Teeth, base: 8, rof: 2, dmg: 2d6 }
+    - { name: Brawling Attack, base: 8, rof: 2, dmg: 1d6 }
+  head: { armor: Subdermal Armor, sp: 11 }
+  body: { armor: Subdermal Armor, sp: 11 }
+  skills: Athletics 10, Endurance 8, Evasion 12, Human Perception 8, Perception 10, Stealth 10, Wilderness Survival 10
+  cyberware: TUp (Independent Mounting) Homing Tracer Cyberfinger, TUp (+1 Option Slot) Cybereye with Chipware Compartment and Hardened Cybereye Casing, Subdermal Armor
+  summary: Hides your memory chips in its eye, runs, and lets you track it down later.
+  text: Need a chip to disappear for a while? It goes in the rabbit’s shielded eye, the rabbit goes out the window, and the tracer tells you where to pick it up.
+
+- name: Forever Turtle
+  line: biotechnica
+  source: Your New Best Friend (Cyberpet DLC), page 5
+  cost: 2000
+  lifestyle: Good Prepak
+  slots: 2
+  level: Hardened Mook
+  hp: 15
+  wounded: 7
+  death: 2
+  stats: { INT: 2, REF: 2, DEX: 3, TECH: 2, COOL: 3, WILL: 4, MOVE: 3, BODY: 2, EMP: 2 }
+  attacks:
+    - { name: Combat Jaw, base: 8, rof: 1, dmg: 4d6 }
+    - { name: Brawling Attack, base: 5, rof: 2, dmg: 1d6 }
+  body: { armor: Hardened Shell, sp: 11 }
+  skills: Athletics 5, Brawling 5, Evasion 12, Human Perception 8, Melee Weapon 8, Perception 10, Stealth 10, Wilderness Survival 10
+  cyberware: Combat Jaw, Hardened Shell (Subdermal Armor), Trauma Response Nanomatrix
+  abilities:
+    - name: Protection
+      text: The turtle can pull its head and limbs into its shell. While it’s in there, the shell’s SP covers its head too, and nobody can make an Aimed Shot against it.
+  summary: Slow, stubborn, bites hard, and hides in an SP 11 shell.
+  text: It was cute in the 2020s. Two decades of tinkering and half a dozen other species later it’s less cute, and a lot harder to kill.
+
+- name: Neon Newt
+  line: biotechnica
+  source: Your New Best Friend (Cyberpet DLC), page 6
+  cost: 2000
+  lifestyle: Good Prepak
+  slots: 1
+  level: Hardened Mook
+  hp: 20
+  wounded: 10
+  death: 3
+  stats: { INT: 1, REF: 4, DEX: 5, TECH: 2, COOL: 3, WILL: 2, MOVE: 5, BODY: 2, EMP: 2 }
+  attacks:
+    - { name: Flamebreath, base: 8, skill: Heavy Weapons, rof: 2, dmg: 1d6, ranged: true }
+    - { name: Acid Secretion, base: 5, skill: Brawling, rof: 2 }
+  skills: Athletics 5, Brawling 5, Contortionist 12, Evasion 12, Human Perception 4, Heavy Weapons 8, Melee Weapon 7, Perception 12, Stealth 10, Wilderness Survival 10
+  abilities:
+    - name: Acid Secretion
+      text: The newt’s skin sweats acid. A hit deals no damage, but all the armor the target is wearing loses 1 SP. It attacks with Brawling, not Melee Weapon.
+    - name: Flamebreath
+      text: The newt breathes fire, using the rules for a Flamethrower (CP:R 348). It can’t do it again if it did it on its last Turn.
+  summary: A flamethrower that fits in your pocket, with acid for skin.
+  text: Comes in pinks, blues and greens no real newt ever had. Don’t squeeze it unless you’re pointing it at someone.
+
+- name: Obsidian Ocelot
+  line: biotechnica
+  source: Your New Best Friend (Cyberpet DLC), page 7
+  cost: 4000
+  lifestyle: Fresh Food
+  slots: 3
+  level: Hardened Lieutenant
+  hp: 40
+  wounded: 20
+  death: 5
+  stats: { INT: 3, REF: 9, DEX: 8, TECH: 2, COOL: 2, WILL: 4, MOVE: 8, BODY: 5, EMP: 2 }
+  attacks:
+    - { name: Combat Jaw, base: 15, rof: 1, dmg: 4d6 }
+    - { name: Cat Claws, base: 15, rof: 2, dmg: 3d6 }
+  head: { armor: TUp Subdermal Armor, sp: 12 }
+  body: { armor: TUp Subdermal Armor, sp: 12 }
+  skills: Athletics 16, Brawling 13, Endurance 8, Evasion 15, Human Perception 8, Melee Weapon 15, Perception 12, Stealth 15, Tactics 12, Tracking 13, Wilderness Survival 10
+  cyberware: Combat Jaw, TUp (Animal Compatibility) FBC Chameleon Coating, TUp (+1 SP) Subdermal Armor
+  abilities:
+    - name: Combat Awareness
+      text: The ocelot isn’t a Solo, but it uses the Combat Awareness Role Ability (CP:R 146) at Rank 5.
+  summary: A rich owner’s ornament that blends into the background and fights like a Solo.
+  text: Most of them live on a cushion in a penthouse. The rest work with the kind of assassin you never hear about.
+
+- name: Cyberbear
+  line: biotechnica
+  source: Your New Best Friend (Cyberpet DLC), page 8
+  cost: 20000
+  lifestyle: Fresh Food
+  lifestyles: 2
+  slots: 3
+  level: Mini-Boss
+  hp: 55
+  wounded: 28
+  death: 10
+  stats: { INT: 3, REF: 8, DEX: 8, TECH: 6, COOL: 5, WILL: 8, MOVE: 6, BODY: 10, EMP: 5 }
+  attacks:
+    - { name: Bear Claw, base: 16, rof: 2, dmg: 3d6 }
+    - { name: Combat Jaw, base: 16, rof: 1, dmg: 4d6 }
+  head: { armor: TUp Subdermal Armor, sp: 13 }
+  body: { armor: TUp Subdermal Armor, sp: 13 }
+  skills: Athletics 14, Brawling 16, Concentration 10, Evasion 10, Human Perception 7, Martial Arts (Cyberbear) 10, Melee Weapon 16, Perception 11, Persuasion 7, Resist Torture/Drugs 15, Stealth 10, Wilderness Survival 14
+  cyberware: Combat Jaw, Grafted Muscle & Bone Lace, Neural Link with Chipware Socket and Pain Editor, TUp (+2 SP, requires BODY 10) Subdermal Armor
+  abilities:
+    - name: Cyberbear Martial Art
+      text: The way the bear fights counts as a Martial Art with the two Special Moves below. Nobody else can learn it or copy it.
+    - name: Recovery
+      text: "*When the bear has been knocked prone.* It can roll its Martial Arts Special Move Resolution against DV13 when it takes the Get Up Action. If it beats the DV, getting up didn’t cost it an Action."
+    - name: Three-Arm Strike
+      text: "*When the bear hits the same target with two Bear Claw attacks in one Turn.* Once per Turn, it can roll its Martial Arts Special Move Resolution against DV15. If it fails, its brain tumor deals 5 damage straight to its HP. If it beats the DV, it picks one: start or end a grapple with that target; attack that target again with a Bear Claw or its Combat Jaw; give that target a random Critical Injury to the Body (CP:R 187); or take 4 SP off all the armor that target is wearing."
+  summary: Rips people apart, and does something worse when both claws land.
+  text: It’s a bear with cyberware and, if the rumors are right, a brain full of tumors. Some got loose and went up to the Yukon, and nobody is in a hurry to bring them back.
+
+- name: Cyberboa
+  line: biotechnica
+  source: Your New Best Friend (Cyberpet DLC), page 9
+  cost: 4000
+  lifestyle: Fresh Food
+  slots: 3
+  level: Hardened Lieutenant
+  hp: 40
+  wounded: 20
+  death: 7
+  stats: { INT: 3, REF: 5, DEX: 9, TECH: 3, COOL: 4, WILL: 4, MOVE: 4, BODY: 7, EMP: 1 }
+  attacks:
+    - { name: TUp (Airhypo) Vampyres, base: 15, rof: 2, dmg: 1d6 }
+    - { name: Brawling Attack, base: 16, rof: 2, dmg: 3d6 }
+  head: { armor: TUp Subdermal Armor, sp: 12 }
+  body: { armor: TUp Subdermal Armor, sp: 12 }
+  skills: Athletics 11, Brawling 16, Contortionist 11, Endurance 8, Evasion 14, Human Perception 4, Melee Weapon 15, Perception 10, Stealth 13, Tracking 10, Wilderness Survival 12
+  cyberware: TUp (“Third Eye” Mounted) Flashbulb, Neural Link with Chipware Socket and Pain Editor, TUp (+1 SP) Subdermal Armor, TUp (Airhypo) Vampyres
+  abilities:
+    - name: Airhypo Vampyres
+      text: Whenever the boa hits with its Vampyres, even for no damage, it injects the target with a dose of what it’s carrying. It holds up to 5 doses of one Biotoxin, Poison or Street Drug in its mouth.
+  summary: Injects whatever poison or street drug you loaded into it.
+  text: Sold for search and rescue. It’s made out of every deadly snake Biotechnica could find, so think about who you send it to rescue.
+
+- name: Cyberrat
+  line: biotechnica
+  source: Your New Best Friend (Cyberpet DLC), page 10
+  cost: 1000
+  lifestyle: Generic Prepak
+  slots: 2
+  level: Mook
+  hp: 10
+  wounded: 5
+  death: 5
+  stats: { INT: 3, REF: 6, DEX: 8, TECH: 3, COOL: 2, WILL: 4, MOVE: 9, BODY: 3, EMP: 2 }
+  attacks:
+    - { name: Venom Fangs/Claws, base: 12, rof: 2, dmg: 1d6 }
+    - { name: Brawling Attack, base: 5, rof: 2, dmg: 1d6 }
+  head: { armor: Skinweave, sp: 7 }
+  body: { armor: Skinweave, sp: 7 }
+  skills: Athletics 10, Brawling 5, Concentration 8, Endurance 6, Evasion 12, Human Perception 8, Melee Weapon 12, Perception 10, Stealth 15, Wilderness Survival 10
+  cyberware: Cyberaudio with Audio Recorder, Cybereye with MicroVideo, Neural Link with Chipware Socket and Memory Chip, Skinweave
+  abilities:
+    - name: Venom Fangs/Claws
+      text: Whenever the rat hits with its Venom Fangs/Claws, even for no damage, the target must beat a DV13 Resist Torture/Drugs Check or take another 1d6 damage straight to its HP.
+  summary: A tiny venomous spy that records everything it sees and hears.
+  text: Made for corporate spies, who don’t always expect it back. It’ll guard your apartment just as well.
+
+- name: Cyberwolf
+  line: biotechnica
+  source: Your New Best Friend (Cyberpet DLC), page 11
+  cost: 4000
+  lifestyle: Good Prepak
+  slots: 3
+  level: Hardened Lieutenant
+  hp: 40
+  wounded: 20
+  death: 5
+  stats: { INT: 3, REF: 7, DEX: 8, TECH: 2, COOL: 2, WILL: 4, MOVE: 7, BODY: 5, EMP: 2 }
+  attacks:
+    - { name: TUp (Grapple Damage Bonus) Combat Jaw, base: 12, rof: 1, dmg: 4d6 }
+    - { name: Claws, base: 12, rof: 2, dmg: 2d6 }
+  body: { armor: Light Armorjack, sp: 11 }
+  skills: Athletics 13, Brawling 14, Concentration 6, Endurance 8, Evasion 13, Human Perception 8, Melee Weapon 12, Perception 10, Stealth 10, Tactics 14, Tracking 16, Wilderness Survival 12
+  cyberware: TUp (+1d6 damage against a target the Cyberwolf is grappling) Combat Jaw, Cyberaudio Suite with Internal Agent, Cybereye with Chyron and Targeting Scope
+  abilities:
+    - name: Combat Awareness
+      text: The wolf isn’t a Solo, but it uses the Combat Awareness Role Ability (CP:R 146) at Rank 3 while another Cyberwolf of its pack is within 20 m/yds.
+  summary: A guard dog and then some; better with a second wolf next to it.
+  text: Some are trained to work alone, but a wolf wants a pack. Yours comes with its own Light Armorjack, already fitted, for free.
+
+- name: Cybercat
+  line: biotechnica
+  cost: 2000
+  lifestyle: Good Prepak
+  slots: 2
+  level: Hardened Mook
+  hp: 20
+  wounded: 10
+  death: 2
+  stats: { INT: 3, REF: 8, DEX: 8, TECH: 2, COOL: 2, WILL: 2, MOVE: 8, BODY: 2, EMP: 4 }
+  attacks:
+    - { name: Scratchers (x4), rof: 2, dmg: 1d6 }
+    - { name: Eyeswipe, rof: 1 }
+  head: { armor: Skinweave, sp: 7 }
+  body: { armor: Skinweave, sp: 7 }
+  skills: Personal Grooming 8, Athletics 12, Brawling 10, Contortionist 10, Evasion 10, Melee Weapon 10, Stealth 12, Human Perception 6, Perception 10, Tracking 5, Wilderness Survival 10, Pick Pocket 5
+  cyberware: Scratchers x4, TUp (Independent Mounting) Grip Foot x4 (Climbing Claws), Skinweave
+  abilities:
+    - name: Climbing Claws
+      text: Cybercats have enhanced claws on each paw which serve as both a weapon and a means of traversal, akin to a Grip Foot. They are strong enough to allow climbing rock and concrete, but not flat metal.
+    - name: Eyeswipe
+      text: Cybercats can attempt an Eyeswipe by making an Aimed Shot to the head using their Scratchers. Dealing damage after armor inflicts the Lost Eye Critical Injury without adding its bonus critical damage. A cybereye will suffer the Damaged Eye Critical Injury instead, without adding its bonus critical damage.
+  summary: Climbs walls, picks pockets and goes for the eyes.
+  text: Both house cats and street cats are a rarity in Night City, but one that has nevertheless managed to exist alongside humanity at its worst. Cybercats engineered for companionship are modified with a sturdy coat, capable claws, and a penchant for mischief, though few strays have such advanced additions.
+
+- name: Cyberback Gorilla
+  line: akkadia
+  cost: 45000
+  lifestyle: Fresh Food
+  lifestyles: 3
+  slots: 3
+  level: Hardened Boss
+  role: Netrunner 7 (Interface 7)
+  hp: 70
+  wounded: 35
+  death: 15
+  stats: { INT: 5, REF: 8, DEX: 8, TECH: 6, COOL: 3, WILL: 8, MOVE: 6, BODY: 15, EMP: 3 }
+  attacks:
+    - { name: Gore, base: 14, skill: Brawling, rof: 2, dmg: 4d6 }
+    - { name: Popup Grenade Launcher x2, base: 16, skill: Heavy Weapons, rof: 1, dmg: 6d6, ranged: true }
+  head: { armor: TUp Subdermal Armor, sp: 13 }
+  body: { armor: TUp Subdermal Armor, sp: 13 }
+  skills: Athletics 16, Basic Tech 10, Brawling 14, Concentration 10, Conversation 5, Cybertech 10, Electronics/Security Tech 14, Evasion 16, First Aid 12, Heavy Weapons 16, Human Perception 8, Language (Sign) 9, Library Search 10, Martial Arts (Wrestling) 16, Perception 15, Persuasion 5, Resist Torture/Drugs 14, Stealth 12
+  gear:
+    - "**Cyberdeck 1:** EQ Cyberdeck (Giant, Kraken x2, Hardened Circuitry, Insulated Wiring, Combat Recorder (Midnight With The Upload))"
+    - "**Cyberdeck 2:** EQ Cyberdeck (DeckKRASH, Hellbolt x2, Sword x2, Vrizzbolt x2, Hardened Circuitry, Insulated Wiring)"
+    - "**Cyberdeck 3:** Cyberdeck (TUp (can be reset with a Meat Action during a run) Superglue x5, Hardened Circuitry, Insulated Wiring)"
+  cyberware: AudioVox, Cyberaudio Suite (Rocklin Augmentics Neuron), Cyberarm (Cybermatrix Gang Jazzler, Popup Grenade Launcher, TUp (looks like gorilla skin) Realskinn Covering) x2, Cybereye (Low Light/Infrared/UV, Virtuality) x2, Cyberleg (Grip Foot, Jump Booster, TUp (looks like gorilla skin) Realskinn Covering) x2, FBC EMP Coating, TUp (BODY 15) Linear Frame Beta, Neural Link (Chipware Socket x2, Interface Plugs, TUp\* Animal Behavior Chip (Gorilla) permanently installed in one Chipware Socket), Shift Tacts, TUp (SP 13, requires BODY 10) Subdermal Armor, TUp\*\* Zetatech CyberConductor, Integrated
+  notes:
+    - '\* Animal Behavior Chip has been upgraded to increase a Cyberback Gorilla’s compliance, reduce the occurrence of “inconvenient” thoughts, and keep Animal Handling as the primary skill used to interact with them.'
+    - '\*\* Zetatech CyberConductor, Integrated has been upgraded to be able to mount/dismount a portable NET architecture (it and any enclosure (cover) it may use for it are sold separately) to a Cyberback Gorilla’s back over the course of a minute. While connected in this way the user is always considered Jacked In to the architecture, cannot be forcibly Jacked Out, can simultaneously access all of the cyberdecks installed in the CyberConductor (any special features of a cyberdeck are ignored while being used in this way), and cannot use any cyberdecks connected to the CyberConductor to Jack In to other NET architectures (the user may still do so with any other cyberdecks they are connected to). If the user installs any other cyberdecks into their cyberware, they are not connected to the CyberConductor.'
+  summary: A Netrunner with three cyberdecks and the arms of a gorilla.
+  text: |-
+    “The perfect system administrator. Opposable THUMBS, MORE ROBUST LEGS FOR HABITUAL BIPEDAL MOVEMENT, AND INCREASED INTELLIGENCE MEANS THIS Cyberpet is ready to put in shifts at the data center. But don’t worry, we’ve made sure they know their place. Each purchase comes with 3 cyberdecks and a skill chip for a language of your choice.
+
+    Biotechnica: Finishing What God Started”
+
+    Nicolo Loggagia’s rough draft submitted to the marketing department
+
+- name: Current Coeurl
+  line: akkadia
+  cost: 4000
+  lifestyle: Fresh Food
+  slots: 2
+  level: Hardened Lieutenant
+  variants: [Cheetah, Leopard]
+  hp: [30, 40]
+  wounded: [15, 20]
+  death: 5
+  stats: { INT: 3, REF: 9, DEX: 8, TECH: 2, COOL: 2, WILL: 4, MOVE: [10, 7], BODY: [4, 6], EMP: 2 }
+  attacks:
+    - { name: Combat Jaw, base: 13, skill: Brawling, rof: 1, dmg: 4d6 }
+    - { name: Coeurl Claws, base: 13, skill: Brawling, rof: 2, dmg: 3d6 }
+  head: { armor: TUp Subdermal Armor, sp: 12 }
+  body: { armor: TUp Subdermal Armor, sp: 12 }
+  skills: Athletics 16, Brawling 13, Endurance 8, Evasion 15, Human Perception 8, Melee Weapon 15, Perception 12, Stealth 15, Tactics 12, Tracking 13, Wilderness Survival 10
+  cyberware: Combat Jaw, TUp (Animal Compatibility), TUp Subdermal Armor, Vampyres (Stun Variant), Microwaver (Mounted), Tesla Coil (Mounted), Neuralport
+  abilities:
+    - name: Battery
+      text: Current Coeurl’s electric functions cease when their internal battery loses all charges, requiring them to rest to naturally recharge (1 Charge per hour). They have 8 Charges.
+    - name: Tesla Coil
+      text: Using Melee Weapon to aim, the Current Coeurl may discharge 4 Charges of their battery pack to electrocute a target within 4 m of their position, dealing 6d6 damage.
+    - name: Electric Ramming Speed
+      only: Cheetah
+      text: This uses 4 Charges to activate. When the Cheetah variant of the Current Coeurl moves, it may choose to run instead. If it does, it is treated as if it has 12 BODY. The first target subject to Ramming Speed rules in the Cheetah’s path is taken to the end of the Cheetah’s maximum movement path and is now considered Grappled by the Cheetah. Anyone who starts their turn grappled by the Cheetah must make a DV17 Resist Torture/Drugs Check. If they fail, they take 1d6 electrocution damage for every point below the Check, to a maximum of 6d6.
+    - name: Electric Territory
+      only: Leopard
+      text: This uses 4 Charges to activate. The Leopard variant of the Current Coeurl can unleash an electronic discharge within a 10 m/yd by 10 m/yd (5x5 square) area using itself as the center of the discharge. If it does, all affected parties within this area must make a DV17 Cybertech Check. If they fail, four pieces of random Cyberware are shut off, and all external electronics short out, disabling them until repaired. Light fixtures will shatter, generators will overcharge and short out, car batteries will die, etc.
+  summary: "An electric big cat: the cheetah rams and shocks, the leopard fries cyberware."
+  text: Guard Dogs are neat, but you ever protected your home with a leopard? Or played Fetch with a Cheetah? No? Then you ain’t living. And neither are your enemies! These live wires are perfect for home defense or field offensives with their electric personalities, and capabilities. Shock your enemies into submission and charge your agent on the go with these static delights. (Warning, be sure to discharge static buildup before touching metal objects)
+
+- name: Comm Crow
+  line: akkadia
+  cost: 1000
+  lifestyle: Generic Prepak
+  slots: 2
+  level: Mook
+  hp: 10
+  wounded: 5
+  death: 5
+  stats: { INT: 3, REF: 6, DEX: 8, TECH: 3, COOL: 2, WILL: 4, MOVE: 9, BODY: 3, EMP: 2 }
+  attacks:
+    - { name: Communication Altering Weapon, rof: 1, ranged: true }
+    - { name: Talon Scratch/Peck, base: 5, skill: Brawling, rof: 2, dmg: 1d6 }
+  head: { armor: Skinweave, sp: 7 }
+  body: { armor: Skinweave, sp: 7 }
+  skills: Athletics 10, Brawling 5, Concentration 8, Endurance 6, Evasion 12, Human Perception 8, Melee Weapon 12, Perception 10, Stealth 15, Wilderness Survival 10
+  cyberware: Cyberaudio with Audio Recorder, Cybereye with MicroVideo, Neuralport, Skinweave, Virtuality Projector (Optional)
+  abilities:
+    - name: Communication Altering Weapon
+      text: Communication Altering Weapon, or ‘CAW’ as it’s referred, unleashes a supersonic blast in the direction the Crow is facing, causing a distortion effect. Anyone who is in the affected area performs a DV15 Resist Torture/Drugs Check and if they fail, they suffer the Damaged Ear Critical Injury for 1 minute. The blast hits a 10 m/yd by 10 m/yd (5x5 square) area, up to 20 m/yds away in that direction. Electronics capable of communication caught in the blast suddenly lose their ability to broadcast anything for one minute unless a DV15 Electronics/Security Tech Check can be passed. CAW cannot be used consecutively, and must be spaced out by a turn.
+    - name: Murder of Crows (1,000eb upgrade)
+      text: Murder of Crows causes the Comm Crow to project many other crows around it, making it hard to pick out from the crowd. When an attack is made against the Comm Crow, the attacker must perform an additional DV15 Perception Check after attacking in order to pick out the correct crow, otherwise they hit a fake projection, and thus miss.
+  summary: Records, carries messages, and jams radios and agents with a scream.
+  text: Despite the ban on most birds, Communication Crows, or Comm Crows, have been engineered from the ground up to be highly resistant to most forms of plague, and their jet black colors make them great for traveling at night and blending into shadowy parts of town. While not the most aggressive, they can record things they see and hear, send long distance messages, and act as mobile jammers for incoming or outgoing communications. Jamming everything from agents, to radios, to everything in between. Upgrade to the ‘Murder of Crows’ package for another 1,000eb to gain an additional Projector feature to make people think many crows are active at once!
+
+- name: Slasher Hawk
+  line: akkadia
+  cost: 2000
+  lifestyle: Good Prepak
+  slots: 1
+  level: Hardened Mook
+  hp: 20
+  wounded: 10
+  death: 5
+  stats: { INT: 4, REF: 8, DEX: 8, TECH: 2, COOL: 2, WILL: 4, MOVE: 8, BODY: 4, EMP: 2 }
+  attacks:
+    - { name: Monoblade Talons, base: 8, skill: Brawling, rof: 2, dmg: 3d6 }
+  head: { armor: Skinweave, sp: 7 }
+  body: { armor: Skinweave, sp: 7 }
+  skills: Athletics 10, Brawling 8, Concentration 8, Endurance 6, Evasion 12, Human Perception 8, Melee Weapon 12, Perception 10, Stealth 12, Wilderness Survival 13
+  cyberware: Neuralport, Skinweave, Monoblade Talons
+  abilities:
+    - name: Talon Grasp
+      text: When the Slasher Hawk successfully attacks an opponent with their Monoblade Talons, ablate armor by 2 instead of 1. If the target’s armor is SP7 or lower, ignore the armor entirely. When the Slasher Hawk successfully attacks an enemy twice, the enemy is considered grappled. For every turn the enemy is grappled, lower their armor’s SP by 1.
+  summary: Shreds armor with its talons, then holds on.
+  text: Like the Comm Crow, Slasher Hawks are also highly resistant to disease and plague, making them safe for ownership. Unlike the Comm Crow, Slasher Hawks do as their name implies; they slash. With CyberTalons that are sharper than any MonoBlade, these hawks can grip and tear through anything, and given enough time, will start shredding the fleshy bits underneath too, before picking apart the corpse of whatever was unfortunate enough to be designated its target.
+
+- name: Chromed Hyena
+  line: akkadia
+  cost: 2000
+  lifestyle: Good Prepak
+  slots: 2
+  level: Mook
+  hp: 30
+  wounded: 15
+  death: 5
+  stats: { INT: 2, REF: 7, DEX: 6, TECH: 1, COOL: 5, WILL: 3, MOVE: 8, BODY: 5, EMP: 2 }
+  attacks:
+    - { name: Rippers, base: 12, skill: Brawling, rof: 2, dmg: 3d6 }
+  head: { armor: Skinweave, sp: 7 }
+  body: { armor: Skinweave, sp: 7 }
+  skills: Athletics 11, Brawling 12, Concentration 5, Endurance 9, Evasion 11, Perception 11, Stealth 10, Tracking 10, Resist Torture/Drugs 7
+  cyberware: Neural Link, Olfactory Boost, Cyberaudio Suite, Amplified Hearing, Skinweave
+  abilities:
+    - name: Pack Hunter
+      text: '+1 to attack a target for each other hyena in melee with it (max +2).'
+    - name: Cackle Call
+      text: As an Action, every Cackler within 20 m adds +1 to their next Initiative.
+  summary: Hits harder the more hyenas you bring.
+  text: A zoo hyena with chrome jaws and a laugh-track voicebox. Hunts in packs of three to six.
+
+- name: Cyber-Chimp
+  line: akkadia
+  cost: 4000
+  lifestyle: Fresh Food
+  slots: 3
+  level: Lieutenant
+  hp: 40
+  wounded: 20
+  death: 6
+  stats: { INT: 5, REF: 8, DEX: 8, TECH: 3, COOL: 6, WILL: 5, MOVE: 7, BODY: 6, EMP: 3 }
+  attacks:
+    - { name: Heavy SMG, base: 13, skill: Handgun, rof: 1, dmg: 3d6, ranged: true }
+    - { name: Big Knucks, base: 14, skill: Brawling, rof: 2, dmg: 3d6 }
+  head: { armor: Light Armorjack, sp: 11 }
+  body: { armor: Light Armorjack, sp: 11 }
+  skills: Athletics 14, Autofire 12, Brawling 14, Concentration 8, Endurance 11, Evasion 14, Handgun 13, Perception 12, Stealth 12, Tracking 9, Resist Torture/Drugs 9
+  gear:
+    - Heavy Pistol Ammunition (Basic) x60
+  cyberware: Neural Link, Chipware Socket, Cyberarm, Cybereye, Targeting Scope, Low Light/Infrared/UV, Pain Editor
+  abilities:
+    - name: Born Climber
+      text: Climbs any surface without a Check.
+    - name: Drop Grab
+      text: From cover or above, a free Grapple on a surprised target.
+  summary: Drops from the ceiling onto people, and it can shoot.
+  text: Mister Giggles’ ringside enforcer. Clown paint, a stolen SMG and a very bad temper.
+
+- name: Cyberian Tiger
+  line: akkadia
+  cost: 20000
+  lifestyle: Fresh Food
+  lifestyles: 2
+  slots: 3
+  level: Mini-Boss
+  hp: 50
+  wounded: 25
+  death: 10
+  stats: { INT: 3, REF: 8, DEX: 8, TECH: 1, COOL: 7, WILL: 6, MOVE: 9, BODY: 10, EMP: 1 }
+  attacks:
+    - { name: Wolvers, base: 14, skill: Brawling, rof: 2, dmg: 3d6 }
+    - { name: Rippers, base: 14, skill: Brawling, rof: 2, dmg: 4d6 }
+  head: { armor: Subdermal Armor, sp: 11 }
+  body: { armor: Subdermal Armor, sp: 11 }
+  skills: Athletics 14, Brawling 14, Concentration 10, Endurance 14, Evasion 14, Perception 12, Stealth 14, Tracking 12, Resist Torture/Drugs 12
+  cyberware: Neural Link, Olfactory Boost, Cyberaudio Suite, Amplified Hearing, Cybereye, Low Light/Infrared/UV, Kerenzikov, Pain Editor, Cyberarm x2, Subdermal Armor
+  abilities:
+    - name: Pounce
+      text: Move, then claw a target 6 m or more away. The target makes a DV13 Athletics or Evasion Check or is knocked prone.
+    - name: Pain Editor
+      text: Ignores Seriously Wounded penalties until Mortally Wounded.
+  summary: Pounces from across the room and doesn’t slow down when it’s hurt.
+  text: The Cacklers’ prize fighter. Armoured, wired and kept hungry for the animal fights.
