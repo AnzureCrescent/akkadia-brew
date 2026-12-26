@@ -31,13 +31,9 @@ const data = {
 			</select>
 		</label>
 		<label class="ab-num"><span>Your MOVE</span><input type="number" min="1" max="20" value="6" inputmode="numeric" data-move aria-label="Your MOVE" /></label>
-		<label class="ab-select"><span>Trooper Rank</span>
-			<select data-rank aria-label="Trooper Rank">
-				<option value="0">None, or 1 to 4</option>
-				<option value="1">5 to 7</option>
-				<option value="2">8 or more</option>
-			</select>
-		</label>
+		<label class="ab-num"><span>Trooper Rank</span><input type="number" min="0" max="10" inputmode="numeric" placeholder="0" data-rank aria-label="Trooper Rank" /></label>
+		<label class="ab-num" data-points hidden><span>Points in Second Skin</span><input type="number" min="0" max="10" inputmode="numeric" placeholder="0" data-skin aria-label="Points in Second Skin" /></label>
+		<label class="ab-num" data-points hidden><span>Points in Agility</span><input type="number" min="0" max="10" inputmode="numeric" placeholder="0" data-agility aria-label="Points in Agility" /></label>
 	</div>
 	<div class="ab-stats" data-numbers></div>
 
@@ -76,7 +72,10 @@ const data = {
 		const ARMS = ['Right arm', 'Left arm', 'Third arm', 'Fourth arm'];
 		const frameSel = $<HTMLSelectElement>('[data-frame]');
 		const moveIn = $<HTMLInputElement>('[data-move]');
-		const rank = $<HTMLSelectElement>('[data-rank]');
+		const rank = $<HTMLInputElement>('[data-rank]');
+		const skin = $<HTMLInputElement>('[data-skin]');
+		const agility = $<HTMLInputElement>('[data-agility]');
+		const upTo10 = (i: HTMLInputElement) => Math.max(0, Math.min(10, Math.floor(Number(i.value) || 0)));
 		const add = $<HTMLSelectElement>('[data-add]');
 		const extra = $<HTMLInputElement>('[data-extra]');
 		const eb = (n: number) => `${n.toLocaleString('en-US')}eb`;
@@ -99,7 +98,7 @@ const data = {
 
 		const save = () => {
 			try {
-				localStorage.setItem(KEY, JSON.stringify({ f: frameSel.value, m: moveIn.value, r: rank.value, e: extra.value, u: ups, a: arms }));
+				localStorage.setItem(KEY, JSON.stringify({ f: frameSel.value, m: moveIn.value, t: [rank.value, skin.value, agility.value], e: extra.value, u: ups, a: arms }));
 			} catch {}
 		};
 		const load = () => {
@@ -108,7 +107,7 @@ const data = {
 				if (!v) return;
 				if (D.frames.some((f) => f.id === v.f)) frameSel.value = v.f;
 				moveIn.value = v.m || '6';
-				rank.value = v.r || '0';
+				[rank.value, skin.value, agility.value] = v.t ?? ['', '', ''];
 				extra.value = v.e ?? '';
 				ups = (v.u ?? []).filter((x: { id: string }) => D.upgrades.some((u) => u.id === x.id));
 				arms = ARMS.map((_, i) => (v.a?.[i] ?? []).filter((n: string) => D.parts.some((p) => p.name === n)));
@@ -119,7 +118,11 @@ const data = {
 			const f = frame();
 			const fi = D.frames.indexOf(f);
 			const sdp = f.sdp + ups.reduce((t, u) => { const s = up(u.id).adds.sdp ?? 0; return t + (Array.isArray(s) ? s[fi] : s); }, 0);
-			const enc = Math.max(0, f.encumbrance + sum('encumbrance') - Number(rank.value));
+			const trooper = upTo10(rank);
+			const inSkin = trooper ? upTo10(skin) : 0;
+			const inAgility = trooper ? upTo10(agility) : 0;
+			box.querySelectorAll<HTMLElement>('[data-points]').forEach((l) => (l.hidden = !trooper));
+			const enc = Math.max(0, f.encumbrance + sum('encumbrance') - (trooper >= 8 ? 2 : trooper >= 5 ? 1 : 0) - Math.floor(inSkin / 2));
 			const melee = sum('melee');
 			const slots = f.arm + sum('armSlots');
 			const sensory = Math.max(5, ...ups.map((u) => up(u.id).adds.sensorySlots ?? 0));
@@ -127,7 +130,7 @@ const data = {
 			const move = Math.max(1, Math.min(20, Math.floor(Number(moveIn.value) || 6)));
 			$('[data-numbers]').innerHTML = [
 				stat('Encumbrance', enc ? `-${enc}` : 'None'),
-				stat('MOVE', move + f.move + sum('move')),
+				stat('MOVE', move + f.move + sum('move') + Math.floor(inAgility / 2)),
 				stat('BODY', f.body + sum('body')),
 				stat('SDP', sdp),
 				stat('SP', f.sp + sum('sp')),
@@ -189,6 +192,7 @@ const data = {
 			$('[data-c-all]').textContent = eb(f.cost + upCost + Math.max(0, Math.floor(Number(extra.value) || 0)));
 
 			const warn: string[] = [];
+			if (inSkin + inAgility > trooper) warn.push(`A Rank ${trooper} Trooper has ${trooper} points to divide, and that takes ${inSkin + inAgility}.`);
 			for (const x of ups) {
 				const u = up(x.id);
 				const miss = u.requires.filter((r) => !hasName(r));
@@ -210,7 +214,7 @@ const data = {
 		load();
 		draw();
 		frameSel.addEventListener('change', draw);
-		rank.addEventListener('change', draw);
+		for (const i of [rank, skin, agility]) i.addEventListener('input', draw);
 		moveIn.addEventListener('input', draw);
 		extra.addEventListener('input', draw);
 		box.addEventListener('change', (e) => {
@@ -240,7 +244,7 @@ const data = {
 				ups = [];
 				arms = [[], [], [], []];
 				frameSel.value = 'light';
-				rank.value = '0';
+				rank.value = skin.value = agility.value = '';
 				moveIn.value = '6';
 				extra.value = '';
 			} else return;

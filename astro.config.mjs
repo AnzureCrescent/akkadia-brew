@@ -478,7 +478,7 @@ export default defineConfig({
 							items: [
 								{ label: 'Roles overview', slug: 'cyberpunk/roles' },
 								{ label: 'Changes to the core roles', slug: 'cyberpunk/roles/core-roles' },
-								...['Arasaka Assassin', 'Cleaner', 'Courier', 'Grifter', 'Martial Artist', 'Militech Mercenary', 'Private Detective', 'Roboticist', 'Shaman', 'Streetpunk'].map(
+								...['Arasaka Assassin', 'Champion', 'Cleaner', 'Courier', 'Grifter', 'Militech Mercenary', 'Private Detective', 'Roboticist', 'Shaman', 'Streetpunk', 'Trooper'].map(
 									(label) => ({ label, slug: `cyberpunk/roles/${label.toLowerCase().replace(' ', '-')}` }),
 								),
 							],
@@ -506,7 +506,17 @@ export default defineConfig({
 								{ label: 'Cyberlegs', slug: 'cyberpunk/cyberware/cyberlegs' },
 							],
 						},
-						{ label: 'Weapons', slug: 'cyberpunk/weapons' },
+						{
+							label: 'Weapons',
+							items: [
+								{ label: 'Weapons overview', slug: 'cyberpunk/weapons' },
+								{ label: 'Melee weapons', slug: 'cyberpunk/weapons/melee' },
+								{ label: 'Ranged weapons', slug: 'cyberpunk/weapons/ranged' },
+								{ label: 'Attachments', slug: 'cyberpunk/weapons/attachments' },
+								{ label: 'Special ammunition', slug: 'cyberpunk/weapons/ammunition' },
+							],
+						},
+						{ label: 'Gear', slug: 'cyberpunk/gear' },
 						{ label: 'Vehicle upgrades', slug: 'cyberpunk/vehicles' },
 						{
 							label: 'Drones',

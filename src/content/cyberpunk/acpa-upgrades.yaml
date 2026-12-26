@@ -101,7 +101,7 @@
   text: |-
     Equips the ACPA with a thruster system, which allows for movement in the vacuum of space. The suit can accelerate or decelerate 10 MOVE per round.
 
-    It has enough fuel to last for 12 hours of usage, and requires the [Environmental Seal](#environmental-seal) and [EMP Shielding](#emp-shielding) upgrades. If the suit has a [Jet Pack](#jet-pack) installed as well, the Pilot can take an additional Move Action without using their Action, once per day for each Jet Pack.
+    It has enough fuel to last for 12 hours of usage, and requires the [Environmental Seal](#environmental-seal) and [EMP Shielding](#emp-shielding) upgrades. If the suit has a [Jet Pack](#jet-pack) installed as well, the Pilot can take an additional Move Action without using their Action, once per day for each Jet Pack. This doesn’t use up the Jet Pack’s own jump for the day.
 
     A suit can only have one Mobility Kit.
 
@@ -115,7 +115,7 @@
   text: |-
     Equips the ACPA with an underwater propulsion system, which allows for movement in water up to 1,000 m deep with 10 MOVE.
 
-    It has enough fuel to last for 12 hours of usage, and requires the [Environmental Seal](#environmental-seal) upgrade. If the suit has a [Jet Pack](#jet-pack) installed as well, the Pilot can take an additional Move Action without using their Action, once per day for each Jet Pack.
+    It has enough fuel to last for 12 hours of usage, and requires the [Environmental Seal](#environmental-seal) upgrade. If the suit has a [Jet Pack](#jet-pack) installed as well, the Pilot can take an additional Move Action without using their Action, once per day for each Jet Pack. This doesn’t use up the Jet Pack’s own jump for the day.
 
     A suit can only have one Mobility Kit.
 
@@ -129,7 +129,7 @@
   text: |-
     Equips the ACPA with a jet engine, which allows for aerial movement with 20 MOVE.
 
-    It has enough fuel to last for 12 hours of usage, and requires the [Environmental Seal](#environmental-seal) upgrade. If the suit has a [Jet Pack](#jet-pack) installed as well, the Pilot can take an additional Move Action without using their Action, once per day for each Jet Pack.
+    It has enough fuel to last for 12 hours of usage, and requires the [Environmental Seal](#environmental-seal) upgrade. If the suit has a [Jet Pack](#jet-pack) installed as well, the Pilot can take an additional Move Action without using their Action, once per day for each Jet Pack. This doesn’t use up the Jet Pack’s own jump for the day.
 
     A suit can only have one Mobility Kit.
 

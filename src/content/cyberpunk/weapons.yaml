@@ -1,21 +1,137 @@
-# The weapons, on /cyberpunk/weapons/. Each row opens to its rules. See src/lib/cyberpunk/weapons.ts.
-#   name:     the weapon
-#   type:     the group it shows in (WEAPON_TYPES in src/lib/cyberpunk/weapons.ts; a group with nothing in it doesn't show)
-#   cost:     eurobucks
-#   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
-#             Luxury). It is separate from the cost.
-#   damage:   the damage dice, like 1d6
-#   summary:  one line for the table
-#   text:     the rules
+# The weapons, on /cyberpunk/weapons/melee/ and /cyberpunk/weapons/ranged/. See src/lib/cyberpunk/weapons.ts.
+#   name:      the weapon
+#   type:      the group it shows in (WEAPON_TYPES in src/lib/cyberpunk/weapons.ts)
+#   cost:      eurobucks
+#   rarity:    how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
+#              Luxury). It is separate from the cost.
+#   skill:     the Weapon Skill it uses
+#   damage:    its single shot damage, like 1d6, 4d6/5d6, Varies or None
+#   magazine:  its standard magazine, or — if it has none
+#   rof:       its Rate of Fire
+#   hands:     the hands it requires
+#   conceal:   true or false
+#   features:  the black bar under it (Alt. Fire Modes & Special Features), with * between two features
+#   text:      the rules
 # Text can use *italics*, **bold** and links. Weapons show in the order they are in here, inside their group.
 
 - name: Shaped Charge Knife
   type: light-melee
   cost: 250
   rarity: Expensive
+  skill: Melee Weapon
   damage: 1d6
-  summary: A thrown knife that sticks and blows up, unless the target pulls it out.
+  magazine: —
+  rof: 2
+  hands: 1
+  conceal: true
+  features: Sticks to the target * Blows up unless it’s pulled out
   text: |-
     **Light Melee Weapon.** A specialized knife fitted with a shaped charge in the hilt. You throw it, and when it hits, it sticks to the target and arms the charge, whether or not its damage gets through their SP.
 
     On their next turn, the target can use an Action to try to pull it out with a DV13 First Aid Check. If they succeed, they take 2d6 damage. If they fail, or don't try, the charge detonates at the end of that turn: they take 4d6 damage and their armor loses 2 SP instead of the usual 1. Halve the target's SP against either one.
+
+- name: Arc Sword
+  type: very-heavy-melee
+  cost: 1000
+  rarity: V. Expensive
+  skill: Melee Weapon
+  damage: "4d6/5d6"
+  magazine: "10"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "Replaceable Battery * Additional damage when charged"
+  text: |-
+    An epic sword of proportions seen only in most anime brain dances, the Arc Sword is integrated with spectacular coil channelling stored energy into devastating electrified strikes. No subtlety, no pardon.
+
+    **Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 11 or higher to wield. When charged with a 50eb (Costly) battery pack it deals 5d6 damage instead of 4d6. A single battery pack lasts for 10 swings, regardless of whether they hit or miss. Replacing the battery pack is an Action.
+
+- name: Tri Barrel Rotary Shotgun
+  type: shoulder-arms
+  cost: 5000
+  rarity: Luxury
+  skill: Shoulder Arms
+  damage: Varies
+  magazine: "40"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "3 round bursts with more damage * Pretty unique Autofire"
+  text: |-
+    Powerful close-range assault weapon equipped with three rotating barrels, firing either three round bursts, or full auto barrage. Features a box mag for sustained fire, that only adds on to its weight.
+
+    **An Excellent Quality Exotic Shotgun** incapable of Aimed Shots. The weapon holds 40 slugs or shells. Using burst consumes 3 slugs or shells, dealing 6d6 damage instead of 5d6 when using slugs, or 4d6 damage instead of 3d6 when using shells. Alternatively, using full auto barrage consumes 10 slugs or shells, making an Autofire (4) attack using the Assault Rifle range DV for slugs, or the SMG range DV for shells.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted, as on a [Weapon Mount](/cyberpunk/gear/#weapon-mount).
+
+- name: Super Smart Rifle
+  type: shoulder-arms
+  cost: 5000
+  rarity: Luxury
+  skill: Shoulder Arms
+  damage: "5d6"
+  magazine: "4"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Combines all shenanigans related to Smart Ammunition
+  text: |-
+    Truly a sight of what’s to come, a sniper rifle so extensively rebuild, it no longer fully resembles a firearm per se. You aren’t going to find a better smart weapon. No, sir you will not.
+
+    **An Excellent Quality Exotic Sniper Rifle.** It comes permanently installed with the Tech Upgraded Smartgun Link (+2 to hit) and Tech Upgraded Smart Scope with 3 slots (see Golden Chrome) Weapon Attachments. The weapon must be connected (via [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip)) in order to operate.
+
+    This weapon can only use Smart Ammunition, and cannot be upgraded to use any other ammunition. Whenever this weapon misses, it always triggers a second chance regardless of how much the shot was missed by, and proceeds to reroll with a base of 14, ignoring all modifiers except for LUCK.
+
+- name: Arachno-foam Launcher
+  type: heavy-weapons
+  cost: 500
+  rarity: Expensive
+  skill: Heavy Weapons
+  damage: None
+  magazine: "6"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "Creates Thick Foam on hit * Can only load Arachnid Grenades"
+  text: |-
+    This device electrifies and vaporises the Arachnid Grenades fluid to change its properties, then ejects the resulting foam in one spot. In this state, the adhesive hardens in a fraction of a second.
+
+    **An Exotic Grenade Launcher.** The magazine holds 6 shots, and it can only fire Arachnid Grenades (see Black Chrome page 86). When launched in this fashion, the Arachnid Grenade’s explosion covers a 2 m by 2 m square with Thick Foam Cover (15 HP). Anyone hit by the foam is grappled by it, and cannot use their Move Action or two-handed weapons, taking -2 to all Actions.
+
+    The grapple ends when the foam is destroyed or one minute passes, after which the Cover crumbles to dust. Escaping the foam requires a DV15 Brawling Check that can be attempted by the target or anyone in melee range as an Action.
+
+- name: Electro-Smoke Launcher
+  type: heavy-weapons
+  cost: 1000
+  rarity: V. Expensive
+  skill: Heavy Weapons
+  damage: EMP
+  magazine: "5"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Creates smoke that forces prolonged area of effect EMP
+  text: |-
+    A weapon that uses one of a kind unique ammunition with unusual properties normally unseen in EMP weaponry. Due to its prototype nature, it’s highly susceptible to malfunctions.
+
+    **Exotic Poor Quality Grenade Launcher.** It holds 5 shots, and it is only capable of firing its own unique EMP Ammunition, which obscures a 10 m/yd by 10 m/yd area with smoke sparking with electricity for a minute on impact. The typical penalty for trying to perform a task obscured by smoke is -4.
+
+    Anyone within the electrified smoke must attempt to beat a DV13 Cybertech Check each Round as if hit by an EMP (see CP:R page 345). This ammunition costs the same as typical EMP Ammunition does, and can only be fired by the Electro-Smoke Launcher.
+
+- name: Target Lock Rocket Launcher
+  type: heavy-weapons
+  cost: 5000
+  rarity: Luxury
+  skill: Heavy Weapons
+  damage: "8d6"
+  magazine: "1"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "Roll double d10, choose higher result * No second chance"
+  text: |-
+    An alternative take on smart weapons systems, born out of eternal corporate arms race. Instead of trying to hit a target on their own, weapon tries to aim exactly where the user thinks of hitting.
+
+    **An Excellent Quality Exotic Rocket Launcher.** It can only fire Smart Rockets, and it comes permanently installed with a Smartgun Link. The weapon will not function unless its user has [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) Cyberware and is connected (via [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip)).
+
+    Whenever attacking with this weapon, you roll two d10s and choose the higher result to hit before applying LUCK. Despite using Smart Ammunition, it cannot trigger a second chance feature.

@@ -1289,12 +1289,19 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			/** Its group (WEAPON_TYPES in src/lib/cyberpunk/weapons.ts). */
-			type: z.enum(['light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'ranged']),
+			type: z.enum(['light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'handguns', 'shoulder-arms', 'archery', 'heavy-weapons', 'heavy-machine-guns', 'light-machine-guns']),
 			cost: z.number().int().positive(),
 			rarity: z.enum(RARITIES),
-			damage: z.string().regex(/^\d+d6$/),
-			/** One line for the table. */
-			summary: text,
+			/** The Weapon Skill it uses. */
+			skill: text,
+			/** Its single shot damage: dice, or a word such as Varies. */
+			damage: text,
+			magazine: z.coerce.string(),
+			rof: z.number().int().positive(),
+			hands: z.number().int().min(1).max(2),
+			conceal: z.boolean(),
+			/** The black bar under it: Alt. Fire Modes & Special Features. */
+			features: text,
 			text,
 		}),
 	}),
@@ -1313,6 +1320,36 @@ export const collections = {
 			text,
 		}),
 	}),
+	/** src/content/cyberpunk/ammunition.yaml (see its header): the special ammunition, in src/lib/cyberpunk/weapons.ts. */
+	cpAmmunition: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/ammunition.yaml'),
+		schema: z.strictObject({
+			name: text,
+			cost: z.number().int().positive(),
+			rarity: z.enum(RARITIES),
+			/** The ammo types it comes in. */
+			fits: text,
+			/** One line for the table. */
+			summary: text,
+			text,
+		}),
+	}),
+
+	/** src/content/cyberpunk/gear.yaml (see its header): the gear, in src/lib/cyberpunk/gear.ts. */
+	cpGear: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/gear.yaml'),
+		schema: z.strictObject({
+			name: text,
+			/** Its group (GEAR_GROUPS in src/lib/cyberpunk/gear.ts). */
+			group: z.enum(['drones', 'weapons', 'signals']),
+			cost: z.number().int().positive(),
+			rarity: z.enum(RARITIES),
+			/** One line for the table. */
+			summary: text,
+			text,
+		}),
+	}),
+
 	/** src/content/cyberpunk/vehicle-upgrades.yaml (see its header): the vehicle upgrades, in src/lib/cyberpunk/vehicles.ts. */
 	cpVehicleUpgrades: defineCollection({
 		loader: markdownListLoader('./src/content/cyberpunk/vehicle-upgrades.yaml'),

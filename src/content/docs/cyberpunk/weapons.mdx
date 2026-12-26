@@ -1,18 +1,18 @@
 ---
 title: Weapons
-description: The server's own weapons and weapon attachments for Cyberpunk RED, with their costs.
+description: The server's own weapons, weapon attachments and ammunition for Cyberpunk RED, with their costs.
+tableOfContents: false
 ---
 
-import WeaponTable from '~/components/cyberpunk/WeaponTable.astro';
+import SectionCards from '~/components/SectionCards.astro';
 
-{/* The weapons come from src/content/cyberpunk/weapons.yaml, the attachments from attachments.yaml beside it. */}
+These are our own weapons, weapon attachments and ammunition, on top of what’s in the books.
 
-These are our own weapons and weapon attachments, on top of what’s in the books. Open a row to read its rules.
-
-## Weapon attachments
-
-<WeaponTable show="attachments" />
-
-## Melee weapons
-
-<WeaponTable show="weapons" />
+<SectionCards
+	cards={[
+		{ title: 'Melee weapons', text: 'Light, medium, heavy and very heavy.', href: '/cyberpunk/weapons/melee/' },
+		{ title: 'Ranged weapons', text: 'Handguns, shoulder arms, archery, heavy weapons and machine guns.', href: '/cyberpunk/weapons/ranged/' },
+		{ title: 'Weapon attachments', text: 'Things to put on the weapons you have.', href: '/cyberpunk/weapons/attachments/' },
+		{ title: 'Special ammunition', text: 'Bullets, arrows, nets and rockets that do more than hurt.', href: '/cyberpunk/weapons/ammunition/' },
+	]}
+/>

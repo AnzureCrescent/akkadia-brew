@@ -1,0 +1,63 @@
+# The special ammunition, on /cyberpunk/weapons/ammunition/. Each row opens to its rules. See src/lib/cyberpunk/weapons.ts.
+#   name:     the ammunition
+#   cost:     eurobucks
+#   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
+#             Luxury). It is separate from the cost.
+#   fits:     the ammo types it comes in
+#   summary:  one line for the table
+#   text:     the rules
+# Text can use *italics*, **bold** and links. Ammunition shows in the order it is in here.
+
+- name: Electrified Net
+  cost: 100
+  rarity: Premium
+  fits: Grenades and Nets compatible with Net Launchers
+  summary: "6d6 of electricity, and the net grapples the target."
+  text: |-
+    Damage dealt using this ammunition cannot cause a Critical Injury. Additionally, attacks made with this ammunition cannot ablate armor. If damage dealt by this ammunition would reduce a target with more than 1 HP to less than 0 HP, they are instead left at 1 HP. On a hit, the net grapples the target (see Black Chrome page 21 or 104). Electrocution deals 6d6 damage.
+
+- name: Homing Tracer Ammunition
+  cost: 500
+  rarity: Expensive
+  fits: "Arrows, Bullets, Slugs"
+  summary: "Marks whoever it hurts, so you can trace them."
+  text: |-
+    When using this ammunition, whenever you deal damage to a target through their armor, you mark the target. Marked targets can be traced by a Homing Tracer Item (see CP:R page 354) or [Cyberware](/cyberpunk/cyberware/cyberaudio/#homing-tracer). Tracers are gone once the target’s wounds receive any treatment.
+
+- name: Thermite Incendiary Ammunition
+  cost: 500
+  rarity: Expensive
+  fits: "Arrows, Bullets, Slugs"
+  summary: "Sets the target on fire for 6 damage a Turn, straight to HP."
+  text: |-
+    When using this ammunition, whenever you deal damage to a target through their armor, you ignite the target. Until your target spends an Action to put themselves out, they take 6 damage directly to their HP whenever they end their Turn. Multiple instances of this effect cannot stack.
+
+- name: Cannister Shell
+  cost: 500
+  rarity: Expensive
+  fits: Rockets
+  summary: "4d6 damage three times."
+  text: |-
+    Getting a shotgun blast to the face is bad enough, how about a tank showering you with over a thousand tungsten pellets? Well, we don’t have tanks here, but that rocket launcher will do.
+
+    The Cannister Shell deals 4d6 damage three times on a 10 m by 10 m square.
+
+- name: Cluster Munitions
+  cost: 500
+  rarity: Expensive
+  fits: Rockets
+  summary: "6d6 damage on a 20 m by 20 m square."
+  text: |-
+    Air dropped, or ground launched submunitions allow for much more area to be covered by shells than it otherwise would be by conventional munitions. Nicknamed popcorn. I guess the sound is familiar.
+
+    Cluster Munitions deal 6d6 damage on a 20 m by 20 m square.
+
+- name: Thermobaric Ordnance
+  cost: 500
+  rarity: Expensive
+  fits: Rockets
+  summary: "10d6 damage to anything lightly armored, 6d6 to the rest."
+  text: |-
+    Also known as vacuum or fuel air bombs. First explosive disperse fuel in the blast radius, second burn it, creating significantly more energetic explosion than conventional load of equal measure.
+
+    Thermobaric Ordnance deals 6d6 damage to Thick Cover and anything that has SP15 or above, or alternatively 10d6 damage to Thin Cover and anything that has SP14 or below, on a 10 m by 10 m square.

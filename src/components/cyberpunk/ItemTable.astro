@@ -1,0 +1,66 @@
+---
+/**
+ * A price list whose rows open to their rules: show="attachments" or "ammunition" (src/lib/cyberpunk/weapons.ts), or
+ * "gear", in groups (src/lib/cyberpunk/gear.ts). A link to #<name> opens that row.
+ */
+import { getAmmunition, getAttachments } from '../../lib/cyberpunk/weapons';
+import { getGear } from '../../lib/cyberpunk/gear';
+import { eb } from '../../lib/cyberpunk/hq';
+
+interface Props {
+	show: 'attachments' | 'ammunition' | 'gear';
+}
+interface Row {
+	name: string;
+	anchor: string;
+	cost: number;
+	rarity: string;
+	fits?: string;
+	summary: string;
+	html: string;
+}
+const { show } = Astro.props;
+const { what, fact } = { attachments: { what: 'Attachment', fact: 'Fits' }, ammunition: { what: 'Ammunition', fact: 'Comes as' }, gear: { what: 'Item', fact: '' } }[show];
+const groups: { label?: string; rows: Row[] }[] = show === 'gear' ? await getGear() : [{ rows: show === 'attachments' ? await getAttachments() : await getAmmunition() }];
+---
+
+<div class:list={['ab-inv-table ab-inv-table--pets ab-inv-table--attach', !fact && 'ab-inv-table--gear']} data-item-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>{what}</span>
+		<span>Cost</span>
+		{fact && <span>{fact}</span>}
+		<span>What it does</span>
+	</div>
+	{
+		groups.map((g) => (
+			<>
+				{g.label && <p class="ab-pets__group">{g.label}</p>}
+				{g.rows.map((r) => (
+					<details class="ab-inv" id={r.anchor}>
+						<summary class="ab-inv-row">
+							<span class="ab-inv__name">{r.name}</span>
+							<span class="ab-pets__fact" data-l="Cost">{eb(r.cost)} <small>({r.rarity})</small></span>
+							{fact && <span class="ab-pets__fact" data-l={fact}>{r.fits}</span>}
+							<span class="ab-inv__sum">{r.summary}</span>
+						</summary>
+						<div class="ab-inv__body">
+							<Fragment set:html={r.html} />
+						</div>
+					</details>
+				))}
+			</>
+		))
+	}
+</div>
+
+<script>
+	const openFromHash = () => {
+		const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+		if (target instanceof HTMLDetailsElement && target.closest('[data-item-table]')) {
+			target.open = true;
+			target.scrollIntoView({ block: 'start' });
+		}
+	};
+	window.addEventListener('hashchange', openFromHash);
+	openFromHash();
+</script>

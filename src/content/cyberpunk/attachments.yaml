@@ -1,4 +1,4 @@
-# The weapon attachments, on /cyberpunk/weapons/. Each row opens to its rules. See src/lib/cyberpunk/weapons.ts.
+# The weapon attachments, on /cyberpunk/weapons/attachments/. Each row opens to its rules. See src/lib/cyberpunk/weapons.ts.
 #   name:     the attachment
 #   cost:     eurobucks
 #   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super

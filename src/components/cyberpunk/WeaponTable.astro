@@ -1,55 +1,62 @@
 ---
 /**
- * A table on /cyberpunk/weapons/: show="weapons" (in groups by type) or show="attachments". Each row opens to
- * its rules. The data is src/content/cyberpunk/weapons.yaml and attachments.yaml (see src/lib/cyberpunk/weapons.ts).
- * A link to #<name> opens that row.
+ * One group of weapons (type="light-melee"), in the red, white and black look of the user's weapon sheet: a red header,
+ * a white row of numbers and a black bar with its features. A weapon opens to its rules, and a link to #<weapon> opens
+ * it. A group with nothing in it says "None for now". The data is src/content/cyberpunk/weapons.yaml (see
+ * src/lib/cyberpunk/weapons.ts). CSS: .ab-gun, theme.css section 25.
  */
-import { WEAPON_TYPES, getWeaponsPage } from '../../lib/cyberpunk/weapons';
+import { getWeapons, type WeaponType } from '../../lib/cyberpunk/weapons';
 import { eb } from '../../lib/cyberpunk/hq';
 
 interface Props {
-	show: 'weapons' | 'attachments';
+	type: WeaponType;
 }
-const { show } = Astro.props;
-const { weapons, attachments } = await getWeaponsPage();
-const isWeapons = show === 'weapons';
-const fact = isWeapons ? 'Damage' : 'Fits';
-const groups = isWeapons
-	? WEAPON_TYPES.map((t) => ({
-			label: t.label as string | undefined,
-			rows: weapons.filter((w) => w.type === t.key).map((w) => ({ ...w, fact: w.damage })),
-		})).filter((g) => g.rows.length)
-	: [{ label: undefined, rows: attachments.map((a) => ({ ...a, fact: a.fits })) }];
+const weapons = await getWeapons(Astro.props.type);
 ---
 
-<div class:list={['ab-inv-table ab-inv-table--pets', 'ab-inv-table--attach']} data-weapon-table>
-	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
-		<span>{isWeapons ? 'Weapon' : 'Attachment'}</span>
-		<span>Cost</span>
-		<span>{fact}</span>
-		<span>What it does</span>
-	</div>
-	{
-		groups.map((g) => (
-			<>
-				{g.label && <p class="ab-pets__group">{g.label}</p>}
-				{g.rows.map((r) => (
-					<details class="ab-inv" id={r.anchor}>
-						<summary class="ab-inv-row">
-							<span class="ab-inv__name">{r.name}</span>
-							<span class="ab-pets__fact" data-l="Cost">{eb(r.cost)} <small>({r.rarity})</small></span>
-							<span class="ab-pets__fact" data-l={fact}>{r.fact}</span>
-							<span class="ab-inv__sum">{r.summary}</span>
-						</summary>
-						<div class="ab-inv__body">
-							<Fragment set:html={r.html} />
-						</div>
-					</details>
-				))}
-			</>
-		))
-	}
-</div>
+{
+	weapons.length === 0 ? (
+		<p class="ab-gun__none">None for now.</p>
+	) : (
+		<div class="ab-gun" data-weapon-table>
+			<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
+				<span>Weapon Name</span>
+				<span>Weapon Skill</span>
+				<span>Single Shot Damage</span>
+				<span>Standard Magazine</span>
+				<span>Rate of Fire</span>
+				<span>Hands Required</span>
+				<span>Can it be Concealed</span>
+				<span>Cost</span>
+			</div>
+			{weapons.map((w) => (
+				<details class="ab-gun__item" id={w.anchor}>
+					<summary>
+						<span class="ab-gun__row">
+							<span class="ab-gun__name">{w.name}</span>
+							<span data-l="Skill">{w.skill}</span>
+							<span data-l="Damage">{w.damage}</span>
+							<span data-l="Magazine">{w.magazine}</span>
+							<span data-l="Rate of Fire">{w.rof}</span>
+							<span data-l="Hands">{w.hands}</span>
+							<span data-l="Concealed">{w.conceal ? 'Yes' : 'No'}</span>
+							<span data-l="Cost">
+								<span>{eb(w.cost)}</span>
+								<span>({w.rarity})</span>
+							</span>
+						</span>
+						<span class="ab-gun__bar">
+							<b>Alt. Fire Modes &amp; Special Features:</b> {w.features}
+						</span>
+					</summary>
+					<div class="ab-gun__body">
+						<Fragment set:html={w.html} />
+					</div>
+				</details>
+			))}
+		</div>
+	)
+}
 
 <script>
 	const openFromHash = () => {

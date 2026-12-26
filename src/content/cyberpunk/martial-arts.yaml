@@ -469,7 +469,7 @@
   fights_with:
   - melee
   summary: Hit harder with a two-handed weapon, and strike back at whoever misses you badly.
-  text: German mercenaries who stood in the front line with a sword as tall as they were, and got double pay for it.
+  text: A favourite of Solos who charge extra for going in first, taking both its name and its rates from German mercenaries.
   moves:
   - name: Zweihander
     requirement: BODY 7 or higher. It is your turn. You are using a Heavy or Very Heavy melee weapon in 2 hands.

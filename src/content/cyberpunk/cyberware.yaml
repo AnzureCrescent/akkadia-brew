@@ -486,13 +486,13 @@
   borgware: true
   install: Hospital
   cost: 1000
-  rarity: Expensive
+  rarity: V. Expensive
   hl: 4d6
-  summary: Host an Imp in a built-in Cyberdeck. Full Body Conversions only.
+  summary: Host an Imp, Efreet or Balron in a built-in Cyberdeck. Full Body Conversions only.
   text: |-
     Since you’re already pretty hefty rigged with electronics, it needs surprisingly low additional hardware, as it runs partially active in the background processing of your Biosystem. Are you sure about this?
 
-    **Borgware. Neuralware Option.** May only be installed in a Full Body Conversion. While installed any cyberware-integrated Cyberdeck is considered to be capable of hosting a single Imp for 4 Program Slots. A second installation lets it host a second Imp, for another 4 Program Slots.
+    **Borgware. Neuralware Option.** May only be installed in a Full Body Conversion. While installed any cyberware-integrated Cyberdeck is considered to be capable of hosting a single Imp for 4 Program Slots. A second installation allows it to host an Efreet for 6 Program Slots. A third installation allows it to host a Balron for 8 Program Slots. Further installations do nothing.
 
 - name: Interface Plugs
   type: neuralware
@@ -515,6 +515,19 @@
     What’s there to improve on, when your weapon is already wired to your brain? Well, the basic smartguns shoot when you think of shooting them, but bullets’ ability to attempt to hit your target a second time is limited by its data processing. This designated co-processor unit sends more detailed information, making your bullet on-board AI more informed, and thus more accurate.
 
     **Neuralware Option.** When using Smart Ammunition, and triggering a second chance feature, you reroll with a base of 12. Requires Targeting Scope and Neural Link.
+
+- name: Spinal Column Signal Amplifier
+  type: neuralware
+  borgware: true
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: Control drones from five times as far.
+  text: |-
+    Sometimes wrongly abbreviated as SACS, this radio communicator uses the entire spinal column as a shaft, providing unmatched range for a price of some rather invasive body modification.
+
+    **Borgware.** Drones can be controlled at 5 times the regular range, which is 125 m for Agent, and 250 m for NET or Autonomous Drones. With a [Signal Amplifier](#signal-amplifier) too, that doubles to 250 m and 500 m. Additionally, it boosts Radio Communicator or Internal Agent range to 10 miles, if the user has one of those installed in their Cyberaudio Suite.
 
 - name: Spinal Link
   type: neuralware
@@ -625,6 +638,18 @@
     Reinvented radio communicator, effectively doubles the active range of drone control.
 
     **Neuralware Option.** Drone can be controlled at double range which is 50m for Agent, and 100m for NET or Autonomous Drones. **Requires [Drone Link](#drone-link).**
+
+- name: Super Drone Link
+  type: neuralware
+  install: Clinic
+  cost: 5000
+  rarity: Luxury
+  hl: 2d6
+  summary: A Drone Link with two NET Actions.
+  text: |-
+    Only true way to fly. Military grade hardware capable of extremely fast transfer through drone interface with just your mind. Forget monogamous relationships, go for a trio.
+
+    **Neuralware Option.** For all intents and purposes it counts as a [Drone Link](#drone-link) that grants you two NET Actions instead of just one. Installing it multiple times lets you connect to more drones, but does not grant you more NET Actions. **Requires a [Neural Link](#neural-link).**
 
 - name: Synced Reflexes
   type: neuralware
@@ -1096,6 +1121,18 @@
   summary: Study someone’s eye for 5 minutes to copy its biometrics.
   text: |-
     **Cybereye Option.** Can copy someone else’s optical biometrics by studying it for 5 minutes. **Requires a [Cybereye](#cybereye). Cannot be installed in Smart Glasses.**
+
+- name: Target Painter
+  type: cyberoptics
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: Your drones can shoot at anything you see.
+  text: |-
+    Military grade laser target painter with a rangefinder. On board software almost instantly marks a shape, heat signature, general movement speed and marks a 3D model of a target.
+
+    **Cybereye Option.** Any target seen by the user can be targeted by a [drone](/cyberpunk/drones/rules/) linked to the user, even if the drone itself is unable to see the target. **Requires a [Cybereye](#cybereye).**
 
 - name: Targeting Scope
   type: cyberoptics
@@ -1680,6 +1717,18 @@
   summary: Season your food from your Agent, or turn taste off.
   text: |-
     **Internal Body Cyberware.** Cybernetic tongue alters the user’s sense of taste. Using a linked Agent, virtual seasoning can be added to food. Can be deactivated by the user at any time without an action, eliminating the user’s sense of taste.
+
+- name: Pheromonal Glands
+  type: internal
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: "A Drone Link made of smell, for Bio Drones only."
+  text: |-
+    A last resort security, or an unorthodox control system at large. User clouds off pheromones capable of inclining a preset reaction from a linked bio drone. Completely thought controlled.
+
+    **Internal Body Cyberware.** For all intents and purposes it counts as a [Drone Link](/cyberpunk/cyberware/neuralware/#drone-link) that can only be connected to [Bio Drones](/cyberpunk/drones/upgrades/#bio-drone). A linked Bio Drone is unable to attack the user.
 
 - name: Platelet Factories
   type: internal

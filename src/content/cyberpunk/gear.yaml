@@ -1,0 +1,109 @@
+# The gear, on /cyberpunk/gear/. Each row opens to its rules. See src/lib/cyberpunk/gear.ts.
+#   name:     the item. Its link is made from the name without what's in brackets.
+#   group:    the group it shows in (GEAR_GROUPS in src/lib/cyberpunk/gear.ts)
+#   cost:     eurobucks
+#   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
+#             Luxury). It is separate from the cost.
+#   summary:  one line for the table
+#   text:     the rules
+# Text can use *italics*, **bold** and links. Gear shows in the order it is in here, inside its group.
+
+- name: Drone Control Station
+  group: drones
+  cost: 100
+  rarity: Premium
+  summary: A briefcase to control one NET or Autonomous Drone.
+  text: |-
+    Briefcase loaded with electronics necessary to work with drones through radio transmissions.
+
+    A Drone Terminal capable of connecting and controlling a single NET or Autonomous Drone at a time as if they were controlled via NET Architecture. Controlling a drone through a Drone Control Station is a Meat Action that requires 2 hands. It can also be done with a single hand at a -2 penalty.
+
+- name: Fiberoptic Cable Tube
+  group: drones
+  cost: 100
+  rarity: Premium
+  summary: A new 20 km cable for Fiberoptic Controls.
+  text: |-
+    Economic scarcity times require economic scarcity solutions. Ought to last for about 20 kilometers.
+
+    Can be installed in a drone with the [Fiberoptic Controls](/cyberpunk/drones/upgrades/#fiberoptic-controls) upgrade as an Action. The tube comes with adapters that allow fiberoptic cables to be easily connected to Interface Plugs if desired. Spooling the fiberoptic cable back once extracted takes some time and a DV13 Basic Tech Check, which destroys the cable when failed.
+
+- name: Autonomous Recharge Solar Engine (A.R.S.E.)
+  group: drones
+  cost: 100
+  rarity: Expensive
+  summary: "Charges drones and vehicles anywhere there’s sun."
+  text: |-
+    Compact, field-deployable solar charging blanket designed to keep drones, vehicles, and field stations operational far from the grid. Foldable 2×2 m photovoltaic sheet, controller hub, and tether kit. Once deployed, it tracks light automatically and feeds power through a built-in charge regulator.
+
+    The A.R.S.E. can be used as a substitute for a standard outlet while under direct sunlight.
+
+- name: Bodyweight Puppeteer Suit
+  group: drones
+  cost: 1000
+  rarity: V. Expensive
+  summary: A Bodyweight Suit with a Drone Link built in.
+  text: |-
+    Skin tight suit ridden with impact absorbing gel. It’s not only comfortable but also provides protection that comes with a brand. This model features build in Drone Link with holographic HUD that processes commands to universal patchwork language based on your muscle and eye movement.
+
+    The Bodyweight Puppeteer Suit follows the rules of the Bodyweight Suit (see CP:R page 350), but instead of a Hardware Option Slot for a Cyberdeck it grants you a single NET Action (as if you were a Rank 1 Netrunner) that requires minimal body movement, and can only be used to control drones. Its Drone Link works like the [Neuralware one](/cyberpunk/cyberware/neuralware/#drone-link).
+
+- name: Advanced Drone Automatic Maintenance (A.D.A.M.)
+  group: drones
+  cost: 10000
+  rarity: Super Luxury
+  summary: A station that repairs drones by itself.
+  text: |-
+    A gift that keeps on giving, A.D.A.M. is an investment that, despite it’s fairly high price, will surely pay off in no time. Station comes with integrated sensors, diagnostics computer, power tools, and its own rudimentary AI capable of detecting damage, and performing repairs using rail mounted arms.
+
+    The A.D.A.M. is a cargo container sized station that can [repair drones](/cyberpunk/drones/rules/#repairing-a-drone) autonomously with a Skill Base of 10.
+
+- name: Weapon Mount
+  group: weapons
+  cost: 500
+  rarity: Expensive
+  summary: "A stand on four legs. Lowers a weapon’s BODY requirement by 4."
+  text: |-
+    Quadrupedal mount complete gyroscopic stabilizers. Fairly popular for the sole reason of being cheaper than any linear frame. One of the easiest ways to multiply your firepower on the battlefield.
+
+    Deploying the Weapon Mount is an Action, during which it drills into the ground and stabilises itself for the user to mount their weapon as part of the same Action. While mounted, the weapon’s BODY requirement is lowered by 4. Retracting the weapon and stowing the Weapon Mount is an Action.
+
+- name: Signal Jammer
+  group: signals
+  cost: 1000
+  rarity: V. Expensive
+  summary: No wireless communication within 50 m/yds.
+  text: |-
+    Device designed to jam all radio signals in the vicinity. Almost always briefcase sized.
+
+    All wireless communication devices within 50 m/yds cease to send or receive communications.
+
+- name: Passive Radar
+  group: signals
+  cost: 5000
+  rarity: Luxury
+  summary: "Warns you of anything new within 10 miles, and nobody knows."
+  text: |-
+    Passive protection unit that covertly scans its surroundings for any suspicious signatures without ping.
+
+    The Passive Radar constantly scans its surroundings within up to 10 miles, including underwater, for new threats. The user receives a beep from the GM along with the direction of its source whenever a new moving object, radiation signature or active radio communication is detected.
+
+- name: Active Radar
+  group: signals
+  cost: 5000
+  rarity: Luxury
+  summary: "Shows you what’s coming within 10 miles, and gives you away."
+  text: |-
+    Active protection unit that sends pulses to triangulate non emitting object with constant pinging.
+
+    The Active Radar constantly scans its surroundings within up to 10 miles, including underwater, for new threats. The user receives a beep from the GM along with range, vector and a silhouette accurate enough to identify one vehicle from another, but not fine detail like exact upgrades or the gear a person carries, whenever a new moving object (including non-emitting ones), radiation signature or active radio communication is detected. An Active Radar sends an easy to pinpoint ping at the end of every Round.
+
+- name: Drone Area Denial System (D.A.D.S.)
+  group: signals
+  cost: 5000
+  rarity: Luxury
+  summary: "An EMP on everyone within a mile, once a minute."
+  text: |-
+    Favoured amongst special forces and corporate hit squads alike, the device constantly emits microwaves to damage and slowly but surely fry any electronic devices unlucky enough to end up within its effective range.
+
+    The D.A.D.S. forces anyone within a 1 mile sphere to attempt to beat a DV15 Cybertech Check as if hit by EMP Ammunition (see CP:R page 345) at the end of each minute (20 Rounds).

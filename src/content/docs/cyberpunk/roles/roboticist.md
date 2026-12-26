@@ -37,6 +37,8 @@ The Roboticist adds their BFF Rank to any Skill Check they make to fabricate, up
 
 A Roboticist can perform their Meat Action and the NET Action to control their BFF in a single Round. Both of these Actions are initially done at a -8 penalty to any rolls. The penalty is lowered by a single point at BFF Rank 2, 4, 6, 8 and 10, down to -3. In a Round in which they control their BFF, its Combat AI doesn’t attack by itself.
 
+With a [Super Drone Link](/cyberpunk/cyberware/neuralware/#super-drone-link), they can use both of its NET Actions on their BFF when they Split Action, all at the same penalty.
+
 Should a Roboticist multiclass into a Netrunner (or vice versa), they cannot Split Action with drones that aren’t their BFF, but they can still control their BFF with one of their many NET Actions along with other drones in a single Round.
 
 ### Outstanding Drone

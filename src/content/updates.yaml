@@ -6,6 +6,24 @@
 
 - date: 2026-12-25
   system: cyberpunk
+  title: Weapons, ammunition and gear
+  link: /cyberpunk/weapons/
+  note: "Weapons are split into melee and ranged now, by type, and six new ones are up, from the Arc Sword to a rocket launcher that rolls twice. There's a page for special ammunition and one for gear, with radars, a jammer and what you need to run drones. Drone pilots get four new pieces of cyberware too, like the Target Painter."
+
+- date: 2026-12-25
+  system: cyberpunk
+  title: "New role: Trooper"
+  link: /cyberpunk/roles/trooper/
+  note: "The licensed pilot for the new ACPA. You start with the Neural Link and plugs for free, you're better than anyone at fixing a suit, and in a fight you divide your Heavy Metal points between less Encumbrance, more MOVE, harder hits, and worse Critical Injuries. The ACPA planner takes your Rank into account."
+
+- date: 2026-12-25
+  system: cyberpunk
+  title: "New role: Champion"
+  link: /cyberpunk/roles/champion/
+  note: "The Champion replaces the Martial Artist. You get five martial arts at the normal price instead of double, and Focus Points to shrug off damage, reroll dice, or use a special move you don't quite meet the requirement for. The dojo is still here, at Ranks 3, 5 and 9."
+
+- date: 2026-12-25
+  system: cyberpunk
   title: 30 new martial arts
   link: /cyberpunk/martial-arts/styles/
   note: "There are 30 new styles, from Dambe and Lethwei to Murder Hobo, Smartgun Kata, and a kick named after a Cyberpsycho. Akimbo, Bajiquan, HEMA, Savate and Kalaripayattu changed, so read them again if you use one. HEMA's Zweihander is in Doppelsöldner now. PanzerFaust II is gone: full borgs, look at Zenith and Unstoppable Force."

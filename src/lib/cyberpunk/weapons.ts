@@ -2,36 +2,29 @@ import { getCollection } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
 
-/** The weapons and weapon attachments on /cyberpunk/weapons/ (src/content/cyberpunk/weapons.yaml and attachments.yaml). */
+/** The weapons, weapon attachments and ammunition on /cyberpunk/weapons/ (src/content/cyberpunk/weapons.yaml, attachments.yaml, ammunition.yaml). */
 
-/** The weapon groups, in the order they show. A group with nothing in it doesn't show. */
-export const WEAPON_TYPES = [
-	{ key: 'light-melee', label: 'Light melee weapons' },
-	{ key: 'medium-melee', label: 'Medium melee weapons' },
-	{ key: 'heavy-melee', label: 'Heavy melee weapons' },
-	{ key: 'very-heavy-melee', label: 'Very heavy melee weapons' },
-	{ key: 'ranged', label: 'Ranged weapons' },
-] as const;
+/** The weapon groups. Each is a table on its page (melee.mdx or ranged.mdx); an empty one says "None for now". */
+export const WEAPON_TYPES = ['light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'handguns', 'shoulder-arms', 'archery', 'heavy-weapons', 'heavy-machine-guns', 'light-machine-guns'] as const;
+export type WeaponType = (typeof WEAPON_TYPES)[number];
 
-/** Both lists, each in its file's order. A name is used once across the two, since they share a page. */
-export async function getWeaponsPage() {
-	const inOrder = <T extends { id: string }>(list: T[]) => list.sort((a, b) => Number(a.id) - Number(b.id));
-	const weapons = inOrder(await getCollection('cpWeapons'));
-	const attachments = inOrder(await getCollection('cpAttachments'));
-	const dir = 'src/content/cyberpunk';
+type Kind = 'cpWeapons' | 'cpAttachments' | 'cpAmmunition';
+
+/** One of the lists, in its file's order. */
+async function list<K extends Kind>(kind: K, file: string, what: string) {
+	const where = `src/content/cyberpunk/${file}`;
+	const entries = (await getCollection(kind)).sort((a, b) => Number(a.id) - Number(b.id));
 	failOnProblems(
-		`${dir}/weapons.yaml and attachments.yaml`,
+		where,
 		findDuplicates(
-			[
-				...weapons.map((e) => ({ name: e.data.name, where: `${dir}/weapons.yaml (${e.data.name})` })),
-				...attachments.map((e) => ({ name: e.data.name, where: `${dir}/attachments.yaml (${e.data.name})` })),
-			],
-			'weapon or attachment',
+			entries.map((e) => ({ name: e.data.name, where: `${where} (${e.data.name})` })),
+			what,
 			'Each one gets its own row, found by its name.',
 		),
 	);
-	return {
-		weapons: weapons.map((e) => ({ ...e.data, anchor: slugify(e.data.name), html: e.rendered?.html ?? '' })),
-		attachments: attachments.map((e) => ({ ...e.data, anchor: slugify(e.data.name), html: e.rendered?.html ?? '' })),
-	};
+	return entries.map((e) => ({ ...e.data, anchor: slugify(e.data.name), html: e.rendered?.html ?? '' }));
 }
+
+export const getWeapons = async (type: WeaponType) => (await list('cpWeapons', 'weapons.yaml', 'weapon')).filter((w) => w.type === type);
+export const getAttachments = () => list('cpAttachments', 'attachments.yaml', 'weapon attachment');
+export const getAmmunition = () => list('cpAmmunition', 'ammunition.yaml', 'ammunition');
