@@ -519,7 +519,13 @@ export default defineConfig({
 							],
 						},
 						{ label: 'Gear', slug: 'cyberpunk/gear' },
-						{ label: 'Vehicle upgrades', slug: 'cyberpunk/vehicles' },
+						{
+							label: 'Vehicles',
+							items: [
+								{ label: 'Vehicle upgrades', slug: 'cyberpunk/vehicles' },
+								{ label: 'Bikes, skates and boards', slug: 'cyberpunk/vehicles/tricks' },
+							],
+						},
 						{
 							label: 'Drones',
 							items: [
@@ -539,6 +545,13 @@ export default defineConfig({
 								{ label: 'Upgrades', slug: 'cyberpunk/acpa/upgrades' },
 								{ label: 'Catalogue', slug: 'cyberpunk/acpa/catalogue' },
 								{ label: 'ACPA planner', slug: 'cyberpunk/acpa/planner' },
+							],
+						},
+						{
+							label: 'Downtime',
+							items: [
+								{ label: 'Downtime overview', slug: 'cyberpunk/downtime' },
+								{ label: 'Salvaging', slug: 'cyberpunk/downtime/salvaging' },
 							],
 						},
 						{

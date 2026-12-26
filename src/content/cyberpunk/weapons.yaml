@@ -573,3 +573,23 @@
     This is the heaviest weapon in the ACPA arsenal, literally. Forged from ultra-durable alloys to withstand the extreme force required for combat. Only the strongest Frames can wield it, as it demands immense strength to control. When swung, it delivers devastating blows like no other.
 
     **A Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 19 or higher to wield. It deals 7d6 damage. Due to its massive size and weight this weapon always ablates 2 points of SP.
+
+- name: Magnum Opus Hellbringer
+  type: handguns
+  cost: 1000
+  rarity: V. Expensive
+  skill: Handgun
+  damage: "5d6"
+  magazine: "3"
+  rof: 1
+  hands: 1
+  conceal: false
+  features: "Jams after each shot without BODY 10"
+  text: |-
+    A massive double-action revolver, this huge weapon holds only three rounds in its solid titanium-steel cylinder, but each one is a man-killer. It’s a break-action design, engaged by a left-side thumb button.
+
+    The entire handgun is composed of steel and ultra strong hybrid alloys, and the ported barrel has a heavy, full-length underlug for balance.
+
+    Just like in 2020, the Hellbringer comes with no fancy electronics, and with only three shots, you still have to make each one count!
+
+    **An Exotic Very Heavy Pistol** with a 3 shot capacity. It deals 5d6 damage with a single shot, but if fired by a user without BODY 10 or higher, the weapon jams after each shot. Unjamming the Hellbringer requires an Action to reverse the malfunction before it can be used again.

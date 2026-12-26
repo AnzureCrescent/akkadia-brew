@@ -16,7 +16,11 @@ const GROUPS = [
 		label: 'General drone designs',
 		text: 'The following drone designs are those publicly available, each designed for different everyday tasks. More utilitarian in nature, these are the drones you’ll pass in the street just like a street sweeper or vacuuming bot.',
 	},
-	{ key: 'corporate', label: 'Corporate models', text: '' },
+	{
+		key: 'corporate',
+		label: 'Corp drone designs',
+		text: 'The following drone designs are those typically used by different corporations, although always expect corps to have something new waiting. These drones are also available for purchase, typically being sold through the corporation’s own channels.',
+	},
 ] as const;
 ---
 
@@ -37,7 +41,7 @@ const GROUPS = [
 				{drones.filter((d) => d.group === g.key).map((d) => (
 						<details class="ab-inv" id={d.anchor}>
 							<summary class="ab-inv-row">
-								<Image class:list={['ab-dronepic', d.bust && 'ab-dronepic--tall']} src={d.image} alt="" width={160} />
+								{d.image ? <Image class:list={['ab-dronepic', d.bust && 'ab-dronepic--tall']} src={d.image} alt="" width={160} /> : <span class="ab-dronepic ab-dronepic--none">No picture yet</span>}
 								<span class="ab-inv__name">
 									{d.name}
 									<small>

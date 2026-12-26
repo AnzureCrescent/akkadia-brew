@@ -189,6 +189,14 @@
   text: |-
     The drone’s Movement System is rigged with thrusters allowing it to quickly dash in all directions without turning or repositioning itself. The drone can dodge bullets using its Combat Number as a base. When controlled directly by a Demon or a Netrunner, it can dodge bullets even if its controller cannot do so themselves.
 
+- name: Climbing Legs
+  group: movement
+  cost: 500
+  rarity: Expensive
+  summary: "It climbs walls and ceilings."
+  text: |-
+    Like a spider, the drone can climb any solid surface, even walls and ceilings. Each m/yd it climbs costs it 2 m/yds of movement. **Requires the Ground [Movement System](/cyberpunk/drones/building/#movement-system).**
+
 - name: Faster Movement
   group: movement
   cost: 1000

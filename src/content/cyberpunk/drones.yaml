@@ -3,11 +3,13 @@
 #   name:      the drone
 #   group:     general for the everyday drones, which show first under their own heading (leave it out otherwise)
 #   maker:     who makes it
-#   picture:   its file in src/assets/drones/ (WebP, transparent, about 1,000 px wide)
+#   picture:   its file in src/assets/drones/ (WebP, transparent, about 1,000 px wide). Leave picture and alt out until
+#              there is one: the drone shows without it
 #   alt:       what the picture shows, for people who can't see it
 #   core:      Toy Drone, Agent Drone, NET Drone I, NET Drone II, NET Drone III or Autonomous Drone (sets the range and
 #              the Counter DV on its sheet)
 #   move, movement, battery (hours), sdp, sp:  the numbers on its sheet
+#              (move can be a text like 4 (6 in the air) when it moves in two ways)
 #   size:      Tiny or Small (leave it out for Medium). A version with Heavy Duty says Heavy Duty instead
 #   combat:    its Combat Number (leave it out if it has none), or a text like 16 (14+2) when its gun adds to it
 #   stats:     an Autonomous Drone's own STATs, as text (TECH 5); skills: its Skills with their bases. Both can go in a version
@@ -17,7 +19,7 @@
 #   versions:  what you can buy. Each one is a button on the sheet, and picking it changes the sheet:
 #                name, cost, free (slots left), text (a line about it, if it has one),
 #                upgrades and weapons (only the ones this version adds),
-#                and core, move, movement, battery, sdp, sp, combat or counter (DV17) if they're different in this version;
+#                and core, move, movement, size, battery, sdp, sp, combat or counter (DV17) if they're different in this version;
 #                choose: true when you pick one of its weapons instead of getting them all, or 2 when you pick two
 #   text:      its lore
 # Text can use *italics*, **bold** and links. Drones show in the order they are in here.
@@ -26,7 +28,7 @@
   group: general
   maker: Zhirafa
   picture: squawk-box.webp
-  alt: A blue mechanical macaw in flight, with metal legs and claws, wings of blue plates and a feathered head
+  alt: A mechanical macaw in flight, with yellow, blue and red metal feathers, a white face and a glowing yellow eye
   core: Toy Drone
   move: 6
   movement: Air
@@ -50,7 +52,7 @@
   group: general
   maker: Hydrosubsidium
   picture: floater.webp
-  alt: A round blue and white robot shark with jointed metal fins, a turbine on its side and a small frown
+  alt: A yellow and black robot shark with an open jaw full of metal teeth and a name plate on its fin that says FLUFFY
   core: NET Drone I
   move: 4
   movement: Water
@@ -58,21 +60,10 @@
   battery: 8
   sdp: 30
   sp: 7
-  summary: A shark that repairs ships and oil rigs, or eats whoever swims near them.
+  summary: A shark that repairs ships and oil rigs, or eats whoever swims near them. One version carries a gun.
   upgrades:
     - name: Basic Plating
       text: 7 SP. Takes no Upgrade Slot.
-    - name: Weapon Mount
-      text: Carries the blade in its jaw.
-    - name: Popup Mount
-      text: The blade can be hidden without a Check, and comes out without an Action.
-  weapons:
-    - name: Jaw Blade / Heavy Melee
-      skill: Melee Weapon
-      damage: 3d6
-      rof: 2
-      ammo: None
-      quality: Standard
   versions:
     - name: Repair
       cost: 3600
@@ -81,6 +72,20 @@
       upgrades:
         - name: Manipulators
           text: Two arms with tools for underwater repairs. You use your own Skills through them, such as Basic Tech.
+        - &jawmount
+          name: Weapon Mount
+          text: Carries the blade in its jaw.
+        - &jawpopup
+          name: Popup Mount
+          text: The blade can be hidden without a Check, and comes out without an Action.
+      weapons:
+        - &jaw
+          name: Jaw Blade / Heavy Melee
+          skill: Melee Weapon
+          damage: 3d6
+          rof: 2
+          ammo: None
+          quality: Standard
     - name: Piranha
       cost: 6600
       free: 0
@@ -92,8 +97,100 @@
           text: Gains Combat Number 10.
         - name: Hivemind Combat Processing
           text: +1 to its Combat Number for each other Floater within 6 m that has this too, up to 16.
+        - *jawmount
+        - *jawpopup
+      weapons:
+        - *jaw
+    - name: Waterbug
+      cost: 4500
+      free: 0
+      combat: 10
+      text: Propeller based nautical attack drone. It works on the surface and underwater, and comes with a flashlight. Its gun is sold separately.
+      upgrades:
+        - name: Weapon Mount
+          text: For a pistol or an SMG. It’s too small for a two-handed gun.
+        - name: Basic Combat AI
+          text: Gains Combat Number 10.
+        - name: Bonus Sensors
+          text: 3 Option Slots for cybereye and cyberaudio options. 2 are free.
+        - name: Radar/Sonar Implant
+          text: Beeps when something new moves within 50 m/yds, underwater too.
   text: |-
     A drone designed for underwater repairs of aquatic vehicles, oil refineries, and other sensitive areas, floaters are also quite capable in combat themselves. Designed to appear harmless, a swarm of floaters can tear apart most creatures with the brutal efficiency of a swarm of piranhas.
+
+- name: Salvager
+  group: general
+  maker: Grundy Salvage
+  picture: salvager.webp
+  alt: A yellow and black machine shaped like a crouching frog, with four long armored legs, two lamps on its back and one green eye
+  core: NET Drone I
+  move: 4
+  movement: Ground, Water
+  size: Small
+  battery: 8
+  sdp: 50
+  sp: 7
+  summary: Goes where Nomads would rather not, on land or underwater, and brings the scrap back.
+  versions:
+    - name: Factory
+      cost: 4100
+      free: 0
+      text: It’s shaped like a frog or an otter, and it’s clearly a machine either way.
+      upgrades:
+        - name: Basic Plating
+          text: 7 SP. Takes no Upgrade Slot.
+        - name: Bonus Movement System
+          text: Added Water movement, +20 SDP.
+        - name: Manipulators
+          text: Two arms that carry up to 25 kg. You use your own Skills through them, such as Basic Tech.
+        - name: Weapon Mount
+          text: Carries its cutting blade.
+      weapons:
+        - name: Cutting Blade / Heavy Melee
+          skill: Melee Weapon
+          damage: 3d6
+          rof: 2
+          ammo: None
+          quality: Standard
+  text: |-
+    A favorite of Nomads, as plenty of things that people would like to salvage are in locations that are less than hospitable, they have come to start using drones in order to make these expeditions as safe as possible. Its small size allows it to investigate as many locations as possible as well as to make transporting these drones easier.
+
+- name: Junior
+  group: general
+  maker: SecSystems
+  picture: junior.webp
+  alt: A worn grey-green robot with a round body, a blue glass visor, big round shoulders, three-fingered hands and short legs
+  core: NET Drone I
+  move: 4
+  movement: Ground
+  battery: 8
+  sdp: 30
+  sp: 11
+  combat: 10
+  summary: A tin soldier that guards your home, with an assault rifle you don’t see.
+  versions:
+    - name: Factory
+      cost: 4000
+      free: 0
+      text: It only fights while it’s connected, so most owners link it to their home’s NET Architecture.
+      upgrades:
+        - name: Advanced Plating
+          text: 11 SP. Takes no Upgrade Slot.
+        - name: Basic Combat AI
+          text: Gains Combat Number 10.
+        - name: Weapon Mount
+          text: Carries its assault rifle.
+        - name: Popup Mount
+          text: The rifle can be hidden without a Check, and comes out without an Action.
+      weapons:
+        - name: Assault Rifle
+          skill: Shoulder Arms
+          damage: 5d6
+          rof: 1
+          ammo: 25
+          quality: Standard
+  text: |-
+    Originally known as Solo Juniors, Junior drones are considered the baseline for home security. Designed to be unobtrusive, they function as the first line of defense in most people’s homes. Their cost keeps them from being a mainstay in the city, but these tin soldiers are the best you can get unless you spring for a Paladin.
 
 - name: Nimrod
   maker: Militech
@@ -811,6 +908,23 @@
           ammo: 45
           quality: Excellent
         - *launcher
+    - name: Ronin
+      cost: 16500
+      free: 1
+      move: 6
+      text: It can use any weapon as a human would, and fights with its fists too. Its weapons are sold separately.
+      upgrades:
+        - name: Faster Movement
+          text: +2 MOVE.
+        - name: Bonus Sensors
+          text: Kiroshi MonoVision, with 3 free Option Slots for cybereye and cyberaudio options.
+      weapons:
+        - name: Fists / Brawling
+          skill: Brawling
+          damage: 3d6
+          rof: 2
+          ammo: None
+          quality: None
   text: |-
     When Arasaka first unveiled the R-Series, competitors assumed the corp was angling for the “friendly humanoid security bot” market, the kind that pats children on the head and tells them to enjoy their visit. Anyone who believed that clearly didn’t understand Arasaka.
 
@@ -859,7 +973,7 @@
           rof: 1
           ammo: 6
           quality: Standard
-    - name: Salvager
+    - name: Barricade
       cost: 14000
       free: 1
       text: Just a mildly different drone that could help firefighter to stabilise the construction or provide quick cover, or seal off rooms. It costs just as much.
@@ -1167,3 +1281,699 @@
     > Nah, I don’t see any movement. Thermal’s dead too. Switching to sonar… What the fuck? Oh my God, oh fuck, oh God…
     >
     > — Voice recording from a Field Testing #A26
+
+- name: Hello Cutie Purrlowler
+  maker: Sanroo
+  core: NET Drone II
+  move: 6
+  movement: Ground
+  size: Small
+  battery: 8
+  sdp: 30
+  sp: 7
+  summary: A cute little cat that slices people to pieces. Quiet, and it sees in the dark.
+  versions:
+    - name: Factory
+      cost: 7100
+      free: 0
+      text: It’s shaped like a small house cat, but it’s clearly a machine.
+      upgrades:
+        - name: Basic Plating
+          text: 7 SP. Takes no Upgrade Slot.
+        - name: Faster Movement
+          text: Gains +2 MOVE, 6 in total.
+        - name: Stealthy
+          text: +2 to its Stealth rolls. With the +1 for being Small, that’s +3.
+        - name: Weapon Mount
+          text: Carries its claws.
+        - name: Bonus Sensors
+          text: 3 Option Slots for cybereye and cyberaudio options. 1 is free.
+        - name: Low Light/Infrared/UV
+          text: No penalties from darkness, smoke or fog. Takes 2 Option Slots.
+      weapons:
+        - name: Claws / Heavy Melee
+          skill: Melee Weapon
+          damage: 3d6
+          rof: 2
+          ammo: None
+          quality: Standard
+  text: |-
+    Small, swift, and deadly, Purrlowlers are typically used for swift target removal from sensitive areas. Designed with both stealth and tracking in mind, most people don’t ever see the cute little kitty drone before it ends up slicing them to pieces.
+
+- name: Paladin
+  maker: Militech
+  core: NET Drone II
+  move: 4 (6 in the air)
+  movement: Ground, Air
+  battery: 8
+  sdp: 35
+  sp: 11
+  combat: 15 (14+1)
+  summary: An armored knight that rolls, flies and launches grenades. Don’t stand near its target.
+  versions:
+    - name: Factory
+      cost: 9100
+      free: 0
+      counter: DV21
+      text: It’s shaped like a knight in armor. Its grenade launcher is Excellent, so it hits with Combat Number 15.
+      upgrades:
+        - name: Advanced Plating
+          text: 11 SP. Takes no Upgrade Slot.
+        - name: Bonus Movement System
+          text: Added Air movement, +5 SDP.
+        - name: Advanced Combat AI
+          text: Gains Combat Number 14, and it tells friend from foe.
+        - name: Subsystem Shielding
+          text: An EMP can’t turn off its Combat AI. Takes no Upgrade Slot.
+        - name: Self-Security
+          text: Electrified Armour (2d6, non-lethal). +4 to Counter DV, and anyone who fails to Counter it is shocked, with no attack roll.
+        - name: Weapon Mount
+          text: Carries its grenade launcher.
+      weapons:
+        - name: Grenade Launcher
+          skill: Heavy Weapons
+          damage: 6d6, 10x10m
+          rof: 1
+          ammo: 2
+          quality: Excellent
+        - name: Electrified Armour
+          skill: None
+          damage: 2d6 (non-lethal)
+          rof: None
+          ammo: None
+          quality: None
+  text: |-
+    A surface to air drone designed for combat, paladins are sent in when nothing else will do. Built tough and defensively secure, few things can stop this drone once it has a target thanks to its versatile traversal methods, although collateral damage is a large concern. There are unique variants of the paladin with different weapons, oftentimes carrying even more exotic armaments.
+
+- name: Peeper
+  maker: Danger Gal
+  core: Agent Drone
+  move: 6
+  movement: Air
+  size: Tiny
+  battery: 8
+  sdp: 15
+  sp: 0
+  summary: A silent little bat that watches people. No weapons and no armor.
+  versions:
+    - name: Factory
+      cost: 3500
+      free: 0
+      text: It’s shaped like a tiny fruit bat, but it’s clearly a machine if you get a good look at it.
+      upgrades:
+        - name: Bonus Sensors
+          text: 3 Option Slots for cybereye and cyberaudio options.
+        - name: Low Light/Infrared/UV
+          text: No penalties from darkness, smoke or fog. Takes 2 Option Slots.
+        - name: Image Enhance
+          text: +2 to Perception, Lip Reading and Conceal/Reveal Object by sight. Takes 1 Option Slot.
+        - name: Stealthy
+          text: +2 to its Stealth rolls. With the +2 for being Tiny, that’s +4.
+  text: |-
+    Rather than being built to last, this little device is used to keep tabs on individuals. It lacks weapons, as it functions as the first line of invading privacy. You never know when there could be a peeper around the corner!
+
+- name: D-Nurse
+  maker: Trauma Team
+  core: NET Drone II
+  move: 4
+  movement: Ground
+  battery: 8
+  sdp: 40
+  sp: 7
+  summary: A nurse on wheels that pulls you out and patches you up. One version heals by itself.
+  versions:
+    - name: Factory
+      cost: 6600
+      free: 0
+      text: It’s shaped like a small nurse. Mark your patients as allies before it touches them.
+      upgrades:
+        - name: Basic Plating
+          text: 7 SP. Takes no Upgrade Slot.
+        - name: Heavy Duty
+          text: +10 SDP and BODY 10, strong enough to carry a person.
+        - name: Manipulators
+          text: Two arms with a medical toolkit that carry up to 100 kg. You use your own Skills through them, such as First Aid.
+        - name: Weapon Mount
+          text: Carries its stun baton.
+        - name: Electrified Shell
+          text: Anyone who Grapples or touches it, and isn’t an ally, takes 2d6 damage, once per Turn.
+      weapons:
+        - name: Stun Baton
+          skill: Melee Weapon
+          damage: 2d6 (non-lethal)
+          rof: 2
+          ammo: None
+          quality: Standard
+        - name: Electrified Shell
+          skill: None
+          damage: 2d6
+          rof: None
+          ammo: None
+          quality: None
+    - name: Robodoc
+      cost: 3500
+      free: 0
+      core: NET Drone I
+      sdp: 30
+      combat: 10
+      text: Armored field medic with two robotic arms, medical supplies and medical software. It has no weapons, and it can’t carry a person.
+      upgrades:
+        - name: Basic Plating
+          text: 7 SP. Takes no Upgrade Slot.
+        - name: Manipulators
+          text: Two arms with a medical toolkit. You can use your own Skills through them.
+        - name: Basic Combat AI
+          text: Gains Combat Number 10.
+        - name: Semi-Autonomous
+          text: Tell it to make a Quick Fix (First Aid or Paramedic) and it does it by itself, rolling 1d10 + its Combat Number. Only this drone can.
+  text: |-
+    First into the fray whenever things are too dangerous, the D-Nurse is one of the most dependable drones on the market, designed to be able to extricate those in danger and provide life saving first aid from a distance. Its weaponry is for deterrence first and foremost, never wishing to engage in drawn out engagements. Rumors tell of an upgraded version that has vastly improved offensive capabilities, only deployed for their most valued clients known as the D-Medic.
+
+- name: Dragonfly
+  maker: Arasaka
+  core: NET Drone II
+  move: 6
+  movement: Air
+  size: Small
+  battery: 8
+  sdp: 15
+  sp: 11
+  combat: 14
+  summary: A flying insect with a hand cannon. It hits like a truck, and it’s easy to break.
+  versions:
+    - name: Factory
+      cost: 8600
+      free: 0
+      counter: DV21
+      text: It’s shaped like a large dragonfly, but it’s clearly a machine.
+      upgrades:
+        - name: Advanced Plating
+          text: 11 SP. Takes no Upgrade Slot.
+        - name: Advanced Combat AI
+          text: Gains Combat Number 14, and it tells friend from foe.
+        - name: Self-Security
+          text: Electrified Armour (2d6, non-lethal). +4 to Counter DV, and anyone who fails to Counter it is shocked, with no attack roll.
+        - name: Weapon Mount (Tech Upgraded)
+          text: Carries its Hellbringer and absorbs the recoil, so it doesn’t need BODY 10 and never jams.
+        - name: Popup Mount
+          text: The gun can be hidden without a Check, and comes out without an Action.
+      weapons:
+        - name: Magnum Opus Hellbringer
+          skill: Handgun
+          damage: 5d6
+          rof: 1
+          ammo: 3
+          quality: Standard
+        - name: Electrified Armour
+          skill: None
+          damage: 2d6 (non-lethal)
+          rof: None
+          ammo: None
+          quality: None
+  text: |-
+    The best friend of the Arasaka field agent, these drones are often seen flitting about secure locations, packing Magnum Opus Hellbringers to enable lethal levels of damage from a very small frame in the blink of an eye.
+
+- name: GRAF3
+  group: general
+  maker: Zhirafa
+  core: NET Drone I
+  move: 4
+  movement: Ground
+  battery: 8
+  sdp: 50
+  sp: 11
+  summary: A walking crane shaped like a giraffe, for heavy construction. There’s a toy version too.
+  versions:
+    - name: Construction Platform
+      cost: 5000
+      free: 0
+      text: Its neck is a crane that lifts up to five tons, and it hurts if it hits you.
+      upgrades:
+        - name: Advanced Plating
+          text: 11 SP. Takes no Upgrade Slot.
+        - name: Heavy Duty, twice
+          text: +20 SDP, BODY 12, and 6d6 ramming damage.
+        - name: Weapon Mount
+          text: Its neck counts as a Very Heavy Melee Weapon.
+      weapons:
+        - name: Neck / Very Heavy Melee
+          skill: Melee Weapon
+          damage: 4d6
+          rof: 1
+          ammo: None
+          quality: Standard
+    - name: My First GRAF3
+      cost: 100
+      free: 1
+      core: Toy Drone
+      sdp: 30
+      sp: 0
+      text: A 1 m/yd tall toy version, made by Concept Mechanics. It can’t lift anything.
+  text: |-
+    **Rebuilding, recovering, and revolutionizing!**
+
+    The third generation of the prolific GRAF line, the GRAF3 forms the foundation of postwar construction. The GRAF3 Construction Platform comes equipped with the tools required for heavy construction and reclamation, including a fully functioning crane capable of lifting up to five tons.
+
+    The GRAF3 is guaranteed to truck through any task thrown at it using a combination of proprietary hydraulic systems and myomar muscle fibers to make this behemoth the most durable and reliable construction machine on the market.
+
+    And with Zhirafa’s patented Hex-Lok™ system, you can augment your GRAF3 with hundreds of additional tools to suit any possible industrial need. Remember, an investment in a GRAF3 Construction Platform is an investment in your future!
+
+    **My First GRAF3**
+
+    You might be too young to build, maintain, and pilot a real industrial drone, but with My First GRAF3, you can prepare for your future as an engineer and have hours of fun! This three-foot tall version of the Zhirafa GRAF3 is made from durable, space-age plastics and will respond to your every command! Need to convince your parents? Just tell them how assembling and operating My First GRAF3 will help prepare you for a job as an engineer or industrial drone pilot better than any other educational toy on the market. Remember, if it isn’t My First GRAF3 from Concept Mechanics, break it and demand your parents buy you the real thing!
+
+- name: Observer
+  group: general
+  maker: Concept Mechanics
+  core: Toy Drone
+  move: 6
+  movement: Air
+  size: Small
+  battery: 8
+  sdp: 15
+  sp: 0
+  summary: A flying camera that follows you around and records your memories.
+  versions:
+    - name: Factory
+      cost: 100
+      free: 1
+      text: Its camera records up to an hour of video and sound, with no upgrade. As a Toy Drone, being Small gives it no Stealth bonus.
+  text: |-
+    Everyone loves a camera. They’re how we record memories to relive later and to share with friends and family. How much better would it be if your camera could move on its own and record your memories for you? That’s the idea behind the Concept Mechanics Observer. The Observer is a flying drone with four rotors and a powerful camera capable of recording high quality sound and video. You can control your Observer directly via an Agent, seeing everything it sees on your screen, or you can tell it to fly around you, recording whatever you tell it to. Just be careful! Your local or Corporate government might have rules about where you can fly your Observer and what you can record! You don’t want to break any rules!
+
+- name: Mandroid
+  group: general
+  maker: Zhirafa
+  core: NET Drone II
+  move: 4
+  movement: Ground
+  battery: 8
+  sdp: 30
+  sp: 7
+  combat: 10
+  summary: A household robot that cooks, cleans and talks. It can hold a gun too.
+  versions:
+    - name: Factory
+      cost: 6600
+      free: 0
+      text: A bipedal drone built to mimic a human. It can wield weapons like one, but they’re sold separately.
+      upgrades:
+        - name: Basic Plating
+          text: 7 SP. Takes no Upgrade Slot.
+        - name: Manipulators (Tech Upgraded)
+          text: Two arms that can hold weapons like human ones, with the tools for the chores.
+        - name: Semi-Autonomous
+          text: Follows orders with several steps, such as cooking or cleaning.
+        - name: Basic Combat AI
+          text: Gains Combat Number 10.
+        - name: Bonus Sensors
+          text: 3 free Option Slots for cybereye and cyberaudio options.
+        - name: Drone Speaker
+          text: Its voice. It’s gear, so it takes no Upgrade Slot.
+      weapons:
+        - name: Fists / Brawling
+          skill: Brawling
+          damage: 3d6
+          rof: 2
+          ammo: None
+          quality: None
+  text: |-
+    > The beauty of Biomimicry has come for humanity, and now it’s in your living room. All of the convenience of the old household bots without needing to root around the junkyard for a pre-war Domitic System. They can cook, clean, and perform all of those other low-skill chores you would rather not do yourself. And with their top of the line SAAI, they can even think and talk to you. Welcome to the future!
+    >
+    > — Excerpt from Zhirafa’s latest “Young Engineer’s Corner”
+
+- name: Bumblebee
+  maker: Zetatech
+  core: NET Drone I
+  move: 8
+  movement: Air
+  battery: 8
+  sdp: 15
+  sp: 7
+  combat: 10
+  summary: A flying drone with rotors and a gun, from a cheap one to a small armored spy.
+  upgrades:
+    - name: Basic Combat AI
+      text: Gains Combat Number 10.
+  versions:
+    - name: Hornet
+      cost: 1500
+      free: 0
+      core: Agent Drone
+      move: 6
+      sp: 0
+      text: A large aerial drone capable of mounting a small firearm. Powered by two large rotors. Its gun is sold separately.
+      upgrades:
+        - name: Weapon Mount
+          text: For any pistol.
+    - name: Falcon
+      cost: 3500
+      free: 0
+      text: Combat ready aerial assault drone, powered by four large rotors. Its gun is sold separately.
+      upgrades:
+        - &beeplating
+          name: Basic Plating
+          text: 7 SP. Takes no Upgrade Slot.
+        - &beefast
+          name: Faster Movement
+          text: +2 MOVE.
+        - name: Weapon Mount
+          text: For any pistol or SMG.
+    - name: Recon
+      cost: 7500
+      free: 0
+      core: NET Drone II
+      size: Small
+      sp: 11
+      text: Four rotors, and roughly the size of a book. Its camera records up to an hour of footage. Its gun is sold separately.
+      upgrades:
+        - name: Advanced Plating
+          text: 11 SP. Takes no Upgrade Slot.
+        - *beefast
+        - name: Weapon Mount
+          text: For any one-handed gun without a BODY requirement.
+        - name: Bonus Sensors
+          text: 3 Option Slots for cybereye and cyberaudio options. 1 is free.
+        - name: Low Light/Infrared/UV
+          text: No penalties from darkness, smoke or fog. Takes 2 Option Slots.
+  text: |-
+    A flying drone capable of combat and recon.
+
+- name: Guardian
+  maker: Zhirafa
+  core: NET Drone I
+  move: 4
+  movement: Ground
+  battery: 8
+  sdp: 30
+  sp: 11
+  combat: 14
+  summary: A humanoid that holds weapons with real hands. The police and SWAT use it.
+  upgrades:
+    - name: Manipulators (Tech Upgraded)
+      text: Two arms that can hold and reload weapons like human ones.
+  versions:
+    - name: Police
+      cost: 4000
+      free: 0
+      sp: 7
+      text: Armored police drone that can carry shoulder weapons. They’re sold separately.
+      upgrades:
+        - name: Basic Plating
+          text: 7 SP. Takes no Upgrade Slot.
+        - &guardai
+          name: Advanced Combat AI
+          text: Gains Combat Number 14, and it tells friend from foe.
+        - &guardeyes
+          name: Bonus Sensors
+          text: MonoVision, with 3 free Option Slots for cybereye and cyberaudio options.
+    - name: SWAT
+      cost: 7600
+      free: 0
+      core: NET Drone II
+      sdp: 40
+      text: Heavy SWAT drone. Comes with a bulletproof shield that can be used as cover, and can be repaired or replaced. Its weapons are sold separately.
+      upgrades:
+        - &guardplate
+          name: Advanced Plating
+          text: 11 SP. Takes no Upgrade Slot.
+        - *guardai
+        - *guardeyes
+        - name: Heavy Duty
+          text: +10 SDP and BODY 10.
+        - name: Bulletproof Shield
+          text: 10 HP. Always takes up one arm.
+    - name: Duelist
+      cost: 3500
+      free: 1
+      combat: 10
+      text: Two legs, two arms, torso and head. It can operate most weapons with its human-like hands. They’re sold separately.
+      upgrades:
+        - *guardplate
+        - name: Basic Combat AI
+          text: Gains Combat Number 10.
+  text: |-
+    Anthropomorphic combat drone with two legs, two arms, torso and head. It has no weapon mounts, but can operate most weapons with human-like hands and can reload them.
+
+- name: Doberman 500
+  maker: KTech
+  core: NET Drone II
+  move: 8
+  movement: Ground
+  battery: 8
+  sdp: 30
+  sp: 11
+  combat: 14
+  summary: A guard dog that’s almost impossible to outrun. A cheaper one carries a gun.
+  versions:
+    - name: Factory
+      cost: 14600
+      free: 0
+      text: A medium-sized, four-legged combat drone. It bites, and it doesn’t let you run.
+      upgrades:
+        - name: Smart Design
+          text: +1 Upgrade Slot.
+        - name: Advanced Plating
+          text: 11 SP. Takes no Upgrade Slot.
+        - name: Advanced Combat AI
+          text: Gains Combat Number 14, and it tells friend from foe.
+        - name: Faster Movement, twice
+          text: +4 MOVE.
+        - name: Weapon Mount
+          text: Carries its jaws.
+        - name: Bonus Sensors
+          text: 3 Option Slots for cybereye and cyberaudio options. 1 is free.
+        - name: Radar/Sonar Implant
+          text: Its motion detector. Beeps when something new moves within 50 m/yds.
+        - name: Olfactory Boost
+          text: Track people by scent.
+      weapons:
+        - name: Jaws / Very Heavy Melee
+          skill: Melee Weapon
+          damage: 4d6
+          rof: 1
+          ammo: None
+          quality: Standard
+    - name: Hound
+      cost: 6050
+      free: 0
+      move: 6
+      sp: 7
+      combat: 10
+      text: A quadruped dog shaped drone with a light blade in its jaws, capable of delivering a nasty bite. Its gun is sold separately.
+      upgrades:
+        - name: Basic Plating
+          text: 7 SP. Takes no Upgrade Slot.
+        - name: Basic Combat AI
+          text: Gains Combat Number 10.
+        - name: Faster Movement
+          text: +2 MOVE.
+        - name: Weapon Mount, twice
+          text: One carries the blade in its jaws. The other is for a pistol, an SMG, an Assault Rifle or a Shotgun.
+      weapons:
+        - name: Bite / Light Melee
+          skill: Melee Weapon
+          damage: 1d6
+          rof: 2
+          ammo: None
+          quality: Standard
+  text: |-
+    Developed for SovOil, the Doberman 500 is KTech’s answer to unreliable security labor. This four-legged combat drone is designed to guard important people and deliver maximum punishment to anyone who dares to make a move against them. And unlike human employees, it can’t call in sick, take a bribe, or fall asleep on guard duty.
+
+    Its initial design was much more robotic in appearance, but during the evaluation phase it was refined into a much more organic shape, partially at the request of marketing, who wanted it to be more appealing. During initial testing, many variations of onboard systems were tried but were determined to be too cumbersome and so removed. Without bulky weapons systems, once the Doberman started moving, it proved almost impossible to outrun. Pleased by the speed, the systems KTech ended up cramming into the final model were ones easily compacted and hidden in the drone’s lean frame.
+
+    For SovOil, the KTech Doberman was everything they asked for and far more. As the last Corporate War started bleeding over into SovOil’s operations, they expanded their contract, allowing KTech to sell a limited number to business partners within their umbrella, mainly as incentives for high-ranking Execs. Today, some of those drones have found their way to the open market.
+
+- name: Flathead
+  maker: Militech
+  core: NET Drone II
+  move: 4
+  movement: Ground
+  size: Small
+  battery: 8
+  sdp: 30
+  sp: 11
+  combat: 10
+  summary: A six-legged spider that climbs walls and lets a Netrunner Jack In from afar.
+  versions:
+    - name: MT0D12
+      cost: 14000
+      free: 0
+      text: Its camera records up to an hour of footage. Its weapon is sold separately.
+      upgrades:
+        - name: Smart Design
+          text: +1 Upgrade Slot.
+        - name: Advanced Plating
+          text: 11 SP. Takes no Upgrade Slot.
+        - name: Basic Combat AI
+          text: Gains Combat Number 10.
+        - name: Climbing Legs
+          text: Climbs any solid surface, even walls and ceilings, at 2 m/yds of movement for each one it climbs.
+        - name: Weapon Mount
+          text: For any one-handed melee or ranged weapon without a BODY requirement.
+        - name: Bonus Sensors
+          text: 3 Option Slots for cybereye and cyberaudio options. 1 is free.
+        - name: Low Light/Infrared/UV
+          text: No penalties from darkness, smoke or fog. Takes 2 Option Slots.
+        - name: Cyberdeck Proxy (Tech Upgraded)
+          text: Adds an Option Slot for your Cyberdeck. A Netrunner controlling the drone can Jack In to a NET Architecture through it, if it’s within 2 m/yds of an access point. Moving it further away is an unsafe Jack Out.
+  text: |-
+    A six-legged spider drone, roughly the size of a chihuahua. Capable of combat, recon, and remote hacking. Like a spider, the Flathead can climb any solid surface, even walls and ceilings.
+
+- name: Minotaur
+  maker: Arasaka
+  core: NET Drone III
+  move: 4
+  movement: Ground
+  battery: 8
+  sdp: 70
+  sp: 18
+  combat: 14
+  summary: A huge walking war machine, with a machine gun, a grenade launcher and a blade.
+  versions:
+    - name: Factory
+      cost: 52000
+      free: 0
+      text: Large-sized bipedal, heavy combat drone.
+      upgrades:
+        - name: Smart Design, twice
+          text: +2 Upgrade Slots.
+        - name: Superior Plating
+          text: 13 SP. Takes no Upgrade Slot.
+        - name: Heavy Plating
+          text: +3 SP. An ACPA upgrade that only this drone has. Takes no Upgrade Slot.
+        - name: Extremely Durable, twice
+          text: +20 SDP and +2 SP. Takes no Upgrade Slot.
+        - name: Heavy Duty, twice
+          text: +20 SDP, BODY 12, and 6d6 ramming damage.
+        - name: Advanced Combat AI
+          text: Gains Combat Number 14, and it tells friend from foe.
+        - name: Weapon Mount, three times
+          text: One for each weapon. The HMG is Excellent, so it hits with 15. The Grenade Launcher has a Drum Magazine.
+        - name: Bonus Sensors
+          text: 3 Option Slots for cybereye and cyberaudio options. 1 is free.
+        - name: Low Light/Infrared/UV
+          text: No penalties from darkness, smoke or fog. Takes 2 Option Slots.
+      weapons:
+        - name: Militech Mk.31 HMG
+          skill: Autofire
+          damage: 4d6, up to 8d6
+          rof: 1
+          ammo: 100
+          quality: Excellent
+        - name: Grenade Launcher
+          skill: Heavy Weapons
+          damage: 6d6
+          rof: 1
+          ammo: 6
+          quality: Standard
+        - name: Very Heavy Melee
+          skill: Melee Weapon
+          damage: 4d6
+          rof: 1
+          ammo: None
+          quality: Standard
+  text: |-
+    Large-sized bipedal, heavy combat drone. Its Militech Mk.31 HMG spends 20 bullets each time it fires, and deals 4d6 damage plus 1d6 for each point you beat the DV by, up to 4. Reloading it takes two Actions.
+
+- name: Savannah Eagle
+  maker: Zhirafa
+  core: NET Drone III
+  move: 6
+  movement: Air
+  battery: 8
+  sdp: 30
+  sp: 7
+  combat: 10
+  summary: A cloaked gargoyle that swoops down on trespassers with an SMG and a scream.
+  versions:
+    - name: Factory
+      cost: 15600
+      free: 0
+      text: An eagle-inspired airborne drone with cloaking abilities. Its SMG takes Basic or Rubber Bullets.
+      upgrades:
+        - name: Basic Plating
+          text: 7 SP. Takes no Upgrade Slot.
+        - name: Heavy Duty (Tech Upgraded)
+          text: +15 SDP, BODY 11, and 5d6 ramming damage.
+        - name: Optical Camouflage
+          text: Cloaks after a minute without moving. Spotting it is a DV17 Perception Check, but Low Light/Infrared/UV and Radar/Sonar see it.
+        - name: Basic Combat AI
+          text: Gains Combat Number 10. It attacks whoever enters without a proper pass or badge.
+        - name: Weapon Mount, twice
+          text: One for each weapon.
+      weapons:
+        - name: SMG
+          skill: Handgun
+          damage: 2d6
+          rof: 1
+          ammo: 30
+          quality: Standard
+        - name: Shrieker
+          skill: Handgun
+          damage: CP:R page 349
+          rof: 1
+          ammo: 8
+          quality: Standard
+  text: |-
+    Sadly, these days espionage is all too common and home invasions are at an all-time high.
+
+    Thankfully, with the fall of the Old NET, protecting your home and/or business has become easier than ever!
+
+    Your home and/or business is your castle—protect it with the Savannah Eagle.
+
+    Like the gargoyles of the ancient European castles, the Savannah Eagle lurks in an overwatch position and guards the exterior or interior of any home, compound, factory, or other structure. Using state-of-the-art cloaking technology, the Savannah Eagle remains nearly undetectable until it detects unlawful trespassers.
+
+    Upon activation, the Savannah Eagle swoops down on the trespasser, unleashing a barrage of bullets from an integrated submachine gun and a disorienting sonic assault from an onboard Shrieker.
+
+- name: Savannah Panther
+  maker: Zhirafa
+  core: NET Drone III
+  move: 6
+  movement: Ground
+  battery: 8
+  sdp: 30
+  sp: 11
+  combat: 14
+  summary: A guard panther with claws and stun plates, and teargas for the crowds.
+  versions:
+    - name: Factory
+      cost: 15200
+      free: 0
+      text: A quadrupedal drone with the strength and mobility of a panther. Its launcher holds teargas or incendiary grenades.
+      upgrades:
+        - name: Advanced Plating
+          text: 11 SP. Takes no Upgrade Slot.
+        - name: Advanced Combat AI
+          text: Gains Combat Number 14, and it tells friend from foe.
+        - name: Faster Movement
+          text: +2 MOVE.
+        - name: Weapon Mount, three times
+          text: One for each weapon.
+      weapons:
+        - name: Claws / Heavy Melee
+          skill: Melee Weapon
+          damage: 3d6
+          rof: 2
+          ammo: None
+          quality: Standard
+        - name: Stun Plates / Stun Baton
+          skill: Melee Weapon
+          damage: 2d6 (non-lethal)
+          rof: 2
+          ammo: None
+          quality: Standard
+        - name: Grenade Launcher
+          skill: Heavy Weapons
+          damage: By grenade
+          rof: 1
+          ammo: 2
+          quality: Standard
+  text: |-
+    Growing up on The Street, Zhirafa CEO Artyom Sokolov quickly learned the truth of the world as a harsh and dangerous place—and things have only gotten worse in the Time of the Red. Violent crime, cyberpsychosis, and gang warfare threaten to turn our once orderly cities into chaotic war zones. What’s a law-abiding personal or Corporate citizen to do?
+
+    Protect yourself and your belongings with the Savannah Panther! Like its namesake, the Savannah Panther is a sleek and deadly hunter designed to patrol hallways and streets with equal effectiveness, ending conflicts before they begin.
+
+    Using a unique blend of hydraulic systems and myomar muscle fibers, the Savannah Panther chases down fast-moving targets and engages with carboglass claws or stun plates designed to neutralize threats quickly.
+
+    In the case of riots and gang warfare, the Savannah Panther comes equipped standard with a backmounted grenade launcher for launching teargas to deescalate the crowd.

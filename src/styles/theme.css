@@ -7008,6 +7008,12 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	margin: 0;
 	background: #39414d;
 }
+.sl-markdown-content .ab-inv-table--drones .ab-dronepic--none {
+	display: grid;
+	place-items: center;
+	color: #c9ced6;
+	font-size: 0.875rem;
+}
 .sl-markdown-content .ab-inv-table--drones .ab-dronepic--tall {
 	object-fit: cover;
 	object-position: top;

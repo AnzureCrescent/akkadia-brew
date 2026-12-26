@@ -61,22 +61,24 @@ const pictures = import.meta.glob<{ default: ImageMetadata }>('../../assets/dron
 export async function getDrones() {
 	const where = 'src/content/cyberpunk/drones.yaml';
 	const entries = (await getCollection('cpDrones')).sort((a, b) => Number(a.id) - Number(b.id));
-	const picture = (file: string) => pictures[`../../assets/drones/${file}`]?.default;
+	const picture = (file?: string) => (file ? pictures[`../../assets/drones/${file}`]?.default : undefined);
 	failOnProblems(where, [
 		...findDuplicates(
 			entries.map((e) => ({ name: e.data.name, where: `${where} (${e.data.name})` })),
 			'drone',
 			'Each one gets its own row, found by its name.',
 		),
-		...entries.filter((e) => !picture(e.data.picture)).map((e) => `${e.data.name}: there is no picture ${e.data.picture} in src/assets/drones/.`),
+		...entries.filter((e) => e.data.picture && !picture(e.data.picture)).map((e) => `${e.data.name}: there is no picture ${e.data.picture} in src/assets/drones/.`),
+		...entries.filter((e) => e.data.picture && !e.data.alt).map((e) => `${e.data.name}: its picture has no alt: text.`),
 	]);
 	return entries.map(({ data, rendered }) => ({
 		...data,
 		...CORES[data.core],
-		image: picture(data.picture)!,
+		// None yet for some drones: they show without it.
+		image: picture(data.picture),
 		// A figure taller than it's wide: the row shows it from the chest up. A whole standing one gets more height on the sheet.
-		bust: picture(data.picture)!.height > 1.3 * picture(data.picture)!.width,
-		tall: picture(data.picture)!.height > 2 * picture(data.picture)!.width,
+		bust: (picture(data.picture)?.height ?? 0) > 1.3 * (picture(data.picture)?.width ?? 1),
+		tall: (picture(data.picture)?.height ?? 0) > 2 * (picture(data.picture)?.width ?? 1),
 		cores: [...new Set(data.versions.map((v) => v.core ?? data.core))].join(' or '),
 		from: Math.min(...data.versions.map((v) => v.cost)),
 		// Each version with the drone's own numbers and weapons under its own.
@@ -86,6 +88,7 @@ export async function getDrones() {
 			range: CORES[v.core ?? data.core].range,
 			move: v.move ?? data.move,
 			movement: v.movement ?? data.movement,
+			size: v.size ?? data.size,
 			battery: v.battery ?? data.battery,
 			sdp: v.sdp ?? data.sdp,
 			sp: v.sp ?? data.sp,

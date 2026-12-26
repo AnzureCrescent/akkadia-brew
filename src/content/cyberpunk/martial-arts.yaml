@@ -48,7 +48,10 @@
   - vehicles
   - movement
   summary: Slam into people on a bike, skates, or a board, and ride the walls so shots miss.
-  text: This hard form uses raw momentum to turn movement into violence. Developed by street punks and urban riders, it turns skates, boards, and bikes into weapons on wheels.
+  text: |-
+    This hard form uses raw momentum to turn movement into violence. Developed by street punks and urban riders, it turns skates, boards, and bikes into weapons on wheels.
+
+    The maneuvers and tricks you can do on them are in [Bikes, Skates and Boards](/cyberpunk/vehicles/tricks/).
   moves:
   - name: Pavement Slam
     line: The street always hits harder
