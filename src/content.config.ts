@@ -1245,7 +1245,9 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			/** Its group (CYBERWARE_TYPES in src/lib/cyberpunk/cyberware.ts). */
-			type: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'cyberoptics', 'cyberaudio', 'internal', 'external', 'cyberarm', 'cyberfinger', 'cyberleg', 'cyberlimb']),
+			type: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'optics-foundation', 'cyberoptics', 'audio-foundation', 'cyberaudio', 'internal', 'external', 'cyberarm', 'cyberfinger', 'cyberleg', 'cyberlimb']),
+			/** A second group, for a piece that shows in two places. */
+			also: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'optics-foundation', 'cyberoptics', 'audio-foundation', 'cyberaudio', 'internal', 'external', 'cyberarm', 'cyberfinger', 'cyberleg', 'cyberlimb']).optional(),
 			/** Counts as Borgware: tagged, and takes the enhancements that fit any Borgware. */
 			borgware: z.boolean().default(false),
 			/** One price, or two for a cheaper and a better version. */

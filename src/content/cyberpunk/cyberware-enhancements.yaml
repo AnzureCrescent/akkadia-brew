@@ -21,3 +21,21 @@
     Once installed, both the Borgware Hardened Shielding and the chosen piece of Borgware cannot be rendered disabled, inoperable, or destroyed by electric shock, microwaver or EMP pulse, or any Non-Black ICE program effect.
 
     It doesn’t use an option slot, and you can install other enhancements on the same piece along with this one.
+
+- name: Reflex Tuner
+  fits: [Kerenzikov, Sandevistan]
+  cost: 1000
+  text: |-
+    Improves Speedware performance. **Requires Neural Link.**
+
+    **Kerenzikov:** Roll Initiative twice and take the higher result. You keep the +2 bonus.
+
+    **Sandevistan:** Upon Activation, the user is immediately placed at the top of the Initiative Queue for the duration of the effect. If multiple users activate Sandevistan, they are placed in order of their Initiative Scores.
+
+- name: Low-Impedance Cable
+  fits: [Interface Plugs, High Speed Interface Plugs, Neuroport]
+  cost: 500
+  text: |-
+    Low-resistance cables are a greater rarity after the 4CW, but for the dedicated cyberlinked user, they can provide quite the notable boost in data transfer speeds for operating certain complex technology.
+
+    **Interface Plug Cyberware Enhancement.** While utilizing the enhanced Interface Plug for operating any cyberlinked vehicle or similar machine, you gain a +1 bonus to the skill required to do so (Drive Land Vehicle, Drive Sea Vehicle, Pilot Air Vehicle, etc). When instead using the enhanced Interface Plug for connecting to a Cyberdeck actively being used for a Netrun, all of your rezzed Non-Black ICE programs gain a +1 bonus to their ATK or DEF (Your choice at start of netrun). This Cyberware Enhancement does not apply any bonus to using Smartgun Links or any similar smart-guided armaments.

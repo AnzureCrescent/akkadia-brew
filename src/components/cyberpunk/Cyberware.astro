@@ -62,7 +62,7 @@ const chips = [
 					</p>
 				)}
 				{g.pieces.map((p) => (
-					<details class="ab-inv" id={p.anchor} data-text={p.search} data-kinds={`${p.type}${p.borgware ? ' borgware' : ''}`}>
+					<details class="ab-inv" id={p.anchor} data-text={p.search} data-kinds={`${g.key}${p.borgware ? ' borgware' : ''}`}>
 						<summary class="ab-inv-row">
 							<span class="ab-inv__name">
 								{p.name}{' '}

@@ -15,7 +15,9 @@ const LABELS = {
 	neuralware: 'Neuralware',
 	chipware: 'Chipware',
 	speedware: 'Speedware',
+	'optics-foundation': 'Foundational Cyberoptics',
 	cyberoptics: 'Cyberoptics',
+	'audio-foundation': 'Foundational Cyberaudio',
 	cyberaudio: 'Cyberaudio',
 	internal: 'Internal cyberware',
 	external: 'External cyberware',
@@ -34,8 +36,8 @@ type Group = keyof typeof LABELS;
 export const CYBERWARE_PAGES: { slug: string; title: string; text: string; groups: Group[] }[] = [
 	{ slug: 'fashionware', title: 'Fashionware', text: 'Chrome for looking good.', groups: ['fashionware'] },
 	{ slug: 'neuralware', title: 'Neuralware', text: 'Neuroports, chips, speedware and the rest of what goes in your brain.', groups: ['neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware'] },
-	{ slug: 'cyberoptics', title: 'Cyberoptics', text: 'Cybereyes and their options.', groups: ['cyberoptics'] },
-	{ slug: 'cyberaudio', title: 'Cyberaudio', text: 'Chrome for your ears.', groups: ['cyberaudio'] },
+	{ slug: 'cyberoptics', title: 'Cyberoptics', text: 'Cybereyes and their options.', groups: ['optics-foundation', 'cyberoptics'] },
+	{ slug: 'cyberaudio', title: 'Cyberaudio', text: 'Chrome for your ears.', groups: ['audio-foundation', 'cyberaudio'] },
 	{ slug: 'internal', title: 'Internal cyberware', text: 'Chrome that goes inside your body.', groups: ['internal'] },
 	{ slug: 'external', title: 'External cyberware', text: 'Chrome that goes on the outside.', groups: ['external'] },
 	{ slug: 'cyberarms', title: 'Cyberarms', text: 'Arms, hands and cyberfingers, and their options.', groups: ['cyberarm', 'cyberfinger', 'cyberlimb'] },
@@ -80,7 +82,8 @@ export async function getCyberware() {
 			.map((x) => ({ ...x.data, html: x.rendered?.html ?? '' }));
 		return {
 			...e.data,
-			anchor: slugify(e.data.name),
+			// Ad blockers hide anything with "sponsored" in its id, so the Sponsored Cybereye is #cheap-cybereye.
+			anchor: slugify(e.data.name).replace(/^sponsored-/, 'cheap-'),
 			html: e.rendered?.html ?? '',
 			enhancements: own,
 			search: plain([e.data.name, e.data.summary, e.data.text, e.data.borgware ? 'borgware' : '', ...own.map((x) => `${x.name} ${x.text}`)].join(' ')),
@@ -93,7 +96,7 @@ export async function getCyberwarePage(slug: string) {
 	const page = CYBERWARE_PAGES.find((p) => p.slug === slug);
 	if (!page) throw new Error(`No cyberware category "${slug}" in CYBERWARE_PAGES (src/lib/cyberpunk/cyberware.ts).`);
 	const pieces = await getCyberware();
-	const groups = page.groups.map((key) => ({ key, label: LABELS[key], pieces: pieces.filter((p) => p.type === key) })).filter((g) => g.pieces.length);
+	const groups = page.groups.map((key) => ({ key, label: LABELS[key], pieces: pieces.filter((p) => p.type === key || p.also === key) })).filter((g) => g.pieces.length);
 	return { ...page, groups };
 }
 
@@ -103,7 +106,7 @@ export async function getCyberwareCards() {
 	const pieces = await getCyberware();
 	const problems: string[] = [];
 	const cards = CYBERWARE_PAGES.map((p) => {
-		const has = pieces.some((x) => p.groups.includes(x.type));
+		const has = pieces.some((x) => p.groups.includes(x.type) || (x.also && p.groups.includes(x.also)));
 		const open = docs.has(`cyberpunk/cyberware/${p.slug}`);
 		if (has && !open) problems.push(`${p.title} has cyberware but no page. Add src/content/docs/cyberpunk/cyberware/${p.slug}.mdx and its sidebar entry.`);
 		return open ? { title: p.title, text: p.text, href: `/cyberpunk/cyberware/${p.slug}/` } : { title: p.title, text: 'None for now.' };

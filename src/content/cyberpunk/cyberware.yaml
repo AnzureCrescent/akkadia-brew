@@ -2,9 +2,11 @@
 # See src/lib/cyberpunk/cyberware.ts. Enhancements are in cyberware-enhancements.yaml.
 #   name:     the cyberware
 #   type:     where it goes: fashionware, neuroport, neural-foundation, neuralware, chipware or speedware (all five
-#             show on the neuralware page), cyberoptics, cyberaudio, internal, external, cyberarm,
+#             show on the neuralware page), optics-foundation or cyberoptics (both on the cyberoptics page),
+#             audio-foundation or cyberaudio (both on the cyberaudio page), internal, external, cyberarm,
 #             cyberfinger (shows on the cyberarms page), cyberleg, or cyberlimb (shows on both the cyberarms and
 #             the cyberlegs pages)
+#   also:     a second type, for a piece that shows in two places, like the MicroWaldo (optional)
 #   borgware: true if it counts as Borgware, which tags it and shows the enhancements that fit any Borgware (optional)
 #   cost:     eurobucks, or two prices in brackets, like [500, 1000] (the price word is worked out)
 #   hl:       0 or the Humanity Loss dice, like 2d6 (the average is worked out), 1d6/2 rounded down or 1d6/2 rounded up
@@ -195,7 +197,7 @@
   text: |-
     This neck-mounted port connects a Cyberdeck directly into the body, dramatically increasing its range.
 
-    **Neuralware. Requires [Neuroport](#neuroport).** An additional specialized port is installed into the back of the user’s neck for the insertion of a Cyberdeck. By 2070, all Cyberdecks are available in Neuroport Cyberdeck Port-compatible versions at the same price as more traditional formats, although such decks can’t accept Hardware options. Any Cyberdeck compatible with a Neuroport Cyberdeck Port can be installed/uninstalled into said Port as an Action.
+    **Neuralware Option. Requires [Neuroport](#neuroport).** An additional specialized port is installed into the back of the user’s neck for the insertion of a Cyberdeck. By 2070, all Cyberdecks are available in Neuroport Cyberdeck Port-compatible versions at the same price as more traditional formats, although such decks can’t accept Hardware options. Any Cyberdeck compatible with a Neuroport Cyberdeck Port can be installed/uninstalled into said Port as an Action.
 
     While installed, the user is considered fully connected to the Cyberdeck and it gains the benefits of any hardware installed in their Bodyweight (or similar) suit.
 
@@ -336,7 +338,7 @@
   hl: 0
   summary: +10 maximum Humanity, and it stacks.
   text: |-
-    **Neuralware.** The user's maximum humanity is increased by 10. Multiple installments stack. This increase in humanity cannot raise your EMP stat above 8.
+    **Neuralware Option.** The user's maximum humanity is increased by 10. Multiple installments stack. This increase in humanity cannot raise your EMP stat above 8.
 
 - name: Cortex Bomb
   type: neuralware
@@ -367,7 +369,7 @@
 
     Either way, you’ll want DeathTrance, the only Neuralware option guaranteed to slow your body’s vitals down without slowing you down. Pick up DeathTrance today and be ready for your next zombie prom!
 
-    **Neuralware.** When activated as an Action, the user’s heartbeat, respiration, and other vital signs slow to an almost imperceptible rate. Appearance-wise, the user seems functionally dead and takes a -4 to all Actions.
+    **Neuralware Option.** When activated as an Action, the user’s heartbeat, respiration, and other vital signs slow to an almost imperceptible rate. Appearance-wise, the user seems functionally dead and takes a -4 to all Actions.
 
     While DeathTrance is active, and the user is actively pretending to be dead, their life functions can only be detected with a DV17 Medical Tech, or a DV21 Criminology, Deduction, or Perception Check. This DeathTrance state can be exited by the user at any time without an Action. Repeated use can permanently affect the skin’s pallor.
 
@@ -378,7 +380,7 @@
   hl: 4d6
   summary: Holds back the Humanity Loss from hurting others, until it’s full.
   text: |-
-    **Neuralware option.** Whenever the user would suffer humanity loss for actions taken against another living creature (such as torture, murder of an innocent, or other such things), that humanity loss is reduced to 0, but each die of humanity loss they take is stored inside of the Pacifier. Once the Pacifier has stored a number of dice equal to ½ the user’s WILL (rounded down), it cannot prevent further humanity loss until the user spends 1 week resting, after the Pacifier is reduced to 0 dice.
+    **Neuralware option.** Whenever the user would suffer humanity loss for actions taken against another living creature (such as torture, murder of an innocent, or other such things), that humanity loss is reduced to 0, but each die of humanity loss they take is stored inside of the Pacifier. Once the Pacifier has stored a number of dice equal to ½ the user’s WILL (rounded down), it cannot prevent further humanity loss until the user spends 1 week resting. A week of rest empties the Pacifier, reducing it to 0 dice.
 
     If the user takes any humanity loss while the Pacifier is full or has either their neural link or Pacifier affected by an EMP or similar effect, they take humanity loss equal to 6 times the number of dice stored in the Pacifier, instantly emptying it.
 
@@ -417,7 +419,7 @@
   text: |-
     Implant that increases the brain’s capacity to store and process information related to Netrunning.
 
-    **Neuralware. Requires [Neuroport Cyberdeck Port](#neuroport-cyberdeck-port).** Each installation contains a Hardware-only Option Slot for Cyberdeck Hardware. All Hardware installed in a user’s Ex-Disks are considered to be installed in any Cyberdeck installed in a user’s Neuroport Cyberdeck Port. A user with two or more Ex-Disks gains one additional NET Action every turn while physically connected to an Access Point manually via their Personal Link (Interface Plug).
+    **Neuralware Option. Requires [Neuroport Cyberdeck Port](#neuroport-cyberdeck-port).** Each installation contains a Hardware-only Option Slot for Cyberdeck Hardware. All Hardware installed in a user’s Ex-Disks are considered to be installed in any Cyberdeck installed in a user’s Neuroport Cyberdeck Port. A user with two or more Ex-Disks gains one additional NET Action every turn while physically connected to an Access Point manually via their Personal Link (Interface Plug).
 
 - name: Hardware Neural Shielding
   type: neuralware
@@ -449,7 +451,7 @@
   text: |-
     Since you’re already pretty hefty rigged with electronics, it needs surprisingly low additional hardware, as it runs partially active in the background processing of your Biosystem. Are you sure about this?
 
-    **Borgware. Neuralware Option.** May only be installed in a Full Body Conversion. While installed any cyberware-integrated Cyberdeck is considered to be capable of hosting a single Imp for 4 Program Slots.
+    **Borgware. Neuralware Option.** May only be installed in a Full Body Conversion. While installed any cyberware-integrated Cyberdeck is considered to be capable of hosting a single Imp for 4 Program Slots. A second installation lets it host a second Imp, for another 4 Program Slots.
 
 - name: Interface Plugs
   type: neuralware
@@ -494,6 +496,7 @@
 
 - name: Raven Microcybernetics MicroWaldo
   type: neuralware
+  also: cyberarm
   install: Clinic
   cost: 1000
   hl: 2d6
@@ -519,7 +522,7 @@
   text: |-
     Advances in remote controls have enabled any corporate overseer, media, or security admin to have precise control of any automaton.
 
-    **Neuralware.** When controlling a drone, either via direct connection or while netrunning, this cyberware grants a +2 bonus to all Skill Checks made as part of operating it, but only if the user has Interface Rank 4 or an Electronics/Security Tech Skill Base of 14 or higher (excluding the bonuses from any Skill Chips).
+    **Neuralware Option.** When controlling a drone, either via direct connection or while netrunning, this cyberware grants a +2 bonus to all Skill Checks made as part of operating it, but only if the user has Interface Rank 4 or an Electronics/Security Tech Skill Base of 14 or higher (excluding the bonuses from any Skill Chips).
 
 - name: Self-ICE
   type: neuralware
@@ -530,9 +533,9 @@
   text: |-
     Intrusion countermeasure electronics system designed to harden the user against Quickhacks.
 
-    **Neuralware.** With each installation (maximum 3), a single Passwall is placed into the user’s Neuroport, providing an additional line of defense.
+    **Neuralware Option.** Each installation puts its own Passwall into the user’s Neuroport, as an additional line of defense. A user can have up to 3 installations, counting all classes of Self-ICE together.
 
-    Additionally, with each installation of Self-ICE, the DV of all Passwalls in the user’s Neuroport is improved, from DV6 with the first installation, to DV8 with the second, capping out at DV10 with a third installation.
+    This Passwall is DV6 if it’s the user’s only Self-ICE, DV8 if they have two installed, and DV10 if they have three. Self-ICE of any class counts for this, but each Passwall uses the DV of its own class. For example, a user with one Self-ICE and one Self-ICE Class III has a DV8 Passwall and a DV12 Passwall.
 
 - name: Self-ICE Class II
   type: neuralware
@@ -543,9 +546,9 @@
   text: |-
     Intrusion countermeasure electronics system designed to harden the user against Quickhacks.
 
-    **Neuralware.** With each installation (maximum 3), a single Passwall is placed into the user’s Neuroport, providing an additional line of defense.
+    **Neuralware Option.** Each installation puts its own Passwall into the user’s Neuroport, as an additional line of defense. A user can have up to 3 installations, counting all classes of Self-ICE together.
 
-    Additionally, with each installation of Self-ICE, the DV of all Passwalls in the user’s Neuroport is improved, from DV8 with the first installation, to DV10 with the second, capping out at DV12 with a third installation.
+    This Passwall is DV8 if it’s the user’s only Self-ICE, DV10 if they have two installed, and DV12 if they have three. Self-ICE of any class counts for this, but each Passwall uses the DV of its own class. For example, a user with one Self-ICE and one Self-ICE Class II has a DV8 Passwall and a DV10 Passwall.
 
 - name: Self-ICE Class III
   type: neuralware
@@ -556,9 +559,9 @@
   text: |-
     Intrusion countermeasure electronics system designed to harden the user against Quickhacks.
 
-    **Neuralware.** With each installation (maximum 3), a single Passwall is placed into the user’s Neuroport, providing an additional line of defense.
+    **Neuralware Option.** Each installation puts its own Passwall into the user’s Neuroport, as an additional line of defense. A user can have up to 3 installations, counting all classes of Self-ICE together.
 
-    Additionally, with each installation of Self-ICE, the DV of all Passwalls in the user’s Neuroport is improved, from DV10 with the first installation, to DV12 with the second, capping out at DV14 with a third installation.
+    This Passwall is DV10 if it’s the user’s only Self-ICE, DV12 if they have two installed, and DV14 if they have three. Self-ICE of any class counts for this, but each Passwall uses the DV of its own class. For example, a user with one Self-ICE and one Self-ICE Class III has a DV8 Passwall and a DV12 Passwall.
 
 - name: Signal Amplifier
   type: neuralware
@@ -580,7 +583,7 @@
   text: |-
     Corporate kill squads are sometimes described as ‘sheep’ that just follow their orders without question. Nowadays, those sheep can see, hear, and think as a single hive mind while hunting you down.
 
-    **Neuralware.** This cyberware requires linking to the Neuroport of at least one other user with this installed for either user’s to function. Linking to another Neuroport requires being within 6m/yds of the other user for at least 9 seconds (3 Rounds), and must be done voluntarily by both users. The link remains active for 24 hours or until either user cuts the connection, whichever comes first. Up to 6 users can be linked between each other in a single network simultaneously.
+    **Neuralware Option.** This cyberware requires linking to the Neuroport of at least one other user with this installed for either user’s to function. Linking to another Neuroport requires being within 6m/yds of the other user for at least 9 seconds (3 Rounds), and must be done voluntarily by both users. The link remains active for 24 hours or until either user cuts the connection, whichever comes first. Up to 6 users can be linked between each other in a single network simultaneously.
 
     While linked users are within 20m/yds of each other, regardless of line of sight, all linked users gain a +1 Complementary Bonus they may use once per Round on any Skill Check. Additionally, all linked users benefit from any cyberware that at least one other linked user has active which boosts their ability to perceive others, detect movement, scan for signals, or otherwise enhances external senses. Bonuses from any such cyberware can only apply once to each user, and do not stack from installations on multiple linked users. Linked users do not benefit from any other linked user’s cyberware which negates the effects of any Critical Injury or other similar affliction.
 
@@ -757,24 +760,513 @@
 
     When activated as an Action, the user adds +3 to any Initiative Roll they make in the next minute, after which Sandevistan cannot be activated again for an hour. Only a single piece of Speedware can be installed into a user at a time. Requires [Neural Link](#neural-link).
 
+- name: Basic Kiroshi Optics
+  type: optics-foundation
+  install: Hospital
+  cost: 500
+  hl: 4d6
+  summary: A pair of eyes with 3 Option Slots each and a built-in Chyron.
+  text: |-
+    Paired Cybereyes. They must be installed together and count as a single item for the purposes of Cost and Humanity Loss but not Critical Injuries or repair. Each Cybereye has 3 Option Slots for Cyberoptic options. Each comes pre-installed with a Chyron that doesn’t cost any Humanity Loss or take up a Cybereye Option Slot. The Chyron cannot be removed without destroying the Cybereyes beyond repair.
+
+- name: Cybereye
+  type: optics-foundation
+  install: Clinic
+  cost: 100
+  hl: 2d6
+  summary: What Cybereye Options go in. 3 Option Slots.
+  text: |-
+    All following options are installed in an artificial eye that replaces a meat one. Each Cybereye has 3 Option Slots for Cybereye Options.
+
+    Some options must be paired to work properly (purchased twice and installed in two different Cybereyes on a user). Humanity Loss is calculated separately for each purchase.
+
+- name: Cyclops International Bug Eye
+  type: optics-foundation
+  borgware: true
+  install: Hospital
+  cost: 500
+  hl: 4d6
+  summary: One oversized eye with 5 Option Slots.
+  text: |-
+    Want a cool look loaded with cyberoptic option potential? Then the Cyclops International Bug Eye is for you! This stylish oversized cybereye comes in a variety of appearances, including smooth Chrome Dometastic, gorgeous Chromatic Multi-Faceted, and the ever-popular “Cyberpsycho” Bulge!
+
+    **Borgware.** An oversized Cybereye resembling the bulging optical organ of an insect. Contains 5 slots for Cybereye Options.
+
+- name: Eagle Eye
+  type: optics-foundation
+  borgware: true
+  install: Hospital
+  cost: 1000
+  hl: 4d6
+  summary: "Three lenses, one at a time: sight in the dark, +2 to long shots or +2 to Aimed Shots. 2 Option Slots."
+  text: |-
+    A cybereye with advanced focusing hardware and targeting software. It looks like a metal eyepatch, until a fight starts. Then the patch flips open and three lenses spin around in the socket until the one you want clicks into place.
+
+    **Borgware.** Cybereye. It has the three lenses below already built in. Only one works at a time, so their bonuses never add up. Once per Turn, you can rotate to a different lens without using an Action. The lenses don’t take up any Option Slots, and they work even if you only have one Eagle Eye. It also has 2 Option Slots for other Cybereye Options.
+
+    **Low Light/Infrared/UV:** Works like the [Low Light/Infrared/UV](#low-light-infrared-uv) option.
+
+    **Improved TeleOptics:** Grants +2 to shots made between 50 m/yds and 800 m/yds away.
+
+    **Improved Targeting Scope:** Grants +2 to Aimed Shots.
+
+    This cyberware does not stack with **UV/IR or Low-Light/Night Vision** options, nor with **Targeting Scope** or **TeleOptics** cyberware of any kind, and you can’t install another option inside it that gives the same bonus.
+
+- name: Kiroshi Mk. II Cybereyes
+  type: optics-foundation
+  install: Hospital
+  cost: 1000
+  hl: 4d6
+  summary: Excellent Quality pair with 4 Option Slots each. A Tech Upgrade counts for both.
+  text: |-
+    Excellent Quality Paired Cybereyes. They must be installed together and count as a single item for Cost and Humanity Loss, but not Critical Injuries or repair. Each Cybereye has 4 Option Slots for Cyberoptic options. If a Tech upgrades the Kiroshi Mk. II Cybereyes, both Cybereyes gain the benefit of the upgrade.
+
+- name: Kiroshi Mk. III Cybereyes
+  type: optics-foundation
+  install: Hospital
+  cost: 500
+  hl: 2d6
+  summary: One eye with 4 Option Slots.
+  text: |-
+    Cybereye. Does not have to be paired. Some Cyberoptic Options must be paired. **Has 4 Option Slots for Cyberoptic Options.**
+
+- name: Kiroshi MonoVision
+  type: optics-foundation
+  borgware: true
+  install: Hospital
+  cost: 500
+  hl: 4d6
+  summary: A visor in place of both eyes. 3 Option Slots, and every option counts as paired.
+  text: |-
+    Tired of having to pair your cyberoptics in two boring ceramic, metal, and plastic orbs? Well, never fear! The Kiroshi MonoVision replaces your entire optic ridge and both eye sockets with a single, wide-angle cyberoptic to give you the cool, visored look popular with influencers across the world!
+
+    **Borgware.** Artificial Cybereye visor which replaces two meat eyes with a single wide-angle cyberoptic. Cannot be installed in a MultiOptic Mount. Contains 3 slots for Cybereye Options. When Cybereye Options are installed into the MonoVision they always count as if they were paired. If a user with MonoVision as their only source of sight receives the Lost Eye Critical Injury, its effect, including the Base Death Save Penalty, is doubled.
+
+- name: MultiOptic Mount
+  type: optics-foundation
+  borgware: true
+  install: Hospital
+  cost: 1000
+  hl: 4d6
+  summary: Room for up to 5 more Cybereyes.
+  text: |-
+    **Borgware.** User can mount up to 5 additional Cybereyes into the MultiOptic Mount. **Cybereyes sold and installed separately.** User can only have one MultiOptic Mount installed.
+
+- name: Sponsored Cybereye
+  type: optics-foundation
+  install: Clinic
+  cost: 50
+  hl: 2d6
+  summary: A cheap eye with 2 Option Slots, a built-in Chyron and pop-ups.
+  text: |-
+    Want to stream your favorite Garden Patch straight to your eyeballs but can’t afford a new Cybereye? The Sponsored Cybereye is just about the cheapest piece of chrome on the market! You’re constantly being bombarded by advertisements anyway, so why shouldn’t you subsidize your cybernetic optics with the occasional pop-up?
+
+    **Artificial eye that replaces a meat one.** A Sponsored Cybereye has 2 Option Slots for Cybereye options and comes preinstalled with the Chyron Cybereye option. The Chyron doesn’t cost any extra Humanity Loss and does not take up an Option Slot, but cannot be removed without destroying the Cybereye beyond repair.
+
+    Up to once per waking hour, whenever the GM desires, quite possibly at the worst moment, the Chyron subscreen in your vision will be served an advertisement from a company sponsoring the Cybereye. Until you spend an Action to close the ad, you take −1 to all Checks requiring vision. On the upside, these ads may contain limited-time-only deals you legitimately might want, like 5eb off your next can of Smash if you first buy one and finish it in one chug in front of an Oasis clerk within the next 10 minutes.
+
+- name: Anti-Dazzle
+  type: cyberoptics
+  install: Mall
+  cost: 100
+  hl: 1d6/2 rounded up
+  summary: Flashes of light can’t blind you. Needs a pair.
+  text: |-
+    **Cybereye Option.** User is immune to blindness or other effects caused by dangerous flashes of light, like those of a flashbang. **Requires two [Cybereyes](#cybereye) and must be paired.**
+
+- name: Chipware Compartment
+  type: cyberoptics
+  install: Clinic
+  cost: 100
+  hl: 1d6
+  summary: Hides up to four pieces of chipware in your eye. Takes 3 slots.
+  text: |-
+    **Cybereye Option.** Compartment can conceal up to four pieces of chipware without a Check. Chipware can be easily removed as an Action by spinning the eye in its socket. **Requires a [Cybereye](#cybereye) and takes 3 Option Slots.**
+
+- name: Chyron
+  type: cyberoptics
+  install: Mall
+  cost: 100
+  hl: 1d6/2 rounded up
+  summary: A small screen in your vision for messages and video.
+  text: |-
+    **Cybereye Option.** Projects a tiny subscreen into user’s normal field of vision for messages, video, etc. from a user’s other cyberware or electronics. Picture in a picture for real life. **Requires a [Cybereye](#cybereye).**
+
+- name: Color Shift
+  type: cyberoptics
+  install: Mall
+  cost: 100
+  hl: 1d6/2 rounded up
+  summary: Change your eye’s color and pattern as an Action.
+  text: |-
+    **Cybereye Option.** Cosmetic upgrade allows unlimited color and pattern changes to be made as an Action. Eye can optionally be temperature sensitive or reactant to hormone changes in the body. **Requires a [Cybereye](#cybereye).**
+
+- name: Dartgun
+  type: cyberoptics
+  install: Clinic
+  cost: 500
+  hl: 1d6/2 rounded up
+  summary: A Dartgun with one shot, hidden in your eye. Takes 3 slots.
+  text: |-
+    **Cybereye Option.** Dartgun Exotic Weapon, with only a single shot in the clip, concealed inside the Cybereye. **Requires a [Cybereye](#cybereye) and takes 3 Option Slots.**
+
+- name: Eye-Light
+  type: cyberoptics
+  install: Mall
+  cost: 50
+  hl: 1d6/2 rounded up
+  summary: A flashlight in your eye.
+  text: |-
+    **Cybereye Option.** Allows your eye to function as a hands-free flashlight. **Requires a [Cybereye](#cybereye).**
+
+- name: Hardened Cybereye Casing
+  type: cyberoptics
+  install: Clinic
+  cost: 500
+  hl: 1d6
+  summary: EMP, microwavers and Non-Black ICE can’t shut your eye down.
+  text: |-
+    You didn’t dig out your eyeballs and install cyberoptics just to watch the world go dark because someone blasted off an EMP or hit you with a stray Microwaver pulse.
+
+    Get this and never worry about being left in the dark again. Unless you didn’t take a low-light upgrade or something and it is actually dark out.
+
+    **Cybereye Option.** Cybereye’s internals are hardened to military standards. Cybereye and installed options cannot be rendered disabled, inoperable, or destroyed by electric shock, microwaver or EMP pulses, or any Non-Black ICE program effect.
+
+- name: Image Enhance
+  type: cyberoptics
+  install: Mall
+  cost: 500
+  hl: 1d6
+  summary: +2 to Perception, Lip Reading and Conceal/Reveal Object by sight. Needs a pair.
+  text: |-
+    **Cybereye Option.** User adds +2 to their Perception, Lip Reading, and Conceal/Reveal Object Skills for Checks which include sight. **Requires two [Cybereyes](#cybereye) and must be paired. Multiple installations of this option provide user no additional benefit.**
+
+- name: Kiroshi Dodgeball
+  type: cyberoptics
+  install: Clinic
+  cost: 1000
+  hl: 2d6
+  summary: +1 to Brawling, Melee Weapon and Martial Arts. Needs a pair.
+  text: |-
+    **Cybereye Option.** Adds +1 to Brawling, Melee Weapon, and Martial Arts checks. **Requires two [Cybereyes](#cybereye) and must be paired.**
+
+- name: Low Light/Infrared/UV
+  type: cyberoptics
+  install: Mall
+  cost: 500
+  hl: 1d6
+  summary: No penalties from darkness, smoke or fog. Needs a pair, 2 slots in each.
+  text: |-
+    **Cybereye Option.** Reduces penalties imposed by darkness and other intangible obscurement, like smoke, fog, etc. to 0. User can distinguish hot meat from cold metal but cannot see through anything that could provide cover. **Requires two [Cybereyes](#cybereye), must be paired, and takes 2 Option Slots per Cybereye.**
+
+- name: MicroOptics
+  type: cyberoptics
+  install: Clinic
+  cost: 100
+  hl: 1d6/2 rounded up
+  summary: A microscope, up to 400x.
+  text: |-
+    **Cybereye Option.** Microscope providing user up to 400x magnification. **Requires a [Cybereye](#cybereye).**
+
+- name: MicroVideo
+  type: cyberoptics
+  install: Clinic
+  cost: 500
+  hl: 1d6/2 rounded up
+  summary: Records video and audio. Takes 2 slots.
+  text: |-
+    **Cybereye Option.** Camera in eye records video and audio to a standard Memory Chip or a linked Agent. **Requires a [Cybereye](#cybereye) and takes 2 Option Slots.**
+
+- name: Ocular Drone
+  type: cyberoptics
+  install: Clinic
+  cost: 5000
+  hl: 1d6
+  summary: Your eye comes out and flies as a Dragonfly drone.
+  text: |-
+    **Cybereye Option.** Turns one Cybereye into a flying drone. It has the stats and abilities of a Dragonfly drone. Can be manually controlled without an Agent. You suffer the effects of the Lost Eye Critical Injury (no damage) while the eye is outside of your skull. **Requires a [Cybereye](#cybereye). Cannot be installed in Smart Glasses.**
+
+- name: Radiation Detector
+  type: cyberoptics
+  install: Clinic
+  cost: 1000
+  hl: 1d6
+  summary: See radiation within 100 m/yds as a blue glow.
+  text: |-
+    **Cybereye Option.** Radiation readings within 100 m/yds of the user are displayed in user’s vision hovering over their source in the form of a blue glow. **Requires a [Cybereye](#cybereye).**
+
+- name: Retinal Duplicator
+  type: cyberoptics
+  install: Clinic
+  cost: 500
+  hl: 1d6
+  summary: Study someone’s eye for 5 minutes to copy its biometrics.
+  text: |-
+    **Cybereye Option.** Can copy someone else’s optical biometrics by studying it for 5 minutes. **Requires a [Cybereye](#cybereye). Cannot be installed in Smart Glasses.**
+
+- name: Targeting Scope
+  type: cyberoptics
+  install: Clinic
+  cost: 500
+  hl: 1d6
+  summary: +1 to Aimed Shots.
+  text: |-
+    **Cybereye Option.** User gets a +1 to their Check when making an Aimed Shot. Multiple installations of this option provide user no additional benefit. **Requires a [Cybereye](#cybereye).**
+
+- name: TeleOptics
+  type: cyberoptics
+  install: Clinic
+  cost: 500
+  hl: 1d6
+  summary: See detail up to 800 m/yds away, and +1 to shots from 51 m/yds.
+  text: |-
+    **Cybereye Option.** User can see detail up to 800 m/yds away. When attacking a target 51 m/yds or further away with either a weapon’s single shot firing mode or an Aimed Shot, you can add a +1 to your Check. Multiple installations of this option provide user no additional benefit. Does not stack with Sniping Scope Weapon Attachment. **Requires a [Cybereye](#cybereye).**
+
+- name: Virtuality
+  type: cyberoptics
+  install: Mall
+  cost: 100
+  hl: 1d6/2 rounded up
+  summary: Cyberspace drawn over the real world. Needs a pair.
+  text: |-
+    **Cybereye Option.** Projects cyberspace imagery over user’s view of the world. Never forget your Virtuality Goggles again. **Requires two [Cybereyes](#cybereye) and must be paired.**
+
+- name: Cyberaudio Suite
+  type: audio-foundation
+  install: Clinic
+  cost: 500
+  hl: 2d6
+  summary: What Cyberaudio Options go in. 3 Option Slots, and nobody can see it.
+  text: |-
+    Cyberaudio Suite is installed invisibly in the inner skull. System has 3 Option Slots for Cyberaudio options. Only one Cyberaudio Suite may be installed at a time.
+
+- name: Discount Cyberaudio Suite
+  type: audio-foundation
+  install: Clinic
+  cost: 100
+  hl: 1d6
+  summary: A cheap suite with 1 Option Slot, and everybody can see it.
+  text: |-
+    You know how it is. You just want to tune up your ears a little but your Fixer keeps trying to sell you the deluxe model with lots of option slots. This baby might not look the sleekest, but you’ll pay for exactly what you want and nothing more.
+
+    A Cyberaudio Suite with a large and obvious outer component installed around the user’s ears. It has 1 Option Slot for a Cyberaudio Option. User can only have one Cyberaudio Suite installed.
+
+- name: Raven Microcyb RealSound™ Cyberaudio Suite
+  type: audio-foundation
+  install: Hospital
+  cost: 1000
+  hl: 2d6
+  summary: Excellent Quality suite with 4 Option Slots.
+  text: |-
+    Excellent Quality Cyberaudio Suite. It has 4 Option Slots for Cyberaudio options. Only one Cyberaudio Suite may be installed at a time.
+
+- name: Amplified Hearing
+  type: cyberaudio
+  install: Mall
+  cost: 100
+  hl: 1d6
+  summary: +2 Perception for Checks which include hearing.
+  text: |-
+    **Cyberaudio Option.** User adds +2 to their Perception Skill for Checks which include hearing. **Requires a [Cyberaudio Suite](#cyberaudio-suite).** Multiple installations of this option provide user no additional benefit.
+
+- name: Audio Recorder
+  type: cyberaudio
+  install: Clinic
+  cost: 100
+  hl: 1d6/2 rounded up
+  summary: Records what you hear to a Memory Chip or a linked Agent.
+  text: |-
+    **Cyberaudio Option.** Records audio to a standard Memory Chip or a linked Agent. **Requires a [Cyberaudio Suite](#cyberaudio-suite).**
+
+- name: Bug Detector
+  type: cyberaudio
+  install: Mall
+  cost: 100
+  hl: 1d6/2 rounded up
+  summary: Beeps within 2 m/yds of a listening device.
+  text: |-
+    **Cyberaudio Option.** Beeps when user is within 2 m/yds of a tap, bug, or other listening device. **Requires a [Cyberaudio Suite](#cyberaudio-suite).**
+
 - name: Disarming Hex
   type: cyberaudio
-  cost: 3000
+  install: Clinic
+  cost: 1000
   hl: 2d6
   summary: A ping that makes a target drop their weapon, once every 10 minutes.
   text: |-
-    **Cyberaudio Option.** Once every 10 minutes, as an Action, you can use a high-frequency ping that neurologically forces a target within 50 m/yds to drop their weapon. This cannot affect a target with an installed Level Damper.
+    **Cyberaudio Option.** Once every 10 minutes, as an Action, you can use a high-frequency ping that neurologically forces a target within 50 m/yds to drop their weapon. This cannot affect a target with an installed [Level Damper](#level-damper).
+
+- name: EBM PiR2
+  type: cyberaudio
+  install: Mall
+  cost: 500
+  hl: 1d6
+  summary: Excellent Quality Internal Agent.
+  text: |-
+    EBM’s version of the basic Internal Agent improves reliability without increasing the risk of migraines.
+
+    **Cyberaudio Option.** Excellent Quality [Internal Agent](#internal-agent).
+
+- name: Echolocation Software
+  type: cyberaudio
+  install: Clinic
+  cost: 500
+  hl: 1d6
+  summary: "“See” in complete darkness."
+  text: |-
+    **Cyberaudio Option.** Allows the user to “see” in complete darkness. **Requires a [Cyberaudio Suite](#cyberaudio-suite).**
+
+- name: Hardened Audio Shielding
+  type: cyberaudio
+  install: Clinic
+  cost: 500
+  hl: 1d6
+  summary: Protects the suite and its options from EMP, shocks, microwaves and Non-Black ICE.
+  text: |-
+    **Cyberaudio Option.** Cyberaudio Suite is hardened to military standards. Cyberaudio Suite and installed options cannot be rendered disabled, inoperable, or destroyed by electric shock, microwave or EMP pulses, or any Non-Black ICE program effect.
+
+- name: Homing Tracer
+  type: cyberaudio
+  install: Clinic
+  cost: 100
+  hl: 1d6/2 rounded up
+  summary: Follows a linked tracer up to 1 mile away. Comes with one tracer.
+  text: |-
+    **Cyberaudio Option.** Can follow a linked tracer up to 1 mile away. Comes with a free button-sized linked tracer. Replacements are 50eb. **Requires a [Cyberaudio Suite](#cyberaudio-suite).**
+
+- name: Internal Agent
+  type: cyberaudio
+  install: Mall
+  cost: 100
+  hl: 1d6
+  summary: An Agent in your head, run by voice.
+  text: |-
+    **Cyberaudio Option.** Fully functional Agent, controlled entirely via voice commands. Images are described, but output can be linked to a Cybereye with [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron) or a nearby screen if visual output is desired. The implanted Agent's Memory Chip cannot be removed without surgery. **Requires a [Cyberaudio Suite](#cyberaudio-suite).**
+
+- name: Level Damper
+  type: cyberaudio
+  install: Mall
+  cost: 100
+  hl: 1d6/2 rounded up
+  summary: Immune to deafness and other effects of dangerously loud noises.
+  text: |-
+    **Cyberaudio Option.** Automatic noise compensation. User is immune to deafness or other effects caused by dangerously loud noises, like those produced by a flashbang. **Requires a [Cyberaudio Suite](#cyberaudio-suite).**
+
+- name: Mediaware BrainGen
+  type: cyberaudio
+  install: Mall
+  cost: 50
+  hl: 1d6
+  summary: Poor Quality Internal Agent.
+  text: |-
+    A discount Agent, cheaply made but readily available. Rumors of security exploits allowing direct access to a user’s brain are unsubstantiated and considered libelous by the company.
+
+    **Cyberaudio Option.** Poor Quality [Internal Agent](#internal-agent).
+
+- name: Radar Detector
+  type: cyberaudio
+  install: Clinic
+  cost: 500
+  hl: 1d6/2 rounded up
+  summary: Beeps if there’s an active radar beam within 100 m/yds.
+  text: |-
+    **Cyberaudio Option.** Beeps if active radar beam is present within 100 m/yds. **Requires a [Cyberaudio Suite](#cyberaudio-suite).**
+
+- name: Radio Communicator
+  type: cyberaudio
+  install: Mall
+  cost: 100
+  hl: 1d6/2 rounded up
+  summary: Talk by radio, up to 1 mile.
+  text: |-
+    **Cyberaudio Option.** User can communicate via radio, 1-mile range. **Requires a [Cyberaudio Suite](#cyberaudio-suite).**
+
+- name: Radio Scanner/Music Player
+  type: cyberaudio
+  install: Clinic
+  cost: 50
+  hl: 1d6/2 rounded up
+  summary: Finds the radio bands in use within a mile. Also plays music.
+  text: |-
+    **Cyberaudio Option.** User can use an Action to scan all radio bands within a mile that are currently being used and tune into them. Music player can link to the Data Pool to listen to the hottest music or play directly from a Memory Chip. Understanding scrambled channels requires a [Scrambler/Descrambler](#scrambler-descrambler). **Requires a [Cyberaudio Suite](#cyberaudio-suite).**
+
+- name: Raven Microcybernetics Drake
+  type: cyberaudio
+  install: Mall
+  cost: 100
+  hl: 1d6
+  summary: Standard Quality Internal Agent.
+  text: |-
+    A common model of Internal Agent, with no stand-out features but no great weaknesses.
+
+    **Cyberaudio Option.** Standard Quality [Internal Agent](#internal-agent).
+
+- name: Rocklin Augmentics Neuron
+  type: cyberaudio
+  install: Mall
+  cost: 1000
+  hl: 1d6
+  summary: Excellent Quality Internal Agent that shows video with no Cybereyes.
+  text: |-
+    A post-war design just hitting the market, Rocklin’s Neuron uses revolutionary new technology to project video directly via the user’s optic nerve, eliminating the need for cyberoptics.
+
+    **Cyberaudio Option.** Excellent Quality [Internal Agent](#internal-agent). Displays visual output into user’s field of vision even if they do not have Cybereyes with [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron) installed.
+
+- name: Scrambler/Descrambler
+  type: cyberaudio
+  install: Mall
+  cost: 100
+  hl: 1d6/2 rounded up
+  summary: Scrambles what you send, and comes with a descrambler.
+  text: |-
+    **Cyberaudio Option.** Allows user to scramble outgoing communications so they cannot be understood without a descrambler, which is also included at no extra charge. **Requires a [Cyberaudio Suite](#cyberaudio-suite).**
+
+- name: Sensor Array
+  type: cyberaudio
+  borgware: true
+  install: Clinic
+  cost: 1000
+  hl: 4d6
+  summary: Antennae with room for up to 5 more Cyberaudio Options.
+  text: |-
+    **Borgware.** Twin flattened antennae protruding from the user's head improving their Cyberaudio Suite, sometimes referred to as "Rabbit Ears." User can install up to 5 additional Cyberaudio Options into their Cyberaudio Suite.
+
+    User can only have one Sensor Array installed. **Requires [Cyberaudio Suite](#cyberaudio-suite) but doesn't take up a Cyberaudio Option Slot.**
 
 - name: Slowing Hex
   type: cyberaudio
+  install: Clinic
   cost: 1000
   hl: 2d6
   summary: A ping that stops a target from running and takes 2 off their MOVE, once every 10 minutes.
   text: |-
-    **Cyberaudio Option.** Once every 10 minutes, as an Action, you can use a high-frequency ping that neurologically forces a target within 50 m/yds to become sluggish. They cannot take the Run Action and their MOVE is decreased by 2 until the end of their next turn. This cannot affect a target with an installed Level Damper.
+    **Cyberaudio Option.** Once every 10 minutes, as an Action, you can use a high-frequency ping that neurologically forces a target within 50 m/yds to become sluggish. They cannot take the Run Action and their MOVE is decreased by 2 until the end of their next turn. This cannot affect a target with an installed [Level Damper](#level-damper).
+
+- name: Translator
+  type: cyberaudio
+  install: Mall
+  cost: 100
+  hl: 1d6/2 rounded up
+  summary: Turns one language into another as you hear it. LangSofts sold separately.
+  text: |-
+    **Cyberaudio Option.** **Has slots for 2 LangSofts: Input Language and Output Language.** Translates anything you hear in the slotted Input Language into the slotted Output Language, as audio. If you have [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron), you can also get the translation in text. How well you can understand the translation depends on your own Language Skill. LangSofts cost 50eb (Costly). Slotting/Removing each LangSoft takes 1 Action.
+
+- name: Voice Stress Analyzer
+  type: cyberaudio
+  install: Mall
+  cost: 100
+  hl: 1d6
+  summary: +2 Human Perception and Interrogation, and a lie detector that can be wrong.
+  text: |-
+    **Cyberaudio Option.** User adds +2 to their Human Perception and Interrogation Skills.
+
+    User can activate a special lie-detecting function for a minute with an Action, during which time the GM rolls all your Character's Human Perception and Interrogation Checks privately, beeping once whenever it detects a lie, or whenever they desire after a failed roll. Beware of false positives and negatives. **Requires a [Cyberaudio Suite](#cyberaudio-suite).**
+
+    Multiple installations of this option provide user no additional benefit.
 
 - name: Blood Reliquary
   type: internal
+  install: Hospital
   cost: 2000
   hl: 4d6
   summary: Halve the HP you lose, then pay 1d6 HP at the start of your next turn.
@@ -783,6 +1275,7 @@
 
 - name: Synth-Blood
   type: internal
+  install: Hospital
   cost: 1000
   hl: 4d6
   summary: Your Death Saves get harder half as fast.
@@ -791,6 +1284,7 @@
 
 - name: Rebuttal
   type: cyberarm
+  install: Clinic
   cost: 100
   hl: 1d6
   summary: Evade a melee attack and Choke whoever threw it, for free.
@@ -799,6 +1293,7 @@
 
 - name: Titanic Magazine
   type: cyberarm
+  install: Clinic
   cost: 500
   hl: 2d6
   summary: Hook a weapon to your arm to double its magazine. Drop it and the ammo spills.
