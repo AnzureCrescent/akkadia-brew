@@ -18,6 +18,7 @@ const inline = (s: string) =>
 		.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 		.replace(/\*(.+?)\*/g, '<em>$1</em>');
 const skills = splitList(pet.skills).map((s) => s.match(/^(.*) (\d+)$/)?.slice(1) ?? [s, '']);
+const bare: Record<string, number | undefined> = pet.unarmored ?? {};
 const armor = [
 	['Head', pet.head],
 	['Body', pet.body],
@@ -40,8 +41,9 @@ const armor = [
 
 	<p class="ab-sheet__bar">Stats</p>
 	<dl class="ab-sheet__stats">
-		{Object.entries(pet.stats).map(([k, v]) => <div><dt>{k}</dt><dd>{shown(v)}</dd></div>)}
+		{Object.entries(pet.stats).map(([k, v]) => <div><dt>{k}</dt><dd>{shown(v)}{bare[k] != null && ` (${bare[k]})`}</dd></div>)}
 	</dl>
+	{pet.unarmored && <p class="ab-sheet__note">The number in brackets is the STAT without its armor’s penalty.</p>}
 
 	<p class="ab-sheet__bar">Attacks</p>
 	<table>

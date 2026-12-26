@@ -8,6 +8,7 @@
 #   role:       its Role and Rank, if it has one
 #   variants:   the names of its two versions, if it has two; hp, wounded and a STAT can then be [first, second]
 #   hp, wounded (Seriously Wounded), death (Death Save), stats
+#   unarmored:  the STATs its armor lowers, without the armor's penalty; the sheet shows them in brackets
 #   attacks:    name, base (the number it adds to 1d10), skill (if it's worth saying), rof, dmg, and ranged: true
 #               if it isn't a melee attack; leave out what it doesn't have
 #   head, body: its armor and SP. The SP against melee and charged tech attacks is worked out: half, rounded up.
@@ -424,3 +425,29 @@
       text: Ignores Seriously Wounded penalties until Mortally Wounded.
   summary: Pounces from across the room and doesn’t slow down when it’s hurt.
   text: The Cacklers’ prize fighter. Armoured, wired and kept hungry for the animal fights.
+
+- name: Spyder
+  line: akkadia
+  cost: 4000
+  lifestyle: Fresh Food
+  slots: 3
+  level: Hardened Lieutenant
+  hp: 30
+  wounded: 15
+  death: 5
+  stats: { INT: 1, REF: 4, DEX: 6, TECH: 2, COOL: 1, WILL: 3, MOVE: 4, BODY: 5, EMP: 3 }
+  unarmored: { REF: 6, DEX: 8, MOVE: 6 }
+  attacks:
+    - { name: TUp (Bonus Grapple Damage) Combat Jaw, base: 15, rof: 1, dmg: 4d6 }
+    - { name: "TUp (6x6 m/yd, DV15) Popup Grenade Launcher (Teargas)", base: 14, skill: Heavy Weapons, rof: 1, ranged: true }
+  head: { armor: TUp Dragoon Plating, sp: 15 }
+  body: { armor: TUp Dragoon Plating, sp: 15 }
+  skills: Athletics 11, Brawling 15, Endurance 8, Evasion 13, Heavy Weapons 14, Melee Weapon 15, Perception 10, Stealth 14, Tracking 10, Wilderness Survival 14
+  cyberware: TUp (+1d6 damage against a target the Spyder is grappling) Combat Jaw, TUp (No BODY requirement) Dragoon Plating, TUp (6x6 m/yd, DV15) Popup Grenade Launcher
+  abilities:
+    - name: Swathing
+      text: The Spyder’s Choke Action deals no damage. Instead, the defender in the grapple takes an additional -1 to all Actions until the grapple ends. Swathing the same target again doesn’t add another -1, but three rounds in a row still knock it Unconscious, like any Choke. The Spyder also has +3 to First Aid Checks on an ally it has Swathed.
+    - name: Web-Swing
+      text: The Spyder ignores the movement penalty for climbing, without using an Action.
+  summary: Wraps people up in a grapple, gasses the room and climbs like you’d expect.
+  text: Nightmare fuel

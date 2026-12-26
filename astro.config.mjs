@@ -496,7 +496,7 @@ export default defineConfig({
 							items: [
 								{ label: 'Cyberware overview', slug: 'cyberpunk/cyberware' },
 								{ label: 'Fashionware', slug: 'cyberpunk/cyberware/fashionware' },
-								none('Neuralware', '/cyberpunk/cyberware/'),
+								{ label: 'Neuralware', slug: 'cyberpunk/cyberware/neuralware' },
 								none('Cyberoptics', '/cyberpunk/cyberware/'),
 								{ label: 'Cyberaudio', slug: 'cyberpunk/cyberware/cyberaudio' },
 								{ label: 'Internal cyberware', slug: 'cyberpunk/cyberware/internal' },

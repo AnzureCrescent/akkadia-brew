@@ -6,6 +6,18 @@
 
 - date: 2026-12-25
   system: cyberpunk
+  title: "New cyberpet: Spyder"
+  link: /cyberpunk/cyberpets/#spyder
+  note: "The Cyberpets page has a Spyder now, for 4,000eb. It climbs, it wears SP 15 plating, it carries a teargas launcher, and it wraps up whatever it grabs. That includes your friends, if they need First Aid."
+
+- date: 2026-12-25
+  system: cyberpunk
+  title: Neuralware
+  link: /cyberpunk/cyberware/neuralware/
+  note: "52 ways to put something in your head. The Neuralware page has Neuroports, Neural Links, chipware and speedware, all the way up to David's Experimental Sandevistan. Search it, or filter it by kind."
+
+- date: 2026-12-25
+  system: cyberpunk
   title: Cyberware by category
   link: /cyberpunk/cyberware/
   note: "The Cyberware page is split up now, with a page for each place you can put chrome, so you aren't scrolling past fashionware to find an arm. Thirteen pieces of fashionware are up too. Enhancements will show inside the cyberware they go on."

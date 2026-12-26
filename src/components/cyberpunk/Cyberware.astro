@@ -2,10 +2,10 @@
 /**
  * One category of cyberware (page="cyberarms"): one row each, in groups, opening to its rules and then the
  * enhancements that fit it. The pieces are src/content/cyberpunk/cyberware.yaml and cyberware-enhancements.yaml
- * (see src/lib/cyberpunk/cyberware.ts). A link to #<cyberware> opens that row. A long page gets a search box, and
- * a page with Borgware on it gets a Borgware filter.
+ * (see src/lib/cyberpunk/cyberware.ts). A link to #<cyberware> opens that row. A long page gets a search box and,
+ * if it has several groups, a filter by group. A page with Borgware on it gets a Borgware filter.
  */
-import { getCyberwarePage, showLoss } from '../../lib/cyberpunk/cyberware';
+import { getCyberwarePage, priceWord, showLoss } from '../../lib/cyberpunk/cyberware';
 import { eb } from '../../lib/cyberpunk/hq';
 
 interface Props {
@@ -14,20 +14,27 @@ interface Props {
 const { title, groups } = await getCyberwarePage(Astro.props.page);
 const pieces = groups.flatMap((g) => g.pieces);
 const long = pieces.length >= 10;
-const borg = pieces.some((p) => p.borgware);
+const chips = [
+	...(long && groups.length > 1 ? groups.map((g) => ({ key: g.key as string, label: g.label })) : []),
+	...(pieces.some((p) => p.borgware) ? [{ key: 'borgware', label: 'Borgware' }] : []),
+];
 ---
 
 <p><strong>HL</strong> is Humanity Loss, shown as the average followed by the dice.</p>
 
 {
-	(long || borg) && (
+	(long || chips.length > 0) && (
 		<div class="ab-inv-tools" data-ware-tools hidden data-pagefind-ignore>
 			<div class="ab-ware__tools">
 				{long && <input class="ab-input" type="search" data-q placeholder={`Search ${title.toLowerCase()}`} aria-label={`Search ${title.toLowerCase()}`} />}
-				{borg && (
-					<button type="button" class="ab-chip" data-borg aria-pressed="false">
-						Borgware
-					</button>
+				{chips.length > 0 && (
+					<div class="ab-chips" role="group" aria-label="Show only">
+						{chips.map((c) => (
+							<button type="button" class="ab-chip" data-chip={c.key} aria-pressed="false">
+								{c.label}
+							</button>
+						))}
+					</div>
 				)}
 				<span class="ab-count" data-count aria-live="polite" />
 			</div>
@@ -50,12 +57,12 @@ const borg = pieces.some((p) => p.borgware);
 		groups.map((g) => (
 			<div data-group>
 				{(groups.length > 1 || g.label !== title) && (
-					<p id={g.key} class="ab-pets__group">
+					<p id={`group-${g.key}`} class="ab-pets__group">
 						{g.label}
 					</p>
 				)}
 				{g.pieces.map((p) => (
-					<details class="ab-inv" id={p.anchor} data-text={p.search} data-is-borg={p.borgware ? '' : undefined}>
+					<details class="ab-inv" id={p.anchor} data-text={p.search} data-kinds={`${p.type}${p.borgware ? ' borgware' : ''}`}>
 						<summary class="ab-inv-row">
 							<span class="ab-inv__name">
 								{p.name}{' '}
@@ -63,9 +70,13 @@ const borg = pieces.some((p) => p.borgware);
 							</span>
 							<span class="ab-pets__fact" data-l="Install">{p.install ?? '—'}</span>
 							<span class="ab-pets__fact" data-l="Cost">
-								{eb(p.cost)}
-								{p.cost === 100 && <small> (Premium)</small>}
-								{p.cost === 500 && <small> (Expensive)</small>}
+								{[p.cost].flat().map((c, i) => (
+									<>
+										{i > 0 && ' or '}
+										{eb(c)}
+										<small> ({priceWord(c)})</small>
+									</>
+								))}
 							</span>
 							<span class="ab-pets__fact" data-l="HL">{showLoss(p.hl)}</span>
 							<span class="ab-inv__sum">{p.summary}</span>
@@ -96,14 +107,14 @@ const borg = pieces.some((p) => p.borgware);
 		const groups = [...table.querySelectorAll<HTMLElement>('[data-group]')];
 		const tools = document.querySelector<HTMLElement>('[data-ware-tools]');
 		const q = tools?.querySelector<HTMLInputElement>('[data-q]');
-		const borg = tools?.querySelector<HTMLButtonElement>('[data-borg]');
+		const chips = [...(tools?.querySelectorAll<HTMLButtonElement>('[data-chip]') ?? [])];
+		let kind = '';
 
 		function draw() {
 			if (!tools) return;
 			const words = (q?.value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase().split(/\s+/).filter(Boolean);
-			const only = borg?.getAttribute('aria-pressed') === 'true';
 			for (const item of items) {
-				const fits = words.every((w) => item.dataset.text!.includes(w)) && (!only || item.hasAttribute('data-is-borg'));
+				const fits = words.every((w) => item.dataset.text!.includes(w)) && (!kind || item.dataset.kinds!.split(' ').includes(kind));
 				// A row opened from a link stays, whatever the filters say.
 				item.hidden = !fits && !item.hasAttribute('data-pinned');
 			}
@@ -127,8 +138,11 @@ const borg = pieces.some((p) => p.borgware);
 
 		if (tools) tools.hidden = false;
 		q?.addEventListener('input', draw);
-		borg?.addEventListener('click', () => {
-			borg.setAttribute('aria-pressed', String(borg.getAttribute('aria-pressed') !== 'true'));
+		tools?.addEventListener('click', (e) => {
+			const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-chip]');
+			if (!b) return;
+			kind = kind === b.dataset.chip ? '' : b.dataset.chip!;
+			for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.chip === kind));
 			draw();
 		});
 		window.addEventListener('hashchange', openFromHash);

@@ -10,7 +10,11 @@ import { slugify } from '../slug';
 /** The groups, by where a piece goes. */
 const LABELS = {
 	fashionware: 'Fashionware (7 option slots available)',
+	neuroport: 'Neuroport',
+	'neural-foundation': 'Foundation Neuralware',
 	neuralware: 'Neuralware',
+	chipware: 'Chipware',
+	speedware: 'Speedware',
 	cyberoptics: 'Cyberoptics',
 	cyberaudio: 'Cyberaudio',
 	internal: 'Internal cyberware',
@@ -29,7 +33,7 @@ type Group = keyof typeof LABELS;
  */
 export const CYBERWARE_PAGES: { slug: string; title: string; text: string; groups: Group[] }[] = [
 	{ slug: 'fashionware', title: 'Fashionware', text: 'Chrome for looking good.', groups: ['fashionware'] },
-	{ slug: 'neuralware', title: 'Neuralware', text: 'Chrome for your brain and nerves.', groups: ['neuralware'] },
+	{ slug: 'neuralware', title: 'Neuralware', text: 'Neuroports, chips, speedware and the rest of what goes in your brain.', groups: ['neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware'] },
 	{ slug: 'cyberoptics', title: 'Cyberoptics', text: 'Cybereyes and their options.', groups: ['cyberoptics'] },
 	{ slug: 'cyberaudio', title: 'Cyberaudio', text: 'Chrome for your ears.', groups: ['cyberaudio'] },
 	{ slug: 'internal', title: 'Internal cyberware', text: 'Chrome that goes inside your body.', groups: ['internal'] },
@@ -38,8 +42,11 @@ export const CYBERWARE_PAGES: { slug: string; title: string; text: string; group
 	{ slug: 'cyberlegs', title: 'Cyberlegs', text: 'Legs and feet, and their options.', groups: ['cyberleg', 'cyberlimb'] },
 ];
 
-/** The average of some d6s, rounded down, as the book gives it: 1d6 is 3, 2d6 is 7, 4d6 is 14. */
-export const averageLoss = (dice: string) => Math.floor(Number(dice.split('d')[0]) * 3.5);
+/** The average of some d6s, rounded down, as the book gives it: 1d6 is 3, 2d6 is 7, 4d6 is 14. Half of 1d6 is 2. */
+export const averageLoss = (dice: string) => (dice.includes('/2') ? 2 : Math.floor(Number(dice.split('d')[0]) * 3.5));
+/** The game's word for a price: 100eb is Premium. */
+export const priceWord = (cost: number) =>
+	cost >= 10000 ? 'Super Luxury' : cost > 1000 ? 'Luxury' : cost > 500 ? 'V. Expensive' : cost > 100 ? 'Expensive' : cost > 50 ? 'Premium' : cost > 20 ? 'Costly' : cost > 10 ? 'Everyday' : 'Cheap';
 /** Humanity Loss as it shows on the site: "7 (2d6)", or "0 (N/A)". */
 export const showLoss = (hl: string | 0) => (hl === 0 ? '0 (N/A)' : `${averageLoss(hl)} (${hl})`);
 

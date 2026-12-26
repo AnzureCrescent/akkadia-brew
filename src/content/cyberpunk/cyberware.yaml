@@ -1,13 +1,14 @@
 # The cyberware, on the pages of /cyberpunk/cyberware/, one page per category. Each row opens to its rules.
 # See src/lib/cyberpunk/cyberware.ts. Enhancements are in cyberware-enhancements.yaml.
 #   name:     the cyberware
-#   type:     where it goes: fashionware, neuralware, cyberoptics, cyberaudio, internal, external, cyberarm,
+#   type:     where it goes: fashionware, neuroport, neural-foundation, neuralware, chipware or speedware (all five
+#             show on the neuralware page), cyberoptics, cyberaudio, internal, external, cyberarm,
 #             cyberfinger (shows on the cyberarms page), cyberleg, or cyberlimb (shows on both the cyberarms and
 #             the cyberlegs pages)
 #   borgware: true if it counts as Borgware, which tags it and shows the enhancements that fit any Borgware (optional)
-#   cost:     eurobucks
-#   hl:       0 or the Humanity Loss dice, like 2d6 (the average is worked out)
-#   install:  Mall, Clinic or Hospital, if it's decided
+#   cost:     eurobucks, or two prices in brackets, like [500, 1000] (the price word is worked out)
+#   hl:       0 or the Humanity Loss dice, like 2d6 (the average is worked out), 1d6/2 rounded down or 1d6/2 rounded up
+#   install:  Mall, Clinic, Hospital or N/A, if it's decided
 #   summary:  one line for the table
 #   text:     the rules
 # Text can use *italics*, **bold** and links. Pieces show in the order they are in here, inside their group.
@@ -157,6 +158,604 @@
     > Pick a hairstyle and color for me. Reference UR, Michiko Sanderson, and Maz Despair for ideas and cross-reference them against what’s popular according to Night City Pulse. Send the specs directly to my Techhair while I’m in the shower.
     >
     > **– NIGHTINGALE to her Agent.**
+
+- name: Neuroport
+  type: neuroport
+  install: Hospital
+  cost: 1000
+  hl: 2d6
+  summary: "The full package: a Neural Link, phone, HUD, two chip sockets and more."
+  text: |-
+    A modern marvel, the Neuroport is a cyberware control package loaded with extras, ranging from a holophone to a HUD display. The Neuroport is considered so safe and unobtrusive that most children are fitted with one. Learning to use it is part of many primary school curriculums. Early installation is linked with better outcomes in adulthood, and the reverse is true as well. Those not installed with a Neuroport are at a disadvantage to their peers and have lower levels of educational and financial attainment in adulthood.
+
+    To aid this situation, or more cynically put, to profit off of it, predatory high interest loans are often offered to families who cannot afford a Neuroport for their children. Others look to The Street to find other more affordable options for their children, trusting back alley ripperdocs.
+
+    A standard Neuroport includes the following cyberware in its package.
+
+    **Neural Link:** A wired artificial nervous system, the base cyberware required to use Neuralware. System has 5 Option Slots for Neuralware Options, none of which are taken up by the other features of the Neuroport. None of the Neuroport’s features require additional cyberware to operate or take up Option Slots anywhere in the user.
+
+    **Holophone:** A fully functional phone, capable of limited CitiNet access, talk, text, and scheduling. It is brain-controlled and requires no vocal commands.
+
+    **Biomonitor:** This implant monitors pulse, temperature, respiration, blood sugar, and other indicators, and constantly broadcasts this information to the user’s HUD.
+
+    **Virtu (aka Virtuality):** Allows the user to experience virtual presentations, performances, and even simulations. It also allows Netrunners to fully experience the Net when they’re deep diving. It does not allow a user to experience Braindances.
+
+    **HUD (aka Chyron):** Information from the user’s Holophone, Biomonitor, and other cyberware is projected into the user’s field of vision via direct connection to their optic nerve. Programs installed in the HUD even react to the user’s thoughts or additional installed databases to label important objects and people, provide transcripts for conversations and media, and even visually translate foreign languages.
+
+    **Two Shard Slots (aka Chipware Sockets):** Two sockets behind the ear or in the neck allow for quick installation of up to two pieces of chipware and the reading of data shards (memory chips).
+
+    **Personal Link (Interface Plug):** A pull-out cord, usually embedded in the wrist, letting the user link directly to computers.
+
+- name: Neuroport Cyberdeck Port
+  type: neuroport
+  install: Hospital
+  cost: 100
+  hl: 1d6
+  summary: Plug a Cyberdeck into your neck and connect from farther away.
+  text: |-
+    This neck-mounted port connects a Cyberdeck directly into the body, dramatically increasing its range.
+
+    **Neuralware. Requires [Neuroport](#neuroport).** An additional specialized port is installed into the back of the user’s neck for the insertion of a Cyberdeck. By 2070, all Cyberdecks are available in Neuroport Cyberdeck Port-compatible versions at the same price as more traditional formats, although such decks can’t accept Hardware options. Any Cyberdeck compatible with a Neuroport Cyberdeck Port can be installed/uninstalled into said Port as an Action.
+
+    While installed, the user is considered fully connected to the Cyberdeck and it gains the benefits of any hardware installed in their Bodyweight (or similar) suit.
+
+    The range of any Cyberdeck installed is increased to 20 m/yds (10 squares) for connecting to normal NET Architectures and 50 m/yds (25 squares) for connecting to Neuroports. Walls still block access as normal.
+
+    A user can only be connected to one Cyberdeck at a time. Only one Neuroport Cyberdeck Port can be installed at a time. Cyberdeck must be purchased separately.
+
+- name: Neuroport Expansion Package
+  type: neuroport
+  borgware: true
+  install: Hospital
+  cost: 1500
+  hl: 4d6
+  summary: One more Neuralware slot, Shard Slot and Personal Link, and +2 to Library Search.
+  text: |-
+    A series of premium modifications that go beyond the standard "Tech Upgrades" offered on the street. The Neuroport Expansion Package is an exclusive piece of tech and often the first thing wealthy Execs install into themselves and their children. While considered straining on the installer's mental health, the subtlety of the Neuroport Expansion Package has let it avoid the stigma associated with other forms of borgware.
+
+    Requires [Neuroport](#neuroport) but does not take up a Neuralware slot. **Neuralware. Borgware.**
+
+    The user's Neuroport gets the following benefits:
+
+    - 1 additional Neuralware slot
+    - 1 additional Shard Slot
+    - 1 additional Personal Link
+    - A customizable assistant that grants +2 to the user’s Library Search Checks
+
+- name: Neuroport Security Package
+  type: neuroport
+  borgware: true
+  install: Hospital
+  cost: 2000
+  hl: 4d6
+  summary: Two slots just for Self-ICE, and its Passwalls get +1 DV.
+  text: |-
+    The new cutting edge of Neuroport defense. As quickhacking has spread in popularity, a demand for more security likewise arose, leading to the creation of the Neuroport Security Upgrade. Popular with high grade law enforcement and paranoid Execs, this system removes several security flaws and redundancies in the Neuroport, allowing Self-ICE to work smoother than ever before. Long term effects of cutting these features out of the neuroport have not been studied, so users are recommended to make a visit to their therapist and keep a generally stress free life for a short period after installation.
+
+    Requires a [Neuroport](#neuroport) but does not take up a Neuroport slot. **Neuralware. Borgware.**
+
+    The user's Neuroport gains two additional slots that can only be used to install Self-ICE. If the user had any pre-installed Self-ICE, it is shifted to these two special slots. In addition, all the Passwall DVs of the user's Self-ICE is increased by 1.
+
+- name: Budget Neural Link
+  type: neural-foundation
+  install: Hospital
+  cost: 100
+  hl: 2d6
+  summary: 4 Option Slots, but it shuts down when you’re hit in the head.
+  text: |-
+    Poor Quality Neural Link. It has 4 Option Slots for Neuralware options. Whenever you take damage to your brain or head, the Budget Neural Link malfunctions, and all installed Neuralware options temporarily stop working. As an Action, you can reboot the Neural Link (no Check required), restoring function to all malfunctioning Neuralware options. Only one Neural Link may be installed at a time.
+
+- name: Neural Link
+  type: neural-foundation
+  install: Clinic
+  cost: 500
+  hl: 2d6
+  summary: What Neuralware needs to run. 5 Option Slots.
+  text: |-
+    Wired artificial nervous system, required to use Neuralware, and Subdermal Grips.
+
+    **System has 5 Option Slots for Neuralware options.**
+
+- name: Raven Microcyb Cybercortex™
+  type: neural-foundation
+  install: Hospital
+  cost: 1000
+  hl: 2d6
+  summary: Excellent Quality Neural Link with 6 Option Slots.
+  text: |-
+    Excellent Quality Neural Link. It has 6 Option Slots for Neuralware options. Only one Neural Link may be installed at a time.
+
+- name: Antenna
+  type: neuralware
+  install: Mall
+  cost: 100
+  hl: 1d6/2 rounded down
+  summary: Connect to access points from 2 m/yds farther.
+  text: |-
+    **Neuralware Option.** Increases the range from which you can connect to an access point by +2 m/yds. Stacks with Range Upgrade.
+
+- name: Berserk Implant
+  type: neuralware
+  install: Clinic
+  cost: 1000
+  hl: 2d6
+  summary: Ignore Seriously and Mortally Wounded for a minute, once an hour.
+  text: |-
+    Hormone regulation implant designed to improve the user’s fight or flight response.
+
+    **Neuralware Option.** This implant induces a powerful adrenaline rush on command. When activated as an Action, the user ignores the effects of the Seriously and Mortally Wounded Wound States for 60 seconds (20 Rounds) with one exception: Mortally Wounded Characters must still make Death Saves. After the activation period expires, the implant cannot be activated again for 1 hour.
+
+- name: Braindance Recorder
+  type: neuralware
+  install: Clinic
+  cost: 500
+  hl: 2d6
+  summary: Record what you live through as a braindance.
+  text: |-
+    **Neuralware Option.** Share your story from your point of view! Records braindance content to a standard Memory Chip or a linked Agent. Braindances can be viewed using a Braindance Viewer. **Requires [Neural Link](#neural-link).**
+
+- name: Budget Chipware Socket
+  type: neuralware
+  install: Clinic
+  cost: 100
+  hl: 2d6
+  summary: Holds one piece of Chipware, until you’re hit in the head.
+  text: |-
+    Everyone needs a socket to slot Chipware in but not everyone’s willing to pay high prices for it. No problem. Here’s a Chipsocket that’s both cheap and reliable.
+
+    **Neuralware Option.** Requires [Neural Link](#neural-link). A single socket installed in the back of the neck allows quick installation of a single piece of Chipware, of which there are many varieties. Installing or uninstalling a single piece of Chipware from a Budget Chipware Socket is an Action. The first time you install a piece of Chipware you’ve never used before, you always accrue Humanity Loss. Re-installing Chipware you’ve already used doesn’t lead to Humanity Loss. Multiple sockets may be installed, but each must be paid for individually.
+
+    Whenever you take damage to your head location, the Chipware socket violently ejects the installed Chipware. The ejected chip flies up to 30 m/yds behind you. Roll 1d10. On a 1, the chip is destroyed in flight. The chip is always easy to locate due to its smoking, red-hot glowing edges.
+
+- name: CASIE
+  type: neuralware
+  install: Hospital
+  cost: 1000
+  hl: 4d6
+  summary: +2 to Social Skill Checks. Takes 2 Option Slots.
+  text: |-
+    Computer Assisted Social Interaction Enhancer. +2 to Social Skill Checks. **Requires [Neural Link](#neural-link) and takes 2 Option Slots.**
+
+- name: Chipware Socket
+  type: neuralware
+  install: Clinic
+  cost: 500
+  hl: 2d6
+  summary: Holds one piece of Chipware. You can install several.
+  text: |-
+    **Neuralware Option.** A single socket installed in the back of the neck that allows quick installation of a single piece of Chipware, of which there are many varieties. Installing or uninstalling a single piece of Chipware from a Chipware Socket is an Action.
+
+    The first time you install a piece of Chipware you've never used before, you always accrue Humanity Loss. Re-installing Chipware you've already used doesn't do this. **Chipware does not take up a Neural Link Option Slot.**
+
+    Multiple sockets may be installed, but each must be paid for individually. **Requires [Neural Link](#neural-link).**
+
+- name: Chrome Compressor
+  type: neuralware
+  install: Clinic
+  cost: 10000
+  hl: 0
+  summary: +10 maximum Humanity, and it stacks.
+  text: |-
+    **Neuralware.** The user's maximum humanity is increased by 10. Multiple installments stack. This increase in humanity cannot raise your EMP stat above 8.
+
+- name: Cortex Bomb
+  type: neuralware
+  install: Hospital
+  cost: 1000
+  hl: 0
+  summary: Kills its owner when set off from a linked Agent.
+  text: |-
+    A micro sized bomb just powerful enough to kill the owner when activated remotely from a linked agent. **Does not require a Neural Link.**
+
+- name: Cybercortex
+  type: neuralware
+  install: Hospital
+  cost: 1000
+  hl: 4d6
+  summary: +2 INT, up to 10. Takes 2 Option Slots.
+  text: |-
+    Microprocessor that Increases INT by 2. Cannot raise INT above 10. **Requires [Neural Link](#neural-link) and takes 2 Option Slots.**
+
+- name: DeathTrance
+  type: neuralware
+  install: Clinic
+  cost: 500
+  hl: 1d6
+  summary: Play dead well enough to fool a doctor, at -4 to all Actions.
+  text: |-
+    Are you a thief looking to sneak into a hospital through the morgue? Or a goth looking to perfect their deathly glow before the next big party?
+
+    Either way, you’ll want DeathTrance, the only Neuralware option guaranteed to slow your body’s vitals down without slowing you down. Pick up DeathTrance today and be ready for your next zombie prom!
+
+    **Neuralware.** When activated as an Action, the user’s heartbeat, respiration, and other vital signs slow to an almost imperceptible rate. Appearance-wise, the user seems functionally dead and takes a -4 to all Actions.
+
+    While DeathTrance is active, and the user is actively pretending to be dead, their life functions can only be detected with a DV17 Medical Tech, or a DV21 Criminology, Deduction, or Perception Check. This DeathTrance state can be exited by the user at any time without an Action. Repeated use can permanently affect the skin’s pallor.
+
+- name: Dorado Industries Pacifier
+  type: neuralware
+  install: Hospital
+  cost: 1000
+  hl: 4d6
+  summary: Holds back the Humanity Loss from hurting others, until it’s full.
+  text: |-
+    **Neuralware option.** Whenever the user would suffer humanity loss for actions taken against another living creature (such as torture, murder of an innocent, or other such things), that humanity loss is reduced to 0, but each die of humanity loss they take is stored inside of the Pacifier. Once the Pacifier has stored a number of dice equal to ½ the user’s WILL (rounded down), it cannot prevent further humanity loss until the user spends 1 week resting, after the Pacifier is reduced to 0 dice.
+
+    If the user takes any humanity loss while the Pacifier is full or has either their neural link or Pacifier affected by an EMP or similar effect, they take humanity loss equal to 6 times the number of dice stored in the Pacifier, instantly emptying it.
+
+- name: Drone Co-processor
+  type: neuralware
+  install: Clinic
+  cost: 1000
+  hl: 2d6
+  summary: +1 to all rolls while you control a drone.
+  text: |-
+    More raw processing power never hurt nobody. This unit eliminates any interference back and forth, easing on the amount of thought needed to perform tasks from your remote body.
+
+    **Neuralware Option.** While controlling a NET or Autonomous Drone you add +1 to all rolls. **Requires [Drone Link](#drone-link).**
+
+- name: Drone Link
+  type: neuralware
+  install: Clinic
+  cost: 500
+  hl: 2d6
+  summary: Control a drone with your thoughts, one per installation.
+  text: |-
+    Workhorse of the industry. The most basic hardware that allows for direct mind-drone interface use. Upload commands with your thoughts using a piece of tech that cannot be stolen.
+
+    **Neuralware Option.** Can connect and control a single NET, or Autonomous Drone at a time as if they were controlled via NET Architecture. Drone Link grants you a single NET Action (as if you were a Rank 1 Netrunner) that requires no body movement, and can only be used to control drones. **Can be installed multiple times, requires a [Neural Link](#neural-link).**
+
+    Installing multiple instances of Drone Links grants you the ability to connect and control more drones simultaneously (one per each installation), but does not grant you more NET Actions, so you can still only use a single drone per round, but you may have more drones to choose from.
+
+    Additional NET Actions are typically only obtainable by having actual Netrunner Ranks.
+
+- name: Ex-Disk
+  type: neuralware
+  install: Hospital
+  cost: 1000
+  hl: 1d6
+  summary: A Hardware slot for your Cyberdeck. Two give you one more NET Action.
+  text: |-
+    Implant that increases the brain’s capacity to store and process information related to Netrunning.
+
+    **Neuralware. Requires [Neuroport Cyberdeck Port](#neuroport-cyberdeck-port).** Each installation contains a Hardware-only Option Slot for Cyberdeck Hardware. All Hardware installed in a user’s Ex-Disks are considered to be installed in any Cyberdeck installed in a user’s Neuroport Cyberdeck Port. A user with two or more Ex-Disks gains one additional NET Action every turn while physically connected to an Access Point manually via their Personal Link (Interface Plug).
+
+- name: Hardware Neural Shielding
+  type: neuralware
+  install: Clinic
+  cost: 1000
+  hl: 2d6
+  summary: Your Neural Link can’t be shut down by shocks, EMPs or Non-Black ICE.
+  text: |-
+    **Neuralware Option.** Neural Link is hardened to military standards. Neural Link and installed options cannot be rendered disabled, inoperable, or destroyed by electric shock, microwave or EMP pulses, or any Non-Black ICE program effect. **Requires [Neural Link](#neural-link).**
+
+- name: High Speed Interface Plugs
+  type: neuralware
+  install: Clinic
+  cost: 1000
+  hl: 2d6
+  summary: One more NET Action while you’re physically plugged in.
+  text: |-
+    Direct plugging in zeroes signal loss, making you more efficient. On the downside, you do need to get up close to Access Points, and hope they even have any hardware ports to begin with.
+
+    **Neuralware Option.** While plugged into NET Architecture using High Speed Interface Plugs, you gain 1 additional NET Action per your Turn, but only in the NET Architecture you’re physically connected to.
+
+- name: Inner Demon
+  type: neuralware
+  borgware: true
+  install: Hospital
+  cost: 1000
+  hl: 4d6
+  summary: Host an Imp in a built-in Cyberdeck. Full Body Conversions only.
+  text: |-
+    Since you’re already pretty hefty rigged with electronics, it needs surprisingly low additional hardware, as it runs partially active in the background processing of your Biosystem. Are you sure about this?
+
+    **Borgware. Neuralware Option.** May only be installed in a Full Body Conversion. While installed any cyberware-integrated Cyberdeck is considered to be capable of hosting a single Imp for 4 Program Slots.
+
+- name: Interface Plugs
+  type: neuralware
+  install: Clinic
+  cost: 500
+  hl: 2d6
+  summary: Jack into Smartguns, Cyberdecks, machinery and vehicles.
+  text: |-
+    **Neuralware Option.** Plugs in the wrist or head that allow user to jack into and make use of Smartguns, Cyberdecks, heavy machinery, and drive vehicles with no hands! Multiple installations allow user to be plugged into multiple things at the same time. **Requires [Neural Link](#neural-link).**
+
+- name: Smartgun Link Co-processor
+  type: neuralware
+  install: Clinic
+  cost: 500
+  hl: 2d6
+  summary: Your Smart Ammunition rerolls with a base of 12.
+  text: |-
+    What’s there to improve on, when your weapon is already wired to your brain? Well, the basic smartguns shoot when you think of shooting them, but bullets’ ability to attempt to hit your target a second time is limited by its data processing. This designated co-processor unit sends more detailed information, making your bullet on-board AI more informed, and thus more accurate.
+
+    **Neuralware Option.** When using Smart Ammunition, and triggering a second chance feature, you reroll with a base of 12. Requires Targeting Scope and Neural Link.
+
+- name: Spinal Link
+  type: neuralware
+  borgware: true
+  install: Hospital
+  cost: 1000
+  hl: 4d6
+  summary: Up to 7 more Neuralware Options in your Neural Link.
+  text: |-
+    It’s possible to reconstruct your spine in a way that grants more space for future neural mounts. It should allow for more excessive Neuralware use in the future. I’m not going to ask why you need that.
+
+    **Borgware.** User can install up to 7 additional Neuralware Options into their Neural Link. User can only have one Spinal Link installed. **Requires [Neural Link](#neural-link) but doesn't take up a Neuralware Option Slot.**
+
+- name: Neural Hardening
+  type: neuralware
+  install: Hospital
+  cost: 1000
+  hl: 4d6
+  summary: +2 WILL, up to 10. Takes 2 Option Slots.
+  text: |-
+    Increases WILL by 2. Cannot raise WILL above 10. Doesn’t stack with Toxin Binders. **Requires [Neural Link](#neural-link) and takes 2 Option Slots.**
+
+- name: Raven Microcybernetics MicroWaldo
+  type: neuralware
+  install: Clinic
+  cost: 1000
+  hl: 2d6
+  summary: +1 to a Medtech’s Surgery Skill.
+  text: |-
+    **Cyberarm Option. Neuralware Option.** A Medtech using a MicroWaldo gains +1 to their Surgery Skill.
+
+- name: Reflex Co-Processor
+  type: neuralware
+  install: Hospital
+  cost: 500
+  hl: 4d6
+  summary: Dodge bullets whatever your REF is.
+  text: |-
+    **Neuralware Option. Requires [Neural Link](#neural-link).** Assists the Neural Link in its processing duties, freeing it up to focus entirely on enhancing the user's reflexes. A user with a Reflex Co-Processor can dodge bullets regardless of their REF.
+
+- name: Remote Sync
+  type: neuralware
+  install: Clinic
+  cost: 2000
+  hl: 2d6
+  summary: +2 to operate a drone, if you have the skill for it.
+  text: |-
+    Advances in remote controls have enabled any corporate overseer, media, or security admin to have precise control of any automaton.
+
+    **Neuralware.** When controlling a drone, either via direct connection or while netrunning, this cyberware grants a +2 bonus to all Skill Checks made as part of operating it, but only if the user has Interface Rank 4 or an Electronics/Security Tech Skill Base of 14 or higher (excluding the bonuses from any Skill Chips).
+
+- name: Self-ICE
+  type: neuralware
+  install: Hospital
+  cost: 500
+  hl: 1d6
+  summary: A Passwall against Quickhacks, DV6 to DV10.
+  text: |-
+    Intrusion countermeasure electronics system designed to harden the user against Quickhacks.
+
+    **Neuralware.** With each installation (maximum 3), a single Passwall is placed into the user’s Neuroport, providing an additional line of defense.
+
+    Additionally, with each installation of Self-ICE, the DV of all Passwalls in the user’s Neuroport is improved, from DV6 with the first installation, to DV8 with the second, capping out at DV10 with a third installation.
+
+- name: Self-ICE Class II
+  type: neuralware
+  install: Hospital
+  cost: 1000
+  hl: 1d6
+  summary: A Passwall against Quickhacks, DV8 to DV12.
+  text: |-
+    Intrusion countermeasure electronics system designed to harden the user against Quickhacks.
+
+    **Neuralware.** With each installation (maximum 3), a single Passwall is placed into the user’s Neuroport, providing an additional line of defense.
+
+    Additionally, with each installation of Self-ICE, the DV of all Passwalls in the user’s Neuroport is improved, from DV8 with the first installation, to DV10 with the second, capping out at DV12 with a third installation.
+
+- name: Self-ICE Class III
+  type: neuralware
+  install: Hospital
+  cost: 2000
+  hl: 1d6
+  summary: A Passwall against Quickhacks, DV10 to DV14.
+  text: |-
+    Intrusion countermeasure electronics system designed to harden the user against Quickhacks.
+
+    **Neuralware.** With each installation (maximum 3), a single Passwall is placed into the user’s Neuroport, providing an additional line of defense.
+
+    Additionally, with each installation of Self-ICE, the DV of all Passwalls in the user’s Neuroport is improved, from DV10 with the first installation, to DV12 with the second, capping out at DV14 with a third installation.
+
+- name: Signal Amplifier
+  type: neuralware
+  install: Mall
+  cost: 100
+  hl: 1d6
+  summary: Control drones from twice as far.
+  text: |-
+    Reinvented radio communicator, effectively doubles the active range of drone control.
+
+    **Neuralware Option.** Drone can be controlled at double range which is 50m for Agent, and 100m for NET or Autonomous Drones. **Requires [Drone Link](#drone-link).**
+
+- name: Synced Reflexes
+  type: neuralware
+  install: Hospital
+  cost: 2500
+  hl: 2d6
+  summary: Link up to 6 people, who share a bonus and their senses.
+  text: |-
+    Corporate kill squads are sometimes described as ‘sheep’ that just follow their orders without question. Nowadays, those sheep can see, hear, and think as a single hive mind while hunting you down.
+
+    **Neuralware.** This cyberware requires linking to the Neuroport of at least one other user with this installed for either user’s to function. Linking to another Neuroport requires being within 6m/yds of the other user for at least 9 seconds (3 Rounds), and must be done voluntarily by both users. The link remains active for 24 hours or until either user cuts the connection, whichever comes first. Up to 6 users can be linked between each other in a single network simultaneously.
+
+    While linked users are within 20m/yds of each other, regardless of line of sight, all linked users gain a +1 Complementary Bonus they may use once per Round on any Skill Check. Additionally, all linked users benefit from any cyberware that at least one other linked user has active which boosts their ability to perceive others, detect movement, scan for signals, or otherwise enhances external senses. Bonuses from any such cyberware can only apply once to each user, and do not stack from installations on multiple linked users. Linked users do not benefit from any other linked user’s cyberware which negates the effects of any Critical Injury or other similar affliction.
+
+- name: Wired Precision
+  type: neuralware
+  install: Hospital
+  cost: 5000
+  hl: 4d6
+  summary: +2 TECH, up to 10.
+  text: |-
+    Artificial joints that assist in the user’s motor controls.
+
+    **Neuralware Option.** Adds +2 to TECH. Cannot raise TECH above 10. **Requires [Neural Link](#neural-link).**
+
+    Multiple installments cannot be stacked.
+
+- name: Arasaka MA Booster
+  type: chipware
+  install: N/A
+  cost: [500, 1500]
+  hl: 2d6
+  summary: +1 or +2 to one form’s Special Move Resolution.
+  text: |-
+    Due to the rise in Martial Arts skill chips, Arasaka has decided to capitalize upon this trend by releasing a chipware booster to aid in performing MA moves. More skilled users consider the chip series as training wheels, only coming in handy for those still improving upon their form. Others, however, see the chip as a great aid, especially for more grapple-based styles.
+
+    **Chipware.** Before purchase, the user must decide what form that the chip affects as no chip affects any other form. When discovered or scavenged, the GM decides what form the chip affects. Adds a +1 to the form’s Martial Arts Special Move Resolution. A more expensive version worth 1,500eb (V. Expensive) instead adds a +2. Multiple chips for the same form do not stack.
+
+- name: "Behavior Chip: Cold Negotiator"
+  type: chipware
+  install: N/A
+  cost: 1000
+  hl: 4d6
+  summary: +2 COOL and WILL, and no emotions.
+  text: |-
+    **Chipware.** Adds a +2 to COOL and WILL and the increase to WILL does not increase the user’s HP. The chip induces a complete suppression of emotions. Do your best to roleplay accordingly. **Requires [Chipware Socket](#chipware-socket).**
+
+- name: Chemical Analyzer
+  type: chipware
+  install: N/A
+  cost: 500
+  hl: 1d6
+  summary: Find out what a substance is made of as an Action.
+  text: |-
+    **Chipware.** While installed into a Chipware Socket, allows user to test substances to find their precise chemical composition as an Action, identifying most substances instantly from a wide database of samples. **Requires [Chipware Socket](#chipware-socket).**
+
+- name: Explicit Memory Stimulator
+  type: chipware
+  install: N/A
+  cost: 100
+  hl: 1d6
+  summary: +2 to Concentration to remember something.
+  text: |-
+    You’ve made it to the final round of Answer or Die, Night City’s favorite quiz show. Get this question right and you’ll go home with 500eb in your pocket! Get it wrong and you’ll go home in a bodybag. Alexandra Lagacé asks the question. You smile in relief. You know this! Only your mind goes blank. Time runs out. Don Gilbert steps up behind you with the axe. Too bad you didn’t have an Explicit Memory Stimulator in your Chipware Socket.
+
+    **Chipware.** While installed into a Chipware Socket, the user receives a +2 to Concentration Checks made to remember information.
+
+- name: Human Interaction Chipware
+  type: chipware
+  install: N/A
+  cost: 500
+  hl: 2d6
+  summary: +2 to six social and body Skills.
+  text: |-
+    **Chipware.** This chipware fires off a joyous and sociable feeling into the user’s Neural Link.
+
+    This cyberware gives a +2 to the following Skills: Dance, Contortionist, Conversation, Human Perception, Persuasion and Acting. This chipware does not stack with the effects of Smash. **Requires [Chipware Socket](#chipware-socket).**
+
+- name: Memory Chip
+  type: chipware
+  install: N/A
+  cost: 10
+  hl: 0
+  summary: Stores your cyberware’s data.
+  text: |-
+    **Chipware.** The standard for data storage. While installed into a Chipware socket, the user's cyberware can store data on it or access data stored on it. Requires [Chipware Socket](#chipware-socket).
+
+- name: Olfactory Boost
+  type: chipware
+  install: N/A
+  cost: 100
+  hl: 2d6
+  summary: Track people by scent.
+  text: |-
+    **Chipware.** While installed into a Chipware Socket, the user's sense of smell is boosted, allowing them to use the Tracking Skill to track scent in addition to visual clues. **Requires [Chipware Socket](#chipware-socket).**
+
+- name: Pain Editor
+  type: chipware
+  install: N/A
+  cost: 1000
+  hl: 4d6
+  summary: Ignore the effects of Seriously Wounded.
+  text: |-
+    **Chipware.** While installed into a Chipware Socket, a Pain Editor shuts off the user's pain receptors dynamically, allowing them to ignore the effects of the Seriously Wounded Wound State. Requires [Chipware Socket](#chipware-socket).
+
+- name: Poser Chip
+  type: chipware
+  install: N/A
+  cost: [500, 1000]
+  hl: 4d6
+  summary: +4 to act like the person on the chip, or +5 if you give in to it.
+  text: |-
+    Endorsed by the Prime-Time Players of Night City and poser gangs all around the world, the Poser Chip takes your adoption of an icon’s style and identity to the next level. Don’t just pretend to be your favorite celebrity or character. Instead, reprogram your brain to embody their very essence with a Poser Chip!
+
+    **Chipware.** Chip overloaded with feedback circuits forcing the user to subconsciously copy the vocal patterns, nervous gestures, and body language of the persona written into it. While installed into a Chipware Socket, this grants the user a +4 to Acting Checks to impersonate the persona.
+
+    Should the Character not fight against the chip, and the Player roleplay the impersonation, this bonus to Acting checks increases to +5. Poser Chips based on famous individuals created using hundreds of hours of publicly available footage cost 500eb. Chips based on private individuals using at least 10 hours of footage cost 1,000eb.
+
+- name: Skill Chip
+  type: chipware
+  install: N/A
+  cost: [500, 1000]
+  hl: 2d6
+  summary: Have a Skill at +3 without training it.
+  text: |-
+    **Chipware.** While installed into a Chipware Socket, a Skill Chip makes the Skill it was made for trained for the user at +3, unless the user's Skill was already trained higher than +3, in which case it does nothing. Skill Chips for (x2) cost Skills are 1,000eb, chips for all other skills are 500eb. **Requires [Chipware Socket](#chipware-socket).**
+
+- name: Stress Chip
+  type: chipware
+  install: N/A
+  cost: 500
+  hl: 2d6
+  summary: +2 to Concentration under stress, such as Suppressive Fire.
+  text: |-
+    **Chipware.** Adds a +2 to Concentration checks during stressful scenarios such as Suppressive Fire. **Requires [Chipware Socket](#chipware-socket).**
+
+- name: Tactile Boost
+  type: chipware
+  install: N/A
+  cost: 100
+  hl: 2d6
+  summary: Feel motion within 20 m/yds through a surface.
+  text: |-
+    **Chipware.** While installed into a Chipware Socket, it boosts the user's sense of touch, allowing them to detect motion within 20m/yds of them, as long as their hand is touching a surface. While in use as a motion detector, that hand can't be used to do anything else. **Requires [Chipware Socket](#chipware-socket).**
+
+- name: David’s Experimental Sandevistan
+  type: speedware
+  borgware: true
+  install: Hospital
+  cost: 250000
+  hl: 4d6
+  summary: Jump to the top of the Initiative Queue, for 2d6 Humanity Loss each time.
+  text: |-
+    There’s only a few of these in the world, and it cost at least two people their lives. Are you sure you want it?
+
+    **Neuralware Option. Borgware. Speedware. Requires 2 Neuralware Option Slots.** Whenever a user activates the Experimental Sandevistan, they take 2d6 Humanity Loss. Activating does not require an Action, even during combat.
+
+    If activated at the beginning of combat, the user immediately shoots to the top of the Initiative Queue. If activated during combat, they move to the top of the Initiative Queue immediately. If the user activates the Experimental Sandevistan on their Turn, they can take an additional Move or other Action.
+
+    If the Experimental Sandevistan is activated by a user with negative Humanity, they receive an amount of damage equal to the Humanity Loss they experience. This damage is dealt directly to their Hit Points and bypasses armor but does not ablate it.
+
+    A Character with negative Humanity enters Extreme Cyberpsychosis, and their sheet is handed to the GM, who plays them according to their worst tendencies.
+
+    Only a single piece of Speedware can be installed into a user at a time.
+
+- name: Kerenzikov
+  type: speedware
+  install: Clinic
+  cost: 500
+  hl: 4d6
+  summary: +2 to Initiative, always on.
+  text: |-
+    **Neuralware Option.** Always-on Speedware that provides consistently improved reaction time.
+
+    User adds +2 to their Initiative Rolls. Only a single piece of Speedware can be installed into a user at a time. Requires [Neural Link](#neural-link).
+
+- name: Sandevistan
+  type: speedware
+  install: Clinic
+  cost: 500
+  hl: 2d6
+  summary: +3 to Initiative for a minute, once an hour.
+  text: |-
+    **Neuralware Option.** Speedware that provides short boosts of highly improved reaction time.
+
+    When activated as an Action, the user adds +3 to any Initiative Roll they make in the next minute, after which Sandevistan cannot be activated again for an hour. Only a single piece of Speedware can be installed into a user at a time. Requires [Neural Link](#neural-link).
 
 - name: Disarming Hex
   type: cyberaudio

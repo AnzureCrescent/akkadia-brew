@@ -1220,6 +1220,8 @@ export const collections = {
 			wounded: petNumber,
 			death: petNumber,
 			stats: z.strictObject({ INT: petNumber, REF: petNumber, DEX: petNumber, TECH: petNumber, COOL: petNumber, WILL: petNumber, MOVE: petNumber, BODY: petNumber, EMP: petNumber }),
+			/** The STATs its armor lowers, without the armor's penalty. */
+			unarmored: z.strictObject({ REF: z.number().int(), DEX: z.number().int(), MOVE: z.number().int() }).partial().optional(),
 			attacks: z
 				.array(z.strictObject({ name: text, base: z.number().int().optional(), skill: text.optional(), rof: z.number().int().positive(), dmg: text.optional(), ranged: z.boolean().optional() }))
 				.min(1),
@@ -1243,13 +1245,14 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			/** Its group (CYBERWARE_TYPES in src/lib/cyberpunk/cyberware.ts). */
-			type: z.enum(['fashionware', 'neuralware', 'cyberoptics', 'cyberaudio', 'internal', 'external', 'cyberarm', 'cyberfinger', 'cyberleg', 'cyberlimb']),
+			type: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'cyberoptics', 'cyberaudio', 'internal', 'external', 'cyberarm', 'cyberfinger', 'cyberleg', 'cyberlimb']),
 			/** Counts as Borgware: tagged, and takes the enhancements that fit any Borgware. */
 			borgware: z.boolean().default(false),
-			cost: z.number().int().positive(),
+			/** One price, or two for a cheaper and a better version. */
+			cost: z.union([z.number().int().positive(), z.tuple([z.number().int().positive(), z.number().int().positive()])]),
 			/** The Humanity Loss dice. */
-			hl: z.union([z.literal(0), z.string().regex(/^\d+d6$/)]),
-			install: z.enum(['Mall', 'Clinic', 'Hospital']).optional(),
+			hl: z.union([z.literal(0), z.string().regex(/^(\d+d6|1d6\/2 rounded (down|up))$/)]),
+			install: z.enum(['Mall', 'Clinic', 'Hospital', 'N/A']).optional(),
 			/** One line for the table. */
 			summary: text,
 			text,
