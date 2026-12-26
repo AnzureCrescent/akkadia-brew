@@ -2,14 +2,15 @@
 #   name:     the conversion
 #   cost:     eurobucks
 #   rarity:   how hard it is to get, separate from the cost
-#   hl:       the package's Humanity Loss dice, like 14d6 or 1d6/2 rounded up + 18d6
+#   hl:       the package's Humanity Loss dice, like 14d6 or 2d6/2 rounded up + 18d6 (two pieces of 1d6/2), or 0
 #   average:  the number shown before the dice, needed when hl has a halved die: the pieces' own averages added up
 #   install:  where, with what it requires
 #   summary:  one line for the table
 #   free:     its cyberware that costs no Humanity Loss
-#   loss:     its cyberware that does
+#   loss:     its cyberware that does (leave it out if there is none)
+#   decks:    the Cyberdecks it comes with, as a list (optional)
 #   text:     what it is
-# Text and the two lists can use *italics*, **bold** and links.
+# They are in alphabetical order. Text and the lists can use *italics*, **bold** and links.
 
 - name: Arasaka Kage
   cost: 23200
@@ -25,6 +26,244 @@
     The Kage is a specialised Full Body Conversion designed for infiltration, close-quarters combat, and high-value eliminations. Its reinforced internal structure and heavy subdermal plating provide the strength and resilience expected of a combat Borg, while its advanced mobility systems allow it to cross difficult terrain, scale obstacles, and close distances with frightening speed.
 
     Unlike the Eclipse, the Kage does not rely on an arsenal of concealed weapons or elaborate electronic concealment systems. Its most important weapon is the person inside it. The chassis is built to amplify the reflexes, physical ability, and combat instincts of an already exceptional operator. Arasaka considers the conversion wasted on anyone who has not already mastered the arts of stealth and assassination themselves.
+
+- name: Cybermatrix Copernicus
+  cost: 17300
+  rarity: V. Expensive
+  hl: 2d6/2 rounded up + 15d6
+  average: 54
+  install: Hospital (Requires Biosystem)
+  summary: A borg for working and building in space.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, Internal Linear Frame Sigma, [Kiroshi MonoVision](/cyberpunk/cyberware/cyberoptics/#kiroshi-monovision), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "[Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle), FBC EMP Coating x2, [Grapple Hand](/cyberpunk/cyberware/cyberarms/#grapple-hand) x2, Internal Hydraulics Upgrade, Prehensile Cyberfoot x2, [Radar/Sonar Implant](/cyberpunk/cyberware/internal/#radar-sonar-implant), [Radio Communicator](/cyberpunk/cyberware/cyberaudio/#radio-communicator), [Tool Hand](/cyberpunk/cyberware/cyberarms/#tool-hand) x2, Zero Gravity Thrusters x2"
+  text: |-
+    Designed by Cybermatrix Incorporated as the ideal FBC body for deep-space exploration and construction, the Copernicus has endured the test of time in the most hostile environment imaginable: the vacuum of space. Considered the backbone of modern-day space operations, humanity would never have reached so far into the stars without the Copernicus.
+
+    **Samantha:** I’ve never met a Copernicus in person. I saw one on Morro Rock one time using the zoom lenses built into my eyes. They were probably there to consult on the construction of the mass driver that’ll shift passengers and cargo into orbit. That’s where you’ll find most Copernicuses, at the intersection of space and a whole heap of euros. They do look pretty sweet, but when have astronauts ever looked shabby?
+
+- name: Dynalar Aquarius
+  cost: 13000
+  rarity: V. Expensive
+  hl: 2d6/2 rounded up + 10d6
+  average: 37
+  install: Hospital (Requires Biosystem)
+  summary: A diver’s borg, for fresh water and salt water.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2, [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, Internal Linear Frame Sigma, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "[Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2, [Radar Detector](/cyberpunk/cyberware/cyberaudio/#radar-detector), [Radio Communicator](/cyberpunk/cyberware/cyberaudio/#radio-communicator), [Radar/Sonar Implant](/cyberpunk/cyberware/internal/#radar-sonar-implant), [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor), [Web Foot](/cyberpunk/cyberware/cyberlegs/#web-foot) x2"
+  text: |-
+    Dynalar claims that the Aquarius is superior to any diving system, and they’re right. As at home in freshwater as in salt water, the Aquarius is the last word for exploration and life under the sea. If it weren’t for the 4th Corporate War, Aquarius FBCs would surely have mapped out all the world’s oceans by now.
+
+    **Samantha:** Most Aquarius FBCs I meet have some easily understandable connection to the ocean. I’ve met sailors, divers, Biotechnica marine division researchers, aqua biologists, and of course, Deepdowners with this body. People who love the ocean tend to be some of the nicest people you’ll meet, so I’d also rate this model high in personability. They’re certainly the first Borg I’d try to meet at a party. I’ll introduce you to a guy I know sometime! He used to be a custom marlin BioExotic until he decided it wasn’t metal enough for him…
+
+- name: Dynalar Brimstone
+  cost: 17600
+  rarity: V. Expensive
+  hl: 1d6/2 rounded up + 15d6
+  average: 53
+  install: Hospital (Requires Biosystem)
+  summary: A fireproof borg for fighting fires.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2, [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, Internal Linear Frame Sigma, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "[Amplified Hearing](/cyberpunk/cyberware/cyberaudio/#amplified-hearing), FBC Brimstone Coating, Heavy Subdermal Plating, [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2, [Radar/Sonar Implant](/cyberpunk/cyberware/internal/#radar-sonar-implant), [Radio Communicator](/cyberpunk/cyberware/cyberaudio/#radio-communicator), Tech Upgraded (+1 Capacity) [Popup Grenade Launcher](/cyberpunk/cyberware/cyberarms/#popup-grenade-launcher) x2"
+  text: |-
+    A fully fireproofed engineering masterpiece by Dynalar, the Brimstone was created to defeat humankind’s greatest tool and enemy: Fire! The modern Brimstone model favors magnetically launched CO2-based explosive firefighting tools over the water-pumping hoses of yesteryear.
+
+    **Samantha:** What a body to have! Dynalar’s best work. I made my own improvements, of course. I love my Superchrome, even if it’s hard to wash the soot off after a hard day’s work. Look, there are people who don’t like cops, and they give Enforcer FBCs a hard time, and I admit, I can understand that – Corporate money, corruption, abuse of power. But nobody hates the fire brigade, especially when their home is on fire.
+
+- name: Eagletech / Archery-Point Astana
+  cost: 25600
+  rarity: Super Luxury
+  hl: 20d6
+  average: 64
+  install: Hospital (Requires Biosystem)
+  summary: A hunter with a bow, for the rooftops.
+  free: "[Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor), [Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket), [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Amplified Hearing](/cyberpunk/cyberware/cyberaudio/#amplified-hearing), [Homing Tracer](/cyberpunk/cyberware/cyberaudio/#homing-tracer) and [Radar Detector](/cyberpunk/cyberware/cyberaudio/#radar-detector)), Tech Upgraded (+1 Slot) [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2, [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, LF-001 SWAT Linear Frame, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "[Hardened Shielding](/cyberpunk/cyberware/cyberarms/#hardened-shielding) x2 (Cyberarms), Tech Upgraded (Cloak can be activated immediately with an Action) [FBC Chameleon Coating](/cyberpunk/cyberware/external/#fbc-chameleon-coating), Tech Upgraded (Can conceal bows of any size) [Hidden Holster](/cyberpunk/cyberware/external/#hidden-holster), Tech Upgraded (+2 m/yds of Movement when Jumping) [Jump Booster](/cyberpunk/cyberware/cyberlegs/#jump-booster) x2, [Kiroshi OptiShield](/cyberpunk/cyberware/external/#kiroshi-optishield), [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2, [Reinforced Cyberlimb Upgrade](/cyberpunk/cyberware/cyberarms/#reinforced-cyberlimb-upgrade) x2 (Cyberlegs), Tech Upgraded (+1 SP) [Skin Weave](/cyberpunk/cyberware/external/#skin-weave), [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip) x2, [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope), [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics)"
+  text: |-
+    The Astana's most public appearance was a year after it debuted, when an international archery competition was trounced by one, and subsequently started questions about banning it from future events. However, its actual purpose is that of a hunter or tracker. Designed by Eagletech in conjunction with a firm specializing in Archery-related cybernetics (Archery Point), and manufactured on contract by Rocklin Augmentics, the Astana mashes together the best of high-speed terrain maneuverability, stealth, and accuracy into a surprisingly cost effective package.
+
+    Often employed by corporate assassins or bounty hunters that don't wish to make a scene or just prefer the simplicity of a bowstring. Its suite of optics and audio sensors can track almost any fleeing target, and its proprietary CamoCloak can be used to almost instantly shield it amongst the treetops (or rooftops) its user awaits to strike from. While the Astana is an uncommon sight among 'borgs, if you do run into one, someone somewhere has got a price on your head, and there's an archer coming to collect.
+
+- name: Militech Dragoon Revised War Platform
+  cost: 35000
+  rarity: Super Luxury
+  hl: 3d6/2 rounded up + 18d6
+  average: 64
+  install: Hospital (Requires Biosystem)
+  summary: The borg that won the 4th Corporate War, sold without weapons.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2, [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, Internal Linear Frame Omega, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "[Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle) x2, [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron), Dragoon Plating, FBC EMP Coating x2, [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent), [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2, [Reinforced Cyberlimb Upgrade](/cyberpunk/cyberware/cyberarms/#reinforced-cyberlimb-upgrade) x4, [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip) x2, Tuned Internal Hydraulics Upgrade"
+  text: |-
+    A complete revision of the undeniably effective military FBC that won the 4th Corporate War, the reenvisioned Dragoon is ready to win the next one, too! This new model is lower impact, boasts our lowest rate of pilot shrinkage, and is more tuned for modern warfare than ever before. Best of all, you choose how to customize your Dragoon’s weapon package (sold separately) for each mission! Contact a Militech representative today for a demonstration of what the Dragoon can do for you!
+
+    **Samantha:** This is the most dangerous FBC body on the market. It’s got some serious history to answer for. A lot of people died thanks to these. Militech, the Dragoon’s biggest user, snagged the blueprints when IEC died during the war. Now they’re selling a “revised” model and claiming it’s safer but I’m not buying their marketing. Stay far away.
+
+    The Dragoon’s Cybereyes hold all the options it comes with, and have no Option Slots left over.
+
+- name: Militech Eclipse
+  cost: 29200
+  rarity: Luxury
+  hl: 2d6/2 rounded up + 19d6
+  average: 67
+  install: Hospital (Requires Biosystem)
+  summary: An invisible borg with a sword. Militech says it doesn’t exist.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, [Kiroshi MonoVision](/cyberpunk/cyberware/cyberoptics/#kiroshi-monovision), Internal Linear Frame Beta, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "[Amplified Hearing](/cyberpunk/cyberware/cyberaudio/#amplified-hearing), [FBC Chameleon Coating](/cyberpunk/cyberware/external/#fbc-chameleon-coating) x3, [Grip Foot](/cyberpunk/cyberware/cyberlegs/#grip-foot) x2, [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv), [Radio Communicator](/cyberpunk/cyberware/cyberaudio/#radio-communicator), [Scrambler/Descrambler](/cyberpunk/cyberware/cyberaudio/#scrambler-descrambler), [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor), [Subdermal Pocket](/cyberpunk/cyberware/external/#subdermal-pocket) x2, Tech Upgraded (Oversized Weapon) [Popup Melee Weapon](/cyberpunk/cyberware/cyberarms/#popup-melee-weapon) (Kendachi Mono-Three), Tuned Internal Hydraulics Upgrade"
+  text: |-
+    Your question is ridiculous. Militech doesn’t field an elite unit of “killer Borg ninjas” to service our interests from the shadows. You are misinformed, likely by our disgraced former competitors in the security market. You can find them across the ocean. Can someone throw out this hack? Let’s get back to the real questions, those relevant to affordably arming the good people of Night City so they can defend what is most precious to them without sacrificing a drop of quality craftsmanship! I see a hand. Fiona Hayes from Network 54, you’re up!
+
+    **Samantha:** There are supposed to be some of these at Militech HQ, but if you meet one in public, they’ll be installed in another body. Probably a Gemini with a crewcut. An Eclipse isn’t for the eyes of the civilian population so Militech doesn’t send its spooky death Borgs out in public – at least during the daytime.
+
+- name: Militech Enforcer
+  cost: 16800
+  rarity: Luxury
+  hl: 3d6/2 rounded up + 14d6
+  average: 53
+  install: Hospital (Requires Biosystem)
+  summary: A police borg with a grenade launcher and a stun baton.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, [Kiroshi MonoVision](/cyberpunk/cyberware/cyberoptics/#kiroshi-monovision), Internal Linear Frame Sigma, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "[Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle), [Audio Recorder](/cyberpunk/cyberware/cyberaudio/#audio-recorder), Heavy Subdermal Plating, [Hidden Holster](/cyberpunk/cyberware/external/#hidden-holster), [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv), [Popup Grenade Launcher](/cyberpunk/cyberware/cyberarms/#popup-grenade-launcher), [Popup Melee Weapon](/cyberpunk/cyberware/cyberarms/#popup-melee-weapon) (Stun Baton), [Radio Communicator](/cyberpunk/cyberware/cyberaudio/#radio-communicator), [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip), [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope), [Voice Stress Analyzer](/cyberpunk/cyberware/cyberaudio/#voice-stress-analyzer)"
+  text: |-
+    Militech understands what it takes to bring criminals to justice – it takes an Enforcer. Built to outlast the hottest of active situations you’ll run into on the job and get you home safe to your family, the Enforcer is the metal body you need to protect and serve. It’s their move, creep!
+
+    **Samantha:** You’ll find Enforcers rounding out special security teams for Corporations, but not many working for the NCPD. They generally can’t afford to upgrade even their best TAC officers to one of these babies. MAX-TAC, on the other hand, has plenty. All you need is a solid service record and a nod from Hammerman himself, and you’ll be in an Enforcer so fast your head will spin.
+
+    The Enforcer’s MonoVision holds all the options it comes with, and has no Option Slots left over.
+
+- name: Militech Operator (Revised Wingman)
+  cost: 14350
+  rarity: Super Luxury
+  hl: 5d6/2 rounded up + 12d6
+  average: 51
+  install: Hospital (Requires Biosystem)
+  summary: A drone and vehicle pilot with a drone in its back.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2, [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) x2, Internal Linear Frame Sigma, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "[Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle) x2, [Drone Link](/cyberpunk/cyberware/neuralware/#drone-link), Tech Upgraded (Can hold a single small personal drone, such as an [Observer](/cyberpunk/drones/catalogue/#observer), which must be provided separately) [Hidden Holster](/cyberpunk/cyberware/external/#hidden-holster), [Rocklin Augmentics Neuron](/cyberpunk/cyberware/cyberaudio/#rocklin-augmentics-neuron), [RacerBracer](/cyberpunk/cyberware/internal/#racerbracer), [Radio Communicator](/cyberpunk/cyberware/cyberaudio/#radio-communicator), [Radio Scanner/Music Player](/cyberpunk/cyberware/cyberaudio/#radio-scanner-music-player), [Scrambler/Descrambler](/cyberpunk/cyberware/cyberaudio/#scrambler-descrambler), [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor), [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics)"
+  text: |-
+    In the 2020s, high-stress aerial engagements were becoming ludicrously fast, and their full borg Wingman FBC pilots were in demand by any megacorp with a jet and a target. However, after IEC’s downfall in the 4CW and Militech’s subsequent capture of this design, they found few customers willing to pay the high premium for a role that ultimately wasn’t seeing much use. Thus, they tweaked the model’s specifications to that of a command and control specialist — in other words, a vehicle and drone controller. This new variant was dubbed the ‘Operator,’ though almost nobody actually calls it that.
+
+    It lacks the gyroscopic stabilization and reactionary speed of its predecessor, but makes up for that with a slimmed-down set of less mentally demanding smart-plugs and a back-mounted hatch that can store small automated craft. While far from its predecessor — which incredibly rare units of do occasionally show up piloting megacorp gunships — the Operator allows a borg to have no hands on the wheel while commanding the battlefield.
+
+    The Operator’s Cyberaudio Suite holds all the options it comes with, and has no Option Slots left over.
+
+- name: Militech Spyder 2.0
+  cost: 24900
+  rarity: Luxury
+  hl: 1d6/2 rounded up + 22d6
+  average: 73
+  install: Hospital (Requires Biosystem)
+  summary: A four-armed spy that climbs and disappears.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x4, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, [Kiroshi MonoVision](/cyberpunk/cyberware/cyberoptics/#kiroshi-monovision), Internal Linear Frame Beta, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "[Amplified Hearing](/cyberpunk/cyberware/cyberaudio/#amplified-hearing), [Artificial Shoulder Mount](/cyberpunk/cyberware/cyberarms/#artificial-shoulder-mount), [Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket), [FBC Chameleon Coating](/cyberpunk/cyberware/external/#fbc-chameleon-coating), [Grapple Hand](/cyberpunk/cyberware/cyberarms/#grapple-hand) x4, [Grip Foot](/cyberpunk/cyberware/cyberlegs/#grip-foot) x2, [Image Enhance](/cyberpunk/cyberware/cyberoptics/#image-enhance), [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent), [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv), [MicroVideo](/cyberpunk/cyberware/cyberoptics/#microvideo), Tactile Boost, [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics), Tuned Internal Hydraulics Upgrade"
+  text: |-
+    At Militech, we thought we’d mastered the need for covert operations with the original Spyder. That was until we developed the Spyder 2.0 and created the perfect espionage Borg! With the right hire, one investment in a Militech Spyder 2.0 can provide you with actionable intelligence that pays for itself in a single operation. Buy one before your competitors do!
+
+    **Samantha:** Never met a Spyder, and I don’t want to. You can’t trust a spook. I hear the combination of the spy paranoia and the mental processes needed to work all four arms properly makes this body more prone to causing cyberpsychosis than even the Dragoon. Militech could tune the neural interface better, but they don’t care so long as they make their money. I bet the ones in their ranks all have kill chips implanted, just in case.
+
+    The Spyder’s MonoVision holds all the options it comes with, and has no Option Slots left over.
+
+- name: Moore Technologies Sheol
+  cost: 19600
+  rarity: V. Expensive
+  hl: 1d6/2 rounded up + 9d6
+  average: 32
+  install: Hospital (Requires Biosystem)
+  summary: A plated worker for toxic and radioactive places.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2, [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, Internal Linear Frame Beta, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "Chemical Analyzer, [Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket), [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron), Heavy Subdermal Plating, [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent), [Radiation Detector](/cyberpunk/cyberware/cyberoptics/#radiation-detector)"
+  text: |-
+    The Sheol platform by Moore Technologies is designed to handle the most hazardous operation you can throw at it and get the job done right the first time. Its price is highly affordable when you consider the cost associated with replacing workers who can’t keep up with the demands of a toxic or deadly work environment. Don’t play fast and loose with your financial future. Invest in a Sheol, the original hazardous operations borg. Don’t settle for anything except a job done right.
+
+    **Samantha:** The Sheol is a specialized Hazardous Operations unit, so it’s one I don’t see too often. Last time I did was in the days right after the Arasaka nuke. These are typically Corporate-owned work conversions, and I imagine most Sheol users aren’t wearing them out on weekends. They’re also ugly, but I don’t want to speak badly about them after all the good they’ve done!
+
+- name: NovelTech Samson
+  cost: 20500
+  rarity: Luxury
+  hl: 3d6/2 rounded up + 10d6
+  average: 39
+  install: Hospital (Requires Biosystem)
+  summary: The strongest construction worker money can buy.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2, [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, Internal Linear Frame Omega, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "[Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle) x2, [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron), [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent), [Radiation Detector](/cyberpunk/cyberware/cyberoptics/#radiation-detector), [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor), [Techscanner](/cyberpunk/cyberware/cyberarms/#techscanner), [Tool Hand](/cyberpunk/cyberware/cyberarms/#tool-hand) x2"
+  text: |-
+    Modern construction jobs require novel solutions – and when you think novel, think NovelTech. Our flagship “Samson” conversion is the toughest industrial Borg on the market. Just one can replace ten hardhats. Downsize today!
+
+    **Samantha:** These are the hardest-working FBCs you’ll meet. When Zhirafa screws up – it happens, you just don’t hear about it on Net54– these are the people who come in to clean it up. Samsons rebuilt this city after the nuke. They’re the reason the Hot Zone shrinks every year. Unfortunately for them, the base model is ugly as all hell. Blocky, chunky, turtle-like, definitely not friendly looking. I know a lot of Samsons that get misidentified as military models by the public because of the way the model looks. It’s the Omega Frame that’s really the problem. An Omega is always gonna look like an Omega, no matter how sleek you try and make it look, but with the Samson, Noveltech didn’t even try.
+
+- name: Raven Microcybernetics Gemini
+  cost: 10200
+  rarity: Expensive
+  hl: 4d6
+  install: Hospital (Requires Biosystem)
+  summary: A borg that looks like a person.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2, [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, FBC Gemini Sculpt, Internal Linear Frame Sigma, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link), [Techhair](/cyberpunk/cyberware/fashionware/#techhair), [Shift Tacts](/cyberpunk/cyberware/fashionware/#shift-tacts)"
+  loss: "[Mr. Studd™](/cyberpunk/cyberware/internal/#mr-studdtm-sexual-implant) or [Midnight Lady™ Sexual Implant](/cyberpunk/cyberware/internal/#midnight-ladytm-sexual-implant), [Skin Weave](/cyberpunk/cyberware/external/#skin-weave)"
+  text: |-
+    All the benefits of being a Full Body Conversion, none of the social downsides! Look like a biological person again with our revolutionary Gemini coating – now sold separately, too! Raven Microcybernetics is the cutting edge– you won’t find a better option when you want to keep your metal “low profile.”
+
+    **Samantha:** This is the most popular FBC by sales numbers. Many of us get one to add to our collection after a while. A lot of people I know treat being in their Gemini like being on vacation. Sometimes, you need a break from being the Borg in the room. It can be freeing. You don’t have to buy the body, though. You can buy the Gemini Sculpt separately, install it for a month, and see if you like it.
+
+- name: Raven Microcybernetics Wiseman
+  cost: 27480
+  rarity: Luxury
+  hl: 3d6/2 rounded up + 19d6
+  average: 70
+  install: Hospital (Requires Biosystem)
+  summary: A Netrunner’s borg with four Cyberdecks in its arms.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2, [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) x2, Internal Linear Frame Sigma, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "[Chyron](/cyberpunk/cyberware/cyberoptics/#chyron), [Cyberdeck](/cyberpunk/cyberware/cyberarms/#cyberdeck) x4, FBC Integrated Bodyweight Coating x3, [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent), [Integrated Cyberdeck Upgrade](/cyberpunk/cyberware/cyberarms/#integrated-cyberdeck-upgrade) x4, [Virtuality](/cyberpunk/cyberware/cyberoptics/#virtuality) x2"
+  decks: |-
+    - Hardware installed in the FBC Integrated Bodyweight Coating: Hardened Circuitry, Insulated Wiring, KRASH Barrier, Snake Trap, Tech Upgraded Range Upgrade (10 m Range)
+    - Excellent Quality Cyberdeck #1 (left Cyberarm): Armor, DeckKRASH, Hellbolt, Speedy Gonzalvez x2, Superglue, Sword x3, Worm x2
+    - Microtech Warrior (left Cyberarm): Armor, Giant, Kraken x3
+    - Excellent Quality Cyberdeck #2 (right Cyberarm): Eraser x9, Swifty Clean
+    - Tech Upgraded (+1 slot) Raven Microcybernetics Kestrel 2 (right Cyberarm): Sabertooth x3, Speedy Gonzalvez x2, Worm x2
+  text: |-
+    Doesn’t your Dweller deserve an upgrade? This holiday season, give them the bonus they deserve – a brand-new body by Raven Microcybernetics! Once word gets around, those pesky Netrunners won’t even try to hack your system anymore. They’ll be too busy being dead.
+
+    **Samantha:** I know a lot of Netrunners in the community, but I’ve never met a Wiseman. I’ve met Netrunners who tell stories about them, usually about encountering one defending a NET Architecture they were trying to crack. I don’t know how much I believe Netrunner stories, though. For them, encountering a Wiseman is a lot like hooking a really big fish– the Wiseman always gets away after a long, exhausting battle..
+
+    The Wiseman’s Cyberarms hold all the options it comes with, and have no Option Slots left over.
+
+- name: Rocklin Augmentics Alpha Class
+  cost: 9900
+  rarity: Expensive
+  hl: 6d6
+  install: Hospital (Requires Biosystem)
+  summary: The classic first borg body.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2, [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, Internal Linear Frame Sigma, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "[Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs), [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor)"
+  text: |-
+    The Alpha Class is the quintessential Full Body Conversion body – a high standard proven through time. An attractive yet affordable entry-level model, the Alpha Class is the first thing that comes to mind when you think “Borg.” Go with the gold standard! Go Alpha!
+
+    **Samantha:** Just saying this makes me feel old, but back in my day, this was the model of choice for first-timers. They were the first bodies on the market. Back then they were manufactured by IEC. Now, Rocklin Augmentics makes them. Old or new, the Alpha Class is still the go-to model for tuners looking for a baseline second or third body to work on. I think it still makes a great first model. It’s gonna look great on you!
+
+- name: Transov Imports “Ratnik”
+  cost: 3200
+  rarity: Premium
+  hl: 0
+  install: Hospital (Requires Biosystem)
+  summary: The cheapest borg there is, made of Soviet surplus.
+  free: "[Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor), [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, [Discount Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#discount-cyberaudio-suite), Internal Linear Frame Sigma, [Neo-Soviet Cyberarm](/cyberpunk/cyberware/cyberarms/#neo-soviet-cyberarm) x2, [Neo-Soviet Cyberskull](/cyberpunk/cyberware/internal/#neo-soviet-cyberskull), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link), [Sponsored Cybereye](/cyberpunk/cyberware/cyberoptics/#cheap-cybereye) x2"
+  text: |-
+    Voted Solo of Fortune’s “#1 most affordable FBC” 3 years in a row, this USSR surplus cyberware is perfect for those trying to dip their toes into the FBC market without breaking the bank. Make sure to not feel too depressed while using this system though, or the cybereyes will play you “uplifting” videos to boost your morale.
+
+    “I’ve seen a few of these over the years. Even as people leave them behind for better bodies, someone else comes in and occupies it, kind of like hermit crabs. These were made back during the war when everyone wanted FBCs because they saw us as another weapon to be stockpiled. The minor powers couldn’t get their hands on enough name brand bodies, so surplus cyberware dealers started cobbling together whatever was in their warehouses and charged whatever they could get away with. A lot of people got stuck with, even for the time, decades old tech and their bodies were dredged, in some cases literally, back onto the market. Goes to show you choom, sometimes your wallet chooses the FBC for you!”
+
+- name: Trauma Team Kildare
+  cost: 12200
+  rarity: V. Expensive
+  hl: 3d6/2 rounded up + 10d6
+  average: 39
+  install: Hospital (Requires Biosystem)
+  summary: Trauma Team’s surgeon.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, Internal Linear Frame Sigma, [Kiroshi MonoVision](/cyberpunk/cyberware/cyberoptics/#kiroshi-monovision), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "[Amplified Hearing](/cyberpunk/cyberware/cyberaudio/#amplified-hearing), [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron), [Image Enhance](/cyberpunk/cyberware/cyberoptics/#image-enhance), [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv), [Medscanner](/cyberpunk/cyberware/cyberarms/#medscanner), [MicroOptics](/cyberpunk/cyberware/cyberoptics/#microoptics), [Radio Communicator](/cyberpunk/cyberware/cyberaudio/#radio-communicator), [Raven Microcybernetics MicroWaldo](/cyberpunk/cyberware/neuralware/#raven-microcybernetics-microwaldo), Tech Upgraded [Tool Hand](/cyberpunk/cyberware/cyberarms/#tool-hand) (installed Airhypo), [Techscanner](/cyberpunk/cyberware/cyberarms/#techscanner)"
+  text: |-
+    Trauma Team’s secret weapon in their fight for the health and wellbeing of their patients, the Kildare, is a medical miracle. Their steady hands make them the best surgeons in the world. No human surgeon is as tireless in their efforts to give their patients the best possible medical outcome. Trauma Team Executives personally trust their lives to a Kildare, and so should you.
+
+    **Samantha:** You’ll get to meet a Kildare pretty soon! We call him Doc Salvage. He’s that Medtech I mentioned earlier, the ex-Rocklin one. More than any other FBC, Kildares have the best reputation because of their association with Trauma Team. Everyone thinks Trauma Team is gonna swoop down to save them if they need medical help – right up until they remember they didn’t buy a membership package.
+
+    The Kildare’s MonoVision holds all the options it comes with, and has no Option Slots left over.
 
 - name: Zhirafa Rigger
   cost: 24700

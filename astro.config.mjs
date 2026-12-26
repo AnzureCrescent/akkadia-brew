@@ -497,6 +497,7 @@ export default defineConfig({
 							// A category with nothing in it yet is none(...). See CYBERWARE_PAGES in src/lib/cyberpunk/cyberware.ts.
 							items: [
 								{ label: 'Cyberware overview', slug: 'cyberpunk/cyberware' },
+								{ label: 'Flying', slug: 'cyberpunk/cyberware/flying' },
 								{ label: 'Fashionware', slug: 'cyberpunk/cyberware/fashionware' },
 								{ label: 'Neuralware', slug: 'cyberpunk/cyberware/neuralware' },
 								{ label: 'Cyberoptics', slug: 'cyberpunk/cyberware/cyberoptics' },

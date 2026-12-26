@@ -1285,18 +1285,20 @@ export const collections = {
 
 	/** src/content/cyberpunk/full-body-conversions.yaml (see its header), in FullBodyConversions.astro. */
 	cpFullBodyConversions: defineCollection({
-		loader: markdownListLoader('./src/content/cyberpunk/full-body-conversions.yaml', ['free', 'loss']),
+		loader: markdownListLoader('./src/content/cyberpunk/full-body-conversions.yaml', ['free', 'loss', 'decks']),
 		schema: z.strictObject({
 			name: text,
 			cost: z.number().int().positive(),
 			rarity: z.enum(RARITIES),
-			hl: z.union([z.literal(0), z.string().regex(/^\d+d6$/), z.string().regex(/^1d6\/2 rounded up \+ \d+d6$/)]),
+			hl: z.union([z.literal(0), z.string().regex(/^\d+d6$/), z.string().regex(/^\d+d6\/2 rounded up \+ \d+d6$/)]),
 			/** The average it shows, when the dice don't give it: the pieces' own averages added up. */
 			average: z.number().int().positive().optional(),
 			install: text,
 			summary: text,
 			free: text,
-			loss: text,
+			loss: text.optional(),
+			/** The Cyberdecks it comes with, as a list. */
+			decks: text.optional(),
 			text,
 			html: z.record(z.string(), z.string()).optional(),
 		}),

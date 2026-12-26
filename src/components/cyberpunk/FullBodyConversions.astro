@@ -44,10 +44,18 @@ failOnProblems(where, findDuplicates(fbcs.map((e) => ({ name: e.data.name, where
 						<p class="ab-move__name">Cyberware (No HL)</p>
 						<Fragment set:html={data.html?.free ?? ''} />
 					</div>
-					<div class="ab-move">
-						<p class="ab-move__name">Cyberware (HL)</p>
-						<Fragment set:html={data.html?.loss ?? ''} />
-					</div>
+					{data.loss && (
+						<div class="ab-move">
+							<p class="ab-move__name">Cyberware (HL)</p>
+							<Fragment set:html={data.html?.loss ?? ''} />
+						</div>
+					)}
+					{data.decks && (
+						<div class="ab-move">
+							<p class="ab-move__name">Cyberdecks and hardware</p>
+							<Fragment set:html={data.html?.decks ?? ''} />
+						</div>
+					)}
 				</div>
 			</details>
 		))

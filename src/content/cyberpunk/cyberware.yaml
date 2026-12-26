@@ -1551,7 +1551,7 @@
   hl: 4d6
   summary: Wings in your back that glide you down from a fall.
   text: |-
-    **Borgware. Doesn’t take an Internal Body Option Slot.** Self-deploying aerobatic “wings” that are implanted into your back. Capable of gliding. Wings can be unfurled as an instant reaction to falling or exiting a moving vehicle. They fold into your back upon landing. They do not enable full flight, and cannot accept Cyberwing options.
+    **Borgware. Doesn’t take an Internal Body Option Slot.** Self-deploying aerobatic “wings” that are implanted into your back. Capable of [gliding](/cyberpunk/cyberware/flying/). Wings can be unfurled as an instant reaction to falling or exiting a moving vehicle. They fold into your back upon landing. They do not enable full flight, and cannot accept Cyberwing options.
 
 - name: Firebreather
   type: internal
