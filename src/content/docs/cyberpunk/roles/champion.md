@@ -44,13 +44,17 @@ At Ranks 2, 4, 6, 8, and 10, choose one Martial Arts Form. This Martial Arts For
 
 At Rank 3, you have regular access to a training space to train your Martial Arts Skills. This space can be large enough to accommodate the needs of the style you are training. For example, for Gun Fu, you may be able to have access to a shooting range.
 
-When you train for 1 full week, you gain a +1 to any Checks of the fighting style you trained during that week until you practice again for another fighting style. You must have that style as a Martial Arts Skill.
+You can use one week of downtime there to Practice one of your Martial Arts. When it’s Practiced, you add +1 to it until the next time the crew receives IP from the Group column after a mission is completed.
 
-At Rank 5, you have a small dojo. It isn’t much, but it is just enough for you to train yourself and a small group of students in one of your Martial Arts Skills. The dojo has very basic equipment needed to train. Larger spaces, such as a shooting range, are not part of your personal dojo, but may be directly attached or part of the same larger location to which you can easily access for training purposes. Your students are good enough for sparring, and learn enough from you to cover the general expenses of your dojo – so long as you don’t send them to the hospital. Your dojo also has a personal living space equivalent to that of a cube hotel with the added benefit of a single bathroom with a standing shower.
+At Rank 5, you have a small dojo, which comes with the [Dojo](/cyberpunk/headquarters/improvements/#dojo) HQ Improvement. You can use one week of downtime there to Practice two of your Martial Arts instead of one. When they’re Practiced, you add +1 to both of them until the next time the crew receives IP from the Group column after a mission is completed. You can buy the Improvement’s Upgrade as usual.
 
-You must have at least 1 week of downtime each month during which you spend to teach your students. Otherwise, you risk losing their interest and you will not be able to meet the financial needs of the dojo. It is up to your GM’s discretion how this plays out. You must then spend 1 week of downtime to work on replacing students. Losing too many students can result in the loss of your fledgling dojo. You will need to work with your GM to figure out a way of earning it back. A week of downtime spent teaching gives you the same bonus as a week of training.
+It isn’t much, but it is just enough for you to train yourself and a small group of students in one of your Martial Arts Skills. The dojo has very basic equipment needed to train. Larger spaces, such as a shooting range, are not part of your personal dojo, but may be directly attached or part of the same larger location to which you can easily access for training purposes. Your students are good enough for sparring, and learn enough from you to cover the general expenses of your dojo – so long as you don’t send them to the hospital. Your dojo also has a personal living space equivalent to that of a cube hotel with the added benefit of a single bathroom with a standing shower.
 
-At Rank 9, you have become so well known that you own a large dojo. You have a large enough space for training any kind of Martial Arts Style and a wide range of equipment to meet practically any training need. A personal living space which is the equivalent of a studio apartment is attached to your dojo. Your students cover all the related expenses of the dojo, which can include part-time instructors who teach on your behalf. You are the name and face of this dojo and your Reputation can affect its function should it turn negative. You will need to repair your Reputation in order to stop the attrition of students. It will be up to your GM’s discretion as to how quickly you lose students, or even your entire dojo as well as how you could earn it all back.
+You must have at least 1 week of downtime each month during which you spend to teach your students. Otherwise, you risk losing their interest and you will not be able to meet the financial needs of the dojo. It is up to your GM’s discretion how this plays out. You must then spend 1 week of downtime to work on replacing students. Losing too many students can result in the loss of your fledgling dojo. You will need to work with your GM to figure out a way of earning it back. A week of downtime spent teaching counts as a week of Practice.
+
+At Rank 9, you have become so well known that you own a large dojo, which comes with the Upgrade of the Dojo HQ Improvement too. You receive +1 Focus Point whenever you use it to Practice, until the next time the crew receives IP from the Group column after a mission is completed.
+
+You have a large enough space for training any kind of Martial Arts Style and a wide range of equipment to meet practically any training need. A personal living space which is the equivalent of a studio apartment is attached to your dojo. Your students cover all the related expenses of the dojo, which can include part-time instructors who teach on your behalf. You are the name and face of this dojo and your Reputation can affect its function should it turn negative. You will need to repair your Reputation in order to stop the attrition of students. It will be up to your GM’s discretion as to how quickly you lose students, or even your entire dojo as well as how you could earn it all back.
 
 ### Sage Wisdom
 
@@ -213,7 +217,7 @@ This adds to the multiclassing rules in the core rulebook (see CP:R page 143). A
 
 **Lawman** and **Exec** alike double down on teamwork based styles, find synergies with their team support to pull off really nasty shenanigans.
 
-**Netrunner** gimmick, outside of netrunning of course, is drone control. They work best with Drones & Puppeters.
+**Netrunner** gimmick, outside of netrunning of course, is drone control.
 
 **Medtech** can prove over and over again that the knowledge how to heal also means you possess know how on dealing damage as well. They also have a few forms cooked just for them.
 

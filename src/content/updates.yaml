@@ -4,6 +4,30 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-26
+  system: cyberpunk
+  title: ACPA catalogue and sheet
+  link: /cyberpunk/acpa/catalogue/
+  note: "You can buy an ACPA ready to use now. The first one is the Grasshopper, the old reliable of police work, at 48,900eb. Every suit has a sheet you can print. The ACPA planner fills one in for the suit you build, with its Options, weapons and upgrades, and boxes for what runs out during a fight."
+
+- date: 2026-12-26
+  system: cyberpunk
+  title: Weapons for an ACPA
+  link: /cyberpunk/weapons/ranged/
+  note: "There are 25 new weapons too heavy for anyone who isn't a borg or in a suit: autocannons, anti-tank rockets, railguns, a halberd and a sword made of 300 pounds of steel. Pilots also get two Bodyweight suits, two implants and a Munition Plant for the HQ, and the gear page has a polymer that patches a vehicle for a day."
+
+- date: 2026-12-26
+  system: cyberpunk
+  title: Drone catalogue
+  link: /cyberpunk/drones/catalogue/
+  note: "You can buy drones ready to use now, each with its picture and its sheet. The first one is Militech's Nimrod, a flying hunter made of sensors, in four versions from 2,100eb: one shoots darts, and one follows you by smell. The second is the Lavaliere, a swarm of golden butterflies you wear. Drones have a battery too: 8 hours on the ones you build, and 1 hour to recharge."
+
+- date: 2026-12-26
+  system: cyberpunk
+  title: Arasaka Kage
+  link: /cyberpunk/cyberware/full-body-conversions/
+  note: "Full Body Conversions have a page now, and the first one is Arasaka's answer to the Eclipse: a borg for climbing in quietly and killing up close. Headquarters get four new improvements too: a Dojo, a Zen Garden, a Fight Club and a Holographic Simulation Chamber. A Champion's own dojo works like the new Dojo from Rank 5."
+
 - date: 2026-12-25
   system: cyberpunk
   title: Weapons, ammunition and gear

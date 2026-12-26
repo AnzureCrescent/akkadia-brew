@@ -6,6 +6,7 @@ import { baseLinks } from './src/lib/base-links.mjs';
 import { conditionLinks } from './src/lib/condition-links.mjs';
 import { elementHeadings } from './src/lib/element-headings.mjs';
 import { featureLines } from './src/lib/feature-lines.mjs';
+import { shortTags } from './src/lib/short-tags.mjs';
 import { spanishAnchors } from './src/lib/spanish-anchors.mjs';
 
 // On your computer these are empty, so the site runs at http://localhost:4321/.
@@ -504,6 +505,7 @@ export default defineConfig({
 								{ label: 'External cyberware', slug: 'cyberpunk/cyberware/external' },
 								{ label: 'Cyberarms', slug: 'cyberpunk/cyberware/cyberarms' },
 								{ label: 'Cyberlegs', slug: 'cyberpunk/cyberware/cyberlegs' },
+								{ label: 'Full Body Conversions', slug: 'cyberpunk/cyberware/full-body-conversions' },
 							],
 						},
 						{
@@ -525,6 +527,7 @@ export default defineConfig({
 								{ label: 'Drone rules', slug: 'cyberpunk/drones/rules' },
 								{ label: 'Building a drone', slug: 'cyberpunk/drones/building' },
 								{ label: 'Upgrades', slug: 'cyberpunk/drones/upgrades' },
+								{ label: 'Catalogue', slug: 'cyberpunk/drones/catalogue' },
 							],
 						},
 						{
@@ -534,6 +537,7 @@ export default defineConfig({
 								{ label: 'ACPA rules', slug: 'cyberpunk/acpa/rules' },
 								{ label: 'Building an ACPA', slug: 'cyberpunk/acpa/building' },
 								{ label: 'Upgrades', slug: 'cyberpunk/acpa/upgrades' },
+								{ label: 'Catalogue', slug: 'cyberpunk/acpa/catalogue' },
 								{ label: 'ACPA planner', slug: 'cyberpunk/acpa/planner' },
 							],
 						},
@@ -587,5 +591,7 @@ export default defineConfig({
 				},
 			],
 		}),
+		// Shortens the long style tags in the finished pages. Keep it last.
+		shortTags(),
 	],
 });

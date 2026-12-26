@@ -1,0 +1,67 @@
+---
+/**
+ * The Full Body Conversions: one row each, opening to what it is and the cyberware in its package. They are
+ * src/content/cyberpunk/full-body-conversions.yaml. The table is the cyberware's (Cyberware.astro).
+ */
+import { getCollection } from 'astro:content';
+import { failOnProblems, findDuplicates } from '../../lib/checks';
+import { showLoss } from '../../lib/cyberpunk/cyberware';
+import { eb } from '../../lib/cyberpunk/hq';
+import { slugify } from '../../lib/slug';
+
+const where = 'src/content/cyberpunk/full-body-conversions.yaml';
+const fbcs = (await getCollection('cpFullBodyConversions')).sort((a, b) => Number(a.id) - Number(b.id));
+failOnProblems(where, findDuplicates(fbcs.map((e) => ({ name: e.data.name, where: `${where} (${e.data.name})` })), 'Full Body Conversion', 'Each one gets its own place on the page, found by its name.'));
+---
+
+<p><strong>HL</strong> is Humanity Loss, shown as the average followed by the dice.</p>
+
+<div class="ab-inv-table ab-inv-table--pets ab-inv-table--ware" data-fbc-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Name</span>
+		<span>Install</span>
+		<span>Cost</span>
+		<span>Package HL</span>
+		<span>What it is</span>
+	</div>
+	{
+		fbcs.map(({ data, rendered }) => (
+			<details class="ab-inv" id={slugify(data.name)}>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">{data.name}</span>
+					<span class="ab-pets__fact" data-l="Install">{data.install.split(' ')[0]}</span>
+					<span class="ab-pets__fact" data-l="Cost">
+						{eb(data.cost)}
+						<small> ({data.rarity})</small>
+					</span>
+					<span class="ab-pets__fact" data-l="Package HL">{showLoss(data.hl)}</span>
+					<span class="ab-inv__sum">{data.summary}</span>
+				</summary>
+				<div class="ab-inv__body">
+					<Fragment set:html={rendered?.html ?? ''} />
+					<p><strong>Install:</strong> {data.install}</p>
+					<div class="ab-move">
+						<p class="ab-move__name">Cyberware (No HL)</p>
+						<Fragment set:html={data.html?.free ?? ''} />
+					</div>
+					<div class="ab-move">
+						<p class="ab-move__name">Cyberware (HL)</p>
+						<Fragment set:html={data.html?.loss ?? ''} />
+					</div>
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	/** Opens the row a #link points at. */
+	function openFromHash() {
+		const row = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+		if (!(row instanceof HTMLDetailsElement) || !row.closest('[data-fbc-table]')) return;
+		row.open = true;
+		row.scrollIntoView({ block: 'start' });
+	}
+	window.addEventListener('hashchange', openFromHash);
+	openFromHash();
+</script>

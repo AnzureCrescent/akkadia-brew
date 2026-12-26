@@ -1,0 +1,123 @@
+---
+/**
+ * A ready-made drone's sheet, in the look of the user's own drone sheet (red lines, black headings, white and pale
+ * rows) with its picture on top, on dark. A button per version under the picture changes the sheet to that version
+ * (the script is in DroneCatalogue.astro). A drone's Range and Counter DV come from its core. CSS: .ab-dsheet,
+ * theme.css section 26.
+ */
+import { Image } from 'astro:assets';
+import type { getDrones } from '../../lib/cyberpunk/drones';
+import { eb } from '../../lib/cyberpunk/hq';
+
+interface Props {
+	drone: Awaited<ReturnType<typeof getDrones>>[number];
+}
+const { drone: d } = Astro.props;
+const versions = d.versions.map((v) => ({
+	...v,
+	rows: [
+		[
+			['Drone Core', d.core],
+			['MOVE', v.move],
+			['Movement', v.movement],
+			['Battery', `${v.battery} hours`],
+			['Counter DV', d.counter],
+		],
+		[
+			['SDP', v.sdp],
+			['SP', v.sp],
+			['Combat Number', v.combat ?? 'None'],
+			['Range', `${d.range} m/yds`],
+			['Free slots', v.free],
+		],
+	],
+	lists: [
+		['Upgrades Installed', d.upgrades] as const,
+		[d.versions.length > 1 ? 'Added in This Version' : 'Also Installed', v.upgrades] as const,
+	].filter(([, list]) => list.length > 0),
+}));
+---
+
+<div class="ab-dsheet">
+	<div class="ab-dsheet__pic"><Image src={d.image} alt={d.alt} width={900} /></div>
+	<div class="ab-dsheet__pick" role="radiogroup" aria-label={`${d.name} version`}>
+		{
+			versions.map((v, i) => (
+				<label>
+					<input type="radio" name={`${d.anchor}-version`} value={i} checked={i === 0} />
+					<span>
+						<b>{v.name}</b>
+						{eb(v.cost)}
+					</span>
+				</label>
+			))
+		}
+	</div>
+	{
+		versions.map((v, i) => (
+			<div class="ab-dsheet__version" data-version={i} hidden={i > 0}>
+				{v.text && <p class="ab-dsheet__note">{v.text}</p>}
+				{v.rows.map((row) => (
+					<dl class="ab-dsheet__row" style={`--n: ${row.length}`}>
+						{row.map(([k, value]) => (
+							<div>
+								<dt>{k}</dt>
+								<dd>{value}</dd>
+							</div>
+						))}
+					</dl>
+				))}
+				{v.lists.map(([title, list]) => (
+					<>
+						<p class="ab-dsheet__bar">{title}</p>
+						<table class="ab-dsheet__upgrades">
+							<thead>
+								<tr>
+									<th>Name</th>
+									<th>Description</th>
+								</tr>
+							</thead>
+							<tbody>
+								{list.map((u) => (
+									<tr>
+										<td>{u.name}</td>
+										<td>{u.text}</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</>
+				))}
+				{v.weapons.length > 0 && (
+					<>
+						<p class="ab-dsheet__bar">Weapons Installed</p>
+						<table>
+							<thead>
+								<tr>
+									<th>Name / Type</th>
+									<th>Skill</th>
+									<th>Damage</th>
+									<th>Rate of Fire</th>
+									<th>Ammo</th>
+									<th>Quality</th>
+								</tr>
+							</thead>
+							<tbody>
+								{v.weapons.map((w) => (
+									<tr>
+										<td>{w.name}</td>
+										<td>{w.skill}</td>
+										<td>{w.damage}</td>
+										<td>{w.rof}</td>
+										<td>{w.ammo}</td>
+										<td>{w.quality}</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</>
+				)}
+			</div>
+		))
+	}
+</div>

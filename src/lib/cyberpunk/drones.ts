@@ -1,3 +1,4 @@
+import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
@@ -42,4 +43,50 @@ export async function getDroneUpgradeGroups() {
 		};
 	});
 	return (Object.keys(GROUPS) as (keyof typeof GROUPS)[]).map((key) => ({ key, label: GROUPS[key], rows: rows.filter((r) => r.group === key) }));
+}
+
+/** What each Drone Core sets on a drone's sheet (the table is on /cyberpunk/drones/building/). */
+const CORES = {
+	'Toy Drone': { range: 25, counter: 'DV9' },
+	'Agent Drone': { range: 25, counter: 'DV9' },
+	'NET Drone I': { range: 50, counter: 'DV13' },
+	'NET Drone II': { range: 50, counter: 'DV17' },
+	'NET Drone III': { range: 50, counter: 'DV21' },
+	'Autonomous Drone': { range: 50, counter: 'Impossible' },
+} as const;
+
+const pictures = import.meta.glob<{ default: ImageMetadata }>('../../assets/drones/*.webp', { eager: true });
+
+/** The ready-made drones (src/content/cyberpunk/drones.yaml), in the file's order. */
+export async function getDrones() {
+	const where = 'src/content/cyberpunk/drones.yaml';
+	const entries = (await getCollection('cpDrones')).sort((a, b) => Number(a.id) - Number(b.id));
+	const picture = (file: string) => pictures[`../../assets/drones/${file}`]?.default;
+	failOnProblems(where, [
+		...findDuplicates(
+			entries.map((e) => ({ name: e.data.name, where: `${where} (${e.data.name})` })),
+			'drone',
+			'Each one gets its own row, found by its name.',
+		),
+		...entries.filter((e) => !picture(e.data.picture)).map((e) => `${e.data.name}: there is no picture ${e.data.picture} in src/assets/drones/.`),
+	]);
+	return entries.map(({ data, rendered }) => ({
+		...data,
+		...CORES[data.core],
+		image: picture(data.picture)!,
+		from: Math.min(...data.versions.map((v) => v.cost)),
+		// Each version with the drone's own numbers and weapons under its own.
+		versions: data.versions.map((v) => ({
+			...v,
+			move: v.move ?? data.move,
+			movement: v.movement ?? data.movement,
+			battery: v.battery ?? data.battery,
+			sdp: v.sdp ?? data.sdp,
+			sp: v.sp ?? data.sp,
+			combat: v.combat ?? data.combat,
+			weapons: [...data.weapons, ...v.weapons],
+		})),
+		anchor: slugify(data.name),
+		html: rendered?.html ?? '',
+	}));
 }

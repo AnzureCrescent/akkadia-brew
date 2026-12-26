@@ -1,0 +1,148 @@
+# The ready-made drones, on /cyberpunk/drones/catalogue/. Each one opens to its picture, its lore and its sheet.
+# See src/lib/cyberpunk/drones.ts.
+#   name:      the drone
+#   maker:     who makes it
+#   picture:   its file in src/assets/drones/ (WebP, transparent, about 1,000 px wide)
+#   alt:       what the picture shows, for people who can't see it
+#   core:      Toy Drone, Agent Drone, NET Drone I, NET Drone II, NET Drone III or Autonomous Drone (sets the range and
+#              the Counter DV on its sheet)
+#   move, movement, battery (hours), sdp, sp:  the numbers on its sheet
+#   combat:    its Combat Number (leave it out if it has none)
+#   summary:   one line for the table
+#   upgrades:  the upgrades every version comes with, each with a name and a short text
+#   weapons:   the weapons every version comes with (leave it out if none): name, skill, damage, rof, ammo, quality
+#   versions:  what you can buy. Each one is a button on the sheet, and picking it changes the sheet:
+#                name, cost, free (slots left), text (a line about it, if it has one),
+#                upgrades and weapons (only the ones this version adds),
+#                and move, movement, battery, sdp, sp or combat if they're different in this version
+#   text:      its lore
+# Text can use *italics*, **bold** and links. Drones show in the order they are in here.
+
+- name: Nimrod
+  maker: Militech
+  picture: nimrod.webp
+  alt: A bulky flying drone with two rotors, red armor plates and three glowing lenses
+  core: Agent Drone
+  move: 6
+  movement: Air
+  battery: 8
+  sdp: 15
+  sp: 0
+  summary: A flying hunter made of sensors. Four versions, none of them armored.
+  upgrades:
+    - name: Bonus Sensors, twice
+      text: 6 Option Slots for cybereye and cyberaudio options.
+  versions:
+    - name: Basic
+      cost: 2100
+      free: 3
+      upgrades:
+        - &lowlight
+          name: Low Light/Infrared/UV
+          text: No penalties from darkness, smoke or fog. Takes 2 Option Slots.
+        - &dazzle
+          name: Anti-Dazzle
+          text: Flashes of light can’t blind it.
+    - name: Assassin
+      cost: 3000
+      free: 0
+      upgrades:
+        - *lowlight
+        - name: Dartgun
+          text: A Dartgun with one shot. Its ammunition is sold separately. Takes 3 Option Slots.
+        - name: Targeting Scope
+          text: +1 to Aimed Shots.
+    - name: Long Range Recognisance
+      cost: 3100
+      free: 0
+      upgrades:
+        - *lowlight
+        - *dazzle
+        - name: MicroVideo
+          text: Records video and audio. Takes 2 Option Slots.
+        - name: TeleOptics
+          text: See detail up to 800 m/yds away, and +1 to single shots and Aimed Shots from 51 m/yds.
+    - name: Tracking
+      cost: 2300
+      free: 2
+      upgrades:
+        - *dazzle
+        - name: Olfactory Boost
+          text: Track people by scent.
+        - name: Chemical Analyzer
+          text: Find out what a substance is made of as an Action.
+        - name: Homing Tracer
+          text: Follows a linked tracer up to 1 mile away. Comes with one tracer.
+  text: |-
+    If there’s one thing worse than being hunted, it’s being hunted by something that never sleeps, never blinks, and never loses your trail. Enter the Nimrod, Militech’s crown jewel of pursuit and reconnaissance tech. Built on an experimental all-environment frame and packed with an obscene number of sensors, this little bastard can smell your cigarette ash from three blocks away, read your heartbeat through reinforced concrete, and track your data signature even if you’re running six layers of spoofware and a Faraday poncho.
+
+    You know, allegedly.
+
+    Officially, the Nimrod is marketed only for security and law enforcement. Unofficially, you’ll find them trailing and anyone who pissed off the wrong executive, mostly corporate defectors. Silent, tireless, and relentless. Once the Nimrod’s got your trail (and that includes scent), all you can do is pray it loses interest. And it never does.
+
+    Rumour on the Garden says the Nimrod’s core processor runs on a hybrid predictive AI derived from battlefield recon drones used in the South American conflict. Supposedly, it doesn’t just track where you are, but where you’re going to be. So far it’s haven’t been proven neither true nor untrue.
+
+    Nimrods hit the Street by the sole doing of Gideon Arakawa an ex-Militech Netrunner who managed to clone the original firmware from shadowed Militech engineers. He doesn’t sell factory-stock units; he markets so called “field variants” stripped of corporate telemetry, fitted with user-selectable profiles. Payment options include cred-chips, or a job done.
+
+    So far there are no known assassination attempts at Gideon Arakawa.
+
+    Militech speaks quality.
+
+    > Need a Sky Eye? Shop smart – buy the one that already knows where you hide. We’ll bolt on the extras after you sign.
+    >
+    > — Gideon Arakawa
+
+- name: Lavaliere
+  maker: European Drone Agency
+  picture: lavaliere.webp
+  alt: A swarm of golden butterflies of different sizes
+  core: Agent Drone
+  move: 6
+  movement: Air
+  battery: 8
+  sdp: 15
+  sp: 0
+  summary: A swarm of gold you wear. It exists to make you look good.
+  upgrades:
+    - name: Tech Upgraded Frame
+      text: One more Upgrade Slot.
+    - name: Swarm Form
+      text: It’s a swarm…
+    - name: Golden Chrome
+      text: +4 to your Wardrobe & Style Skill, instead of the usual +2.
+  versions:
+    - name: Butterfly
+      cost: 11500
+      free: 0
+      text: Fancy golden butterflies for extremely pricey style bonus.
+      upgrades:
+        - name: Animalistic Form
+          text: …of butterflies.
+    - name: Necklace
+      cost: 12000
+      free: 0
+      text: Alternative version that conceals itself as a piece of jewellery.
+      upgrades:
+        - name: Mimic Form
+          text: Necklace.
+    - name: Defender
+      cost: 26000
+      free: 0
+      text: Extremely high cost protection that shields the user within a dome of gold.
+      upgrades:
+        - name: Smart Design
+          text: One more Upgrade Slot.
+        - name: Particle Dome, twice
+          text: A dome with 30 HP and 7 SP that covers you along with the drone, for a minute, once an hour. Turning it on takes an Action.
+  text: |-
+    If you’ve ever wanted to wear your ego, the Lavaliere™ is how the Euro elite do it. A swarm of gold-flecked microdrones, suspended in perpetual motion like liquid sunlight, orbiting their owner with the smooth arrogance of old money. Designed not for war, not for work—but for worship. This isn’t a tool. It’s a halo.
+
+    Each swarm entity contains over a thousand EDA patented micromechanical specks coded to mimic organic flocking behaviour. When active, they drift and coalesce into mesmerizing configurations: a twisting spiral of light around the wearer’s neck, a glittering ribbon that dances along an arm, or a cloudburst of gold that cascades through the air at a gesture. The effect is hypnotic –half jewellery, half miracle.
+
+    Originally developed as a kinetic art installation for a Monaco tech gala in ’43, the prototype went viral after a certain Euro Media live-streamed a rooftop party wearing one. By mid ’44, private editions Lavalieres were shipped to clients in Paris, Dubai, and Night City’s Corpo Plaza.
+
+    Every unit is tuned to respond to its user’s biometrics and subvocal commands, giving the illusion that the swarm knows its owner’s mood. Some swear it does, claiming the drones shimmer brighter when you lie.
+
+    > You don’t buy Lavaliere to impress people — you buy it so they know they’ll never be as cool as you.
+    >
+    > — The Garden Advertisement

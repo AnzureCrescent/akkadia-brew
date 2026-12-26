@@ -52,7 +52,7 @@ Trooper is a blend of a Nomad and a Solo. They lack the family of the former, bu
 
 Most, but not all Troopers have some sort of military expertise, they are professional soldiers trained to read and react to their reality interface in an instant, manoeuver Powered Armour with precision, and generally have a wide range of knowledge on how ACPA work mechanically.
 
-Since the space inside a chassis is extremely limited, Pilots cannot wear anything other than skin-tight body suits. Budget option is to go to the nearest tailor and get skin-tight Kevlar suit. More wealthy Troopers go with [Subdermal Armour](/cyberpunk/cyberware/external/#subdermal-armor) or Bodyweight suits designed for ACPA use.
+Since the space inside a chassis is extremely limited, Pilots cannot wear anything other than skin-tight body suits. Budget option is to go to the nearest tailor and get skin-tight Kevlar suit. More wealthy Troopers go with [Subdermal Armour](/cyberpunk/cyberware/external/#subdermal-armor) or [Bodyweight suits](/cyberpunk/gear/#bodyweight-combat-suit) designed for ACPA use.
 
 Another must have is a Neural Link, and a set of Interface Plugs (see CP:R page 359), which is absolutely mandatory for one to be able to operate any ACPA mainframe. This fact alone put a strain on Troopers starting money. Good thing is, you don’t need to buy yourself a cyberdeck.
 

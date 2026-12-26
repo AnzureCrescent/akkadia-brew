@@ -1,0 +1,73 @@
+---
+/**
+ * The ready-made drones on /cyberpunk/drones/catalogue/: a row each, with a small picture, opening to the big one, the
+ * lore and the sheet (DroneSheet.astro). The data is src/content/cyberpunk/drones.yaml (see src/lib/cyberpunk/drones.ts).
+ * A link to #<drone> opens that row.
+ */
+import { Image } from 'astro:assets';
+import DroneSheet from './DroneSheet.astro';
+import { getDrones } from '../../lib/cyberpunk/drones';
+import { eb } from '../../lib/cyberpunk/hq';
+
+const drones = await getDrones();
+---
+
+<div class="ab-inv-table ab-inv-table--pets ab-inv-table--drones" data-drone-list>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span></span>
+		<span>Drone</span>
+		<span>Cost</span>
+		<span>What it is</span>
+	</div>
+	{
+		drones.map((d) => (
+			<details class="ab-inv" id={d.anchor}>
+				<summary class="ab-inv-row">
+					<Image class="ab-dronepic" src={d.image} alt="" width={160} />
+					<span class="ab-inv__name">
+						{d.name}
+						<small>
+							{d.maker} · {d.core} · {d.movement}
+						</small>
+					</span>
+					<span class="ab-pets__fact" data-l="Cost">
+						{d.versions.length > 1 && 'from '}
+						{eb(d.from)}
+					</span>
+					<span class="ab-inv__sum">{d.summary}</span>
+				</summary>
+				<div class="ab-inv__body">
+					<div class="ab-pets__flavor" set:html={d.html} />
+					<DroneSheet drone={d} />
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	const table = document.querySelector<HTMLElement>('[data-drone-list]');
+	if (table) {
+		// The version buttons on each sheet.
+		const show = (pick: HTMLInputElement) =>
+			pick
+				.closest('.ab-dsheet')
+				?.querySelectorAll<HTMLElement>('[data-version]')
+				.forEach((v) => (v.hidden = v.dataset.version !== pick.value));
+		table.addEventListener('change', (e) => {
+			if (e.target instanceof HTMLInputElement && e.target.type === 'radio') show(e.target);
+		});
+		// A browser can bring back the version picked before the page was reloaded.
+		table.querySelectorAll<HTMLInputElement>('input[type="radio"]:checked').forEach(show);
+
+		const openFromHash = () => {
+			const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			if (target instanceof HTMLDetailsElement && table.contains(target)) {
+				target.open = true;
+				target.scrollIntoView({ block: 'start' });
+			}
+		};
+		window.addEventListener('hashchange', openFromHash);
+		openFromHash();
+	}
+</script>

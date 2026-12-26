@@ -5,6 +5,7 @@
 #   cost:     eurobucks: 1000, 5000 or 10000 (it sets the DV and time to install it)
 #   rarity:   how hard it is to get. It is separate from the cost.
 #   many:     true if a suit can have it more than once (leave it out otherwise)
+#   runs_out: true if it's used once a day or until it's reloaded: its row on the sheet gets a box to tick
 #   needs:    what it needs, for the table (leave it out if nothing)
 #   requires: the upgrades it needs, by name, and frame: heavy if only a Heavy Frame can have it. The builder checks both.
 #   adds:     the numbers it changes, for the builder: encumbrance (1 is worse, -1 is better), move, body, sdp (one
@@ -139,6 +140,7 @@
   group: protection
   cost: 1000
   rarity: V. Expensive
+  runs_out: true
   many: true
   needs: Pilot’s Biomonitor
   summary: "Injects the Pilot with a pharmaceutical when you need it."
@@ -165,6 +167,7 @@
   group: protection
   cost: 1000
   rarity: V. Expensive
+  runs_out: true
   many: true
   summary: "Ignores one EMP effect a day."
   text: |-
@@ -192,6 +195,7 @@
   group: protection
   cost: 10000
   rarity: Super Luxury
+  runs_out: true
   summary: "Fully repairs itself at half SDP, once a day."
   text: |-
     The ACPA’s armour plating is weaved with nanomachines that automatically restore its Stopping Power (SP) by 1 each day. Upon reaching half of its Structural Damage Points (SDP), it immediately fully repairs the ACPA’s SDP and SP. This can happen only once per day.
@@ -210,6 +214,7 @@
   group: movement
   cost: 1000
   rarity: V. Expensive
+  runs_out: true
   many: true
   summary: "Jump 40 m/yds forward or 20 up, once a day."
   text: |-
@@ -237,6 +242,7 @@
   group: combat
   cost: 1000
   rarity: V. Expensive
+  runs_out: true
   many: true
   summary: "A grenade around you, with no Action, that doesn’t hurt you."
   text: |-
@@ -249,9 +255,9 @@
   needs: Heavy Frame
   frame: heavy
   adds: { armSlots: 1 }
-  summary: "Internal weapons up to BODY 13, and +1 Option Slot in each arm."
+  summary: "Internal weapons up to BODY 15, and +1 Option Slot in each arm."
   text: |-
-    The ACPA’s arm slots are reconstructed to support weapons with a BODY requirement up to 13, which use 6 Option Slots each. Raises the ACPA’s Arm Option Slots capacity by 1 point. Limited to Heavy Frames.
+    The ACPA’s arm slots are reconstructed to support weapons with a BODY requirement up to 15, which use 6 Option Slots each. Raises the ACPA’s Arm Option Slots capacity by 1 point. Limited to Heavy Frames.
 
 - name: Quadruple Arms
   group: combat

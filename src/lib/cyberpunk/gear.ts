@@ -5,7 +5,9 @@ import { slugify } from '../slug';
 /** The gear on /cyberpunk/gear/ (src/content/cyberpunk/gear.yaml), in groups. A group with nothing in it doesn't show. */
 export const GEAR_GROUPS = [
 	{ key: 'drones', label: 'For drones' },
+	{ key: 'suits', label: 'Bodyweight suits' },
 	{ key: 'weapons', label: 'For weapons' },
+	{ key: 'repairs', label: 'Vehicles and repairs' },
 	{ key: 'signals', label: 'Radar and jamming' },
 ] as const;
 

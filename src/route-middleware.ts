@@ -28,7 +28,9 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
 /**
  * Runs for every page before it is drawn:
  * 1. Shows only the sidebar of the game the page belongs to.
- * 2. Turns each weapon group link (Axes, Blades...) into a folder listing its weapons.
+ * 2. On a weapon page, turns each weapon group link (Axes, Blades...) into a folder listing its weapons.
+ *    Everywhere else it stays a link to the group's page: the menu is copied into every page of the
+ *    site, so listing every weapon there made each new weapon grow all of them.
  * 3. Adds the weapon tables, bombs, properties, combat options, feats, armor tables, armor
  *    properties, whetblades, conditions, a class spell list's levels and a material type's
  *    materials to "On this page".
@@ -100,7 +102,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 					],
 				};
 			});
-		route.sidebar = expand(route.sidebar);
+		if (here.startsWith(normalizePath(withBase('dnd/weapons/')))) route.sidebar = expand(route.sidebar);
 		if (es) {
 			// The classes, A to Z by their Spanish names, after the overview.
 			const byName = (entries: Entry[]): Entry[] =>

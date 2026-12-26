@@ -62,7 +62,7 @@
 
     **An Excellent Quality Exotic Shotgun** incapable of Aimed Shots. The weapon holds 40 slugs or shells. Using burst consumes 3 slugs or shells, dealing 6d6 damage instead of 5d6 when using slugs, or 4d6 damage instead of 3d6 when using shells. Alternatively, using full auto barrage consumes 10 slugs or shells, making an Autofire (4) attack using the Assault Rifle range DV for slugs, or the SMG range DV for shells.
 
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted, as on a [Weapon Mount](/cyberpunk/gear/#weapon-mount).
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted.
 
 - name: Super Smart Rifle
   type: shoulder-arms
@@ -135,3 +135,441 @@
     **An Excellent Quality Exotic Rocket Launcher.** It can only fire Smart Rockets, and it comes permanently installed with a Smartgun Link. The weapon will not function unless its user has [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) Cyberware and is connected (via [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip)).
 
     Whenever attacking with this weapon, you roll two d10s and choose the higher result to hit before applying LUCK. Despite using Smart Ammunition, it cannot trigger a second chance feature.
+
+- name: Cyborg Rifle
+  type: shoulder-arms
+  cost: 5000
+  rarity: Luxury
+  skill: Shoulder Arms
+  damage: "6d6"
+  magazine: "30"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 11 or higher * Reloaded in 2 Turns * +5 damage with Autofire"
+  text: |-
+    Designed to drop metal-heads using .300 Winchester Magnum instead of whatever your friendly neighbourhood Assault Rifle uses. It quickly earned the nickname of a “Cyborg Rifle” because it was too massive for non-augmented troops. Manufactured, marketed, shipped and used by Militech.
+
+    **An Exotic Assault Rifle.** It deals 6d6 single shot damage, and adds +5 damage to whatever Autofire (4) damage you would roll. It holds 30 shots.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted.
+
+- name: Anti-Material Rifle
+  type: shoulder-arms
+  cost: 5000
+  rarity: Luxury
+  skill: Shoulder Arms
+  damage: "7d6"
+  magazine: "4"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 11 or higher * Reloaded in 2 Turns"
+  text: |-
+    After a tragic incident in which a hulking cyberpsycho survived a perfect headshot, and rampaged through entire police squad the NCPD ordered a shipment of Anti-Material Rifles designed to take down Infantry Fighting Vehicles. Such is life, they were quickly found in arms dealers on the Street.
+
+    **An Exotic Sniper Rifle.** It deals 7d6 damage and holds 4 shots.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted.
+
+- name: Belt-fed Anti-Material Rifle
+  type: shoulder-arms
+  cost: 10000
+  rarity: Super Luxury
+  skill: Shoulder Arms
+  damage: "7d6"
+  magazine: "12"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 15 or higher * Reloaded in 2 Turns"
+  text: |-
+    Anti-Material Rifle rebuild to feature stock mounted box mag, which belt-feeds exactly a dozen of 21mm projectiles, that are bullets only in their name. Principle of excessive firepower stays the same, but bigger ammo count makes it a reliable companion for any fire support ACPA units.
+
+    **An Exotic Sniper Rifle.** It deals 7d6 damage. Weapon holds 12 shots.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 15 or higher unless it is mounted.
+
+- name: Semi-auto Anti-Tank Rifle
+  type: shoulder-arms
+  cost: 20000
+  rarity: Super Luxury
+  skill: Shoulder Arms
+  damage: "9d6"
+  magazine: "12"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 19 or higher * Reloaded in 2 Turns * Unique ammunition"
+  text: |-
+    Subsequent development of heaviest ACPA called for existence of even more monstrous “sniper rifle”. Rumours say, it was designed on howitzer schematics. Nonetheless the weapon is capable of dropping a Boris in a single shot with it’s 37mm depleted uranium slugs and a box mag to keep them coming.
+
+    **An Exotic Sniper Rifle.** It deals 9d6 damage. Weapon holds 12 shots. It uses unique ammo bought for 1,000eb for a box of 12 projectiles.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 19 or higher unless it is mounted.
+
+- name: High Calibre Chain-gun
+  type: heavy-machine-guns
+  cost: 10000
+  rarity: Super Luxury
+  skill: Autofire
+  damage: "3d6 (4)"
+  magazine: "20"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 15 or higher * Reloaded in 2 Turns * Autofire only"
+  text: |-
+    How high calibre exactly? Well, it’s a belt fed with .50 BMG rounds. Ammo capacity leaves much to one’s desire, but once you manage the excessive recoil, you have a final say in a world of automatic infantry weapons. It’s a common practice for Pilots to extend its magazine right after buying one.
+
+    **An Exotic Assault Rifle, fired entirely with the Autofire Skill.** It can only be fired using Autofire and it cannot make Aimed Shots or fire in single shot. It holds 20 bullets. If you hit, you roll 3d6 for damage, and multiply it by the amount you beat the DV to hit your target, up to a maximum of 4.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 15 or higher unless it is mounted.
+
+- name: Autocannon
+  type: heavy-machine-guns
+  cost: 20000
+  rarity: Super Luxury
+  skill: Autofire
+  damage: "3d6 (4) +10"
+  magazine: "20"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 19 or higher * Reloaded in 2 Turns * Autofire only"
+  text: |-
+    When your target is really heavily armoured, you need really heavy bullets to destroy it. Do your .50 BMG rounds aren’t cutting it anymore? Good thing is you can go bigger, and hit them with extreme firepower. Once you go ACPA you never go small. Think big, and get yourself a 20mm autocannon.
+
+    **An Exotic Assault Rifle, fired entirely with the Autofire Skill.** It can only be fired using Autofire and it cannot make Aimed Shots or fire in single shot. It holds 20 bullets. If you hit, you roll 3d6 for damage, and multiply it by the amount you beat the DV to hit your target, up to a maximum of 4. Then you add a flat +10 damage.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 19 or higher unless it is mounted.
+
+- name: Napalm Caster
+  type: heavy-weapons
+  cost: 5000
+  rarity: Luxury
+  skill: Heavy Weapons
+  damage: "4d6"
+  magazine: "4"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 11 or higher * Reloaded in 2 Turns * Always ignites Deadly On Fire"
+  text: |-
+    You thought whatever UrbanTech was cooking was big enough? Well, there’s always a bigger fish, or a flamethrower for that matter. This massive incendiary device spew a literal jet of fire, bursting Napalm that instantly adheres to all unlucky targets in far greater range than usual. Possession is a crime.
+
+    **An Exotic Grenade Launcher** with a 4 shot capacity. Mechanically, it’s a Grenade Launcher that can only fire Incendiary Grenades (ammunition cost is the same). On a hit, targets suffer 4d6 damage instead of 6d6 and are ignited Deadly On Fire (6 damage at the end of the turn) even if no damage was dealt. Multiple instances of this effect cannot stack. Damage dealt by this weapon cannot cause a Critical Injury.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted.
+
+- name: Anti-Tank Rocket System
+  type: heavy-weapons
+  cost: 5000
+  rarity: Luxury
+  skill: Heavy Weapons
+  damage: "10d6"
+  magazine: "1"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 11 or higher * Reloaded in 2 Turns * Unique ammunition"
+  text: |-
+    Infantry carried missile launcher designed to destroy highly armoured targets with sheer devastating firepower. Surprisingly small, for its punch. Ammunition for this thing isn’t exactly easy to come by, but since you already have five thousands to spare why not double down and stock up for future?
+
+    **An Exotic Rocket Launcher.** It deals 10d6 damage and holds 1 shot. It uses unique proprietary rockets worth 500eb.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted.
+
+- name: Drummed U-56 Cowboy
+  type: heavy-weapons
+  cost: 10000
+  rarity: Super Luxury
+  skill: Heavy Weapons
+  damage: "6d6"
+  magazine: "12"
+  rof: 2
+  hands: 2
+  conceal: false
+  features: "BODY 15 or higher * Reloaded in 2 Turns * Can fire all Grenade Ammunition"
+  text: |-
+    The U-56 Cowboy Grenade Launcher beloved by heavy hitters has a single design flaw, that is you have to reload it sooner than later, and almost certainly at the wrong time. This rebuild increases the weight extensively, but provides ludicrous ammo capacity.
+
+    **An Exotic 2 ROF Grenade Launcher.** Its magazine holds 12 grenades. Despite being an Exotic Weapon, it is capable of firing all forms of Grenade Ammunition.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 15 or higher unless it is mounted.
+
+- name: Dual Anti-Tank Rocket System
+  type: heavy-weapons
+  cost: 10000
+  rarity: Super Luxury
+  skill: Heavy Weapons
+  damage: "10d6"
+  magazine: "2"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 15 or higher * Reloaded in 2 Turns * Unique ammunition"
+  text: |-
+    Advanced, or rather doubled version of a rocket launcher designed to kill tanks. Using revolutionary revolver magazine, it can shoot twice before reloading. What’s better than a big ass rocket that can blow up armoured vehicles? Two big ass rocket that can blow up armoured vehicles!
+
+    **An Exotic Rocket Launcher.** Weapon holds 2 shots. It deals 10d6 damage. It uses unique proprietary rockets worth 500eb.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 15 or higher unless it is mounted.
+
+- name: Overclocked U-56 Cowboy
+  type: heavy-weapons
+  cost: 20000
+  rarity: Super Luxury
+  skill: Heavy Weapons
+  damage: "6d6"
+  magazine: "12"
+  rof: 3
+  hands: 2
+  conceal: false
+  features: "BODY 19 or higher * Reloaded in 2 Turns * Can fire all Grenade Ammunition"
+  text: |-
+    It’s uh, yeah, it’s a U-56 alright. At least that’s what its serial number states. Listen, at this point the weapon has been modified so much, it has lost nearly all its original parts. Both the hardware and software were jailbroken and rebuilt for even more raw firepower. Overkill much?
+
+    **An Exotic 3 ROF Grenade Launcher.** Its magazine holds 12 grenades. Despite being an Exotic Weapon, it is capable of firing all forms of Grenade Ammunition.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 19 or higher unless it is mounted.
+
+- name: Anti-Tank Rocket Salvo
+  type: heavy-weapons
+  cost: 20000
+  rarity: Super Luxury
+  skill: Heavy Weapons
+  damage: "10d6"
+  magazine: "2"
+  rof: 2
+  hands: 2
+  conceal: false
+  features: "BODY 19 or higher * Reloaded in 2 Turns * Unique ammunition"
+  text: |-
+    More of an encampment gun at this point, but that never stopped the heaviest powered troops, didn’t it? The weapon was fitted with rapid succession fire system that ensures equally rapid target acquisition with virtually no recoil. What there’s more to ask for? A tank?
+
+    **An Exotic 2 ROF Rocket Launcher.** Weapon holds 2 shots. It deals 10d6 damage. It uses unique proprietary rockets worth 500eb for a single rocket.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 19 or higher unless it is mounted.
+
+- name: Anti-Material Railgun
+  type: railguns
+  cost: 5000
+  rarity: Luxury
+  skill: Heavy Weapons
+  damage: "6d6"
+  magazine: "1"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 11 or higher * Reloaded in 2 Turns * Ignores armour lower than SP13"
+  text: |-
+    Electromagnetic propelled version of a classic Anti-Material Rifle. Similar in a way, that it was designed to dispose of enemy materiel – that is Vehicles, Borgs, and ACPAs. Some say, using it against people is a overkill, we say these people were more machine anyways.
+
+    **An Exotic Sniper Rifle incapable of Aimed Shots.** It is fired with the Heavy Weapons Skill. Weapon holds a single shot that deals 6d6 damage. Damage dealt by this weapon ignores the target’s armour entirely if it is lower than SP13. Armour with a higher SP is still interacted with as normal.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted.
+
+- name: Metal Storm Railgun
+  type: railguns
+  cost: 5000
+  rarity: Luxury
+  skill: Heavy Weapons
+  damage: "4d6 twice"
+  magazine: "1"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 11 or higher * Reloaded in 2 Turns * Ignores armour lower than SP7"
+  text: |-
+    Interesting concept of a shotgun using chemical propellant enhanced with electromagnetic coils to deliver more speed. To match with increased performance, regular shells were replaced with Flechette ammunition, which penetrates lightly armoured targets unlike any other shotgun.
+
+    **An Exotic Shotgun.** It is fired with the Heavy Weapons Skill. Weapon holds a single shot that deals 4d6 damage twice. Damage dealt by this weapon ignores the target’s armour entirely if it is lower than SP7. Armour with a higher SP is still interacted with as normal. This weapon uses unique ammunition which costs the same as Armour Piercing Ammunition.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted.
+
+- name: Low Calibre Railgun
+  type: railguns
+  cost: 10000
+  rarity: Super Luxury
+  skill: Heavy Weapons
+  damage: "4d6"
+  magazine: "4"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 15 or higher * Reloaded in 2 Turns * Ignores the first 10 SP"
+  text: |-
+    A different take on infantry carried railgun formula. Bullet mass has been reduced, resulting in less raw damage, but higher velocity and thus, more potent armour piercing abilities. Much like the original EMG-86, it fires multiple shots between each reload.
+
+    **An Exotic Assault Rifle incapable of Autofire and Aimed Shots.** It’s fired with the Heavy Weapons Skill instead of the Shoulder Arms Skill. The weapon holds four shots. It deals 4d6 damage, ignoring the target’s first 10 SP. It uses unique ammo bought for 500eb (Expensive) for 8 projectiles.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 15 or higher unless it is mounted.
+
+- name: Anti-Tank Railgun
+  type: railguns
+  cost: 10000
+  rarity: Super Luxury
+  skill: Heavy Weapons
+  damage: "6d6"
+  magazine: "1"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 15 or higher * Reloaded in 2 Turns * Ignores the first 10 SP"
+  text: |-
+    Heavier variant of the Anti-Material Railgun that has far more power, but still only a single projectile between its reloads. Weapon far exceeds the anti-armour capabilities of any regular firearm. To be honest, It even exceeds other railguns in this regard.
+
+    **An Exotic Assault Rifle incapable of Aimed Shots.** It’s fired with the Heavy Weapons Skill instead of the Shoulder Arms Skill. The weapon holds a single shot. It deals 6d6 damage, ignoring the target’s first 10 SP. It uses unique ammo bought for 500eb (Expensive) for 5 projectiles.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 15 or higher unless it is mounted.
+
+- name: Tank Railgun
+  type: railguns
+  cost: 20000
+  rarity: Super Luxury
+  skill: Heavy Weapons
+  damage: "8d6"
+  magazine: "1"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 19 or higher * Reloaded in 2 Turns * Ignores the first 10 SP"
+  text: |-
+    Slightly retrofitted 3cm railgun typically used in advanced main battle tanks of the 2020s. It needs immense power input and specialised projectiles to fully utilise its capabilities. Its single attack is often more than enough to off anyone, but the heaviest vehicles.
+
+    **An Exotic Assault Rifle incapable of Aimed Shots.** It’s fired with the Heavy Weapons Skill instead of the Shoulder Arms Skill. The weapon holds a single shot. It deals 8d6 damage, ignoring the target’s first 10 SP. It uses unique ammo bought for 500eb for a single projectile.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 19 or higher unless it is mounted.
+
+- name: Pulse Railgun
+  type: railguns
+  cost: 20000
+  rarity: Super Luxury
+  skill: Heavy Weapons
+  damage: "4d6"
+  magazine: "4"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 19 or higher * Reloaded in 2 Turns * Ignores the first 10 SP * DV15 EMP"
+  text: |-
+    A piece of totally enigmatic engineering, this railgun uses special projectiles that store the excessive magnetic force to release it on impact. This way, the rods it fires are supercharged enough to cause a local EMP blast upon their impact. And it still rails through armour, like the usual.
+
+    **An Exotic Assault Rifle incapable of Autofire and Aimed Shots.** It’s fired with the Heavy Weapons Skill instead of the Shoulder Arms Skill. The weapon holds four shots. On a hit it deals 4d6 damage, ignoring the target’s first 10 SP, and forces the target to try to beat a DV15 Cybertech Check as if hit by a Microwaver (see CP:R page 348). It uses unique ammo bought for 1,000eb (Expensive) for 4 projectiles.
+
+    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 19 or higher unless it is mounted.
+
+- name: ACPA Heavy Sword
+  type: very-heavy-melee
+  cost: 5000
+  rarity: Luxury
+  skill: Melee Weapon
+  damage: "5d6"
+  magazine: "—"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 11 or higher * Halves SP"
+  text: |-
+    Forget the bumper swords made for poor street rats to fight with for junk, this piece is made from exactly 300 pounds of solid steel. With this much weight you can cut down trees, if there were any in the neighbourhood. I recommend you not wear anything when you swing it. Well, it’s heavy.
+
+    **A Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 11 or higher to wield. It deals 5d6 damage.
+
+- name: ACPA Halberd
+  type: very-heavy-melee
+  cost: 5000
+  rarity: Luxury
+  skill: Melee Weapon
+  damage: "4d6"
+  magazine: "—"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 11 or higher * Halves SP * 6 m range"
+  text: |-
+    Now, here’s something classy. A reinforced halberd that will surely endure the force by which the ACPA uses it to sweep through their enemies. This is a melee ranged weapon, which means you don’t need to get up close and personal with them, the idea is to stab them outside of their stabbing range.
+
+    **A Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 11 or higher to wield. It deals 4d6 damage. While using this weapon you can attack targets up to 6 meters away.
+
+    Alternatively, you may choose to sweep an enemy prone instead of dealing damage to them.
+
+- name: ACPA Saw
+  type: very-heavy-melee
+  cost: 5000
+  rarity: Luxury
+  skill: Melee Weapon
+  damage: "4d6"
+  magazine: "—"
+  rof: 1
+  hands: 1
+  conceal: false
+  features: "BODY 11 or higher * Halves SP * Ablates 4 SP"
+  text: |-
+    Heavy industrial saw retrofitted as a brutal close quarters weapon. It cuts through the armour like no other weapon, but rather quickly loses its sharpness, as the circular saw isn’t really durable, and need constant replacements. Good thing is you can easily do so even in the heat of battle.
+
+    **A One-Handed Exotic Very Heavy Melee Weapon** that requires BODY 11 or higher to wield. It deals 4d6 damage. It ablates armour by 4 instead of 1 whenever it would ablate armour, after which the blade loses its sharpness and ablates armour by 1 less each hit (minimum of 1). Spare blades cost 500eb (Expensive) each, and can be replaced with an Action.
+
+- name: ACPA Mono-4
+  type: very-heavy-melee
+  cost: 10000
+  rarity: Super Luxury
+  skill: Melee Weapon
+  damage: "5d6"
+  magazine: "—"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 15 or higher * Ignores armour lower than SP13"
+  text: |-
+    No surprises there, it’s just a bigger and version of popular Mono-X series made by Kendachi. Made from the same Orbital Crystal and with the same microscopically serrated edge, the Vibrosword cuts through even more heavily armoured targets than its lighter counterpart.
+
+    **An Excellent Quality Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 15 or higher to wield. It deals 5d6 damage. Damage dealt by this weapon ignores the target’s armour entirely if it is lower than SP13. Armour with a higher SP is still interacted with as normal.
+
+- name: ACPA Very Heavy Sword
+  type: very-heavy-melee
+  cost: 10000
+  rarity: Super Luxury
+  skill: Melee Weapon
+  damage: "6d6"
+  magazine: "—"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 15 or higher * Halves SP"
+  text: |-
+    Don’t be surprised by its price. To make a melee weapon of this size that would endure immense strength needed to wield it in the first place, one must use some really strong alloys, and those aren’t exactly easy to obtain. Anyway, hope you’ve got yourself some muscles. You’re going to need them.
+
+    **A Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 15 or higher to wield. It deals 6d6 damage.
+
+- name: ACPA Mono-5
+  type: very-heavy-melee
+  cost: 20000
+  rarity: Super Luxury
+  skill: Melee Weapon
+  damage: "6d6"
+  magazine: "—"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 19 or higher * Ignores armour lower than SP17 * Always ablates 2 SP"
+  text: |-
+    Definitely the biggest one there is. Don’t ask me how the hell they pulled that off, I’ve got no clue. Final say in the world of Orbital Crystal weapons. Massive size and weight allow for users with tremendous strength to deal insane amounts of damage bypassing regular plating.
+
+    **An Excellent Quality Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 19 or higher to wield. It deals 6d6 damage. Damage dealt by this weapon ignores the target’s armour entirely if it is lower than SP17. Armour with a higher SP is still interacted with as normal. Due to its massive size and weight this weapon always ablates 2 points of SP.
+
+- name: ACPA SUPERHEAVY Sword
+  type: very-heavy-melee
+  cost: 20000
+  rarity: Super Luxury
+  skill: Melee Weapon
+  damage: "7d6"
+  magazine: "—"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "BODY 19 or higher * Halves SP * Always ablates 2 SP"
+  text: |-
+    This is the heaviest weapon in the ACPA arsenal, literally. Forged from ultra-durable alloys to withstand the extreme force required for combat. Only the strongest Frames can wield it, as it demands immense strength to control. When swung, it delivers devastating blows like no other.
+
+    **A Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 19 or higher to wield. It deals 7d6 damage. Due to its massive size and weight this weapon always ablates 2 points of SP.

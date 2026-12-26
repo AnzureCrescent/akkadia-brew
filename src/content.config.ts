@@ -1283,13 +1283,30 @@ export const collections = {
 		}),
 	}),
 
+	/** src/content/cyberpunk/full-body-conversions.yaml (see its header), in FullBodyConversions.astro. */
+	cpFullBodyConversions: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/full-body-conversions.yaml', ['free', 'loss']),
+		schema: z.strictObject({
+			name: text,
+			cost: z.number().int().positive(),
+			rarity: z.enum(RARITIES),
+			hl: z.union([z.literal(0), z.string().regex(/^\d+d6$/)]),
+			install: text,
+			summary: text,
+			free: text,
+			loss: text,
+			text,
+			html: z.record(z.string(), z.string()).optional(),
+		}),
+	}),
+
 	/** src/content/cyberpunk/weapons.yaml (see its header): the weapons, in src/lib/cyberpunk/weapons.ts. */
 	cpWeapons: defineCollection({
 		loader: markdownListLoader('./src/content/cyberpunk/weapons.yaml'),
 		schema: z.strictObject({
 			name: text,
 			/** Its group (WEAPON_TYPES in src/lib/cyberpunk/weapons.ts). */
-			type: z.enum(['light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'handguns', 'shoulder-arms', 'archery', 'heavy-weapons', 'heavy-machine-guns', 'light-machine-guns']),
+			type: z.enum(['light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'handguns', 'shoulder-arms', 'archery', 'heavy-weapons', 'heavy-machine-guns', 'light-machine-guns', 'railguns']),
 			cost: z.number().int().positive(),
 			rarity: z.enum(RARITIES),
 			/** The Weapon Skill it uses. */
@@ -1341,7 +1358,7 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			/** Its group (GEAR_GROUPS in src/lib/cyberpunk/gear.ts). */
-			group: z.enum(['drones', 'weapons', 'signals']),
+			group: z.enum(['drones', 'suits', 'weapons', 'repairs', 'signals']),
 			cost: z.number().int().positive(),
 			rarity: z.enum(RARITIES),
 			/** One line for the table. */
@@ -1362,6 +1379,50 @@ export const collections = {
 			fits: z.enum(VEHICLE_GROUPS),
 			/** One line for the table. */
 			summary: text,
+			text,
+		}),
+	}),
+
+	/** src/content/cyberpunk/drones.yaml (see its header): the ready-made drones, in src/lib/cyberpunk/drones.ts. */
+	cpDrones: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/drones.yaml'),
+		schema: z.strictObject({
+			name: text,
+			maker: text,
+			picture: text,
+			alt: text,
+			core: z.enum(['Toy Drone', 'Agent Drone', 'NET Drone I', 'NET Drone II', 'NET Drone III', 'Autonomous Drone']),
+			move: z.number().int().min(0),
+			movement: text,
+			/** In hours. */
+			battery: z.number().positive(),
+			sdp: z.number().int().positive(),
+			sp: z.number().int().min(0),
+			/** Its Combat Number. */
+			combat: z.number().int().positive().optional(),
+			/** One line for the table. */
+			summary: text,
+			upgrades: z.array(z.strictObject({ name: text, text })).default([]),
+			weapons: z.array(z.strictObject({ name: text, skill: text, damage: text, rof: z.number().int().positive(), ammo: z.coerce.string(), quality: text })).default([]),
+			/** The buttons on the sheet. A number given here takes the place of the drone's own while that version shows. */
+			versions: z
+				.array(
+					z.strictObject({
+						name: text,
+						cost: z.number().int().positive(),
+						free: z.number().int().min(0),
+						text: text.optional(),
+						upgrades: z.array(z.strictObject({ name: text, text })).default([]),
+						weapons: z.array(z.strictObject({ name: text, skill: text, damage: text, rof: z.number().int().positive(), ammo: z.coerce.string(), quality: text })).default([]),
+						move: z.number().int().min(0).optional(),
+						movement: text.optional(),
+						battery: z.number().positive().optional(),
+						sdp: z.number().int().positive().optional(),
+						sp: z.number().int().min(0).optional(),
+						combat: z.number().int().positive().optional(),
+					}),
+				)
+				.min(1),
 			text,
 		}),
 	}),
@@ -1398,6 +1459,8 @@ export const collections = {
 			requires: z.array(text).default([]),
 			frame: z.literal('heavy').optional(),
 			/** The numbers it changes, for the builder. */
+			/** The sheet gets a box to tick for each one: it's used once a day, or until it's reloaded. */
+			runs_out: z.boolean().default(false),
 			adds: z
 				.strictObject({
 					encumbrance: z.number(),
@@ -1415,6 +1478,30 @@ export const collections = {
 				.default({}),
 			/** One line for the table. */
 			summary: text,
+			text,
+		}),
+	}),
+
+	/** src/content/cyberpunk/acpas.yaml (see its header): the ready-made suits, in src/lib/cyberpunk/acpa.ts. */
+	cpAcpas: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/acpas.yaml'),
+		schema: z.strictObject({
+			name: text,
+			maker: text,
+			frame: z.enum(['light', 'medium', 'heavy']),
+			weight: z.number().int().positive(),
+			/** One line for the table. */
+			summary: text,
+			eyes: z.array(text).default([]),
+			ears: z.array(text).default([]),
+			arms: z.strictObject({
+				left: z.array(z.strictObject({ name: text, slots: z.number().int().positive(), skill: text.optional(), damage: text.optional(), rof: z.number().int().positive().optional(), ammo: z.coerce.string().optional(), quality: text.optional() })),
+				right: z.array(z.strictObject({ name: text, slots: z.number().int().positive(), skill: text.optional(), damage: text.optional(), rof: z.number().int().positive().optional(), ammo: z.coerce.string().optional(), quality: text.optional() })),
+			}),
+			upgrades: z.array(z.strictObject({ name: text, text, light: z.boolean().default(false) })).default([]),
+			held: z.array(z.strictObject({ name: text, skill: text, damage: text, rof: z.number().int().positive(), ammo: z.coerce.string(), quality: text })).default([]),
+			costs: z.array(z.strictObject({ what: text, cost: z.number().int().positive() })).default([]),
+			total: z.number().int().positive(),
 			text,
 		}),
 	}),

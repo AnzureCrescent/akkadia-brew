@@ -916,7 +916,7 @@
       Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, choose one of the following effects:
 
       - Your target's MOVE is reduced by 2 until the end of their next Turn.
-      - Your target suffers a Horrible Injury effect.
+      - Your target suffers the effect of a randomly rolled Body Critical Injury until the end of their next Turn, without the bonus damage. Nothing is really broken or lost, so it goes away on its own.
 
 - name: Kang Tao Quan
   art: combat

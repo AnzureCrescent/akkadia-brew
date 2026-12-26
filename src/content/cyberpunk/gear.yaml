@@ -58,6 +58,26 @@
 
     The A.D.A.M. is a cargo container sized station that can [repair drones](/cyberpunk/drones/rules/#repairing-a-drone) autonomously with a Skill Base of 10.
 
+- name: Bodyweight Medical Suit
+  group: suits
+  cost: 1000
+  rarity: V. Expensive
+  summary: "SP11 for body and head, with a Small Pharma built in."
+  text: |-
+    Skin tight suit ridden with impact absorbing gel. It’s not only comfortable but also provides protection like Netrunner suits of the same brand. Equipped with medical hardware instead.
+
+    Unlike other armour, a Bodyweight Medical Suit isn’t bought in two pieces, and must always be worn on both your body and head location. Each location has its own SP11. When repaired, both pieces are repaired at the same time. You can’t wear more than one Bodyweight Medical Suit. Wearing it gives you access to a single Small Pharma (see Golden Chrome) as if installed as a cyberware.
+
+- name: Bodyweight Combat Suit
+  group: suits
+  cost: 1000
+  rarity: V. Expensive
+  summary: "SP12 for body and head."
+  text: |-
+    Another Iteration of comfortable protection. While it doesn’t pack any hardware typical for Bodyweight line of Suits, it uses leftover space to pack additional protection.
+
+    Unlike other armour, a Bodyweight Combat Suit isn’t bought in two pieces, and must always be worn on both your body and head location. Each location has its own SP12. When repaired, both pieces are repaired at the same time. You can’t wear more than one Bodyweight Combat Suit.
+
 - name: Weapon Mount
   group: weapons
   cost: 500
@@ -66,7 +86,47 @@
   text: |-
     Quadrupedal mount complete gyroscopic stabilizers. Fairly popular for the sole reason of being cheaper than any linear frame. One of the easiest ways to multiply your firepower on the battlefield.
 
-    Deploying the Weapon Mount is an Action, during which it drills into the ground and stabilises itself for the user to mount their weapon as part of the same Action. While mounted, the weapon’s BODY requirement is lowered by 4. Retracting the weapon and stowing the Weapon Mount is an Action.
+    Deploying the Weapon Mount is an Action, during which it drills into the ground and stabilises itself for the user to mount their weapon as part of the same Action. While mounted, the weapon’s BODY requirement is lowered by 4. Retracting the weapon and stowing the Weapon Mount is an Action. A weapon you can’t fire without enough BODY “unless it is mounted” still needs the lowered BODY here: only mounts on vehicles and the like take the requirement away.
+
+- name: Ammo-Buddy 3000
+  group: weapons
+  cost: 5000
+  rarity: Luxury
+  summary: "A workbench that lets anyone handy make Basic Ammunition."
+  text: |-
+    Fully automated stationary workbench for most basic bullet assembly. User only feeds it materials. More skilled personnel can still benefit from some automation in process of making other munition.
+
+    Anyone with a Weaponstech Skill Base of 10 or more, in a Role other than Tech, can use the Ammo-Buddy 3000 to fabricate Basic Ammunition with a successful DV11 Weaponstech Check. For a Tech it halves the time needed to create any Ammunition with Fabrication Expertise. It can be Tech Upgraded to autofabricate one variety of Non-Basic Ammunition.
+
+- name: Chop Shop
+  group: repairs
+  cost: 20000
+  rarity: Super Luxury
+  summary: "A workshop in a container. Halves the time to repair a Vehicle."
+  text: |-
+    Entire workstation equipped with powered tools, spare parts, technical manuals, diagnose stations that fit nicely into one cargo container sized package with its own power source. Used by convoys of really epic proportions, it allows for any scale repairs without making detours to nearby cities.
+
+    Access to a Chop Shop halves the Repair time for a Vehicle. Setting up a Chop Shop takes an hour.
+
+- name: Crack Fix Polymer
+  group: repairs
+  cost: 500
+  rarity: Expensive
+  summary: "20 temporary SDP for a day."
+  text: |-
+    Spraying unit loaded with self-hardening polymer. Fully cured, within one minute it forms tough seal in applied space allowing for quick repairs. No workshop visit need. Formula loses its grip after 24 hours.
+
+    Using the entire can takes a minute, after which it restores 20 temporary SDP. Temporary SDP vanish after one day. Only one can works at a time: a second one doesn’t add to the first.
+
+- name: Fire Extinguisher
+  group: repairs
+  cost: 20
+  rarity: Everyday
+  summary: "Puts out a 6 m by 6 m fire, once."
+  text: |-
+    CO2/Foam system capable of putting down flames in matter of seconds.
+
+    A single use fire extinguisher can be used to extinguish fire (see CP:R page 180) on a 6 m by 6 m square.
 
 - name: Signal Jammer
   group: signals

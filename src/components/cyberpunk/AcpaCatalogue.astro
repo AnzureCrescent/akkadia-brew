@@ -1,0 +1,85 @@
+---
+/**
+ * The ready-made suits on /cyberpunk/acpa/catalogue/: a row each, opening to the lore, the sheet (acpa-sheet.ts) and
+ * what it costs. The data is src/content/cyberpunk/acpas.yaml (see getAcpas() in src/lib/cyberpunk/acpa.ts). A link to
+ * #<suit> opens that row.
+ */
+import { getAcpas } from '../../lib/cyberpunk/acpa';
+import { acpaSheet } from '../../lib/cyberpunk/acpa-sheet';
+import { eb } from '../../lib/cyberpunk/hq';
+
+const suits = await getAcpas();
+---
+
+<div class="ab-inv-table ab-inv-table--pets ab-inv-table--acpas" data-acpa-list>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Suit</span>
+		<span>Frame</span>
+		<span>Cost</span>
+		<span>What it is</span>
+	</div>
+	{
+		suits.map((s) => (
+			<details class="ab-inv" id={s.anchor}>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">
+						{s.name}
+						<small>{s.maker}</small>
+					</span>
+					<span class="ab-pets__fact" data-l="Frame">{s.frameName}</span>
+					<span class="ab-pets__fact" data-l="Cost">{eb(s.total)}</span>
+					<span class="ab-inv__sum">{s.summary}</span>
+				</summary>
+				<div class="ab-inv__body">
+					<div class="ab-pets__flavor" set:html={s.html} />
+					<Fragment set:html={acpaSheet(s.sheet)} />
+					<button type="button" class="ab-chip ab-asheet__print" data-print>Print this sheet</button>
+					<table class="ab-table ab-asheet__cost">
+						<thead>
+							<tr>
+								<th>What you pay for</th>
+								<th>Cost</th>
+							</tr>
+						</thead>
+						<tbody>
+							{s.costs.map((c) => (
+								<tr>
+									<td>{c.what}</td>
+									<td>{eb(c.cost)}</td>
+								</tr>
+							))}
+							<tr>
+								<td>
+									<b>Total</b>
+								</td>
+								<td>
+									<b>{eb(s.total)}</b>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	import { printSheet } from '../../lib/cyberpunk/acpa-sheet';
+	const table = document.querySelector<HTMLElement>('[data-acpa-list]');
+	if (table) {
+		const openFromHash = () => {
+			const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			if (target instanceof HTMLDetailsElement && table.contains(target)) {
+				target.open = true;
+				target.scrollIntoView({ block: 'start' });
+			}
+		};
+		table.addEventListener('click', (e) => {
+			const sheet = (e.target as HTMLElement).closest('[data-print]')?.parentElement?.querySelector('[data-ab-sheet]');
+			if (sheet) printSheet(sheet);
+		});
+		window.addEventListener('hashchange', openFromHash);
+		openFromHash();
+	}
+</script>

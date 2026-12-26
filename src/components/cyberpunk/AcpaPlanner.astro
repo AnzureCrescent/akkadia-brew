@@ -1,24 +1,45 @@
 ---
 /**
- * The ACPA planner: a frame, its upgrades, and what goes in each arm, with the suit's numbers, Option Slots and cost.
+ * The ACPA planner: a frame, its upgrades, its Sensory Suite, what goes in each arm and what it holds, with the suit's
+ * numbers, Option Slots and cost, and its sheet filled in (acpa-sheet.ts) to print.
  * The suit is kept on this device. Data: src/lib/cyberpunk/acpa.ts and src/content/cyberpunk/acpa-upgrades.yaml.
  */
-import { FRAMES, INTERNAL_WEAPONS, getAcpaUpgradeGroups } from '../../lib/cyberpunk/acpa';
+import { getCollection } from 'astro:content';
+import { BATTERY, FRAMES, INTERNAL_WEAPONS, LIFE_SUPPORT, getAcpaUpgradeGroups } from '../../lib/cyberpunk/acpa';
 import { eb } from '../../lib/cyberpunk/hq';
 import { withBase } from '../../lib/url';
 
 const groups = await getAcpaUpgradeGroups();
+/** The site's weapons too heavy for a person: the ones that need BODY 11 or more. */
+const guns = (await getCollection('cpWeapons'))
+	.sort((a, b) => Number(a.id) - Number(b.id))
+	.map(({ data: w }) => ({ w, body: Number(/BODY (\d+) or higher/.exec(w.text)?.[1] ?? 0) }))
+	.filter(({ body }) => body >= 11)
+	.map(({ w, body }) => ({
+		name: w.name, body, cost: w.cost,
+		/** A two-handed one is a Borg Weapon; the others go by their type (a very heavy melee weapon takes 4). */
+		slots: w.hands === 2 ? (body > 11 ? 6 : 5) : 4,
+		skill: w.skill, damage: w.damage, rof: w.rof, ammo: w.magazine,
+		quality: /Excellent Quality/.test(w.text) ? 'Excellent' : 'Standard',
+	}));
+const ware = (await getCollection('cpCyberware')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const options = (type: string) => ware.filter((c) => c.data.type === type).map((c) => ({ name: c.data.name, cost: Array.isArray(c.data.cost) ? Math.min(...c.data.cost) : c.data.cost }));
 const data = {
 	frames: FRAMES,
 	upgrades: groups.flatMap((g) =>
 		g.rows.map((u) => ({
 			id: u.anchor, name: u.name, group: g.key, label: g.label, href: withBase(`/cyberpunk/acpa/upgrades/#${u.anchor}`),
-			cost: u.cost, many: u.many, needs: u.needs ?? '', requires: u.requires, frame: u.frame ?? '', adds: u.adds, sum: u.summary,
+			cost: u.cost, many: u.many, runs: u.runs_out, needs: u.needs ?? '', requires: u.requires, frame: u.frame ?? '', adds: u.adds, sum: u.summary,
 		})),
 	),
+	guns,
+	eyes: options('cyberoptics'),
+	ears: options('cyberaudio'),
+	hours: { battery: BATTERY, support: LIFE_SUPPORT },
 	parts: [
 		...INTERNAL_WEAPONS.flatMap((g) => g.items.map((i) => ({ ...i, group: g.group }))),
 		...[1, 2, 3, 4].map((n) => ({ name: `Cyberarm Option (${n} slot${n > 1 ? 's' : ''})`, slots: n, group: 'Cyberarm Options' })),
+		...guns.filter((g) => g.body <= 15).map((g) => ({ name: g.name, slots: g.slots, group: 'Our heavy weapons', heavyArms: g.slots === 6 })),
 	],
 };
 ---
@@ -34,6 +55,7 @@ const data = {
 		<label class="ab-num"><span>Trooper Rank</span><input type="number" min="0" max="10" inputmode="numeric" placeholder="0" data-rank aria-label="Trooper Rank" /></label>
 		<label class="ab-num" data-points hidden><span>Points in Second Skin</span><input type="number" min="0" max="10" inputmode="numeric" placeholder="0" data-skin aria-label="Points in Second Skin" /></label>
 		<label class="ab-num" data-points hidden><span>Points in Agility</span><input type="number" min="0" max="10" inputmode="numeric" placeholder="0" data-agility aria-label="Points in Agility" /></label>
+		<label class="ab-hqplan__tick"><input type="checkbox" data-senses /> Virtual Senses Adapter</label>
 	</div>
 	<div class="ab-stats" data-numbers></div>
 
@@ -47,40 +69,61 @@ const data = {
 	</table>
 	<p class="ab-plan__empty" data-empty>No upgrades yet.</p>
 
+	<div class="ab-acpaplan__arms" data-suite></div>
 	<div class="ab-acpaplan__arms" data-arms></div>
+	<div class="ab-acpaplan__arms" data-held></div>
 
-	<label class="ab-num"><span>What your weapons and Options cost (eb)</span><input type="number" min="0" max="9999999" inputmode="numeric" placeholder="0" data-extra aria-label="What your weapons and Options cost, in eb" /></label>
+	<label class="ab-num"><span>What everything else costs (eb)</span><input type="number" min="0" max="9999999" inputmode="numeric" placeholder="0" data-extra aria-label="What everything else costs, in eb" /></label>
 	<p class="ab-plan__warn" data-warn hidden></p>
 	<div class="ab-stats">
 		<div class="ab-stat"><b>Frame</b><span data-c-frame></span></div>
 		<div class="ab-stat"><b>Upgrades</b><span data-c-up></span></div>
+		<div class="ab-stat"><b>Options and weapons</b><span data-c-kit></span></div>
 		<div class="ab-stat"><b>Total cost</b><span data-c-all></span></div>
 	</div>
 	<script type="application/json" data-acpa-data set:html={JSON.stringify(data)} />
 </div>
 
+<div class="ab-asheet__screen" id="sheet" data-ab-acpasheet data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<label class="ab-asheet__title"><span>Name your suit</span><input class="ab-input" type="text" maxlength="40" placeholder="My ACPA" data-name /></label>
+		<button type="button" class="ab-chip" data-print>Print or save as PDF</button>
+	</div>
+	<div data-sheet></div>
+</div>
+
 <script>
+	import { acpaSheet, printSheet } from '../../lib/cyberpunk/acpa-sheet';
 	interface Adds { encumbrance?: number; move?: number; body?: number; sdp?: number | number[]; sp?: number; brawling?: number; melee?: number; armSlots?: number; sensorySlots?: number; arms?: number }
-	interface Up { id: string; name: string; group: string; label: string; href: string; cost: number; many: boolean; needs: string; requires: string[]; frame: string; adds: Adds; sum: string }
+	interface Up { id: string; name: string; group: string; label: string; href: string; cost: number; many: boolean; runs: boolean; needs: string; requires: string[]; frame: string; adds: Adds; sum: string }
 	interface Part { name: string; slots: number; group: string; heavyArms?: boolean }
 	interface Frame { id: string; name: string; encumbrance: number; move: number; body: number; sdp: number; sp: number; arm: number; cost: number; plugs: number; brawling: number }
+	interface Option { name: string; cost: number }
+	interface Gun extends Option { body: number; slots: number; skill: string; damage: string; rof: number; ammo: string; quality: string }
 	const box = document.querySelector<HTMLElement>('[data-ab-acpaplan]');
 	if (box) {
-		const D: { frames: Frame[]; upgrades: Up[]; parts: Part[] } = JSON.parse(box.querySelector('[data-acpa-data]')!.textContent!);
+		const D: { frames: Frame[]; upgrades: Up[]; parts: Part[]; guns: Gun[]; eyes: Option[]; ears: Option[]; hours: { battery: number; support: number } } = JSON.parse(box.querySelector('[data-acpa-data]')!.textContent!);
 		const $ = <T extends Element = HTMLElement>(s: string) => box.querySelector<T>(s)!;
 		const KEY = 'akkadia-acpa';
-		const ARMS = ['Right arm', 'Left arm', 'Third arm', 'Fourth arm'];
+		const ARMS = ['Left arm', 'Right arm', 'Third arm', 'Fourth arm'];
 		const frameSel = $<HTMLSelectElement>('[data-frame]');
 		const moveIn = $<HTMLInputElement>('[data-move]');
 		const rank = $<HTMLInputElement>('[data-rank]');
 		const skin = $<HTMLInputElement>('[data-skin]');
 		const agility = $<HTMLInputElement>('[data-agility]');
+		const senses = $<HTMLInputElement>('[data-senses]');
 		const upTo10 = (i: HTMLInputElement) => Math.max(0, Math.min(10, Math.floor(Number(i.value) || 0)));
 		const add = $<HTMLSelectElement>('[data-add]');
 		const extra = $<HTMLInputElement>('[data-extra]');
 		const eb = (n: number) => `${n.toLocaleString('en-US')}eb`;
 		let ups: { id: string; n: number }[] = [];
 		let arms: string[][] = [[], [], [], []];
+		let suite: { eyes: string[]; ears: string[] } = { eyes: [], ears: [] };
+		let held: string[] = [];
+		const paper = document.querySelector<HTMLElement>('[data-ab-acpasheet]')!;
+		const nameIn = paper.querySelector<HTMLInputElement>('[data-name]')!;
+		const gun = (name: string) => D.guns.find((g) => g.name === name);
+		const short = (name: string) => name.replace(/ \(\d slots?\)/, '');
 
 		const up = (id: string) => D.upgrades.find((u) => u.id === id)!;
 		const part = (name: string) => D.parts.find((p) => p.name === name)!;
@@ -98,7 +141,7 @@ const data = {
 
 		const save = () => {
 			try {
-				localStorage.setItem(KEY, JSON.stringify({ f: frameSel.value, m: moveIn.value, t: [rank.value, skin.value, agility.value], e: extra.value, u: ups, a: arms }));
+				localStorage.setItem(KEY, JSON.stringify({ f: frameSel.value, m: moveIn.value, t: [rank.value, skin.value, agility.value], v: senses.checked, e: extra.value, u: ups, a: arms, s: suite, h: held, n: nameIn.value }));
 			} catch {}
 		};
 		const load = () => {
@@ -108,9 +151,13 @@ const data = {
 				if (D.frames.some((f) => f.id === v.f)) frameSel.value = v.f;
 				moveIn.value = v.m || '6';
 				[rank.value, skin.value, agility.value] = v.t ?? ['', '', ''];
+				senses.checked = !!v.v;
 				extra.value = v.e ?? '';
 				ups = (v.u ?? []).filter((x: { id: string }) => D.upgrades.some((u) => u.id === x.id));
 				arms = ARMS.map((_, i) => (v.a?.[i] ?? []).filter((n: string) => D.parts.some((p) => p.name === n)));
+				for (const k of ['eyes', 'ears'] as const) suite[k] = (v.s?.[k] ?? []).filter((n: string) => D[k].some((o) => o.name === n));
+				held = (v.h ?? []).filter((n: string) => gun(n));
+				nameIn.value = v.n ?? '';
 			} catch {}
 		};
 
@@ -122,7 +169,7 @@ const data = {
 			const inSkin = trooper ? upTo10(skin) : 0;
 			const inAgility = trooper ? upTo10(agility) : 0;
 			box.querySelectorAll<HTMLElement>('[data-points]').forEach((l) => (l.hidden = !trooper));
-			const enc = Math.max(0, f.encumbrance + sum('encumbrance') - (trooper >= 8 ? 2 : trooper >= 5 ? 1 : 0) - Math.floor(inSkin / 2));
+			const enc = Math.max(0, f.encumbrance + sum('encumbrance') - (trooper >= 8 ? 2 : trooper >= 5 ? 1 : 0) - Math.floor(inSkin / 2) - (senses.checked ? 1 : 0));
 			const melee = sum('melee');
 			const slots = f.arm + sum('armSlots');
 			const sensory = Math.max(5, ...ups.map((u) => up(u.id).adds.sensorySlots ?? 0));
@@ -186,10 +233,28 @@ const data = {
 				})
 				.join('');
 
+			const body = f.body + sum('body');
+			const seen = suite.eyes.length + suite.ears.length;
+			/** A box with a list you add to. at: where its picks live. */
+			const card = (title: string, note: string, at: string, picks: string[], options: string) =>
+				`<div class="ab-acpaplan__arm"><p class="ab-plan__label"><b>${title}</b> <span>${note}</span></p>` +
+				`<label class="ab-select"><span>Add</span><select data-to="${at}" aria-label="Add to ${title}"><option value="">Choose…</option>${options}</select></label>` +
+				(picks.length ? `<ul>${picks.map((n, j) => `<li><span>${n}</span><button type="button" data-cut="${at}-${j}" aria-label="Take out ${n}">×</button></li>`).join('')}</ul>` : '<p class="ab-plan__empty">Empty.</p>') +
+				'</div>';
+			const list = (from: Option[], why: (o: Option) => string) => from.map((o) => `<option value="${o.name}"${why(o) ? ' disabled' : ''}>${o.name} (${eb(o.cost)})${why(o)}</option>`).join('');
+			const full = () => (seen >= sensory ? ', no room' : '');
+			$('[data-suite]').innerHTML =
+				card('Cybereye Options', `${seen} of ${sensory} in the Sensory Suite`, 'eyes', suite.eyes, list(D.eyes, full)) + card('Cyberaudio Options', `${seen} of ${sensory} in the Sensory Suite`, 'ears', suite.ears, list(D.ears, full));
+			$('[data-held]').innerHTML = card('Weapons held', '', 'held', held, list(D.guns, (o) => ((o as Gun).body > body ? `, needs BODY ${(o as Gun).body}` : '')));
+
+			const inside = arms.slice(0, count);
+			const price = (from: Option[], picks: string[]) => picks.reduce((t, n) => t + (from.find((o) => o.name === n)?.cost ?? 0), 0);
+			const kit = price(D.eyes, suite.eyes) + price(D.ears, suite.ears) + price(D.guns, [...inside.flat(), ...held]);
 			const upCost = ups.reduce((t, u) => t + up(u.id).cost * u.n, 0);
 			$('[data-c-frame]').textContent = eb(f.cost);
 			$('[data-c-up]').textContent = eb(upCost);
-			$('[data-c-all]').textContent = eb(f.cost + upCost + Math.max(0, Math.floor(Number(extra.value) || 0)));
+			$('[data-c-kit]').textContent = eb(kit);
+			$('[data-c-all]').textContent = eb(f.cost + upCost + kit + Math.max(0, Math.floor(Number(extra.value) || 0)));
 
 			const warn: string[] = [];
 			if (inSkin + inAgility > trooper) warn.push(`A Rank ${trooper} Trooper has ${trooper} points to divide, and that takes ${inSkin + inAgility}.`);
@@ -205,9 +270,42 @@ const data = {
 				if (used[k] > slots) warn.push(`The ${ARMS[k].toLowerCase()} has ${slots} slots, and what’s in it takes ${used[k]}.`);
 				if (!heavyArms && a.some((n) => part(n).heavyArms)) warn.push(`The weapon in the ${ARMS[k].toLowerCase()} needs Heavy Arms Integration.`);
 			});
+			if (seen > sensory) warn.push(`The Sensory Suite holds ${sensory} Options, and you have ${seen}.`);
+			for (const n of new Set([...inside.flat(), ...held])) if ((gun(n)?.body ?? 0) > body) warn.push(`The ${n} needs BODY ${gun(n)!.body}, and the suit has ${body}.`);
 			const w = $('[data-warn]');
 			w.textContent = warn.join(' ');
 			w.hidden = warn.length === 0;
+
+			const brawling = `${f.brawling + sum('brawling')}d6${hasName('Climbers') ? ' +3' : ''}`;
+			const row = (n: string, where: string) => {
+				const g = gun(n);
+				const plus = g?.skill === 'Melee Weapon' && melee ? ` +${melee}` : '';
+				return { name: short(n), where, skill: g?.skill ?? '', damage: g ? g.damage + plus : '', rof: g?.rof ?? '', ammo: g?.ammo ?? '', quality: g?.quality ?? '' };
+			};
+			const empty = { name: '', where: '', skill: '', damage: '', rof: '', ammo: '', quality: '' };
+			paper.querySelector('[data-sheet]')!.innerHTML = acpaSheet({
+				name: nameIn.value.trim() || 'My ACPA',
+				frame: f.name,
+				encumbrance: enc ? `-${enc}` : 'None',
+				move: move + f.move + sum('move') + Math.floor(inAgility / 2),
+				body,
+				brawling,
+				sdp,
+				sp: f.sp + sum('sp'),
+				battery: D.hours.battery * (hasName('Energy Reserves') ? 3 : 1),
+				support: hasName('Environmental Seal') ? D.hours.support : 0,
+				plugs: f.plugs,
+				sensory: { eyes: suite.eyes, ears: suite.ears, used: seen, slots: sensory },
+				arms: inside.map((a, k) => ({ name: ARMS[k], used: used[k], slots, items: a.map((n) => `${short(n)} (${part(n).slots})`) })),
+				upgrades: ups.map((x) => ({ name: up(x.id).name + (x.n > 1 ? ` ×${x.n}` : ''), text: up(x.id).sum, uses: up(x.id).runs ? x.n : 0 })),
+				weapons: [
+					...inside.flatMap((a, k) => a.filter((n) => part(n).group !== 'Cyberarm Options').map((n) => row(n, ARMS[k]))),
+					...held.map((n) => row(n, 'Held')),
+					{ name: hasName('Climbers') ? 'Brawling with Climbers' : 'Brawling', where: '—', skill: 'Brawling', damage: brawling, rof: 2, ammo: '—', quality: '—' },
+					empty,
+					empty,
+				],
+			});
 			save();
 		};
 
@@ -215,8 +313,13 @@ const data = {
 		draw();
 		frameSel.addEventListener('change', draw);
 		for (const i of [rank, skin, agility]) i.addEventListener('input', draw);
+		senses.addEventListener('change', draw);
 		moveIn.addEventListener('input', draw);
 		extra.addEventListener('input', draw);
+		nameIn.addEventListener('input', draw);
+		paper.querySelector('[data-print]')!.addEventListener('click', () => printSheet(paper.querySelector('[data-ab-sheet]')!));
+		/** The list a box adds to. */
+		const picksOf = (at: string) => (at === 'held' ? held : suite[at as 'eyes' | 'ears']);
 		box.addEventListener('change', (e) => {
 			const t = e.target as HTMLElement;
 			if (t === add && add.value) {
@@ -227,6 +330,11 @@ const data = {
 				arms[Number(t.dataset.arm)].push(t.value);
 				draw();
 				box.querySelector<HTMLSelectElement>(`[data-arm="${t.dataset.arm}"]`)?.focus();
+			} else if (t instanceof HTMLSelectElement && t.dataset.to && t.value) {
+				const at = t.dataset.to;
+				picksOf(at).push(t.value);
+				draw();
+				box.querySelector<HTMLSelectElement>(`[data-to="${at}"]`)?.focus();
 			} else if (t instanceof HTMLInputElement && t.dataset.n != null) {
 				ups[Number(t.dataset.n)].n = Math.max(1, Math.min(20, Math.floor(Number(t.value) || 1)));
 				draw();
@@ -236,15 +344,23 @@ const data = {
 			const t = e.target as HTMLElement;
 			const drop = t.closest<HTMLElement>('[data-drop]');
 			const out = t.closest<HTMLElement>('[data-out]');
-			if (drop) ups.splice(Number(drop.dataset.drop), 1);
+			const cut = t.closest<HTMLElement>('[data-cut]');
+			if (cut) {
+				const [at, j] = cut.dataset.cut!.split('-');
+				picksOf(at).splice(Number(j), 1);
+			} else if (drop) ups.splice(Number(drop.dataset.drop), 1);
 			else if (out) {
 				const [k, j] = out.dataset.out!.split('-').map(Number);
 				arms[k].splice(j, 1);
 			} else if (t.closest('[data-reset]')) {
 				ups = [];
 				arms = [[], [], [], []];
+				suite = { eyes: [], ears: [] };
+				held = [];
+				nameIn.value = '';
 				frameSel.value = 'light';
 				rank.value = skin.value = agility.value = '';
+				senses.checked = false;
 				moveIn.value = '6';
 				extra.value = '';
 			} else return;

@@ -1,0 +1,26 @@
+# The Full Body Conversions, on /cyberpunk/cyberware/full-body-conversions/ (FullBodyConversions.astro).
+#   name:     the conversion
+#   cost:     eurobucks
+#   rarity:   how hard it is to get, separate from the cost
+#   hl:       the package's Humanity Loss dice, like 14d6
+#   install:  where, with what it requires
+#   summary:  one line for the table
+#   free:     its cyberware that costs no Humanity Loss
+#   loss:     its cyberware that does
+#   text:     what it is
+# Text and the two lists can use *italics*, **bold** and links.
+
+- name: Arasaka Kage
+  cost: 23200
+  rarity: Luxury
+  hl: 14d6
+  install: Hospital (Requires Biosystem)
+  summary: Arasaka’s infiltrator, built for stealth, climbing and close-quarters kills.
+  free: Cyberarm x2, Cyberaudio Suite, Cybereye x2, Cyberskull, Internal Linear Frame Beta, Neural Link
+  loss: Heavy Subdermal Plating (TUp for a total of 14 SP), [Mantis Blades](/cyberpunk/cyberware/cyberarms/#mantis-blade), Corvette Cyberlegs
+  text: |-
+    Outside of the modern battlefield, there’s another more intimate and increasingly transparent plane of warfare. Surveillance, security networks, biometric identification and interconnected corporate infrastructure work together in a single minded effort to make traditional infiltration methods obsolete. Arasaka, having understood that the most dangerous weapon is one never detected, developed the Kage FBC. Ever growing demand for deniable, high-value target elimination fully pays the bills. When Militech introduced the Eclipse, Arasaka saw an opportunity to answer with something different.
+
+    The Kage is a specialised Full Body Conversion designed for infiltration, close-quarters combat, and high-value eliminations. Its reinforced internal structure and heavy subdermal plating provide the strength and resilience expected of a combat Borg, while its advanced mobility systems allow it to cross difficult terrain, scale obstacles, and close distances with frightening speed.
+
+    Unlike the Eclipse, the Kage does not rely on an arsenal of concealed weapons or elaborate electronic concealment systems. Its most important weapon is the person inside it. The chassis is built to amplify the reflexes, physical ability, and combat instincts of an already exceptional operator. Arasaka considers the conversion wasted on anyone who has not already mastered the arts of stealth and assassination themselves.

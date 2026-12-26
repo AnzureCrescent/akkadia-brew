@@ -542,6 +542,19 @@
 
     **Borgware.** User can install up to 7 additional Neuralware Options into their Neural Link. User can only have one Spinal Link installed. **Requires [Neural Link](#neural-link) but doesn't take up a Neuralware Option Slot.**
 
+- name: Virtual Senses Adapter
+  type: neuralware
+  borgware: true
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: "Feel what your ACPA feels. Its Encumbrance is 1 point lower."
+  text: |-
+    Pretty invasive piece of a tech, it allows you to feel exactly everything the ACPA sensors do. No longer will you have to rely on obsolete geometric models on display. Fuse yourself with the machine.
+
+    **Borgware.** Lowers the [Encumbrance](/cyberpunk/acpa/rules/#encumbrance) penalty by a single point. **Requires [Neural Link](#neural-link).**
+
 - name: Neural Hardening
   type: neuralware
   install: Hospital
@@ -1549,6 +1562,21 @@
   summary: A shotgun in your throat that fires one incendiary shell. Takes 2 slots.
   text: |-
     **Internal Body Cyberware. Requires 2 Option Slots.** An exotic shotgun, installed in the user’s throat, fired by opening the mouth and hyperextending the tongue. It is incompatible with all weapon attachments and may only load a single incendiary shell. This necessitates a complete rebuild of mouth, nose and throat to protect against accidental fire swallowing. The Firebreather can be successfully concealed without a Check.
+
+- name: Fully Concealed Internal Frame Sigma
+  type: internal
+  borgware: true
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: "BODY 12, nobody can tell, and it works inside an ACPA."
+  text: |-
+    A typical Internal Sigma Frame constructed with muscle groups meant to replace your original grafts, instead supporting them. It doesn’t make you bigger or bulkier, but still makes you stronger.
+
+    **Borgware.** An enhanced skeleton and support structure with purely myomar muscle replacements. User increases their BODY to 12. This increase in BODY changes a Character’s HP and Death Save. This cannot increase the user’s BODY to 13 or higher. **Installation requires BODY 6 and [Grafted Muscle and Bone Lace](#grafted-muscle-and-bone-lace).**
+
+    Even when wearing tight clothing, or showing some skin, it’s impossible to see the lines marking expansion points, or patterns representing mechanicals below skin. It’s completely concealed, and the user doesn’t look augmented, nor are they bigger than they were before installation. This means that this Internal Frame can be used within an [ACPA](/cyberpunk/acpa/building/#what-the-pilot-needs) without any problems.
 
 - name: Gills
   type: internal

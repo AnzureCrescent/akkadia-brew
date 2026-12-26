@@ -3,7 +3,10 @@
 import SectionCards from '../SectionCards.astro';
 import { getCyberwareCards } from '../../lib/cyberpunk/cyberware';
 
-const cards = await getCyberwareCards();
+const cards = [
+	...(await getCyberwareCards()),
+	{ title: 'Full Body Conversions', text: 'Whole borg bodies, with the cyberware in each one.', href: '/cyberpunk/cyberware/full-body-conversions/' },
+];
 ---
 
 <SectionCards cards={cards} />

@@ -1,8 +1,8 @@
 # The Headquarters Improvements, on /cyberpunk/headquarters/improvements/ and in the HQ Planner.
 # Costs are personal IP (there is no HQ IP). See src/lib/cyberpunk/hq.ts.
 #   name:          the improvement
-#   helps:         for the filter: crew, cyberpets, exec, fixer, lawman, media, medtech, netrunner,
-#                  nomad, roboticist, rockerboy, solo, tech
+#   helps:         for the filter: crew, champion, cyberpets, exec, fixer, lawman, media, medtech, netrunner,
+#                  nomad, roboticist, rockerboy, solo, tech, trooper
 #   cost:          IP for the Improvement
 #   upgrade_cost:  IP for each Upgrade (leave it out if it has none)
 #   upgrades:      how many times it can be Upgraded, if more than once: a number, "beds" (up to the
@@ -75,6 +75,14 @@
   text: A Digital Media Room provides the crew with valuable information about the world around them and allows them to stay on the cutting edge of trends. This improvement grants a +1 to Streetwise, Local Expert (All), and Trading. In addition, Medias can reroll their rumors once per week.
   upgrade: When a Digital Media Room is upgraded, all accuracy of all rumors a media receives are increased by 1 step.
 
+- name: Dojo
+  helps: [champion]
+  cost: 100
+  upgrade_cost: 100
+  summary: A Champion’s week of Practice gives +1 to two Martial Arts; upgraded, a Focus Point too.
+  text: Dojo is a place to meet, spar and train Martial Arts in proper environment. With access to a Dojo, Champion crew member can use one week of downtime to Practice two eligible Martial Arts. When they’re Practiced, they add +1 to both of them until the next time the crew receives IP from the Group column after a mission is completed.
+  upgrade: When a Dojo is upgraded, a Champion crew member receives +1 Focus Point whenever they use the Dojo to Practice, until the next time the crew receives IP from the Group column after a mission is completed.
+
 - name: Drone Rig
   helps: [roboticist, tech, nomad]
   cost: 100
@@ -110,6 +118,14 @@
 
     The crew cannot use this Improvement and its Upgrades to have more than double the number of original bedrooms, parking spaces, or common areas their housing type provides.
   upgrade: When upgraded, you may choose an additional benefit (identical or different) from the options listed. This can be bought multiple times.
+
+- name: Fight Club
+  helps: [crew, champion]
+  cost: 100
+  upgrade_cost: 100
+  summary: Champions earn 50eb times their Rank for a week of tournaments; upgraded, anyone can.
+  text: Underground, unlicensed, untaxed and unspoken of. With access to Fight Club, a Champion crew member can use one week of downtime to organize and participate in tournaments. After a week of downtime, instead of rolling for hustle, they can earn 50eb times their current Champion Role Rank.
+  upgrade: When a Fight Club is upgraded, any crew member can organize and participate in tournaments as if they were a Champion, using their highest Role Rank available.
 
 - name: Garage
   helps: [crew, nomad]
@@ -149,6 +165,17 @@
     Netrunners with a Holo-Deck only take ten minutes to install or uninstall a program or hardware option. In addition, a Netrunner crew member can use Electronics/Security Tech to Upgrade, Fabricate, and Invent Cyberdecks, Cyberdeck Hardware, and Cyberdeck Programs as if they were a Tech using the Maker Role Ability (see CP:R page 148). Consider the Netrunner’s Upgrade, Fabrication, or Invention Expertise to be equal to their Interface Rank for this purpose.
 
     A Holo-Deck takes an HQ slot, unless the HQ also has a Server Room.
+
+- name: Holographic Simulation Chamber
+  helps: [crew, champion, solo]
+  cost: 100
+  upgrade_cost: 100
+  summary: Champions and Solos earn 20 IP for combat Skills with a week of downtime; upgraded, anyone else earns 10.
+  text: |-
+    Jury rigged with looted holographic projectors bolted on top of mechanized training dummies. With access to Holographic Simulation Chamber a Champion or a Solo crew member can use one week of downtime to exercise various combat scenarios.
+
+    After a week of downtime they gain 20 IP that can only be spent on the following skills: Athletics, Archery, Autofire, Brawling, Evasion, Handgun, Heavy Weapons, Martial Arts, Melee Weapon or Shoulder Arms.
+  upgrade: When a Holographic Simulation Chamber is upgraded, any other crew member can use it too, and gains 10 IP for the very same skills.
 
 - name: Kennel
   helps: [cyberpets]
@@ -236,6 +263,14 @@
     | 8 | When Hustling (see CP:R page 381), members of the crew can roll twice on the appropriate Hustle table and gain the income from both rolls. This replaces the benefit gained at the sixth Morale Boost Upgrade. |
     | 9 | At the beginning of every month, each crew member can roll 1d6 twice and take the highest result. They then add this number to their Humanity, raising it (up to their Maximum Humanity, as determined by their installed cyberware). This replaces the benefit gained at the fourth Morale Boost Upgrade. |
     | 10 | Choose Your Own: Work with the GM to create a unique Morale Boost Benefit designed around the specific circumstances of your crew. |
+
+- name: Munition Plant
+  helps: [trooper]
+  cost: 100
+  upgrade_cost: 100
+  summary: A Trooper makes ammunition up to 100eb like a Tech; upgraded, up to 500eb.
+  text: Jury rigged machinery made to produce all kinds of munitions from raw materials, you could steal from your workplace. A [Trooper](/cyberpunk/roles/trooper/) crew member can use Weaponstech to Fabricate Ammunition up to 100eb worth, as if they were a Tech using the Maker Role Ability (CP:R 148). Consider the Trooper’s Fabrication Expertise to be equal to their Heavy Metal Rank for this purpose.
+  upgrade: When a Munition Plant is upgraded with actual specialised equipment, a Trooper crew member can now use Weaponstech to fabricate Ammunition up to 500eb worth.
 
 - name: Pet Hotel
   helps: [cyberpets]
@@ -407,3 +442,11 @@
 
     An Improved Team Member is loyal to their immediate boss, not the Corporation they work for, and follows the Exec to a new company if the crew member makes a switch. If access to the Workstation is lost, the Team Member can no longer gain IP or payment from jobs but does keep benefits gained due to past spending.
   upgrade: When a Workstation is improved, Improved Team Members no longer use the Loyalty System (CP:R 154) to determine if they stay loyal. Instead, the Improved Team Member remains loyal no matter what and will only leave if their Exec actively betrays them. If an Upgraded Workstation is destroyed, removed, or otherwise lost, the crew must restore it before spending IP on any other Improvements or Upgrades. If the crew fails to do so, the Improved Team Member feels betrayed and leaves posthaste.
+
+- name: Zen Garden
+  helps: [crew]
+  cost: 100
+  upgrade_cost: 100
+  summary: A week in the garden restores 1d6/2 Humanity; upgraded, 1d6.
+  text: Comfortable and cozy place lined with gentle plants, almost out of this world. With access to Zen Garden, any crew member can use one week of downtime to tend for the garden, regaining their thoughts and introspecting into their actions. After a week of downtime they restore 1d6/2 Humanity, up to their Maximum Humanity.
+  upgrade: When a Zen Garden is upgraded, any crew member can tend for the garden, regaining 1d6 Humanity, up to their Maximum Humanity.

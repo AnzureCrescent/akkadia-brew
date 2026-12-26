@@ -16,6 +16,7 @@ export const PLANNER_PAGE = 'cyberpunk/headquarters/planner/';
 /** The filter's options: what an improvement's helps: can name, in the order they show. */
 export const HELPS: { key: string; label: string }[] = [
 	{ key: 'crew', label: 'Whole crew' },
+	{ key: 'champion', label: 'Champion' },
 	{ key: 'cyberpets', label: 'Cyberpets' },
 	{ key: 'exec', label: 'Exec' },
 	{ key: 'fixer', label: 'Fixer' },
@@ -28,6 +29,7 @@ export const HELPS: { key: string; label: string }[] = [
 	{ key: 'rockerboy', label: 'Rockerboy' },
 	{ key: 'solo', label: 'Solo' },
 	{ key: 'tech', label: 'Tech' },
+	{ key: 'trooper', label: 'Trooper' },
 ];
 
 /**

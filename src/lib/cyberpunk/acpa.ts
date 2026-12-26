@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
+import type { Sheet, SheetWeapon } from './acpa-sheet';
 
 /** The ACPA pages (/cyberpunk/acpa/): the frames, what goes in an arm, the injury tables, and the upgrades. */
 
@@ -83,7 +84,7 @@ export const INTERNAL_WEAPONS: { group: string; dv: number; time: string; items:
 		time: '1 day',
 		items: [
 			{ name: 'Two-handed weapon, BODY 11', slots: 5 },
-			{ name: 'Two-handed weapon, BODY 12 or 13', slots: 6, heavyArms: true },
+			{ name: 'Two-handed weapon, BODY 12 to 15', slots: 6, heavyArms: true },
 		],
 	},
 ];
@@ -159,4 +160,80 @@ export async function getAcpaUpgradeGroups() {
 		search: plain(`${data.name} ${GROUPS[data.group]} ${data.needs ?? ''} ${data.summary} ${data.text}`),
 	}));
 	return (Object.keys(GROUPS) as (keyof typeof GROUPS)[]).map((key) => ({ key, label: GROUPS[key], rows: rows.filter((r) => r.group === key) }));
+}
+
+/** Hours a battery lasts, and the hours of life support in an Environmental Seal. */
+export const BATTERY = 12;
+export const LIFE_SUPPORT = 36;
+
+/** The ready-made suits (src/content/cyberpunk/acpas.yaml), in the file's order, with their sheets worked out. */
+export async function getAcpas() {
+	const where = 'src/content/cyberpunk/acpas.yaml';
+	const entries = (await getCollection('cpAcpas')).sort((a, b) => Number(a.id) - Number(b.id));
+	const ups = new Map((await getAcpaUpgradeGroups()).flatMap((g) => g.rows).map((u) => [u.name, u]));
+	const problems: string[] = findDuplicates(
+		entries.map((e) => ({ name: e.data.name, where: `${where} (${e.data.name})` })),
+		'ACPA',
+		'Each one gets its own row, found by its name.',
+	);
+	const suits = entries.map(({ data: d, rendered }) => {
+		const f = FRAMES.find((x) => x.id === d.frame)!;
+		const list = d.upgrades.flatMap((u) => {
+			const up = ups.get(u.name);
+			if (!up) problems.push(`${d.name} has the upgrade "${u.name}", and there is none with that name on the Upgrades page.`);
+			return up ? [{ ...u, up }] : [];
+		});
+		const sum = (k: 'move' | 'body' | 'sp' | 'brawling' | 'armSlots') => list.reduce((t, u) => t + (u.up.adds[k] ?? 0), 0);
+		const encumbrance = Math.max(0, f.encumbrance + list.reduce((t, u) => t + (u.light && (u.up.adds.encumbrance ?? 0) > 0 ? 0 : (u.up.adds.encumbrance ?? 0)), 0));
+		const sdp = f.sdp + list.reduce((t, u) => { const s = u.up.adds.sdp ?? 0; return t + (Array.isArray(s) ? s[FRAMES.indexOf(f)] : s); }, 0);
+		const has = (n: string) => list.some((u) => u.name === n);
+		const move = f.move + sum('move');
+		const slots = f.arm + sum('armSlots');
+		const suite = Math.max(5, ...list.map((u) => u.up.adds.sensorySlots ?? 0));
+		const seen = d.eyes.length + d.ears.length;
+		if (seen > suite) problems.push(`${d.name}: its Sensory Suite holds ${suite} Options, and it has ${seen}.`);
+		const arms = (['left', 'right'] as const).map((side) => {
+			const items = d.arms[side];
+			const used = items.reduce((t, i) => t + i.slots, 0);
+			if (used > slots) problems.push(`${d.name}: its ${side} arm has ${slots} Option Slots, and what's in it takes ${used}.`);
+			return { side: side === 'left' ? 'Left arm' : 'Right arm', items, used };
+		});
+		const brawling = `${f.brawling + sum('brawling')}d6${has('Climbers') ? ' +3' : ''}`;
+		const costs = [
+			{ what: `${f.name} Frame`, cost: f.cost },
+			...[1000, 5000, 10000].flatMap((c) => {
+				const n = list.filter((u) => u.up.cost === c).length;
+				return n ? [{ what: `${n} upgrade${n > 1 ? 's' : ''} at ${c.toLocaleString('en-US')}eb`, cost: n * c }] : [];
+			}),
+			...d.costs,
+		];
+		const total = costs.reduce((t, c) => t + c.cost, 0);
+		if (total !== d.total) problems.push(`${d.name}: total: says ${d.total}, and its parts add up to ${total}.`);
+		const weapons: SheetWeapon[] = [
+			...arms.flatMap((a) => a.items.filter((i) => i.damage).map((i) => ({ name: i.name, where: a.side, skill: i.skill ?? '', damage: i.damage!, rof: i.rof ?? '', ammo: i.ammo ?? '—', quality: i.quality ?? 'Standard' }))),
+			...d.held.map((w) => ({ ...w, where: 'Held' })),
+			{ name: has('Climbers') ? 'Brawling with Climbers' : 'Brawling', where: '—', skill: 'Brawling', damage: brawling, rof: 2, ammo: '—', quality: '—' },
+		];
+		const sheet: Sheet = {
+			name: d.name,
+			frame: f.name,
+			encumbrance: encumbrance ? `-${encumbrance}` : 'None',
+			move: move ? `Yours +${move}` : 'Yours',
+			body: f.body + sum('body'),
+			brawling,
+			sdp,
+			sp: f.sp + sum('sp'),
+			battery: has('Energy Reserves') ? BATTERY * 3 : BATTERY,
+			support: has('Environmental Seal') ? LIFE_SUPPORT : 0,
+			weight: `${d.weight.toLocaleString('en-US')} kg`,
+			plugs: f.plugs,
+			sensory: { eyes: d.eyes, ears: d.ears, used: seen, slots: suite },
+			arms: arms.map((a) => ({ name: a.side, used: a.used, slots, items: a.items.map((i) => `${i.name} (${i.slots})`) })),
+			upgrades: list.map((u) => ({ name: u.name, text: u.text, uses: u.up.runs_out ? 1 : 0 })),
+			weapons,
+		};
+		return { ...d, anchor: slugify(d.name), html: rendered?.html ?? '', frameName: f.name, costs, sheet };
+	});
+	failOnProblems(where, problems);
+	return suits;
 }

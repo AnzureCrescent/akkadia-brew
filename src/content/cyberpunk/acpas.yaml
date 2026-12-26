@@ -1,0 +1,80 @@
+# The ready-made ACPA, on /cyberpunk/acpa/catalogue/. Each one opens to its lore, its sheet and what it costs.
+# See getAcpas() in src/lib/cyberpunk/acpa.ts.
+#   name:      the suit
+#   maker:     who makes it
+#   frame:     light, medium or heavy (its numbers come from it, and from the upgrades)
+#   weight:    in kilograms
+#   summary:   one line for the table
+#   eyes, ears:  its Cybereye and Cyberaudio Options
+#   arms:      left and right: what's in each arm, with name and slots. An internal weapon also has skill, damage, rof,
+#              ammo and quality
+#   upgrades:  the upgrades it comes with: name (as on the Upgrades page), text (one line for the sheet), and
+#              light: true if it's Tech Upgraded to not raise Encumbrance
+#   held:      the weapons it holds: name, skill, damage, rof, ammo, quality
+#   costs:     everything but the frame and the upgrades, which are added by themselves: what and cost
+#   total:     what the suit costs. The build stops if the parts don't add up to it.
+#   text:      its lore
+# Text can use *italics*, **bold** and links. The suits show in the order they are in here.
+
+- name: Grasshopper
+  maker: Dynalar/Zetatech
+  frame: light
+  weight: 462
+  summary: The old reliable. Cheap, tough, and made for police duty, not for other ACPA.
+  eyes: [Targeting Scope, Chyron, Anti-Dazzle]
+  ears: [Radio Communicator, Scrambler/Descrambler]
+  arms:
+    left:
+      - name: Very Heavy Pistol with Drum Magazine
+        slots: 2
+        skill: Handgun
+        damage: 4d6
+        rof: 1
+        ammo: "28"
+        quality: Excellent
+    right: []
+  upgrades:
+    - name: Escape Hatch
+      text: Allows the Pilot to escape the ACPA without external help.
+    - name: Scatter Pack
+      text: Loaded with an AP Grenade.
+    - name: Auto-Doc
+      text: Loaded with Speedheal.
+    - name: Climbers
+      text: Blades designed to slowly climb solid surfaces.
+    - name: EMP Absorber
+      text: The suit ignores a single EMP effect per 24h.
+    - name: Powered Skates
+      text: 20 MOVE on solid flat surfaces.
+    - name: Heavy Plating
+      text: SP +3. Tech Upgraded to not raise Encumbrance.
+      light: true
+  held:
+    - name: Cyborg Rifle
+      skill: Shoulder Arms
+      damage: 6d6, or +5 to Autofire
+      rof: 1
+      ammo: "30"
+      quality: Standard
+  costs:
+    - what: Internal weapons
+      cost: 1000
+    - what: Held weapons
+      cost: 5000
+    - what: Sensory Suite
+      cost: 900
+    - what: Tech Upgrades
+      cost: 1000
+  total: 48900
+  text: |-
+    Despite being universally understood as a epitome of Old-Reliable, the Grasshopper model wasn’t the first combat linear frame, it wasn’t even the first linear frame whatsoever. What really defined the Grasshopper as a father-of-all-ACPA is how it’s pioneered now standardized concepts in Powered Armour design. And now, the necessary Pilot’s amenities, such as internal cooling, and permeable foams that inhibit water from condensation under the plating all came from that single mode. It was these novelties that kept Grasshopper in game during the time of the RED. Sure, it isn’t on par performance wise, with more modern models, but it makes up with its low price tag.
+
+    Grasshopper still is what it has always been – a self-energized Metal Gear, though the recent advancements in plating technology put it behind of the brand new models, it still stop most bullets straight and provide user with strength necessary to brace Borg weapons.
+
+    It was never designed to take on another ACPA, rather to be used in police duty and tough security missions. It’s lightweight, it’s cheap (for an ACPA), it’s perfectly capable of stopping a highly chromed individual. They even still sell it with the same factory weapons. Ah, and the skates are powered now. Standardisation.
+
+    Although not cheap per se, it’s cheap compared to other Suits. Should provide edge against infantry units without need to chrome oneself extensively.
+
+    > Grasshopper’s light weight made it the only suit to be able to fly without any hardwiring or modification.
+    >
+    > You know, back then.
