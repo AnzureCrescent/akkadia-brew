@@ -1,0 +1,37 @@
+# The weapon attachments, on /cyberpunk/weapons/. Each row opens to its rules. See src/lib/cyberpunk/weapons.ts.
+#   name:     the attachment
+#   cost:     eurobucks
+#   fits:     the weapons it can go on, short, for the table
+#   summary:  one line for the table
+#   text:     the rules, starting with the weapons it can go on
+# Text can use *italics*, **bold** and links. Attachments show in the order they are in here.
+
+- name: Muzzle Adapter
+  cost: 50
+  fits: Exotic ranged weapons
+  summary: Gives an Exotic weapon a slot for one muzzle attachment.
+  text: |-
+    **All Exotic Ranged Weapons.** Installing it takes a DV17 Weaponstech Check, and it doesn't need an Attachment Slot. The weapon gains an Attachment Slot that can only be used for muzzle attachments, including ones that normally only go on non-Exotic weapons. A weapon can only have one Muzzle Adapter at a time.
+
+- name: Muzzle Brake
+  cost: 500
+  fits: Weapons with Autofire or Suppressive Fire
+  summary: +1 to Autofire and Suppressive Fire Checks.
+  text: |-
+    **All non-Exotic Ranged Weapons that can use Autofire or Suppressive Fire.** You add +1 to Autofire and Suppressive Fire Checks made with the weapon. It can't be combined with other muzzle attachments, such as a Silencer, and its bonus doesn't stack with a Gas Vent or a Vertical Grip.
+
+- name: Smartlink Scope
+  cost: 3000
+  fits: Any ranged weapon with a slot for it
+  summary: +1 to Ranged Attack Checks, with no cyberware needed.
+  text: |-
+    **All non-Exotic Ranged Weapons, and Exotic Ranged Weapons with a compatible Attachment Slot.** An advanced electronic targeting scope that provides computerized targeting assistance without requiring a direct neural connection. Originally developed for personnel unable or unwilling to undergo cybernetic augmentation, it provides much of the functionality of a conventional Smartgun Link in a self-contained package.
+
+    You add +1 to Ranged Attack Checks made with the weapon. This doesn't stack with the bonus from a Smartgun Link. Unlike a Smartgun Link, the scope doesn't need any cyberware to work, and it doesn't make the weapon a Smartgun.
+
+- name: Dorado Industries Targeting System
+  cost: 1000
+  fits: Handguns
+  summary: +1d6 damage on easy shots and against anyone who dodges, -1d6 on hard ones.
+  text: |-
+    **All non-Exotic Ranged Weapons fired with the Handgun Skill.** The weapon deals an extra 1d6 damage when the DV to hit your target is 13 or lower, before any Aimed Shot penalty, or when the target tries to evade the attack. When the DV is 16 or higher and the target doesn't try to evade, it deals 1d6 less damage instead.

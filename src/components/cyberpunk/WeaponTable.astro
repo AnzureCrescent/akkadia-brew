@@ -1,0 +1,64 @@
+---
+/**
+ * A table on /cyberpunk/weapons/: show="weapons" (in groups by type) or show="attachments". Each row opens to
+ * its rules. The data is src/content/cyberpunk/weapons.yaml and attachments.yaml (see src/lib/cyberpunk/weapons.ts).
+ * A link to #<name> opens that row.
+ */
+import { WEAPON_TYPES, getWeaponsPage } from '../../lib/cyberpunk/weapons';
+import { eb } from '../../lib/cyberpunk/hq';
+
+interface Props {
+	show: 'weapons' | 'attachments';
+}
+const { show } = Astro.props;
+const { weapons, attachments } = await getWeaponsPage();
+const isWeapons = show === 'weapons';
+const fact = isWeapons ? 'Damage' : 'Fits';
+const groups = isWeapons
+	? WEAPON_TYPES.map((t) => ({
+			label: t.label as string | undefined,
+			rows: weapons.filter((w) => w.type === t.key).map((w) => ({ ...w, fact: w.damage })),
+		})).filter((g) => g.rows.length)
+	: [{ label: undefined, rows: attachments.map((a) => ({ ...a, fact: a.fits })) }];
+---
+
+<div class:list={['ab-inv-table ab-inv-table--pets', isWeapons ? 'ab-inv-table--ware' : 'ab-inv-table--attach']} data-weapon-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>{isWeapons ? 'Weapon' : 'Attachment'}</span>
+		<span>Cost</span>
+		<span>{fact}</span>
+		<span>What it does</span>
+	</div>
+	{
+		groups.map((g) => (
+			<>
+				{g.label && <p class="ab-pets__group">{g.label}</p>}
+				{g.rows.map((r) => (
+					<details class="ab-inv" id={r.anchor}>
+						<summary class="ab-inv-row">
+							<span class="ab-inv__name">{r.name}</span>
+							<span class="ab-pets__fact" data-l="Cost">{eb(r.cost)}</span>
+							<span class="ab-pets__fact" data-l={fact}>{r.fact}</span>
+							<span class="ab-inv__sum">{r.summary}</span>
+						</summary>
+						<div class="ab-inv__body">
+							<Fragment set:html={r.html} />
+						</div>
+					</details>
+				))}
+			</>
+		))
+	}
+</div>
+
+<script>
+	const openFromHash = () => {
+		const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+		if (target instanceof HTMLDetailsElement && target.closest('[data-weapon-table]')) {
+			target.open = true;
+			target.scrollIntoView({ block: 'start' });
+		}
+	};
+	window.addEventListener('hashchange', openFromHash);
+	openFromHash();
+</script>

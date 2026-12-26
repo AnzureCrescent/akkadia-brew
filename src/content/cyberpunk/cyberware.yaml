@@ -33,6 +33,14 @@
   text: |-
     **Internal Cyberware.** Whenever you lose HP, you can elect to halve that HP loss. At the start of your next turn after halving HP loss, you lose 1d6 HP (this loss cannot be halved). This effect can stack: each time you halve HP loss before your next turn adds another 1d6.
 
+- name: Synth-Blood
+  type: internal
+  cost: 1000
+  hl: 4d6
+  summary: Your Death Saves get harder half as fast.
+  text: |-
+    **Internal Cyberware. Medware.** While you're Mortally Wounded, your Death Save Penalty goes up by 1 for every two Death Saves you succeed, instead of every one. The penalties for taking damage while Mortally Wounded and for Critical Injuries still apply. You can only have one piece of Medware installed at a time.
+
 - name: Rebuttal
   type: cyberarm
   cost: 100

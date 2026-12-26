@@ -1,0 +1,18 @@
+# The weapons, on /cyberpunk/weapons/. Each row opens to its rules. See src/lib/cyberpunk/weapons.ts.
+#   name:     the weapon
+#   type:     the group it shows in (WEAPON_TYPES in src/lib/cyberpunk/weapons.ts; a group with nothing in it doesn't show)
+#   cost:     eurobucks
+#   damage:   the damage dice, like 1d6
+#   summary:  one line for the table
+#   text:     the rules
+# Text can use *italics*, **bold** and links. Weapons show in the order they are in here, inside their group.
+
+- name: Shaped Charge Knife
+  type: light-melee
+  cost: 250
+  damage: 1d6
+  summary: A thrown knife that sticks and blows up, unless the target pulls it out.
+  text: |-
+    **Light Melee Weapon.** A specialized knife fitted with a shaped charge in the hilt. You throw it, and when it hits, it sticks to the target and arms the charge, whether or not its damage gets through their SP.
+
+    On their next turn, the target can use an Action to try to pull it out with a DV13 First Aid Check. If they succeed, they take 2d6 damage. If they fail, or don't try, the charge detonates at the end of that turn: they take 4d6 damage and their armor loses 2 SP instead of the usual 1. Halve the target's SP against either one.

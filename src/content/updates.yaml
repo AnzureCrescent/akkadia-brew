@@ -6,6 +6,12 @@
 
 - date: 2026-12-25
   system: cyberpunk
+  title: Weapons
+  link: /cyberpunk/weapons/
+  note: "Cyberpunk has a Weapons page now. It starts with four attachments, including a scope that aims like a Smartgun without the cyberware, and a throwing knife that explodes if nobody pulls it out in time. The Cyberware page also has a new piece, Synth-Blood, for anyone who plans on nearly dying a lot."
+
+- date: 2026-12-25
+  system: cyberpunk
   title: Night City has ads now
   link: /cyberpunk/
   note: "The Cyberpunk pages have a new problem: advertising. Ricky wants to sell you an arm, Mittens wants your vote, and somebody in a hat wants you to turn around. Every page you open shows different ones, and they stay put while you read. Click one if you want it to answer."

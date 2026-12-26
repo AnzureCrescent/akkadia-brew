@@ -1,0 +1,18 @@
+---
+title: Weapons
+description: The server's own weapons and weapon attachments for Cyberpunk RED, with their costs.
+---
+
+import WeaponTable from '~/components/cyberpunk/WeaponTable.astro';
+
+{/* The weapons come from src/content/cyberpunk/weapons.yaml, the attachments from attachments.yaml beside it. */}
+
+These are our own weapons and weapon attachments, on top of what’s in the books. Open a row to read its rules.
+
+## Weapon attachments
+
+<WeaponTable show="attachments" />
+
+## Melee weapons
+
+<WeaponTable show="weapons" />

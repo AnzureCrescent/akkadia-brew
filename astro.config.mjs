@@ -491,6 +491,7 @@ export default defineConfig({
 							],
 						},
 						{ label: 'Cyberware', slug: 'cyberpunk/cyberware' },
+						{ label: 'Weapons', slug: 'cyberpunk/weapons' },
 						{
 							label: 'Headquarters',
 							items: [
@@ -505,7 +506,6 @@ export default defineConfig({
 						{
 							label: 'Coming later',
 							items: [
-								soon('Weapons', '/cyberpunk/#coming-later'),
 								soon('Armor', '/cyberpunk/#coming-later'),
 								soon('Netrunning', '/cyberpunk/#coming-later'),
 							],

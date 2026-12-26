@@ -1254,6 +1254,35 @@ export const collections = {
 		}),
 	}),
 
+	/** src/content/cyberpunk/weapons.yaml (see its header): the weapons, in src/lib/cyberpunk/weapons.ts. */
+	cpWeapons: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/weapons.yaml'),
+		schema: z.strictObject({
+			name: text,
+			/** Its group (WEAPON_TYPES in src/lib/cyberpunk/weapons.ts). */
+			type: z.enum(['light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'ranged']),
+			cost: z.number().int().positive(),
+			damage: z.string().regex(/^\d+d6$/),
+			/** One line for the table. */
+			summary: text,
+			text,
+		}),
+	}),
+
+	/** src/content/cyberpunk/attachments.yaml (see its header): the weapon attachments, in src/lib/cyberpunk/weapons.ts. */
+	cpAttachments: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/attachments.yaml'),
+		schema: z.strictObject({
+			name: text,
+			cost: z.number().int().positive(),
+			/** The weapons it can go on, short, for the table. */
+			fits: text,
+			/** One line for the table. */
+			summary: text,
+			text,
+		}),
+	}),
+
 	/** src/content/cyberpunk/street-screens.yaml (see its header): the fake ads, in src/lib/cyberpunk/street-screens.ts. */
 	cpStreetScreens: defineCollection({
 		loader: file('./src/content/cyberpunk/street-screens.yaml'),
