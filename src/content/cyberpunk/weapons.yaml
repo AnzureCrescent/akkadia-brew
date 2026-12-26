@@ -2,6 +2,8 @@
 #   name:     the weapon
 #   type:     the group it shows in (WEAPON_TYPES in src/lib/cyberpunk/weapons.ts; a group with nothing in it doesn't show)
 #   cost:     eurobucks
+#   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
+#             Luxury). It is separate from the cost.
 #   damage:   the damage dice, like 1d6
 #   summary:  one line for the table
 #   text:     the rules
@@ -10,6 +12,7 @@
 - name: Shaped Charge Knife
   type: light-melee
   cost: 250
+  rarity: Expensive
   damage: 1d6
   summary: A thrown knife that sticks and blows up, unless the target pulls it out.
   text: |-

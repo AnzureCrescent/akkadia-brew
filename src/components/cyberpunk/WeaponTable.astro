@@ -22,7 +22,7 @@ const groups = isWeapons
 	: [{ label: undefined, rows: attachments.map((a) => ({ ...a, fact: a.fits })) }];
 ---
 
-<div class:list={['ab-inv-table ab-inv-table--pets', isWeapons ? 'ab-inv-table--ware' : 'ab-inv-table--attach']} data-weapon-table>
+<div class:list={['ab-inv-table ab-inv-table--pets', 'ab-inv-table--attach']} data-weapon-table>
 	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
 		<span>{isWeapons ? 'Weapon' : 'Attachment'}</span>
 		<span>Cost</span>
@@ -37,7 +37,7 @@ const groups = isWeapons
 					<details class="ab-inv" id={r.anchor}>
 						<summary class="ab-inv-row">
 							<span class="ab-inv__name">{r.name}</span>
-							<span class="ab-pets__fact" data-l="Cost">{eb(r.cost)}</span>
+							<span class="ab-pets__fact" data-l="Cost">{eb(r.cost)} <small>({r.rarity})</small></span>
 							<span class="ab-pets__fact" data-l={fact}>{r.fact}</span>
 							<span class="ab-inv__sum">{r.summary}</span>
 						</summary>

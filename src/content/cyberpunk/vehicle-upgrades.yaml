@@ -1,0 +1,21 @@
+# The vehicle upgrades, on /cyberpunk/vehicles/. Each row opens to its rules. See src/lib/cyberpunk/vehicles.ts.
+#   name:     the upgrade
+#   rank:     the Nomad Rank it needs
+#   cost:     eurobucks (Rank 1 upgrades are 1,000eb, Rank 2 to 10 are 5,000eb)
+#   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
+#             Luxury). It is separate from the cost.
+#   fits:     the vehicles it can go on, which is its group in the table (VEHICLE_GROUPS in src/content.config.ts)
+#   summary:  one line for the table
+#   text:     the rules
+# Text can use *italics*, **bold** and links. Upgrades show in the order they are in here.
+
+- name: Cyber-Chimp Release System
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: All vehicles except Bikes, Jetskis and Gyrocopters
+  summary: A button that lets a Cyber-Chimp out of your car.
+  text: |-
+    A hatch containing a [Cyber-Chimp](/cyberpunk/cyberpets/#cyber-chimp) (included) that can be released with a button installed in the front console of the vehicle. Pressing the button takes an Action, and from then on the Cyber-Chimp acts on its own turns.
+
+    If the Cyber-Chimp is damaged or destroyed, it will be repaired when the vehicle is fully repaired normally. It still requires the Lifestyle of a Cyber-Chimp, but it sleeps in the hatch, so it doesn’t take a bed in your Housing.

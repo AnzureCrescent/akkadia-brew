@@ -3,6 +3,8 @@
 #   name:     the enhancement
 #   fits:     the names of the cyberware it goes on, as written in cyberware.yaml, or borgware for any Borgware
 #   cost:     eurobucks
+#   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
+#             Luxury). It is separate from the cost.
 #   install:  Mall, Clinic or Hospital (optional)
 #   hl:       0 or the Humanity Loss dice, like 2d6 (optional)
 #   text:     the rules
@@ -12,6 +14,7 @@
   fits: borgware
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 4d6
   text: |-
     You won’t look like a badass when someone shuts down your Linear Frame with a microwaver, will you? That’s why you need to install one of these babies and make sure your chrome doesn’t die when you need it most.
@@ -25,6 +28,7 @@
 - name: Reflex Tuner
   fits: [Kerenzikov, Sandevistan]
   cost: 1000
+  rarity: V. Expensive
   text: |-
     Improves Speedware performance. **Requires Neural Link.**
 
@@ -35,6 +39,7 @@
 - name: Low-Impedance Cable
   fits: [Interface Plugs, High Speed Interface Plugs, Neuroport]
   cost: 500
+  rarity: Expensive
   text: |-
     Low-resistance cables are a greater rarity after the 4CW, but for the dedicated cyberlinked user, they can provide quite the notable boost in data transfer speeds for operating certain complex technology.
 

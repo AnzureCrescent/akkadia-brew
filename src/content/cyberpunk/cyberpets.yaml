@@ -2,6 +2,8 @@
 #   name:       the pet
 #   line:       biotechnica (the original line) or akkadia (the server's own)
 #   cost:       eurobucks
+#   rarity:     how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
+#               Luxury). It is separate from the cost.
 #   lifestyle:  Generic Prepak, Good Prepak or Fresh Food; lifestyles: how many it needs a month, if more than one
 #   slots:      free cyberware slots
 #   level:      Mook, Lieutenant, Mini-Boss or Boss, with Hardened before it if it is (the level gives its beds)
@@ -24,6 +26,7 @@
   line: biotechnica
   source: Your New Best Friend (Cyberpet DLC), page 4
   cost: 1000
+  rarity: V. Expensive
   lifestyle: Generic Prepak
   slots: 2
   level: Mook
@@ -45,6 +48,7 @@
   line: biotechnica
   source: Your New Best Friend (Cyberpet DLC), page 5
   cost: 2000
+  rarity: V. Expensive
   lifestyle: Good Prepak
   slots: 2
   level: Hardened Mook
@@ -68,6 +72,7 @@
   line: biotechnica
   source: Your New Best Friend (Cyberpet DLC), page 6
   cost: 2000
+  rarity: V. Expensive
   lifestyle: Good Prepak
   slots: 1
   level: Hardened Mook
@@ -91,6 +96,7 @@
   line: biotechnica
   source: Your New Best Friend (Cyberpet DLC), page 7
   cost: 4000
+  rarity: Luxury
   lifestyle: Fresh Food
   slots: 3
   level: Hardened Lieutenant
@@ -115,6 +121,7 @@
   line: biotechnica
   source: Your New Best Friend (Cyberpet DLC), page 8
   cost: 20000
+  rarity: Super Luxury
   lifestyle: Fresh Food
   lifestyles: 2
   slots: 3
@@ -144,6 +151,7 @@
   line: biotechnica
   source: Your New Best Friend (Cyberpet DLC), page 9
   cost: 4000
+  rarity: Luxury
   lifestyle: Fresh Food
   slots: 3
   level: Hardened Lieutenant
@@ -168,6 +176,7 @@
   line: biotechnica
   source: Your New Best Friend (Cyberpet DLC), page 10
   cost: 1000
+  rarity: V. Expensive
   lifestyle: Generic Prepak
   slots: 2
   level: Mook
@@ -192,6 +201,7 @@
   line: biotechnica
   source: Your New Best Friend (Cyberpet DLC), page 11
   cost: 4000
+  rarity: Luxury
   lifestyle: Good Prepak
   slots: 3
   level: Hardened Lieutenant
@@ -214,6 +224,7 @@
 - name: Cybercat
   line: biotechnica
   cost: 2000
+  rarity: V. Expensive
   lifestyle: Good Prepak
   slots: 2
   level: Hardened Mook
@@ -239,6 +250,7 @@
 - name: Cyberback Gorilla
   line: akkadia
   cost: 45000
+  rarity: Super Luxury
   lifestyle: Fresh Food
   lifestyles: 3
   slots: 3
@@ -273,6 +285,7 @@
 - name: Current Coeurl
   line: akkadia
   cost: 4000
+  rarity: Super Luxury
   lifestyle: Fresh Food
   slots: 2
   level: Hardened Lieutenant
@@ -305,6 +318,7 @@
 - name: Comm Crow
   line: akkadia
   cost: 1000
+  rarity: Luxury
   lifestyle: Generic Prepak
   slots: 2
   level: Mook
@@ -330,6 +344,7 @@
 - name: Slasher Hawk
   line: akkadia
   cost: 2000
+  rarity: Luxury
   lifestyle: Good Prepak
   slots: 1
   level: Hardened Mook
@@ -352,6 +367,7 @@
 - name: Chromed Hyena
   line: akkadia
   cost: 2000
+  rarity: V. Expensive
   lifestyle: Good Prepak
   slots: 2
   level: Mook
@@ -376,33 +392,38 @@
 - name: Cyber-Chimp
   line: akkadia
   cost: 4000
+  rarity: Luxury
   lifestyle: Fresh Food
   slots: 3
   level: Lieutenant
-  hp: 40
-  wounded: 20
-  death: 6
-  stats: { INT: 5, REF: 8, DEX: 8, TECH: 3, COOL: 6, WILL: 5, MOVE: 7, BODY: 6, EMP: 3 }
+  hp: 45
+  wounded: 23
+  death: 7
+  stats: { INT: 5, REF: 8, DEX: 8, TECH: 7, COOL: 6, WILL: 6, MOVE: 7, BODY: 7, EMP: 5 }
   attacks:
     - { name: Heavy SMG, base: 13, skill: Handgun, rof: 1, dmg: 3d6, ranged: true }
-    - { name: Big Knucks, base: 14, skill: Brawling, rof: 2, dmg: 3d6 }
-  head: { armor: Light Armorjack, sp: 11 }
-  body: { armor: Light Armorjack, sp: 11 }
-  skills: Athletics 14, Autofire 12, Brawling 14, Concentration 8, Endurance 11, Evasion 14, Handgun 13, Perception 12, Stealth 12, Tracking 9, Resist Torture/Drugs 9
+    - { name: Big Knucks, base: 16, rof: 2, dmg: 3d6 }
+    - { name: Brawling Attack, base: 16, rof: 2, dmg: 3d6 }
+  head: { armor: Subdermal Armor, sp: 11 }
+  body: { armor: Subdermal Armor, sp: 11 }
+  skills: Athletics 16, Autofire 12, Brawling 16, Concentration 10, Endurance 12, Evasion 14, Handgun 13, Human Perception 10, Melee Weapon 16, Perception 12, Persuasion 8, Resist Torture/Drugs 12, Stealth 12, Tracking 9, Wilderness Survival 14
   gear:
     - Heavy Pistol Ammunition (Basic) x60
-  cyberware: Neural Link, Chipware Socket, Cyberarm, Cybereye, Targeting Scope, Low Light/Infrared/UV, Pain Editor
+  cyberware: Neural Link, Chipware Socket, Pain Editor, Cybereye (Targeting Scope, Low Light/Infrared/UV), Cyberarm (TUp (3d6 damage) Big Knucks), Cyberleg (Prehensile Foot, Grip Foot) x2, Subdermal Armor
   abilities:
+    - name: Agile Arms
+      text: The Cyber-Chimp can initiate a Grapple as one half of an ROF 2 attack.
     - name: Born Climber
       text: Climbs any surface without a Check.
     - name: Drop Grab
       text: From cover or above, a free Grapple on a surprised target.
-  summary: Drops from the ceiling onto people, and it can shoot.
+  summary: Drops from the ceiling onto people, punches and grabs at once, and it can shoot.
   text: Mister Giggles’ ringside enforcer. Clown paint, a stolen SMG and a very bad temper.
 
 - name: Cyberian Tiger
   line: akkadia
   cost: 20000
+  rarity: Super Luxury
   lifestyle: Fresh Food
   lifestyles: 2
   slots: 3
@@ -429,6 +450,7 @@
 - name: Spyder
   line: akkadia
   cost: 4000
+  rarity: Luxury
   lifestyle: Fresh Food
   slots: 3
   level: Hardened Lieutenant

@@ -19,7 +19,7 @@ const LABELS = {
 	cyberoptics: 'Cyberoptics',
 	'audio-foundation': 'Foundational Cyberaudio',
 	cyberaudio: 'Cyberaudio',
-	internal: 'Internal cyberware',
+	internal: 'Internal cyberware (7 option slots available)',
 	external: 'External cyberware',
 	cyberarm: 'Cyberarms',
 	cyberfinger: 'Cyberfingers',
@@ -46,9 +46,6 @@ export const CYBERWARE_PAGES: { slug: string; title: string; text: string; group
 
 /** The average of some d6s, rounded down, as the book gives it: 1d6 is 3, 2d6 is 7, 4d6 is 14. Half of 1d6 is 2. */
 export const averageLoss = (dice: string) => (dice.includes('/2') ? 2 : Math.floor(Number(dice.split('d')[0]) * 3.5));
-/** The game's word for a price: 100eb is Premium. */
-export const priceWord = (cost: number) =>
-	cost >= 10000 ? 'Super Luxury' : cost > 1000 ? 'Luxury' : cost > 500 ? 'V. Expensive' : cost > 100 ? 'Expensive' : cost > 50 ? 'Premium' : cost > 20 ? 'Costly' : cost > 10 ? 'Everyday' : 'Cheap';
 /** Humanity Loss as it shows on the site: "7 (2d6)", or "0 (N/A)". */
 export const showLoss = (hl: string | 0) => (hl === 0 ? '0 (N/A)' : `${averageLoss(hl)} (${hl})`);
 

@@ -1,6 +1,8 @@
 # The weapon attachments, on /cyberpunk/weapons/. Each row opens to its rules. See src/lib/cyberpunk/weapons.ts.
 #   name:     the attachment
 #   cost:     eurobucks
+#   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
+#             Luxury). It is separate from the cost.
 #   fits:     the weapons it can go on, short, for the table
 #   summary:  one line for the table
 #   text:     the rules, starting with the weapons it can go on
@@ -8,6 +10,7 @@
 
 - name: Muzzle Adapter
   cost: 50
+  rarity: Costly
   fits: Exotic ranged weapons
   summary: Gives an Exotic weapon a slot for one muzzle attachment.
   text: |-
@@ -15,6 +18,7 @@
 
 - name: Muzzle Brake
   cost: 500
+  rarity: Expensive
   fits: Weapons with Autofire or Suppressive Fire
   summary: +1 to Autofire and Suppressive Fire Checks.
   text: |-
@@ -22,6 +26,7 @@
 
 - name: Smartlink Scope
   cost: 3000
+  rarity: V. Expensive
   fits: Any ranged weapon with a slot for it
   summary: +1 to Ranged Attack Checks, with no cyberware needed.
   text: |-
@@ -31,6 +36,7 @@
 
 - name: Dorado Industries Targeting System
   cost: 1000
+  rarity: Expensive
   fits: Handguns
   summary: +1d6 damage on easy shots and against anyone who dodges, -1d6 on hard ones.
   text: |-

@@ -506,6 +506,7 @@ export default defineConfig({
 							],
 						},
 						{ label: 'Weapons', slug: 'cyberpunk/weapons' },
+						{ label: 'Vehicle upgrades', slug: 'cyberpunk/vehicles' },
 						{
 							label: 'Headquarters',
 							items: [

@@ -6,6 +6,18 @@
 
 - date: 2026-12-25
   system: cyberpunk
+  title: Cyber-Chimp Release System
+  link: /cyberpunk/vehicles/#cyber-chimp-release-system
+  note: "There's a Vehicle upgrades page now, and the first one is a button on your dashboard that lets a chimp out of the car. It needs Nomad Rank 5 and the chimp is included. The Cyber-Chimp got better too: 45 HP, Subdermal Armor, harder punches, and it can grab you with one half of its attack."
+
+- date: 2026-12-25
+  system: cyberpunk
+  title: Internal cyberware
+  link: /cyberpunk/cyberware/internal/
+  note: "The Internal cyberware page is up, with 40 things to put under your skin. Grow gills, hide a shotgun in your throat, or dance your way out of a gunfight. Read what each Medware does before you pick, because you can only have one. The Failsafe Denial System is one use only."
+
+- date: 2026-12-25
+  system: cyberpunk
   title: Cyberaudio
   link: /cyberpunk/cyberware/cyberaudio/
   note: "The Cyberaudio page has everything now: three suites and 21 things to put in them. Catch a lie, find the bug under the table, or keep an Agent in your head and stop losing your phone. If you hate being told to drop your gun, get a Level Damper."

@@ -5,7 +5,7 @@
  * (see src/lib/cyberpunk/cyberware.ts). A link to #<cyberware> opens that row. A long page gets a search box and,
  * if it has several groups, a filter by group. A page with Borgware on it gets a Borgware filter.
  */
-import { getCyberwarePage, priceWord, showLoss } from '../../lib/cyberpunk/cyberware';
+import { getCyberwarePage, showLoss } from '../../lib/cyberpunk/cyberware';
 import { eb } from '../../lib/cyberpunk/hq';
 
 interface Props {
@@ -74,7 +74,7 @@ const chips = [
 									<>
 										{i > 0 && ' or '}
 										{eb(c)}
-										<small> ({priceWord(c)})</small>
+										<small> ({[p.rarity].flat()[i]})</small>
 									</>
 								))}
 							</span>
@@ -87,7 +87,7 @@ const chips = [
 								<div class="ab-move">
 									<p class="ab-move__name">Enhancement: {x.name}</p>
 									<p class="ab-move__line">
-										{[eb(x.cost), x.install, x.hl !== undefined && `HL ${showLoss(x.hl)}`].filter(Boolean).join(' · ')}
+										{[`${eb(x.cost)} (${x.rarity})`, x.install, x.hl !== undefined && `HL ${showLoss(x.hl)}`].filter(Boolean).join(' · ')}
 									</p>
 									<Fragment set:html={x.html} />
 								</div>

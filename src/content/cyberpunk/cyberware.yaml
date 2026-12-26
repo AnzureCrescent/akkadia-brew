@@ -8,7 +8,10 @@
 #             the cyberlegs pages)
 #   also:     a second type, for a piece that shows in two places, like the MicroWaldo (optional)
 #   borgware: true if it counts as Borgware, which tags it and shows the enhancements that fit any Borgware (optional)
-#   cost:     eurobucks, or two prices in brackets, like [500, 1000] (the price word is worked out)
+#   cost:     eurobucks, or two prices in brackets, like [500, 1000]
+#   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
+#             Luxury). It is separate from the cost: the Failsafe Denial System is 5,000eb and Super Luxury.
+#             Two in brackets for two prices.
 #   hl:       0 or the Humanity Loss dice, like 2d6 (the average is worked out), 1d6/2 rounded down or 1d6/2 rounded up
 #   install:  Mall, Clinic, Hospital or N/A, if it's decided
 #   summary:  one line for the table
@@ -20,6 +23,7 @@
   type: fashionware
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 0
   summary: Displays vital signs and syncs with your Agent.
   text: |-
@@ -29,6 +33,7 @@
   type: fashionware
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 0
   summary: Changes skin color. Pair with Techhair for +2 Personal Grooming.
   text: |-
@@ -40,6 +45,7 @@
   type: fashionware
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 0
   summary: Silver circuitry under the skin. No proven EMP protection.
   text: |-
@@ -49,6 +55,7 @@
   type: fashionware
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 0
   summary: Shows your current HP. Requires a Biomonitor.
   text: |-
@@ -68,6 +75,7 @@
   type: fashionware
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 0
   summary: Displays a count up to 999. Counts as a Light Tattoo.
   text: |-
@@ -81,6 +89,7 @@
   type: fashionware
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 0
   summary: Programmable nail art. Counts as a Light Tattoo.
   text: |-
@@ -90,6 +99,7 @@
   type: fashionware
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 0
   summary: Three or more installations grant +2 Wardrobe & Style.
   text: |-
@@ -101,6 +111,7 @@
   type: fashionware
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 0
   summary: Eye color reflects your mood. Requires a Neural Link.
   text: |-
@@ -114,6 +125,7 @@
   type: fashionware
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 0
   summary: Dental nanomachines. Counts toward Personal Grooming.
   text: |-
@@ -123,6 +135,7 @@
   type: fashionware
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 0
   summary: Switch one eye color and pattern on or off.
   text: |-
@@ -132,6 +145,7 @@
   type: fashionware
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 0
   summary: Shows the time and date through your skin.
   text: |-
@@ -141,6 +155,7 @@
   type: fashionware
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 0
   summary: Changes your scent. Counts toward Personal Grooming.
   text: |-
@@ -150,6 +165,7 @@
   type: fashionware
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 0
   summary: Customizable hair. Pair with Chemskin for +2 Personal Grooming.
   text: |-
@@ -165,6 +181,7 @@
   type: neuroport
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 2d6
   summary: "The full package: a Neural Link, phone, HUD, two chip sockets and more."
   text: |-
@@ -192,6 +209,7 @@
   type: neuroport
   install: Hospital
   cost: 100
+  rarity: Premium
   hl: 1d6
   summary: Plug a Cyberdeck into your neck and connect from farther away.
   text: |-
@@ -210,6 +228,7 @@
   borgware: true
   install: Hospital
   cost: 1500
+  rarity: Luxury
   hl: 4d6
   summary: One more Neuralware slot, Shard Slot and Personal Link, and +2 to Library Search.
   text: |-
@@ -229,6 +248,7 @@
   borgware: true
   install: Hospital
   cost: 2000
+  rarity: Luxury
   hl: 4d6
   summary: Two slots just for Self-ICE, and its Passwalls get +1 DV.
   text: |-
@@ -242,6 +262,7 @@
   type: neural-foundation
   install: Hospital
   cost: 100
+  rarity: Premium
   hl: 2d6
   summary: 4 Option Slots, but it shuts down when you’re hit in the head.
   text: |-
@@ -251,6 +272,7 @@
   type: neural-foundation
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 2d6
   summary: What Neuralware needs to run. 5 Option Slots.
   text: |-
@@ -262,6 +284,7 @@
   type: neural-foundation
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 2d6
   summary: Excellent Quality Neural Link with 6 Option Slots.
   text: |-
@@ -271,6 +294,7 @@
   type: neuralware
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 1d6/2 rounded down
   summary: Connect to access points from 2 m/yds farther.
   text: |-
@@ -280,6 +304,7 @@
   type: neuralware
   install: Clinic
   cost: 1000
+  rarity: V. Expensive
   hl: 2d6
   summary: Ignore Seriously and Mortally Wounded for a minute, once an hour.
   text: |-
@@ -291,6 +316,7 @@
   type: neuralware
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 2d6
   summary: Record what you live through as a braindance.
   text: |-
@@ -300,6 +326,7 @@
   type: neuralware
   install: Clinic
   cost: 100
+  rarity: Premium
   hl: 2d6
   summary: Holds one piece of Chipware, until you’re hit in the head.
   text: |-
@@ -313,6 +340,7 @@
   type: neuralware
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 4d6
   summary: +2 to Social Skill Checks. Takes 2 Option Slots.
   text: |-
@@ -322,6 +350,7 @@
   type: neuralware
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 2d6
   summary: Holds one piece of Chipware. You can install several.
   text: |-
@@ -335,6 +364,7 @@
   type: neuralware
   install: Clinic
   cost: 10000
+  rarity: Super Luxury
   hl: 0
   summary: +10 maximum Humanity, and it stacks.
   text: |-
@@ -344,6 +374,7 @@
   type: neuralware
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 0
   summary: Kills its owner when set off from a linked Agent.
   text: |-
@@ -353,6 +384,7 @@
   type: neuralware
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 4d6
   summary: +2 INT, up to 10. Takes 2 Option Slots.
   text: |-
@@ -362,6 +394,7 @@
   type: neuralware
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 1d6
   summary: Play dead well enough to fool a doctor, at -4 to all Actions.
   text: |-
@@ -377,6 +410,7 @@
   type: neuralware
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 4d6
   summary: Holds back the Humanity Loss from hurting others, until it’s full.
   text: |-
@@ -388,6 +422,7 @@
   type: neuralware
   install: Clinic
   cost: 1000
+  rarity: V. Expensive
   hl: 2d6
   summary: +1 to all rolls while you control a drone.
   text: |-
@@ -399,6 +434,7 @@
   type: neuralware
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 2d6
   summary: Control a drone with your thoughts, one per installation.
   text: |-
@@ -414,6 +450,7 @@
   type: neuralware
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 1d6
   summary: A Hardware slot for your Cyberdeck. Two give you one more NET Action.
   text: |-
@@ -425,6 +462,7 @@
   type: neuralware
   install: Clinic
   cost: 1000
+  rarity: V. Expensive
   hl: 2d6
   summary: Your Neural Link can’t be shut down by shocks, EMPs or Non-Black ICE.
   text: |-
@@ -434,6 +472,7 @@
   type: neuralware
   install: Clinic
   cost: 1000
+  rarity: V. Expensive
   hl: 2d6
   summary: One more NET Action while you’re physically plugged in.
   text: |-
@@ -446,6 +485,7 @@
   borgware: true
   install: Hospital
   cost: 1000
+  rarity: Expensive
   hl: 4d6
   summary: Host an Imp in a built-in Cyberdeck. Full Body Conversions only.
   text: |-
@@ -457,6 +497,7 @@
   type: neuralware
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 2d6
   summary: Jack into Smartguns, Cyberdecks, machinery and vehicles.
   text: |-
@@ -466,6 +507,7 @@
   type: neuralware
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 2d6
   summary: Your Smart Ammunition rerolls with a base of 12.
   text: |-
@@ -478,6 +520,7 @@
   borgware: true
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 4d6
   summary: Up to 7 more Neuralware Options in your Neural Link.
   text: |-
@@ -489,6 +532,7 @@
   type: neuralware
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 4d6
   summary: +2 WILL, up to 10. Takes 2 Option Slots.
   text: |-
@@ -499,6 +543,7 @@
   also: cyberarm
   install: Clinic
   cost: 1000
+  rarity: V. Expensive
   hl: 2d6
   summary: +1 to a Medtech’s Surgery Skill.
   text: |-
@@ -508,6 +553,7 @@
   type: neuralware
   install: Hospital
   cost: 500
+  rarity: Expensive
   hl: 4d6
   summary: Dodge bullets whatever your REF is.
   text: |-
@@ -517,6 +563,7 @@
   type: neuralware
   install: Clinic
   cost: 2000
+  rarity: V. Expensive
   hl: 2d6
   summary: +2 to operate a drone, if you have the skill for it.
   text: |-
@@ -528,6 +575,7 @@
   type: neuralware
   install: Hospital
   cost: 500
+  rarity: Expensive
   hl: 1d6
   summary: A Passwall against Quickhacks, DV6 to DV10.
   text: |-
@@ -541,6 +589,7 @@
   type: neuralware
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 1d6
   summary: A Passwall against Quickhacks, DV8 to DV12.
   text: |-
@@ -554,6 +603,7 @@
   type: neuralware
   install: Hospital
   cost: 2000
+  rarity: Expensive
   hl: 1d6
   summary: A Passwall against Quickhacks, DV10 to DV14.
   text: |-
@@ -567,6 +617,7 @@
   type: neuralware
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 1d6
   summary: Control drones from twice as far.
   text: |-
@@ -578,6 +629,7 @@
   type: neuralware
   install: Hospital
   cost: 2500
+  rarity: Luxury
   hl: 2d6
   summary: Link up to 6 people, who share a bonus and their senses.
   text: |-
@@ -591,6 +643,7 @@
   type: neuralware
   install: Hospital
   cost: 5000
+  rarity: Luxury
   hl: 4d6
   summary: +2 TECH, up to 10.
   text: |-
@@ -604,6 +657,7 @@
   type: chipware
   install: N/A
   cost: [500, 1500]
+  rarity: [Expensive, V. Expensive]
   hl: 2d6
   summary: +1 or +2 to one form’s Special Move Resolution.
   text: |-
@@ -615,6 +669,7 @@
   type: chipware
   install: N/A
   cost: 1000
+  rarity: V. Expensive
   hl: 4d6
   summary: +2 COOL and WILL, and no emotions.
   text: |-
@@ -624,6 +679,7 @@
   type: chipware
   install: N/A
   cost: 500
+  rarity: Expensive
   hl: 1d6
   summary: Find out what a substance is made of as an Action.
   text: |-
@@ -633,6 +689,7 @@
   type: chipware
   install: N/A
   cost: 100
+  rarity: Premium
   hl: 1d6
   summary: +2 to Concentration to remember something.
   text: |-
@@ -644,6 +701,7 @@
   type: chipware
   install: N/A
   cost: 500
+  rarity: Expensive
   hl: 2d6
   summary: +2 to six social and body Skills.
   text: |-
@@ -655,6 +713,7 @@
   type: chipware
   install: N/A
   cost: 10
+  rarity: Cheap
   hl: 0
   summary: Stores your cyberware’s data.
   text: |-
@@ -664,6 +723,7 @@
   type: chipware
   install: N/A
   cost: 100
+  rarity: Premium
   hl: 2d6
   summary: Track people by scent.
   text: |-
@@ -673,6 +733,7 @@
   type: chipware
   install: N/A
   cost: 1000
+  rarity: V. Expensive
   hl: 4d6
   summary: Ignore the effects of Seriously Wounded.
   text: |-
@@ -682,6 +743,7 @@
   type: chipware
   install: N/A
   cost: [500, 1000]
+  rarity: [Expensive, V. Expensive]
   hl: 4d6
   summary: +4 to act like the person on the chip, or +5 if you give in to it.
   text: |-
@@ -695,6 +757,7 @@
   type: chipware
   install: N/A
   cost: [500, 1000]
+  rarity: [Expensive, V. Expensive]
   hl: 2d6
   summary: Have a Skill at +3 without training it.
   text: |-
@@ -704,6 +767,7 @@
   type: chipware
   install: N/A
   cost: 500
+  rarity: Expensive
   hl: 2d6
   summary: +2 to Concentration under stress, such as Suppressive Fire.
   text: |-
@@ -713,6 +777,7 @@
   type: chipware
   install: N/A
   cost: 100
+  rarity: Premium
   hl: 2d6
   summary: Feel motion within 20 m/yds through a surface.
   text: |-
@@ -723,6 +788,7 @@
   borgware: true
   install: Hospital
   cost: 250000
+  rarity: Super Luxury
   hl: 4d6
   summary: Jump to the top of the Initiative Queue, for 2d6 Humanity Loss each time.
   text: |-
@@ -742,6 +808,7 @@
   type: speedware
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 4d6
   summary: +2 to Initiative, always on.
   text: |-
@@ -753,6 +820,7 @@
   type: speedware
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 2d6
   summary: +3 to Initiative for a minute, once an hour.
   text: |-
@@ -764,6 +832,7 @@
   type: optics-foundation
   install: Hospital
   cost: 500
+  rarity: Expensive
   hl: 4d6
   summary: A pair of eyes with 3 Option Slots each and a built-in Chyron.
   text: |-
@@ -773,6 +842,7 @@
   type: optics-foundation
   install: Clinic
   cost: 100
+  rarity: Premium
   hl: 2d6
   summary: What Cybereye Options go in. 3 Option Slots.
   text: |-
@@ -785,6 +855,7 @@
   borgware: true
   install: Hospital
   cost: 500
+  rarity: Expensive
   hl: 4d6
   summary: One oversized eye with 5 Option Slots.
   text: |-
@@ -797,6 +868,7 @@
   borgware: true
   install: Hospital
   cost: 1000
+  rarity: Premium
   hl: 4d6
   summary: "Three lenses, one at a time: sight in the dark, +2 to long shots or +2 to Aimed Shots. 2 Option Slots."
   text: |-
@@ -816,6 +888,7 @@
   type: optics-foundation
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 4d6
   summary: Excellent Quality pair with 4 Option Slots each. A Tech Upgrade counts for both.
   text: |-
@@ -825,6 +898,7 @@
   type: optics-foundation
   install: Hospital
   cost: 500
+  rarity: Expensive
   hl: 2d6
   summary: One eye with 4 Option Slots.
   text: |-
@@ -835,6 +909,7 @@
   borgware: true
   install: Hospital
   cost: 500
+  rarity: Expensive
   hl: 4d6
   summary: A visor in place of both eyes. 3 Option Slots, and every option counts as paired.
   text: |-
@@ -847,6 +922,7 @@
   borgware: true
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 4d6
   summary: Room for up to 5 more Cybereyes.
   text: |-
@@ -856,6 +932,7 @@
   type: optics-foundation
   install: Clinic
   cost: 50
+  rarity: Costly
   hl: 2d6
   summary: A cheap eye with 2 Option Slots, a built-in Chyron and pop-ups.
   text: |-
@@ -869,6 +946,7 @@
   type: cyberoptics
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 1d6/2 rounded up
   summary: Flashes of light can’t blind you. Needs a pair.
   text: |-
@@ -878,6 +956,7 @@
   type: cyberoptics
   install: Clinic
   cost: 100
+  rarity: Premium
   hl: 1d6
   summary: Hides up to four pieces of chipware in your eye. Takes 3 slots.
   text: |-
@@ -887,6 +966,7 @@
   type: cyberoptics
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 1d6/2 rounded up
   summary: A small screen in your vision for messages and video.
   text: |-
@@ -896,6 +976,7 @@
   type: cyberoptics
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 1d6/2 rounded up
   summary: Change your eye’s color and pattern as an Action.
   text: |-
@@ -905,6 +986,7 @@
   type: cyberoptics
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 1d6/2 rounded up
   summary: A Dartgun with one shot, hidden in your eye. Takes 3 slots.
   text: |-
@@ -914,6 +996,7 @@
   type: cyberoptics
   install: Mall
   cost: 50
+  rarity: Costly
   hl: 1d6/2 rounded up
   summary: A flashlight in your eye.
   text: |-
@@ -923,6 +1006,7 @@
   type: cyberoptics
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 1d6
   summary: EMP, microwavers and Non-Black ICE can’t shut your eye down.
   text: |-
@@ -936,6 +1020,7 @@
   type: cyberoptics
   install: Mall
   cost: 500
+  rarity: Expensive
   hl: 1d6
   summary: +2 to Perception, Lip Reading and Conceal/Reveal Object by sight. Needs a pair.
   text: |-
@@ -945,6 +1030,7 @@
   type: cyberoptics
   install: Clinic
   cost: 1000
+  rarity: Expensive
   hl: 2d6
   summary: +1 to Brawling, Melee Weapon and Martial Arts. Needs a pair.
   text: |-
@@ -954,6 +1040,7 @@
   type: cyberoptics
   install: Mall
   cost: 500
+  rarity: Expensive
   hl: 1d6
   summary: No penalties from darkness, smoke or fog. Needs a pair, 2 slots in each.
   text: |-
@@ -963,6 +1050,7 @@
   type: cyberoptics
   install: Clinic
   cost: 100
+  rarity: Premium
   hl: 1d6/2 rounded up
   summary: A microscope, up to 400x.
   text: |-
@@ -972,6 +1060,7 @@
   type: cyberoptics
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 1d6/2 rounded up
   summary: Records video and audio. Takes 2 slots.
   text: |-
@@ -981,6 +1070,7 @@
   type: cyberoptics
   install: Clinic
   cost: 5000
+  rarity: Luxury
   hl: 1d6
   summary: Your eye comes out and flies as a Dragonfly drone.
   text: |-
@@ -990,6 +1080,7 @@
   type: cyberoptics
   install: Clinic
   cost: 1000
+  rarity: V. Expensive
   hl: 1d6
   summary: See radiation within 100 m/yds as a blue glow.
   text: |-
@@ -999,6 +1090,7 @@
   type: cyberoptics
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 1d6
   summary: Study someone’s eye for 5 minutes to copy its biometrics.
   text: |-
@@ -1008,6 +1100,7 @@
   type: cyberoptics
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 1d6
   summary: +1 to Aimed Shots.
   text: |-
@@ -1017,6 +1110,7 @@
   type: cyberoptics
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 1d6
   summary: See detail up to 800 m/yds away, and +1 to shots from 51 m/yds.
   text: |-
@@ -1026,6 +1120,7 @@
   type: cyberoptics
   install: Mall
   cost: 100
+  rarity: Expensive
   hl: 1d6/2 rounded up
   summary: Cyberspace drawn over the real world. Needs a pair.
   text: |-
@@ -1035,6 +1130,7 @@
   type: audio-foundation
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 2d6
   summary: What Cyberaudio Options go in. 3 Option Slots, and nobody can see it.
   text: |-
@@ -1044,6 +1140,7 @@
   type: audio-foundation
   install: Clinic
   cost: 100
+  rarity: Premium
   hl: 1d6
   summary: A cheap suite with 1 Option Slot, and everybody can see it.
   text: |-
@@ -1055,6 +1152,7 @@
   type: audio-foundation
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 2d6
   summary: Excellent Quality suite with 4 Option Slots.
   text: |-
@@ -1064,6 +1162,7 @@
   type: cyberaudio
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 1d6
   summary: +2 Perception for Checks which include hearing.
   text: |-
@@ -1073,6 +1172,7 @@
   type: cyberaudio
   install: Clinic
   cost: 100
+  rarity: Premium
   hl: 1d6/2 rounded up
   summary: Records what you hear to a Memory Chip or a linked Agent.
   text: |-
@@ -1082,6 +1182,7 @@
   type: cyberaudio
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 1d6/2 rounded up
   summary: Beeps within 2 m/yds of a listening device.
   text: |-
@@ -1091,6 +1192,7 @@
   type: cyberaudio
   install: Clinic
   cost: 1000
+  rarity: V. Expensive
   hl: 2d6
   summary: A ping that makes a target drop their weapon, once every 10 minutes.
   text: |-
@@ -1100,6 +1202,7 @@
   type: cyberaudio
   install: Mall
   cost: 500
+  rarity: Expensive
   hl: 1d6
   summary: Excellent Quality Internal Agent.
   text: |-
@@ -1111,6 +1214,7 @@
   type: cyberaudio
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 1d6
   summary: "“See” in complete darkness."
   text: |-
@@ -1120,6 +1224,7 @@
   type: cyberaudio
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 1d6
   summary: Protects the suite and its options from EMP, shocks, microwaves and Non-Black ICE.
   text: |-
@@ -1129,6 +1234,7 @@
   type: cyberaudio
   install: Clinic
   cost: 100
+  rarity: Premium
   hl: 1d6/2 rounded up
   summary: Follows a linked tracer up to 1 mile away. Comes with one tracer.
   text: |-
@@ -1138,6 +1244,7 @@
   type: cyberaudio
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 1d6
   summary: An Agent in your head, run by voice.
   text: |-
@@ -1147,6 +1254,7 @@
   type: cyberaudio
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 1d6/2 rounded up
   summary: Immune to deafness and other effects of dangerously loud noises.
   text: |-
@@ -1156,6 +1264,7 @@
   type: cyberaudio
   install: Mall
   cost: 50
+  rarity: Costly
   hl: 1d6
   summary: Poor Quality Internal Agent.
   text: |-
@@ -1167,6 +1276,7 @@
   type: cyberaudio
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 1d6/2 rounded up
   summary: Beeps if there’s an active radar beam within 100 m/yds.
   text: |-
@@ -1176,6 +1286,7 @@
   type: cyberaudio
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 1d6/2 rounded up
   summary: Talk by radio, up to 1 mile.
   text: |-
@@ -1185,6 +1296,7 @@
   type: cyberaudio
   install: Clinic
   cost: 50
+  rarity: Costly
   hl: 1d6/2 rounded up
   summary: Finds the radio bands in use within a mile. Also plays music.
   text: |-
@@ -1194,6 +1306,7 @@
   type: cyberaudio
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 1d6
   summary: Standard Quality Internal Agent.
   text: |-
@@ -1205,6 +1318,7 @@
   type: cyberaudio
   install: Mall
   cost: 1000
+  rarity: V. Expensive
   hl: 1d6
   summary: Excellent Quality Internal Agent that shows video with no Cybereyes.
   text: |-
@@ -1216,6 +1330,7 @@
   type: cyberaudio
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 1d6/2 rounded up
   summary: Scrambles what you send, and comes with a descrambler.
   text: |-
@@ -1226,6 +1341,7 @@
   borgware: true
   install: Clinic
   cost: 1000
+  rarity: V. Expensive
   hl: 4d6
   summary: Antennae with room for up to 5 more Cyberaudio Options.
   text: |-
@@ -1237,6 +1353,7 @@
   type: cyberaudio
   install: Clinic
   cost: 1000
+  rarity: V. Expensive
   hl: 2d6
   summary: A ping that stops a target from running and takes 2 off their MOVE, once every 10 minutes.
   text: |-
@@ -1246,6 +1363,7 @@
   type: cyberaudio
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 1d6/2 rounded up
   summary: Turns one language into another as you hear it. LangSofts sold separately.
   text: |-
@@ -1255,6 +1373,7 @@
   type: cyberaudio
   install: Mall
   cost: 100
+  rarity: Premium
   hl: 1d6
   summary: +2 Human Perception and Interrogation, and a lie detector that can be wrong.
   text: |-
@@ -1264,28 +1383,458 @@
 
     Multiple installations of this option provide user no additional benefit.
 
+- name: Appetite Controller
+  type: internal
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Switch your hunger off. You can still starve.
+  text: |-
+    **Internal Body Cyberware. Requires [Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor).** Allows the user to manage and ignore hunger at the touch of a button using their Biomonitor. This allows the user to ignore Humanity Loss from the Long-term Environmental Stress Factor (see CP:R page 231) associated with it. Starvation is still an issue, however. After seven days without food, the user must roll a Death Save at the start of each day with a cumulative +1 to the roll for each additional day.
+
+- name: AudioVox
+  type: internal
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: +2 Acting, and +2 Play Instrument while singing.
+  text: |-
+    **Internal Body Cyberware.** Vocal synthesizer. User adds +2 to their Acting skill and also adds +2 to their Play Instrument Skill while singing. Multiple installations of this option provide user no additional benefit.
+
+- name: Blood Pump
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: Medware. Heal HP equal to your BODY, once per day.
+  text: |-
+    **Internal Body Cyberware. Medware.** Once per day, as an Action, you can activate this Cyberware to inject yourself with a cocktail of nanite-assisted platelets. If you are not Mortally Wounded, you immediately heal an amount of HP equal to your BODY. If you have a Biomonitor, you can program the Blood Pump to automatically inject you, when you receive a Critical Injury or become Seriously Wounded. Only 1 piece of Medware can be installed at a time.
+
+    Once used, the Blood Pump automatically synthesizes another dose of platelets in 24 hours. You can only benefit from one use of Blood Pump per day.
+
 - name: Blood Reliquary
   type: internal
   install: Hospital
   cost: 2000
+  rarity: Luxury
   hl: 4d6
   summary: Halve the HP you lose, then pay 1d6 HP at the start of your next turn.
   text: |-
-    **Internal Cyberware.** Whenever you lose HP, you can elect to halve that HP loss. At the start of your next turn after halving HP loss, you lose 1d6 HP (this loss cannot be halved). This effect can stack: each time you halve HP loss before your next turn adds another 1d6.
+    **Internal Body Cyberware.** Whenever you lose HP, you can elect to halve that HP loss. At the start of your next turn after halving HP loss, you lose 1d6 HP (this loss cannot be halved). This effect can stack: each time you halve HP loss before your next turn adds another 1d6.
+
+- name: Contraceptive Implant
+  type: internal
+  install: Mall
+  cost: 10
+  rarity: Cheap
+  hl: 0
+  summary: Prevents undesired pregnancy.
+  text: |-
+    **Internal Body Cyberware. Doesn’t take an Internal Body Option Slot.** Implant prevents undesired pregnancy.
+
+- name: Cybersnake
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: A hidden tentacle in your throat that hits for 4d6.
+  text: |-
+    **Internal Body Cyberware.** Horrifying throat/esophagus-mounted tentacle weapon. A Very Heavy Melee Weapon (4d6, 1 ROF) that can be successfully concealed without a Check.
+
+- name: Dense Marrow
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: Your Brawling attacks ignore half the armor.
+  text: |-
+    **Internal Body Cyberware.** Your Brawling attacks ignore half the defender’s armor.
+
+- name: Dexterity Boost
+  type: internal
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: Raises your DEX to 8. Takes 2 slots.
+  text: |-
+    **Internal Body Cyberware.** **Requires [Grafted Muscle & Bone Lace](#grafted-muscle-and-bone-lace) and takes 2 Option Slots.** Is not compatible with Full Body Conversions. Increases the user’s DEX to 8.
+
+- name: Enhanced Antibodies
+  type: internal
+  install: Mall
+  cost: 500
+  rarity: Expensive
+  hl: 1d6/2 rounded up
+  summary: Medware. Heal twice your BODY for each day of rest.
+  text: |-
+    **Internal Body Cyberware. Medware.** After stabilization, the user heals a number of Hit Points equal to twice their BODY for each day they spend resting, doing only light activity, and spending the majority of the day taking it easy until returning to full HP, instead of at their typical rate. Only 1 piece of Medware can be installed at a time.
+
+- name: Failsafe Denial System
+  type: internal
+  install: Hospital
+  cost: 5000
+  rarity: Super Luxury
+  hl: 4d6
+  summary: Go out in a 10d6 explosion and leave nothing behind. Takes 2 slots.
+  text: |-
+    During the 4th Corporate War, a rather notable bout of property destruction was claimed by Militech to be a result of an Arasaka raid. What they failed to mention — until it was uncovered years later after a second similar incident on a remote Pacific island — is that it only occurred due to a Militech operative sporting experimental equipment getting captured, and then activating their FDS implant. While very few examples of this “Failsafe Denial System” exist on the street, the actual mechanism is not overly complicated. Once the user’s vitals drop to a critical low, the internally stored fusion-based explosive arms and prompts the cyber-soldier for a preset voice command to be subvocalized, or waits for vital readings to cease entirely. Upon detonation, themselves and any corporate secrets they contained are utterly destroyed, along with anything else unfortunate enough to be within a city block. After being leaked to the media, this implant’s usage has been universally banned internationally. At least, officially, anyway. And who listens to rules anymore?
+
+    **Internal Body Cyberware. Requires [Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor), and takes 2 Internal Body Option Slots.** When the user reaches the Mortally Wounded Wound State, they can choose to either roll a Death Save as normal, disarm this cyberware until the next time they enter the Mortally Wounded Wound State, or activate this cyberware with an Action. Unless previously disarmed, once the user fails a Death Save and is officially Dead, this cyberware activates automatically.
+
+    Upon activation, this cyberware spools up the internal device, emitting a bright blue glow from all of the user’s crevices, orifices, and slightly translucent parts — such as thin skin — for the next 9 seconds (3 Rounds), during which time the user cannot move or make any other Actions. Once this timer expires, the user detonates like an explosive in a 22 m/yds x 22 m/yds (11 x 11 Squares) area centered on the user, dealing 10d6 damage to all targets, cover, vehicles, or anything else within it. Anything within 8 m/yds of this detonation has any damage dealt ignore any and all SP it possesses, and deal double damage. The user, however, is completely obliterated, with nothing left of their remains, and all gear or items they were carrying being Destroyed Beyond Repair.
+
+    This cyberware cannot be modified or fabricated by a Tech without Maker Rank 8 or higher.
+
+- name: Fall Arrest System
+  type: internal
+  borgware: true
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: Wings in your back that glide you down from a fall.
+  text: |-
+    **Borgware. Doesn’t take an Internal Body Option Slot.** Self-deploying aerobatic “wings” that are implanted into your back. Capable of gliding. Wings can be unfurled as an instant reaction to falling or exiting a moving vehicle. They fold into your back upon landing. They do not enable full flight, and cannot accept Cyberwing options.
+
+- name: Firebreather
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: A shotgun in your throat that fires one incendiary shell. Takes 2 slots.
+  text: |-
+    **Internal Body Cyberware. Requires 2 Option Slots.** An exotic shotgun, installed in the user’s throat, fired by opening the mouth and hyperextending the tongue. It is incompatible with all weapon attachments and may only load a single incendiary shell. This necessitates a complete rebuild of mouth, nose and throat to protect against accidental fire swallowing. The Firebreather can be successfully concealed without a Check.
+
+- name: Gills
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: Breathe underwater.
+  text: |-
+    **Internal Body Cyberware.** User can breathe underwater.
+
+- name: Grafted Muscle and Bone Lace
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: +2 BODY, up to 10. Installing it again stacks.
+  text: |-
+    **Internal Body Cyberware.** User increases their BODY by 2. This increase in BODY changes a Character's HP and Death Save. Multiple installments stack. This cannot increase the user's BODY to 11 or higher.
+
+- name: Independent Air Supply
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 1d6/2 rounded up
+  summary: 30 minutes of air on the inside.
+  text: |-
+    **Internal Body Cyberware.** Contains 30 minutes of air, before the user needs to refill the tank from the ambient air, which takes an hour. Alternatively, replacing an empty tank with a full one (50eb), takes an Action.
+
+- name: Internal Body Cyberware Hardened Shielding
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: Protects all your internal cyberware from EMP, shocks, microwavers and Non-Black ICE.
+  text: |-
+    Wanna know a secret? Inquisitors sometimes blast random people with Microwavers and watch to see if they go haywire because hidden chrome shuts down. Then, while the poor sod is on the ground, they open them up and rip it out. Get this baby and they’ll never know.
+
+    **Internal Body Cyberware.** All of the user’s Internal Body cyberware is hardened to military standards. The user’s Internal Body cyberware options cannot be rendered disabled, inoperable, or destroyed by electric shock, microwaver or EMP pulses, or any Non-Black ICE program effect.
+
+- name: Metabolics Alterations
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: Immunity to hot and cold weather.
+  text: |-
+    **Internal Body Cyberware.** Grants immunity to hot and cold weather effects.
+
+- name: Micro Defibrillator
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: Medware. Your first failed Death Save succeeds, once every 24 hours.
+  text: |-
+    **Internal Body Cyberware. Medware.** Automatically turns the first failed Death Save into a success. Has a 24-hour cooldown period. Can only be installed once. Only 1 piece of Medware can be installed at a time.
+
+- name: Microrotors
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: +1 to Melee Attack Checks.
+  text: |-
+    **Internal Body Cyberware.** This cyberware improves motor control in the user to improve attack speed.
+
+    This cyberware adds a +1 to Melee Attack checks.
+
+- name: Midnight Lady™ Sexual Implant
+  type: internal
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 2d6
+  summary: A sexual implant.
+  text: |-
+    Be a Venus, be the fire. Be desire.
+
+    **Internal Body Cyberware. Doesn’t take an Internal Body Option Slot.**
+
+- name: Militech Shock Absorber
+  type: internal
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Halves the REF penalty of heavy armor.
+  text: |-
+    **Internal Body Cyberware.** Any REF skill penalties caused by heavy armor are reduced by half, rounding down. If the user is wearing armor with a -1 penalty, they are treated as having no penalty.
+
+- name: Moore Technologies Titanium Bones
+  type: internal
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Halves the MOVE penalty of heavy armor.
+  text: |-
+    **Internal Body Cyberware.** Any MOVE penalties caused by heavy armor are reduced by half, rounding down. If the user is wearing armor with a -1 penalty, they are treated as having no penalty with MOVE.
+
+- name: Motorized Joints
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: +1 DEX for every pair of cyberlimbs you have.
+  text: |-
+    **Internal Body Cyberware.** Enhanced articulation of cyberlimbs. Increases DEX by 1 for every pair of cyberlimbs (arms or legs) you have. Doesn’t work with medical grade cyberlimbs. Cannot raise DEX above 10.
+
+- name: Movement Boost
+  type: internal
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: Raises your MOVE to 8. Takes 2 slots.
+  text: |-
+    **Internal Body Cyberware.** **Requires [Grafted Muscle & Bone Lace](#grafted-muscle-and-bone-lace) and takes 2 Option Slots.** Is not compatible with Full Body Conversions. Increases the user’s MOVE to 8.
+
+- name: Mr. Studd™ Sexual Implant
+  type: internal
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 2d6
+  summary: A sexual implant.
+  text: |-
+    All night, every night. And they'll never know.
+
+    **Internal Body Cyberware. Doesn’t take an Internal Body Option Slot.**
+
+- name: Nasal Filters
+  type: internal
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6/2 rounded up
+  summary: Immunity to toxic gasses and fumes.
+  text: |-
+    **Internal Body Cyberware.** User is immune to the effects of toxic gasses, fumes, and all similar dangers that must be inhaled to affect the user. User can deactivate nasal filters, if desired, without an Action.
+
+- name: Neo-Soviet Cyberskull
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: No Broken Jaw or Cracked Skull, but the face stays on. Takes 3 slots.
+  text: |-
+    **Internal Body Cyberware. Requires 3 Option Slots.** The user is immune to the Broken Jaw and Cracked Skull Critical Injuries. Comes with a Faceplate permanently welded into place. The faceplate has the name, serial number, and rank of someone who was issued this piece of equipment before you. Additionally, for faceplates bearing enlisted ranks, the cyberskull is adorned with a non-removable, purely cosmetic Neo-Soviet combat helmet. For officer ranks, the situation is much the same, but instead with an ushanka. In either case, it greatly limits the believability of any Realskinn coverings or FBC Gemini sculpts the user attempts to wear over this.
+
+- name: NeuTongue
+  type: internal
+  install: Hospital
+  cost: 100
+  rarity: Premium
+  hl: 2d6
+  summary: Season your food from your Agent, or turn taste off.
+  text: |-
+    **Internal Body Cyberware.** Cybernetic tongue alters the user’s sense of taste. Using a linked Agent, virtual seasoning can be added to food. Can be deactivated by the user at any time without an action, eliminating the user’s sense of taste.
+
+- name: Platelet Factories
+  type: internal
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Medware. -1 to all your Death Saves, so they are easier to pass.
+  text: |-
+    **Internal Body Cyberware. Medware.** Reduces the chance of bleeding out. -1 to all Death Saves. Rolling a 10 is still a fail. Only 1 piece of Medware can be installed at a time.
+
+- name: RacerBracer
+  type: internal
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Immunity to Whiplash.
+  text: |-
+    First developed for Rocklin Augmentics’ elite street racing team, the RacerBracer will upgrade your cervical spine to ensure you never suffer the humiliating experience of arriving at a race while wearing a neck brace again.
+
+    **Internal Body Cyberware.** A user with a Rocklin Augmentics RacerBracer is immune to the Whiplash Critical Injury.
+
+- name: Radar/Sonar Implant
+  type: internal
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: Beeps when something new moves within 50 m/yds.
+  text: |-
+    **Internal Body Cyberware.** Constantly scans terrain within 50 m/yds of user, including underwater, for new threats. Scan does not include anything behind cover, like the contents of a room behind a closed door.
+
+    User receives a beep from the GM along with the direction of its source whenever a new moving object is detected on the scan.
+
+    Multiple installations of this option provide user no additional benefit.
+
+- name: Reflex Boost
+  type: internal
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: Raises your REF to 8. Takes 2 slots.
+  text: |-
+    **Internal Body Cyberware.** **Requires [Grafted Muscle & Bone Lace](#grafted-muscle-and-bone-lace) and takes 2 Option Slots.** Is not compatible with Full Body Conversions. Increases the user’s REF to 8.
+
+- name: Rhythm Master 3000
+  type: internal
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: Dodge and fight with your Dance Skill. Requires a Reflex Co-Processor.
+  text: |-
+    Years ago, Segotari released a cutting edge dance and fighting tournament inspired braindance game, which was heavily advertised and marketed as providing the most in-depth simulation of hip-hop movements and style ever done. What they didn’t advertise is how little money they spent testing it first, especially the custom-designed headset required to integrate with the provided intricate system dubbed the ‘Rhythm Master 3000.’ When excited customers tried it out at home, at BD arcades, and various public locations around Night City that Segotari had set up as promotional material, they discovered a somewhat unusual side defect – if you missed a step, failed a level, or didn’t perfect a song, you got a zap to the brain. Too many zaps, and you’d be drooling blood from your couch. But the game was highly addictive, and selling far too well for Segotari to pull it from shelves. Instead, they just rebranded the computer into a new cybernetic augmentation, in partnership with Dynalar. Now, you too can become a master of the dance floor, and use your talents to beat a music-less gonk to a pulp. Assuming you don’t flatline yourself in the process, anyway.
+
+    **Internal Body Cyberware.** **Requires [Reflex Co-Processor](/cyberpunk/cyberware/neuralware/#reflex-co-processor).** While this cyberware is installed and not disabled, the user can use their Dance Skill for any Evasion, Brawling or Martial Arts Attack. This does not include Martial Arts Special Move Resolutions. Additionally, they can voluntarily suffer a -4 penalty to any such Check to attempt a “Perfect” version of it. If done and successful:
+
+    **For Brawling or Martial Arts Checks:** The user’s next Brawling or Martial Arts Attack rolls an additional 1d6 when dealing damage, but drops the lowest die roll before totalling damage dealt.
+
+    **For Evasion Checks:** The user can voluntarily move 2 m/yds (1 square) in any direction, even if it is not their Turn. This does not cost any MOVE.
+
+    However, when a “Perfect” Check is instead failed, the user immediately suffers 1d6 HP damage. This does not ablate any of their armor.
+
+- name: Secondary Gut
+  type: internal
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Stores 2 days of food.
+  text: |-
+    **Internal Body Cyberware.** Stores 2 days’ worth of necessary nutrients. Great for snipers on long stakeouts.
+
+- name: Sycust Cyberspine
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: Immunity to Spinal Injury, and +1 Contortionist. Takes 3 slots.
+  text: |-
+    Your spine is too precious. You need the invincibility of metal: a Cyberspine. Military-grade, double-walled, and now with extra articulation, 80% of existing users report “meets or exceeds expectations.”
+
+    **Internal Body Cyberware. Requires 3 Option Slots.** The user is immune to the effect and bonus damage of the Spinal Injury Critical Injury.
+
+    The Cyberspine is Hardened; it cannot be damaged or rendered inoperable by EMP effects like Microwaver pulses or Non-Black ICE Program effects. Additionally, the user gets a +1 bonus to their Contortionist Skill Checks.
+
+    The Sycust Cyberspine counts as an orifice for the purpose of mounting a [Cybersnake](#cybersnake) (user’s choice as to where on the spine it pops out from).
 
 - name: Synth-Blood
   type: internal
   install: Hospital
   cost: 1000
+  rarity: V. Expensive
   hl: 4d6
-  summary: Your Death Saves get harder half as fast.
+  summary: Medware. Your Death Saves get harder half as fast.
   text: |-
-    **Internal Cyberware. Medware.** While you're Mortally Wounded, your Death Save Penalty goes up by 1 for every two Death Saves you succeed, instead of every one. The penalties for taking damage while Mortally Wounded and for Critical Injuries still apply. You can only have one piece of Medware installed at a time.
+    **Internal Body Cyberware. Medware.** While you're Mortally Wounded, your Death Save Penalty goes up by 1 for every two Death Saves you succeed, instead of every one. The penalties for taking damage while Mortally Wounded and for Critical Injuries still apply. You can only have one piece of Medware installed at a time.
+
+- name: Titanium Bones
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: Cancels one broken bone or lost limb every 24 hours.
+  text: |-
+    **Internal Body Cyberware.** Cancels the first critical injury effect that inflicts one (not each) of the following: Broken Arm/Leg/Jaw/Ribs, Cracked Skull, Crushed Fingers, or Dismembered Arm/Hand/Leg. You still suffer the bonus damage. Resets after 24 hours or after any Critical Injury Treatment. Can only be installed once.
+
+- name: Toxin Binders
+  type: internal
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6/2 rounded up
+  summary: +2 Resist Torture/Drugs.
+  text: |-
+    **Internal Body Cyberware.** User adds +2 to their Resist Torture/Drugs Skill.
+
+    Multiple installations of this option provide user no additional benefit.
+
+- name: Trauma Response Nanomatrix
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: Repairs your Skinweave or Subdermal Armor to full, once per day.
+  text: |-
+    A cybernetic organ bursting to full with nanomachines ready to regenerate the armor under your skin.
+
+    **Internal Body Cyberware.** Once per day, as an Action, activate to repair your Skinweave or Subdermal Armor to full SP. **Requires Skinweave or Subdermal Armor.** Each additional installation increases daily uses by 1.
+
+- name: Vampyres
+  type: internal
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 4d6
+  summary: Hidden fangs that can carry a vial of poison.
+  text: |-
+    Fangs implanted in the user's mouth.
+
+    **Internal Body Cyberware.** An Excellent Quality Light Melee Weapon (1d6 damage, 2 ROF) that can be successfully concealed without a Check.
+
+    A Vial of Poison or Biotoxin (purchased separately, see Gear List) can be safely stored and concealed in a compartment in the roof of the mouth near the fangs without a Check. The contents of the stored vial can then be applied to the Vampyres silently anytime without an Action. Each application uses an entire vial and lasts for 30 minutes.
+
+    Installation of Vampyres includes a complete rework of the user's mouth which prevents the possibility of poisoning yourself accidentally with your fangs halfway through a slice of pizza or due to a bad Check.
 
 - name: Rebuttal
   type: cyberarm
   install: Clinic
   cost: 100
+  rarity: Premium
   hl: 1d6
   summary: Evade a melee attack and Choke whoever threw it, for free.
   text: |-
@@ -1295,6 +1844,7 @@
   type: cyberarm
   install: Clinic
   cost: 500
+  rarity: Expensive
   hl: 2d6
   summary: Hook a weapon to your arm to double its magazine. Drop it and the ammo spills.
   text: |-

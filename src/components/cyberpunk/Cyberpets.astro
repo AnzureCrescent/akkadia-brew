@@ -30,7 +30,7 @@ const pets = await getCyberpets();
 						<details class="ab-inv" id={p.anchor}>
 							<summary class="ab-inv-row">
 								<span class="ab-inv__name">{p.name}</span>
-								<span class="ab-pets__fact" data-l="Cost">{eb(p.cost)}</span>
+								<span class="ab-pets__fact" data-l="Cost">{eb(p.cost)} <small>({p.rarity})</small></span>
 								<span class="ab-pets__fact" data-l="Lifestyle">
 									{p.lifestyle}
 									{p.lifestyles && ` x${p.lifestyles}`} <small>{eb(p.month)} a month</small>

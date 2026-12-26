@@ -450,6 +450,11 @@ const buildingType = z.enum(['Wood', 'Stone', 'Metal', 'Cloth', 'Gems', 'Essence
 /** A number on a cyberpet's sheet, or one for each of its two versions. */
 const petNumber = z.union([z.number().int().positive(), z.tuple([z.number().int().positive(), z.number().int().positive()])]);
 
+/** How hard a Cyberpunk item is to get: always written in its data, never worked out from its price. */
+const RARITIES = ['Cheap', 'Everyday', 'Costly', 'Premium', 'Expensive', 'V. Expensive', 'Luxury', 'Super Luxury'] as const;
+/** The vehicles an upgrade can go on, as the groups of the vehicle upgrades table, in order. */
+const VEHICLE_GROUPS = ['All vehicles', 'All vehicles except Bikes, Jetskis and Gyrocopters', 'All land vehicles', 'All air vehicles', 'All sea vehicles'] as const;
+
 export const collections = {
 	/** src/content/i18n/es.json: Starlight's own words in Spanish, where ours differ. */
 	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
@@ -1210,6 +1215,7 @@ export const collections = {
 			/** The book its numbers and rules come from. */
 			source: text.optional(),
 			cost: z.number().int().positive(),
+			rarity: z.enum(RARITIES),
 			lifestyle: z.enum(['Generic Prepak', 'Good Prepak', 'Fresh Food']),
 			lifestyles: z.number().int().min(2).optional(),
 			slots: z.number().int().nonnegative(),
@@ -1252,6 +1258,8 @@ export const collections = {
 			borgware: z.boolean().default(false),
 			/** One price, or two for a cheaper and a better version. */
 			cost: z.union([z.number().int().positive(), z.tuple([z.number().int().positive(), z.number().int().positive()])]),
+			/** How hard it is to get, which is separate from its price. One per price. */
+			rarity: z.union([z.enum(RARITIES), z.tuple([z.enum(RARITIES), z.enum(RARITIES)])]),
 			/** The Humanity Loss dice. */
 			hl: z.union([z.literal(0), z.string().regex(/^(\d+d6|1d6\/2 rounded (down|up))$/)]),
 			install: z.enum(['Mall', 'Clinic', 'Hospital', 'N/A']).optional(),
@@ -1268,6 +1276,7 @@ export const collections = {
 			name: text,
 			fits: z.union([z.literal('borgware'), z.array(text).min(1)]),
 			cost: z.number().int().positive(),
+			rarity: z.enum(RARITIES),
 			hl: z.union([z.literal(0), z.string().regex(/^\d+d6$/)]).optional(),
 			install: z.enum(['Mall', 'Clinic', 'Hospital']).optional(),
 			text,
@@ -1282,6 +1291,7 @@ export const collections = {
 			/** Its group (WEAPON_TYPES in src/lib/cyberpunk/weapons.ts). */
 			type: z.enum(['light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'ranged']),
 			cost: z.number().int().positive(),
+			rarity: z.enum(RARITIES),
 			damage: z.string().regex(/^\d+d6$/),
 			/** One line for the table. */
 			summary: text,
@@ -1295,8 +1305,24 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			cost: z.number().int().positive(),
+			rarity: z.enum(RARITIES),
 			/** The weapons it can go on, short, for the table. */
 			fits: text,
+			/** One line for the table. */
+			summary: text,
+			text,
+		}),
+	}),
+	/** src/content/cyberpunk/vehicle-upgrades.yaml (see its header): the vehicle upgrades, in src/lib/cyberpunk/vehicles.ts. */
+	cpVehicleUpgrades: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/vehicle-upgrades.yaml'),
+		schema: z.strictObject({
+			name: text,
+			cost: z.number().int().positive(),
+			rarity: z.enum(RARITIES),
+			/** The Nomad Rank it needs. */
+			rank: z.number().int().min(1).max(10),
+			fits: z.enum(VEHICLE_GROUPS),
 			/** One line for the table. */
 			summary: text,
 			text,
