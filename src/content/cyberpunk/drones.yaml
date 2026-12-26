@@ -1,6 +1,7 @@
 # The ready-made drones, on /cyberpunk/drones/catalogue/. Each one opens to its picture, its lore and its sheet.
 # See src/lib/cyberpunk/drones.ts.
 #   name:      the drone
+#   group:     general for the everyday drones, which show first under their own heading (leave it out otherwise)
 #   maker:     who makes it
 #   picture:   its file in src/assets/drones/ (WebP, transparent, about 1,000 px wide)
 #   alt:       what the picture shows, for people who can't see it
@@ -16,10 +17,83 @@
 #   versions:  what you can buy. Each one is a button on the sheet, and picking it changes the sheet:
 #                name, cost, free (slots left), text (a line about it, if it has one),
 #                upgrades and weapons (only the ones this version adds),
-#                and move, movement, battery, sdp, sp, combat or counter (DV17) if they're different in this version;
+#                and core, move, movement, battery, sdp, sp, combat or counter (DV17) if they're different in this version;
 #                choose: true when you pick one of its weapons instead of getting them all, or 2 when you pick two
 #   text:      its lore
 # Text can use *italics*, **bold** and links. Drones show in the order they are in here.
+
+- name: Squawk Box
+  group: general
+  maker: Zhirafa
+  picture: squawk-box.webp
+  alt: A blue mechanical macaw in flight, with metal legs and claws, wings of blue plates and a feathered head
+  core: Toy Drone
+  move: 6
+  movement: Air
+  size: Tiny
+  battery: 8
+  sdp: 15
+  sp: 0
+  summary: A loud parrot that shouts deals at you, and watches for thieves.
+  versions:
+    - name: Factory
+      cost: 200
+      free: 1
+      text: It looks like a gaudy tropical bird, but nobody would take it for a real one.
+      upgrades:
+        - name: Drone Speaker
+          text: Talk through the drone. It’s gear, so it takes no Upgrade Slot.
+  text: |-
+    A flying drone popular for use in advertising, a squawk box is used around businesses in the area to hawk their wares to anyone within distance, screeching out deals and making shopping a much worse experience. They also serve as a not so subtle security camera to keep an eye out for thieves, operated by minimum wage drone pilots who are this close to quitting.
+
+- name: Floater
+  group: general
+  maker: Hydrosubsidium
+  picture: floater.webp
+  alt: A round blue and white robot shark with jointed metal fins, a turbine on its side and a small frown
+  core: NET Drone I
+  move: 4
+  movement: Water
+  size: Small
+  battery: 8
+  sdp: 30
+  sp: 7
+  summary: A shark that repairs ships and oil rigs, or eats whoever swims near them.
+  upgrades:
+    - name: Basic Plating
+      text: 7 SP. Takes no Upgrade Slot.
+    - name: Weapon Mount
+      text: Carries the blade in its jaw.
+    - name: Popup Mount
+      text: The blade can be hidden without a Check, and comes out without an Action.
+  weapons:
+    - name: Jaw Blade / Heavy Melee
+      skill: Melee Weapon
+      damage: 3d6
+      rof: 2
+      ammo: None
+      quality: Standard
+  versions:
+    - name: Repair
+      cost: 3600
+      free: 0
+      text: It’s shaped like a small mako shark, but it’s clearly a machine.
+      upgrades:
+        - name: Manipulators
+          text: Two arms with tools for underwater repairs. You use your own Skills through them, such as Basic Tech.
+    - name: Piranha
+      cost: 6600
+      free: 0
+      core: NET Drone II
+      combat: 10, up to 16
+      text: It has no arms, so it can’t repair anything. Five of them together have Combat Number 14 each.
+      upgrades:
+        - name: Basic Combat AI
+          text: Gains Combat Number 10.
+        - name: Hivemind Combat Processing
+          text: +1 to its Combat Number for each other Floater within 6 m that has this too, up to 16.
+  text: |-
+    A drone designed for underwater repairs of aquatic vehicles, oil refineries, and other sensitive areas, floaters are also quite capable in combat themselves. Designed to appear harmless, a swarm of floaters can tear apart most creatures with the brutal efficiency of a swarm of piranhas.
 
 - name: Nimrod
   maker: Militech

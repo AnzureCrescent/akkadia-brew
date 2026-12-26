@@ -6501,6 +6501,12 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	font-family: var(--ab-display);
 	font-weight: 600;
 }
+.sl-markdown-content .ab-dronegroup {
+	margin: 0;
+	padding: 0.6rem 0.75rem;
+	border-top: 1px solid var(--ab-line);
+	color: var(--ab-ink);
+}
 .sl-markdown-content .ab-pets__fact {
 	color: var(--ab-ink);
 }

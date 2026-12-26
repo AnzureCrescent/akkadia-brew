@@ -17,7 +17,7 @@ const versions = d.versions.map((v) => ({
 	...v,
 	rows: [
 		[
-			['Drone Core', d.core],
+			['Drone Core', v.core],
 			['MOVE', v.move],
 			['Movement', v.movement],
 			['Size', [...d.upgrades, ...v.upgrades].some((u) => u.name.startsWith('Heavy Duty')) ? 'Heavy Duty' : d.size],
@@ -28,7 +28,7 @@ const versions = d.versions.map((v) => ({
 			['SDP', v.sdp],
 			['SP', v.sp],
 			['Combat Number', v.combat ?? 'None'],
-			['Range', `${d.range} m/yds`],
+			['Range', `${v.range} m/yds`],
 			['Free slots', v.free],
 		],
 		// Only Autonomous Drones have these.

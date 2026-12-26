@@ -1390,6 +1390,8 @@ export const collections = {
 		loader: markdownListLoader('./src/content/cyberpunk/drones.yaml'),
 		schema: z.strictObject({
 			name: text,
+			/** The part of the catalogue it shows in (GROUPS in DroneCatalogue.astro). */
+			group: z.enum(['general', 'corporate']).default('corporate'),
 			maker: text,
 			picture: text,
 			alt: text,
@@ -1420,6 +1422,7 @@ export const collections = {
 						text: text.optional(),
 						upgrades: z.array(z.strictObject({ name: text, text })).default([]),
 						weapons: z.array(z.strictObject({ name: text, skill: text, damage: text, rof: z.union([z.number().int().positive(), z.literal('None')]), ammo: z.coerce.string(), quality: text })).default([]),
+						core: z.enum(['Toy Drone', 'Agent Drone', 'NET Drone I', 'NET Drone II', 'NET Drone III', 'Autonomous Drone']).optional(),
 						move: z.number().int().min(0).optional(),
 						movement: text.optional(),
 						battery: z.number().positive().optional(),

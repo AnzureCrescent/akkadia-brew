@@ -10,6 +10,14 @@ import { getDrones } from '../../lib/cyberpunk/drones';
 import { eb } from '../../lib/cyberpunk/hq';
 
 const drones = await getDrones();
+const GROUPS = [
+	{
+		key: 'general',
+		label: 'General drone designs',
+		text: 'The following drone designs are those publicly available, each designed for different everyday tasks. More utilitarian in nature, these are the drones you’ll pass in the street just like a street sweeper or vacuuming bot.',
+	},
+	{ key: 'corporate', label: 'Corporate models', text: '' },
+] as const;
 ---
 
 <div class="ab-inv-table ab-inv-table--pets ab-inv-table--drones" data-drone-list>
@@ -20,27 +28,35 @@ const drones = await getDrones();
 		<span>What it is</span>
 	</div>
 	{
-		drones.map((d) => (
-			<details class="ab-inv" id={d.anchor}>
-				<summary class="ab-inv-row">
-					<Image class:list={['ab-dronepic', d.bust && 'ab-dronepic--tall']} src={d.image} alt="" width={160} />
-					<span class="ab-inv__name">
-						{d.name}
-						<small>
-							{d.maker} · {d.core} · {d.movement}
-						</small>
-					</span>
-					<span class="ab-pets__fact" data-l="Cost">
-						{d.versions.length > 1 && 'from '}
-						{eb(d.from)}
-					</span>
-					<span class="ab-inv__sum">{d.summary}</span>
-				</summary>
-				<div class="ab-inv__body">
-					<div class="ab-pets__flavor" set:html={d.html} />
-					<DroneSheet drone={d} />
-				</div>
-			</details>
+		GROUPS.map((g) => (
+			<>
+				<p id={`group-${g.key}`} class="ab-pets__group">
+					{g.label}
+				</p>
+				{g.text && <p class="ab-dronegroup">{g.text}</p>}
+				{drones.filter((d) => d.group === g.key).map((d) => (
+						<details class="ab-inv" id={d.anchor}>
+							<summary class="ab-inv-row">
+								<Image class:list={['ab-dronepic', d.bust && 'ab-dronepic--tall']} src={d.image} alt="" width={160} />
+								<span class="ab-inv__name">
+									{d.name}
+									<small>
+										{d.maker} · {d.cores} · {d.movement}
+									</small>
+								</span>
+								<span class="ab-pets__fact" data-l="Cost">
+									{d.versions.length > 1 && 'from '}
+									{eb(d.from)}
+								</span>
+								<span class="ab-inv__sum">{d.summary}</span>
+							</summary>
+							<div class="ab-inv__body">
+								<div class="ab-pets__flavor" set:html={d.html} />
+								<DroneSheet drone={d} />
+							</div>
+						</details>
+				))}
+			</>
 		))
 	}
 </div>
