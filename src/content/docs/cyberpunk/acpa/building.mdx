@@ -1,0 +1,87 @@
+---
+title: Building an ACPA
+description: Frames, the Sensory Suite, arms and internal weapons, and installing upgrades in a Cyberpunk RED ACPA.
+---
+
+import AcpaBuildTables from '~/components/cyberpunk/AcpaBuildTables.astro';
+
+{/* The frame and internal weapon tables come from src/lib/cyberpunk/acpa.ts, which the planner uses too. */}
+
+Sequences, components, frames, armour, internal systems, utilities, interface, reflex, auto-docs, safety, communications, sensors, movement, general systems, offense, melee, guns, scatter packs, cannons, rockets, grenade launchers, small arms, defensive systems, ammo.
+
+Sounds like too much of a drag. In the time of the RED you build upon what’s available. I’ve done my best to compress entire ACPA design process to match NEW rules, so jarhead like you could comprehend it. Are you ready, rookie?
+
+1. Choose a [frame](#choosing-a-frame). It sets almost every number the suit has.
+2. Fill the [Sensory Suite](#sensory-suite) with Options.
+3. Fill the [arms](#arms) with Options and [internal weapons](#internal-weapons).
+4. Add [upgrades](#installing-upgrades).
+
+The [ACPA planner](/cyberpunk/acpa/planner/) adds all of it up for you.
+
+## Choosing a frame
+
+Frame selection is the most important aspect of building sequence. Frame determines almost every statistic and general size of the entire ACPA. You may not change the frame once the building sequence is completed. Frames come in three sizes: Light, Medium, or Heavy.
+
+First one may be understood as a hard suit – a metal gear-ish plates strapped onto a step-in-linear-frame. Its roughly the size of a portly human, and unlike bigger frames it’s not stronger than human sized Borgs. Light frame is the definition of Armoured Infantry divisions – it will fit into all places transport, and can move on all surfaces. And it can use the same weapons as Borgs.
+
+Second, most commonly used medium frame is THE Assisted Combat Personnel Armour. It’s bigger than a human, at least 3 meters in height. Medium frames are used as Mechanised Infantry due to their ability to wield even bigger guns, and regular infantry weapons alike. They might fit into bigger buildings, and can walk on the ground without subsiding in it.
+
+Last, but by any means not least, the heavy frames are enormously big, a towering up to 5 meters. Used mostly as fire support platforms. Heavy frame is more a vehicle than it is an infantry. They can wield the heaviest weapons, inaccessible for lesser frames, but will almost surely flounder on any ground short of concrete.
+
+<AcpaBuildTables table="frames" />
+
+[Encumbrance](/cyberpunk/acpa/rules/#encumbrance) applies to REF, DEX and TECH rolls. The cost is for a single frame without upgrades, and every frame is Super Luxury.
+
+### What the Pilot needs
+
+A Light Frame is operated by 1 set of [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs), a Medium by 2 and a Heavy by 3. This means that every Pilot must have a [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) installed to operate an ACPA.
+
+The Pilot cannot use Armour that has a REF, DEX or MOVE penalty. They could fit with skin-tight Kevlar, Bodyweight Suits of all sorts, [Skin Weave](/cyberpunk/cyberware/external/#skin-weave) and [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor), however. The Pilot also cannot use Linear Frames, external nor internal, unless they’re specifically upgraded.
+
+## Sensory Suite
+
+We always start with the head - ACPA is useless if you cannot see or hear what’s outside. Lucky for us – they all come premade with unified audio-visual interface called the Sensory Suite.
+
+A basic Sensory Suite holds up to 5 Options, and can be [upgraded](/cyberpunk/acpa/upgrades/#upgraded-sensory-suite) to hold more. A bare one lets the Pilot hear and see the outside world, but any Options must be bought and installed separately. Most factory made ACPA models have at least a few installed, included in the suit’s total price.
+
+It can use any Cybereye and Cyberaudio Options (see [Cyberoptics](/cyberpunk/cyberware/cyberoptics/), [Cyberaudio](/cyberpunk/cyberware/cyberaudio/) and CP:R pages 360-362). They cost the same as they do for a person, cause the Pilot no Humanity Loss, and don’t need to be paired.
+
+## Arms
+
+All ACPA come factory fitted with two arms, used by the Pilot to manipulate machinery, fire handheld weapons, use tools, perform a surgery, and generally do anything a person could do with their Cyberarms. After all, picking a lock, making a precise shot, or performing a surgery with oversized mechanical hands should impose some sort of challenge, so all of it is done under [Encumbrance](/cyberpunk/acpa/rules/#encumbrance).
+
+Each arm has 3, 4 or 5 Option Slots, depending on the frame, and can be [upgraded](/cyberpunk/acpa/upgrades/#upgraded-arm-slots) to host more. It can use any [Cyberarm](/cyberpunk/cyberware/cyberarms/) Options (see also CP:R pages 364-366, and Black Chrome pages 17-26), as long as they aren’t weapons, which have their [own rules](#internal-weapons). They cost the same as they do for a person and cause the Pilot no Humanity Loss.
+
+> What do you mean, your ACPA turned off mid fight? How many... I say, how many times do I have to remind you? DO NOT use auto update outside of Maintain Station!
+>
+> Bloody Academics ..
+>
+> — Pablo Domino, chief of Damage Control
+
+## Handheld weapons
+
+Any ACPA is able to field any infantry weapon as long as it fills the weapon’s requirements, such as the number of free hands needed or the minimum BODY.
+
+## Internal weapons
+
+Despite being able to use Infantry and Borg weapons in their hands, most ACPA rely on weapons mounted into their arms internally. They take the same Option Slots as everything else in the arm. Any weapon, including Exotics, can be installed as long as the arm has enough slots for its type, no matter what attachments it has.
+
+Internal weapons can be concealed without a Check, and drawn and stowed without using an Action. The ACPA can’t hold anything in that arm while the weapon is popped up. Installing one causes the Pilot no Humanity Loss.
+
+Any two-handed weapon with a BODY requirement of 11 or more is a Borg Weapon, Melee Weapons included. A Borg Weapon always takes at least 5 Option Slots. One that needs more than BODY 11 can’t be installed internally without [Heavy Arms Integration](/cyberpunk/acpa/upgrades/#heavy-arms-integration).
+
+To install a weapon you need the weapon, enough free Option Slots, and a Basic Tech Check. Uninstalling it takes the same Check and time, and you must try again if you fail.
+
+<AcpaBuildTables table="weapons" />
+
+Little advice, not all Pilots install their own weapons. Some have people for that, others just pay their friends to do their bidding. Usually 100eb is enough to cut the deal.
+
+## Installing upgrades
+
+[Upgrades](/cyberpunk/acpa/upgrades/) don’t take Option Slots. Installing one takes an ACPA Tech (x2) Check.
+
+| Upgrade | DV | Time |
+| --- | --- | --- |
+| 1,000eb (V. Expensive) | DV13 | 1 day |
+| 5,000eb (Luxury) | DV17 | 1 week |
+| 10,000eb (Super Luxury) | DV21 | 2 weeks |

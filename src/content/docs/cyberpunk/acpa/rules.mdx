@@ -1,0 +1,76 @@
+---
+title: ACPA rules
+description: How an ACPA works in Cyberpunk RED, from piloting and combat to Critical Injuries, repairs and getting out of a dead suit.
+---
+
+import AcpaInjuries from '~/components/cyberpunk/AcpaInjuries.astro';
+
+{/* The two injury tables come from src/lib/cyberpunk/acpa.ts. */}
+
+An ACPA is part vehicle and part infantry. These rules build on CP:R pages 187-188 and 191-192.
+
+## Piloting
+
+An ACPA is piloted with the Athletics Skill. The Pilot must pass a DV10 Athletics Check every round, or the suit stumbles and falls prone. If the Pilot’s DEX + Athletics is 10 or higher, they pass without rolling.
+
+## Encumbrance
+
+Encumbrance is a penalty to every roll based on REF, DEX or TECH, and it depends on the [frame](/cyberpunk/acpa/building/#choosing-a-frame): -2 for a Light Frame, -3 for a Medium and -4 for a Heavy. It makes an ACPA irritatingly clumsy in subtle situations, such as picking locks, providing first aid, pickpocketing, playing a piano and so on. Thinking, speaking or reading from within the suit isn’t affected.
+
+It only lowers the rolls, not the STATs themselves, so a Pilot who needs REF 8 for something still has it inside the suit. A Trooper lowers the penalty by 1 point at Rank 5, and by another at Rank 8. (The Trooper role is coming later.)
+
+## SDP and SP
+
+Like regular vehicles, ACPA have Structural Damage Points (SDP) instead of Hit Points, and Stopping Power (SP). Any damage over its SP is applied to its SDP. ACPA don’t use Wound States, and remain fully operational until they shut down at 0 SDP.
+
+Unlike cars, an ACPA doesn’t have windows, so the Pilot can’t be targeted while inside the suit. Even an inoperable ACPA still provides cover, because it obscures the Pilot completely until it drops to 0 SDP. If its SP is reduced to 0, though, the Pilot is exposed to all damage.
+
+## Attacking
+
+Other than Encumbrance, there’s no additional penalty for using a handheld weapon in an ACPA. Due to their enormous strength, ACPA can wield Melee Weapons too heavy for even augmented troops.
+
+## Brawling and Martial Arts
+
+Brawling deals 4d6 damage with a Light Frame, 5d6 with a Medium and 6d6 with a Heavy. You don’t ram with an ACPA. Run up to the enemy and use Brawling instead.
+
+An ACPA must have a [Neural Reflex System](/cyberpunk/acpa/upgrades/#neural-reflex-system) to use Martial Arts, or to make use of its Pilot’s Speedware. Martial Arts Attacks deal the same dice as the suit’s Brawling. [Titan Frame](/cyberpunk/martial-arts/styles/#titan-frame) is a style made for ACPA Pilots.
+
+## Dodging
+
+Every frame can try to evade Melee Attacks. Only a Light Frame with a [Neural Reflex System](/cyberpunk/acpa/upgrades/#neural-reflex-system) can dodge Ranged Attacks.
+
+## Aiming for weak points
+
+An ACPA can be aimed at for its weak points with an Aimed Shot (see CP:R page 191), doubling the damage that gets through its SP. If it causes a Critical Injury, use the [Head and weak points](#head-and-weak-points) table.
+
+## EMP
+
+When an ACPA is hit by EMP, it rolls against the EMP’s DV using the ACPA Tech Skill instead of Cybertech, with the Skill Base of whoever was last responsible for its maintenance. If it doesn’t beat the DV, the GM chooses two of its upgrades to become inoperable for a minute.
+
+## Critical Injuries
+
+Whenever two or more of the damage dice come up 6, the ACPA receives a Critical Injury, much in the same way a person would. If the damage wasn’t aimed, roll on the Body table. If it was, roll on the Head and weak points one.
+
+A Quick Fix takes a minute, and you can try it without leaving the suit, under its Encumbrance penalty. A Critical Repair takes 4 hours. ACPA Tech is the advanced (x2) Skill used to [repair](#repairing-an-acpa) these suits.
+
+### Body
+
+<AcpaInjuries table="body" />
+
+### Head and weak points
+
+<AcpaInjuries table="head" />
+
+## Getting out of an inoperable ACPA
+
+If the suit reaches 0 SDP, or suffers certain Critical Injuries, it becomes inoperable, effectively trapping the Pilot inside. To get out of the husk, the Pilot needs an [Escape Hatch](/cyberpunk/acpa/upgrades/#escape-hatch), or must beat a DV13 Contortionist Check or a DV17 Athletics Check.
+
+## Repairing an ACPA
+
+ACPA are repaired with the Vehicle Repair rules (see CP:R page 140), but with a new, advanced Skill: ACPA Tech (x2). An ACPA is still a vehicle, so a Tech, Trooper or Nomad may apply their Role Bonus.
+
+| Damage | DV | Time |
+| --- | --- | --- |
+| Over half SDP | DV9 | 3 hours |
+| Under half SDP | DV13 | 1 day |
+| Destroyed | DV17 | 1 week |

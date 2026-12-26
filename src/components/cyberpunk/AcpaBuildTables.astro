@@ -1,0 +1,46 @@
+---
+/** The two tables on /cyberpunk/acpa/building/: the frames, or what goes in an arm. Data: src/lib/cyberpunk/acpa.ts. */
+import { FRAMES, INTERNAL_WEAPONS } from '../../lib/cyberpunk/acpa';
+import { eb } from '../../lib/cyberpunk/hq';
+const { table } = Astro.props as { table: 'frames' | 'weapons' };
+const slotLines = (items: (typeof INTERNAL_WEAPONS)[number]['items']) =>
+	[...new Set(items.map((i) => i.slots))].map((n) => ({ n, names: items.filter((i) => i.slots === n).map((i) => i.name).join(', ') }));
+---
+
+{table === 'frames' && (
+	<table class="ab-table ab-stack ab-acpa-frames">
+		<thead><tr><th>Frame</th><th>Encumbrance</th><th>MOVE</th><th>BODY</th><th>SDP</th><th>SP</th><th>Slots per arm</th><th>Weight</th><th>Cost</th></tr></thead>
+		<tbody>
+			{FRAMES.map((f) => (
+				<tr>
+					<td><b>{f.name}</b></td>
+					<td data-l="Encumbrance">-{f.encumbrance}</td>
+					<td data-l="MOVE">{f.move ? `Yours +${f.move}` : 'Yours'}</td>
+					<td data-l="BODY">{f.body}</td>
+					<td data-l="SDP">{f.sdp}</td>
+					<td data-l="SP">{f.sp}</td>
+					<td data-l="Slots per arm">{f.arm}</td>
+					<td data-l="Weight">{f.weight}</td>
+					<td data-l="Cost">{eb(f.cost)}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+)}
+{table === 'weapons' && (
+	<table class="ab-table ab-stack ab-acpa-arms">
+		<thead><tr><th>Weapon</th><th>Option Slots</th><th>Basic Tech</th><th>Time</th></tr></thead>
+		{INTERNAL_WEAPONS.map((g) => (
+			<tbody>
+				{slotLines(g.items).map((l) => (
+					<tr>
+						<td>{l.names}</td>
+						<td data-l="Option Slots">{l.n}</td>
+						<td data-l="Basic Tech">DV{g.dv}</td>
+						<td data-l="Time">{g.time}</td>
+					</tr>
+				))}
+			</tbody>
+		))}
+	</table>
+)}

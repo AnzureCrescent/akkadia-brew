@@ -1,0 +1,324 @@
+# The ACPA upgrades, on /cyberpunk/acpa/upgrades/ and in the ACPA builder. Each row opens to its rules. See
+# src/lib/cyberpunk/acpa.ts.
+#   name:     the upgrade
+#   group:    core, armour, kit, protection, movement, combat or systems
+#   cost:     eurobucks: 1000, 5000 or 10000 (it sets the DV and time to install it)
+#   rarity:   how hard it is to get. It is separate from the cost.
+#   many:     true if a suit can have it more than once (leave it out otherwise)
+#   needs:    what it needs, for the table (leave it out if nothing)
+#   requires: the upgrades it needs, by name, and frame: heavy if only a Heavy Frame can have it. The builder checks both.
+#   adds:     the numbers it changes, for the builder: encumbrance (1 is worse, -1 is better), move, body, sdp (one
+#             number, or [Light, Medium, Heavy]), sp, brawling (d6), melee, armSlots, sensorySlots (the new total), arms
+#   summary:  one line for the table
+#   text:     the rules
+# Text can use *italics*, **bold** and links. Upgrades show in the order they are in here, inside their group.
+
+# Core Systems
+
+- name: Upgraded Servomotors
+  group: core
+  cost: 5000
+  rarity: Luxury
+  adds: { body: 2, sdp: 5, brawling: 1, melee: 3 }
+  summary: "BODY +2, SDP +5, Brawling +1d6, Melee Weapons +3 damage."
+  text: |-
+    Raises several of the ACPA’s strength related attributes. BODY +2, Structural Damage Points (SDP) +5, Brawling damage +1d6 and Melee Weapons damage +3.
+
+- name: Upgraded Reflex System
+  group: core
+  cost: 5000
+  rarity: Luxury
+  adds: { encumbrance: -1, move: 2 }
+  summary: "Encumbrance is 1 point lower, and MOVE +2."
+  text: |-
+    Raises the ACPA’s agility related attributes. The Encumbrance penalty is weakened by 1 point, and the ACPA gains MOVE +2.
+
+- name: Upgraded Arm Slots
+  group: core
+  cost: 5000
+  rarity: Luxury
+  adds: { armSlots: 1 }
+  summary: "+1 Option Slot in each arm."
+  text: |-
+    Raises the ACPA’s Arm Option Slots capacity by 1 point.
+
+- name: Upgraded Sensory Suite
+  group: core
+  cost: 5000
+  rarity: Luxury
+  adds: { sensorySlots: 10 }
+  summary: "The Sensory Suite holds 10 Options."
+  text: |-
+    Raises the Sensory Suite’s Option capacity to 10.
+
+# Armour Upgrades
+
+- name: Heavy Plating
+  group: armour
+  cost: 5000
+  rarity: Luxury
+  adds: { sp: 3, encumbrance: 1 }
+  summary: "SP +3. Encumbrance is 1 point worse."
+  text: |-
+    Raises the ACPA’s Stopping Power (SP) by 3 points, and its Encumbrance penalty by 1 point.
+
+- name: Non Explosive Reactive Armour
+  group: armour
+  cost: 5000
+  rarity: Luxury
+  adds: { encumbrance: 1 }
+  summary: "Explosives do 1d6 less. Encumbrance is 1 point worse."
+  text: |-
+    All explosive damage is lowered by 1d6. Raises the ACPA’s Encumbrance penalty by 1 point.
+
+- name: Impact Resistant
+  group: armour
+  cost: 5000
+  rarity: Luxury
+  adds: { encumbrance: 1 }
+  summary: "Damage that halves armour does 1d6 less. Encumbrance is 1 point worse."
+  text: |-
+    All damage that halves armour is lowered by 1d6. Raises the ACPA’s Encumbrance penalty by 1 point.
+
+- name: EMP Shielding
+  group: armour
+  cost: 5000
+  rarity: Luxury
+  adds: { encumbrance: 1 }
+  summary: "EMP, Microwaves and Programs can’t shut it down. Encumbrance is 1 point worse."
+  text: |-
+    The suit cannot be rendered inoperable by EMP, Microwave or Non-Black ICE Program effects. Additionally, it blocks external low level radiation (see CP:R page 181). Raises the ACPA’s Encumbrance penalty by 1 point.
+
+# Mobility Kits
+
+- name: Space Kit
+  group: kit
+  cost: 5000
+  rarity: Luxury
+  needs: Environmental Seal, EMP Shielding
+  requires: [Environmental Seal, EMP Shielding]
+  summary: "Thrusters for the vacuum of space."
+  text: |-
+    Equips the ACPA with a thruster system, which allows for movement in the vacuum of space. The suit can accelerate or decelerate 10 MOVE per round.
+
+    It has enough fuel to last for 12 hours of usage, and requires the [Environmental Seal](#environmental-seal) and [EMP Shielding](#emp-shielding) upgrades. If the suit has a [Jet Pack](#jet-pack) installed as well, the Pilot can take an additional Move Action without using their Action, once per day for each Jet Pack.
+
+    A suit can only have one Mobility Kit.
+
+- name: Underwater Kit
+  group: kit
+  cost: 5000
+  rarity: Luxury
+  needs: Environmental Seal
+  requires: [Environmental Seal]
+  summary: "10 MOVE in water, down to 1,000 m."
+  text: |-
+    Equips the ACPA with an underwater propulsion system, which allows for movement in water up to 1,000 m deep with 10 MOVE.
+
+    It has enough fuel to last for 12 hours of usage, and requires the [Environmental Seal](#environmental-seal) upgrade. If the suit has a [Jet Pack](#jet-pack) installed as well, the Pilot can take an additional Move Action without using their Action, once per day for each Jet Pack.
+
+    A suit can only have one Mobility Kit.
+
+- name: Aerial Kit
+  group: kit
+  cost: 5000
+  rarity: Luxury
+  needs: Environmental Seal
+  requires: [Environmental Seal]
+  summary: "A jet engine. 20 MOVE in the air."
+  text: |-
+    Equips the ACPA with a jet engine, which allows for aerial movement with 20 MOVE.
+
+    It has enough fuel to last for 12 hours of usage, and requires the [Environmental Seal](#environmental-seal) upgrade. If the suit has a [Jet Pack](#jet-pack) installed as well, the Pilot can take an additional Move Action without using their Action, once per day for each Jet Pack.
+
+    A suit can only have one Mobility Kit.
+
+# Protection and recovery
+
+- name: Auto-Doc
+  group: protection
+  cost: 1000
+  rarity: V. Expensive
+  many: true
+  needs: Pilot’s Biomonitor
+  summary: "Injects the Pilot with a pharmaceutical when you need it."
+  text: |-
+    Utility capable of injecting the Pilot with a single dose of pharmaceuticals (see CP:R page 150) whenever they roll Initiative, receive a Critical Injury, or enter a chosen Wound State. It must be reloaded by a Medtech and must be tailored to a specific Pilot. Requires a [Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor). Can be installed multiple times.
+
+- name: Escape Hatch
+  group: protection
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Blows the suit open so the Pilot can get out."
+  text: |-
+    The ACPA’s chassis is loaded with explosive bolts that can burst the chassis open upon command, even when prone. Allows the Pilot to escape an inoperable husk with no external help. Works even with a destroyed mainframe and cut power.
+
+- name: Environmental Seal
+  group: protection
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Sealed against toxins, vacuum and pressure, with 36 hours of life support."
+  text: |-
+    The ACPA becomes completely sealed, and impregnable to any environmental hazards such as aerial toxins, fumes, vacuum of space, or crushing pressure. The suit is considered sealed until its Stopping Power (SP) or Structural Damage Points (SDP) are depleted to a half. This upgrade comes with an extended life support supply, providing the Pilot with oxygen, water, and food for 36 hours.
+
+- name: EMP Absorber
+  group: protection
+  cost: 1000
+  rarity: V. Expensive
+  many: true
+  summary: "Ignores one EMP effect a day."
+  text: |-
+    The ACPA is equipped with a capacitor capable of storing away unwanted energy spikes, and then slowly dispersing them away. The suit ignores one EMP effect per installation. Can be used once per day. Can be installed multiple times.
+
+- name: Emergency Recovery Systems
+  group: protection
+  cost: 5000
+  rarity: Luxury
+  many: true
+  summary: "Ignores one Critical Injury effect at a time."
+  text: |-
+    The ACPA is equipped with additional wiring and artificial muscles, as well as a backup mainframe and an internal fire suppression system. Allows it to ignore a single Critical Injury effect at a time. Does not negate any damage done to Structural Damage Points (SDP). Can be installed multiple times.
+
+- name: Superior Chassis
+  group: protection
+  cost: 10000
+  rarity: Super Luxury
+  adds: { sdp: [20, 30, 40] }
+  summary: "SDP +20, +30 or +40, by frame."
+  text: |-
+    The chassis is replaced with a new one, made of absurdly damage resistant materials. The ACPA gains +20/30/40 Structural Damage Points (SDP) for Light/Medium/Heavy Frames respectively.
+
+- name: Immortality Protocol
+  group: protection
+  cost: 10000
+  rarity: Super Luxury
+  summary: "Fully repairs itself at half SDP, once a day."
+  text: |-
+    The ACPA’s armour plating is weaved with nanomachines that automatically restore its Stopping Power (SP) by 1 each day. Upon reaching half of its Structural Damage Points (SDP), it immediately fully repairs the ACPA’s SDP and SP. This can happen only once per day.
+
+# Movement
+
+- name: Powered Skates
+  group: movement
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Up to 20 MOVE on solid, flat ground."
+  text: |-
+    The ACPA is equipped with internally retractable inline skates. If used on any solid and flat ground, such as pavement, concrete or steel floors, the suit gains up to 20 MOVE. Moving in such a manner requires a DV13/15/17 Athletics Check every round for Light/Medium/Heavy Frames respectively. If it’s failed, the Pilot loses control of the vehicle (see CP:R page 192).
+
+- name: Jet Pack
+  group: movement
+  cost: 1000
+  rarity: V. Expensive
+  many: true
+  summary: "Jump 40 m/yds forward or 20 up, once a day."
+  text: |-
+    The ACPA is equipped with external thrusters capable of short flights. When activated as an Action, the ACPA can either jump up to 40 m/yds forward, or 20 m/yds upwards. The Jet Pack can also be used to negate up to 8d6 falling damage (see CP:R page 181). Can be used once per day. Can be installed multiple times.
+
+- name: Climbers
+  group: movement
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Climbs at half MOVE, and +3 Brawling damage."
+  text: |-
+    The ACPA is equipped with retractable blades mounted at the feet and wrists. The suit can climb any surface hard enough to support its weight with half of its MOVE. Utilising Climbers in combat adds +3 damage to Brawling.
+
+# Combat
+
+- name: Neural Reflex System
+  group: combat
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Martial Arts, Speedware, and dodging bullets in a Light Frame."
+  text: |-
+    Servos are rewired to execute movement based on the Pilot’s thoughts rather than their muscles. Allows the Pilot to add the Initiative bonus from their Speedware, perform [Martial Arts](/cyberpunk/acpa/rules/#brawling-and-martial-arts) Attacks and [dodge bullets](/cyberpunk/acpa/rules/#dodging). Dodging bullets is limited to Light Frames.
+
+- name: Scatter Pack
+  group: combat
+  cost: 1000
+  rarity: V. Expensive
+  many: true
+  summary: "A grenade around you, with no Action, that doesn’t hurt you."
+  text: |-
+    Danger Close Ordnance preloaded with various pellets that can be fired without needing an Action. The pellets act as a single grenade of the user’s choice. The explosion is centered on the ACPA and deals no damage to it. Must be reloaded after every use. Pellets cost the same as the respective grenade type. Can be installed multiple times, and you can fire as many as you have in the same Turn.
+
+- name: Heavy Arms Integration
+  group: combat
+  cost: 10000
+  rarity: Super Luxury
+  needs: Heavy Frame
+  frame: heavy
+  adds: { armSlots: 1 }
+  summary: "Internal weapons up to BODY 13, and +1 Option Slot in each arm."
+  text: |-
+    The ACPA’s arm slots are reconstructed to support weapons with a BODY requirement up to 13, which use 6 Option Slots each. Raises the ACPA’s Arm Option Slots capacity by 1 point. Limited to Heavy Frames.
+
+- name: Quadruple Arms
+  group: combat
+  cost: 10000
+  rarity: Super Luxury
+  needs: Artificial Shoulder Mount
+  adds: { arms: 2 }
+  summary: "Two more arms, with their own Option Slots."
+  text: |-
+    The ACPA is retrofitted with two additional arms with the same Option Slots capacity as the two basic arms. Requires an [Artificial Shoulder Mount](/cyberpunk/cyberware/cyberarms/#artificial-shoulder-mount).
+
+# Systems
+
+- name: Energy Reserves
+  group: systems
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Two more batteries, 12 hours each."
+  text: |-
+    Equips the ACPA with 2 additional batteries. The next battery automatically takes over when the previous one is depleted or destroyed. A single battery lasts for 12 hours.
+
+- name: ECM Module (Jammer)
+  group: systems
+  cost: 5000
+  rarity: Luxury
+  summary: "Jams electronics within 100 m/yds for a minute."
+  text: |-
+    Electronic Countermeasures Module. Using massive electromagnetic interference, the ACPA scrambles any electronic communication around itself on command. Smart weapons, cybereyes (outside of regular vision), targeting scopes, tracking devices and radio communications become unusable. Works in a 100 m/yds radius for 1 minute. Recharges in 1 hour. The unit cannot use it at the same time as [EC-CM](#ec-cm-module-burner).
+
+- name: EC-CM Module (Burner)
+  group: systems
+  cost: 5000
+  rarity: Luxury
+  summary: "Talk through jamming, up to 50 m/yds."
+  text: |-
+    Electronic Counter-Countermeasures Module. The system uses extremely precisely tuned interference waves to burn through [ECM](#ecm-module-jammer) jamming. Allows for electronic communication within a 50 m/yds range despite active jamming. Recharges in 1 hour. The unit cannot use it at the same time as ECM.
+
+- name: Combat Grid
+  group: systems
+  cost: 10000
+  rarity: Super Luxury
+  summary: "Share your Sensory Suites with the rest of the squad."
+  text: |-
+    The ACPA is connected to a neural transmission shared by a group. As long as the ACPA stays within 50 m/yds of another ACPA in the same Combat Grid, they can access each other’s Sensory Suite. This communication is considered Scrambled, and understanding it would require codes usually established before the mission.
+
+- name: Artificial Intelligence
+  group: systems
+  cost: 10000
+  rarity: Super Luxury
+  summary: "The suit defends itself and does simple tasks without you."
+  text: |-
+    The mainframe is hardwired with an independent AI that can defend itself or perform rudimentary tasks requiring a Skill Check in the absence or unconsciousness of a Pilot. It has a Skill Base of 10 for DEX and REF Skills, and a Skill Base of 4 for TECH and INT Skills. The AI cannot attempt COOL, EMP or WILL Skills. It has a MOVE of 4/6/8 for Light/Medium/Heavy Frames respectively.
+
+    The AI will respond only to tasks given by the designated Pilot, who can transfer clearance to another person. The AI can be fooled with a successful DV21 Acting Check.
+
+- name: Ghost Cloaking
+  group: systems
+  cost: 10000
+  rarity: Super Luxury
+  summary: "Stay still for a minute and become almost invisible."
+  text: |-
+    The plating is reshaped to disperse electromagnetic waves, and lined with light-reactive stealth imaging nanomachines. After not moving an inch for a minute, the ACPA can activate the cloak, becoming almost invisible, even to LL/IR/UV or Radar/Sonar users, unless they succeed at a DV19 Perception Check. Cloaking is deactivated immediately upon any sort of movement.
+
+- name: Tandem Mind Link
+  group: systems
+  cost: 10000
+  rarity: Super Luxury
+  summary: "Two Pilots in one suit."
+  text: |-
+    The Sarcophagus is redone to fit a double pilot seat. Both Pilots are linked to the machine’s mainframe and can either proceed with their separate Actions using different arms, or do a single Action together using their Mind Link. When using an Action together they proceed with the higher score one of them rolled.

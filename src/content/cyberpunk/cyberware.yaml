@@ -3,9 +3,10 @@
 #   name:     the cyberware
 #   type:     where it goes: fashionware, neuroport, neural-foundation, neuralware, chipware or speedware (all five
 #             show on the neuralware page), optics-foundation or cyberoptics (both on the cyberoptics page),
-#             audio-foundation or cyberaudio (both on the cyberaudio page), internal, external, cyberarm,
-#             cyberfinger (shows on the cyberarms page), cyberleg, or cyberlimb (shows on both the cyberarms and
-#             the cyberlegs pages)
+#             audio-foundation or cyberaudio (both on the cyberaudio page), internal, external,
+#             arm-foundation, cyberarm or cyberfinger (all three on the cyberarms page),
+#             leg-foundation or cyberleg (both on the cyberlegs page), or cyberlimb (shows on both the cyberarms
+#             and the cyberlegs pages)
 #   also:     a second type, for a piece that shows in two places, like the MicroWaldo (optional)
 #   borgware: true if it counts as Borgware, which tags it and shows the enhancements that fit any Borgware (optional)
 #   cost:     eurobucks, or two prices in brackets, like [500, 1000]
@@ -1069,12 +1070,12 @@
 - name: Ocular Drone
   type: cyberoptics
   install: Clinic
-  cost: 5000
+  cost: 1000
   rarity: Luxury
   hl: 1d6
-  summary: Your eye comes out and flies as a Dragonfly drone.
+  summary: Your eye comes out and flies as a drone you can upgrade.
   text: |-
-    **Cybereye Option.** Turns one Cybereye into a flying drone. It has the stats and abilities of a Dragonfly drone. Can be manually controlled without an Agent. You suffer the effects of the Lost Eye Critical Injury (no damage) while the eye is outside of your skull. **Requires a [Cybereye](#cybereye). Cannot be installed in Smart Glasses.**
+    **Cybereye Option.** Turns one Cybereye into a flying drone. It’s an [Agent Drone](/cyberpunk/drones/building/#drone-core) with the Air Movement System (6 MOVE, 15 SDP), 2 Upgrade Slots and no upgrades, which you buy and install as on any other drone. It can’t take [Heavy Duty](/cyberpunk/drones/upgrades/#heavy-duty), [Saddle](/cyberpunk/drones/upgrades/#saddle) or [Simulacrum Form](/cyberpunk/drones/upgrades/#simulacrum-form). Can be manually controlled without an Agent. You suffer the effects of the Lost Eye Critical Injury (no damage) while the eye is outside of your skull. **Requires a [Cybereye](#cybereye). Cannot be installed in Smart Glasses.**
 
 - name: Radiation Detector
   type: cyberoptics
@@ -2076,6 +2077,487 @@
 
     After 10 minutes without strenuous activity, nanomachines present repair both the body and head location of the FleshWeave to full SP.
 
+- name: Artificial Shoulder Mount
+  type: arm-foundation
+  borgware: true
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: Fits 2 more Cyberarms under your first pair. Only one per person.
+  text: |-
+    **Borgware.** User can mount 2 Cyberarms under first set of arms. User can only have one Artificial Shoulder Mount installed.
+
+- name: Cyberarm
+  type: arm-foundation
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: A replacement arm with 4 option slots and a Standard Hand.
+  text: |-
+    **Replacement arm.** Does not have to be paired. **A Cyberarm has 4 Option Slots for Cyberarm or Cyberlimb Options,** and each comes pre-installed with a Standard Hand that doesn’t cost any Humanity Loss or take up a Cyberarm Option Slot.
+
+- name: Dorado Industries Champion Arms
+  type: arm-foundation
+  install: Hospital
+  cost: 3000
+  rarity: Luxury
+  hl: 4d6
+  summary: A pair of arms with 3 option slots each. +1 with one Martial Art.
+  text: |-
+    **Paired cyberarms.** They must be installed together to count as a single item for the purpose of Cost and Humanity Loss but not Critical Injuries or Repair.
+
+    Each Cyberarm has 3 Option Slots for Cyberarm or Cyberlimb options. +1 to all skill checks with one Martial Art chosen at creation.
+
+- name: Dynalar Modular Finger Enthusiast Cyberhand
+  type: arm-foundation
+  borgware: true
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 4d6
+  summary: A hand with room for 8 Cyberfingers. Takes 2 slots.
+  text: |-
+    When you love your Cyberfingers, picking and choosing which to install can be agony. But don’t worry! With the latest in Dynalar cybernetic technology you can bypass mortal limits and dial your cyberfingers straight up to eight per hand.
+
+    **Borgware. Cyberarm Option.** Requires 2 Option Slots. Contains space for up to 8 Cyberfingers. Each purchase comes with 8 Standard Cyberfingers. Additional Cyberfingers are sold separately.
+
+- name: Modular Finger Cyberhand
+  type: arm-foundation
+  install: Hospital
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: A hand with room for 5 Cyberfingers. Can go in a meat arm.
+  text: |-
+    You want Cyberfingers? You’ll need one of these. Maybe two. Hell, maybe four. One for every arm!
+
+    **Cyberarm Option.** Can be installed as the only piece of cyberware in a meat arm. Contains space for up to 5 Cyberfingers. Each purchase comes with five Standard Cyberfingers. Additional Cyberfingers are sold separately.
+
+- name: Neo-Soviet Cyberarm
+  type: arm-foundation
+  install: Hospital
+  cost: 100
+  rarity: Premium
+  hl: 2d6
+  summary: A cheap arm with 3 option slots that can’t hide anything. Wants BODY 8.
+  text: |-
+    From the Neo-Soviet back catalog, get some of Mother Russia’s finest (and oldest) cyberware. Why pay astronomical prices when you can get it cheap and look Bolshevik chic at the same time?
+
+    **Replacement arm.** Does not have to be paired. A Neo-Soviet Cyberarm has 3 Option Slots for Cyberarm or Cyberlimb options and comes preinstalled with a Standard Hand that doesn’t cost any Humanity Loss or take up a Cyberarm option slot. Without BODY 8 or higher, you take −1 to all rolls that require this arm.
+
+    All options installed in the arm are always visible to the naked eye when uncovered due to its inefficient and bulging design. This includes weapon options that would be considered concealed in other Cyberarms. The Neo-Soviet Cyberarm is always distinguishable as a Cyberarm, even if covered with Realskinn™.
+
+- name: Standard Hand
+  type: arm-foundation
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6/2 rounded up
+  summary: A normal hand. Takes no option slot.
+  text: |-
+    Resembles a normal hand. If installed into a meat arm, a standard hand doesn’t count towards the number of pieces of cyberware installed in a meat arm. **Doesn’t take up a Cyberarm Option Slot.**
+
+- name: Radline Blitzkrieg Arc-Thrower Cyberarm
+  type: arm-foundation
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: Your arm is a lightning shotgun that knocks people out. No hand, no option slots.
+  text: |-
+    The Radline Blitzkrieg Arc-Thrower uses a low-energy laser to ionize an air-path and then releases a high-volt, medium-amp artificial lightning bolt to blast a wide swath of electric mayhem in front of it.
+
+    Don’t let the lack of a hand on the latest model put you off putting the power of Zeus at the end of your arm, though! Radline’s patented MagnaSlot technology means you can easily eject a spent BatteryBrick with a thought and then slot a new one by pressing the arm’s power port to a spare tucked away on your belt.
+
+    **Cyberarm.** Does not have to be paired. Has 0 Option slots for Cyberarm or Cyberlimb Options. Does not include a hand and thus cannot hold anything. This custom-built cyberarm is a One-Handed Exotic Poor Quality Shotgun fired with the Heavy Weapons Skill instead of the Shoulder Arms Skill.
+
+    Mechanically, the Arc-Thrower is a Shotgun that can only fire using the Shotgun Shell alternate firing mode, except that it deals 4d6 instead of 3d6 damage. Additionally, instead of using ammunition, whenever this weapon is fired, it drains one of 32 charges from its easily rechargeable (1 hour) proprietary Radline MagnaSlot BatteryBrick (100eb, included with every purchase).
+
+    Damage dealt by this weapon cannot cause a Critical Injury and does not ablate armor. If damage dealt by this weapon would reduce a target to under 1 HP, they are instead Unconscious at 1 HP. This weapon’s battery pack can be ejected and reloaded as an Action even without a free hand.
+
+- name: Radline “Disintegrator” Laser Cannon Cyberarm
+  type: arm-foundation
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: Your arm is a laser cannon, from 1d6 to 5d6, that sets people on fire. No hand, no option slots.
+  text: |-
+    **Cyberarm.** Does not have to be paired. It has 0 Option Slots for Cyberarm or Cyberlimb options. Does not include a hand and thus cannot hold anything. This custom-built Cyberarm is a Poor Quality One-Handed Exotic Shotgun that can only fire using the Shotgun Slug firing mode. It is fired with the Heavy Weapons Skill instead of the Shoulder Arms Skill. Instead of using ammunition, it drains charges from its 32-charge, easily rechargeable (1 hour) proprietary Radline MagnaSlot BatteryBrick battery pack, included with every purchase. Additional MagnaSlot BatteryBrick battery packs cost 100eb (Premium). This weapon’s battery pack can be ejected and reloaded as an Action even without a free hand.
+
+    Before shooting, the user can adjust the weapon’s damage from 1d6 to 5d6. Each d6 consumes one charge from its battery pack. Additionally, whenever you damage a target through their armor using this weapon, you ignite the target Mild On Fire. Multiple instances of this effect cannot stack.
+
+- name: Rocklin Augmentics Atlas Cyberarm
+  type: arm-foundation
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: An Excellent Quality arm with 5 option slots.
+  text: |-
+    **Replacement Arm.** Does not have to be paired. This Excellent Quality Cyberarm has 5 Option Slots for Cyberarm or Cyberlimb options. The Cyberarm comes preinstalled with a Standard Hand that doesn’t cost any Humanity Loss or take up a Cyberarm Option Slot.
+
+- name: Arasaka Crossbow Syringe
+  type: cyberarm
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: An Airhypo with 4 drugs that can also shoot them up to 25 m/yds. Takes 2 slots.
+  text: |-
+    Once, an Arasaka Security bodyguard was pinned down by heavy automatic fire, and was unable to attend their client’s need for a medical stimulant in time before they succumbed to their anaphylactic shock from choking on a genetically engineered shrimp amid the chaos. Arasaka engineers were told to ensure such a failure never happened again, and so they went to work developing a brand new cybernetic implant intended to provide a longer range for medical care. The additional outcome of also creating a highly secretive, hard to spot, fluid-variable ranged dispenser of lethal poison was surely accidental and in no way the primary goal of the project. Nevertheless, the Crossbow Syringe has rapidly proven itself highly capable of dispensing chemical compounds of all kinds to any client or target — without needing to get too close.
+
+    **Cyberarm Option.** Requires 2 Option Slots. An Airhypo connected to an internal storage tank holding 3 additional drugs or pharmaceuticals (4 total), with the user choosing which is loaded whenever the Airhypo is used. This Airhypo can be successfully concealed without a Check and can be drawn and stowed without an Action. While the Airhypo is “popped up,” the user can’t hold anything in this arm’s hand. Additionally, while the Airhypo is popped up, the user can fire a coated auto-injecting needle (10eb per 10) out of the Airhypo like it was a Crossbow, consuming the selected drug dose, to a maximum range of 25 m/yds, using the Handgun skill for the attack check. If this attack lands, the target takes no damage, but is subject to any possible effects of the drug or pharmaceutical the needle was coated in. The needle is still subject to the standard Airhypo rules in relation to Pharmaceuticals. Reloading the Airhypo with one of these needles does not take an Action.
+
+- name: Big Knucks
+  type: cyberarm
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: A Medium Melee Weapon in your knuckles. Can go in a meat arm.
+  text: |-
+    **Cyberarm Option.** Armored knuckles. A Medium Melee Weapon (2d6 damage, 2 ROF) that can be successfully concealed without a Check. When wielded as a weapon, user can’t hold anything in this arm’s hand. **Can be installed as the only piece of Cyberware in a meat arm.**
+
+- name: Bionic Joints
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: +1 to Autofire with that arm. Requires BODY 5. Takes 2 slots.
+  text: |-
+    **Cyberarm Option.** **Requires BODY 5.** Grants a +1 to Autofire checks made with the arm attached with this upgrade. **Requires one Cyberarm to use with an SMG, or two Cyberarms to use with an Assault Rifle and must be paired. This upgrade takes up 2 Option Slots.**
+
+- name: ChainRipp
+  type: cyberarm
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 4d6
+  summary: A chainsaw in your wrist, a Very Heavy Melee Weapon. Takes 4 slots.
+  text: |-
+    The original cyberweapon of mass destruction is back! This ultimate arm ripper consists of a high-speed chainsaw with replaceable ferro-ceramic teeth, all installed in a retractable sheath in the wrist. For added efficiency and industrial chic, an exhaust port near the elbow ensures the arm won’t overheat while you’re chewing your way through a pack of gangers.
+
+    **Cyberarm Option.** A One-Handed Very Heavy Melee Weapon is installed in a cyberarm so that it can be drawn and stowed without an Action. While “popped up” the user can’t hold anything in this arm’s hand. Once drawn, as an Action, it can be revved up and, once revved, it will remain so until stowed or revved down as an Action. While revved, the ChainRipp is an Excellent Quality One-Handed Exotic Very Heavy Melee Weapon. Takes 4 option slots.
+
+- name: Cyberdeck
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: Your own Cyberdeck built into the arm, with 1 extra slot. Takes 3 slots.
+  text: |-
+    **Cyberarm Option.** Cyberdeck permanently installed into the user’s Cyberarm. A Cyberdeck must be provided by the user at the time of installation. In addition to never accidentally misplacing your Cyberdeck, integration into a Cyberarm gives any Cyberdeck 1 extra slot that can be used for either Programs or Hardware. This is a permanent upgrade. Attempting to uninstall the Cyberdeck from the Cyberarm breaks it beyond repair, but any Programs or Hardware on it could be easily recovered. **Requires a Cyberarm and takes 3 Option Slots.**
+
+    Cyberdeck still requires Interface Plugs and Neural Link to be operated by the user.
+
+- name: Cybermatrix Gang Jazzler
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Your Choke can knock someone out, whatever their HP. Can go in a meat arm.
+  text: |-
+    Does choking a target into unconsciousness take too long? Then you need the Gang Jazzler! Just press the Jazzler into your prey’s neck, and you’ll be able to deliver a shock right through their spinal nerves and into their brain. They’ll pass out faster, allowing you to take your time snagging their belongings without fear of reprisal. Plus, you won’t have to kill them, since they’ll be too unconscious to fight back.
+
+    The Gang Jazzler’s a win-win for mugger and mugee alike!
+
+    **Cyberarm Option.** Powerful electrode needle that can be concealed within the arm without a check. When a user Chokes a target during a Grapple, instead of dealing damage, they may expend the entirety of a 50eb (Costly) easily rechargeable battery pack (1 hour) concealed within the arm, forcing the target to attempt a DV13 Resist Torture/Drugs Check.
+
+    If the target fails, they go Unconscious regardless of their Hit Point total. This unconsciousness lasts for one minute. Can be installed as the only piece of Cyberware in a meat arm.
+
+- name: Cyberpillow
+  type: cyberarm
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 0
+  summary: A pillow in your arm, for naps.
+  text: |-
+    That gun on your hip won’t save you in the time you need it to if you got no sleep last night. Nap or die. Which is it gonna be, choom? These pop right out of your cyberarm, so you’re always ready. With the high quality CapsuleCo pillows inside, it’ll put you right out.
+
+    **Cyberarm Option.** While moisture wicking and comfortable, a Cyberpillow provides no benefit other than making it easier to take a nap wherever you want. Multiple installations do nothing except make it slightly easier to get a nap in. **Requires a Cyberarm.**
+
+- name: Draco Twinfire Launcher
+  type: cyberarm
+  install: Clinic
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: An Excellent Quality Assault Rifle with explosive slugs. Takes 3 slots.
+  text: |-
+    On occasion, even Militech sees the need for small-scale explosive weaponry, and as such designed the Draco Twinfire for their special forces divisions. The custom mini-explosive slugs can easily break open basic security doors and provide a small squad a bit of extra firepower without all that nasty — and expensive — property damage. The only easy way to even the playing field with this cutting-edge corpo-chrome is to get one yourself, which’ll burn quite the hole in your wallet.
+
+    **Cyberarm Option.** Requires 3 Option Slots. An Excellent Quality Assault Rifle with a Smartgun Link and a 4-round magazine that is incompatible with all other weapon attachments, has a maximum range of 50 m/yds, and cannot make Aimed Shots is installed into the Cyberarm. This rifle fires proprietary ammunition (50eb per round) which functions like Armor-Piercing Ammunition (Ablates 1 additional point of SP, for 2 Total) and functions like an Explosive when interacting with Cover. The user can choose to fire one or both barrels on any attack. When firing both barrels, this rifle expends 2 rounds at once and deals an additional 1d6 damage (6d6). This rifle can be successfully concealed without a Check and can be drawn and stowed without an Action. While the rifle is “popped up,” the user can’t hold anything in this arm’s hand.
+
+- name: Dynalar Picasso Cyberhand
+  type: cyberarm
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: +2 to Paint/Draw/Sculpt. Can go in a meat arm.
+  text: |-
+    **Cyberarm Option.** Replaces Standard Hand. It cannot be installed with any other Cyberhand. Can be installed as the only piece of cyberware in a meat arm. +2 to Paint/Draw/Sculpt Checks.
+
+- name: Extendo Arm
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: Your arm stretches up to 4 m/yds, enough to hit people.
+  text: |-
+    **Cyberarm Option.** Allows the arm to stretch out up to 4 m/yds. Can be used to make attacks or manipulate objects at a distance. Grab, Choke, Throw or Martial Arts cannot be used while an arm is extended. **Requires a Cyberarm.**
+
+- name: Fingerprint Forger
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: Copies someone’s fingerprints in 5 minutes. Can go in a meat arm.
+  text: |-
+    **Cyberarm Option.** Can copy someone else’s fingerprints by studying them for 5 minutes. **Can be installed as the only piece of Cyberware in a meat arm.**
+
+- name: Flashbulb
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Blinds someone within 25 m/yds for 1 minute. Takes 2 slots.
+  text: |-
+    While they’re blinking away the tears leaking from their eyes, you’ll be making a clean getaway.
+
+    **Cyberarm Option.** Requires 2 Option Slots. As an Action, a user can force a target with functional meat eyes or cyberoptics within 25 m/yds to make a DV15 Resist Torture/Drugs Check. No Check is required for this Action. If the target fails, they suffer the Damaged Eye Critical Injury for 1 minute. Sufficient protection, such as an Anti-Dazzle Cybereye option, protects against this effect.
+
+- name: Gorilla Arm
+  type: cyberarm
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: A Heavy Melee Weapon fist, and you wield weapons as if you had BODY 11. Takes 2 slots.
+  text: |-
+    Classic and reliable hard labor enhancements for cyberarms.
+
+    **Cyberarm Option. Requires 2 Cyberarm Option Slots.** This reinforced fist can be wielded as an Excellent Quality Heavy Melee Weapon. The user may wield weapons in this arm’s hand as if they had BODY 11. When purchased twice and installed in two separate Cyberarms, the user can also pry open doors/move Thick Cover, Choke, and Slam as if they had BODY 11.
+
+- name: Grapple Hand
+  type: cyberarm
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: A grapple that reaches 30 m/yds and pulls you up.
+  text: |-
+    **Cyberarm Option.** User, as an Action, can fire a rocket propelled grapple that will attach securely to any Thick cover up to 30 m/yds away. Line can only support two times the user’s body weight, and has 10 HP.
+
+    The user negates the normal movement penalty for climbing when they climb this line, and can retract the line without an Action, including as they climb. When used as a grapple, user can’t hold anything in this arm’s hand. Ineffective as a weapon and cannot be used to make the Grab Action. **Requires a Cyberarm.**
+
+- name: Integrated Cyberdeck Upgrade
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: 1 more slot for the Cyberdeck in the same arm.
+  text: |-
+    Didn’t have enough oomph to ace the NET Architecture on your last Netrun? Add an extra slot to your arm’s Cyberdeck and it won’t happen again.
+
+    **Cyberarm Option.** Upgrades a user’s already Cyberarm-integrated Cyberdeck with one extra slot that can be used for either Programs or Hardware.
+
+    Can only upgrade a Cyberarm-integrated Cyberdeck installed on the same Cyberarm.
+
+- name: Mantis Blade
+  type: cyberarm
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 4d6
+  summary: A hidden Heavy Melee Weapon. With two you climb at full speed. Takes 2 slots.
+  text: |-
+    These iconic arm blades are designed with lethality and concealment in mind. As effective as they are flashy.
+
+    **Cyberarm Option. Requires 2 Cyberarm Option Slots.** A One-Handed Excellent Quality Heavy Melee Weapon that can be successfully concealed without a Check and can be drawn and stowed without an Action. While the weapon is “popped up,” the user can’t hold anything in this arm’s hand. When purchased twice and installed in two separate Cyberarms, the user can negate the normal movement penalty for climbing while they have both weapons popped up.
+
+- name: Medscanner
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: +2 to First Aid and Paramedic. Takes 2 slots.
+  text: |-
+    **Cyberarm Option.** Scanner with external probes and contacts diagnoses injury and illness, assisting user in medical emergencies not requiring the Surgery Skill. User adds +2 to their First Aid and Paramedic Skills. **Requires a Cyberarm and takes 2 Option Slots.**
+
+    Multiple installations of this option provide user no additional benefit.
+
+- name: Microvibration Generator
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Your melee attacks ignore armor lower than SP7. Requires REF 6. Takes 2 slots.
+  text: |-
+    **Cyberarm Option.** **Requires REF 6.** Damage dealt by the user’s melee attacks ignores the target’s armor entirely if it’s lower than SP7. **Requires a Cyberarm and takes up 2 Option Slots.**
+
+- name: Monowire
+  type: cyberarm
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: A hidden whip that hits from 6 m/yds and gives you two picks of Critical Injury.
+  text: |-
+    Whip-like monofilament wire with a cutting edge only a molecule wide.
+
+    **Cyberarm Option.** Monofilament whip that can be concealed successfully without a check. One-Handed Exotic Heavy Melee Weapon capable of making melee attacks from up to 6 m/yds (3 squares) away. Whenever a Monowire causes a Critical Injury, the aggressor rolls twice on the Critical Injury table and chooses their favorite option for their victim to suffer.
+
+- name: PersonalPak KibbleWarmer
+  type: cyberarm
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: A tiny oven in your forearm that toasts kibble.
+  text: |-
+    Look, I love those Oasis Kibble Cylinders. Hell, I chow down on one whenever my Agent tells me I’m working too much again, just to take a break! And they are much better warm. I like mine a little burnt to be honest, just to get those nice defined grill lines on each nugget. You’re gonna want this product, I promise.
+
+    **Cyberarm Option.** Small cylindrical rotisserie oven installed in the forearm, sized to fit a PersonalPak Kibble cylinder and warm it to exactly the right toasty temperature for crispy enjoyment. **Requires a Cyberarm.**
+
+- name: Popup Grenade Launcher
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: A hidden launcher with one grenade. Takes 2 slots.
+  text: |-
+    **Cyberarm Option.** A One-Handed Grenade Launcher with only a single grenade in its magazine that is incompatible with all Weapon Attachments except Smartgun Link is installed into the Cyberarm. Launcher can be successfully concealed without a Check and can be drawn and stowed without an Action. While the weapon is “popped up,” the user can’t hold anything in this arm’s hand. **Requires a Cyberarm and takes 2 Option Slots.**
+
+- name: Popup Melee Weapon
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Hides a Light, Medium or Heavy Melee Weapon. Takes 2 slots.
+  text: |-
+    **Cyberarm Option.** A One-Handed Light, Medium, or Heavy Melee Weapon (that need not be concealable before its installation) is installed in a Cyberarm so that it can be successfully concealed without a roll, and can be drawn and stowed without an Action. While the weapon is “popped up,” the user can’t hold anything in this arm’s hand. **Requires a Cyberarm and takes 2 Option Slots.**
+
+- name: Popup Net Launcher
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Shoots a net that holds someone in place. Takes 3 slots.
+  text: |-
+    Every good bounty hunter knows sometimes you need to bring them back alive. When you want to stuff something absolutely non-lethal into your Cyberarm, try Pursuit Security Inc.’s Popup Net Launcher.
+
+    **Cyberarm Option. Requires 3 Option Slots.** An Exotic one-handed net launcher is installed in the Cyberarm. The net launcher holds 1 net in its magazine, and fires at 1 ROF using the Shoulder Arms Skill and the Shotgun Slug Range table, except that it cannot hit a target farther than 25 m/yds away. The net launcher can be successfully concealed without a Check and can be drawn and stowed without an Action. While the weapon is “popped up,” the user can’t hold anything in this arm’s hand.
+
+    On a hit, the net grapples the target. Only one net can grapple a target at a time. While grappled by the net, the target cannot use their Move Action. The target in the net can’t make use of a weapon that requires two hands and takes a −2 to all physical Actions for as long as they remain in the net. The net has 15 HP and is destroyed beyond repair when it reaches 0 HP. Firing a ranged weapon into a deployed net from outside of it will equally damage the net and the target grappled by it. Escaping the net requires a DV13 Contortionist Check, which can only be attempted by the target inside the net, or a DV13 Brawling Check which can be attempted by anyone. Succeeding at either of these destroys the net beyond repair. Replacement nets are 50eb (Costly) each.
+
+- name: Popup Ranged Weapon
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Hides your own One-Handed Ranged Weapon. Takes 2 slots.
+  text: |-
+    **Cyberarm Option.** A One-Handed Ranged Weapon (that need not be concealable before its installation) provided by the user is permanently installed into the Cyberarm (along with any weapon attachments attached to it) so that it can be successfully concealed without a Check, and can be drawn and stowed without an Action. While the weapon is “popped up,” the user can’t hold anything in this arm’s hand. **Requires a Cyberarm and takes 2 Option Slots.**
+
+- name: Popup Shield
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: A Bulletproof Shield that folds out of your arm. Takes 3 slots.
+  text: |-
+    **Cyberarm Option.** A Bulletproof Shield which is concealed while it is folded inside the Cyberarm. It can be drawn or stowed without an Action, provided that the shield has more than 0 HP. When extended, you can’t use the Cyberarm to do anything else other than serve as a shield, and you can’t hold anything in that Cyberarm’s hand other than the shield. The Bulletproof Shield installed inside your Cyberarm is easily removable and replaceable with another Bulletproof Shield, for ease of cleaning and repair. **Requires a Cyberarm and takes 3 Option Slots.**
+
+- name: Popup Shotgun
+  type: cyberarm
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: A hidden shotgun with 2 shots. Takes 3 slots.
+  text: |-
+    Why carry a boomstick when you can be a boomstick? We’ve got a nice crate full of Popup Shotguns made by some of the finest Techs in Night City.
+
+    **Cyberarm Option. Requires 3 Option Slots.** A shotgun with 2 shots in its magazine that is incompatible with all weapon attachments except Smartgun Link is installed into the Cyberarm. The shotgun can be successfully concealed without a Check and can be drawn and stowed without an Action. While the weapon is “popped up,” the user can’t hold anything in this arm’s hand.
+
+- name: Power Fist
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: A Heavy Melee Weapon that uses Brawling. Takes 2 slots.
+  text: |-
+    **Cyberarm Option.** Adds hydraulic pistons and spiked knuckles to the cyberarm’s hand, for concrete-shattering punches. A One-Handed Heavy Melee Weapon (3d6 damage, 2 ROF). It is used with the Brawling Skill instead of the Melee Weapons Skill. When wielded as a weapon, the user cannot hold anything in this arm’s hand. Requires a Cyberarm and takes 2 Option Slots. Cannot be concealed.
+
+- name: Projectile Launch System
+  type: cyberarm
+  borgware: true
+  install: Clinic
+  cost: 1000
+  rarity: Expensive
+  hl: 4d6
+  summary: A hidden launcher for one rocket or grenade. Takes 2 slots.
+  text: |-
+    A versatile explosive launcher in the palm of your hand (more or less literally).
+
+    **Cyberarm Option. Borgware. Requires 2 Cyberarm Option Slots.** A One-Handed Rocket Launcher/Grenade Launcher with a single rocket/grenade in its magazine is installed into the Cyberarm. It is incompatible with all weapon attachments except a Smart Rebuild.
+
+    When loaded with a Rocket, it acts as a Rocket Launcher. When loaded with a Grenade, it acts as a Grenade Launcher. It can be successfully concealed without a Check and can be drawn and stowed without an Action.
+
+    While the weapon is “popped up,” the user can’t hold anything in this arm’s hand.
+
+- name: Psiberstuff Watch-Man
+  type: cyberarm
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: An Agent with a flip-up screen in your arm.
+  text: |-
+    **Cyberarm Option.** A fully functional Agent (see CP:R page 352) with a flip-up screen built into the cyberarm.
+
+- name: Pursuit Security Inc. Personal Shredder
+  type: cyberarm
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: A paper shredder in your arm.
+  text: |-
+    Secrecy is paramount, so why are you assuming your company shredder isn’t spying on you too? You know you’re just as likely to get hit by a jealous internal rival as you are to get taken out by a rival company. My advice is to, effective immediately, get real paranoid, real quick.
+
+    **Cyberarm Option.** Commercial grade cross cut shredder concealed within the cyberarm, complete with internal reservoir for storing shreds. **Requires a Cyberarm.**
+
+- name: Quick Change Mount
+  type: cyberarm
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 2d6
+  summary: Swap a Cyberarm with an Action, with no new Humanity Loss.
+  text: |-
+    **Cyberarm Option.** Cyberarm can be installed in an open socket or uninstalled with an Action. The first time you install a brand new Cyberarm, whether using a Quick Change Mount or otherwise, you always accrue Humanity Loss. Reattaching one you’ve already used before with a Quick Change Mount does not do this. **Requires a Cyberarm.**
+
 - name: Rebuttal
   type: cyberarm
   install: Clinic
@@ -2086,6 +2568,87 @@
   text: |-
     **Cyberarm Option.** Whenever you successfully evade a melee attack using a Skill that is not Evasion, you can instantly take a free Choke Action against your attacker, even if you aren’t in a Grapple with them. You can only trigger this effect off of the Evasion Skill if you took a -2 penalty to your Check. This effect has a one minute cooldown.
 
+- name: Remote Hand
+  type: cyberarm
+  install: Clinic
+  cost: 1000
+  rarity: Expensive
+  hl: 1d6
+  summary: Your hand comes off and walks around as a drone you can upgrade.
+  text: |-
+    **Cyberarm Option.** Turns one hand into a walker drone. It’s an [Agent Drone](/cyberpunk/drones/building/#drone-core) with the Ground Movement System (4 MOVE, 30 SDP), 2 Upgrade Slots and no upgrades, which you buy and install as on any other drone. It can’t take [Heavy Duty](/cyberpunk/drones/upgrades/#heavy-duty), [Saddle](/cyberpunk/drones/upgrades/#saddle) or [Simulacrum Form](/cyberpunk/drones/upgrades/#simulacrum-form). Can be manually controlled without an Agent. You suffer the effects of the Dismembered Hand Critical Injury (no damage) while the hand is detached from your arm. **Can be installed as the only piece of Cyberware in a Standard Hand. Cannot be installed in a Battleglove.**
+
+- name: Rippers
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: A Medium Melee Weapon in your fingernails. Can go in a meat arm.
+  text: |-
+    **Cyberarm Option.** Extendable Carbo-glass fingernails. A Medium Melee Weapon (2d6 damage, 2 ROF) that can be successfully concealed without a Check. When wielded as a weapon, user can’t hold anything in this arm’s hand. **Can be installed as the only piece of Cyberware in a meat arm.**
+
+- name: Scratchers
+  type: cyberarm
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6/2 rounded up
+  summary: A Light Melee Weapon in your fingernails. Can go in a meat arm.
+  text: |-
+    **Cyberarm Option.** Carbo-glass artificial fingernails that cut on a diagonal slice. A Light Melee Weapon (1d6 damage, 2 ROF) that can be successfully concealed without a Check. When wielded as a weapon, user can’t hold anything in this arm’s hand. **Can be installed as the only piece of Cyberware in a meat arm.**
+
+- name: Shoulder Cam
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: A hidden camera in your shoulder that follows what it films. Takes 2 slots.
+  text: |-
+    **Cyberarm Option.** Camera in a popup in the user’s shoulder that tracks independently of the user and records video and audio to an onboard Memory Chip or a linked Agent. Camera can be successfully concealed without a Check and can be drawn and stowed without an Action. **Requires a Cyberarm and takes 2 Option Slots.**
+
+- name: Slice ‘N Dice
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: A Medium Melee Weapon in your thumb. Can go in a meat arm.
+  text: |-
+    **Cyberarm Option.** Monofilament whip implanted in the user’s thumb. A Medium Melee Weapon (2d6 damage, 2 ROF) that can be successfully concealed without a Check. When wielded as a weapon, user can’t hold anything in this arm’s hand. Can be installed as the only piece of Cyberware in a meat arm.
+
+- name: Subdermal Grip
+  type: cyberarm
+  also: neuralware
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: Use Smartguns without Interface Plugs. Can go in a meat arm.
+  text: |-
+    **Cyberarm Option. Neuralware Option.** Subdermal plate under the palm allows user to make use of Smartguns. A cost-effective alternative to Interface Plugs. **Can be installed as the only piece of Cyberware in a meat arm. Requires Neural Link and takes up a Neuralware Option Slot.**
+
+- name: Synthlink
+  type: cyberarm
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: +1 to Play Instrument.
+  text: |-
+    **Cyberarm Option.** +1 to Play Instrument when playing any musical instrument. **Requires a Cyberarm.**
+
+- name: Techscanner
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: +2 to seven tech Skills. Takes 2 slots.
+  text: |-
+    **Cyberarm Option.** Scanner diagnoses a wide variety of machinery and electronics, assisting the user in repairs or other technical work. User adds +2 to their Basic Tech, Cybertech, Land Vehicle Tech, Sea Vehicle Tech, Air Vehicle Tech, Electronics/Security Tech, and Weaponstech Skills. **Requires a Cyberarm and takes 2 Option Slots. Multiple installations of this option provide user no additional benefit.**
+
 - name: Titanic Magazine
   type: cyberarm
   install: Clinic
@@ -2095,3 +2658,655 @@
   summary: Hook a weapon to your arm to double its magazine. Drop it and the ammo spills.
   text: |-
     **Cyberarm Option.** As an Action, you can connect any (non-rocket launcher) weapon to this cyberware, doubling its magazine. However, if your weapon is disarmed or dropped from your hands, all of its ammo will spill out uselessly.
+
+- name: Tool Hand
+  type: cyberarm
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: A Techtool in your fingers. Can go in a meat arm.
+  text: |-
+    **Cyberarm Option.** Fingers contain screwdriver, wrench, small drill, etc. Never be without your Techtool! **Can be installed as the only piece of Cyberware in a meat arm.**
+
+- name: Wolvers
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: A Heavy Melee Weapon in your knuckles. Can go in a meat arm.
+  text: |-
+    **Cyberarm Option.** Extendable Carbo-glass claws in the knuckles. A Heavy Melee Weapon (3d6 damage, 2 ROF) that can be successfully concealed without a Check. When wielded as a weapon, user can’t hold anything in this arm’s hand. **Can be installed as the only piece of Cyberware in a meat arm.**
+
+- name: Extra-Jointed Cyberlimb Upgrade
+  type: cyberlimb
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: +2 to Contortionist for each limb that has it, up to +8.
+  text: |-
+    Medical scholars insist the human limb only has three points of articulation. Rocklin Augmentics respectfully disagrees. With this Cyberlimb upgrade you’ll bypass simple kinaesthetics and reach for the transhuman dream.
+
+    **Cyberlimb Option.** The user gets +2 bonus to their Contortionist Skill Checks. Only one can be installed per cyberlimb. A user can only benefit from four such Cyberlimbs at once for a total possible bonus of +8.
+
+- name: Hardened Shielding
+  type: cyberlimb
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 1d6
+  summary: EMP and Non-Black ICE can’t shut the limb down.
+  text: |-
+    **Cyberlimb Option.** Cyberlimb and installed options cannot be rendered inoperable by EMP effects, like Microwaver pulses, or Non-Black ICE Program effects. **Requires Cyberarm or Cyberleg.**
+
+- name: Heart of the Swarm
+  type: cyberlimb
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: A razor swarm lives in your limb and attacks for you. Requires a Drone Link.
+  text: |-
+    Name’s a little misleading. You’re not actually changing your heart, we’ll rather use some of your spare space within preferred limb to make a nice little home for a razor swarm. They’ll nest within you, ready to be released as a nasty surprise. Aren’t that cute?
+
+    **Cyberlimb Option.** Razor Swarm is a melee weapon not wielded by the user directly, but rather flying above ground as a single entity. It has a MOVE of 4 and covers a 2 m/yd (single square) area. Razor Swarm is controlled by a Meat Action and cannot be Tech Upgraded to be controlled by a NET Action. It can attack as a Very Heavy Melee Weapon or a Heavy Melee Weapon. You roll its attacks with your Melee Weapon Skill. **Requires [Drone Link](/cyberpunk/cyberware/neuralware/#drone-link).**
+
+- name: Hydraulic Rams
+  type: cyberlimb
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Punch or kick for 4d6 with this limb. Takes 2 slots.
+  text: |-
+    **Cyberlimb Option.** The user increases their Brawling and Martial Arts damage to 4d6 when using this limb. If the damage would already be 4d6 then there is no effect. **Requires a Cyberarm or Cyberleg and takes 2 Option Slots.**
+
+- name: Plastic Covering
+  type: cyberlimb
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 0
+  summary: A plastic coat in any color. Takes no slot.
+  text: |-
+    **Cyberlimb Option.** Plastic coating for Cyberlimb. Available in wide variety of colors and patterns. **Requires a Cyberarm or Cyberleg but does not take an Option Slot.**
+
+- name: Realskinn™ Covering
+  type: cyberlimb
+  install: Mall
+  cost: 500
+  rarity: Expensive
+  hl: 0
+  summary: Makes the limb look like skin. Takes no slot.
+  text: |-
+    **Cyberlimb Option.** Artificial skin coating for Cyberlimb. **Requires a Cyberarm or Cyberleg but does not take an Option Slot.**
+
+- name: Red Fog
+  type: cyberlimb
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: A fog that takes the air out of lungs, 3d6 straight to HP. Only hurts meat. Requires a Drone Link.
+  text: |-
+    Alternative take on the whole Heart of the Swarm thing. Allegedly it’s supposed to be non-lethal… I don’t know man, removing air from one’s lungs sounds pretty lethal for me.
+
+    **Cyberlimb Option.** Red Fog is a melee weapon not wielded by the user directly, but rather flying above ground as a single entity. It has a MOVE of 4 and covers a 2 m/yd (single square) area like a fog. Red Fog is controlled by a Meat Action and cannot be Tech Upgraded to be controlled by a NET Action. Anyone made of meat attacked with it must succeed at a DV15 Resist Torture/Drugs Check or is dealt 3d6 damage directly to their HP. Their armor isn’t ablated. Robots, Full Body Conversions, structures and vehicles aren’t affected. **Requires [Drone Link](/cyberpunk/cyberware/neuralware/#drone-link).**
+
+- name: Reinforced Cyberlimb Upgrade
+  type: cyberlimb
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: The limb can’t suffer a Broken Arm or Broken Leg.
+  text: |-
+    You’ve got a metal leg. Shouldn’t you be above the silly concerns of people with old-fashioned meat gams? With the Reinforced Cyberlimb Upgrade you can take a hammer blow straight to the kneecap and the only thing that will shatter is your opponent’s confidence.
+
+    **Cyberlimb Option.** Increased hydraulic redundancy and bracing added to the cyberlimb allows it to function even under extreme strain.
+
+    This limb is immune to the Broken Leg Critical Injury if it’s a Cyberleg, or the Broken Arm Critical Injury if it’s a Cyberarm. The GM decides which limb is targeted when a Character suffers a Critical Injury unless otherwise stated.
+
+- name: Rocklin Augmentics Ballistic Knuckle
+  type: cyberlimb
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: Fires shotgun shells when you punch or kick, and hurts you too. Takes 2 slots.
+  text: |-
+    A companion to the Skydriver Line, the Ballistic Knuckles offers a simple yet ingenious solution to the age-old question of “How do I make my punch punchier?”. Though called the “Ballistic Knuckles”, brilliant Rocklin Engineers also have variants meant to be mounted on knees, elbows, and soles.
+
+    **Cyberlimb Option.** Takes up 2 option slots. The Ballistic Knuckles contain 2 shotgun shells, which can be reloaded as an Action. When the user hits with a Brawling or Martial Arts attack using that limb, they can discharge up to 2 shells and deal an additional 1d6 damage for each shell discharged and cause the victim to suffer the effect of the spent shell(s). However, the user also takes half of the bonus damage directly to HP.
+
+    If discharging both shells in 1 attack, the limb bearing the Ballistic Knuckles suffers the Broken Arm or Broken Leg Critical Injury without the bonus damage.
+
+- name: Sponsored Covering
+  type: cyberlimb
+  install: Mall
+  cost: 50
+  rarity: Costly
+  hl: 0
+  summary: Wear an ad on your limb and get 20eb a month. Takes no slot.
+  text: |-
+    You want to make some money? Passive income, very limited strings attached? You’ve got a personal brand, and it’s time to leverage it – make your image work for you. I’m sure we can get the incentives aligned to something we can all agree on. After all, Edgerunners are chill and trendy, and brands want to tap into that energy for their products. It’s win-win.
+
+    Synergy!
+
+    **Cyberlimb Option.** Covers the cyberlimb in an illuminated advertisement. Assuming the user remains in good standing with their sponsor, which can include refraining from questionable behavior, participating in activities required by the sponsor, and displaying the limb uncovered (yes, they have sensors) for a set percentage of every day, they receive 20eb on the first of every month.
+
+    Typically, a user is forced to pay for their own Sponsored Covering upfront as part of their contract, but not all contracts include this clause. Sponsors have been known to attempt to repossess the entire arm if the wearer breaks the terms of their agreement. **Requires a Cyberarm or Cyberleg but does not take an Option Slot.**
+
+- name: Superchrome® Covering
+  type: cyberlimb
+  install: Mall
+  cost: 1000
+  rarity: Expensive
+  hl: 0
+  summary: +2 to Wardrobe and Style. Takes no slot.
+  text: |-
+    **Cyberlimb Option.** Shiny metallic coating for Cyberlimb. +2 to Wardrobe and Style. This bonus only applies once. **Requires a Cyberarm or Cyberleg but does not take an Option Slot.**
+
+- name: Airhypo Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: An Airhypo in your finger.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. An Airhypo concealed within the Cyberfinger.
+
+- name: Ballpoint Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 0
+  summary: A pen in your finger.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. A ballpoint pen concealed within the Cyberfinger.
+
+- name: Bullet Storage Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: Hides two bullets.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. Cyberfinger can hold two rounds of any bullet-type ammunition, concealing them within the Cyberfinger without a Check.
+
+- name: Dartgun Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: A Dartgun with one shot. A glove hides it.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. Dartgun Exotic Weapon (see CP:R page 348), with only a single shot in the clip, concealed inside the Cyberfinger.
+
+    The Dartgun does not need a Check to be Concealed if a glove is worn over it.
+
+- name: Flashlight Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: A flashlight in your finger.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. Flashlight concealed within the Cyberfinger.
+
+- name: Homing Tracer Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: Points at its tracer from up to 1 mile away.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. Cyberfinger that can point in the direction of its linked tracer if it is within 1 mile (1.6 km) away.
+
+    Typically sold with an easily removable fingernail linked tracer.
+
+    Sometimes, a couple will trade tracer fingernails so they can find each other easily at a crowded party. Replacement fingernail tracers are 50eb (Costly).
+
+- name: Laser Pointer Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: A laser pointer. With four you can blind someone for a minute, with eight until they’re treated.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. Laser Pointer concealed within the Cyberfinger.
+
+    With four or more Laser Pointer Cyberfingers, as an Action a user can force a target within 25 m/yds to make a DV13 Resist Torture/Drugs Check. No Check is needed for this Action. If the target fails, they suffer the Damaged Eye Critical Injury for 1 minute.
+
+    With eight Laser Pointer Cyberfingers, a target that fails instead suffers the Damaged Eye Critical Injury until treated.
+
+- name: Lighter Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: A lighter in your fingertip.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. A lighter concealed in the tip of the Cyberfinger.
+
+- name: Lockpick Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6/2 rounded down
+  summary: What you need to pick non-electronic locks.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. Adjustable lockpick and tensioning tool concealed within the Cyberfinger.
+
+    All you need to pick non-electronic locks using the Pick Lock Skill.
+
+- name: MasterPicker Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: +2 to pick non-electronic locks.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. Excellent Quality lockpick and smart tensioning tool concealed within the Cyberfinger. +2 to Pick Lock Checks made to pick non-electronic locks.
+
+- name: Microphone Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6/2 rounded down
+  summary: A microphone linked to your Agent or a recorder.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. A microphone connected to a linked Agent or another recording device, concealed in the Cyberfinger.
+
+- name: Mini Air Supply Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 500
+  rarity: Expensive
+  hl: 1d6/2 rounded down
+  summary: 10 minutes of air.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. Contains 10 minutes of air before the tank must be refilled from the ambient atmosphere, which takes 1 hour.
+
+- name: One Shot Special Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 2d6
+  summary: A Heavy Pistol with one shot. A glove hides it.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. Exotic Heavy Pistol with only a single shot in the clip, concealed inside the Cyberfinger.
+
+    Despite being Exotic, this weapon is still capable of firing Non-Basic Ammunition. The Pistol does not need a Check to be Concealed if a glove is worn over it.
+
+- name: Spray Paint Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: A can of spray paint, one color.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. A mini-canister containing a single color of spray paint and a spray nozzle concealed within the Cyberfinger.
+
+- name: Squirt Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: Sprays sanitizer, perfume or kibble dressing. Never acid.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. Can dispense/spray various liquids such as hand sanitizer, perfume, or Continental Brands BBQ Kibble Dressing. If loaded with acid the finger will corrode and be destroyed.
+
+- name: Standard Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 20
+  rarity: Everyday
+  hl: 0
+  summary: A finger, and nothing else.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. A Cyberfinger with no special features.
+
+- name: Wirecutter / Scissor Cyberfinger
+  type: cyberfinger
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: Blades in two fingers, for the price of one.
+  text: |-
+    **Cyberfinger.** Requires a Modular Finger Cyberhand. Retractable blades are concealed along the insides of two Cyberfingers, usually the middle and pointer fingers, forming wirecutters/scissors.
+
+    Can also be used as a Poor Quality Light Melee Weapon in a pinch. Despite coming as a set of two Cyberfingers, the user only pays the cost and Humanity Loss once.
+
+- name: Cyber Centaur
+  type: leg-foundation
+  borgware: true
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: Four legs with 3 option slots each. Good luck with doors and cars.
+  text: |-
+    **Borgware.** Replaces lower body with a quadrupedal frame and four Cyberlegs. Each Cyberleg has 3 Option Slots and comes pre-installed with a Standard Foot that doesn’t cost any Humanity Loss or take up a Cyberleg Option Slot. Being a Cyber Centaur adds a lot of social and indoor maneuvering problems to your life. You also cannot fit in most vehicles.
+
+    **Paired Cyberleg Options must be purchased twice and installed in two different Cyberlegs.**
+
+- name: Cyberleg
+  type: leg-foundation
+  install: Hospital
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: A replacement leg with 3 option slots and a Standard Foot.
+  text: |-
+    **Replacement leg.** Does not have to be paired. **A Cyberleg has 3 Option Slots for Cyberleg or Cyberlimb Options,** and each comes pre-installed with a Standard Foot that doesn’t cost any Humanity Loss or take up a Cyberleg Option Slot.
+
+    Most Cyberleg options must be paired to work properly (purchased twice and installed in two different Cyberlegs on a user). Humanity Loss is calculated separately for each purchase.
+
+- name: Hello Cutie Idol Stage
+  type: leg-foundation
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: Pop idol legs. +2 to Performance on stage, and a kick with 2d6 more damage once per combat.
+  text: |-
+    Every sidewalk is your stage, and every choom is your audience! The ‘Idol Stage’ cyberleg ensures you always have the spotlight. Don’t just walk—perform.
+
+    **Paired Cyberlegs** with a sleek, stylized design, often finished in high-gloss enamel and chrome, resembling the boots of a pop idol or anime hero. They must be installed together and count as a single item for Cost and Humanity Loss, but not Critical Injuries or repair. Each Cyberleg has 3 Option Slots.
+
+    **Holographic Skirt/Ribbons:** The leg contains a sophisticated holographic projector. As an Action, the user can project a flowing, animated skirt, a trail of shimmering ribbons, or a similar decorative effect that swirls around their legs as they move. While active, this dazzling display provides a +2 bonus to Performance checks involving dancing or stage presence.
+
+    **“Encore” Kick:** The heel of the leg contains a powerful, single-shot compressed air piston. Once per combat, the user can declare they are using “Encore” before making a Brawling or Martial Arts attack with their leg. If the attack hits, it deals an additional 2d6 damage and creates a loud, impressive BANG with a shower of harmless sparks.
+
+- name: Hello Cutie Runway Strut
+  type: leg-foundation
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: Loud, elegant heels. +2 to Wardrobe & Style, -4 to Stealth, and a stiletto for stabbing.
+  text: |-
+    Every street is your personal runway. The ‘Runway Strut’ cyberleg combines high fashion with high function, ensuring you can always make a dramatic entrance... or a swift exit.
+
+    This is a Cyberleg with a slim, elegant design, often styled to resemble high-fashion boots or sculpted heels. It has 3 Option Slots. The cost and the Humanity Loss are per leg.
+
+    **Dramatic Entrance:** The leg has a built-in sound system in the heel. The user can, as part of a Move Action, have the leg emit a loud, dramatic CLICK with every step, ensuring they are noticed. This provides a +2 bonus to Wardrobe & Style checks but a -4 penalty to Stealth checks.
+
+    **Quick Change Heel:** As an Action, the user can extend or retract a reinforced, stiletto-style heel. While extended, the heel functions as a Light Melee Weapon.
+
+    **Must Be Paired:** This cyberware must be installed as a pair to receive the “Dramatic Entrance” bonus.
+
+- name: Neo-Soviet Cyberlegs
+  type: leg-foundation
+  install: Hospital
+  cost: 100
+  rarity: Premium
+  hl: 2d6
+  summary: A cheap pair with 2 option slots each that can’t hide anything. Wants BODY 8.
+  text: |-
+    **Poor Quality Paired Cyberlegs.** Replaces legs. They must be installed together and count as a single item for Cost and Humanity Loss, but not Critical Injuries, repair, or upgrade. Each Cyberleg has 2 Option Slots for Cyberleg or Cyberlimb options. Each Cyberleg comes preinstalled with a Standard Foot that doesn’t cost any Humanity Loss or take up a Cyberleg Option Slot. Without BODY 8 or higher, your MOVE is reduced by 1.
+
+    All options installed in the legs are always visible to the naked eye when uncovered due to their inefficient and bulging design. This includes weapon options that would be considered concealed in other Cyberlegs. The Neo-Soviet Cyberlegs are always distinguishable as Cyberlegs, even if covered with Realskinn™.
+
+- name: NovelTech Corvette Cyberlegs
+  type: leg-foundation
+  borgware: true
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: A pair that gives +2 MOVE, up to 10. No option slots.
+  text: |-
+    **Paired Cyberlegs. Borgware.** Replaces legs. They must be installed together and count as a single item for Cost and Humanity Loss, but not Critical Injuries or repair. Increases MOVE by 2. Cannot raise MOVE above 10. Each Cyberleg has 0 Option Slots for Cyberleg or Cyberlimb options. If a Tech upgrades the Corvette Cyberlegs, both Cyberlegs gain the benefit of the upgrade.
+
+- name: PerfectFit Cyberfoot
+  type: leg-foundation
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6/2 rounded up
+  summary: Changes size to fit any shoe. Can go in a meat leg.
+  text: |-
+    **Cyberleg Option.** As an Action, a user can change the dimensions of their cyberfoot to any size between Euro size 0 to US size 37AA. A state-of-the-art hydraulic heel provides superior support, and assists the micro-adjustable toe bed in making any shoe in your collection comfortable enough for any activity. When paired, this Cyberware reduces any penalty related to wearing ill-fitting or inappropriate footwear for a non-fashion situation to zero. **Can be installed as the only piece of Cyberware in a meat leg.**
+
+- name: Rocklin Augmentics Mercury Cyberlegs
+  type: leg-foundation
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: Excellent Quality pair with 4 option slots each. A Tech Upgrade counts for both.
+  text: |-
+    **Excellent Quality Paired Cyberlegs.** Replaces legs. They must be installed together and count as a single item for Cost and Humanity Loss, but not Critical Injuries or repair. Each Cyberleg has 4 Option Slots for Cyberleg or Cyberlimb options. Each Cyberleg comes preinstalled with a Standard Foot that doesn’t cost any Humanity Loss or take up a Cyberleg Option Slot. If a Tech upgrades the Mercury Cyberlegs, both Cyberlegs gain the benefit of the upgrade.
+
+- name: Speeding Bullet Cyberlegs
+  type: leg-foundation
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: A pair that gives +2 MOVE, up to 10, and keeps 3 option slots in each leg.
+  text: |-
+    **Paired Cyberlegs.** They must be installed together and count as a single item for the purposes of Cost and Humanity Loss but not Critical Injuries or repair. Each Cyberleg has 3 Option Slots for Cyberleg or Cyberlimb Options. User increases their MOVE by 2. This cannot increase the user’s MOVE to 11 or higher.
+
+- name: Standard Foot
+  type: leg-foundation
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6/2 rounded up
+  summary: A normal foot. Takes no option slot.
+  text: |-
+    Resembles a normal foot. If installed into a meat leg, a Standard Foot doesn’t count towards the number of pieces of cyberware installed in a meat leg. **Doesn’t take up a Cyberleg Option Slot.**
+
+- name: Wyzard Technologies Romanova Cyberlegs
+  type: leg-foundation
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: A pretty pair with blades in the heels and 3 option slots in each leg.
+  text: |-
+    In 2020, fashion superstar Gaboriau predicted the Romanova Cyberlegs would “dominate the Riviera”. Gaboriau was wrong. Fashionable cyborgs across the world rejected the Romanova for being “just another pretty pair of legs” with no real benefit beyond built-in heels.
+
+    In 2021, Wyzard Technologies tried to correct this impression by releasing a new model of the Romanova, this time with blades built into the spiked heels. The cyberlegs still didn’t dominate the market, but they’ve remained a solid seller for the small Swiss company ever since.
+
+    **Paired Cyberlegs.** They must be installed together and count as a single item for the purposes of Cost and Humanity Loss but not Critical Injuries or repair. Each Cyberleg has 3 Option Slots for Cyberleg or Cyberlimb Options. Each comes pre-installed with a [Talon Foot](#talon-foot) that doesn’t cost any Humanity Loss or take up a Cyberleg Option Slot. The Talon Feet cannot be removed without destroying the Cyberlegs beyond repair.
+
+- name: Catspaw Stealth Foot
+  type: cyberleg
+  install: Clinic
+  cost: 500
+  rarity: V. Expensive
+  hl: 1d6
+  summary: "+2 to Stealth, on top of your other bonuses. Needs a pair."
+  text: |-
+    **Cyberleg Option.** User adds +2 to Stealth checks. **Requires two Cyberlegs and must be paired.**
+
+- name: Digitigrade Feet
+  type: cyberleg
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: "+2 MOVE, up to 10. Centaurs can get +4 and go past it. Needs a pair, 3 slots in each."
+  text: |-
+    **Cyberleg Option.** Increases MOVE by 2. This cannot raise your MOVE above 10. **Requires two Cyberlegs, takes up 3 Option Slots and must be paired.** Can be installed in four Cyberlegs to increase MOVE by 4, and then it can go above 10. **Incompatible with Cyberchairs.**
+
+- name: Fortified Ankles
+  type: cyberleg
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: 2d6 less damage from falling. Needs a pair, 2 slots in each.
+  text: |-
+    **Cyberleg Option. Requires two Cyberlegs, takes up 2 Option Slots, and must be paired.** Reduces damage from falling by 2d6.
+
+- name: Grip Foot
+  type: cyberleg
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: Climb without the movement penalty. Needs a pair.
+  text: |-
+    **Cyberleg Option.** Feet are coated with state-of-the-art traction material. The user negates the normal movement penalty for climbing. **Requires two Cyberlegs and must be paired.**
+
+- name: Jump Booster
+  type: cyberleg
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: Jump without the movement penalty. Needs a pair, 2 slots in each.
+  text: |-
+    **Cyberleg Option.** Hydraulics in legs. Negates movement penalty when jumping. **Requires two Cyberlegs, takes up 2 Option Slots, and must be paired.**
+
+- name: Lynx Paws
+  type: cyberleg
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: "+2 to Stealth, but not on top of other bonuses. Needs a pair."
+  text: |-
+    **Cyberleg Option. Requires two Cyberlegs and must be paired.** Dampens sound of movement, giving +2 to Stealth Checks. This bonus only applies once and won’t combine with bonuses to the Stealth Skill from other sources.
+
+- name: Monkey Foot
+  type: cyberleg
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: A thumb on your foot, to hold things like another hand.
+  text: |-
+    **Cyberleg Option.** Gives the user a cybernetic thumb on their foot which can be used to hold things like an additional hand.
+
+- name: Popup Grenade Launcher
+  type: cyberleg
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: A hidden launcher with one grenade. Takes 2 slots.
+  text: |-
+    **Cyberleg Option.** A single shot Grenade Launcher installed in a Cyberleg. It can be successfully concealed without a Check, and can be drawn and stowed without an Action. **Requires Cyberleg and takes up 2 Option Slots.**
+
+- name: Popup Melee Weapon
+  type: cyberleg
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Hides a Light, Medium or Heavy Melee Weapon. Takes 2 slots.
+  text: |-
+    **Cyberleg Option.** Any Light, Medium, or Heavy Melee Weapon installed in a Cyberleg. It can be successfully concealed without a Check, and can be drawn and stowed without an Action. **Requires Cyberleg and takes up 2 Option Slots.**
+
+- name: Popup Ranged Weapon
+  type: cyberleg
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Hides any One-Handed Ranged Weapon. Takes 2 slots.
+  text: |-
+    **Cyberleg Option.** Any One-Handed Ranged Weapon installed in a Cyberleg. It can be successfully concealed without a Check, even if it is not normally concealable, and can be drawn and stowed without an Action. **Requires Cyberleg and takes up 2 Option Slots.**
+
+- name: Quick Change Mount
+  type: cyberleg
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 2d6
+  summary: Swap a Cyberleg with an Action, with no new Humanity Loss.
+  text: |-
+    **Cyberleg Option.** Allows user to remove or install a Cyberleg as an Action. The first time you install a brand new Cyberleg, whether using a Quick Change Mount or otherwise, you always accrue Humanity Loss. Reattaching one you’ve already used before with a Quick Change Mount does not do this.
+
+- name: Reinforced Tendons
+  type: cyberleg
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: Jump as far from standing as with a running start. Needs a pair.
+  text: |-
+    **Cyberleg Option. Requires two Cyberlegs and must be paired.** When jumping from standing, you can clear the same distance that you could with a running start.
+
+- name: Remote Foot
+  type: cyberleg
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Your foot comes off and scouts with a camera, up to 25 m/yds away. Takes 2 slots.
+  text: |-
+    **Cyberleg Option.** Detachable Cyberfoot with an observation camera installed into the foot. The foot is controlled by a linked Agent. The Drone has a MOVE of 4. If the drone is ever more than 25 m/yds away it loses connection, collapses, and must be retrieved manually. You have a -6 to MOVE and cannot dodge attacks while your foot is not attached to your leg. **Requires a Cyberfoot and takes up 2 Option Slots.**
+
+- name: Skate Foot
+  type: cyberleg
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: Hidden skates. 6 m/yds more when you use the Run Action. Needs a pair.
+  text: |-
+    **Cyberleg Option.** Inline skates built into feet. Can be concealed. Increases movement by 6 m/yds when using Run Action. **Requires two Cyberlegs and must be paired.**
+
+- name: Skimmers
+  type: cyberleg
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 2d6
+  summary: Run on water. Needs a pair.
+  text: |-
+    **Cyberleg Option.** Allows the user to hover over water while running. **Requires two Cyberlegs and must be paired.**
+
+- name: Stilt Legs
+  type: cyberleg
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: Legs that stretch up to 2 m/yds. Needs a pair.
+  text: |-
+    **Cyberleg Option.** Allows the legs to stretch out up to 2 m/yds, increasing height and allowing the user to reach otherwise unreachable places without hindering movement. Stilt Legs cannot be used to make attacks. **Requires two Cyberlegs and must be paired.**
+
+- name: Talon Foot
+  type: cyberleg
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: A hidden blade in your foot, a Light Melee Weapon. Can go in a meat leg.
+  text: |-
+    **Cyberleg Option.** Blade mounted in foot. Light Melee Weapon. Can be concealed without a Check. **Can be installed as the only piece of Cyberware in a meat leg.**
+
+- name: Web Foot
+  type: cyberleg
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: Swim without the movement penalty. Needs a pair.
+  text: |-
+    **Cyberleg Option.** Thin webbing between toes. Negates movement penalty when swimming. **Requires two Cyberlegs and must be paired.**

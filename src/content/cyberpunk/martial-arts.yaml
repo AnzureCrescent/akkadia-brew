@@ -8,7 +8,7 @@
 #   moves:        its special moves: name, line (its flavor, optional), requirement (optional) and text (the rules)
 # Text can use *italics*, **bold**, "- " lists and tables.
 
-- name: Akimbo Style
+- name: Akimbo
   art: gun
   fights_with:
   - guns
@@ -16,20 +16,17 @@
   text: The Akimbo style is all about… style. Let’s face it, what’s better than one gun ? Two guns ! (or more !). Compared to Gun fu, Akimbo focuses on overwhelming foes with a barrage of bullets and using weapons with a high rate of fire. The lack of precision makes it more useful in close quarters, and most techniques in melee focus on ambidextrous fighting.
   moves:
   - name: Dual Wielding
-    requirement: You’re currently holding two firearms, you met the BODY requirement to do so.
+    requirement: You’re currently holding two firearms, you meet the BODY requirement to do so.
     text: |-
-      Once per turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed you can shoot two ROF 2 firearms as if they both have ROF 3, or alternatively two ROF 1 firearms as if they both have ROF 2.
+      Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed you can shoot two ROF 2 firearms as parts of ROF3 attack, or alternatively two ROF 1 firearms as parts of ROF 2 attack.
 
-      You have to have BODY 8 or more to dual wield any firearm that uses Handgun Skill,
-
-      BODY 12 to dual wield any firearm that uses a shoulder Arms Skill or a Heavy Weapon Skill,
-
-      BODY 14 to dual wield any firearm with BODY requirement of 10,
-
-      BODY 16 to dual wield any firearm with BODY requirement of 11.
+      - You have to have BODY 8 or higher to dual wield any firearm that uses Handgun Skill
+      - BODY 12 or higher to dual wield any firearm that uses a shoulder Arms Skill or a Heavy Weapon Skill
+      - BODY 14 or higher to dual wield any firearm with BODY requirement of 10
+      - BODY 16 or higher to dual wield any firearm with BODY requirement of 11.
   - name: Pray and Spray
     requirement: You’re currently holding two firearms capable of Autofire, you met the BODY requirement to do so.
-    text: Once per turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed you roll 4d6 for Autofire and ignore two dice with lowest result.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed you roll 3d6 for Autofire and ignore the die with lowest result.
 
 - name: Animalia
   art: control
@@ -79,19 +76,19 @@
 
       If you use this Special Move when an ally is the target of the attack, the DC increases to 17. If you succeed, you become cover for this ally. You redirect the attack to you and can only defend this attack with your shield.
 
-- name: Baji Quan
+- name: Bajiquan
   art: hand
   fights_with:
   - strikes
-  summary: Charge in for damage straight to Hit Points, or punch so hard they fly back.
+  summary: Charge in for damage straight to Hit Points, or knock whoever you hit to the ground.
   text: Baji Quan historically has been called “the art of eight extremities”. This form of kung fu is the primary training art of the CCP military and police forces. However, defectors who joined triads and other gangs have made this a common fighting style in many Asian areas. During the time of the Red, many who fled from Chinese territories brought this art with them to Night City. It is a popular style for underground tournament fighters due to its explosive moves which are designed to end fights quickly. This style practices using your momentum to increase the power of your attacks and powerful attacks to push your opponent away from you.
   moves:
   - name: Spear-Hand
     requirement: Move 4 or higher. You have not moved yet this Turn.
     text: Once per Round, instead of making 2 Attacks with your Martial Arts Attack Action you choose to make a Spear-Hand. Use your MOVE Action to move toward your target and then make a Martial Arts Special Move Resolution against that target. If you hit, deal your BODY in damage + 1 point per 2 m/yds who moved toward your target directly to their HP.
-  - name: Explosive Double Punch
-    requirement: WILL 8 or higher.
-    text: Once per turn, instead of making 2 Attacks with your Martial Arts Attack Action you can choose to make an Explosive Double Strike. Use your Action to use a Martial Arts Special Move Resolution against a target in Melee range. If you hit, apply your Martial Arts attack damage and you cause the Foreign Object Critical Injury but not the bonus damage. Your target is pushed away from you in a chosen direction as if they were Thrown.
+  - name: Iron Mountain
+    requirement: You have hit a target with a Martial Arts (Bajiquan) Attack this Turn.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, your target is knocked Prone.
 
 - name: Barbaran Montante
   art: weapon
@@ -158,6 +155,21 @@
     line: The sky forgives no hesitation.
     requirement: You must be operating a motorized air vehicle and be targeted by a ranged attack.
     text: Once per Turn, when you fulfill this requirement, you may use the Martial Arts Special Move Resolution to attempt to beat a DV15. On a success, make a Pilot Air Vehicle Check. If your result is higher than the attacker’s Ranged Attack roll, you perform a roll or dive that spoils their aim. Until the start of your next Turn, you and all passengers gain a +2 bonus to Evasion checks against ranged attacks.
+
+- name: Bodyguard
+  art: combat
+  fights_with:
+  - movement
+  - guns
+  summary: Swap places with someone about to be hit, and get them through suppressive fire on your roll.
+  text: A demanding high rise corporate favourite, elegant and fluid form centred around protection of a VIP.
+  moves:
+  - name: Living Shield
+    requirement: COOL 8 or higher. A target of your choice, within your melee range is about to be hit. You must be aware of their attacker. If the attack is ranged one, you must be capable of bullet dodging.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed you may swap places with your target, making you a new target of the landing hit.
+  - name: Follow My Lead
+    requirement: COOL 4 or higher. Concentration Skill Level 4 or higher. Both you and your target are under suppressive fire.
+    text: Whenever you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, your target may use your roll against the suppressive fire instead of their own.
 
 - name: Bōjutsu
   art: weapon
@@ -240,6 +252,21 @@
   - name: Showboat
     requirement: Rockerboy 4 or higher or COOL 8 or higher (somehow). You hit a target with a Martial Arts (Cage-Fu) Attack.
     text: Once per Turn, when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV17. If you succeed, you can immediately make a Facedown Check against any number of targets that can see and hear you within Melee range. You count as defeating any of these targets this Facedown Check succeeds against for the purposes of ending the Facedown penalty. For targets that are already taking a Facedown penalty against you, instead of making a Facedown Check against them, that penalty increases to -3 until the end of your next Turn instead.
+
+- name: Chain Fighting
+  art: weapon
+  fights_with:
+  - melee
+  - grappling
+  summary: Chains and ropes. Go straight through light armor, or grapple whoever you hit from a distance.
+  text: An umbrella term covering long reach melee weapons dependent on using a chain or rope.
+  moves:
+  - name: Piercing By Momentum
+    requirement: DEX 8 or higher. Melee Weapons Skill Level 6 or higher.
+    text: Once per Turn, make a Martial Arts Special Move Resolution against DV15. On success your Chain Fighting attacks ignore the target's armour entirely if it is lower than SP11 for the Turn.
+  - name: GET OVER HERE!
+    requirement: You hit a target with a Martial Arts (Chain Fighting) Attack this Turn.
+    text: Whenever you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, your target is now grappled by your ranged melee weapon.
 
 - name: Chrome Siren
   art: weapon
@@ -340,6 +367,48 @@
 
       Pain Overdose can’t increase the wound state penalty to all actions to 5 or higher while the target is in the Seriously Wounded wound state.
 
+- name: Dambe
+  art: hand
+  fights_with:
+  - strikes
+  summary: One huge punch for 6d6, with the other arm up to dodge better.
+  text: Nigerian boxing discipline centred around powerful strikes delivered with a dominant hand, supported by a defensive non-dominant arm.
+  moves:
+  - name: The Spear
+    requirement: You have two or more hands free.
+    text: Instead of making two Attacks with your Martial Arts Attack Action, you can choose to make The Spear. Use your Action to use the Martial Arts Special Move Resolution against a single target in Melee range. If you hit, you deal 6d6 damage instead of your normal Martial Arts damage.
+  - name: Defensive Hand
+    requirement: You have two or more hands free.
+    text: Once per Turn, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. If you succeed, you gain a +1 bonus to Evasion Checks against Melee Attacks until the start of your next Turn.
+
+- name: Death Conditioning
+  art: combat
+  fights_with:
+  - strikes
+  summary: Badly hurt, ignore your wounds or get temporary HP to stay up.
+  text: Particular form found in various training routines of diehard military personnel or professional fighters.
+  moves:
+  - name: Didn’t Hear No Bell
+    requirement: WILL 8 or higher. COOL 8 or higher. Endurance Skill Level 6 or higher. You’re in Seriously Wounded State.
+    text: Once per Turn, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. If you succeed, you ignore the penalties imposed by the Seriously Wounded Wound State until the end of your next Turn.
+  - name: Hail Mary
+    requirement: WILL 8 or higher. COOL 8 or higher. Endurance Skill Level 6 or higher. You’re in Seriously Wounded State.
+    text: Once per Turn, you can use the Martial Arts Special Move Resolution to attempt to beat a DV17. If you succeed, you gain temporary HP equal to your BODY until the end of your next Turn. These temporary HP cannot exceed the threshold of your Seriously Wounded state.
+
+- name: Determination
+  art: borg
+  fights_with:
+  - strikes
+  summary: Full borgs only. Count damage dice as 4s without rolling them, or turn every 5 into a 6.
+  text: A well rounded Full Body Conversion form focusing on reliable damage and eliminating randomness.
+  moves:
+  - name: Reliability
+    requirement: You are a Full Body Conversion. You have not used Chance this Turn.
+    text: Once per Turn, make a Martial Arts Special Move Resolution against DV15. If you succeed, you may forgo rolling any number of damage dice and treat each chosen die as a 4 for both Determination attacks this Turn.
+  - name: Chance
+    requirement: You are a Full Body Conversion. You have not used Reliability this Turn.
+    text: Once per Turn, make a Martial Arts Special Move Resolution against DV15. On success, you treat every 5 rolled on damage dice as a 6 for both Determination attacks this Turn.
+
 - name: Detroit Urban Survival Training
   art: combat
   fights_with:
@@ -376,6 +445,38 @@
   - name: Cheap Shot
     requirement: DEX and REF 6 or higher. A source other than yourself Grabs, inflicts a Critical Injury on or Seriously Wounds, Mortally Wounds or knocks a target Prone within Melee Range.
     text: Once per Round when you fulfill this requirement, you can make a Martial Arts (Dirty Fighting) Attack against a target fulfilling this Special Move’s requirement. This Attack may be an Aimed Shot. If that target is Prone, their Evasion Check to dodge this Attack takes a -2 penalty.
+
+- name: Dokujutsu
+  art: combat
+  fights_with:
+  - movement
+  - strikes
+  summary: From hiding, make a poison hit harder, or crush a windpipe so nobody hears it.
+  text: An ancient art of stealth and reliable assassination techniques. Proven by tradition and the ages.
+  moves:
+  - name: Poisoner
+    requirement: You are Hidden from your target and are about to use a Poison.
+    text: |-
+      Whenever you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, increase the Poison's Resist Torture/Drugs DV by 2 and add +1d6 damage if it deals any.
+
+      Whether a particular drug not explicitly specified as poison counts as one is up to GM discretion.
+  - name: Silent Takedown
+    requirement: You are hidden from your target and are about to attack them.
+    text: Instead of making 2 Attacks with your Martial Arts Attack Action you can choose to make a Silent Takedown. Use your Action to use the Martial Arts Special Move Resolution against a single target in Melee range. If you succeed, your target suffers the Crushed Windpipe Critical Injury in addition to your Martial Arts Attack damage.
+
+- name: Doppelsöldner
+  art: weapon
+  fights_with:
+  - melee
+  summary: Hit harder with a two-handed weapon, and strike back at whoever misses you badly.
+  text: German mercenaries who stood in the front line with a sword as tall as they were, and got double pay for it.
+  moves:
+  - name: Zweihander
+    requirement: BODY 7 or higher. It is your turn. You are using a Heavy or Very Heavy melee weapon in 2 hands.
+    text: Once per turn, when you fulfill this requirement, you can use the Martial Arts Special Move resolution to attempt to beat a DV15. If you succeed, your next Melee weapon attack until the end of your turn does 1d6 additional damages. If your weapon is ROF1, it does 2d6 additional damages instead.
+  - name: Riposte
+    requirement: An enemy within your Melee range misses you with a Melee Attack by 8 or more.
+    text: Once per Round, when this requirement is fulfilled, make a Martial Arts Special Move Resolution against DV15. On success, immediately make a single Melee Weapon Attack against that enemy during their Turn.
 
 - name: Drifter-Tō
   art: gun
@@ -540,19 +641,62 @@
     requirement: Melee Weapon Skill Level 4 or higher. Acting Level 4 or higher. It is your Turn. You must be holding two ROF2 one-handed Medium Melee Weapons or smaller. You miss your first Melee Attack this turn.
     text: Once per Turn, when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, the second Melee Attack that you make imposes a -5 penalty to dodge attempts.
 
+- name: Hakke
+  art: hand
+  fights_with:
+  - strikes
+  summary: A stance for four attacks that use your DEX for damage, or one that lets you roll Evasion twice.
+  text: Extremely nimble style with deep ties to philosophy and cosmology of Taoism rooted in Chakra control.
+  moves:
+  - name: Gentle Fist
+    requirement: You are not prone or in a grapple. You are not holding any weapons.
+    text: |-
+      Once per Turn, when you fulfil this requirement, as an Action you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, you establish a Gentle Fist stance.
+
+      While you are in an established Gentle Fist Stance you use your DEX instead of BODY to calculate your Martial Arts damage. Additionally, you are capable of four Martial Arts attacks (Fluidity) instead of two.
+
+      If you move more than 6 m/yds (3 squares) on your Turn, take damage from a Melee Attack, become grappled, become prone, draw melee weapon, or combat ends, you exit your Gentle Fist Stance. Being in a moving vehicle does not break your stance unless you are the driver. Establishing a Gentle Fist stance is seen as an aggressive action akin to drawing a firearm.
+  - name: Rushing Water
+    requirement: You are not prone or in a grapple. You are not holding any weapons.
+    text: |-
+      Once per Turn, when you fulfil this requirement, as an Action you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, you establish a Rushing Water stance.
+
+      While you are in an established Rushing Water Stance when you roll your dice to make your Evasion Roll, you may roll your d10 twice and take your favoured result.
+
+      If you move more than 6 m/yds (3 squares) on your Turn, take damage from a Melee Attack, become grappled, become prone, draw melee weapon, or combat ends, you exit your Rushing Water Stance. Being in a moving vehicle does not break your stance unless you are the driver. Establishing a Rushing Water stance is seen as an aggressive action akin to drawing a firearm.
+
 - name: HEMA
   art: weapon
   fights_with:
   - melee
-  summary: Turn an enemy’s miss to your advantage, and hit harder with a two-handed weapon.
+  summary: A bonus that depends on the weapon in your hands, and a way to use an enemy’s miss.
   text: Historical European Martial Arts (HEMA) is derived from manuals detailing melee weapon based fighting. Fighters trained in HEMA use blade pressure, deceptive rhythm, and mechanical efficiency to dominate opponents at close range.
   moves:
   - name: Coil and Cut
     requirement: Someone within Melee range of you missed you with a Melee Attack. You must still be in Melee range of that attacker when you declare this Special Move.
     text: Once per Turn, when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. On a success, you gain +2 to your next melee attack roll against that opponent, and that opponent takes -2 to their next melee attack roll against you. You may also use your Martial Arts (HEMA) skill to evade Melee attacks instead of Evasion, but only against Melee attacks. These effects last until the end of your next Turn.
-  - name: Zweihander
-    requirement: BODY 7 or higher. It is your turn. You are using a Heavy or Very Heavy melee weapon in 2 hands.
-    text: Once per turn, when you fulfill this requirement, you can use the Martial Arts Special Move resolution to attempt to beat a DV15. If you succeed, your next Melee weapon attack until the end of your turn does 1d6 additional damages. If your weapon is ROF1, it does 2d6 additional damages instead.
+  - name: Weapon Mastery
+    requirement: You are holding a Melee Weapon.
+    text: |-
+      Once per Turn, make a Martial Arts Special Move Resolution against DV15. On success, your held weapons gain their respective effects until the start of your next Turn. An attack can only benefit from one weapon mastery effect.
+
+      - **Swords:** You gain a +2 bonus to Evasion.
+      - **Axes & Maces:** Your attacks ablate 1 additional SP on a hit, even if damage fails to penetrate armour.
+      - **Polearms:** Your attacks cause targets to become Prone on a successful hit.
+
+- name: Highway School of Pursuit
+  art: combat
+  fights_with:
+  - vehicles
+  summary: End a chase. Make a driver lose control, or ram for 10d6.
+  text: Found across high speed police units, and CHOOH headed nomads alike, it teaches how to quickly end a pursuit no matter the collateral.
+  moves:
+  - name: PIT Maneuver
+    requirement: You’re currently in control of the vehicle you’re in, you’ve declared to ram a vehicle.
+    text: Whenever you fulfil this requirement you can use your Action to make a PIT Maneuver. Use the Martial Arts Special Move Resolution against a single vehicle driver you are closely tailing. If you succeed, driver of the targeted vehicle immediately loses control of the vehicle.
+  - name: Super Slam
+    requirement: You’re currently in control of the vehicle you’re in. You’ve declared to ram a target. Your vehicle has MOVE 60 or more, or MOVE 40 with NOS being used.
+    text: Whenever you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, your Ram damage is 10d6.
 
 - name: Holly-Fu
   art: combat
@@ -591,6 +735,20 @@
     line: Turn their blade into their own undoing.
     requirement: You must be equipped with a sword in hand and be targeted by a Melee Weapon attack.
     text: Once per Turn, when you fulfill this requirement, you may use the Martial Arts Special Move Resolution to attempt to beat a DV17. On a success, you negate the melee attack and immediately make a Melee Weapon Attack in response. The target can evade it as usual. You cannot use this move if you have already used a Special Move with a similar effect this round.
+
+- name: Immovable Object
+  art: borg
+  fights_with:
+  - shields
+  summary: Full borgs only. Keep your SP from being halved, and lose less of it.
+  text: Hard Borg form hellbent on being as hard to kill as inhumanly possible.
+  moves:
+  - name: Unyielding
+    requirement: You are a Full Body Conversion. You’re about to take damage that would halve your SP.
+    text: Once per Turn, make a Martial Arts Special Move Resolution against DV15. If you succeed, the damage you receive is incapable of halving your SP.
+  - name: Durability
+    requirement: You are a Full Body Conversion. Your SP is about to be ablated by 2 or more points.
+    text: Once per Turn, make a Martial Arts Special Move Resolution against DV15. On success, your SP is ablated by 1 point less than it otherwise would be.
 
 - name: Iron Fist
   art: hand
@@ -718,12 +876,26 @@
     requirement: You hit the same target with a Martial Arts Attack and a Heavy Handgun Attack this turn, end your turn in melee range, and have at least three more bullets left in the magazine.
     text: Once per Turn when you fulfill this requirement, you can use the Martial Arts Special Move Resolution against the target. If you hit, you press the assault and empty your Heavy Handgun into the target from point blank range. Roll damage for a third attack, but then your magazine runs dry, and you must Reload or use a new gun.
 
-- name: Kalari
+- name: Jumped In
+  art: combat
+  fights_with:
+  - strikes
+  summary: Hit better whoever your friends already hit, and hurt someone on the ground more.
+  text: Not really a training, but general practice of relying on the power of others to deliver merciless strikes yourself.
+  moves:
+  - name: Pack Tactics
+    requirement: It’s your Turn. Your target was hit two times since your last Turn by a melee attack by someone else than you.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. On success, add +1 per each of those hits, up to maximum of +3, to the next Attack Check made by you against the target this Turn.
+  - name: Ground And Pound
+    requirement: It’s your Turn. Your target is prone, unconscious or a defender in a grapple that lasts three Turns or more.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. If you succeed, the damage of your Martial Arts Attacks towards this target are dealing 3 more damage each.
+
+- name: Kalaripayattu
   art: weapon
   fights_with:
   - melee
   - grappling
-  summary: A technique for blades, staffs, or whips, and a hold on the arm that swung at you.
+  summary: A technique for blades, staffs, or whips, and hits on vital points that slow or injure.
   text: |-
     One of the oldest, and possibly the oldest form of martial arts originating from India, there have been various forms of Kalari. By the time of the Red, Kalari’s wide range of styles of formed into a fusion that focused primarily on weapons training. The advent of cybernetics, and cyberweapons have only further added to this art’s weapon-focused techniques.
 
@@ -738,9 +910,13 @@
       - Staff: When you have a staff or stick-like weapon, gain +1 to any Evasion vs melee attacks on your next Turn.
 
       - Urumi: When you have any whip or cord-like weapon, use your Martial Arts Attack Damage to Throws or Chokes made with the weapon instead of your BODY STAT. This damage does not bypass Armor SP but does treat Armor SP at 1⁄2.
-  - name: Verumkal
-    requirement: You are unarmed and evaded melee attacks from a target who attacked you with a melee weapon.
-    text: Once per Turn and on your Turn, after this requirement is fulfilled, make a Martial Arts Special Move Resolution to beat a DV15. If you succeed, you are now in control of a grapple against that target, particularly focusing on one of the arms holding a weapon (you choose which). Any attacks the target makes with that arm suffers a -2 penalty in addition to the grapple penalty.
+  - name: Marmavidya
+    requirement: TECH 6 or higher. You have hit the same target with two Martial Arts (Kalaripayattu) Attacks this Turn.
+    text: |-
+      Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, choose one of the following effects:
+
+      - Your target's MOVE is reduced by 2 until the end of their next Turn.
+      - Your target suffers a Horrible Injury effect.
 
 - name: Kang Tao Quan
   art: combat
@@ -859,6 +1035,20 @@
       - **Strike:** Make a Martial Arts (Lazarus CQC Training) Attack against the target. Its Attack Check does not suffer the penalty for being in a grapple.
       - **Suplex:** Go Prone. If you do, you can use the Throw Action on the target, moving it to a space you choose within Melee Range.
 
+- name: Lethwei
+  art: hand
+  fights_with:
+  - strikes
+  summary: A headbutt after two hits that hurts you too, and a better roll when you’re badly wounded.
+  text: A brutal Burmese striking discipline known for its bare-knuckle combat and unrestricted striking techniques rewarding aggression and resilience.
+  moves:
+  - name: Hkaung Tike
+    requirement: You have hit the same target with two Martial Arts (Lethwei) Attacks this Turn.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, you may make one additional Martial Arts (Lethwei) Attack against the same target, targeting their Head. This Attack suffers the normal -8 Aimed Shot penalty. If the Attack hits, you suffer the Whiplash Critical Injury.
+  - name: Cornered Animal
+    requirement: You are Seriously Wounded.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, you may roll your d10 twice and take your favoured result for your next Martial Arts Attack Check this Turn.
+
 - name: Malleum Justitiae
   art: control
   fights_with:
@@ -950,6 +1140,36 @@
     requirement: WILL 8 or higher. You are about to make a Martial Arts Special Move Resolution from a Martial Art other than Metallikato.
     text: Whenever you fulfill this requirement, if your Skill Level in Metallikato is higher than that of the other Martial Art whose check satisfied this move’s requirement, you receive a +1 on the Special Move Resolution.
 
+- name: Militech CQT
+  art: combat
+  fights_with:
+  - grappling
+  - guns
+  summary: Hit someone and turn them into a shield, or empty the gun they’re holding.
+  text: Close Quarters Training developed by Militech teaches soldiers to handle themselves in heat.
+  moves:
+  - name: Grab Combination
+    requirement: You hit the same target with a Brawling Attack and a Martial Arts Attack (Militech Close Quarters Training) this Turn. You haven’t used Unload Combination this Turn.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed you grapple the target and use them as human shield in a single Action.
+  - name: Unload Combination
+    requirement: You hit the same target with a Brawling Attack and a Martial Arts Attack (Militech Close Quarters Training) this Turn. You haven’t used Grab Combination this Turn.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. If you succeed you unload one of your targets held weapons.
+
+- name: Momentum
+  art: borg
+  fights_with:
+  - movement
+  - grappling
+  summary: Full borgs only. Run with the one you’re holding and throw them, or Run twice.
+  text: Quick form making the best of the fact that you may out-speed pretty much every meat bag.
+  moves:
+  - name: Momentum Throw
+    requirement: It’s your Turn. You are a Full Body Conversion. You are attacker in grapple.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed you can take Run Action and Throw Action in a single Action.
+  - name: Speedster
+    requirement: It’s your Turn. You are a Full Body Conversion. You’ve taken Run Action this Turn.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV17. If you succeed, you may take second Run Action.
+
 - name: Moto
   art: combat
   fights_with:
@@ -963,6 +1183,26 @@
   - name: Twist and Turn
     requirement: You’re currently in control of the vehicle you’re in, you’ve declared to ram a target.
     text: Once per turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed the requirement to evade your ramming attack is now an opposite check between Evasion and Appropriate Driving Skill.
+
+- name: Murder Hobo
+  art: combat
+  fights_with:
+  - grappling
+  - melee
+  summary: Let them grab you, then stab, steal, or leave them a grenade. Also, look worse than you are.
+  text: A collection of dirty tricks, found in prisons, back alleys and generally low life areas merged into everchanging form relying on being underestimated. Usually found out the hard way.
+  moves:
+  - name: Sleight Of Hand
+    requirement: Pick Pocket Skill 6 or higher. It is your Turn. You are the Defender in a Grapple.
+    text: |-
+      Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, choose one of the following effects:
+
+      - **Shank:** Make a single Melee Weapon Attack against the Attacker in your Grapple using a concealed Melee Weapon. Additionally, if you take a -5 to the check, you may target the target’s head.
+      - **Yoink:** Steal one concealable item carried by the Attacker in your Grapple. The item must not be held in their hands, worn as armour, or installed as Cyberware.
+      - **Wild Card:** Plant one small, concealable item on the Attacker in your Grapple. If the planted item is a live explosive, it detonates at the end of your Turn.
+  - name: Pathetic Loser
+    requirement: You are taking damage from any Attack.
+    text: Whenever you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. If you succeed, you convincingly appear to be Seriously Wounded even if you are not.
 
 - name: Naginatajutsu
   art: weapon
@@ -984,6 +1224,35 @@
       ***DESIGN NOTE***
 
       Though mechanically any Very Heavy Melee Weapon qualifies, Naginatajutsu is designed for weapons that emphasize reach and grace. GMs are encouraged to allow only polearms with curved or sweeping blades, like the naginata, nagamaki, or guandao, and disallow more brutalist weapons like hammers or glaives.
+
+- name: NCPD Enforcer
+  art: control
+  fights_with:
+  - guns
+  - grappling
+  summary: Fire a two-handed gun point blank through half their armor, and grab and cuff in one Action.
+  text: Combat doctrine developed for officers expected to engage in close range room sweeping.
+  moves:
+  - name: Gut Shot
+    requirement: Shoulder Arms Skill Level 6 or higher or Combat Awareness Rank 2. It’s your Turn. You must be holding a two handed Ranged Weapon fired with the Shoulder Arms Skill. Your target is within melee range.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, your ranged attack is considered a Martial Art Attack that halves SP, and can be dodged by anyone, even if they aren’t typically capable of dodging bullets.
+  - name: Arresting Technique
+    requirement: It’s your turn. You are about to grapple a target.
+    text: Once per Turn, you may attempt a Martial Arts Special Move Resolution, DV13. On success, you can grapple the target and handcuff them in a single Action. You still roll to Grab them as normal, and the handcuffs only go on if you do.
+
+- name: NCPD Riot
+  art: weapon
+  fights_with:
+  - shields
+  summary: Move better in heavy armor, and put your shield in front of someone about to be hit.
+  text: Another Night City original, a discipline designed for riot management squads.
+  moves:
+  - name: Armour Conditioning
+    requirement: Endurance Skill Level 6 or higher. You are wearing armour or a shield that imposes an Armour Penalty.
+    text: Once per Turn, you may attempt a Martial Arts Special Move Resolution, DV15. On a success, reduce your Armour Penalty by 1 until the start of your next Turn.
+  - name: Pavise
+    requirement: WILL 8 or higher. You are using a shield. Someone adjacent to you is about to be hit. You must be aware of this attack.
+    text: Once per Turn, you may attempt a Martial Arts Special Move Resolution, DV15. On a success, you may use your shield to interpose an attack targeted towards original target.
 
 - name: Neo-Sov
   art: control
@@ -1023,6 +1292,21 @@
       Once per Turn when you fulfill this requirement, as an Action you can use the Martial Arts Special Move Resolution against your target. If you hit, you Throw your held target onto the ground, then leap into the air and flip on top of them with a butt slam, dealing your BODY STAT x2 directly to their Hit Points in damage. **This damage ignores the Defender's armor and doesn't ablate it.**
 
       In the nature of Sumo, the larger the attacker, the better this technique is. Hinako Shijo with BODY 6, hey, guaranteed damage isn't bad, and it's equivalent to a good shot with a Heavy Pistol. Mecha E. Honda with a Tech Upgraded Implanted Linear Frame Beta? That's 30 damage and a lot of people are instantly dead. Don't get command grabbed.
+
+- name: Nightshade
+  art: kick
+  fights_with:
+  - movement
+  - cyberware
+  summary: For two Cyberlegs. Kick someone you run past, or jump up with them and slam their head down.
+  text: Developed by and named after a single Cyberpsycho. Despite relying on extensive body modifications, it is available to non-Borgs.
+  moves:
+  - name: Bullet Kick
+    requirement: MOVE 6 or higher. You have two or more Cyberlegs installed. You’ve taken the Run Action this Turn.
+    text: Once per Turn, make a Martial Arts Special Move Resolution against DV13. On success, you may make a single Martial Arts Attack against a target that was within Melee range at any point of your movement this Turn.
+  - name: Lotus
+    requirement: You are Grappling the target and have two or more Cyberlegs equipped with Jump Boosters installed.
+    text: Instead of making two attacks, use your Action to make a Martial Arts Special Move Resolution against the grappled target (DV17). On success, leap up and slam the target's head, dealing 1d6 damage per 2 points of MOVE (rounded down) in an aimed martial art attack to their head.
 
 - name: Ninjutsu
   art: combat
@@ -1107,6 +1391,21 @@
     requirement: You have successfully hit a standard unaimed attack against a target with a melee weapon, and you have not taken a move action on your turn.
     text: Once per turn, when you fulfill this requirement, you sacrifice your movement to make a ROF 1 melee weapon attack against all targets within your melee weapon's range, excluding the target you used for this special move's requirement. You only roll once for this attack, and any target that fails to evade will take one less d6 than the attack's standard damage.
 
+- name: Outer Heaven CQC
+  art: control
+  fights_with:
+  - grappling
+  - guns
+  summary: Hold someone with one arm, use them as a shield, and keep firing your two-handed weapon.
+  text: A Martial Art developed by a Legendary Mercenary, that has since left the battlefield and into the urban sprawls of mega cities. Designed for situations where you’re surrounded and still require the use of a two handed weapon.
+  moves:
+  - name: Long-Arm Grip
+    requirement: It is your Turn. You are holding a two-handed weapon. You are the Attacker in a Grapple.
+    text: Once per Turn, when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV17. If you succeed, until the end of this Turn you can use two-handed weapons while Grappling, as long as you have one hand holding the weapon. You take only the usual -2 for being in a Grapple.
+  - name: Quick Defense
+    requirement: It is your Turn. You are the Attacker in a Grapple and haven’t used the Human Shield Action this Turn.
+    text: Once per Turn, when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, you can use the Human Shield Action without spending an Action.
+
 - name: Pain Profit
   art: combat
   fights_with:
@@ -1164,27 +1463,6 @@
     requirement: You are an FBC that is about to take the Throw action
     text: Instead of throwing your grappled victim to the ground, upon passing a DV15 Martial Arts Special Move Resolution, you can throw them further using the Thrown Weapons range table. Hitting cover or another target deals either your or the thrown victims BODY as damage to both the thrown victim and the impacted target, whichever is higher. Corpses can also be thrown, exploding into a shower of gore on hit.
 
-- name: PanzerFaust II
-  art: borg
-  fights_with:
-  - cyberware
-  - strikes
-  summary: Full borgs only. Hit harder, ram with your own body, and ignore light armor.
-  text: A Martial Art only for Borgs with the intention to harness inhumane potential that being a Full Body Conversion brings to the table. Borgs have more forms than you, because they’re better than you.
-  moves:
-  - name: Unstoppable Force
-    requirement: You are a Full Body Conversion.
-    text: |-
-      Once per turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV17. If you succeed you can add half of your BODY STAT (rounded up) to any damage you deal with your Martial Art Attacks (PanzerFaust II) this Turn.
-
-      Additionally this bonus damage is dealt directly to the target’s Hit Points.
-  - name: Overwhelming Dash
-    requirement: You are Full Body Conversion. Your DEX + Athletics Skill is greater than 9.
-    text: Once per turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed you must take two Move Actions this Turn, during which you’re considered a vehicle controlled by Athletics Skill for the purpose of Ramming.
-  - name: Piercing Strike
-    requirement: You are a Full Body Conversion.
-    text: Once per turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. If you succeed you ignore the target's armour entirely if it is lower than SP11 with your Martial Art Attacks (PanzerFaust II) this Turn. Armour with a higher SP is still interacted with as normal.
-
 - name: PanzerNinjutsu
   art: borg
   fights_with:
@@ -1203,6 +1481,20 @@
       - Your melee Cyberweapons deal an additional 1d6 damage.
       - Your ranged Cyberweapons have an additional +1 to their attack rolls.
       - The governing skill(s) of your Cyberweapons is decreased to the level of your Cybertech Skill if they are at a higher level than your Cybertech skill.
+
+- name: Parkour
+  art: kick
+  fights_with:
+  - movement
+  summary: Move faster for a Turn, and run along walls.
+  text: A French urban discipline of creativity and environment to outmanoeuvre opponents.
+  moves:
+  - name: Fluid Movement
+    requirement: DEX 6 or higher. Athletics Skill Level 6 or higher.
+    text: Once per Turn, make a Martial Arts Special Move Resolution against DV13. On success, increase your MOVE by 2 for the Turn, up to a maximum of 10.
+  - name: Wallrun
+    requirement: You’re about to take Move Action.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. If you succeed, you may run along a suitable vertical surface as if it were a solid ground for you. If your Turn ends while you’re on it, you fall.
 
 - name: Pistolero
   art: gun
@@ -1236,6 +1528,20 @@
     requirement: WILL 6 or higher. It is your Turn. You are about to deal damage via a Melee Weapon, Brawling, or Martial Arts attack on a target which also increases their Base Death Save Penalty (such as if they are Mortally Wounded or the Attack inflicts a Critical Injury which does so).
     text: Once per Turn, when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, the target’s Base Death Save Penalty is increased by an additional 2 points. If the target is in the Mortally Wounded Wound State, this Special Move also makes them immediately roll a Death Save.
 
+- name: Punk Fu
+  art: combat
+  fights_with:
+  - strikes
+  summary: Give a wounded enemy a head injury, and take a Street Drug without spending an Action.
+  text: Born out of a thousand streets, it doesn’t care about honour, form, or fair play. Or anything.
+  moves:
+  - name: Ouch!
+    requirement: COOL 4 or higher. Your target is in Seriously Wounded state.
+    text: Instead of making 2 Attacks with your Martial Arts Attack Action, you can choose to make an Ouch!. Use your Action to use the Martial Arts Special Move Resolution against a single target in Melee range. If you hit, your target suffers a randomly rolled Head Critical Injury in addition to your Martial Arts Attack damage.
+  - name: Pick-Me-Up
+    requirement: It’s your Turn.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. If you succeed, you may administer one dose of a Street Drug to yourself without spending an Action. Additionally, if you are a Medtech, you may instead administer one dose of a Pharmaceutical you are capable of administering correctly.
+
 - name: Quadra
   art: borg
   fights_with:
@@ -1251,6 +1557,34 @@
   - name: Octopus Hold
     requirement: You have four or more arms and you’re not holding any items in hands. You have a target successfully Grabbed and you Choked them this Turn.
     text: Once per turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. You do not suffer a -2 penalty to this Check for being in a Grapple. If you succeed the target suffers the Broken Ribs Critical Injury. If they already have that Critical Injury they suffer additional 5 damage instead.
+
+- name: Red Dead
+  art: gun
+  fights_with:
+  - guns
+  summary: One-handed guns. A second Aimed Shot after the first one hits, and win a Facedown to act first.
+  text: A handgun discipline developed by Recovery Zone Marshals famous for their gunslinging.
+  moves:
+  - name: Revolver
+    requirement: It’s your Turn. You are wielding a one-handed ROF2 Ranged Weapon fired with the Handgun Skill. You hit the target with an Aimed Shot with this weapon this Turn.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV17. If you succeed, you may make one additional Aimed Shot with the same weapon against the same target this Turn.
+  - name: Redemption
+    requirement: COOL 4 or higher. You just won a Facedown. A one-handed ROF2 Ranged Weapon fired with the Handgun Skill is within your arm’s reach.
+    text: Once per Turn, as an Action, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. If you succeed, you are moved in the Initiative queue right before all targets that lost the Facedown.
+
+- name: Redline Combat
+  art: combat
+  fights_with:
+  - vehicles
+  summary: Attack whoever dodges your ram, and aim better with your vehicle’s weapons.
+  text: Coming from any cultures focused on flatlining vehicles and motorised personnel alike.
+  moves:
+  - name: Double Take
+    requirement: You’re currently in control of the vehicle you’re in. Your target just evaded your ramming attack.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, you attack your target with onboard Melee Weapon or onboard Flamethrower without spending an Action.
+  - name: Turret Mastery
+    requirement: You’re currently in control of the vehicle you’re in.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, you gain +3 to first attack check done with any onboard weapons, Vehicle Heavy Weapon Mounts or Spike Strips this Turn.
 
 - name: Riptide
   art: combat
@@ -1320,18 +1654,15 @@
   art: kick
   fights_with:
   - strikes
-  summary: A kick that causes a random Critical Injury, and a sweep nobody can avoid.
+  summary: Push away whoever you hit, or aim a kick with a smaller penalty.
   text: Also known as boxe française or French kickboxing, is a French striking art that uses both hands and feet, blending the structure of English boxing with precise, elegant kicking techniques. Developed in urban France, it emphasizes distance control and defensive footwork, allowing practitioners to keep opponents at bay and survive—even dominate—brutal street confrontations.
   moves:
-  - name: Chassé Kick
-    requirement: Make 2 successful Brawling attacks against 1 opponent during your last Turn. You cannot be Grappled or Prone.
-    text: |-
-      When you fulfill the requirement, instead of making 2 Attacks with your Martial Arts Attack Action you can choose to make a Chassé Kick. Use your Action to use the Martial Arts Special Move Resolution against the target upon whom the prerequisites are met. If you hit, your target suffers a random Body Critical Injury in addition to your Martial Arts Attack damage. If they already have the Critical Injury, roll again until a Critical Injury the target does not have is scored.
-
-      If you take a -8 to your Check, you can instead use this Special Move to target your opponent's head location just like making an Aimed Shot, declaring you are doing so when you roll. If you hit, your target suffers a random Head Critical Injury in addition to your Martial Arts Attack damage. If they already have the Critical Injury, roll again until a Critical Injury the target does not have is scored.
-  - name: Leg Sweep
-    requirement: You evaded all Hand-to-Hand and/or Melee Attacks that were targeted at you since your last Turn.
-    text: Once per Turn when you fulfill this requirement, as an Action you may use the Martial Arts Special Move Resolution to attempt to beat a DV13. If you succeed against the DV, you use the Attack Action on one target in melee range whose Melee Attack you evaded to satisfy this move's requirement. The target is knocked Prone. This cannot be avoided; if you beat the DV then the target goes down.
+  - name: Chassé
+    requirement: You have hit a target with a Martial Arts (Savate) Attack this Turn.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. If you succeed, you push your target 2m/yds in a direction of your choice.
+  - name: Fouetté
+    requirement: It’s your Turn.
+    text: Instead of making 2 Attacks with your Martial Arts Attack Action, you can choose to make a Fouetté. Use your Action to use the Martial Arts Special Move Resolution against a single target in Melee range, taking a -5 penalty to the Check. If you hit, your Attack targets your opponent just like making an Aimed Shot.
 
 - name: Schwingen
   art: control
@@ -1346,6 +1677,23 @@
   - name: Festhalten
     requirement: It is your turn. You have a target who is prone within 2m/yds of you.
     text: Once per turn, when you fulfill this requirement, you may use your martial arts special move resolution as an action to attempt to beat a DV15. If you succeed, you initiate a grapple with the target, with you as the attacker. While grappled in this way, the target suffers a -2 penalty to checks made to escape the grapple.
+
+- name: Senbon
+  art: weapon
+  fights_with:
+  - melee
+  summary: For medics. Get a light blade past the armor, or choose the Critical Injury you cause.
+  text: Born out of medical personnel forced to weaponize their praxis and knowledge for self-protection.
+  moves:
+  - name: Thousand Cuts
+    requirement: You hit a target with a thrown or melee light melee weapon attack and are about to damage them.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, you deal damage directly to their HP.
+  - name: Living Anatomy
+    requirement: TECH 6 or higher. Paramedic Skill Level 8 or higher.
+    text: |-
+      Instead of making 2 Attacks with your Martial Arts Attack Action, you can choose to make a Living Anatomy. Use your Action to use the Martial Arts Special Move Resolution against a single target in Melee range. If you hit, your target suffers a Critical Injury of your choice without any Martial Arts Attack damage, until the end of their Turn.
+
+      To choose a Critical Injury to the Head, you have to target their head just like making an Aimed Shot, taking a -8 to your Check.
 
 - name: Shinobijutsu
   art: weapon
@@ -1364,6 +1712,20 @@
     requirement: You successfully hit a target with a melee attack this turn. You are not Grappled.
     text: After dealing damage, make an Athletics Check vs DV15. On a success, you may immediately move up to your MOVE.
 
+- name: Shinshin Shojo
+  art: hand
+  fights_with:
+  - strikes
+  summary: No cyberware allowed. Nudge the Critical Injury you roll, or spend LUCK on your damage dice.
+  text: Reactionary to the rapid cyberware rise, this style rejects all augmentations in search of self-harmony.
+  moves:
+  - name: Kansei
+    requirement: WILL 8 or higher or COOL 8 or higher. You have no cyberware installed. You inflicted a Critical Injury with an Shinshin Shojo this Turn.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV17. If you succeed, you may nudge the result of the Critical Injury 2d6 roll, either adding or subtracting up to 2.
+  - name: Kiseki
+    requirement: LUCK 4 or higher (This refers to your STAT, not current Luck Pool). You have no cyberware installed. You are about to roll damage.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV17. If you succeed, you may spend 1 luck point to reroll a die of damage. Alternatively, you may spend 2 luck points to reroll a die of damage after you rolled the damage already.
+
 - name: Shiroken
   art: gun
   fights_with:
@@ -1380,6 +1742,26 @@
   - name: Perfected Scope
     requirement: It is your turn, You have aimed at a target that you have not lost line of sight with and have not fired your gun during your last turn. You are currently holding a Sniper Rifle
     text: Once per turn, when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed your next Aimed Shot with a Sniper Rifle Attack to the head this turn multiplies the damage that gets through your target's head armor by 3.
+
+- name: Smartgun Kata
+  art: gun
+  fights_with:
+  - guns
+  - cyberware
+  summary: Smartguns. Pick a better roll, better damage, or a surer second chance, and aim better at who you hit.
+  text: Newly made martial discipline that treats the weapon and its wielder as a single targeting system.
+  moves:
+  - name: Oracle
+    requirement: It’s your Turn. You are wielding a Smartgun connected to your Neural Link through Interface Plugs or a Subdermal Grip. You have a Targeting Scope installed.
+    text: |-
+      Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, choose one of the following for the next Ranged Attack you make with a Smartgun this Turn.
+
+      - **Predictive Aim:** Roll two d10s for your Ranged Attack Check and use the higher result. This attack cannot benefit from Smart Ammunition's second chance.
+      - **Predictive Hit:** If your attack hits, roll damage twice and use the higher result. This attack cannot benefit from Smart Ammunition's second chance.
+      - **Predictive Lock:** Your attack can benefit from Smart Ammunition's second chance regardless of how much you missed the target's DV by. The second chance is still resolved normally, and the target can still attempt to dodge it.
+  - name: Mark Of Death
+    requirement: It’s your Turn. You are wielding a Smartgun connected to your Neural Link through Interface Plugs or a Subdermal Grip. You have a Targeting Scope installed. You hit your target with a Smartgun Ranged Attack last Turn.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. If you succeed, add +1 to the next Attack Check made by you with a Smartgun against the target this combat.
 
 - name: Snake and Tiger style
   art: hand
@@ -1420,6 +1802,22 @@
       - **Guarded Strike:** The target’s next Attack against you that hits before the end of your next Turn has its damage reduced by an amount equal to your Damage Deflection value after applying SP.
       - **Fumblefeint:** While you have Fumble Recovery active, if this Attack would miss, you can reroll its Attack Check once.
       - **Blitz:** While your Initiative Reaction value is at least 1, this Attack can’t trigger the Readied Actions of enemies with a lower total Initiative bonus than you, and it can’t fulfill any of their trigger conditions or requirements.
+
+- name: Spectre
+  art: control
+  fights_with:
+  - movement
+  - grappling
+  - cyberware
+  summary: While invisible, grab and choke someone in one Action, or move farther without showing up.
+  text: An assassination discipline revolving around excessive use of optical camouflage.
+  moves:
+  - name: Shinigami
+    requirement: You are invisible for the target.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. On success, you grapple the target and choke them in a single Action.
+  - name: Ghost Walk
+    requirement: You are invisible. You must have moved at least 2m/yds already this Turn.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, you may move additional 2 m/yds without deactivating your camouflage.
 
 - name: Ssireum
   art: control
@@ -1493,6 +1891,23 @@
     requirement: Melee Weapon Skill level 4 or higher, using a Blunt Heavy Melee Weapon or Very Heavy Melee Weapon, and you fail to dodge a targeted Head Attack in melee
     text: When you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV17. If you succeed, drop the lowest damage die rolled on the damage and make a free Melee Weapon Attack against the head of the target.
 
+- name: Tandem
+  art: borg
+  fights_with:
+  - cyberware
+  summary: Full borgs with Solo Rank 6. A minute of better STATs, or of extra Combat Awareness points.
+  text: Unnatural even for Borgs, this style trains the brain to handle complex tasks unconsciously, allowing mind and machine to act in tandem.
+  moves:
+  - name: Mind Over Machine
+    requirement: You are a Full Body Conversion. You have a Solo Rank of 6 or higher. It is your Turn. You haven’t used a Tandem Special Move in the last minute (20 combat rounds).
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV17. If you succeed, your REF, DEX, MOVE, and BODY STATs each increase by 1 for a minute (20 combat rounds).
+  - name: Metal Over Meat
+    requirement: You are a Full Body Conversion. You have a Solo Rank of 6 or higher. It is your Turn. You haven’t used a Tandem Special Move in the last minute (20 combat rounds).
+    text: |-
+      Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV17. If you succeed, you gain one additional temporary Combat Awareness point for every point by which you exceed the DV, up to a maximum equal to your Solo Rank. You may immediately reallocate your Combat Awareness points.
+
+      Additional points gained this way last for a minute (20 combat rounds).
+
 - name: Tatsujin
   art: hand
   fights_with:
@@ -1550,7 +1965,7 @@
   fights_with:
   - shields
   summary: For power armor pilots. Steady your frame, and add heat, precision, weight, or thrust to a hit.
-  text: This hard form trains power armor pilots to fight as one with their machine. It emphasizes force, momentum, and total mechanical control, turning servo-driven strikes into battlefield shockwaves. For use with the Assisted Combat Personnel Armor
+  text: This hard form trains power armor pilots to fight as one with their machine. It emphasizes force, momentum, and total mechanical control, turning servo-driven strikes into battlefield shockwaves. For use with the [Assisted Combat Personnel Armor](/cyberpunk/acpa/).
   moves:
   - name: System Sync
     requirement: You must be piloting an ACPA.
@@ -1561,13 +1976,33 @@
     text: |-
       Instead of making 2 Attacks with your Martial Arts Attack Action, you can choose to make a single Martial Arts Attack. Choose one of the following Disciplines before rolling and make a Martial Arts Special Move Resolution against a target in Melee range, using their Evasion roll as your DV. If you hit, in addition to your Martial Arts Attack damage, this Attack gains an additional effect based on the Discipline you chose.
 
-      **Forge:** You weaponize heat buildup. Deal +1d6 bonus damage, but your frame takes 1d6 HP damage from thermal bleed.
+      **Forge:** You weaponize heat buildup. Deal +1d6 bonus damage, but your frame takes 1d6 damage directly to its SDP from thermal bleed.
 
       **Gauntlet:** You strike with servo-augmented precision. The target takes a -2 penalty to their next Melee Attack Check before your next Turn.
 
       **Gravitas:** The impact redirects force through your armor’s frame. The target must beat a DV15 Athletics Check or be Knocked Prone as their own momentum rebounds.
 
       **Vector:** You use propulsion to augment your strike. Immediately move up to 5m in any direction as part of the Attack, even vertically, before resolving damage.
+
+- name: Unstoppable Force
+  art: borg
+  fights_with:
+  - strikes
+  - cyberware
+  summary: Full borgs only. One blow that ignores armor, or one that rolls more dice with your Linear Frame.
+  text: Hardware dependant hard Full Body Conversion style made to deliver insuperable blows.
+  moves:
+  - name: Piercing Strike
+    requirement: You are a Full Body Conversion. BODY 17 or higher.
+    text: Instead of making 2 Attacks with your Martial Arts Attack Action, you can choose to make a Piercing Strike. Use your Action to use the Martial Arts Special Move Resolution against a single target in Melee range. If you hit, your damage ignore the target's armour entirely if it is lower than SP14.
+  - name: Power Unleashed
+    requirement: You are a Full Body Conversion. You have Linear Frame installed.
+    text: |-
+      Instead of making 2 Attacks with your Martial Arts Attack Action, you can choose to make a Power Unleashed. Use your Action to use the Martial Arts Special Move Resolution against a single target in Melee range. If you hit, you apply one of the following effects.
+
+      - **Sigma Frame:** roll 5d6 damage.
+      - **Beta Frame:** roll 6d6 damage.
+      - **Omega Frame:** roll 7d6 damage.
 
 - name: Vudako
   art: borg
@@ -1695,3 +2130,36 @@
   - name: Butterfly Kick
     requirement: You perform a running jump this round running for at least ½ your MOVE toward a target.
     text: Once per Turn, when you fulfill this requirement, you may perform a Butterfly Kick. Make an Athletics Skill Check to beat a DV15. If you succeed, you can add the number of m/yds you ran to your jump distance. At the end of your jump, perform a Martial Arts Special Move Resolution to beat a DV15. If you succeed, you can perform an Aimed Shot at your target’s Head Location at a -5.**
+
+- name: Zenith
+  art: borg
+  fights_with:
+  - strikes
+  - movement
+  summary: Full borgs only. Add your BODY to your damage and take it too, or ram with your own body.
+  text: Extremely brutal devastating blows, hurtful even for the full body conversions performing them.
+  moves:
+  - name: Power Overwhelming
+    requirement: You are a Full Body Conversion.
+    text: |-
+      Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV17. If you succeed, you add your BODY STAT for both Zenith attacks this Turn.
+
+      Additionally, this bonus damage is dealt directly to the target’s Hit Points and to yours.
+  - name: Borg Dash
+    requirement: You are a Full Body Conversion. Your DEX + Athletics Skill is 10 or more.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed you must use two Move Actions this Turn, during which you’re considered a vehicle controlled by Athletics Skill for the purpose of Ramming.
+
+- name: Zetsudan
+  art: combat
+  fights_with:
+  - strikes
+  - cyberware
+  summary: Hit twice to make an injury harder to treat, or to shut down a piece of cyberware.
+  text: Mind over matter martial art focused on exploiting the weaknesses of the human body and cybernetic enhancements alike.
+  moves:
+  - name: Disrupt Flesh
+    requirement: First Aid Skill 6 or higher. Your target has at least one Critical Injury that has not been healed. You’ve hit your target with two Martial Arts Attacks (Zetsudan) this Turn. You haven’t used Disrupt Chrome this Turn.
+    text: Once per Turn, when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, choose one Critical Injury the target currently suffers from. That Critical Injury cannot be healed by Quick Fix.
+  - name: Disrupt Chrome
+    requirement: Cybertech Skill 6 or higher. Your target has at least one piece of Cyberware susceptible to EMP effects. You’ve hit your target with two Martial Arts Attacks (Zetsudan) this Turn. You haven’t used Disrupt Flesh this Turn.
+    text: Once per Turn, when you fulfil this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, choose one piece of cyberware to be rendered inoperable as if hit with a EMP effect for 1 minute (20 turns).

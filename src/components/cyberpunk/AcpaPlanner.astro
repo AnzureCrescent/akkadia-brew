@@ -1,0 +1,250 @@
+---
+/**
+ * The ACPA planner: a frame, its upgrades, and what goes in each arm, with the suit's numbers, Option Slots and cost.
+ * The suit is kept on this device. Data: src/lib/cyberpunk/acpa.ts and src/content/cyberpunk/acpa-upgrades.yaml.
+ */
+import { FRAMES, INTERNAL_WEAPONS, getAcpaUpgradeGroups } from '../../lib/cyberpunk/acpa';
+import { eb } from '../../lib/cyberpunk/hq';
+import { withBase } from '../../lib/url';
+
+const groups = await getAcpaUpgradeGroups();
+const data = {
+	frames: FRAMES,
+	upgrades: groups.flatMap((g) =>
+		g.rows.map((u) => ({
+			id: u.anchor, name: u.name, group: g.key, label: g.label, href: withBase(`/cyberpunk/acpa/upgrades/#${u.anchor}`),
+			cost: u.cost, many: u.many, needs: u.needs ?? '', requires: u.requires, frame: u.frame ?? '', adds: u.adds, sum: u.summary,
+		})),
+	),
+	parts: [
+		...INTERNAL_WEAPONS.flatMap((g) => g.items.map((i) => ({ ...i, group: g.group }))),
+		...[1, 2, 3, 4].map((n) => ({ name: `Cyberarm Option (${n} slot${n > 1 ? 's' : ''})`, slots: n, group: 'Cyberarm Options' })),
+	],
+};
+---
+
+<div class="ab-forge ab-plan ab-acpaplan" data-ab-acpaplan data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<label class="ab-select"><span>Frame</span>
+			<select data-frame aria-label="Frame">
+				{FRAMES.map((f) => <option value={f.id}>{f.name} ({eb(f.cost)})</option>)}
+			</select>
+		</label>
+		<label class="ab-num"><span>Your MOVE</span><input type="number" min="1" max="20" value="6" inputmode="numeric" data-move aria-label="Your MOVE" /></label>
+		<label class="ab-select"><span>Trooper Rank</span>
+			<select data-rank aria-label="Trooper Rank">
+				<option value="0">None, or 1 to 4</option>
+				<option value="1">5 to 7</option>
+				<option value="2">8 or more</option>
+			</select>
+		</label>
+	</div>
+	<div class="ab-stats" data-numbers></div>
+
+	<div class="ab-finder__tools">
+		<label class="ab-select"><span>Add an upgrade</span><select data-add aria-label="Add an upgrade"></select></label>
+		<button type="button" class="ab-chip ab-chip--quiet" data-reset>Start over</button>
+	</div>
+	<table class="ab-table ab-stack ab-plan__list" data-table>
+		<thead><tr><th>Upgrade</th><th>What it does</th><th>Cost</th><th></th></tr></thead>
+		<tbody data-list></tbody>
+	</table>
+	<p class="ab-plan__empty" data-empty>No upgrades yet.</p>
+
+	<div class="ab-acpaplan__arms" data-arms></div>
+
+	<label class="ab-num"><span>What your weapons and Options cost (eb)</span><input type="number" min="0" max="9999999" inputmode="numeric" placeholder="0" data-extra aria-label="What your weapons and Options cost, in eb" /></label>
+	<p class="ab-plan__warn" data-warn hidden></p>
+	<div class="ab-stats">
+		<div class="ab-stat"><b>Frame</b><span data-c-frame></span></div>
+		<div class="ab-stat"><b>Upgrades</b><span data-c-up></span></div>
+		<div class="ab-stat"><b>Total cost</b><span data-c-all></span></div>
+	</div>
+	<script type="application/json" data-acpa-data set:html={JSON.stringify(data)} />
+</div>
+
+<script>
+	interface Adds { encumbrance?: number; move?: number; body?: number; sdp?: number | number[]; sp?: number; brawling?: number; melee?: number; armSlots?: number; sensorySlots?: number; arms?: number }
+	interface Up { id: string; name: string; group: string; label: string; href: string; cost: number; many: boolean; needs: string; requires: string[]; frame: string; adds: Adds; sum: string }
+	interface Part { name: string; slots: number; group: string; heavyArms?: boolean }
+	interface Frame { id: string; name: string; encumbrance: number; move: number; body: number; sdp: number; sp: number; arm: number; cost: number; plugs: number; brawling: number }
+	const box = document.querySelector<HTMLElement>('[data-ab-acpaplan]');
+	if (box) {
+		const D: { frames: Frame[]; upgrades: Up[]; parts: Part[] } = JSON.parse(box.querySelector('[data-acpa-data]')!.textContent!);
+		const $ = <T extends Element = HTMLElement>(s: string) => box.querySelector<T>(s)!;
+		const KEY = 'akkadia-acpa';
+		const ARMS = ['Right arm', 'Left arm', 'Third arm', 'Fourth arm'];
+		const frameSel = $<HTMLSelectElement>('[data-frame]');
+		const moveIn = $<HTMLInputElement>('[data-move]');
+		const rank = $<HTMLSelectElement>('[data-rank]');
+		const add = $<HTMLSelectElement>('[data-add]');
+		const extra = $<HTMLInputElement>('[data-extra]');
+		const eb = (n: number) => `${n.toLocaleString('en-US')}eb`;
+		let ups: { id: string; n: number }[] = [];
+		let arms: string[][] = [[], [], [], []];
+
+		const up = (id: string) => D.upgrades.find((u) => u.id === id)!;
+		const part = (name: string) => D.parts.find((p) => p.name === name)!;
+		const hasName = (name: string) => ups.some((u) => up(u.id).name === name);
+		const frame = () => D.frames.find((f) => f.id === frameSel.value) ?? D.frames[0];
+		const sum = (k: Exclude<keyof Adds, 'sdp'>) => ups.reduce((t, u) => t + (up(u.id).adds[k] ?? 0) * u.n, 0);
+		/** Why an upgrade can't be added right now, or ''. */
+		const blocked = (u: Up) => {
+			if (ups.some((x) => x.id === u.id)) return 'already on';
+			if (u.frame && frame().id !== u.frame) return 'Heavy Frame only';
+			if (u.group === 'kit' && ups.some((x) => up(x.id).group === 'kit')) return 'one kit per suit';
+			return '';
+		};
+		const stat = (label: string, value: string | number) => `<div class="ab-stat"><b>${label}</b><span>${value}</span></div>`;
+
+		const save = () => {
+			try {
+				localStorage.setItem(KEY, JSON.stringify({ f: frameSel.value, m: moveIn.value, r: rank.value, e: extra.value, u: ups, a: arms }));
+			} catch {}
+		};
+		const load = () => {
+			try {
+				const v = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+				if (!v) return;
+				if (D.frames.some((f) => f.id === v.f)) frameSel.value = v.f;
+				moveIn.value = v.m || '6';
+				rank.value = v.r || '0';
+				extra.value = v.e ?? '';
+				ups = (v.u ?? []).filter((x: { id: string }) => D.upgrades.some((u) => u.id === x.id));
+				arms = ARMS.map((_, i) => (v.a?.[i] ?? []).filter((n: string) => D.parts.some((p) => p.name === n)));
+			} catch {}
+		};
+
+		const draw = () => {
+			const f = frame();
+			const fi = D.frames.indexOf(f);
+			const sdp = f.sdp + ups.reduce((t, u) => { const s = up(u.id).adds.sdp ?? 0; return t + (Array.isArray(s) ? s[fi] : s); }, 0);
+			const enc = Math.max(0, f.encumbrance + sum('encumbrance') - Number(rank.value));
+			const melee = sum('melee');
+			const slots = f.arm + sum('armSlots');
+			const sensory = Math.max(5, ...ups.map((u) => up(u.id).adds.sensorySlots ?? 0));
+			const count = 2 + sum('arms');
+			const move = Math.max(1, Math.min(20, Math.floor(Number(moveIn.value) || 6)));
+			$('[data-numbers]').innerHTML = [
+				stat('Encumbrance', enc ? `-${enc}` : 'None'),
+				stat('MOVE', move + f.move + sum('move')),
+				stat('BODY', f.body + sum('body')),
+				stat('SDP', sdp),
+				stat('SP', f.sp + sum('sp')),
+				stat('Brawling', `${f.brawling + sum('brawling')}d6${hasName('Climbers') ? '+3' : ''}`),
+				...(melee ? [stat('Melee Weapons', `+${melee} damage`)] : []),
+				stat('Sensory Suite', `${sensory} Options`),
+				stat('Interface Plugs', `${f.plugs} set${f.plugs > 1 ? 's' : ''}`),
+			].join('');
+
+			let last = '';
+			add.innerHTML =
+				'<option value="">Choose…</option>' +
+				D.upgrades
+					.map((u) => {
+						const why = blocked(u);
+						const head = u.label !== last ? `${last ? '</optgroup>' : ''}<optgroup label="${u.label}">` : '';
+						last = u.label;
+						return `${head}<option value="${u.id}"${why ? ' disabled' : ''}>${u.name} (${eb(u.cost)})${why ? `, ${why}` : ''}</option>`;
+					})
+					.join('') +
+				'</optgroup>';
+			$('[data-list]').innerHTML = ups
+				.map((x, k) => {
+					const u = up(x.id);
+					const n = u.many ? `<label class="ab-num ab-hqplan__count"><input type="number" min="1" max="20" value="${x.n}" inputmode="numeric" data-n="${k}" aria-label="How many ${u.name}" /><small>× ${eb(u.cost)}</small></label>` : eb(u.cost);
+					return `<tr><td><a href="${u.href}">${u.name}</a></td><td data-l="What it does">${u.sum}</td><td data-l="Cost">${n}</td><td class="ab-plan__drop"><button type="button" data-drop="${k}" aria-label="Remove ${u.name}">×</button></td></tr>`;
+				})
+				.join('');
+			$('[data-empty]').hidden = ups.length > 0;
+			$('[data-table]').hidden = ups.length === 0;
+
+			const heavyArms = hasName('Heavy Arms Integration');
+			const used = arms.map((a) => a.reduce((t, n) => t + part(n).slots, 0));
+			$('[data-arms]').innerHTML = arms
+				.slice(0, count)
+				.map((a, k) => {
+					const left = slots - used[k];
+					let g = '';
+					const options = D.parts
+						.map((p) => {
+							const why = p.heavyArms && !heavyArms ? ', needs Heavy Arms Integration' : p.slots > left ? ', no room' : '';
+							const head = p.group !== g ? `${g ? '</optgroup>' : ''}<optgroup label="${p.group}">` : '';
+							g = p.group;
+							return `${head}<option value="${p.name}"${why ? ' disabled' : ''}>${p.name}: ${p.slots}${why}</option>`;
+						})
+						.join('');
+					return (
+						`<div class="ab-acpaplan__arm"><p class="ab-plan__label"><b>${ARMS[k]}</b> <span>${used[k]} of ${slots} slots</span></p>` +
+						`<label class="ab-select"><span>Add</span><select data-arm="${k}" aria-label="Add to the ${ARMS[k].toLowerCase()}"><option value="">Choose…</option>${options}</optgroup></select></label>` +
+						(a.length ? `<ul>${a.map((n, j) => `<li><span>${n.replace(/ \(\d slots?\)/, '')} <small>${part(n).slots}</small></span><button type="button" data-out="${k}-${j}" aria-label="Take out ${n}">×</button></li>`).join('')}</ul>` : '<p class="ab-plan__empty">Empty.</p>') +
+						'</div>'
+					);
+				})
+				.join('');
+
+			const upCost = ups.reduce((t, u) => t + up(u.id).cost * u.n, 0);
+			$('[data-c-frame]').textContent = eb(f.cost);
+			$('[data-c-up]').textContent = eb(upCost);
+			$('[data-c-all]').textContent = eb(f.cost + upCost + Math.max(0, Math.floor(Number(extra.value) || 0)));
+
+			const warn: string[] = [];
+			for (const x of ups) {
+				const u = up(x.id);
+				const miss = u.requires.filter((r) => !hasName(r));
+				if (miss.length) warn.push(`${u.name} needs ${miss.join(' and ')}.`);
+				if (u.frame && u.frame !== f.id) warn.push(`${u.name} only goes on a Heavy Frame.`);
+				if (u.name === 'Auto-Doc') warn.push('Auto-Doc needs a Pilot with a Biomonitor.');
+				if (u.name === 'Quadruple Arms') warn.push('Quadruple Arms needs a Pilot with an Artificial Shoulder Mount.');
+			}
+			arms.slice(0, count).forEach((a, k) => {
+				if (used[k] > slots) warn.push(`The ${ARMS[k].toLowerCase()} has ${slots} slots, and what’s in it takes ${used[k]}.`);
+				if (!heavyArms && a.some((n) => part(n).heavyArms)) warn.push(`The weapon in the ${ARMS[k].toLowerCase()} needs Heavy Arms Integration.`);
+			});
+			const w = $('[data-warn]');
+			w.textContent = warn.join(' ');
+			w.hidden = warn.length === 0;
+			save();
+		};
+
+		load();
+		draw();
+		frameSel.addEventListener('change', draw);
+		rank.addEventListener('change', draw);
+		moveIn.addEventListener('input', draw);
+		extra.addEventListener('input', draw);
+		box.addEventListener('change', (e) => {
+			const t = e.target as HTMLElement;
+			if (t === add && add.value) {
+				ups.push({ id: add.value, n: 1 });
+				draw();
+				add.focus();
+			} else if (t instanceof HTMLSelectElement && t.dataset.arm != null && t.value) {
+				arms[Number(t.dataset.arm)].push(t.value);
+				draw();
+				box.querySelector<HTMLSelectElement>(`[data-arm="${t.dataset.arm}"]`)?.focus();
+			} else if (t instanceof HTMLInputElement && t.dataset.n != null) {
+				ups[Number(t.dataset.n)].n = Math.max(1, Math.min(20, Math.floor(Number(t.value) || 1)));
+				draw();
+			}
+		});
+		box.addEventListener('click', (e) => {
+			const t = e.target as HTMLElement;
+			const drop = t.closest<HTMLElement>('[data-drop]');
+			const out = t.closest<HTMLElement>('[data-out]');
+			if (drop) ups.splice(Number(drop.dataset.drop), 1);
+			else if (out) {
+				const [k, j] = out.dataset.out!.split('-').map(Number);
+				arms[k].splice(j, 1);
+			} else if (t.closest('[data-reset]')) {
+				ups = [];
+				arms = [[], [], [], []];
+				frameSel.value = 'light';
+				rank.value = '0';
+				moveIn.value = '6';
+				extra.value = '';
+			} else return;
+			draw();
+		});
+	}
+</script>

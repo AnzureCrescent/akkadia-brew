@@ -1251,9 +1251,9 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			/** Its group (CYBERWARE_TYPES in src/lib/cyberpunk/cyberware.ts). */
-			type: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'optics-foundation', 'cyberoptics', 'audio-foundation', 'cyberaudio', 'internal', 'external', 'cyberarm', 'cyberfinger', 'cyberleg', 'cyberlimb']),
+			type: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'optics-foundation', 'cyberoptics', 'audio-foundation', 'cyberaudio', 'internal', 'external', 'arm-foundation', 'cyberarm', 'cyberfinger', 'leg-foundation', 'cyberleg', 'cyberlimb']),
 			/** A second group, for a piece that shows in two places. */
-			also: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'optics-foundation', 'cyberoptics', 'audio-foundation', 'cyberaudio', 'internal', 'external', 'cyberarm', 'cyberfinger', 'cyberleg', 'cyberlimb']).optional(),
+			also: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'optics-foundation', 'cyberoptics', 'audio-foundation', 'cyberaudio', 'internal', 'external', 'arm-foundation', 'cyberarm', 'cyberfinger', 'leg-foundation', 'cyberleg', 'cyberlimb']).optional(),
 			/** Counts as Borgware: tagged, and takes the enhancements that fit any Borgware. */
 			borgware: z.boolean().default(false),
 			/** One price, or two for a cheaper and a better version. */
@@ -1323,6 +1323,59 @@ export const collections = {
 			/** The Nomad Rank it needs. */
 			rank: z.number().int().min(1).max(10),
 			fits: z.enum(VEHICLE_GROUPS),
+			/** One line for the table. */
+			summary: text,
+			text,
+		}),
+	}),
+
+	/** src/content/cyberpunk/drone-upgrades.yaml (see its header): the drone upgrades, in src/lib/cyberpunk/drones.ts. */
+	cpDroneUpgrades: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/drone-upgrades.yaml'),
+		schema: z.strictObject({
+			name: text,
+			group: z.enum(['protection', 'combat', 'movement', 'tools', 'stealth', 'control', 'skills', 'form', 'permanent']),
+			cost: z.union([z.literal(500), z.literal(1000), z.literal(5000)]),
+			rarity: z.enum(RARITIES),
+			/** False when it doesn't take an Upgrade Slot. */
+			slot: z.boolean().default(true),
+			/** How many times a drone can have it. */
+			times: z.enum(['1', '2', '2 each', 'any']).default('1'),
+			/** One line for the table. */
+			summary: text,
+			text,
+		}),
+	}),
+
+	/** src/content/cyberpunk/acpa-upgrades.yaml (see its header), in src/lib/cyberpunk/acpa.ts. */
+	cpAcpaUpgrades: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/acpa-upgrades.yaml'),
+		schema: z.strictObject({
+			name: text,
+			group: z.enum(['core', 'armour', 'kit', 'protection', 'movement', 'combat', 'systems']),
+			cost: z.union([z.literal(1000), z.literal(5000), z.literal(10000)]),
+			rarity: z.enum(RARITIES),
+			/** A suit can have it more than once. */
+			many: z.boolean().default(false),
+			needs: text.optional(),
+			requires: z.array(text).default([]),
+			frame: z.literal('heavy').optional(),
+			/** The numbers it changes, for the builder. */
+			adds: z
+				.strictObject({
+					encumbrance: z.number(),
+					move: z.number(),
+					body: z.number(),
+					sdp: z.union([z.number(), z.array(z.number()).length(3)]),
+					sp: z.number(),
+					brawling: z.number(),
+					melee: z.number(),
+					armSlots: z.number(),
+					sensorySlots: z.number(),
+					arms: z.number(),
+				})
+				.partial()
+				.default({}),
 			/** One line for the table. */
 			summary: text,
 			text,

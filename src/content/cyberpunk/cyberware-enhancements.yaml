@@ -53,3 +53,58 @@
   hl: 2d6
   text: |-
     This upgrade reduces your thermal signature, allowing the user to hide in plain sight against someone using Infrared vision. Anyone using Infrared vision has to succeed at a DV17 Perception Check to see you with it. It doesn’t use an option slot.
+
+- name: Breacher Pistons
+  fits: [Talon Foot, Wyzard Technologies Romanova Cyberlegs]
+  cost: 1000
+  rarity: V. Expensive
+  text: |-
+    **Cyberware Leg Enhancement.** This weapon deals 2d6 additional damage against doors. When the weapon successfully destroys any piece of cover with base 25 SDP/HP or less (any material thin cover or plastic, wood, or concrete thick cover), it shatters through the other side in a spray of deadly fragments. This mess of material is equivalent in shape, damage, and function to a shotgun blast using a basic shotgun shell.
+
+- name: Hunter Spring
+  fits: [Talon Foot, Wyzard Technologies Romanova Cyberlegs]
+  cost: 1000
+  rarity: V. Expensive
+  text: |-
+    **Cyberware Leg Enhancement.** This enhancement can only be applied to weapons with 2 ROF. After making an attack with this weapon, the second attack can be replaced with a 4 meter leap in any direction. This leap ignores the typical movement penalty of jumping and doesn’t use up basic movement distance.
+
+- name: Storm Coils
+  fits: [Talon Foot, Wyzard Technologies Romanova Cyberlegs]
+  cost: 1000
+  rarity: V. Expensive
+  text: |-
+    **Cyberware Leg Enhancement.** Storm coils are fitted with a 1,000eb (V. Expensive) battery. Damage from electrical hazards and weapons like the stun baton or stun gun roll 2d6 fewer damage dice against the user, instead banking 2d6 in the storm coil’s battery. These damage dice can be added to a melee attack without an Action, expending all stored charges. If the battery exceeds 6d6 stored charges it will explode, destroying the battery beyond repair and inflicting 6d6 damage on the user.
+
+- name: Frenzy Reinforcer
+  fits: [Vampyres, Combat Jaw, Cybersnake]
+  cost: 1000
+  rarity: V. Expensive
+  text: |-
+    New hardwired connections create a full loop of ultraviolence, adrenaline, and dopamine that starts with a bite and ends with a fright.
+
+    **Cyberware Jaw Enhancement.** A frenzy reinforcer pushes the limits of risk and reward, driving users to rip, tear, and eat. During combat, whenever the user’s jaws roll a dismembered body part critical injury against a meat part, they can choose to devour it. Devoured body parts are destroyed in the process. The user takes 1d6 Healing and equivalent Humanity Loss. Roll 2d6 instead if under the effects of Berserker or a Berserker Module.
+
+- name: Venom Channel
+  fits: [Vampyres, Combat Jaw, Cybersnake]
+  cost: 1000
+  rarity: V. Expensive
+  text: |-
+    A few teeth are enhanced with venom wells and smart dosage meters to reduce the waste of applied toxins.
+
+    **Cyberware Jaw Enhancement.** The added venom channels allow these jaws to be dosed with items like Poison and Biotoxin. Additionally, Poison and Biotoxin applied to this cyberware retains potency for a full 3 hours instead of just 30 minutes.
+
+- name: Vicious Grin
+  fits: [Vampyres, Combat Jaw, Cybersnake]
+  cost: 1000
+  rarity: V. Expensive
+  text: |-
+    A smile weaponized for all forms of combat, physical and mental alike.
+
+    **Cyberware Jaw Enhancement.** Exaggerated proportions and modified teeth call attention to the user’s mouth, ensuring that all who see it understand the user’s bark is just as bad as their bite. Whenever the user’s jaw cyberware is visible during a Facedown, they can choose to add Dexterity to the roll instead of adding Cool.
+
+- name: Reinforced Spine
+  fits: [Sycust Cyberspine]
+  cost: 500
+  rarity: Expensive
+  text: |-
+    **Cyberware Enhancement for the Sycust Cyberspine.** All worn Armor Penalties are reduced by 1 to a minimum of -1.

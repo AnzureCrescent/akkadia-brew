@@ -21,8 +21,10 @@ const LABELS = {
 	cyberaudio: 'Cyberaudio',
 	internal: 'Internal cyberware (7 option slots available)',
 	external: 'External cyberware (7 option slots available)',
+	'arm-foundation': 'Foundational Cyberarms',
 	cyberarm: 'Cyberarms',
 	cyberfinger: 'Cyberfingers',
+	'leg-foundation': 'Foundational Cyberlegs',
 	cyberleg: 'Cyberlegs',
 	cyberlimb: 'Cyberlimbs (arms and legs)',
 } as const;
@@ -40,8 +42,8 @@ export const CYBERWARE_PAGES: { slug: string; title: string; text: string; group
 	{ slug: 'cyberaudio', title: 'Cyberaudio', text: 'Chrome for your ears.', groups: ['audio-foundation', 'cyberaudio'] },
 	{ slug: 'internal', title: 'Internal cyberware', text: 'Chrome that goes inside your body.', groups: ['internal'] },
 	{ slug: 'external', title: 'External cyberware', text: 'Chrome that goes on the outside.', groups: ['external'] },
-	{ slug: 'cyberarms', title: 'Cyberarms', text: 'Arms, hands and cyberfingers, and their options.', groups: ['cyberarm', 'cyberfinger', 'cyberlimb'] },
-	{ slug: 'cyberlegs', title: 'Cyberlegs', text: 'Legs and feet, and their options.', groups: ['cyberleg', 'cyberlimb'] },
+	{ slug: 'cyberarms', title: 'Cyberarms', text: 'Arms, hands and cyberfingers, and their options.', groups: ['arm-foundation', 'cyberarm', 'cyberlimb', 'cyberfinger'] },
+	{ slug: 'cyberlegs', title: 'Cyberlegs', text: 'Legs and feet, and their options.', groups: ['leg-foundation', 'cyberleg', 'cyberlimb'] },
 ];
 
 /** The average of some d6s, rounded down, as the book gives it: 1d6 is 3, 2d6 is 7, 4d6 is 14. Half of 1d6 is 2. */
@@ -59,10 +61,15 @@ export async function getCyberware() {
 	const enhancements = (await getCollection('cpCyberwareEnhancements')).sort(byId);
 	failOnProblems(
 		where,
-		findDuplicates(
-			entries.map((e) => ({ name: e.data.name, where: `${where} (${e.data.name})` })),
-			'cyberware',
-			'Each piece gets its own row, found by its name.',
+		// Page by page: an arm and a leg can both have a Popup Grenade Launcher.
+		CYBERWARE_PAGES.flatMap((p) =>
+			findDuplicates(
+				entries
+					.filter(({ data }) => p.groups.includes(data.type) || (data.also && p.groups.includes(data.also)))
+					.map((e) => ({ name: e.data.name, where: `${where} (${e.data.name})` })),
+				`cyberware (${p.title})`,
+				'Each piece gets its own row, found by its name.',
+			),
 		),
 	);
 	failOnProblems(
@@ -88,12 +95,22 @@ export async function getCyberware() {
 	});
 }
 
+/** A group's own pieces in the file's order, with the ones it borrows (also:) put in by name. */
+function groupPieces<P extends { name: string; type: Group; also?: Group }>(pieces: P[], key: Group) {
+	const own = pieces.filter((p) => p.type === key);
+	for (const guest of pieces.filter((p) => p.also === key)) {
+		const at = own.findIndex((p) => p.name.localeCompare(guest.name, 'en') > 0);
+		own.splice(at < 0 ? own.length : at, 0, guest);
+	}
+	return own;
+}
+
 /** One category's page: its groups with something in them. */
 export async function getCyberwarePage(slug: string) {
 	const page = CYBERWARE_PAGES.find((p) => p.slug === slug);
 	if (!page) throw new Error(`No cyberware category "${slug}" in CYBERWARE_PAGES (src/lib/cyberpunk/cyberware.ts).`);
 	const pieces = await getCyberware();
-	const groups = page.groups.map((key) => ({ key, label: LABELS[key], pieces: pieces.filter((p) => p.type === key || p.also === key) })).filter((g) => g.pieces.length);
+	const groups = page.groups.map((key) => ({ key, label: LABELS[key], pieces: groupPieces(pieces, key) })).filter((g) => g.pieces.length);
 	return { ...page, groups };
 }
 
@@ -103,7 +120,9 @@ export async function getCyberwareCards() {
 	const pieces = await getCyberware();
 	const problems: string[] = [];
 	const cards = CYBERWARE_PAGES.map((p) => {
-		const has = pieces.some((x) => p.groups.includes(x.type) || (x.also && p.groups.includes(x.also)));
+		// Cyberlimbs are on the cyberarms page already, so they don't call for a cyberlegs page on their own.
+		const own = p.groups.filter((g) => g !== 'cyberlimb');
+		const has = pieces.some((x) => own.includes(x.type) || (x.also && own.includes(x.also)));
 		const open = docs.has(`cyberpunk/cyberware/${p.slug}`);
 		if (has && !open) problems.push(`${p.title} has cyberware but no page. Add src/content/docs/cyberpunk/cyberware/${p.slug}.mdx and its sidebar entry.`);
 		return open ? { title: p.title, text: p.text, href: `/cyberpunk/cyberware/${p.slug}/` } : { title: p.title, text: 'None for now.' };

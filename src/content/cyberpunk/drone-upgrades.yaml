@@ -1,0 +1,490 @@
+# The drone upgrades, on /cyberpunk/drones/upgrades/. Each row opens to its rules. See src/lib/cyberpunk/drones.ts.
+#   name:     the upgrade
+#   group:    protection, combat, movement, tools, stealth, control, skills, form or permanent (the last two can only
+#             be chosen when the drone is created, and get the "At creation" tag)
+#   cost:     eurobucks: 500, 1000 or 5000 (it sets the DV and time to install it)
+#   rarity:   how hard it is to get. It is separate from the cost.
+#   slot:     false if it doesn't take an Upgrade Slot (leave it out otherwise)
+#   times:    how many times a drone can have it: 2, any, or "2 each" (leave it out for once)
+#   summary:  one line for the table
+#   text:     the rules
+# Text can use *italics*, **bold** and links. Upgrades show in the order they are in here, inside their group.
+
+- name: Basic Plating
+  group: protection
+  cost: 500
+  rarity: Expensive
+  slot: false
+  summary: "7 SP."
+  text: |-
+    The drone is now armoured at 7 SP. This upgrade doesn’t take an Upgrade Slot.
+
+- name: Black Box
+  group: protection
+  cost: 500
+  rarity: Expensive
+  summary: "Records everything, and calls you if the drone is destroyed."
+  text: |-
+    A sturdy self-powered data recorder is hidden within the drone. The Black Box is hardened against all EMP effects and immune to radiation, and cannot be targeted while installed. It’s able to passively record and store up to a month of telemetry, internal reports and full logs. If the drone gets destroyed, the Black Box sends an easily traceable signal. When not installed in a drone it has 25 HP.
+
+- name: Self-Security
+  group: protection
+  cost: 500
+  rarity: Expensive
+  summary: "+4 to the DV to Counter it, and it hurts whoever fails."
+  text: |-
+    The drone is equipped with more means to protect itself from unwanted tinkering. Adds +4 to its Drone Core’s Counter DV. Additionally, anyone who fails their Electronics/Security Tech Check trying to Counter this drone is attacked during the process by a concealed means of protection. These could be anything from biotoxin coated spring traps, stun plate electrocution, rigged explosives or even, albeit rarely, self-destruct sequences, memory wipes and such.
+
+- name: Advanced Plating
+  group: protection
+  cost: 1000
+  rarity: V. Expensive
+  slot: false
+  summary: "11 SP."
+  text: |-
+    The drone is now armoured at 11 SP. This upgrade doesn’t take an Upgrade Slot.
+
+- name: Fireproof
+  group: protection
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Fire does nothing to it."
+  text: |-
+    The drone is lined with ceramic coating and an internal fire suppression system. It is immune to being damaged by fire, and cannot be set on fire.
+
+- name: Self-Repair
+  group: protection
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Repairs 5 SDP and 1 SP a day by itself."
+  text: |-
+    The drone is equipped with nanomachines that repair 5 Structural Damage Points (SDP) and 1 point of Stopping Power (SP) at the end of each day.
+
+- name: Subsystem Shielding
+  group: protection
+  cost: 1000
+  rarity: V. Expensive
+  slot: false
+  summary: "One of its upgrades is safe from EMP."
+  text: |-
+    A single upgrade already installed in the drone’s body is hardened to military standards. Once installed, the selected upgrade cannot be rendered disabled, inoperable, or destroyed by electric shock, microwaver or EMP pulses, or any Non-Black ICE program effect. This upgrade doesn’t take an Upgrade Slot.
+
+- name: Superior Plating
+  group: protection
+  cost: 5000
+  rarity: Luxury
+  slot: false
+  summary: "13 SP."
+  text: |-
+    The drone is now armoured at 13 SP. This upgrade doesn’t take an Upgrade Slot.
+
+- name: Full EMP Shielding
+  group: protection
+  cost: 5000
+  rarity: Luxury
+  summary: "All of it is safe from EMP."
+  text: |-
+    All of the drone’s internal electronics are hardened to military standards and cannot be rendered disabled, inoperable, or destroyed by electric shock, microwaver or EMP pulses, or any Non-Black ICE program effect.
+
+- name: Particle Dome
+  group: protection
+  cost: 5000
+  rarity: Luxury
+  times: '2'
+  summary: "A 30 HP shield on all sides for a minute, once an hour."
+  text: |-
+    The drone is surrounded by a swarm of electrostatic nanomachines. When activated as an Action, the drone is fully enclosed by its visible Particle Dome for the next minute, after which it cannot be activated again for an hour. The Particle Dome acts as a 30 HP Shield (see CP:R page 183) that automatically interposes all attacks (in other words, it acts as cover from all sides), and doesn’t require a hand to be carried. The drone can attack within the Particle Dome without damaging it.
+
+    If upgraded a second time, it adds 7 SP to the shield.
+
+- name: Basic Combat AI
+  group: combat
+  cost: 500
+  rarity: Expensive
+  summary: "Combat Number 10."
+  text: |-
+    The drone is retrofitted with a rudimentary combat system capable of recognising targets not meeting the premade criteria (for example, people without proper passes or badges) and attacking them. The drone gains Combat Number 10.
+
+- name: Weapon Mount
+  group: combat
+  cost: 500
+  rarity: Expensive
+  times: 'any'
+  summary: "Mounts one weapon."
+  text: |-
+    Any Ranged or Melee Weapon provided by the user is installed into the drone externally, along with any weapon attachments attached to it. Can be installed multiple times.
+
+- name: Popup Mount
+  group: combat
+  cost: 500
+  rarity: Expensive
+  times: 'any'
+  summary: "Hides one of its mounted weapons."
+  text: |-
+    A single already installed Weapon Mount is now a Popup Mount. This means it can be successfully concealed without a Check, and can be drawn and stowed without an Action. Can be installed multiple times. **Requires a [Weapon Mount](#weapon-mount).**
+
+- name: Advanced Combat AI
+  group: combat
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Combat Number 14, and it tells friend from foe."
+  text: |-
+    The drone is hardwired with an advanced AI properly suited to engage enemies on its own, differentiating between friend and foe. The drone gains Combat Number 14.
+
+- name: Superior Combat AI
+  group: combat
+  cost: 5000
+  rarity: Luxury
+  times: '2'
+  summary: "Combat Number 16, or 18 the second time."
+  text: |-
+    The drone is equipped with a military grade self-contained Artificial Intelligence worthy of a five star review. It instantly adapts to the shifting battlefield, oftentimes reacting to threats before the personnel do. The drone gains Combat Number 16.
+
+    If upgraded a second time, it changes the Combat Number to 18.
+
+- name: Predictive Targeting
+  group: combat
+  cost: 5000
+  rarity: Luxury
+  summary: "Roll two d10s and keep the best, once an hour."
+  text: |-
+    The drone is programmed with cutting edge cognitive algorithms directly into its targeting and combat control architecture, using them to predict enemy behaviour. The drone can roll two d10s instead of one when rolling using its Combat Number as a base, choosing the higher result, after which this cannot be activated again for an hour. **Requires a [Combat AI](#basic-combat-ai).**
+
+- name: Saddle
+  group: movement
+  cost: 500
+  rarity: Expensive
+  summary: "You can ride it and steer it by hand."
+  text: |-
+    Adds a rider’s seat on top of the drone, installed with a set of manual controls that let the rider control it as a Meat Action that requires 2 hands. It can also be done with a single hand at a -2 penalty.
+
+    Each [Heavy Duty](#heavy-duty) upgrade comes with another seat for another passenger.
+
+- name: Bonus Movement System
+  group: movement
+  cost: 1000
+  rarity: V. Expensive
+  times: '2'
+  summary: "A second way to move, or a third."
+  text: |-
+    The drone is equipped with a second [Movement System](/cyberpunk/drones/building/#movement-system) of choice in addition to the one it already has. All gameplay changes are applied simultaneously.
+
+    If upgraded a second time, it adds a third Movement System of choice.
+
+- name: Boosted Dash
+  group: movement
+  cost: 1000
+  rarity: V. Expensive
+  summary: "It can dodge bullets."
+  text: |-
+    The drone’s Movement System is rigged with thrusters allowing it to quickly dash in all directions without turning or repositioning itself. The drone can dodge bullets using its Combat Number as a base. When controlled directly by a Demon or a Netrunner, it can dodge bullets even if its controller cannot do so themselves.
+
+- name: Faster Movement
+  group: movement
+  cost: 1000
+  rarity: V. Expensive
+  times: '2 each'
+  summary: "+2 MOVE to one of its Movement Systems."
+  text: |-
+    A Movement System of choice is upgraded to be more nimble, gaining +2 MOVE.
+
+    If upgraded a second time, it adds another +2 MOVE. Each Movement System can be upgraded up to two times.
+
+- name: Bonus Sensors
+  group: tools
+  cost: 500
+  rarity: Expensive
+  times: '2'
+  summary: "3 Option Slots for cybereye and cyberaudio options."
+  text: |-
+    The drone features an unusual amount of sensors. It gains 3 Option Slots that can support all [Cybereye Options](/cyberpunk/cyberware/cyberoptics/) and all [Cyberaudio Options](/cyberpunk/cyberware/cyberaudio/), as well as a Chemical Analyzer, Olfactory Boost, Tactile Boost or Radar/Sonar Implant. All options count as if they were paired, but must be bought separately.
+
+    If upgraded a second time, it adds another 3 Option Slots.
+
+- name: Hidden Stash
+  group: tools
+  cost: 500
+  rarity: Expensive
+  summary: "Two Hidden Holsters on board."
+  text: |-
+    Upgrades the drone with two on-board Hidden Holsters (see CP:R page 364). They can be discovered only by a DV17 Electronics/Security Tech (x2) Check.
+
+- name: Holographic Projector
+  group: tools
+  cost: 500
+  rarity: Expensive
+  times: 'any'
+  summary: "Projects a hologram the size of a person."
+  text: |-
+    The drone is equipped with a holographic projector capable of casting a human sized hologram that’s indistinguishable from the real thing without a successful DV13 Perception Check, or physically interacting with it. The hologram can extend up to 2 meters from the drone. Can be installed multiple times.
+
+- name: Manipulators
+  group: tools
+  cost: 500
+  rarity: Expensive
+  times: '2'
+  summary: "Two arms, with the tools of a trade."
+  text: |-
+    The drone is equipped with two arms precise enough to perform jobs dependant on Skills. The arms typically come integrated with the tools of their trade, such as lock picks, tech tools or medical toolkits. Manipulators can extend up to 2 m, and can carry up to 100 kg with a single [Heavy Duty](#heavy-duty) upgrade, or 200 kg with two.
+
+    If upgraded a second time, they give a +1 bonus to Checks done with TECH based Skills, as if they had received a Complementary Skill Check, and can be integrated with advanced tools provided by the user, such as techscanners or medscanners.
+
+- name: Golden Chrome
+  group: tools
+  cost: 5000
+  rarity: Luxury
+  summary: "Solid gold. +2 to Wardrobe & Style next to it."
+  text: |-
+    The drone becomes the centre of attention with its classy solid gold covering. Adds +2 to your Wardrobe & Style Skill when you are in its presence.
+
+- name: Stealthy
+  group: stealth
+  cost: 500
+  rarity: Expensive
+  summary: "+2 to its Stealth rolls."
+  text: |-
+    The engine and actuators are muffled to produce virtually no sound, and the drone is painted in inconspicuous colours. The drone adds +2 to all its Stealth rolls.
+
+- name: Optical Camouflage
+  group: stealth
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Cloaks after a minute without moving."
+  text: |-
+    After remaining still for a minute, the drone creates an optical camouflage, cloaking itself. A cloaked drone can be spotted with a successful DV17 Perception Check, or without a Check by Low Light/Infrared/UV or Radar/Sonar users.
+
+- name: Radiation Absorbent
+  group: stealth
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Invisible to infrared, radar and sonar."
+  text: |-
+    The drone’s exterior is reshaped to reduce detection by redirecting electromagnetic radiation waves, and lined with radiation absorbent material. It becomes invisible for Low Light/Infrared/UV or Radar/Sonar users.
+
+- name: Fiberoptic Controls
+  group: control
+  cost: 500
+  rarity: Expensive
+  summary: "A 20 km cable nobody can jam."
+  text: |-
+    The drone is equipped with secondary controls along with a 20 km long fiberoptic cable, neatly packed in a single use replaceable tube. While operated in such a way, the signal cannot be jammed, intercepted or tapped in any way. The cable has 1 HP.
+
+- name: Cyberdeck Proxy
+  group: control
+  cost: 1000
+  rarity: V. Expensive
+  times: '2'
+  summary: "Carries an Option Slot for your Cyberdeck."
+  text: |-
+    The drone is rigged with electronics capable of not only seamlessly connecting with any Cyberdeck, but also supporting typical Cyberdeck options, acting as a proxy. The drone gains a single Cyberdeck Option Slot, which can be accessed by a Netrunner currently in control of the drone. This Option Slot is shared simultaneously by all the Cyberdecks the Netrunner currently has access to.
+
+    If upgraded a second time, it adds another Cyberdeck Option Slot. Additionally, a Netrunner can connect to any Access Point from up to 8 m away from the drone.
+
+- name: Semi-Autonomous
+  group: control
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Follows programs and orders with several steps."
+  text: |-
+    The drone gets software capable of understanding and executing programs. It can follow multistage commands, and perform algorithmic tasks and repeatable jobs that don’t require Skill rolls. This software is incapable of making its own decisions and can only work within given commands, privileges and strict guidelines.
+
+- name: Smart Programming
+  group: control
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Ignores its controller’s critical failures."
+  text: |-
+    The core was either cleared of spaghetti code, or comprehensively programmed in the first place, resulting in various fail safes that protect the drone from uttermost moronic user input. When controlled directly by a Demon or a Netrunner, it ignores the critical failures (1s) its controller rolled. These rolls are still treated as a 1, however.
+
+- name: AI Protocols
+  group: skills
+  cost: 5000
+  rarity: Luxury
+  times: '2'
+  summary: "One STAT of its own at 4."
+  text: |-
+    The drone is retrofitted with protocols to mimic mediocre human capabilities. The drone gains a single STAT from among INT, TECH, COOL or EMP at a value of 4.
+
+    If upgraded a second time, it adds a second STAT at a value of 4, or boosts the existing one to 6. **Autonomous Drones only.**
+
+- name: Overclocked Processor
+  group: skills
+  cost: 5000
+  rarity: Luxury
+  times: '2'
+  summary: "+1 to its Skill Checks, or +2 the second time."
+  text: |-
+    The drone’s computing is overclocked beyond comprehension, allowing it to calculate all Skill related tasks with speed impossible for official setups. The drone gains +1 to all Skill Checks it makes. This doesn’t stack with its Combat Number.
+
+    If upgraded a second time, it adds +2 to all Skill Checks. **Autonomous Drones only.**
+
+- name: Skill Chipset
+  group: skills
+  cost: 5000
+  rarity: Luxury
+  times: '2'
+  summary: "Runs 3 Skill Chips."
+  text: |-
+    The drone gains the ability to support 3 Skill Chips at a time (see CP:R page 359). Those Skills cannot be based on REF or DEX (to not affect the drone’s Combat Number). Skill Chips need their respective STATs to be mimicked by AI Protocols, and will not work if the drone hasn’t got the STAT the Skill is based on.
+
+    If upgraded a second time, it adds another 3 Skill Chip slots. **Requires [AI Protocols](#ai-protocols).**
+
+- name: Animalistic Form
+  group: form
+  cost: 500
+  rarity: Expensive
+  summary: "It looks like an animal."
+  text: |-
+    Rather than having a typical machine-like appearance, this drone is built to resemble an animal of choice, related to its forms of movement.
+
+    **This upgrade must be chosen on drone creation, and cannot be removed.**
+
+- name: Matryoshka Form
+  group: form
+  cost: 1000
+  rarity: V. Expensive
+  times: '2'
+  summary: "A smaller drone inside, for when the big one falls."
+  text: |-
+    Rather than having a typical single drone appearance, this drone is built with a smaller emergency drone inside of it. The emergency drone can be released as an Action, even if the main body is destroyed. It contains the Drone Core, rendering its main body inoperative until reunited as an Action.
+
+    The emergency drone receives half the bonus (rounded down) its main body would receive from any [Extremely Durable](#extremely-durable) or [Smart Design](#smart-design) upgrades. Additionally, it receives +5 Structural Damage Points (SDP) for each [Heavy Duty](#heavy-duty) upgrade installed. It has two Upgrade Slots, and can use any upgrades its main body had at the moment of drone creation for free. Alternatively, it can have separate upgrades installed for an extra price.
+
+    If upgraded a second time, it adds a third, even smaller drone within the second one. It always has 10 SDP and only 1 Upgrade Slot.
+
+    **This upgrade must be chosen on drone creation, and cannot be removed.**
+
+- name: Mimic Form
+  group: form
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Turns into a fridge, a statue or a wreck."
+  text: |-
+    Rather than having a typical machine-like appearance, this drone is built to mimic the appearance of an entirely different unit, such as a home appliance, furniture, consumer electronics, a statue or even destroyed wreckage. The drone can transform its appearance to this immovable form and back within 9 seconds (3 Turns). While in its mimic state, the drone is considered concealed or otherwise hidden, and unable to move or perform any Action outside of transforming.
+
+    **This upgrade must be chosen on drone creation, and cannot be removed.**
+
+- name: Splitter Form
+  group: form
+  cost: 1000
+  rarity: V. Expensive
+  times: '2'
+  summary: "Splits into two drones, or three."
+  text: |-
+    Rather than having a typical single drone appearance, this drone is built as merged sub-drones. On creation the drone is split into two parts, each having their own separate Movement System, Structural Damage Points (SDP) and Upgrade Slots. No part may have less SDP than its Movement System would provide. Upgrade Slots must be split, and both parts receive the benefit of all upgrades that don’t take up an Upgrade Slot.
+
+    It’s possible to split two of the very same upgrade between sub-drones. Those upgrades are considered to be upgraded a second time when the sub-drones are merged. Merging sub-drones is an Action. Controlling sub-drones requires a separate NET Action per sub-drone.
+
+    If upgraded a second time, Splitter Form consists of three sub-drones.
+
+    **This upgrade must be chosen on drone creation, and cannot be removed.**
+
+- name: Simulacrum Form
+  group: form
+  cost: 5000
+  rarity: Luxury
+  summary: "Passes for a human."
+  text: |-
+    Rather than having a typical machine-like appearance, this drone is built as a human simulacrum, covered by advanced artificial skin complete with body heat and small amounts of fake blood. It is possible to tell a Simulacrum Drone isn’t a biological human by making a closer medical inspection, dealing severe damage to it, or scanning it for cyberware.
+
+    **This upgrade must be chosen on drone creation, and cannot be removed.**
+
+- name: Swarm Form
+  group: form
+  cost: 5000
+  rarity: Luxury
+  summary: "Many small machines. One attack can’t do more than 5 SDP."
+  text: |-
+    Rather than having a single body, this drone is built as a swarm of many machines working together as one entity. It automatically passes all Contortionist Checks it makes, and cannot be damaged for more than 5 SDP per non area of effect attack. It also cannot wield or mount Ranged Weapons. At the GM’s discretion, it could lock the drone out of upgrades deemed incompatible due to its lack of a solid body.
+
+    **This upgrade must be chosen on drone creation, and cannot be removed.**
+
+- name: Bio Drone
+  group: permanent
+  cost: 1000
+  rarity: V. Expensive
+  times: '2'
+  summary: "Part flesh. Immune to EMP, but not to drugs or poison."
+  text: |-
+    Some of the drone’s chunks, or even a major part of it, were spliced out of cloned tissue rather than building a machine exclusively from mechanical components. The drone loses its immunity to drugs, poisons, flashbangs, teargas, toxins and Suppressive Fire, and swaps it for EMP immunity instead. It’s also susceptible to pharmaceuticals.
+
+    Additionally, the drone is repaired (or rather healed) with the Paramedic (x2) Skill instead of the typical Electronics/Security Tech (x2). A Bio Drone recovers an amount of HP equal to its BODY (8 without upgrades) per day without any strains and activities.
+
+    If upgraded a second time, a Bio Drone recovers double the amount of HP when recovering, or the normal amount if active. Additionally, it can receive the benefit of a pharmaceutical twice as often as a human would.
+
+    **This upgrade must be chosen on drone creation, and cannot be removed.**
+
+- name: Heavy Duty
+  group: permanent
+  cost: 1000
+  rarity: V. Expensive
+  times: '2'
+  summary: "+10 SDP, and up to the size of a vehicle."
+  text: |-
+    This upgrade represents the fact that the drone was built with a big and strong physical body, up to the size of a vehicle. Adds +10 Structural Damage Points (SDP), changes ramming damage to 4d6 and sets BODY to 10.
+
+    If upgraded a second time, it adds another +10 Structural Damage Points (SDP) to the drone, changes ramming damage to 6d6 and sets BODY to 12.
+
+    **This upgrade must be chosen on drone creation, and cannot be removed.**
+
+- name: Hivemind Combat Processing
+  group: permanent
+  cost: 1000
+  rarity: V. Expensive
+  times: '2'
+  summary: "+1 to its Combat Number for each drone in the Hivemind."
+  text: |-
+    The drone can wirelessly share parts of its computing with other units outfitted with similar capabilities. The drone adds +1 to its Combat Number (to a maximum of 16) for every drone that is a part of the same Hivemind. Drones must stay within 6 m of another drone that has the Hivemind Combat Processing upgrade installed to be considered a part of the same Hivemind.
+
+    If upgraded a second time, it boosts the maximum Combat Number to 18, and the maximum range of a Hivemind to 8 m.
+
+    **Requires a [Combat AI](#basic-combat-ai).** **This upgrade must be chosen on drone creation, and cannot be removed.**
+
+- name: Simple Construction
+  group: permanent
+  cost: 1000
+  rarity: V. Expensive
+  slot: false
+  summary: "Half the repair time."
+  text: |-
+    The drone was designed to use commonly available standardised parts and generally be easy to maintain. Its repair time is halved.
+
+    **This upgrade doesn’t take an Upgrade Slot, must be chosen on drone creation, and cannot be removed.**
+
+- name: Extremely Durable
+  group: permanent
+  cost: 5000
+  rarity: Luxury
+  slot: false
+  times: '2'
+  summary: "+20 SDP, and +2 SP the second time."
+  text: |-
+    This upgrade represents the fact that the framework and chassis were made using the strongest and most durable alloys known to mankind instead of regular materials for mass produced models. Adds +20 Structural Damage Points (SDP).
+
+    If upgraded a second time, it adds +2 Stopping Power (SP) on top of any existing SP the drone has.
+
+    **This upgrade doesn’t take an Upgrade Slot, must be chosen on drone creation, and cannot be removed.**
+
+- name: Neural Memory
+  group: permanent
+  cost: 5000
+  rarity: Luxury
+  summary: "Earns Group IP and learns Skills."
+  text: |-
+    The drone is hardwired with components capable of independent machine learning at an astonishing rate. At the end of each session the drone gains Group IP along with human party members, and can only spend it on Skills whose STAT it has. Drones cannot gain Role Ranks, nor individual IP.
+
+    **This upgrade must be chosen on drone creation, and cannot be removed.**
+
+- name: Smart Design
+  group: permanent
+  cost: 5000
+  rarity: Luxury
+  slot: false
+  times: '2'
+  summary: "+1 Upgrade Slot."
+  text: |-
+    This upgrade represents the fact that this model was masterfully crafted. The drone gains +1 Upgrade Slot.
+
+    If upgraded a second time, it adds a second Upgrade Slot.
+
+    **This upgrade doesn’t take an Upgrade Slot, must be chosen on drone creation, and cannot be removed.**

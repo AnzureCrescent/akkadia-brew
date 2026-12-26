@@ -6482,6 +6482,10 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-ware__tools .ab-count {
 	margin-inline-start: auto;
 }
+/* So are the drone upgrades (DroneUpgrades.astro). */
+.sl-markdown-content .ab-inv-table--drone .ab-inv-row {
+	grid-template-columns: minmax(9rem, 1.1fr) 6rem 3.25rem 5rem minmax(0, 1.6fr);
+}
 /* So are the weapons and their attachments (WeaponTable.astro), with room for the weapons an attachment fits. */
 .sl-markdown-content .ab-inv-table--attach .ab-inv-row {
 	grid-template-columns: minmax(10rem, 1.1fr) 6rem minmax(8rem, 1fr) minmax(0, 1.7fr);
@@ -6743,4 +6747,100 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	.sl-markdown-content .ab-inv-table--pets .ab-inv__body {
 		padding-inline: 0.6rem;
 	}
+}
+
+/* 24. Cyberpunk ACPA: the injury, frame and internal weapon tables (AcpaInjuries.astro, AcpaBuildTables.astro) and the
+   planner (AcpaPlanner.astro, on the ab-plan styles of section 19). The upgrades use the --attach rule of section 23. */
+.sl-markdown-content :is(.ab-acpa-injuries, .ab-acpa-arms) {
+	display: table;
+	width: 100%;
+}
+.sl-markdown-content .ab-acpa-injuries td {
+	vertical-align: top;
+}
+.sl-markdown-content .ab-acpaplan .ab-select,
+.sl-markdown-content .ab-acpaplan .ab-select select {
+	min-width: 0;
+	max-width: 100%;
+}
+.sl-markdown-content .ab-table.ab-acpa-frames {
+	display: table;
+	width: 100%;
+	font-size: 0.9375rem;
+}
+.sl-markdown-content .ab-table.ab-acpa-frames :is(th, td) {
+	padding-inline: 0.45rem;
+}
+.sl-markdown-content .ab-table.ab-acpa-frames th {
+	white-space: normal;
+	vertical-align: bottom;
+}
+.sl-markdown-content .ab-acpaplan__arms {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+	gap: 1rem;
+}
+.sl-markdown-content .ab-acpaplan__arm {
+	min-width: 0;
+	padding: 0.8rem 0.9rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 0.4rem;
+	background: var(--ab-panel);
+}
+.sl-markdown-content .ab-acpaplan__arm > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-acpaplan__arm > * + * {
+	margin-top: 0.6rem;
+}
+.sl-markdown-content .ab-acpaplan__arm .ab-plan__label {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+.sl-markdown-content .ab-acpaplan__arm .ab-select select {
+	width: 100%;
+	min-width: 0;
+}
+.sl-markdown-content .ab-acpaplan__arm ul {
+	padding: 0;
+	list-style: none;
+}
+.sl-markdown-content .ab-acpaplan__arm li {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin: 0;
+	padding: 0.2rem 0;
+	border-top: 1px solid var(--ab-line);
+}
+.sl-markdown-content .ab-acpaplan__arm li > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-acpaplan__arm li small {
+	color: var(--ab-muted);
+}
+.sl-markdown-content .ab-acpaplan__arm li button {
+	padding: 0 0.35rem;
+	border: 0;
+	background: none;
+	color: var(--ab-muted);
+	font: inherit;
+	font-size: 1.15rem;
+	cursor: pointer;
+}
+.sl-markdown-content .ab-acpaplan__arm li button:hover {
+	color: var(--ab-acc);
+}
+.sl-markdown-content .ab-acpaplan .ab-plan__empty {
+	color: var(--ab-muted);
+}
+.sl-markdown-content .ab-acpaplan__arms > .ab-acpaplan__arm {
+	margin: 0;
+}
+.sl-markdown-content .ab-acpaplan input[data-extra] {
+	width: 8rem;
+}
+.sl-markdown-content :is(p, .sl-heading-wrapper) + .ab-table:is(.ab-acpa-frames, .ab-acpa-arms, .ab-acpa-injuries) {
+	margin-top: 1rem;
 }

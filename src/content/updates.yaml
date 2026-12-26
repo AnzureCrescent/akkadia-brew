@@ -6,6 +6,54 @@
 
 - date: 2026-12-25
   system: cyberpunk
+  title: 30 new martial arts
+  link: /cyberpunk/martial-arts/styles/
+  note: "There are 30 new styles, from Dambe and Lethwei to Murder Hobo, Smartgun Kata, and a kick named after a Cyberpsycho. Akimbo, Bajiquan, HEMA, Savate and Kalaripayattu changed, so read them again if you use one. HEMA's Zweihander is in Doppelsöldner now. PanzerFaust II is gone: full borgs, look at Zenith and Unstoppable Force."
+
+- date: 2026-12-25
+  system: cyberpunk
+  title: "New role: Roboticist"
+  link: /cyberpunk/roles/roboticist/
+  note: "Humans can't be trusted, so you built a friend. The Roboticist starts with a free drone, their BFF, and can act in the same Round as it does: hold a hallway while your BFF defuses the bomb. A week of downtime turns it into a completely different drone, and at Rank 10 you get a second one."
+
+- date: 2026-12-25
+  system: cyberpunk
+  title: ACPA
+  link: /cyberpunk/acpa/
+  note: "Powered armour is here. Choose a Light, Medium or Heavy Frame, put guns in its arms, and add any of 32 upgrades, from skates to an AI that fights while you’re out cold. A suit has its own Critical Injuries, and getting out of a dead one isn’t easy. The planner adds up its numbers, slots and cost."
+
+- date: 2026-12-25
+  system: cyberpunk
+  title: Harmony of Body and Soul
+  link: /cyberpunk/martial-arts/harmony/
+  note: "Martial Arts has a page of lore now: where people learn to fight, who gets paid for it, and why some schools won't teach you if you have too much chrome. The last part goes through every role, so read yours before you decide how your character learned to throw a punch."
+
+- date: 2026-12-25
+  system: cyberpunk
+  title: Drones
+  link: /cyberpunk/drones/
+  note: "You can build your own drone now. Pick a core and a way to move, then fill its slots from 48 upgrades: a drone that splits in three, one that hides as a fridge, or one with a smaller drone inside. With a Combat AI it fights on its own while you do something else. The Ocular Drone and the Remote Hand use these rules too, and both cost 1,000eb now. If you only want a flying camera, a Toy Drone is 100eb."
+
+- date: 2026-12-25
+  system: cyberpunk
+  title: Cyberlegs
+  link: /cyberpunk/cyberware/cyberlegs/
+  note: "The Cyberlegs page is up, and that was the last empty one. Run on water, kick people like a pop idol, send your foot to scout ahead, or get four legs and never fit in a car again. There are new enhancements too, for Talon Feet, the Sycust Cyberspine, and anything you bite with."
+
+- date: 2026-12-25
+  system: cyberpunk
+  title: "New martial art: Outer Heaven CQC"
+  link: /cyberpunk/martial-arts/styles/#outer-heaven-cqc
+  note: "There's a new Control Art on the Styles page, for when you're surrounded and don't want to let go of your rifle. Grab someone, hide behind them, and keep shooting with the other hand. A legendary mercenary came up with it, and he'd like you to know he kept you waiting."
+
+- date: 2026-12-25
+  system: cyberpunk
+  title: Cyberarms and cyberfingers
+  link: /cyberpunk/cyberware/cyberarms/
+  note: "The Cyberarms page has everything now: arms, what you put in them, and 17 cyberfingers. Get a chainsaw in your wrist, a net launcher for the ones you need alive, or an arm that is just a laser cannon. If all you want is a nap, there's a pillow. Count your option slots before you buy."
+
+- date: 2026-12-25
+  system: cyberpunk
   title: External cyberware
   link: /cyberpunk/cyberware/external/
   note: "The External cyberware page is up, with 21 things to put on your outside. Armor your skin, turn invisible, bite people with a hydraulic jaw, or get a tail that tells everyone how you feel. You can only have one Skinware, so pick well."

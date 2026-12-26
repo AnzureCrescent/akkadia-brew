@@ -1,0 +1,20 @@
+---
+/** One of the two ACPA Critical Injury tables on /cyberpunk/acpa/rules/. The data is INJURIES in src/lib/cyberpunk/acpa.ts. */
+import { INJURIES } from '../../lib/cyberpunk/acpa';
+const { table } = Astro.props as { table: 'body' | 'head' };
+---
+
+<table class="ab-table ab-stack ab-acpa-injuries">
+	<thead><tr><th>2d6</th><th>Injury</th><th>Effect</th><th>Quick Fix</th><th>Critical Repair</th></tr></thead>
+	<tbody>
+		{INJURIES[table].map((i) => (
+			<tr>
+				<td>{i.roll}</td>
+				<td data-l="Injury"><b>{i.name}</b></td>
+				<td data-l="Effect">{i.effect}</td>
+				<td data-l="Quick Fix">{i.fix ?? 'N/A'}</td>
+				<td data-l="Critical Repair">{i.repair ?? 'N/A'}</td>
+			</tr>
+		))}
+	</tbody>
+</table>

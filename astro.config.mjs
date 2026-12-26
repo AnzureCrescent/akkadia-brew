@@ -478,7 +478,7 @@ export default defineConfig({
 							items: [
 								{ label: 'Roles overview', slug: 'cyberpunk/roles' },
 								{ label: 'Changes to the core roles', slug: 'cyberpunk/roles/core-roles' },
-								...['Arasaka Assassin', 'Cleaner', 'Courier', 'Grifter', 'Martial Artist', 'Militech Mercenary', 'Private Detective', 'Shaman', 'Streetpunk'].map(
+								...['Arasaka Assassin', 'Cleaner', 'Courier', 'Grifter', 'Martial Artist', 'Militech Mercenary', 'Private Detective', 'Roboticist', 'Shaman', 'Streetpunk'].map(
 									(label) => ({ label, slug: `cyberpunk/roles/${label.toLowerCase().replace(' ', '-')}` }),
 								),
 							],
@@ -487,6 +487,7 @@ export default defineConfig({
 							label: 'Martial Arts',
 							items: [
 								{ label: 'Groups and shared moves', slug: 'cyberpunk/martial-arts' },
+								{ label: 'Harmony of Body and Soul', slug: 'cyberpunk/martial-arts/harmony' },
 								{ label: 'Styles', slug: 'cyberpunk/martial-arts/styles' },
 							],
 						},
@@ -502,11 +503,30 @@ export default defineConfig({
 								{ label: 'Internal cyberware', slug: 'cyberpunk/cyberware/internal' },
 								{ label: 'External cyberware', slug: 'cyberpunk/cyberware/external' },
 								{ label: 'Cyberarms', slug: 'cyberpunk/cyberware/cyberarms' },
-								none('Cyberlegs', '/cyberpunk/cyberware/'),
+								{ label: 'Cyberlegs', slug: 'cyberpunk/cyberware/cyberlegs' },
 							],
 						},
 						{ label: 'Weapons', slug: 'cyberpunk/weapons' },
 						{ label: 'Vehicle upgrades', slug: 'cyberpunk/vehicles' },
+						{
+							label: 'Drones',
+							items: [
+								{ label: 'Drones overview', slug: 'cyberpunk/drones' },
+								{ label: 'Drone rules', slug: 'cyberpunk/drones/rules' },
+								{ label: 'Building a drone', slug: 'cyberpunk/drones/building' },
+								{ label: 'Upgrades', slug: 'cyberpunk/drones/upgrades' },
+							],
+						},
+						{
+							label: 'ACPA',
+							items: [
+								{ label: 'ACPA overview', slug: 'cyberpunk/acpa' },
+								{ label: 'ACPA rules', slug: 'cyberpunk/acpa/rules' },
+								{ label: 'Building an ACPA', slug: 'cyberpunk/acpa/building' },
+								{ label: 'Upgrades', slug: 'cyberpunk/acpa/upgrades' },
+								{ label: 'ACPA planner', slug: 'cyberpunk/acpa/planner' },
+							],
+						},
 						{
 							label: 'Headquarters',
 							items: [
