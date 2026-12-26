@@ -24,22 +24,21 @@ export interface Sheet {
 	sp: number;
 	/** In hours. */
 	battery: number;
-	/** In hours; 0 if it has none. */
-	support: number;
+	/** In hours, or a word; 0 if it has none. */
+	support: number | string;
 	weight?: string;
 	plugs: number;
 	sensory: { eyes: string[]; ears: string[]; used: number; slots: number };
 	arms: { name: string; used: number; slots: number; items: string[] }[];
-	/** uses: how many boxes to tick when it runs out (0 for none). */
-	upgrades: { name: string; text: string; uses: number }[];
+	upgrades: { name: string; text: string }[];
 	weapons: SheetWeapon[];
 }
 
 const esc = (s: string | number) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const bar = (s: string) => `<p class="ab-dsheet__bar">${s}</p>`;
-const facts = (list: [string, string | number, boolean?][]) =>
+const facts = (list: [string, string | number][]) =>
 	`<dl class="ab-dsheet__row" style="--n: ${list.length}">` +
-	list.map(([k, v, track]) => `<div><dt>${k}</dt><dd>${track ? `<span class="ab-asheet__now"></span>/ ${esc(v)}` : esc(v)}</dd></div>`).join('') +
+	list.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('') +
 	'</dl>';
 const table = (heads: string[], rows: string[][], kind = '') =>
 	`<table class="${kind}"><thead><tr>${heads.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
@@ -54,14 +53,14 @@ const blank = (rows: number, cells: number) => Array.from({ length: rows }, () =
 
 export function acpaSheet(s: Sheet): string {
 	return (
-		`<div class="ab-dsheet ab-asheet" data-ab-sheet>` +
+		`<div class="ab-dsheet ab-asheet${s.upgrades.length + s.weapons.length > 14 ? ' ab-asheet--long' : ''}" data-ab-sheet>` +
 		`<p class="ab-dsheet__bar ab-asheet__name">${esc(s.name)}</p>` +
 		facts([['Frame', s.frame], ['Encumbrance', s.encumbrance], ['MOVE', s.move], ['BODY', s.body], ['Brawling', s.brawling]]) +
 		facts([
-			['SDP', s.sdp, true],
-			['SP', s.sp, true],
+			['SDP', s.sdp],
+			['SP', s.sp],
 			['Battery', `${s.battery} hours`],
-			...(s.support ? ([['Life Support', `${s.support} hours`]] as [string, string][]) : []),
+			...(s.support ? ([['Life Support', typeof s.support === 'number' ? `${s.support} hours` : s.support]] as [string, string][]) : []),
 			['Interface Plugs', s.plugs],
 			...(s.weight ? ([['Weight', s.weight]] as [string, string][]) : []),
 		]) +
@@ -70,7 +69,7 @@ export function acpaSheet(s: Sheet): string {
 		bar('Arms') +
 		columns(s.arms.map((a) => `${a.name}: ${a.used} / ${a.slots}`), s.arms.map((a) => a.items), 3) +
 		bar('Upgrades') +
-		table(['Name', 'Description', 'Used'], s.upgrades.length ? s.upgrades.map((u) => [esc(u.name), esc(u.text), '<i class="ab-asheet__box"></i>'.repeat(u.uses)]) : blank(2, 3), 'ab-asheet__ups') +
+		table(['Name', 'Description'], s.upgrades.length ? s.upgrades.map((u) => [esc(u.name), esc(u.text)]) : blank(2, 2), 'ab-asheet__ups') +
 		bar('Weapons') +
 		table(['Name / Type', 'Where', 'Skill', 'Damage', 'Rate of Fire', 'Ammo', 'Quality'], s.weapons.map((w) => [w.name, w.where, w.skill, w.damage, w.rof, w.ammo, w.quality].map((c) => (c === '' ? '&nbsp;' : esc(c)))), 'ab-asheet__guns') +
 		`<div class="ab-asheet__play">${bar('Critical Injuries')}${table(['Injury', 'Effect', 'Quick Fix'], blank(3, 3).map((r) => [r[0], r[1], '<i class="ab-asheet__box"></i>']), 'ab-asheet__ups')}</div>` +

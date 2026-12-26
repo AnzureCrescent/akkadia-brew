@@ -2,7 +2,8 @@
 #   name:     the conversion
 #   cost:     eurobucks
 #   rarity:   how hard it is to get, separate from the cost
-#   hl:       the package's Humanity Loss dice, like 14d6
+#   hl:       the package's Humanity Loss dice, like 14d6 or 1d6/2 rounded up + 18d6
+#   average:  the number shown before the dice, needed when hl has a halved die: the pieces' own averages added up
 #   install:  where, with what it requires
 #   summary:  one line for the table
 #   free:     its cyberware that costs no Humanity Loss
@@ -16,7 +17,7 @@
   hl: 14d6
   install: Hospital (Requires Biosystem)
   summary: Arasaka’s infiltrator, built for stealth, climbing and close-quarters kills.
-  free: Cyberarm x2, Cyberaudio Suite, Cybereye x2, Cyberskull, Internal Linear Frame Beta, Neural Link
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2, Cyberskull, Internal Linear Frame Beta, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
   loss: Heavy Subdermal Plating (TUp for a total of 14 SP), [Mantis Blades](/cyberpunk/cyberware/cyberarms/#mantis-blade), Corvette Cyberlegs
   text: |-
     Outside of the modern battlefield, there’s another more intimate and increasingly transparent plane of warfare. Surveillance, security networks, biometric identification and interconnected corporate infrastructure work together in a single minded effort to make traditional infiltration methods obsolete. Arasaka, having understood that the most dangerous weapon is one never detected, developed the Kage FBC. Ever growing demand for deniable, high-value target elimination fully pays the bills. When Militech introduced the Eclipse, Arasaka saw an opportunity to answer with something different.
@@ -24,3 +25,21 @@
     The Kage is a specialised Full Body Conversion designed for infiltration, close-quarters combat, and high-value eliminations. Its reinforced internal structure and heavy subdermal plating provide the strength and resilience expected of a combat Borg, while its advanced mobility systems allow it to cross difficult terrain, scale obstacles, and close distances with frightening speed.
 
     Unlike the Eclipse, the Kage does not rely on an arsenal of concealed weapons or elaborate electronic concealment systems. Its most important weapon is the person inside it. The chassis is built to amplify the reflexes, physical ability, and combat instincts of an already exceptional operator. Arasaka considers the conversion wasted on anyone who has not already mastered the arts of stealth and assassination themselves.
+
+- name: Zhirafa Rigger
+  cost: 24700
+  rarity: Luxury
+  hl: 1d6/2 rounded up + 18d6
+  average: 64
+  install: Hospital (Requires Biosystem)
+  summary: A borg for drone pilots, with three Drone Links in its head.
+  free: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2, [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, Cyberskull, [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) x2, Internal Linear Frame Sigma, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  loss: "[Chyron](/cyberpunk/cyberware/cyberoptics/#chyron), [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent), [Signal Amplifier](/cyberpunk/cyberware/neuralware/#signal-amplifier), [Drone Link](/cyberpunk/cyberware/neuralware/#drone-link) x3, [Drone Co-processor](/cyberpunk/cyberware/neuralware/#drone-co-processor) (Tech Upgraded for +2 bonus), [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor), [Inner Demon](/cyberpunk/cyberware/neuralware/#inner-demon)"
+  text: |-
+    Ever-changing drone market calls for an advanced remote operator. Unquestioned leader in innovation of robotics tries to break the market again after their meteoric rise of 2039, this time with their own line of full body conversion, the Rigger – master of all their bodies at once.
+
+    Zhirafa saw the need for a platform that unites human intuition with machine precision, the Rigger Full Body Conversion—a synthetic chassis built for operators who command not just a single drone, but entire squads as easily as moving their own hand. Surveillance arrays, construction lifters, escort drones, repair platforms. Each becomes an extension of the operator’s will. No clumsy interface rigs. No disconnect between thought and action.
+
+    **Samantha:** Zhirafa own debut on the FBC market. Their drones are still very much prone to malfunction eventually, hence the need of a sapient operators on site. And indeed, they almost never meet their equal. Riggers are almost exclusively used by Netrunners, since it’s their expertise that allow human mind to interface with so much machinery all at once. But I’ve met a more than one Roboticist in such a body, you might as well become the next. I’ve heard they’ll be marketing them by offering a discount on all their drones if you cash in for a single transaction. Expensive as hell though.
+
+    The Rigger’s Neural Link holds all the Neuralware it comes with, and has no Option Slots left over. Inner Demon needs a [Cyberdeck](/cyberpunk/cyberware/cyberarms/#cyberdeck) in one of its Cyberarms, which is bought separately.

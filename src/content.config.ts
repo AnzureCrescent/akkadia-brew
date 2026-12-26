@@ -1290,7 +1290,9 @@ export const collections = {
 			name: text,
 			cost: z.number().int().positive(),
 			rarity: z.enum(RARITIES),
-			hl: z.union([z.literal(0), z.string().regex(/^\d+d6$/)]),
+			hl: z.union([z.literal(0), z.string().regex(/^\d+d6$/), z.string().regex(/^1d6\/2 rounded up \+ \d+d6$/)]),
+			/** The average it shows, when the dice don't give it: the pieces' own averages added up. */
+			average: z.number().int().positive().optional(),
 			install: text,
 			summary: text,
 			free: text,
@@ -1394,16 +1396,20 @@ export const collections = {
 			core: z.enum(['Toy Drone', 'Agent Drone', 'NET Drone I', 'NET Drone II', 'NET Drone III', 'Autonomous Drone']),
 			move: z.number().int().min(0),
 			movement: text,
+			size: z.enum(['Tiny', 'Small', 'Medium']).default('Medium'),
 			/** In hours. */
 			battery: z.number().positive(),
 			sdp: z.number().int().positive(),
 			sp: z.number().int().min(0),
 			/** Its Combat Number. */
-			combat: z.number().int().positive().optional(),
+			combat: z.union([z.number().int().positive(), text]).optional(),
+			/** An Autonomous Drone's own STATs and Skills, as text: TECH 5. */
+			stats: text.optional(),
+			skills: text.optional(),
 			/** One line for the table. */
 			summary: text,
 			upgrades: z.array(z.strictObject({ name: text, text })).default([]),
-			weapons: z.array(z.strictObject({ name: text, skill: text, damage: text, rof: z.number().int().positive(), ammo: z.coerce.string(), quality: text })).default([]),
+			weapons: z.array(z.strictObject({ name: text, skill: text, damage: text, rof: z.union([z.number().int().positive(), z.literal('None')]), ammo: z.coerce.string(), quality: text })).default([]),
 			/** The buttons on the sheet. A number given here takes the place of the drone's own while that version shows. */
 			versions: z
 				.array(
@@ -1413,13 +1419,19 @@ export const collections = {
 						free: z.number().int().min(0),
 						text: text.optional(),
 						upgrades: z.array(z.strictObject({ name: text, text })).default([]),
-						weapons: z.array(z.strictObject({ name: text, skill: text, damage: text, rof: z.number().int().positive(), ammo: z.coerce.string(), quality: text })).default([]),
+						weapons: z.array(z.strictObject({ name: text, skill: text, damage: text, rof: z.union([z.number().int().positive(), z.literal('None')]), ammo: z.coerce.string(), quality: text })).default([]),
 						move: z.number().int().min(0).optional(),
 						movement: text.optional(),
 						battery: z.number().positive().optional(),
 						sdp: z.number().int().positive().optional(),
 						sp: z.number().int().min(0).optional(),
-						combat: z.number().int().positive().optional(),
+						combat: z.union([z.number().int().positive(), text]).optional(),
+						stats: text.optional(),
+						skills: text.optional(),
+						/** Its Counter DV, when an upgrade changes the core's: DV17. */
+						counter: z.string().regex(/^DV\d+$/).optional(),
+						/** How many of its own weapons you pick, instead of getting them all (true is one). */
+						choose: z.union([z.boolean(), z.literal(2)]).default(false),
 					}),
 				)
 				.min(1),
@@ -1459,8 +1471,6 @@ export const collections = {
 			requires: z.array(text).default([]),
 			frame: z.literal('heavy').optional(),
 			/** The numbers it changes, for the builder. */
-			/** The sheet gets a box to tick for each one: it's used once a day, or until it's reloaded. */
-			runs_out: z.boolean().default(false),
 			adds: z
 				.strictObject({
 					encumbrance: z.number(),
@@ -1492,13 +1502,30 @@ export const collections = {
 			weight: z.number().int().positive(),
 			/** One line for the table. */
 			summary: text,
-			eyes: z.array(text).default([]),
-			ears: z.array(text).default([]),
+			/** A file in src/assets/acpa/, and what it shows. */
+			picture: text,
+			alt: text,
+			eyes: z.array(z.union([text, z.strictObject({ name: text, slots: z.number().int().positive() })])).default([]),
+			ears: z.array(z.union([text, z.strictObject({ name: text, slots: z.number().int().positive() })])).default([]),
 			arms: z.strictObject({
-				left: z.array(z.strictObject({ name: text, slots: z.number().int().positive(), skill: text.optional(), damage: text.optional(), rof: z.number().int().positive().optional(), ammo: z.coerce.string().optional(), quality: text.optional() })),
-				right: z.array(z.strictObject({ name: text, slots: z.number().int().positive(), skill: text.optional(), damage: text.optional(), rof: z.number().int().positive().optional(), ammo: z.coerce.string().optional(), quality: text.optional() })),
+				left: z.array(z.strictObject({ name: text, slots: z.number().int().nonnegative(), skill: text.optional(), damage: text.optional(), rof: z.number().int().positive().optional(), ammo: z.coerce.string().optional(), quality: text.optional() })),
+				right: z.array(z.strictObject({ name: text, slots: z.number().int().nonnegative(), skill: text.optional(), damage: text.optional(), rof: z.number().int().positive().optional(), ammo: z.coerce.string().optional(), quality: text.optional() })),
 			}),
-			upgrades: z.array(z.strictObject({ name: text, text, light: z.boolean().default(false) })).default([]),
+			upgrades: z
+				.array(
+					z.strictObject({
+						name: text,
+						text,
+						count: z.number().int().positive().default(1),
+						/** Tech Upgraded: the numbers that change (none: {}). */
+						tech: z.strictObject({ encumbrance: z.number().int(), body: z.number().int(), sdp: z.number().int(), sp: z.number().int(), armSlots: z.number().int(), batteries: z.number().int() }).partial().optional(),
+					}),
+				)
+				.default([]),
+			/** For Life Support, when it isn't an Environmental Seal's hours. */
+			support: text.optional(),
+			/** True when it comes with one of the weapons in held:, not all of them. */
+			choose: z.boolean().default(false),
 			held: z.array(z.strictObject({ name: text, skill: text, damage: text, rof: z.number().int().positive(), ammo: z.coerce.string(), quality: text })).default([]),
 			costs: z.array(z.strictObject({ what: text, cost: z.number().int().positive() })).default([]),
 			total: z.number().int().positive(),
@@ -1522,6 +1549,7 @@ export const collections = {
 			extra: text.optional(),
 			small: text.optional(),
 			logo: text.optional(),
+			to: z.string().regex(/^\/.+\/$/).optional(),
 			click: text,
 		}),
 	}),

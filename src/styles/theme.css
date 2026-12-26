@@ -7000,6 +7000,11 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	height: 5.5rem;
 	object-fit: contain;
 	margin: 0;
+	background: #39414d;
+}
+.sl-markdown-content .ab-inv-table--drones .ab-dronepic--tall {
+	object-fit: cover;
+	object-position: top;
 }
 .sl-markdown-content .ab-inv-table--drones .ab-inv__name small {
 	display: block;
@@ -7025,7 +7030,7 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 }
 .sl-markdown-content .ab-dsheet div.ab-dsheet__pic {
 	padding: 1rem;
-	background: #0c0f13;
+	background: #39414d;
 	text-align: center;
 }
 .sl-markdown-content .ab-dsheet__pic img {
@@ -7034,6 +7039,9 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	max-width: min(100%, 28rem);
 	height: auto;
 	max-height: 26rem;
+}
+.sl-markdown-content .ab-dsheet__pic--tall img {
+	max-height: 38rem;
 }
 .sl-markdown-content .ab-dsheet__pick {
 	display: flex;
@@ -7181,7 +7189,35 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 /* 27. Cyberpunk ACPA sheet and catalogue (acpa-sheet.ts, AcpaCatalogue.astro, and the planner's sheet), on the drone
    sheet's look of section 26. Printing a sheet hides everything else (printSheet() puts a copy in .ab-print-root). */
 .sl-markdown-content .ab-inv-table--acpas .ab-inv-row {
-	grid-template-columns: minmax(9rem, 1fr) 5rem 6.5rem minmax(0, 1.7fr);
+	grid-template-columns: 5.5rem minmax(8rem, 1fr) 5rem 6.5rem minmax(0, 1.5fr);
+	align-items: center;
+}
+/* The suits are tall, so the row shows them from the waist up. */
+.sl-markdown-content .ab-acpapic {
+	overflow: hidden;
+	width: 5.5rem;
+	height: 5.5rem;
+	background: #39414d;
+}
+.sl-markdown-content .ab-acpapic img {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	object-fit: cover;
+	object-position: 50% 0;
+}
+.sl-markdown-content .ab-acpalore {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 15rem;
+	gap: 1.5rem;
+	align-items: start;
+}
+.sl-markdown-content .ab-acpalore > img {
+	width: 100%;
+	height: auto;
+	margin: 0.75rem 0 0;
+	padding: 1rem;
+	background: #39414d;
 }
 .sl-markdown-content .ab-inv-table--acpas .ab-inv__name small {
 	display: block;
@@ -7208,11 +7244,6 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-asheet p.ab-asheet__name {
 	font-size: 1.125rem;
 }
-.sl-markdown-content .ab-asheet__now {
-	display: inline-block;
-	width: 2.25rem;
-	margin: 0;
-}
 .sl-markdown-content .ab-asheet .ab-asheet__lists {
 	table-layout: fixed;
 }
@@ -7233,9 +7264,16 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	display: grid;
 	gap: 4px;
 }
-/* In the catalogue the injuries only show on paper. */
-.sl-markdown-content .ab-inv-table--acpas .ab-asheet .ab-asheet__play {
-	display: none;
+/* Only a weapon's name, Skill and damage go on two lines. */
+.sl-markdown-content .ab-asheet .ab-asheet__guns td {
+	overflow-wrap: normal;
+	word-break: normal;
+}
+.sl-markdown-content .ab-asheet .ab-asheet__guns td:nth-child(1) {
+	width: 32%;
+}
+.sl-markdown-content .ab-asheet .ab-asheet__guns :is(td, th):is(:nth-child(2), :nth-child(6), :nth-child(7)) {
+	white-space: nowrap;
 }
 .sl-markdown-content .ab-asheet__print {
 	margin-top: 1rem;
@@ -7246,8 +7284,21 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	margin-top: 1.25rem;
 }
 @media (max-width: 40rem) {
-	.sl-markdown-content .ab-inv-table--acpas .ab-inv-row {
+	.sl-markdown-content .ab-inv-table--acpas details.ab-inv > summary.ab-inv-row {
+		display: flow-root;
+	}
+	.sl-markdown-content .ab-inv-table--acpas .ab-acpapic {
+		float: inline-end;
+		margin-inline-start: 0.75rem;
+	}
+	.sl-markdown-content .ab-acpalore {
 		grid-template-columns: minmax(0, 1fr);
+	}
+	.sl-markdown-content .ab-acpalore > img {
+		order: -1;
+		width: auto;
+		max-height: 24rem;
+		margin-inline: auto;
 	}
 	/* Seven columns don't fit on a phone: each weapon is its name, with its numbers labelled under it. */
 	.sl-markdown-content .ab-asheet .ab-asheet__guns thead {
@@ -7268,6 +7319,7 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	}
 	.sl-markdown-content .ab-asheet .ab-asheet__guns td:first-child {
 		grid-column: 1 / -1;
+		width: auto;
 		font-weight: 600;
 	}
 	.sl-markdown-content .ab-asheet .ab-asheet__guns td:not(:first-child)::before {
@@ -7305,7 +7357,20 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 		padding-block: 0.15rem;
 		font-size: 9pt;
 	}
-	html[data-ab-print] .ab-print-root :is(tr, dl) {
+	/* A suit with a lot in it still has to fit on one page. */
+	html[data-ab-print] .ab-print-root .ab-asheet--long,
+	html[data-ab-print] .ab-print-root .ab-asheet--long table :is(td, th),
+	html[data-ab-print] .ab-print-root .ab-asheet--long .ab-dsheet__row :is(dt, dd),
+	html[data-ab-print] .ab-print-root .ab-asheet--long p.ab-dsheet__bar {
+		padding-block: 0.05rem;
+		font-size: 9pt;
+		line-height: 1.2;
+	}
+	html[data-ab-print] .ab-print-root .ab-asheet--long .ab-asheet__box {
+		width: 0.75rem;
+		height: 0.75rem;
+	}
+	html[data-ab-print] .ab-print-root :is(tr, dl, .ab-asheet__play) {
 		break-inside: avoid;
 	}
 }

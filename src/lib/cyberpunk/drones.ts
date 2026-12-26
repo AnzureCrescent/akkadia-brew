@@ -74,6 +74,9 @@ export async function getDrones() {
 		...data,
 		...CORES[data.core],
 		image: picture(data.picture)!,
+		// A figure taller than it's wide: the row shows it from the chest up. A whole standing one gets more height on the sheet.
+		bust: picture(data.picture)!.height > 1.3 * picture(data.picture)!.width,
+		tall: picture(data.picture)!.height > 2 * picture(data.picture)!.width,
 		from: Math.min(...data.versions.map((v) => v.cost)),
 		// Each version with the drone's own numbers and weapons under its own.
 		versions: data.versions.map((v) => ({
@@ -84,7 +87,17 @@ export async function getDrones() {
 			sdp: v.sdp ?? data.sdp,
 			sp: v.sp ?? data.sp,
 			combat: v.combat ?? data.combat,
-			weapons: [...data.weapons, ...v.weapons],
+			stats: v.stats ?? data.stats,
+			skills: v.skills ?? data.skills,
+			counter: v.counter ?? CORES[data.core].counter,
+			// The ones you choose from go in a table of their own, under the ones it always has.
+			weapons: (v.choose
+				? [
+						['Weapons Installed', data.weapons] as const,
+						[v.choose === 2 ? 'Choose Two Weapons' : 'Choose One Weapon', v.weapons] as const,
+					]
+				: [['Weapons Installed', [...data.weapons, ...v.weapons]] as const]
+			).filter(([, list]) => list.length > 0),
 		})),
 		anchor: slugify(data.name),
 		html: rendered?.html ?? '',

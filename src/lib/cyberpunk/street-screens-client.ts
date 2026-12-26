@@ -67,8 +67,11 @@ function next(all: Screen[], showing: string[]): Screen {
 }
 
 function draw(s: Screen, shape: string): HTMLElement {
-	const el = document.createElement('button');
-	el.type = 'button';
+	// An ad with to: is a link to that page. On that page itself it answers like the others.
+	const link = s.to && s.to !== location.pathname ? s.to : undefined;
+	const el = document.createElement(link ? 'a' : 'button');
+	if (link) el.setAttribute('href', link);
+	else el.setAttribute('type', 'button');
 	el.className = `scr scr-${s.id} ${shape} l-${s.layout ?? 'full'} in`;
 	const headline = pick(s.id + '-h', s.headline);
 	const line = s.pair ? s.line[s.headline.indexOf(headline)] : pick(s.id + '-s', s.line);
@@ -79,7 +82,7 @@ function draw(s: Screen, shape: string): HTMLElement {
 		'<span class="r" aria-live="polite"></span>';
 
 	let hide = 0;
-	el.addEventListener('click', () => {
+	if (!link) el.addEventListener('click', () => {
 		el.querySelector('.r')!.innerHTML = s.click;
 		el.classList.add('hit');
 		clearTimeout(hide);

@@ -12,6 +12,7 @@
 #   pair:     true keeps each headline with the line in the same place on its list
 #   extra:    a live bit or special HTML (see LIVE in src/lib/cyberpunk/street-screens-client.ts)
 #   small:    the small print.  logo: the brand written big.  click: what the ad answers when you click it
+#   to:       a page of the site, like /cyberpunk/roles/trooper/. Clicking the ad opens it; click: is then only for that page itself
 
 - id: kiroshi
   photo: eye.jpg
@@ -247,3 +248,21 @@
     - "Love, threats, wills. Same price per page."
   small: "Replies are held for a week. Longer, if you’re hiding."
   click: "Miss Osei is waiting for you to start."
+
+- id: seat
+  photo: commando.webp
+  source: "The Commando's picture from the ACPA catalogue (src/assets/acpa/commando.webp), given by the site's owner"
+  pages: [acpa, militech-mercenary]
+  brand:
+    - "Militech Armoured Personnel Programme"
+  headline:
+    - "Think you’ve got what it takes?"
+    - "There’s a seat waiting for you."
+  line:
+    - "Company-sponsored Neural Link and Interface Plugs. No previous cybernetic augmentation required."
+    - "Access to cutting-edge weapons platforms worth more than most people earn in a lifetime."
+    - "Accredited ACPA operator certification. Long-term employment security."
+  extra: "<i>Apply now</i><i>Find a recruiter</i><i>Request information</i>"
+  small: "Equipment remains the exclusive property of Militech International Armaments. Employment benefits subject to continued eligibility."
+  to: /cyberpunk/roles/trooper/
+  click: "Militech International Armaments reserves the right to amend, extend or otherwise renegotiate the terms of active service in accordance with operational requirements."

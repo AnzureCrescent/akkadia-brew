@@ -1113,7 +1113,7 @@
   hl: 1d6
   summary: Your eye comes out and flies as a drone you can upgrade.
   text: |-
-    **Cybereye Option.** Turns one Cybereye into a flying drone. It’s an [Agent Drone](/cyberpunk/drones/building/#drone-core) with the Air Movement System (6 MOVE, 15 SDP), 2 Upgrade Slots and no upgrades, which you buy and install as on any other drone. It can’t take [Heavy Duty](/cyberpunk/drones/upgrades/#heavy-duty), [Saddle](/cyberpunk/drones/upgrades/#saddle) or [Simulacrum Form](/cyberpunk/drones/upgrades/#simulacrum-form). Can be manually controlled without an Agent. You suffer the effects of the Lost Eye Critical Injury (no damage) while the eye is outside of your skull. **Requires a [Cybereye](#cybereye). Cannot be installed in Smart Glasses.**
+    **Cybereye Option.** Turns one Cybereye into a flying drone. It’s a [Tiny](/cyberpunk/drones/building/#size) [Agent Drone](/cyberpunk/drones/building/#drone-core) with the Air Movement System (6 MOVE, 15 SDP), 2 Upgrade Slots and no upgrades, which you buy and install as on any other drone. It can’t take [Heavy Duty](/cyberpunk/drones/upgrades/#heavy-duty), [Saddle](/cyberpunk/drones/upgrades/#saddle), [Matryoshka Form](/cyberpunk/drones/upgrades/#matryoshka-form) or [Simulacrum Form](/cyberpunk/drones/upgrades/#simulacrum-form). Can be manually controlled without an Agent. You suffer the effects of the Lost Eye Critical Injury (no damage) while the eye is outside of your skull. **Requires a [Cybereye](#cybereye). Cannot be installed in Smart Glasses.**
 
 - name: Radiation Detector
   type: cyberoptics
@@ -2653,7 +2653,7 @@
   hl: 1d6
   summary: Your hand comes off and walks around as a drone you can upgrade.
   text: |-
-    **Cyberarm Option.** Turns one hand into a walker drone. It’s an [Agent Drone](/cyberpunk/drones/building/#drone-core) with the Ground Movement System (4 MOVE, 30 SDP), 2 Upgrade Slots and no upgrades, which you buy and install as on any other drone. It can’t take [Heavy Duty](/cyberpunk/drones/upgrades/#heavy-duty), [Saddle](/cyberpunk/drones/upgrades/#saddle) or [Simulacrum Form](/cyberpunk/drones/upgrades/#simulacrum-form). Can be manually controlled without an Agent. You suffer the effects of the Dismembered Hand Critical Injury (no damage) while the hand is detached from your arm. **Can be installed as the only piece of Cyberware in a Standard Hand. Cannot be installed in a Battleglove.**
+    **Cyberarm Option.** Turns one hand into a walker drone. It’s a [Tiny](/cyberpunk/drones/building/#size) [Agent Drone](/cyberpunk/drones/building/#drone-core) with the Ground Movement System (4 MOVE, 30 SDP), 2 Upgrade Slots and no upgrades, which you buy and install as on any other drone. It can’t take [Heavy Duty](/cyberpunk/drones/upgrades/#heavy-duty), [Saddle](/cyberpunk/drones/upgrades/#saddle), [Matryoshka Form](/cyberpunk/drones/upgrades/#matryoshka-form) or [Simulacrum Form](/cyberpunk/drones/upgrades/#simulacrum-form). Can be manually controlled without an Agent. You suffer the effects of the Dismembered Hand Critical Injury (no damage) while the hand is detached from your arm. **Can be installed as the only piece of Cyberware in a Standard Hand. Cannot be installed in a Battleglove.**
 
 - name: Rippers
   type: cyberarm

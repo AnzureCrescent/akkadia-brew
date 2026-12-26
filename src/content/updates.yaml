@@ -6,9 +6,15 @@
 
 - date: 2026-12-26
   system: cyberpunk
+  title: Drone sizes
+  link: /cyberpunk/drones/building/#size
+  note: "A drone has a size now. Medium is free, and a Small or Tiny one costs more but hides better, and can't mount a big gun. There are three new upgrades, one that shocks whoever grabs the drone, one that gets it past metal detectors and one that doubles its range, plus a speaker and a perch on the gear page. A Toy Drone can have one upgrade. A drone that loses its connection to you now stops."
+
+- date: 2026-12-26
+  system: cyberpunk
   title: ACPA catalogue and sheet
   link: /cyberpunk/acpa/catalogue/
-  note: "You can buy an ACPA ready to use now. The first one is the Grasshopper, the old reliable of police work, at 48,900eb. Every suit has a sheet you can print. The ACPA planner fills one in for the suit you build, with its Options, weapons and upgrades, and boxes for what runs out during a fight."
+  note: "You can buy an ACPA ready to use now, each with its picture and a sheet you can print. There are seven, from the Grasshopper for police work, at 52,900eb, to Arasaka's DaiOni, which only a Full Body Conversion can pilot, at 533,500eb. Between them are the Spider, the Commando, the Standard B, the Boris and the Nemesis. The ACPA planner fills in the same sheet for the suit you build."
 
 - date: 2026-12-26
   system: cyberpunk
@@ -20,13 +26,13 @@
   system: cyberpunk
   title: Drone catalogue
   link: /cyberpunk/drones/catalogue/
-  note: "You can buy drones ready to use now, each with its picture and its sheet. The first one is Militech's Nimrod, a flying hunter made of sensors, in four versions from 2,100eb: one shoots darts, and one follows you by smell. The second is the Lavaliere, a swarm of golden butterflies you wear. Drones have a battery too: 8 hours on the ones you build, and 1 hour to recharge."
+  note: "You can buy drones ready to use now, each with its picture and its sheet. There are fifteen: a hunter made of sensors, a swarm of golden butterflies you wear, a fake person that can pass for you, a walking DJ for Rockerboys, a turret that fights by itself, a roller that hides and carries Cyberdeck slots for Netrunners, a panther you can ride, a briefcase that flies and shoots, a police drone that tries not to kill you, an Arasaka guard with a person's shape and nothing else, a flying firefighter, a Trauma Team medic on four legs, the army's own mechanic, a walking bunker with two of the heaviest guns there are, and a living monster that turns invisible. Drones have a battery too: 8 hours on the ones you build, and 1 hour to recharge."
 
 - date: 2026-12-26
   system: cyberpunk
-  title: Arasaka Kage
+  title: Arasaka Kage and Zhirafa Rigger
   link: /cyberpunk/cyberware/full-body-conversions/
-  note: "Full Body Conversions have a page now, and the first one is Arasaka's answer to the Eclipse: a borg for climbing in quietly and killing up close. Headquarters get four new improvements too: a Dojo, a Zen Garden, a Fight Club and a Holographic Simulation Chamber. A Champion's own dojo works like the new Dojo from Rank 5."
+  note: "Full Body Conversions have a page now, and the first one is Arasaka's answer to the Eclipse: a borg for climbing in quietly and killing up close. The second is Zhirafa's Rigger, for drone pilots, who can connect to three drones with it. Headquarters get four new improvements too: a Dojo, a Zen Garden, a Fight Club and a Holographic Simulation Chamber. A Champion's own dojo works like the new Dojo from Rank 5."
 
 - date: 2026-12-25
   system: cyberpunk

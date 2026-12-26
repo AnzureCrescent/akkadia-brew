@@ -34,7 +34,7 @@ failOnProblems(where, findDuplicates(fbcs.map((e) => ({ name: e.data.name, where
 						{eb(data.cost)}
 						<small> ({data.rarity})</small>
 					</span>
-					<span class="ab-pets__fact" data-l="Package HL">{showLoss(data.hl)}</span>
+					<span class="ab-pets__fact" data-l="Package HL">{data.average ? `${data.average} (${data.hl})` : showLoss(data.hl)}</span>
 					<span class="ab-inv__sum">{data.summary}</span>
 				</summary>
 				<div class="ab-inv__body">

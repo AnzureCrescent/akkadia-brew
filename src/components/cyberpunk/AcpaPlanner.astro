@@ -29,7 +29,7 @@ const data = {
 	upgrades: groups.flatMap((g) =>
 		g.rows.map((u) => ({
 			id: u.anchor, name: u.name, group: g.key, label: g.label, href: withBase(`/cyberpunk/acpa/upgrades/#${u.anchor}`),
-			cost: u.cost, many: u.many, runs: u.runs_out, needs: u.needs ?? '', requires: u.requires, frame: u.frame ?? '', adds: u.adds, sum: u.summary,
+			cost: u.cost, many: u.many, needs: u.needs ?? '', requires: u.requires, frame: u.frame ?? '', adds: u.adds, sum: u.summary,
 		})),
 	),
 	guns,
@@ -95,7 +95,7 @@ const data = {
 <script>
 	import { acpaSheet, printSheet } from '../../lib/cyberpunk/acpa-sheet';
 	interface Adds { encumbrance?: number; move?: number; body?: number; sdp?: number | number[]; sp?: number; brawling?: number; melee?: number; armSlots?: number; sensorySlots?: number; arms?: number }
-	interface Up { id: string; name: string; group: string; label: string; href: string; cost: number; many: boolean; runs: boolean; needs: string; requires: string[]; frame: string; adds: Adds; sum: string }
+	interface Up { id: string; name: string; group: string; label: string; href: string; cost: number; many: boolean; needs: string; requires: string[]; frame: string; adds: Adds; sum: string }
 	interface Part { name: string; slots: number; group: string; heavyArms?: boolean }
 	interface Frame { id: string; name: string; encumbrance: number; move: number; body: number; sdp: number; sp: number; arm: number; cost: number; plugs: number; brawling: number }
 	interface Option { name: string; cost: number }
@@ -297,7 +297,7 @@ const data = {
 				plugs: f.plugs,
 				sensory: { eyes: suite.eyes, ears: suite.ears, used: seen, slots: sensory },
 				arms: inside.map((a, k) => ({ name: ARMS[k], used: used[k], slots, items: a.map((n) => `${short(n)} (${part(n).slots})`) })),
-				upgrades: ups.map((x) => ({ name: up(x.id).name + (x.n > 1 ? ` ×${x.n}` : ''), text: up(x.id).sum, uses: up(x.id).runs ? x.n : 0 })),
+				upgrades: ups.map((x) => ({ name: up(x.id).name + (x.n > 1 ? ` ×${x.n}` : ''), text: up(x.id).sum })),
 				weapons: [
 					...inside.flatMap((a, k) => a.filter((n) => part(n).group !== 'Cyberarm Options').map((n) => row(n, ARMS[k]))),
 					...held.map((n) => row(n, 'Held')),

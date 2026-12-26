@@ -20,8 +20,9 @@ const versions = d.versions.map((v) => ({
 			['Drone Core', d.core],
 			['MOVE', v.move],
 			['Movement', v.movement],
+			['Size', [...d.upgrades, ...v.upgrades].some((u) => u.name.startsWith('Heavy Duty')) ? 'Heavy Duty' : d.size],
 			['Battery', `${v.battery} hours`],
-			['Counter DV', d.counter],
+			['Counter DV', v.counter],
 		],
 		[
 			['SDP', v.sdp],
@@ -30,16 +31,18 @@ const versions = d.versions.map((v) => ({
 			['Range', `${d.range} m/yds`],
 			['Free slots', v.free],
 		],
+		// Only Autonomous Drones have these.
+		...(v.stats || v.skills ? [[['STATs', v.stats ?? 'None'], ['Skills', v.skills ?? 'None']]] : []),
 	],
 	lists: [
 		['Upgrades Installed', d.upgrades] as const,
-		[d.versions.length > 1 ? 'Added in This Version' : 'Also Installed', v.upgrades] as const,
+		[d.upgrades.length === 0 ? 'Upgrades Installed' : d.versions.length > 1 ? 'Added in This Version' : 'Also Installed', v.upgrades] as const,
 	].filter(([, list]) => list.length > 0),
 }));
 ---
 
 <div class="ab-dsheet">
-	<div class="ab-dsheet__pic"><Image src={d.image} alt={d.alt} width={900} /></div>
+	<div class:list={['ab-dsheet__pic', d.tall && 'ab-dsheet__pic--tall']}><Image src={d.image} alt={d.alt} width={900} /></div>
 	<div class="ab-dsheet__pick" role="radiogroup" aria-label={`${d.name} version`}>
 		{
 			versions.map((v, i) => (
@@ -88,9 +91,9 @@ const versions = d.versions.map((v) => ({
 						</table>
 					</>
 				))}
-				{v.weapons.length > 0 && (
+				{v.weapons.map(([title, list]) => (
 					<>
-						<p class="ab-dsheet__bar">Weapons Installed</p>
+						<p class="ab-dsheet__bar">{title}</p>
 						<table>
 							<thead>
 								<tr>
@@ -103,7 +106,7 @@ const versions = d.versions.map((v) => ({
 								</tr>
 							</thead>
 							<tbody>
-								{v.weapons.map((w) => (
+								{list.map((w) => (
 									<tr>
 										<td>{w.name}</td>
 										<td>{w.skill}</td>
@@ -116,7 +119,7 @@ const versions = d.versions.map((v) => ({
 							</tbody>
 						</table>
 					</>
-				)}
+				))}
 			</div>
 		))
 	}

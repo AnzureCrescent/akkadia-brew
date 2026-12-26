@@ -23,7 +23,7 @@ const drones = await getDrones();
 		drones.map((d) => (
 			<details class="ab-inv" id={d.anchor}>
 				<summary class="ab-inv-row">
-					<Image class="ab-dronepic" src={d.image} alt="" width={160} />
+					<Image class:list={['ab-dronepic', d.bust && 'ab-dronepic--tall']} src={d.image} alt="" width={160} />
 					<span class="ab-inv__name">
 						{d.name}
 						<small>

@@ -20,6 +20,7 @@
 @import '@fontsource/yellowtail/latin-400.css';
 @import '@fontsource/gloock/latin-400.css';
 @import '@fontsource/im-fell-english/latin-400.css';
+@import '@fontsource/archivo-black/latin-400.css';
 .scr-slot{container-type:inline-size;margin:0}
 .scr-slot[data-shape='wide']{margin:2.2rem 0 1rem;min-height:13rem}
 .scr-slot[data-shape='tall']{margin:.9rem var(--sl-sidebar-pad-x) 1rem;min-height:25rem;width:16rem;max-width:calc((100vw - var(--sl-sidebar-width) - 2*var(--sl-content-pad-x) - 2*var(--sl-sidebar-pad-x))*.25)}
@@ -125,6 +126,27 @@
 .scr-osei{background:#10181a;font-family:'IM Fell English';color:#1a1712}.scr-osei .pic{bottom:44%}.scr-osei .pic img{object-position:35% 40%}
 .scr-osei .tx{top:46%;left:.8rem;right:.8rem;bottom:.8rem;background:#f1e9d6;padding:.9rem 1rem;justify-content:center;box-shadow:0 3px 14px #0009}.scr-osei .k{font-size:.98rem;color:#8d2a1c}.scr-osei .h{font-size:1.42rem;line-height:1.05;margin:.2rem 0 .35rem}.scr-osei .s{font-size:1.02rem;line-height:1.2}.scr-osei .f{font-size:.9rem;margin-top:.3rem;font-style:italic}
 .scr-osei.wide .pic{bottom:0;right:40%}.scr-osei.wide .tx{top:.9rem;bottom:.9rem;right:.9rem;left:44%;padding:1rem 1.3rem}.scr-osei.wide .h{font-size:1.75rem}
+/* Militech wants pilots: the whole ad is a link to the Trooper */
+.scr-seat,a.scr-seat:is(:link,:visited,:hover){background:#c9d92f;color:#11140c;text-decoration:none}
+.scr-seat .pic{inset:5.6rem -3.4rem 7.6rem 1.2rem}.scr-seat .pic img{object-position:50% 0}
+.scr-seat .tx{padding:.8rem .9rem .75rem}.scr-seat .k{font-size:.86rem;font-weight:600}
+.scr-seat .h{font:400 1.5rem/.98 'Archivo Black';text-transform:uppercase;letter-spacing:-.02em;margin-top:.35rem}
+.scr-seat .s{margin:auto -.9rem 0;padding:.65rem .9rem 0;background:#11140c;color:#fff;font-size:1.02rem;font-weight:600}
+.scr-seat .x{margin:0 -.9rem;padding:.5rem .9rem;background:#11140c;display:flex;gap:.4rem}
+.scr-seat i{font-style:normal;font-weight:600;font-size:1rem;padding:.3rem .7rem;border:1px solid #c9d92f;color:#c9d92f;white-space:nowrap}.scr-seat i:first-child{background:#c9d92f;color:#11140c}
+.scr-seat:hover i:first-child{background:#fff;border-color:#fff}
+.scr-seat .f{margin:0 -.9rem -.75rem;padding:0 .9rem .7rem;background:#11140c;color:#c5c9b8;opacity:1;font-size:.82rem;line-height:1.15}
+.scr-seat.tall i:nth-child(n+2){display:none}.scr-seat.tall i{flex:1;text-align:center}
+.scr-seat.wide .pic{inset:.5rem -1rem 0 auto;width:17rem}.scr-seat.wide .pic img{object-position:50% 0}
+.scr-seat.wide .tx>*{max-width:63%}.scr-seat.wide .h{font-size:1.45rem;text-wrap:balance}.scr-seat.wide .tx{padding-block:.65rem}.scr-seat.wide .s{line-height:1.15}.scr-seat.wide i{padding-block:.2rem}
+.scr-seat.wide :is(.s,.x,.f){margin:0;padding:0;background:none;color:inherit}.scr-seat.wide .s{margin-top:.45rem}.scr-seat.wide .x{margin:auto 0 .5rem}
+.scr-seat.wide i{border-color:#11140c;color:#11140c}.scr-seat.wide i:first-child{background:#11140c;color:#c9d92f}
+.scr-seat .r{font-size:1.1rem;background:#11140c}
+@container (max-width:40rem){.scr-seat.wide i:nth-child(3){display:none}.scr-seat.wide .tx{padding:.65rem .9rem}.scr-seat.wide .h{font-size:1.3rem;margin-top:.2rem}.scr-seat.wide .s{font-size:1rem;line-height:1.15;margin-top:.35rem}.scr-seat.wide i{padding:.2rem .7rem}.scr-seat.wide .x{margin-bottom:.35rem}.scr-seat.wide .pic{right:-2.8rem}.scr-seat.wide .f{max-width:66%}}
+@container (max-width:30rem){.scr-seat.wide .pic{inset:.4rem -.8rem 7.6rem auto;width:11rem}.scr-seat.wide .tx>*{max-width:none}.scr-seat.wide .h{font-size:1.3rem;max-width:12.5rem}
+.scr-seat.wide :is(.s,.x,.f){margin:0 -.9rem;padding:0 .9rem;background:#11140c;color:#fff}.scr-seat.wide .s{margin-top:auto;padding-top:.6rem}.scr-seat.wide .x{padding-block:.45rem}.scr-seat.wide .f{margin-bottom:-.65rem;padding-bottom:.6rem;color:#c5c9b8}
+.scr-seat.wide i{border-color:#c9d92f;color:#c9d92f}.scr-seat.wide i:first-child{background:#c9d92f;color:#11140c}}
+@container (max-width:14.5rem){.scr-seat.tall .h{font-size:1.28rem}.scr-seat.tall .s{font-size:.95rem}.scr-seat.tall .pic{right:-4rem;left:.4rem}}
 .scr .x i{margin:0!important}
 .scr-rosa.tall .pic{top:21%;bottom:30%}.scr-rosa.tall .pic img{object-position:42% 50%}.scr-rosa.tall .tx{background:linear-gradient(#2a1020 21%,#2a102000 32%,#2a102000 56%,#2a1020 70%)}
 @media(prefers-reduced-motion:no-preference){

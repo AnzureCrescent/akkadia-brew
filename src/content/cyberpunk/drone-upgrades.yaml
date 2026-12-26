@@ -69,6 +69,16 @@
   text: |-
     A single upgrade already installed in the drone’s body is hardened to military standards. Once installed, the selected upgrade cannot be rendered disabled, inoperable, or destroyed by electric shock, microwaver or EMP pulses, or any Non-Black ICE program effect. This upgrade doesn’t take an Upgrade Slot.
 
+- name: Electrified Shell
+  group: protection
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Shocks whoever grabs it for 2d6."
+  text: |-
+    The drone’s casing is wired to a set of capacitors. Anyone who Grapples or touches it, and isn’t someone you’ve marked as an ally, takes 2d6 damage. The same person can only be shocked once per Turn.
+
+    This is separate from [Self-Security](#self-security), which only hurts whoever fails to Counter the drone.
+
 - name: Superior Plating
   group: protection
   cost: 5000
@@ -112,7 +122,7 @@
   times: 'any'
   summary: "Mounts one weapon."
   text: |-
-    Any Ranged or Melee Weapon provided by the user is installed into the drone externally, along with any weapon attachments attached to it. Can be installed multiple times.
+    Any Ranged or Melee Weapon provided by the user is installed into the drone externally, along with any weapon attachments attached to it. The drone’s [size](/cyberpunk/drones/building/#size) limits which weapons it can mount. Can be installed multiple times.
 
 - name: Popup Mount
   group: combat
@@ -158,7 +168,7 @@
   text: |-
     Adds a rider’s seat on top of the drone, installed with a set of manual controls that let the rider control it as a Meat Action that requires 2 hands. It can also be done with a single hand at a -2 penalty.
 
-    Each [Heavy Duty](#heavy-duty) upgrade comes with another seat for another passenger.
+    Each [Heavy Duty](#heavy-duty) upgrade comes with another seat for another passenger. **Only for a Medium drone.**
 
 - name: Bonus Movement System
   group: movement
@@ -225,7 +235,7 @@
   times: '2'
   summary: "Two arms, with the tools of a trade."
   text: |-
-    The drone is equipped with two arms precise enough to perform jobs dependant on Skills. The arms typically come integrated with the tools of their trade, such as lock picks, tech tools or medical toolkits. Manipulators can extend up to 2 m, and can carry up to 100 kg with a single [Heavy Duty](#heavy-duty) upgrade, or 200 kg with two.
+    The drone is equipped with two arms precise enough to perform jobs dependant on Skills. The arms typically come integrated with the tools of their trade, such as lock picks, tech tools or medical toolkits. Manipulators can extend up to 2 m. What they can carry depends on the drone’s [size](/cyberpunk/drones/building/#size): 10 kg if it’s Tiny, 25 kg if it’s Small and 50 kg if it’s Medium. That goes up to 100 kg with a single [Heavy Duty](#heavy-duty) upgrade, or 200 kg with two.
 
     If upgraded a second time, they give a +1 bonus to Checks done with TECH based Skills, as if they had received a Complementary Skill Check, and can be integrated with advanced tools provided by the user, such as techscanners or medscanners.
 
@@ -268,6 +278,16 @@
   summary: "A 20 km cable nobody can jam."
   text: |-
     The drone is equipped with secondary controls along with a 20 km long fiberoptic cable, neatly packed in a single use replaceable tube. While operated in such a way, the signal cannot be jammed, intercepted or tapped in any way. The cable has 1 HP.
+
+- name: Signal Booster
+  group: control
+  cost: 500
+  rarity: Expensive
+  summary: "Control it from twice as far, with no cyberware."
+  text: |-
+    The drone carries a stronger antenna. You can control it from twice as far, which is 50 m/yds for Toy and Agent Drones and 100 m/yds for NET and Autonomous Drones, whatever you control it with.
+
+    It doesn’t add up with a [Signal Amplifier](/cyberpunk/cyberware/neuralware/#signal-amplifier) or a [Spinal Column Signal Amplifier](/cyberpunk/cyberware/neuralware/#spinal-column-signal-amplifier): use the longer range.
 
 - name: Cyberdeck Proxy
   group: control
@@ -352,6 +372,8 @@
 
     If upgraded a second time, it adds a third, even smaller drone within the second one. It always has 10 SDP and only 1 Upgrade Slot.
 
+    Each drone inside must be a smaller [size](/cyberpunk/drones/building/#size) than the one around it, so a Tiny drone can’t have this upgrade and a Small one can only have it once. The smaller size is free, but it only gives its Stealth bonus if you pay its price.
+
     **This upgrade must be chosen on drone creation, and cannot be removed.**
 
 - name: Mimic Form
@@ -377,6 +399,8 @@
 
     If upgraded a second time, Splitter Form consists of three sub-drones.
 
+    Every sub-drone is the same [size](/cyberpunk/drones/building/#size) as the whole drone.
+
     **This upgrade must be chosen on drone creation, and cannot be removed.**
 
 - name: Simulacrum Form
@@ -385,7 +409,7 @@
   rarity: Luxury
   summary: "Passes for a human."
   text: |-
-    Rather than having a typical machine-like appearance, this drone is built as a human simulacrum, covered by advanced artificial skin complete with body heat and small amounts of fake blood. It is possible to tell a Simulacrum Drone isn’t a biological human by making a closer medical inspection, dealing severe damage to it, or scanning it for cyberware.
+    Rather than having a typical machine-like appearance, this drone is built as a human simulacrum, covered by advanced artificial skin complete with body heat and small amounts of fake blood. It is possible to tell a Simulacrum Drone isn’t a biological human by making a closer medical inspection, dealing severe damage to it, or scanning it for cyberware. **Only for a Medium drone.**
 
     **This upgrade must be chosen on drone creation, and cannot be removed.**
 
@@ -399,6 +423,16 @@
 
     **This upgrade must be chosen on drone creation, and cannot be removed.**
 
+- name: Non-Metal Build
+  group: permanent
+  cost: 500
+  rarity: Expensive
+  summary: "Metal detectors miss it and its weapons."
+  text: |-
+    The drone is made of materials as tough as the usual ones, but without any metal. Metal detectors can’t detect it, or the weapons mounted on it. It can’t have [Golden Chrome](#golden-chrome).
+
+    **This upgrade must be chosen on drone creation, and cannot be removed.**
+
 - name: Bio Drone
   group: permanent
   cost: 1000
@@ -408,7 +442,7 @@
   text: |-
     Some of the drone’s chunks, or even a major part of it, were spliced out of cloned tissue rather than building a machine exclusively from mechanical components. The drone loses its immunity to drugs, poisons, flashbangs, teargas, toxins and Suppressive Fire, and swaps it for EMP immunity instead. It’s also susceptible to pharmaceuticals.
 
-    Additionally, the drone is repaired (or rather healed) with the Paramedic (x2) Skill instead of the typical Electronics/Security Tech (x2). A Bio Drone recovers an amount of HP equal to its BODY (8 without upgrades) per day without any strains and activities.
+    Additionally, the drone is repaired (or rather healed) with the Paramedic (x2) Skill instead of the typical Electronics/Security Tech (x2). A Bio Drone recovers an amount of HP equal to its BODY (see its [size](/cyberpunk/drones/building/#size)) per day without any strains and activities.
 
     If upgraded a second time, a Bio Drone recovers double the amount of HP when recovering, or the normal amount if active. Additionally, it can receive the benefit of a pharmaceutical twice as often as a human would.
 
@@ -421,7 +455,7 @@
   times: '2'
   summary: "+10 SDP, and up to the size of a vehicle."
   text: |-
-    This upgrade represents the fact that the drone was built with a big and strong physical body, up to the size of a vehicle. Adds +10 Structural Damage Points (SDP), changes ramming damage to 4d6 and sets BODY to 10.
+    This upgrade represents the fact that the drone was built with a big and strong physical body, up to the size of a vehicle. Adds +10 Structural Damage Points (SDP), changes ramming damage to 4d6 and sets BODY to 10. **Only for a Medium drone.**
 
     If upgraded a second time, it adds another +10 Structural Damage Points (SDP) to the drone, changes ramming damage to 6d6 and sets BODY to 12.
 

@@ -7,14 +7,17 @@
 #   core:      Toy Drone, Agent Drone, NET Drone I, NET Drone II, NET Drone III or Autonomous Drone (sets the range and
 #              the Counter DV on its sheet)
 #   move, movement, battery (hours), sdp, sp:  the numbers on its sheet
-#   combat:    its Combat Number (leave it out if it has none)
+#   size:      Tiny or Small (leave it out for Medium). A version with Heavy Duty says Heavy Duty instead
+#   combat:    its Combat Number (leave it out if it has none), or a text like 16 (14+2) when its gun adds to it
+#   stats:     an Autonomous Drone's own STATs, as text (TECH 5); skills: its Skills with their bases. Both can go in a version
 #   summary:   one line for the table
 #   upgrades:  the upgrades every version comes with, each with a name and a short text
 #   weapons:   the weapons every version comes with (leave it out if none): name, skill, damage, rof, ammo, quality
 #   versions:  what you can buy. Each one is a button on the sheet, and picking it changes the sheet:
 #                name, cost, free (slots left), text (a line about it, if it has one),
 #                upgrades and weapons (only the ones this version adds),
-#                and move, movement, battery, sdp, sp or combat if they're different in this version
+#                and move, movement, battery, sdp, sp, combat or counter (DV17) if they're different in this version;
+#                choose: true when you pick one of its weapons instead of getting them all, or 2 when you pick two
 #   text:      its lore
 # Text can use *italics*, **bold** and links. Drones show in the order they are in here.
 
@@ -99,6 +102,7 @@
   core: Agent Drone
   move: 6
   movement: Air
+  size: Tiny
   battery: 8
   sdp: 15
   sp: 0
@@ -146,3 +150,946 @@
     > You don’t buy Lavaliere to impress people — you buy it so they know they’ll never be as cool as you.
     >
     > — The Garden Advertisement
+
+- name: Dummy
+  maker: Rocklin Augmentics
+  picture: dummy.webp
+  alt: A grey human figure from the waist up, muscular and bald, with a blank stare
+  core: Agent Drone
+  move: 4
+  movement: Ground
+  battery: 8
+  sdp: 30
+  sp: 0
+  summary: A fake person you can sculpt to look like anyone, and that acts like them with a Poser Chip.
+  upgrades:
+    - name: Simulacrum Form (Tech Upgraded)
+      text: Even more convincing than Gemini and can be sculpted for any looks.
+    - name: Semi-Autonomous (Tech Upgraded)
+      text: Can convincingly perform the poser act, Tech Upgraded to field Poser Chips. With a chip in, it rolls 1d10 + 10 for Acting to pass as the person on it.
+  versions:
+    - name: Bare Dummy
+      cost: 12500
+      free: 0
+      text: Price doesn’t include a Poser Chip nor Bodysculpt.
+    - name: Dummy Thick
+      cost: 14500
+      free: 0
+      text: Features a switchable Midnight Lady/Mr Studd with Contraceptive Implant in both just in case.
+      upgrades:
+        - name: Poser Chip
+          text: Of anyone you have at least 10 hours of footage of.
+        - name: Custom made genitals
+          text: Tech Upgraded for Contraceptive Implants.
+    - name: Celebrity Dummy
+      cost: 26000
+      free: 0
+      upgrades:
+        - name: Poser Chip of a celebrity (Tech Upgraded)
+          text: The chip gives +6 to Acting instead of +5, so it rolls 1d10 + 11 to pass as them.
+        - name: World-class Bodysculpt
+          text: Done with uttermost precision.
+        - name: High Fashion clothes
+          text: Bottoms, Top, Jacket and Footwear.
+  text: |-
+    Rocklin Augmentics designed it to be a expendable full-scale humanoid drone built on a severely upgraded Gemini Shell. Dummy is essentially a far advanced version of a Simulacrum Form, made to accept not just tattoos, dermapaints or other cosmetics – but the all that comes with biosculpting. Given enough time, cash and resources your befriended ripperdoc can apply to make it pass as human. Even base version fools optics and thermal scans, but with a bit more craft you’ll be bypassing forensics or even thermal scans. And all of that with a easy to access interface accessible and controllable by just any Agent, including of course internal models made by Rocklin Augmentics.
+
+    What sets Dummy apart from a corpse draped in your clothes, or a cheap look-alike is its Semi-Autonomous brain suite. Rocklin seemingly moved heaven and earth to even try to fit such advancement into a programming that could be controlled by an Agent. Despite all common sense, Dummy comes with a fully integrated Chipware port. Plug in your own Poser Chip, and watch it become you. All the package, voice modulation patterns, preferred walk cycles, even personal habits. Dummy moves with uncanny mimicry. Two people from your past might swear that’s you walking down the street. It breathes, shifts weight, even carries itself with your mannerisms just right. Or at least enough to draw fire, turn heads, or to make sure the you inside the safe house stays alive. As a part of extended Best Deal policy, Rocklin offers to make your Poser Chip on the spot for some extra.
+
+    Corporations, fixers, shadow-docs, and covert teams love Dummy. They use it as decoys, red herrings, insured deniability. A Solo might send it through the front door while slipping in via ducts. An Exec might park one in a limousine while making a clean getaway. A Netrunner might have it “attend” a risky meeting while they jack in safely in their chair. Fixer rents them out by the hour – no questions asked, credits up front.
+
+    But living with a Dummy isn’t for everyone. The first time you wake up and see your own face staring back at you, cold and empty. Some say that’s when you stop calling them “dummy” and start calling them “mirror.” Many owners repaint their Dummy, change optics, even switch voices just to remind themselves it’s not real. Others lean into it: breathing program, idle movement cycles, even synthetic heartbeat simulation just to feel less alone.
+
+    > You could easily throw a fistful to get it Tech Upgraded for some heat, you know? Give it that good old Midnight Lady contraceptive implant combo.
+    >
+    > — Some random goner I’ve met on The Garden, IDK man, I don’t keep track of every mofo I meet.
+
+- name: Beann'shie
+  maker: Laser Light
+  picture: beannshie.webp
+  alt: An orange and black robot on four legs, with one round glowing eye, two antennas and a long trunk ending in a gripper
+  core: NET Drone I
+  move: 4
+  movement: Ground
+  battery: 8
+  sdp: 30
+  sp: 0
+  summary: A walking DJ with holograms. One version bursts eardrums, and one hides grenades.
+  upgrades:
+    - name: Holographic Projector
+      text: Able to project preprogramed holograms.
+  versions:
+    - name: Factory
+      cost: 3100
+      free: 0
+      counter: DV17
+      text: Rockers best friend and tool, depending on circumstances.
+      upgrades:
+        - &dj
+          name: Semi-Autonomous
+          text: Able to adaptively DJ some sick beats.
+        - name: Self-Security
+          text: +4 to Counter DV, Stun Panelling defence. Anyone who fails to Counter it is hit by the panels, with no attack roll.
+      weapons:
+        - name: Stun Panelling
+          skill: None
+          damage: 2d6. It can’t kill you, it leaves you Unconscious at 1 HP.
+          rof: 1
+          ammo: None
+          quality: Standard
+    - name: Street Performer
+      cost: 5000
+      free: 1
+      text: More performative version that severely boosts the volume.
+      upgrades:
+        - *dj
+        - name: Tech Upgraded Frame
+          text: Hosts gear outside of regular upgrades. It holds the amp.
+        - name: KillStrom Sonic Boom Amp
+          text: While you play an instrument linked to it, you can take an Action to force everyone within 10 m/yds of the drone to make a DV15 Resist Torture/Drugs Check. Anyone who fails has the Damaged Ear Critical Injury for 1 minute, without its Bonus Damage. The drone powers the amp and is its speaker. See Black Chrome, page 40.
+        - name: Light show (Tech Upgraded projector)
+          text: Counts as 1 installation of Light Tattoo Fashionware when used in the open.
+    - name: Security
+      cost: 2800
+      free: 0
+      text: Allows for distraction making holographic copies of both itself and the owner on command, also helps with neat stash of hidden non-lethal security measures.
+      upgrades:
+        - name: Second Holographic Projector
+          text: One for its own copy and one for yours.
+        - name: Hidden Stash
+          text: Two Hidden Holsters with two grenades each, 2 Flashbangs and 2 Smoke. It can drop one where it stands as its Action. Flashbangs don’t affect it.
+  text: |-
+    Laser Light decided that what Night City really needed wasn’t peace or clean air, it was volume. Their solution was the Beann'shie, a compact performance-assist drone marketed to buskers, club owners, and small-venue acts as a “portable entourage with an attitude problem.”
+
+    Early models were deployed as promotional tools for synth-bands that couldn’t afford roadies or publicists, but the Beann'shie built-in AI proved a little too adaptive. Within months, hacked units were appearing on street corners, auto-remixing pirate tracks and projecting unauthorized holographic concerts over corporate billboards.
+
+    Each Beann'shie houses on-board audio processor that can remix live input in real time, harmonize with vocals, or inject its own percussion tracks through physical vibration of nearby surfaces. When networked with proper software, it can sync lighting, project holograms, and handle most of the DJ’s job if given instructions precise enough. More than a few have been repurposed by activist collectives as portable protest tools, flooding corporate plazas with banned songs or drowning riot-cop warnings under layered guitar feedback. Others serve more practical functions: bodyguard decoys projecting holographic doubles of their owners, or distraction tools.
+
+    > If you can’t afford a roadie, get a Beann'shie. If you can’t afford fans, get two.
+    >
+    > — “Switch”, Independent Rockerboy / Drone Tinkerer.
+
+- name: Turret
+  maker: Moscow Robotics
+  picture: turret.webp
+  alt: An olive green machine gun on a tripod, with an ammunition box, two antennas and a small glowing sensor
+  core: NET Drone I
+  move: 0
+  movement: Turret
+  battery: 8
+  sdp: 50
+  sp: 11
+  combat: 10
+  summary: A gun on a tripod that fights by itself. It can’t move, and it’s hard to break.
+  upgrades:
+    - name: Simple Construction
+      text: Can and will be repaired in half the time.
+    - name: Heavy Duty
+      text: +10 SDP, and BODY 10.
+    - name: Advanced Plating
+      text: 11 SP.
+    - name: Weapon Mount
+      text: Hold just about any weapon. The one it comes with is permanently mounted, since the Turret cannot move, so it doesn’t need BODY 11.
+  versions:
+    - name: Factory
+      cost: 6000
+      free: 0
+      text: Basic version of a turret.
+      upgrades:
+        - name: Basic Combat AI
+          text: Gain Combat Number of 10.
+      weapons:
+        - name: BMG-500
+          skill: Autofire
+          damage: 2d6 (4)
+          rof: 1
+          ammo: 500
+          quality: Standard
+    - name: Heavy Fire Support
+      cost: 10500
+      free: 0
+      combat: 14
+      choose: true
+      text: Overkill version of a turret.
+      upgrades:
+        - name: Advanced Combat AI
+          text: Gain Combat Number of 14, and it tells friend from foe.
+      weapons:
+        - name: Tsunami Arms Helix
+          skill: Autofire
+          damage: 2d6 (5)
+          rof: 1
+          ammo: 80
+          quality: Standard
+        - name: Militech U-56 Cowboy
+          skill: Heavy Weapons
+          damage: 6d6
+          rof: 2
+          ammo: 4
+          quality: Standard
+        - name: Rhinemetall EMG-86
+          skill: Heavy Weapons
+          damage: 5d6
+          rof: 1
+          ammo: 4
+          quality: Standard
+        - name: Constitution Arms Hurricane Assault Weapon
+          skill: Shoulder Arms
+          damage: 3d6
+          rof: 2
+          ammo: 16
+          quality: Standard
+  text: |-
+    When you hear the words “Russian engineering,” you picture gas turbines on enduring vehicles, not a fully modular, autonomous defence platform rolling off a Siberian assembly line. Officially, the Turret was a “stationary perimeter guardian.” Unofficially, it was Moscow Robotics’ attempt at proving the Soviets didn’t need Militech or Chinese imports to build a reliable automated weapons system.
+
+    The secret to the Turret’s success isn’t flair — it’s philosophy. Soviet-era design culture never cared for aesthetics or comfort; what mattered was that the machine would survive neglect, weather, sabotage, and the occasional operator “improving” it with a wrench. The Turret embraces this legacy completely. Its power plant is overbuilt by a factor of three. Its stabilizers are borrowed from industrial mining rigs. Its recoil-dampening actuators were originally meant for pneumatic pile drivers. And its mount tolerances are so forgiving that you can slap a precision rifle, a homemade machinegun, or a recoilless cannon into the cradle and it’ll still fire without toppling over.
+
+    Moscow Robotics has since collapsed — a casualty of sanctions, sabotage, and the slow bleeding-out of post-war industry — but its creations continue to circulate among fixers, scavengers, rogue states, and private security outfits who appreciate a machine that doesn’t complain, doesn’t overheat, and doesn’t care what you bolt into its mounting clamp. The Turret has no style, no personality, and no brand loyalty.
+
+    It also helps that the machine is brutally simple to maintain. Rusted bolts? Replace them. Actuator lag? Smack the housing. Targeting servo out of alignment? A flathead, some swearing, and a splash of oil will fix it. Probably. Moscow Robotics never expected their machines to be serviced by trained technicians, they expected drunken conscripts without elementary school to maintain their craft with muscle memory. All that praise isn’t left for nothing, although the unit still have some flaws. It’s been a common practice, sometimes even right in front of the seller, to rip out entire targeting system, which by the way counts as the most of the unit electronics, just to replace it with a better one. Second, heavier version comes installed with a better targeting, yet it still doesn’t catch up to one made by a Militech.
+
+    > Yeah, Militech Rifle doesn’t jam, neither does this thing. The difference is, I don’t need to burn entire week to piece this shit together.
+    >
+    > — Jed, Nomad handyman
+
+- name: Proxy
+  maker: Zetatech
+  picture: proxy.webp
+  alt: A small grey and black roller, a tube between two thick wheels, with two antennas
+  core: NET Drone I
+  move: 6
+  movement: Ground
+  size: Small
+  battery: 8
+  sdp: 30
+  sp: 7
+  summary: A boring little roller that hides, and carries extra Option Slots for your Cyberdeck.
+  versions:
+    - name: Easy
+      cost: 4500
+      free: 0
+      text: Basic model for basic needs.
+      upgrades:
+        - name: Cyberdeck Proxy
+          text: Additional Cyberdeck slot accessible for the Netrunner currently in control of a drone.
+        - name: Optical Camouflage
+          text: Becomes DV17 Perception invisible after a minute without moving. Cannot fool Low Light/Infrared/UV or Radar/Sonar users.
+        - name: Faster Movement
+          text: +2 MOVE (6 total).
+        - name: Basic Plating
+          text: 7 SP.
+    - name: Medium
+      cost: 9000
+      free: 0
+      sp: 11
+      text: More advanced model for more advanced taste.
+      upgrades:
+        - &frame
+          name: Tech Upgraded Frame
+          text: One more Upgrade Slot.
+        - name: Cyberdeck Proxy, twice
+          text: 2 Cyberdeck slots accessible for the Netrunner currently in control of a drone, who can also connect to any Access Point up to 8 m away from it.
+        - &camo
+          name: Optical Camouflage (Tech Upgraded)
+          text: Becomes DV17 Perception invisible after a minute without moving. It works against Low Light/Infrared/UV, but not Radar/Sonar users.
+        - &climb
+          name: Faster Movement (Tech Upgraded)
+          text: +2 MOVE (6 total), and it can climb walls and ceilings.
+        - name: Advanced Plating
+          text: 11 SP.
+    - name: Hardcore
+      cost: 15000
+      free: 0
+      sp: 13
+      text: Best version for its core for most demanding users.
+      upgrades:
+        - *frame
+        - name: Cyberdeck Proxy, twice (Tech Upgraded)
+          text: 4 Cyberdeck slots accessible for the Netrunner currently in control of a drone, who can also connect to any Access Point up to 8 m away from it.
+        - *camo
+        - *climb
+        - name: Superior Plating
+          text: 13 SP.
+  text: |-
+    At first glance, the Zetatech Proxy looks disappointingly ordinary, a compact roller drone with a low-slung chassis and two magnetic traction wheels. No ravenous red optics, guns or even voices. It looks like the kind of utility roller you’d see delivering packages in a Megablock. And that’s exactly the point.
+
+    Zetatech designed the Proxy to blend into the digital and physical environment long before it ever turns on its Optical Camouflage. The body is intentionally boring: matte, non-reflective, with a silhouette that tricks security heuristics into classifying it as a harmless maintenance bot. Well, essentially it really is one. Outside of its plating it’s not even remotely fit for combat.
+
+    Inside the dull exterior is where Zetatech’s real flex begins. Building on decades of consumer cybertech design, the Proxy carries a paired set of Cyberdeck Proxy Modules, a proprietary suite of signal routers, micro-encryptors, and adaptive firmware that allow the drone to act as an external cyberdeck node. A Netrunner linked to the Proxy can treat the drone as if it were a remote extension of their own deck: using options through it, sharing its unique option slots, and with the upgraded version, jacking into Access Points from up to 8 meters away without physically touching anything.
+
+    This capability makes the Proxy less a drone and more a ghost limb for your NET presence. When a Netrunner rigs into it, the connection feels unnervingly organic. It’s more pricey than even top tier deck, but unless you plan on going full Borg, it’s hard to find any sort of hardware that boosts your deck capacity to that much extent.
+
+    Then there’s the stealth factor. The Proxy’s Optical Camouflage, borrowed from Zhirafa patented Savannah line, engages after a minute of stillness. Flexing their well know how, the Zetatech worked together and upgraded the shell to be unable to be spotted even if you pack thermal. It still lacks the ability to vanish from radars or sonars though, so there’s still some space for improvement.
+
+    Its combination of digital invisibility and physical subtlety made Proxy one of favourites of Netrunners across the globe. Corps love it because it opens doors for blackmail, surveillance, and quiet data collection. Edgerunners love it because it lets them break into places even they don’t feel suicidal enough to enter.
+
+    > Just why would you send in a goddamn delivery bot?
+    >
+    > — Mikeru, Security Consultant
+
+- name: Panther
+  maker: Meta Corp
+  picture: panther.webp
+  alt: A mechanical big cat walking through grass, with tan armor plates, a saddle, handlebars and two exhausts
+  core: NET Drone II
+  move: 8
+  movement: Ground
+  battery: 8
+  sdp: 40
+  sp: 0
+  summary: A scout you can ride. One version hauls, one vanishes, and one shoots napalm.
+  upgrades:
+    - name: Saddle
+      text: Can be ridden like a panther, and steered by hand.
+  versions:
+    - name: Cargo
+      cost: 6500
+      free: 0
+      text: Most basic version, can haul pretty heavy equipment, and/or a person or two.
+      upgrades:
+        - name: Faster Movement, twice
+          text: +4 MOVE (Ground).
+        - name: Heavy Duty
+          text: +10 SDP, BODY 10, visibly bulky drone. Adds a second seat.
+      weapons:
+        - &bash
+          name: Bash
+          skill: None
+          damage: 6d6
+          rof: None
+          ammo: None
+          quality: None
+    - name: Recon
+      cost: 7000
+      free: 0
+      move: 6
+      sdp: 30
+      text: A bit slower and cannot haul such heavy load (Only one person), but can vanish and be retrieved easy.
+      upgrades:
+        - name: Faster Movement
+          text: +2 MOVE (Ground).
+        - name: Black Box
+          text: Records everything, and sends a signal you can follow if the drone is destroyed.
+        - name: Optical Camouflage (Tech Upgraded)
+          text: Becomes DV17 Perception invisible after a minute without moving. It works against Low Light/Infrared/UV, but not Radar/Sonar users.
+      weapons:
+        - name: Bash
+          skill: None
+          damage: 4d6
+          rof: None
+          ammo: None
+          quality: None
+    - name: Panzer
+      cost: 17000
+      free: 0
+      move: 4
+      sp: 13
+      combat: 14
+      text: Even slower, but due to Heavy Duty shenanigan, can use really big weapon, and has astonishing SP.
+      upgrades:
+        - name: Heavy Duty (Tech Upgraded)
+          text: +10 SDP, BODY 11, visibly bulky drone. Adds a second seat.
+        - name: Advanced Combat AI
+          text: Gain Combat Number of 14, and it tells friend from foe.
+        - name: Superior Plating
+          text: 13 SP.
+        - name: Weapon Mount
+          text: Holds the Napalm Caster, a Grenade Launcher that always sets Deadly on Fire.
+      weapons:
+        - name: Napalm Caster
+          skill: Heavy Weapons
+          damage: 4d6
+          rof: 1
+          ammo: 4
+          quality: Standard
+        - *bash
+  text: |-
+    The Panther wasn’t born in a factory. It didn’t roll off a production line, stamped with a serial number and wrapped in corporate plastic. It came out of a tarp-covered workshop behind a caravan hauler, built by hands that understood the Wasteland better than any engineer behind a desk.
+
+    The Nomads needed a scout that could go where no vehicle could follow — through collapsed highways, canyons, and ruins humming with leftover radiation. And so they built one, from whatever they had and whatever they could salvage, shape, hammer, or persuade into working.
+
+    The Panther is a four-legged walker shaped after the desert cat that inspired it, all tensioned servos and reinforced joints. Its gait is smoother than any industrial rover, able to climb scree slopes and leap narrow gaps. Nomad engineers joke that the frame “remembers” how a real cat moves — truth is, they spent years tweaking gyros, spring tensioners, and balance algorithms until it behaved like something alive. Original mass producer, the MetaCorp had poured years of expertise from their ACPA exo-muscle programs into the walker’s artificial tendons and servo clusters, giving it a feline smoothness no other drone line came close to.
+
+    Panthers serve as forward scouts, hazard testers, and early-warning systems. Their sensor arrays look like a junkyard’s greatest hits: hunting-grade thermals, excavator lidar, repurposed drone optics, sometimes even a stolen Militech micro-radar glued into place with epoxy and hope. Individually, none of it is impressive. Together, in Nomad hands, it’s an unbreakable, dust-proofed, storm-tested reconnaissance suite that works in places where corporate gear just dies.
+
+    Most nomads treat their Panthers like tools that protect the clan, carry the weight when needed, and bring news from the horizon. It’s common for a Panther to earn a name after its first successful long-range run. Some get painted with clan colors. Some get studded with small charms or tokens for good luck. And some are left plain, because the Wasteland doesn’t respect vanity.
+
+    A Panther is not meant to win fights. It’s meant to avoid them — spotting ambushes before they spring, sniffing out sniper nests, identifying poisonous dust clouds, tracking tire marks, mapping safe paths through ruined cities, and warning the caravan of danger long before a human scout could. If the situation turns violent, Nomads know the Walker will buy them precious seconds — distracting, tripping, ramming, or drawing fire so its family can get to safety.
+
+    > And so far, the Panthers keep coming back.
+    >
+    > — Common nomad saying
+
+- name: Wyvern
+  maker: Militech
+  picture: wyvern.webp
+  alt: A black carbon fiber briefcase opened into a flying drone, with six wings, four camera lenses and a gun barrel
+  core: NET Drone II
+  move: 6
+  movement: Air
+  battery: 8
+  sdp: 15
+  sp: 0
+  summary: A briefcase that opens into a flying gun. Accurate, and easy to break.
+  upgrades:
+    - name: Bonus Sensors
+      text: Low Light/Infrared/UV and a Targeting Scope, which gives +1 to Aimed Shots.
+    - name: Mimic Form (Tech Upgraded)
+      text: Transforms into a briefcase, or back, as an Action.
+  versions:
+    - name: Factory
+      cost: 9500
+      free: 0
+      combat: 16 (14+2)
+      text: Fairly high base to hit for reasonable price, at least for a corp.
+      upgrades:
+        - name: Weapon Mount
+          text: Excellent Quality Heavy SMG with a Smartgun Link and a Drum Magazine. +2 to hit, already in its Combat Number.
+        - name: Advanced Combat AI
+          text: Gain Combat Number of 14, and it tells friend from foe.
+      weapons:
+        - name: Heavy SMG
+          skill: Handguns
+          damage: 3d6 / Autofire (3)
+          rof: 1
+          ammo: 40
+          quality: Excellent
+    - name: Spec Ops
+      cost: 28000
+      free: 0
+      sp: 13
+      combat: 19 (16+3)
+      text: Cranked up to eleven version based on the same gimmick to hit accurately and hard, but it tries to eliminate its weaknesses with boosted dash and SP13.
+      upgrades:
+        - name: Tech Upgraded Frame
+          text: One more Upgrade Slot.
+        - name: Weapon Mount
+          text: Super Smart Rifle. Dependant on their field use, they might use Assault Rifle as a base instead of Sniper Rifle. +3 to hit, already in its Combat Number.
+        - name: Superior Combat AI
+          text: Gain Combat Number of 16.
+        - name: Boosted Dash
+          text: It can dodge bullets, with 16 as its base.
+        - name: Superior Plating
+          text: 13 SP.
+      weapons:
+        - name: Super Smart Rifle
+          skill: Shoulder Arms
+          damage: 5d6
+          rof: 1
+          ammo: 4
+          quality: Excellent
+  text: |-
+    In a world, where every business meeting can be an assassination attempt, and corporate disputes are more often resolved by sabotage than lawsuits, it was only natural that a prudent corporate employee would arrive at arranged business meeting not only wearing a reinforced polymer suit, but also having a plethora of military grade hardware at their disposal. Even then, most expect the other side to not be empty handed either. For those, who seek the edge in negotiations, Militech offers the Wyvern.
+
+    In the late 2040s, boardrooms across the NUSA quietly became killing fields. A “meeting” could be anything: a sabotage handoff, a blackmail exchange, a veiled threat delivered with a handshake… or a sudden hail of suppressed fire courtesy of a rival’s personal security entourage. Corporate arbitration became less about lawyers and more about surviving the elevator ride. Militech, ever the market opportunist, recognized the growing demand for personal and portable force projection, something subtle enough to walk into a lobby unnoticed, and violent enough to walk out alone – the Wyvern.
+
+    On the surface, it’s nothing more than a heavy, slightly corporate-chic briefcase, complete with polymer sheen and custom brushed panels. A small embossed logo hints at wealth or taste — nothing more. But a single discreet command triggers its signature transformation: the case splits, plates unfolding with insectoid precision miniature jets hiss open. Internal gyros engage, the chassis reconfigures into an aerial attack platform, and the high-velocity rotors spool up to a menacing electric whine. In under three seconds, your “document carrier” becomes airborne fire drone hovering at shoulder height, already tracking targets before you command it to do so.
+
+    Wyvern isn’t meant for protracted firefights; Militech has larger toys for that. Instead, it specializes in suddenly tipping the scales of combat, or salvaging the first five seconds of a meeting gone bad. It hits fast and accurately, having advanced sensors to do just that. Despite all its combat prowess, the frame isn’t durable, optimized for speed over resilience. A single well-placed shot can bring a Wyvern down.
+
+    > An expendable and easy concealable business leverage platform.
+    >
+    > — Wyvern internal documents
+
+- name: Sentinel
+  maker: Night City Police Department & Militech
+  picture: sentinel.webp
+  alt: A rolling ball of dark overlapping metal blades that glows red inside, with five round lenses on one side
+  core: NET Drone II
+  move: 4
+  movement: Ground
+  battery: 8
+  sdp: 30
+  sp: 11
+  combat: 14
+  summary: A police drone that doesn’t kill. It has rubber slugs, and either nets or teargas.
+  upgrades:
+    - name: Self-Security
+      text: Electrified Armour (2d6, non-lethal). +4 to Counter DV, and anyone who fails to Counter it is shocked, with no attack roll.
+    - name: Advanced Combat AI
+      text: Gain Combat Number of 14, and it tells friend from foe.
+    - name: Advanced Plating
+      text: 11 SP.
+  versions:
+    - name: Factory
+      cost: 8600
+      free: 0
+      counter: DV21
+      text: Reliable damage multiplier, non-lethal rules as written. Up to GMs discretion it could probably work as a part of Lawman Backup ability.
+      upgrades:
+        - name: Weapon Mount
+          text: Standard Shotgun with Drum Magazine (can only accept rubber bullets) and Net Launcher Attachment (Tech Upgraded to load two nets).
+        - &popup
+          name: Popup Mount
+          text: Makes the above a popup. Hidden without a Check, and drawn and stowed without an Action.
+      weapons:
+        - &shotgun
+          name: Shotgun
+          skill: Shoulder Arms
+          damage: 5d6 (non-lethal)
+          rof: 1
+          ammo: 16
+          quality: Standard
+        - name: Net Launcher
+          skill: Shoulder Arms
+          damage: None
+          rof: 1
+          ammo: 2
+          quality: Standard
+        - &shock
+          name: Electrified Armour
+          skill: None
+          damage: 2d6 (non-lethal)
+          rof: None
+          ammo: None
+          quality: None
+    - name: Riot
+      cost: 8600
+      free: 0
+      counter: DV21
+      text: Riot version. Still non-lethal RAW. Net Launcher is swapped for a Pursuit Security Incorporated TearJerker Grenade Launcher which is Tech Upgraded to load 4 grenades instead of 3.
+      upgrades:
+        - name: Weapon Mount
+          text: Standard Shotgun with Drum Magazine (can only accept rubber bullets) and a TearJerker under it. The TearJerker is Excellent, so it hits with Combat Number 15.
+        - *popup
+      weapons:
+        - *shotgun
+        - name: TearJerker
+          skill: Heavy Weapons
+          damage: Smoke, Teargas
+          rof: 1
+          ammo: 4
+          quality: Excellent
+        - *shock
+  text: |-
+    When the NCPD announced a “strategic modernization partnership” with Militech, most Night Citizens heard what they always hear: more guns, more armor, more chrome. What they didn’t expect was the arrival of a drone that doesn’t kill. Well, not intentionally.
+
+    The Sentinel Restraint Platform, internally referred to as SRP-46, is the first police drone in over a decade not manufactured by Zhirafa, which has held an iron-clad monopoly on NCPD’s drone contracts. The relationship kept the department afloat during the lean years, but it also kept prices high and innovation stagnant. NCPD brass knew it, the rank-and-file knew it, and always hungry for new markets Militech definitely knew it. When budget negotiations got bloody behind closed doors and the mayor’s office demanded visible modernization, Militech swooped in with a proposal the NCPD couldn’t refuse, a drone that would noticeably reduce causalities of both officers and citizens. Breaking the monopoly meant breaking a supply chains and access to citywide deployments, public contracts, and a foothold for spreading their tech into every precinct. The fact that NCPD is stretched far too thin is well-known and beat cops gladly accept all the help they could get.
+
+    Standard unit is armed with a high-pressure net launcher capable of entangling gangbangers, rubber slug only shotgun, and it’s electrified armour for self-defence against sticky hands on the street. Their AI is smart enough to properly react to verbal commands from clearance given personnel, such as holding a perimeter, covering retreat and identifying armed targets.
+
+    Sentinel units are entirely serviced at Militech’s northern depot, a twenty-minute AV hop from downtown. That means fewer cops stuck babysitting busted drones, fewer repair budgets going into the incinerator, and more boots on the street. Register who is and who isn’t cleared to dispose orders to the drone is also entirely and precisely maintained by Militech, evermore lifting the burden of bureaucracy off from NCPD clerks shoulders. Such is the price of paperwork reduction. Some citizens appreciate a drone that doesn’t immediately ventilate suspects. Others hate the idea of a Militech-built cop-bot watching them on patrol. And in the gang circuits, scoring a disabled Sentinel has become a badge of honour, though most learn quickly that as a shocking experience. Literally.
+
+    > Look, choom, I ain’t saying it replaces a partner. But the Sentinel don’t hold me for coffee breaks or complain about overtime. Wish my ex was this reliable.
+    >
+    > — Officer R. Domingo, Beat Cop
+
+- name: R
+  maker: Arasaka
+  picture: r.webp
+  alt: A green armored humanoid robot with a boxy head and no face, aiming a black and gold rifle
+  core: NET Drone III
+  move: 4
+  movement: Ground
+  battery: 24
+  sdp: 30
+  sp: 12
+  combat: 15
+  summary: A humanoid guard that never blinks. It holds an assault rifle with real hands.
+  upgrades:
+    - name: Manipulators (Tech Upgraded)
+      text: Upgraded to mimic a set of cyberarms.
+    - name: Advanced Combat AI (Tech Upgraded)
+      text: Gains Combat Number 15, and it tells friend from foe.
+    - name: Advanced Plating (Tech Upgraded)
+      text: Gains SP12.
+  versions:
+    - name: Factory
+      cost: 19200
+      free: 0
+      text: A very perceptive guardsman with a bit of firepower.
+      upgrades:
+        - name: Bonus Sensors, twice
+          text: Low Light/Infrared/UV, Anti-Dazzle, Tactile Boost and MicroVideo.
+        - name: Semi-Autonomous
+          text: Adaptative patrol routes, pattern recognition.
+      weapons:
+        - name: Assault Rifle
+          skill: Shoulder Arms
+          damage: 5d6
+          rof: 1
+          ammo: 25
+          quality: Standard
+        - &launcher
+          name: Grenade Launcher (Under barrel)
+          skill: Heavy Weapons
+          damage: 6d6, 10x10m
+          rof: 1
+          ammo: 1
+          quality: Standard
+    - name: Obsidian
+      cost: 27400
+      free: 0
+      combat: 17 (15+2)
+      text: Advanced, very personal guardsman with some more firepower. Painted Obsidian Black with some neat paintjob.
+      upgrades:
+        - name: Bonus Sensors, twice (Tech Upgraded)
+          text: 8 Option Slots instead of 6. Low Light/Infrared/UV, Anti-Dazzle, Tactile Boost, MicroVideo, Bug Detector and Radar Detector.
+        - name: AI Protocols
+          text: EMP 4.
+        - name: Rifle (Tech Upgraded)
+          text: Excellent Quality, with 4 Attachment Slots. It has a grenade launcher under the barrel, a Drum Magazine and a Smartgun Link. +2 to hit with the rifle, already in its Combat Number. The grenade launcher hits with 15.
+      weapons:
+        - name: Assault Rifle
+          skill: Shoulder Arms
+          damage: 5d6
+          rof: 1
+          ammo: 45
+          quality: Excellent
+        - *launcher
+  text: |-
+    When Arasaka first unveiled the R-Series, competitors assumed the corp was angling for the “friendly humanoid security bot” market, the kind that pats children on the head and tells them to enjoy their visit. Anyone who believed that clearly didn’t understand Arasaka.
+
+    Humanoid only in silhouette, the R2 is built on the same philosophy that shaped Arasaka’s most infamous products: predictability, precision, and absolute obedience. The chassis is shaped like a person because the world is shaped for people. But every movement it makes reminds you instantly that there’s nothing human beneath the plating. Its posture is too perfect, its gait too evenly timed, its head-turns always exactly 45 degrees. Watching an R2 patrol is like watching a mannequin brought to life by a cruel god of geometry.
+
+    Unlike the R1, which required remote oversight and frequent recalibration, the R2 is a semi-autonomous patrol unit capable of performing entire shifts without human input. Its personality module is a hollow placeholder, just enough to respond to access queries and deliver pre-approved warnings in a tone that somehow manages to be both monotone and condescending.
+
+    R series feature a pretty rare weapon mount, a custom made pair of manipulators designed and calibrated to mimic human grip strength and firing posture. Arasaka could have built a dedicated weapon system, but the corporation wanted something more psychologically effective. Despite its unnerving presence, their later model, the R2 has become one of Arasaka’s most successful products in decades. Corporate campuses love it. High-end residential blocks lease them.
+
+    > They call it ‘R’ because calling it a ‘person’ would be false advertising. It’s a walking checklist with a gun, and that’s exactly why they love it.
+    >
+    > — Satoru Kenzaki, Arasaka SecOps advisor (dismissed for “attitude issues”)
+
+- name: Cool-Aid
+  maker: Firebrand
+  picture: cool-aid.webp
+  alt: A green flying drone with four round fans, two lamps on its front and a short launcher hanging under its head
+  core: NET Drone III
+  move: 6
+  movement: Air
+  battery: 8
+  sdp: 15
+  sp: 11
+  summary: A flying firefighter that can’t burn. One version puts out fires, and one builds cover with foam.
+  upgrades:
+    - name: Holographic Projector
+      text: Used to display escape routes to victims.
+    - name: Bonus Sensors
+      text: Low Light/Infrared/UV and a Radio Communicator with a 1 mile range.
+    - name: Fireproof
+      text: All benefits of Brimstone Coating. It can’t be damaged by fire or set on fire.
+    - name: Advanced Plating
+      text: Gain SP 11.
+  versions:
+    - name: Firefighter
+      cost: 14000
+      free: 1
+      text: An example of how drones could fit into your everyday life.
+      upgrades:
+        - name: Weapon Mount
+          text: Invented Grenade Launcher with Drum Magazine capable only of shooting CO2 grenades. Each one puts out all fire in a 10 m by 10 m area, and anyone On Fire in it. It does no damage.
+      weapons:
+        - name: Grenade Launcher
+          skill: Heavy Weapons
+          damage: None
+          rof: 1
+          ammo: 6
+          quality: Standard
+    - name: Salvager
+      cost: 14000
+      free: 1
+      text: Just a mildly different drone that could help firefighter to stabilise the construction or provide quick cover, or seal off rooms. It costs just as much.
+      upgrades:
+        - name: Weapon Mount
+          text: Arachno Foam Launcher, which only fires Arachnid Grenades. Each one fills a 2 m by 2 m square with Thick Foam Cover (15 HP) that lasts a minute. Anyone hit is stuck in it, can’t use their Move Action or two-handed weapons, and takes -2 to all Actions. Getting free is a DV15 Brawling Check as an Action, by them or anyone in melee range.
+      weapons:
+        - name: Arachno Foam Launcher
+          skill: Heavy Weapons
+          damage: None
+          rof: 1
+          ammo: 6
+          quality: Standard
+  text: |-
+    The Cool-Aid wasn’t made to compete with Brimstone-class Full Body Conversions; nobody sane expects a meter-wide drone to wrestle a collapsing steel beam or tank a backdraft. What it can do is get into burning buildings faster, tighter, and cheaper than any flesh-and-blood firefighter and do it three at a time, if a Netrunner has the bandwidth. This simple fact makes municipal bean-counters salivate and firefighter unions grind their teeth to powder.
+
+    Built around Firebrand’s near-indestructible thermal plating the Cool-Aid operates in the redline heat zones that would cook a human alive. Its insulated chassis includes a ceramic fire barrier, directional mist nozzles, and a disposable foam launcher that expands into a choke-gel capable of smothering flames, sealing ventilation paths, and cutting off oxygen flow in seconds. It doesn’t fear collapsing floors or falling rafters. If it dies, you don’t need a funeral. Just a purchase order.
+
+    Why send in three firefighters when you can station a single netrunner with a control rig, piloting three or four Cool-Aids at one salary? Fire brigades that can afford them love the units. Fire brigades that can’t afford them quietly wish they could. And city governments adore them, because Cool-Aids don’t unionize, don’t negotiate hazard pay, and don’t sue after a catastrophic building collapse.
+
+    Of course, it’s not all smooth. Firefighter unions protest that Cool-Aids often get assigned to dangerous structural breaches without proper backup. Some firehouses have developed superstitions about the bots claiming they “scream” when their casings warp or that their thermal cameras reflect ghostly shapes in the smoke. But the public sees the results of faster rescues, fewer funerals, and more footage of drones ripping children out of burning apartments to play on the holo-news.
+
+    > Firebrand loves to boast that the Cool-Aid “saves lives the corporate way,” and for once, the slogan isn’t total bullshit.
+    >
+    > — Samantha, the Full Body Conversion Firefighter
+
+- name: Phalanx
+  maker: Trauma Team
+  picture: phalanx.webp
+  alt: A white medical robot on four legs, with several arms holding needles and tools, a tank on its back and camera lenses for a face
+  core: NET Drone III
+  move: 6
+  movement: Ground
+  battery: 24
+  sdp: 30
+  sp: 13
+  summary: A Trauma Team medic you control from a safe place. One version carries a Cryotank.
+  upgrades:
+    - name: Faster Movement
+      text: +2 MOVE (Ground).
+    - name: Simple Construction
+      text: Repair time halved.
+    - name: Self-Repair
+      text: Restores 5 SDP and 1 SP daily.
+    - name: Full EMP Shielding
+      text: Ignores all EMP and non-Black ICE effects.
+    - name: Superior Plating
+      text: Gains SP13.
+  versions:
+    - name: Surgeon
+      cost: 25500
+      free: 0
+      text: How much is your safety as a medtech worth for you? Price does not include any pharmaceuticals.
+      upgrades:
+        - name: Manipulators, twice
+          text: Outfitted with surgeon tools, two Airhypos and a Medscanner. +1 to TECH skills, and +2 to First Aid and Paramedic from the Medscanner.
+    - name: Cryosystem
+      cost: 30500
+      free: 0
+      sdp: 40
+      text: One tier of Manipulators swapped for Heavy Duty, and a Tech Upgrade shenanigan to obtain a severely armoured (SP13+SDP40 of a drone, then 30HP of a Cryotank) patient storage unit that walks around.
+      upgrades:
+        - name: Manipulators
+          text: Two arms to pick up the patient.
+        - name: Heavy Duty (Tech Upgraded)
+          text: +10 SDP and BODY 10, with room for a Cryotank inside.
+        - name: Cryotank
+          text: Holds one adult in stasis as long as you want. Anyone controlling the drone can put them in, with no Check and without being a Medtech. They’re Unconscious and heal at double the normal rate, behind cover with 30 HP. It works while the tank has at least 1 HP.
+  text: |-
+    Trauma Team, a corp long known for keeping their customers alive at all costs, faced the prolonged problem of losing their own employees to their dire work environment. One possible approach to such problem was to introduce unmanned vehicular platforms capable of performing on site surgeries remotely, and durable enough to extract their clientele under direct fire.
+
+    Like most other corps, Trauma Team was unable to build such a drone on their own supply, but unlike the common take, they didn’t outsourced production but rather bought commonly available parts in bulk, then assembled them to their liking. The drone was nicknamed Phalanx and is currently field tested during the Time of the Red. Time will show if that take was the right one. Trauma Team insists the rollout is “experimental,” assuming their suppliers don’t get bought out by some megacorp looking to monopolize emergency robotics.
+
+    Phalanx is a four-legged, medical response drone, much smaller than the average human. Base model is equipped with a modular armature system, sleek, retractable medical manipulators designed to be puppeted remotely by a Medtech through haptic gloves or a Drone Link. Every tool that could be useful in saving a human life is already integrated. Auto-injectors, dermal sealers, micro-suture lasers, drainage ports, tourniquet climbers, and emergency clot-gel sprayers – you name it.
+
+    Responding to Night City demand for a mobile extraction platform, Trauma Team engineered the Cryosystem Phalanx, a bulkier sister unit with a reinforced exoshell and a retractable internal stasis chamber. While the base model is the medic’s hands, the Heavy is the medic’s lifeboat easily scooping up a critical client, sealing them until getting out of the killzone. It’s essentially a self-walking cryotank.
+
+    > So there I was, bleeding out on the tile of some half-collapsed noodle shop, lookin’ up at the ceiling like I’m waitin’ for God to clock in for the night shift. Next thing I know: cold metal hands, then the bill.
+    >
+    > — Dariusz “Warbringer”, Freelance Solo/Cab driver
+
+- name: R.E.P.A.I.R.
+  maker: NUSA
+  picture: repair.webp
+  alt: A big rusty blue and black flying machine with four rotor rings, rows of red lights and long clawed metal arms hanging under it
+  core: Autonomous Drone
+  move: 4
+  movement: Ground, Water
+  battery: 8
+  sdp: 50
+  sp: 13
+  stats: TECH 6
+  summary: The NUSA army’s own mechanic, better than most Techs. It isn’t sold to civilians.
+  upgrades:
+    - name: Bonus Movement System
+      text: Added Water movement, +20 SDP.
+    - name: Superior Plating
+      text: Gains 13 SP.
+    - name: Manipulators, twice
+      text: With built-in Excellent Quality Techscanner, and a Master Mechanic’s Tool Kit, +1 to TECH based Skill Checks.
+    - name: AI Protocols (Tech Upgraded)
+      text: Gain TECH 6.
+    - name: Overclocked Processor (Tech Upgraded)
+      text: +2 to all Skill Checks.
+  versions:
+    - name: Army
+      cost: 80000
+      free: 0
+      text: Autonomous drone made to replace your Tech, it stacks tremendous amounts of bonuses to out-TECH your Tech with a base of 16, or 20 when used by a Tech for their Maker Speciality, since it doesn’t have a Tech Role on its own.
+      skills: Land Vehicle Tech 16, Weaponstech 16, Basic Tech 16
+      upgrades:
+        - name: Skill Chipset
+          text: 3 Skill Chips of Excellent Quality for Land Vehicle Tech, Weaponstech and Basic Tech.
+    - name: Marines
+      cost: 88000
+      free: 0
+      text: Autonomous drone made to replace your Tech, it stacks tremendous amounts of bonuses to out-TECH your Tech with a base of 16, or 20 when used by a Tech for their Maker Speciality, since it doesn’t have a Tech Role on its own.
+      skills: ACPA Tech 16, Electronics/Security Tech 16, Sea Vehicle Tech 16
+      upgrades:
+        - name: Skill Chipset
+          text: 3 Skill Chips of Excellent Quality for ACPA Tech, Electronics/Security Tech and Sea Vehicle Tech.
+    - name: Air Force
+      cost: 88000
+      free: 0
+      text: Autonomous drone made to replace your Tech, it stacks tremendous amounts of bonuses to out-TECH your Tech with a base of 16, or 20 when used by a Tech for their Maker Speciality, since it doesn’t have a Tech Role on its own.
+      skills: Air Vehicle Tech 16, Electronics/Security Tech 16, Basic Tech 16
+      upgrades:
+        - name: Skill Chipset
+          text: 3 Skill Chips of Excellent Quality for Air Vehicle Tech, Electronics/Security Tech and Basic Tech.
+  text: |-
+    Given the messed up state of the world, full of blown servos, cracked engines, and corroded parts, it was pretty clear there were too little personnel left qualified enough to maintain and fix all that shit. The brass had a choice: undertrain more humans, or let the machines patch themselves. That’s how the R.E.P.A.I.R. initiative was born. Rapid Entry Proper Artificial Intelligence Robot is a name nobody remembers but a tool every soldier relies on.
+
+    Built on a rugged submersible chassis, hardened for chemical storms, desert grit, and bog-sludge, the R.E.P.A.I.R. is essentially a rolling workshop. It carries a full suite of manipulators, thermal cutters, hydraulic pullers, welding heads, structural foam injectors, magnetic hoists, and a dozen tools nobody outside the NUSA engineering corps is allowed to name.
+
+    Unlike the most highly intelligent drones, it doesn’t use its intelligence from combat AI profiles. Each unit ships with modular skill chip slots tailored to the needs of the unit it serves. A Marine detachment might load ACPA blueprints and an electronics and security dataset. An Army convoy will pick generic Land Vehicle Repair chip, weapon maintains, and Basic Tech data. NUSAF versions carry hard to come by chips that store various air vehicle repair schematics chips.
+
+    These drones are NUSA-only hardware. They don’t appear on civilian markets, and anyone found with one is assumed to have stolen federal property. Every R.E.P.A.I.R. is escorted by armed personnel, since they lack means to defend themselves, focusing on maximum technical efficiency instead. Rumour has it that triggering a security lockout results not in a shutdown, but a call for immediate military retrieval.
+
+    Repairing NUSA military vehicles with schematics stored within its chipset. Different military branches load different skills, to no surprise a USAF R.E.P.A.I.R. won’t have use for Land Vehicle Tech. Every major attack group has at least one to save on some technical works. If you see one better try to look harmless, or simply walk the other way - these bots are exclusively employed by New United States of the America and are always escorted.
+
+    > We found it in some half-sunk vessel, walking and wielding the plating back together like some madman. It didn’t paid no attention to us, but it did repaired broken equipment if we left it close enough. Go figure, we carefully put it in faradays cage, moved here, and feed it junk and raw materials ever since. Gotta play safe with this heat.
+    >
+    > — We never exchanged names
+
+- name: Gorgon
+  maker: Militech
+  picture: gorgon.webp
+  alt: A huge black walking machine on four armored legs, with a boxy gun on its back, a steel cable winch at the front and small blue lights
+  core: Autonomous Drone
+  move: 4
+  movement: Ground
+  battery: 8
+  sdp: 70
+  sp: 16
+  combat: 18
+  summary: A walking bunker the size of a rhino, with two Borg guns of your choice.
+  upgrades:
+    - name: Bonus Sensors (Tech Upgraded)
+      text: Low Light/Infrared/UV, Anti-Dazzle and Radar Detector, in 4 Option Slots.
+    - name: Heavy Duty, twice
+      text: +20 SDP, BODY 12, and 6d6 ramming damage.
+    - name: Extremely Durable, twice
+      text: +20 SDP, and +2 SP.
+    - name: Smart Design, twice (both Tech Upgraded)
+      text: +4 Upgrade Slots, 10 in total.
+    - name: Superior Combat AI, twice
+      text: Gains Combat Number of 18.
+    - name: Superior Plating (Tech Upgraded)
+      text: Gains 14 SP, 16 in total.
+    - name: Particle Dome, twice
+      text: 30 HP, 7 SP Shield that covers the drone, with no hands needed.
+    - name: Full EMP Shielding
+      text: Ignores all EMP and Non-Black ICE effects.
+    - name: Weapon Mount, twice
+      text: Carries two Borg Weapons of choice.
+  weapons:
+    - name: Trample/Bash
+      skill: None
+      damage: 6d6
+      rof: None
+      ammo: None
+      quality: None
+  versions:
+    - name: Factory
+      cost: 100100
+      free: 0
+      choose: 2
+      text: Ultimate fire support drone. There still is some room for improvement, since not everything has been Tech Upgraded. But given the fact that the price mildly exceeds 100,000eb it’s most likely a good point to stop.
+      weapons:
+        - name: Tsunami Arms Helix
+          skill: Autofire
+          damage: 2d6 (5)
+          rof: 1
+          ammo: 80
+          quality: Standard
+        - name: Militech U-56 Cowboy
+          skill: Heavy Weapons
+          damage: 6d6
+          rof: 2
+          ammo: 4
+          quality: Standard
+        - name: Rhinemetall EMG-86
+          skill: Heavy Weapons
+          damage: 5d6
+          rof: 1
+          ammo: 4
+          quality: Standard
+        - name: Constitution Arms Hurricane Assault Weapon
+          skill: Shoulder Arms
+          damage: 3d6
+          rof: 2
+          ammo: 16
+          quality: Standard
+  text: |-
+    During the messy years right after the Fourth Corporate War, when half the world’s militaries were running on borrowed hardware and the other half were praying their supply chains would hold one more quarter, most drones were glorified toys – flying cameras, rolling landmines, or overpriced bark with no bite. Militech wanted something that could replace an entire squad of heavy-weapons specialists, a platform that could march into a hot zone, anchor itself into the terrain, and unleash enough firepower to tilt an engagement before the enemy even spotted who was pulling the trigger.
+
+    The Gorgon is a quadrupedal hulking mass of metal, vaguely resembling a rhino, although much stronger and heavier than the real thing. It’s factory made with a plethora of weapons that share one common trait – they’re all heavy fire support Borg weapons meant to lay down unmatched mayhem.
+
+    The prototypes were essentially walking gun cradles. Slow, clumsy, loud, and reinforced to a degree bordering on ridiculous. But that over-engineering paid off. Gradually, over the years following the Fourth Corporate War certain solutions were field tested and swapped for different measures.
+
+    The final product was unbelievably sturdy and extremely durable, to the point that there were well documented instances of Gorgon taking a truck head on, and winning. Militech engineers really went to town with borderline sentient Combat AI and ludicrously damage resistant chassis that was less a drone and more a stubborn mobile bunker. Since its debut, the Gorgon has shown up anywhere someone needed overwhelming force delivered with zero regard for price.
+
+    > Do your kill squads take too much time to complete their tasks? Or do you simply want to make sure it's your soldiers that have the bigger gun, not the enemies? Well look no further, because Gorgon model supports the heaviest of heavy weapons.
+    >
+    > Disclaimer: Loading Gorgon FSP with off brand non-Militech supplied ammunition may result in termination of the user’s warranty.
+    >
+    > — The Manual
+
+- name: Apex
+  maker: Biotechnica & Rocklin Augmentics
+  picture: apex.webp
+  alt: A tall, hunched black creature with bone plates, spines along its back, clawed feet and four very long tentacles that end in blades
+  core: Autonomous Drone
+  move: 7
+  movement: Ground
+  battery: 8
+  sdp: 75
+  sp: 18
+  combat: 18 (17+1)
+  stats: INT 8
+  skills: Deduction 12, Tracking 12, Perception 12, Lip Reading 12
+  summary: A monster grown in a tank around a Drone Core. You won’t see it coming.
+  upgrades:
+    - name: Bonus Sensors, twice (both Tech Upgraded)
+      text: Tactile Boost, Olfactory Boost, Chemical Analyzer, Anti-Dazzle, Low Light/Infrared/UV, Level Damper and Voice Stress Analyzer, in 8 Option Slots.
+    - name: Heavy Duty (Tech Upgraded)
+      text: +15 SDP, BODY 11, and 5d6 ramming damage.
+    - name: Bio Drone (Tech Upgraded)
+      text: Part flesh. Heals 11 SDP a day at rest, and is repaired with Paramedic. Drugs and poison work on it. Takes no Upgrade Slot.
+    - name: Extremely Durable, twice (both Tech Upgraded)
+      text: +30 SDP, and +3 SP.
+    - name: Smart Design, twice (both Tech Upgraded)
+      text: +4 Upgrade Slots. With one more from its Tech Upgraded Drone Core, 11 in total.
+    - name: Superior Combat AI (Tech Upgraded)
+      text: Gains Combat Number of 17. Its weapons’ Excellent Quality adds 1.
+    - name: Predictive Targeting (Tech Upgraded)
+      text: Roll 2d10, drop the lowest, and add +1. Once per hour.
+    - name: Superior Plating (Tech Upgraded)
+      text: Gains 14 SP, 18 in total.
+    - name: AI Protocols, twice (both Tech Upgraded)
+      text: Gains INT of 8.
+    - name: Skill Chipset (Tech Upgraded)
+      text: 4 Skill Chips of Excellent Quality for Deduction, Tracking, Perception and Lip Reading, with a base of 12.
+    - name: Full EMP Shielding (Tech Upgraded)
+      text: Ignores all EMP and Non-Black ICE effects. Takes no Upgrade Slot.
+    - name: Weapon Mount (Tech Upgraded)
+      text: Carries an array of unique weapons. Takes no Upgrade Slot.
+    - name: Optical Camouflage (Tech Upgraded)
+      text: Becomes invisible in a minute, to Low Light/Infrared/UV too.
+    - name: Radiation Absorbent (Tech Upgraded)
+      text: Becomes invisible for Radar/Sonar, +1 SP.
+    - name: Faster Movement (Tech Upgraded)
+      text: Gains +3 MOVE, 7 in total.
+  versions:
+    - name: Predator
+      cost: 178500
+      free: 0
+      text: Sweet Baby Jesus. Every single thing is Tech Upgraded, all the weapons are unique, and honestly it’s still not that powerful.
+      weapons:
+        - name: Trample/Bash
+          skill: None
+          damage: 5d6
+          rof: None
+          ammo: None
+          quality: None
+        - name: Skewer
+          skill: Martial Arts
+          damage: 6d6
+          rof: 2
+          ammo: None
+          quality: Excellent
+        - name: Thresher
+          skill: Martial Arts
+          damage: 4d6
+          rof: 3
+          ammo: None
+          quality: Excellent
+  text: |-
+    Despite not really being in the trade, Biotechnica’s board decided to go in for a quickly growing drone market, to even the odds against their main competitor, the Zhirafa, known for anthropomorphic designs they went all in and opted for biodrones instead. Whilst in the process of designing their ultimate cyberpet they quickly realised they’re unable to simultaneously splice new raptor species, chrome the crap out of it and somehow train this animal be obedient and trainable. Sure, they needed the intelligence of animal brain (or rather so advanced it resembles a human) amalgamated with the efficiency and obedience of the machine.
+
+    The following joint venture quietly inked between Biotechnica’s and Rocklin divisions brought together excessive gene editing tools and artificial neural networks suited. The result was not a drone in the traditional sense. But a machine rigged with perfectly edited and compatible organic parts suitable for machine interface. Usage of the Drone Core eliminated the risk that plagued the prototypes, often unstable or even driven to frenzy by misaligned hormonal feedback by which they were controlled.
+
+    The fused monstrosity that emerged from the tanks down the line was something terrifyingly elegant. It stands nearly three meters tall when fully unfurled, its posture only human in silhouette. A sculpted mix synthetic musculature and plating, each segment shifting with unsettling fluidity. Broad shouldered and narrow waisted giving it the twisted look of a sculpture trying to capture the inhumane beauty. Every movement is coiled and silent. Almost mechanical in nature.
+
+    > Nah, I don’t see any movement. Thermal’s dead too. Switching to sonar… What the fuck? Oh my God, oh fuck, oh God…
+    >
+    > — Voice recording from a Field Testing #A26

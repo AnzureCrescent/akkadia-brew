@@ -27,7 +27,7 @@ The Roboticist can control their BFF with a [Drone Link](/cyberpunk/cyberware/ne
 
 ### Rebuild BFF
 
-A Roboticist can Rebuild their BFF by spending a week of their downtime dismantling it and piecing it back together from the ground up. This lets them swap its Drone Core and install any [upgrades](/cyberpunk/drones/upgrades/), including the ones that can only be chosen on drone creation. They buy the new Drone Core and upgrades, but there is no Check and no price for installing them. They keep the old parts, and can put them back with another Rebuild.
+A Roboticist can Rebuild their BFF by spending a week of their downtime dismantling it and piecing it back together from the ground up. This lets them swap its Drone Core, change its [size](/cyberpunk/drones/building/#size) and install any [upgrades](/cyberpunk/drones/upgrades/), including the ones that can only be chosen on drone creation. They buy the new Drone Core, size and upgrades, but there is no Check and no price for installing them. They keep the old parts, and can put them back with another Rebuild.
 
 ### Drone Familiarity
 

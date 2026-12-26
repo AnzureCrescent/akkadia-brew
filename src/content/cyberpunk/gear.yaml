@@ -18,6 +18,22 @@
 
     A Drone Terminal capable of connecting and controlling a single NET or Autonomous Drone at a time as if they were controlled via NET Architecture. Controlling a drone through a Drone Control Station is a Meat Action that requires 2 hands. It can also be done with a single hand at a -2 penalty.
 
+- name: Drone Speaker
+  group: drones
+  cost: 100
+  rarity: Premium
+  summary: Talk through your drone.
+  text: |-
+    A small speaker that clips onto any drone, Toy Drones too, without taking an Upgrade Slot. While you control the drone, everyone near it hears you as if you were there, in your own voice or from text. You can use your Acting, Conversation and Persuasion through it.
+
+- name: Drone Perch
+  group: drones
+  cost: 10
+  rarity: Cheap
+  summary: A place for your drone to sit while it charges.
+  text: |-
+    A charging stand your drone sits on. It charges like at any other power outlet, in 1 hour. Most owners decorate it until it looks more like a throne.
+
 - name: Fiberoptic Cable Tube
   group: drones
   cost: 100
@@ -127,6 +143,16 @@
     CO2/Foam system capable of putting down flames in matter of seconds.
 
     A single use fire extinguisher can be used to extinguish fire (see CP:R page 180) on a 6 m by 6 m square.
+
+- name: Master Mechanic’s Tool Kit
+  group: repairs
+  cost: 20000
+  rarity: Super Luxury
+  summary: "+4 to a Tech’s Skills when used for their Maker Speciality."
+  text: |-
+    Even Hephaestus used a hammer to forge metal. The highest end tools, Master Mechanics are the utensils of a god of creation. Are you worthy to wield them? Accept no substitutes. Not even those made by your own hand.
+
+    A Master Mechanic’s Tool Kit grants a Tech +4 to their Basic Tech, Cybertech, Land Vehicle Tech, Sea Vehicle Tech, Air Vehicle Tech, Electronics/Security Tech, Weaponstech, and ACPA Tech Skill Checks when used for any Maker Speciality (see CP:R page 147) purpose. Due to the size and density of the tool set’s housing it counts as a piece of Thick Steel Cover and cannot be moved except by a Character with BODY 10 or higher without special equipment.
 
 - name: Signal Jammer
   group: signals

@@ -5,13 +5,20 @@
 #   frame:     light, medium or heavy (its numbers come from it, and from the upgrades)
 #   weight:    in kilograms
 #   summary:   one line for the table
-#   eyes, ears:  its Cybereye and Cyberaudio Options
+#   picture:   a file in src/assets/acpa/ (a .webp with a transparent background)
+#   alt:       what the picture shows, for people who can't see it
+#   eyes, ears:  its Cybereye and Cyberaudio Options. One that takes more than one slot is { name: ..., slots: 2 }
 #   arms:      left and right: what's in each arm, with name and slots. An internal weapon also has skill, damage, rof,
-#              ammo and quality
-#   upgrades:  the upgrades it comes with: name (as on the Upgrades page), text (one line for the sheet), and
-#              light: true if it's Tech Upgraded to not raise Encumbrance
+#              ammo and quality. slots: 0 is for a weapon that's part of another one (an underbarrel): it only shows
+#              in the Weapons table
+#   upgrades:  the upgrades it comes with: name (as on the Upgrades page), text (one line for the sheet), count (if it
+#              has more than one), and tech if it's Tech Upgraded: the numbers that change, like { encumbrance: 0 }, or {}
+#              if none of the sheet's numbers do
 #   held:      the weapons it holds: name, skill, damage, rof, ammo, quality
-#   costs:     everything but the frame and the upgrades, which are added by themselves: what and cost
+#   support:   what Life Support says, if it isn't the hours of an Environmental Seal (leave it out otherwise)
+#   choose:    true if it comes with one of the weapons in held:, and the buyer picks which
+#   costs:     what and cost, for everything but the frame, the upgrades and their Tech Upgrades, which are added by
+#              themselves (Tech Upgrading an upgrade costs as much as the upgrade)
 #   total:     what the suit costs. The build stops if the parts don't add up to it.
 #   text:      its lore
 # Text can use *italics*, **bold** and links. The suits show in the order they are in here.
@@ -21,10 +28,13 @@
   frame: light
   weight: 462
   summary: The old reliable. Cheap, tough, and made for police duty, not for other ACPA.
+  picture: grasshopper.webp
+  alt: A grey suit with a wide green visor, a barrel under its right forearm and a rifle in its left hand.
   eyes: [Targeting Scope, Chyron, Anti-Dazzle]
   ears: [Radio Communicator, Scrambler/Descrambler]
   arms:
-    left:
+    left: []
+    right:
       - name: Very Heavy Pistol with Drum Magazine
         slots: 2
         skill: Handgun
@@ -32,7 +42,6 @@
         rof: 1
         ammo: "28"
         quality: Excellent
-    right: []
   upgrades:
     - name: Escape Hatch
       text: Allows the Pilot to escape the ACPA without external help.
@@ -48,7 +57,7 @@
       text: 20 MOVE on solid flat surfaces.
     - name: Heavy Plating
       text: SP +3. Tech Upgraded to not raise Encumbrance.
-      light: true
+      tech: { encumbrance: 0 }
   held:
     - name: Cyborg Rifle
       skill: Shoulder Arms
@@ -63,9 +72,7 @@
       cost: 5000
     - what: Sensory Suite
       cost: 900
-    - what: Tech Upgrades
-      cost: 1000
-  total: 48900
+  total: 52900
   text: |-
     Despite being universally understood as a epitome of Old-Reliable, the Grasshopper model wasn’t the first combat linear frame, it wasn’t even the first linear frame whatsoever. What really defined the Grasshopper as a father-of-all-ACPA is how it’s pioneered now standardized concepts in Powered Armour design. And now, the necessary Pilot’s amenities, such as internal cooling, and permeable foams that inhibit water from condensation under the plating all came from that single mode. It was these novelties that kept Grasshopper in game during the time of the RED. Sure, it isn’t on par performance wise, with more modern models, but it makes up with its low price tag.
 
@@ -78,3 +85,563 @@
     > Grasshopper’s light weight made it the only suit to be able to fly without any hardwiring or modification.
     >
     > You know, back then.
+
+- name: Spider
+  maker: Orbital Air
+  frame: light
+  weight: 640
+  summary: The suit nobody admits exists. Light and fast, with a price to match.
+  picture: spider.webp
+  alt: A tall blue suit with red bands, two long antennae and heavy forearms.
+  eyes: [Anti-Dazzle, Chyron, { name: Low Light/Infrared/UV, slots: 2 }, LASER Communicator (Golden Chrome)]
+  ears: [Level Damper, Radio Communicator, Scrambler/Descrambler, Radio Scanner/Music Player, Echolocation Software (Golden Chrome)]
+  arms:
+    left:
+      - name: Super Smart Rifle
+        slots: 3
+        skill: Shoulder Arms
+        damage: 5d6
+        rof: 1
+        ammo: "4"
+        quality: Excellent
+      - name: Tech Upgraded Grenade Launcher with Smartgun Link
+        slots: 2
+        skill: Heavy Weapons
+        damage: 6d6
+        rof: 1
+        ammo: "2"
+        quality: Excellent
+    right:
+      - name: Malorian Arms Heavy Flechette Pistol
+        slots: 2
+        skill: Handgun
+        damage: 4d6
+        rof: 1
+        ammo: "8"
+        quality: Excellent
+      - name: Electro-Smoke Launcher
+        slots: 3
+        skill: Heavy Weapons
+        damage: EMP
+        rof: 1
+        ammo: "5"
+        quality: Poor
+  upgrades:
+    - name: Energy Reserves
+      text: 2 additional batteries, each lasts 12h.
+    - name: Auto-Doc
+      count: 2
+      text: Loaded with Speedheal and Stim.
+    - name: Environmental Seal
+      text: Stops any environmental hazards, +36h of life support.
+    - name: Jet Pack
+      count: 2
+      text: Boosts jumping and negates falling damage.
+    - name: Neural Reflex System
+      text: Allows for dodging bullets, and Martial Arts attacks.
+    - name: Upgraded Sensory Suite
+      text: 10 option slots instead of 5.
+    - name: Upgraded Arm Slots
+      text: Tech Upgraded to +2 Arm Option Slots.
+      tech: { armSlots: 2 }
+    - name: Upgraded Servomotors
+      text: BODY +2, SDP +5, +1d6 Brawling, +3 Melee damage.
+    - name: Heavy Plating
+      text: SP +3. Tech Upgraded to not raise Encumbrance.
+      tech: { encumbrance: 0 }
+    - name: EMP Shielding
+      text: Ignores radiation and EMP. Tech Upgraded to not raise Encumbrance.
+      tech: { encumbrance: 0 }
+    - name: Upgraded Reflex System
+      text: Tech Upgraded to lower Encumbrance by 2. MOVE +2.
+      tech: { encumbrance: -2 }
+    - name: Space Kit
+      text: Fly in space, accelerate/decelerate 10 MOVE per round.
+    - name: ECM Module (Jammer)
+      text: Jams all electronic communication in a 100 m/yds radius.
+    - name: EC-CM Module (Burner)
+      text: Tech Upgraded to ignore all jamming in 100 m/yds.
+      tech: {}
+    - name: Emergency Recovery Systems
+      count: 3
+      text: Can ignore a single Critical Injury effect per installation.
+    - name: Immortality Protocol
+      text: At half SDP it fully repairs its SDP and SP, once a day. Regenerates 1 SP a day.
+    - name: Superior Chassis
+      text: Tech Upgraded to +30 SDP.
+      tech: { sdp: 30 }
+  costs:
+    - what: Internal weapons
+      cost: 13500
+    - what: Sensory Suite
+      cost: 2050
+  total: 167550
+  text: |-
+    > This, right there. Magnificent, isn’t it? Lightweight, durable, fast, and deadly beyond expectations. Makes it a prime example of Afrofuturist flex.
+    >
+    > — Matthew “Brain”, European Fixer
+
+    It was top of the top suit back in the twenties. Feared so much, that they officially denied its existence to avoid corporate lawsuits. While Spider had unmatched effectiveness, it also had unmatched price, jokingly rumoured to be reduced for Orbital Air Aerospace Forces, because they were the direct subsidiary of the manufacturer.
+
+    During all the shit that went down in the time of the Red, a number of spiders was officially lost, or taken into “protective custody” depending who you ask.The most influential and powerful nomads and highriders did the very same thing they did with orbital deltas. If you catch my drif.
+
+    Spiders earned their status not only by sheer cost of production, however. Main fear factor was the fact that there were no eyewitness reports of them ever being in action. Everybody just assumed that they never left any survivors to tell the tale. That would be a fair assumption if you ask me. Anyway, as time passes the new generation of Spiders got carefully forged in orbital foundries now still serve their duty packed beyond comprehension with additional equipment and secondary systems, ensuring that no matter the cost they will never meet an equal.
+
+    Absolute unit of a price.
+
+- name: Commando
+  maker: Militech
+  frame: medium
+  weight: 945
+  summary: A frontline suit built around big guns. No other ACPA has sold more.
+  picture: commando.webp
+  alt: A broad green suit with a small head and a long antenna, a rotary gun along its left forearm and a heavy gun in its right hand.
+  eyes: [{ name: Low Light/Infrared/UV, slots: 2 }]
+  ears: [Radio Communicator, Scrambler/Descrambler, Radar Detector]
+  arms:
+    left:
+      - name: Tsunami Arms Helix
+        slots: 5
+        skill: Autofire
+        damage: 2d6, Autofire (5)
+        rof: 1
+        ammo: "40"
+        quality: Standard
+    right:
+      - name: Assault Rifle with Drum Magazine and Tech Upgraded Grenade Launcher Underbarrel
+        slots: 3
+        skill: Shoulder Arms
+        damage: 5d6, or Autofire (4)
+        rof: 1
+        ammo: "45"
+        quality: Excellent
+      - name: Grenade Launcher Underbarrel
+        slots: 0
+        skill: Heavy Weapons
+        damage: 6d6
+        rof: 1
+        ammo: "2"
+        quality: —
+      - name: Tech Upgraded Pursuit Security TearJerker
+        slots: 2
+        skill: Heavy Weapons
+        damage: Smoke or Teargas
+        rof: 1
+        ammo: "3"
+        quality: Excellent
+  upgrades:
+    - name: Auto-Doc
+      text: Loaded with Speedheal.
+    - name: Escape Hatch
+      text: Allows the Pilot to escape the ACPA without external help.
+    - name: Scatter Pack
+      count: 2
+      text: Loaded with Incendiary and Smoke Grenades.
+    - name: EMP Absorber
+      text: The suit ignores a single EMP effect per 24h.
+    - name: Upgraded Arm Slots
+      text: +1 Arm Option Slot (5 in each arm).
+    - name: Heavy Plating
+      text: Tech Upgraded to SP +4. Encumbrance is 1 point worse.
+      tech: { sp: 4 }
+    - name: Non Explosive Reactive Armour
+      text: Explosives do 1d6 less. Tech Upgraded to not raise Encumbrance.
+      tech: { encumbrance: 0 }
+  held:
+    - name: Drummed U-56 Cowboy
+      skill: Heavy Weapons
+      damage: 6d6
+      rof: 2
+      ammo: "12"
+      quality: Standard
+    - name: Very Heavy Melee Weapon
+      skill: Melee Weapon
+      damage: 4d6
+      rof: 1
+      ammo: —
+      quality: Excellent
+    - name: Rocket Launcher with Drum Magazine
+      skill: Heavy Weapons
+      damage: 8d6
+      rof: 1
+      ammo: "3"
+      quality: Excellent
+  costs:
+    - what: Internal weapons
+      cost: 8500
+    - what: Held weapons
+      cost: 12500
+    - what: Sensory Suite
+      cost: 1200
+  total: 102200
+  text: |-
+    Heavyweight Medium Frame with somewhat misleading name – Commando have made quite the name for itself throughout the battles of Fourth Corporate War. It was, and still is the most cost effective ACPA on the market, proven by the fact that Factory Standard Commando still holds the single best sales record of all time, among ACPAs.
+
+    Despite its name, the Commando is more of a battle suit, than special operations one. It serves best in frontline duty where there’s little room for subtlety, but more need for firepower. Since it’s designed for urban combat zones, it cannot stand on its own against heavy equipment such as tanks or heaviest ACPAs models. It was a deliberate design choice, and Militech knows damn well that the cunning tactics and focused firepower can make a short work of any megalomaniac super-heavy machinery.
+
+    That’s why the Commando is made to hit hard and accurately – a simple concept, once you get the big picture. Nowadays Commando stands as a proof that packing real firepower and keeping it simple works wonders.
+
+    Controls are cumbersome, but it shouldn’t be a problem for an experienced Trooper, and trust me – it’s not like Militech legions lack veterans of all sorts.
+
+    Effective, affordable. Best for some big boys with some big guns. Boom, you’re dead!
+
+    It’s a suit that kills hard in most basic ways.
+
+- name: Standard B
+  maker: Arasaka
+  frame: medium
+  weight: 691
+  summary: Heavy infantry for security work and riots. The Commando’s direct competitor.
+  picture: standard-b.webp
+  alt: A dark grey suit with a yellow visor and a single antenna, 120 painted on its shoulder, a bandolier across its chest and a long gun in its right hand.
+  eyes: [{ name: Low Light/Infrared/UV, slots: 2 }, Image Enhance]
+  ears: [Radio Communicator, Scrambler/Descrambler]
+  arms:
+    left:
+      - name: Recoil Stabiliser (Golden Chrome)
+        slots: 2
+      - name: Malorian Arms Sub-Flechette Gun
+        slots: 2
+        skill: Handgun
+        damage: 3d6, or Autofire (4)
+        rof: 1
+        ammo: "25"
+        quality: Excellent
+    right:
+      - name: Recoil Stabiliser (Golden Chrome)
+        slots: 2
+      - name: Tech Upgraded Micromissile Launcher
+        slots: 2
+  upgrades:
+    - name: Auto-Doc
+      text: Loaded with Surge.
+    - name: Escape Hatch
+      text: Allows the Pilot to escape the ACPA without external help.
+    - name: Scatter Pack
+      text: Loaded with a Biotoxin Grenade.
+    - name: EMP Absorber
+      text: The suit ignores a single EMP effect per 24h.
+  held:
+    - name: Tech Upgraded High Calibre Chain-gun
+      skill: Autofire
+      damage: 3d6 (4)
+      rof: 1
+      ammo: "40"
+      quality: Excellent
+    - name: Arachnid Grenade
+      skill: Athletics
+      damage: —
+      rof: 1
+      ammo: "10"
+      quality: Standard
+  costs:
+    - what: Recoil Stabilisers
+      cost: 1000
+    - what: Internal weapons
+      cost: 6000
+    - what: High Calibre Chain-gun
+      cost: 10000
+    - what: Its Tech Upgrade to Excellent Quality
+      cost: 10000
+    - what: Sensory Suite
+      cost: 1200
+  total: 82200
+  text: |-
+    The most common Arasaka model, is a direct competitor to Militech Commando line. Shipped globally, it has been widely used for various security operations. Back in the 2020s frequently deployed to combat civil unrest and edgerunner threats, performing with great success in those situations. However, it never quite reached the top-tier of military-grade ACPAs, nor could it stand toe-to-toe with some of the more advanced units on the battlefield.
+
+    Specifically designed for environments with lower danger levels than full-scale combat zones, the Standard B is the prime example of an Armoured Infantry Unit. While its armaments may seem weak when compared to Anti-ACPA models, they are more than capable of neutralizing "meat" combatants.
+
+    Following several necessary updates to the original design, the Standard B can still be seen on the streets in the 2050s, continuing its role in corporate security and crowd control.
+
+    In the end – it’s just a really heavy infantry anyway.
+
+    Standard B main weapon is it’s Chain-gun – it sacrifices four ARM slots total for that sweet +1 to hit. Other than that it cuts down infantry pretty well, hence apart from its main weapon, all on board ordnance doesn’t have much damage values, but they aren’t really collateral either.
+
+- name: Boris
+  maker: Russian Arms
+  frame: heavy
+  weight: 1235
+  summary: Fire support. Kills infantry up close and other ACPA from far away.
+  picture: boris.webp
+  alt: A massive grey-green suit with clawed feet, tiles of armour across its chest and a rifle taller than it is in its left hand.
+  arms:
+    left:
+      - name: Grapple Hand
+        slots: 1
+      - name: Grenade Launcher with Drum Magazine
+        slots: 3
+        skill: Heavy Weapons
+        damage: 6d6
+        rof: 1
+        ammo: "6"
+        quality: Standard
+      - name: SMG with Drum Magazine
+        slots: 1
+        skill: Handgun
+        damage: 2d6, or Autofire (3)
+        rof: 1
+        ammo: "50"
+        quality: Excellent
+    right:
+      - name: Tsunami Arms Helix
+        slots: 5
+        skill: Autofire
+        damage: 2d6, Autofire (5)
+        rof: 1
+        ammo: "40"
+        quality: Standard
+  upgrades:
+    - name: Auto-Doc
+      text: Loaded with Stim.
+    - name: Escape Hatch
+      text: Allows the Pilot to escape the ACPA without external help.
+    - name: Scatter Pack
+      text: Loaded with a Smoke Grenade.
+    - name: EMP Absorber
+      count: 2
+      text: Each one ignores a single EMP effect per 24h.
+    - name: Emergency Recovery Systems
+      count: 2
+      text: Can ignore a single Critical Injury effect per installation.
+  choose: true
+  held:
+    - name: Semi-auto Anti-Tank Rifle
+      skill: Shoulder Arms
+      damage: 9d6
+      rof: 1
+      ammo: "12"
+      quality: Standard
+    - name: Tank Railgun
+      skill: Heavy Weapons
+      damage: 8d6, ignores the first 10 SP
+      rof: 1
+      ammo: "1"
+      quality: Standard
+  costs:
+    - what: Grapple Hand
+      cost: 100
+    - what: Internal weapons
+      cost: 7000
+    - what: The rifle or the railgun
+      cost: 20000
+  total: 142100
+  text: |-
+    Really well known, for its massive weight and effectiveness, the Russian Arms Boris is a typical fire support unit, capable of engaging in combat with infantry at close range, and APCAs from long distance.
+
+    Since its launch in 2020s, factory produced Boris still are sold without sensory suites, which are usually filled traditionally to best suit buyers choice. Heavy even for a Heavy Frame, Boris has more than enough payload capacity to be retrofitted with any sort of weaponry.
+
+    Despite its age, the design is nowhere near obsolete – it’s easy to maintain, and upgrade. The fact that Boris isn’t over engineered like modern suits led to existence of many upgraded versions fitted to fill specific roles.
+
+    In the time of the RED, these Flagship models still are commonly used in the fields of Europe, covered by different paint jobs, with entirely replaced electronics and loaded with modern railguns instead of high calibre ones.
+
+    Sturdy and deadly if piloted by someone with experience.
+
+    Factory made Boris is deliberately left with empty Sensory Suite Options to be filled by buyers choice, usually on the spot.
+
+- name: Nemesis
+  maker: Mexican Metals
+  frame: heavy
+  weight: 1481
+  summary: The most heavily armed suit in its class. Very hard to take down, and no longer made.
+  picture: nemesis.webp
+  alt: A hulking blue suit with clawed feet, tiles of armour across its chest, and a cannon and two rocket launchers on its shoulders.
+  eyes: [Anti-Dazzle, { name: Low Light/Infrared/UV, slots: 2 }, { name: MicroVideo, slots: 2 }, TeleOptics]
+  ears: [Level Damper, Radio Communicator, Scrambler/Descrambler, Radar Detector]
+  arms:
+    left:
+      - name: High Calibre Chain-gun
+        slots: 6
+        skill: Autofire
+        damage: 3d6 (4)
+        rof: 1
+        ammo: "40"
+        quality: Standard
+    right:
+      - name: Belt-fed Anti-Material Rifle
+        slots: 6
+        skill: Shoulder Arms
+        damage: 7d6
+        rof: 1
+        ammo: "12"
+        quality: Standard
+  upgrades:
+    - name: Climbers
+      text: Blades designed to slowly climb solid surfaces.
+    - name: Auto-Doc
+      text: Loaded with Slowheal (Golden Chrome).
+    - name: Scatter Pack
+      count: 2
+      text: Loaded with EMP and Incendiary Grenades.
+    - name: EMP Absorber
+      count: 2
+      text: Each one ignores a single EMP effect per 24h.
+    - name: Upgraded Servomotors
+      text: BODY +2, SDP +5, +1d6 Brawling, +3 Melee damage.
+    - name: Upgraded Sensory Suite
+      text: 10 option slots instead of 5.
+    - name: Heavy Plating
+      text: Tech Upgraded to SP +4. Encumbrance is 1 point worse.
+      tech: { sp: 4 }
+    - name: Emergency Recovery Systems
+      text: Can ignore a single Critical Injury effect per installation.
+    - name: Heavy Arms Integration
+      text: Internal weapons up to BODY 15, and +1 Option Slot in each arm.
+    - name: Superior Chassis
+      text: SDP +40.
+  held:
+    - name: Two Anti-Tank Rocket Salvos
+      skill: Heavy Weapons
+      damage: 10d6
+      rof: 2
+      ammo: 2 + 2
+      quality: Standard
+    - name: Autocannon
+      skill: Autofire
+      damage: 3d6 (4) +10
+      rof: 1
+      ammo: "40"
+      quality: Standard
+  costs:
+    - what: Internal weapons
+      cost: 20000
+    - what: Held weapons
+      cost: 60000
+    - what: Sensory Suite
+      cost: 2400
+  total: 233400
+  text: |-
+    Produced with good technical knowledge, and paired with some absolutely awful PR stunts, the Mexican Metals Nemesis is one of the heaviest Assault Armours to emerge from the 2020s. Despite being even more durable than many well-known Russian models, it earned its reputation as a reliable example of a heavy suit from an off-brand producer. While lacking the polish of its competitors, the Nemesis has stood out for its endurance and sheer firepower.
+
+    The staggering number of weapons packed into this beast makes it less of an infantry unit and more of a mobile fire support or artillery platform. The Nemesis is designed to unleash chaos and destruction on the battlefield, often laying waste to anything unfortunate enough to be in its line of sight. It remains the single most heavily armed Suit available in its class, designed for overwhelming force and crushing opposition with great collateral.
+
+    By the time of the RED, the remaining Nemesis suits were bought out in bulk by war corporations and private military contractors, ensuring that they would still be seen in action, even though they are no longer manufactured. In to 2045 the Nemesis can still be seen in action, a testament to their resilience and firepower. To double down on the fact that they are that hard to take down, most surviving Units have severely upgraded framework, to ensure they would remain operational and easily outlast their rivals in combat despite the brutal conditions.
+
+    > Run, you fools!
+    >
+    > — Foxxy
+
+    Big gun incarnate.
+
+- name: DaiOni
+  maker: Arasaka
+  frame: heavy
+  weight: 1120
+  summary: An ACPA only a Full Body Conversion can pilot. A handful were ever made.
+  picture: daioni.webp
+  alt: A hunched black suit with clawed hands and horns, crouching over a green railgun almost as big as itself.
+  eyes: [Anti-Dazzle, Chyron, { name: Low Light/Infrared/UV, slots: 2 }, LASER Communicator (Golden Chrome), Trajectory Scope (Golden Chrome)]
+  ears: [Level Damper, Radio Communicator, Scrambler/Descrambler, Echolocation Software (Golden Chrome)]
+  support: Bruh
+  arms:
+    left:
+      - name: Tech Upgraded Autocannon
+        slots: 5
+        skill: Autofire
+        damage: 3d6 (4) +10
+        rof: 1
+        ammo: "20"
+        quality: Standard
+      - &mono
+        name: Tech Upgraded Kendachi Mono-Three
+        slots: 3
+        skill: Melee Weapon
+        damage: 4d6 +3
+        rof: 1
+        ammo: —
+        quality: Excellent
+    right:
+      - name: Tech Upgraded Overclocked U-56 Cowboy
+        slots: 5
+        skill: Heavy Weapons
+        damage: 6d6
+        rof: 3
+        ammo: "12"
+        quality: Standard
+      - *mono
+  upgrades:
+    - name: Scatter Pack
+      text: Loaded with a Smoke Grenade. Tech Upgraded to block Low Light/Infrared/UV.
+      tech: {}
+    - name: Energy Reserves
+      text: Tech Upgraded to 3 additional batteries, each lasts 12h.
+      tech: { batteries: 3 }
+    - name: Climbers
+      text: Tech Upgraded to climb solid surfaces with full MOVE.
+      tech: {}
+    - name: Upgraded Reflex System
+      text: Tech Upgraded to lower Encumbrance by 2. MOVE +2.
+      tech: { encumbrance: -2 }
+    - name: Upgraded Arm Slots
+      text: Tech Upgraded to +2 Arm Option Slots.
+      tech: { armSlots: 2 }
+    - name: Upgraded Servomotors
+      text: Tech Upgraded to BODY +3 and SDP +10. +1d6 Brawling, +3 Melee damage.
+      tech: { body: 3, sdp: 10 }
+    - name: Upgraded Sensory Suite
+      text: 10 option slots instead of 5. Tech Upgraded to peek around the corner.
+      tech: {}
+    - name: Heavy Plating
+      text: SP +3. Tech Upgraded to not raise Encumbrance.
+      tech: { encumbrance: 0 }
+    - name: EMP Shielding
+      text: Ignores radiation and EMP. Tech Upgraded to not raise Encumbrance.
+      tech: { encumbrance: 0 }
+    - name: Emergency Recovery Systems
+      count: 5
+      text: Can ignore a single Critical Injury effect per installation.
+    - name: ECM Module (Jammer)
+      text: Tech Upgraded to jam all electronic communication in a 200 m/yds radius.
+      tech: {}
+    - name: EC-CM Module (Burner)
+      text: Tech Upgraded to ignore all jamming in 100 m/yds.
+      tech: {}
+    - name: Immortality Protocol
+      text: At half SDP it fully repairs its SDP and SP. Tech Upgraded to do it twice a day. Regenerates 1 SP a day.
+      tech: {}
+    - name: Superior Chassis
+      text: SDP +40. Tech Upgraded to BODY +1.
+      tech: { body: 1 }
+    - name: Heavy Arms Integration
+      text: +1 Option Slot in each arm. Tech Upgraded to support the heaviest weapons.
+      tech: {}
+  held:
+    - name: Tech Upgraded Tank Railgun
+      skill: Heavy Weapons
+      damage: 8d6, ignores the first 10 SP
+      rof: 1
+      ammo: "1"
+      quality: Excellent
+    - name: Tech Upgraded Pulse Railgun
+      skill: Heavy Weapons
+      damage: 6d6 and EMP, ignores the first 10 SP
+      rof: 1
+      ammo: "4"
+      quality: Excellent
+    - name: Two Tech Upgraded Anti-Tank Rocket Salvos
+      skill: Heavy Weapons
+      damage: 10d6
+      rof: 2
+      ammo: 2 + 2
+      quality: Excellent
+  costs:
+    - what: Internal weapons and their Tech Upgrades
+      cost: 100000
+    - what: Held weapons and their Tech Upgrades
+      cost: 160000
+    - what: Sensory Suite
+      cost: 2500
+  total: 533500
+  text: |-
+    DaiOni story is said to start with a humiliating blow Arasaka suffered to their industrial installations by the hands of a single IEC Dragoon, opening their eyes to the possibilities of combat Full-Borgs. Instead of trying to outgun the Dragoon by being lighter and faster, they went BIG. Resulting DaiOni unit was an extremely big Full Body Conversion, outclassing feats of strength, manoeuvrability and armaments of any other Combat Borg. And only a handful were ever made.
+
+    Remarkably unique concept. ACPA that could only be used for Full Body Conversions. Sure, other Suits can be in fact used by Borgs, but that’s the only one hardwired to work only with them. Since the ACPA is as good as its pilot, all DaiOni units comes with specialised Alpha Class FBC not held back by puny limits of meat bodies. The sheer perceptual overload of units direct virtual interface would smash the brain for anyone that wasn’t willingly going metal.
+
+    While piloting a DaiOni you’re strictly monitored, as the monstrous strength and sheer feeling of being unstoppable makes some ill willed Borgs go super ego, and refuse to separate their New-New Body willingly.
+
+    In the Time Of The Red DaiOni is still a combat legend. Tale told decade after decade describes a hulking mass of hatred resurfacing once a few years as a field testing.
+
+    > Time for flesh to diiiiiiie.
+    >
+    > — The Adam Smasher
+
+    Doesn’t include a FBC cost, but you’re way beyond reason at this point, aren’t you?
