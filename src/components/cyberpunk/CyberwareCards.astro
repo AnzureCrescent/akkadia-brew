@@ -1,0 +1,9 @@
+---
+/** The categories on /cyberpunk/cyberware/ (CYBERWARE_PAGES in src/lib/cyberpunk/cyberware.ts). */
+import SectionCards from '../SectionCards.astro';
+import { getCyberwareCards } from '../../lib/cyberpunk/cyberware';
+
+const cards = await getCyberwareCards();
+---
+
+<SectionCards cards={cards} />

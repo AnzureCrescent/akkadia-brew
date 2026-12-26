@@ -1,0 +1,23 @@
+# Enhancements: upgrades for cyberware you already have. Each one is written once here and shows inside every piece
+# it fits, under that piece's own rules. See src/lib/cyberpunk/cyberware.ts.
+#   name:     the enhancement
+#   fits:     the names of the cyberware it goes on, as written in cyberware.yaml, or borgware for any Borgware
+#   cost:     eurobucks
+#   install:  Mall, Clinic or Hospital (optional)
+#   hl:       0 or the Humanity Loss dice, like 2d6 (optional)
+#   text:     the rules
+# An enhancement for cyberware that isn't on the site yet doesn't show until that cyberware is added.
+
+- name: Borgware Hardened Shielding
+  fits: borgware
+  install: Hospital
+  cost: 1000
+  hl: 4d6
+  text: |-
+    You won’t look like a badass when someone shuts down your Linear Frame with a microwaver, will you? That’s why you need to install one of these babies and make sure your chrome doesn’t die when you need it most.
+
+    A single piece of Borgware already installed in the user’s body is hardened to military standards.
+
+    Once installed, both the Borgware Hardened Shielding and the chosen piece of Borgware cannot be rendered disabled, inoperable, or destroyed by electric shock, microwaver or EMP pulse, or any Non-Black ICE program effect.
+
+    It doesn’t use an option slot, and you can install other enhancements on the same piece along with this one.

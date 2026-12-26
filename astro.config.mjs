@@ -490,7 +490,21 @@ export default defineConfig({
 								{ label: 'Styles', slug: 'cyberpunk/martial-arts/styles' },
 							],
 						},
-						{ label: 'Cyberware', slug: 'cyberpunk/cyberware' },
+						{
+							label: 'Cyberware',
+							// A category with nothing in it yet is none(...). See CYBERWARE_PAGES in src/lib/cyberpunk/cyberware.ts.
+							items: [
+								{ label: 'Cyberware overview', slug: 'cyberpunk/cyberware' },
+								{ label: 'Fashionware', slug: 'cyberpunk/cyberware/fashionware' },
+								none('Neuralware', '/cyberpunk/cyberware/'),
+								none('Cyberoptics', '/cyberpunk/cyberware/'),
+								{ label: 'Cyberaudio', slug: 'cyberpunk/cyberware/cyberaudio' },
+								{ label: 'Internal cyberware', slug: 'cyberpunk/cyberware/internal' },
+								none('External cyberware', '/cyberpunk/cyberware/'),
+								{ label: 'Cyberarms', slug: 'cyberpunk/cyberware/cyberarms' },
+								none('Cyberlegs', '/cyberpunk/cyberware/'),
+							],
+						},
 						{ label: 'Weapons', slug: 'cyberpunk/weapons' },
 						{
 							label: 'Headquarters',

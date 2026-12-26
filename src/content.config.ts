@@ -1243,13 +1243,28 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			/** Its group (CYBERWARE_TYPES in src/lib/cyberpunk/cyberware.ts). */
-			type: z.enum(['fashionware', 'neuralware', 'cyberoptics', 'cyberaudio', 'internal', 'external', 'cyberarm', 'cyberfinger', 'cyberleg', 'borgware']),
+			type: z.enum(['fashionware', 'neuralware', 'cyberoptics', 'cyberaudio', 'internal', 'external', 'cyberarm', 'cyberfinger', 'cyberleg', 'cyberlimb']),
+			/** Counts as Borgware: tagged, and takes the enhancements that fit any Borgware. */
+			borgware: z.boolean().default(false),
 			cost: z.number().int().positive(),
 			/** The Humanity Loss dice. */
 			hl: z.union([z.literal(0), z.string().regex(/^\d+d6$/)]),
 			install: z.enum(['Mall', 'Clinic', 'Hospital']).optional(),
 			/** One line for the table. */
 			summary: text,
+			text,
+		}),
+	}),
+
+	/** src/content/cyberpunk/cyberware-enhancements.yaml (see its header): shown inside the cyberware they fit. */
+	cpCyberwareEnhancements: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/cyberware-enhancements.yaml'),
+		schema: z.strictObject({
+			name: text,
+			fits: z.union([z.literal('borgware'), z.array(text).min(1)]),
+			cost: z.number().int().positive(),
+			hl: z.union([z.literal(0), z.string().regex(/^\d+d6$/)]).optional(),
+			install: z.enum(['Mall', 'Clinic', 'Hospital']).optional(),
 			text,
 		}),
 	}),

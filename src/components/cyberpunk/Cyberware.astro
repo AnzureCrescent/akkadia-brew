@@ -1,15 +1,42 @@
 ---
 /**
- * The cyberware on /cyberpunk/cyberware/: one row each, in groups by where it goes, opening to its rules.
- * The pieces are src/content/cyberpunk/cyberware.yaml (see src/lib/cyberpunk/cyberware.ts). A link to
- * #<cyberware> opens that row.
+ * One category of cyberware (page="cyberarms"): one row each, in groups, opening to its rules and then the
+ * enhancements that fit it. The pieces are src/content/cyberpunk/cyberware.yaml and cyberware-enhancements.yaml
+ * (see src/lib/cyberpunk/cyberware.ts). A link to #<cyberware> opens that row. A long page gets a search box, and
+ * a page with Borgware on it gets a Borgware filter.
  */
-import { CYBERWARE_TYPES, getCyberware } from '../../lib/cyberpunk/cyberware';
+import { getCyberwarePage, showLoss } from '../../lib/cyberpunk/cyberware';
 import { eb } from '../../lib/cyberpunk/hq';
 
-const pieces = await getCyberware();
-const groups = CYBERWARE_TYPES.map((t) => ({ ...t, pieces: pieces.filter((p) => p.type === t.key) })).filter((g) => g.pieces.length);
+interface Props {
+	page: string;
+}
+const { title, groups } = await getCyberwarePage(Astro.props.page);
+const pieces = groups.flatMap((g) => g.pieces);
+const long = pieces.length >= 10;
+const borg = pieces.some((p) => p.borgware);
 ---
+
+<p><strong>HL</strong> is Humanity Loss, shown as the average followed by the dice.</p>
+
+{
+	(long || borg) && (
+		<div class="ab-inv-tools" data-ware-tools hidden data-pagefind-ignore>
+			<div class="ab-ware__tools">
+				{long && <input class="ab-input" type="search" data-q placeholder={`Search ${title.toLowerCase()}`} aria-label={`Search ${title.toLowerCase()}`} />}
+				{borg && (
+					<button type="button" class="ab-chip" data-borg aria-pressed="false">
+						Borgware
+					</button>
+				)}
+				<span class="ab-count" data-count aria-live="polite" />
+			</div>
+			<p class="ab-inv-tools__empty" data-empty hidden>
+				Nothing here fits that.
+			</p>
+		</div>
+	)
+}
 
 <div class="ab-inv-table ab-inv-table--pets ab-inv-table--ware" data-ware-table>
 	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
@@ -21,27 +48,43 @@ const groups = CYBERWARE_TYPES.map((t) => ({ ...t, pieces: pieces.filter((p) => 
 	</div>
 	{
 		groups.map((g) => (
-			<>
-				<p id={g.key} class="ab-pets__group">{g.label}</p>
+			<div data-group>
+				{(groups.length > 1 || g.label !== title) && (
+					<p id={g.key} class="ab-pets__group">
+						{g.label}
+					</p>
+				)}
 				{g.pieces.map((p) => (
-					<details class="ab-inv" id={p.anchor}>
+					<details class="ab-inv" id={p.anchor} data-text={p.search} data-is-borg={p.borgware ? '' : undefined}>
 						<summary class="ab-inv-row">
-							<span class="ab-inv__name">{p.name}</span>
+							<span class="ab-inv__name">
+								{p.name}{' '}
+								{p.borgware && <span class="ab-tag ab-ware__tag">Borgware</span>}
+							</span>
 							<span class="ab-pets__fact" data-l="Install">{p.install ?? '—'}</span>
 							<span class="ab-pets__fact" data-l="Cost">
 								{eb(p.cost)}
 								{p.cost === 100 && <small> (Premium)</small>}
 								{p.cost === 500 && <small> (Expensive)</small>}
 							</span>
-							<span class="ab-pets__fact" data-l="HL">{p.average} ({p.hl || 'N/A'})</span>
+							<span class="ab-pets__fact" data-l="HL">{showLoss(p.hl)}</span>
 							<span class="ab-inv__sum">{p.summary}</span>
 						</summary>
 						<div class="ab-inv__body">
 							<Fragment set:html={p.html} />
+							{p.enhancements.map((x) => (
+								<div class="ab-move">
+									<p class="ab-move__name">Enhancement: {x.name}</p>
+									<p class="ab-move__line">
+										{[eb(x.cost), x.install, x.hl !== undefined && `HL ${showLoss(x.hl)}`].filter(Boolean).join(' · ')}
+									</p>
+									<Fragment set:html={x.html} />
+								</div>
+							))}
 						</div>
 					</details>
 				))}
-			</>
+			</div>
 		))
 	}
 </div>
@@ -49,13 +92,45 @@ const groups = CYBERWARE_TYPES.map((t) => ({ ...t, pieces: pieces.filter((p) => 
 <script>
 	const table = document.querySelector<HTMLElement>('[data-ware-table]');
 	if (table) {
-		const openFromHash = () => {
+		const items = [...table.querySelectorAll<HTMLDetailsElement>('details.ab-inv')];
+		const groups = [...table.querySelectorAll<HTMLElement>('[data-group]')];
+		const tools = document.querySelector<HTMLElement>('[data-ware-tools]');
+		const q = tools?.querySelector<HTMLInputElement>('[data-q]');
+		const borg = tools?.querySelector<HTMLButtonElement>('[data-borg]');
+
+		function draw() {
+			if (!tools) return;
+			const words = (q?.value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase().split(/\s+/).filter(Boolean);
+			const only = borg?.getAttribute('aria-pressed') === 'true';
+			for (const item of items) {
+				const fits = words.every((w) => item.dataset.text!.includes(w)) && (!only || item.hasAttribute('data-is-borg'));
+				// A row opened from a link stays, whatever the filters say.
+				item.hidden = !fits && !item.hasAttribute('data-pinned');
+			}
+			for (const g of groups) g.hidden = !g.querySelector('details.ab-inv:not([hidden])');
+			const shown = items.filter((i) => !i.hidden).length;
+			table!.hidden = shown === 0;
+			tools.querySelector<HTMLElement>('[data-empty]')!.hidden = shown > 0;
+			tools.querySelector('[data-count]')!.textContent = shown === items.length ? `${shown} pieces` : `${shown} of ${items.length} shown`;
+		}
+
+		/** Opens the row a #link points at, and keeps it shown even if the filters hide it. */
+		function openFromHash() {
 			const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-			if (target instanceof HTMLDetailsElement && table.contains(target)) {
+			for (const i of items) i.toggleAttribute('data-pinned', i === target);
+			draw();
+			if (target instanceof HTMLDetailsElement && items.includes(target)) {
 				target.open = true;
 				target.scrollIntoView({ block: 'start' });
 			}
-		};
+		}
+
+		if (tools) tools.hidden = false;
+		q?.addEventListener('input', draw);
+		borg?.addEventListener('click', () => {
+			borg.setAttribute('aria-pressed', String(borg.getAttribute('aria-pressed') !== 'true'));
+			draw();
+		});
 		window.addEventListener('hashchange', openFromHash);
 		openFromHash();
 	}

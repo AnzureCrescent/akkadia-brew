@@ -6465,6 +6465,23 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-inv-table--ware .ab-inv-row {
 	grid-template-columns: minmax(8rem, 1fr) 4.5rem 6rem 5rem minmax(0, 1.6fr);
 }
+.sl-markdown-content .ab-inv-table--ware [data-group],
+.sl-markdown-content .ab-inv-table--ware [data-group] > *,
+.sl-markdown-content .ab-ware__tag {
+	margin: 0;
+}
+.sl-markdown-content .ab-ware__tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.6rem 0.9rem;
+}
+.sl-markdown-content .ab-ware__tools > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-ware__tools .ab-count {
+	margin-inline-start: auto;
+}
 /* So are the weapon attachments (WeaponTable.astro), with room for the weapons they fit. */
 .sl-markdown-content .ab-inv-table--attach .ab-inv-row {
 	grid-template-columns: minmax(10rem, 1.1fr) 5rem minmax(8rem, 1fr) minmax(0, 1.7fr);

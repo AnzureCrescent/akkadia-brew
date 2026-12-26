@@ -1,17 +1,15 @@
 ---
 title: Cyberware
-description: Cyberware for Cyberpunk RED, with installation locations, costs and Humanity Loss.
+description: Cyberware for Cyberpunk RED, by where it goes, with installation locations, costs and Humanity Loss.
 tableOfContents: false
 ---
 
-import Cyberware from '~/components/cyberpunk/Cyberware.astro';
+import CyberwareCards from '~/components/cyberpunk/CyberwareCards.astro';
 
-{/* The cyberware comes from src/content/cyberpunk/cyberware.yaml. */}
+{/* The categories come from CYBERWARE_PAGES in src/lib/cyberpunk/cyberware.ts. */}
 
 :::note
 Multiple installations of the same Cyberware don’t stack unless mentioned otherwise.
 :::
 
-Open a row to read its rules. **HL** is Humanity Loss, shown as the average followed by the dice.
-
-<Cyberware />
+<CyberwareCards />

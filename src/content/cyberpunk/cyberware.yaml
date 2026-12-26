@@ -1,13 +1,17 @@
-# The cyberware, on /cyberpunk/cyberware/. Each row opens to its rules. See src/lib/cyberpunk/cyberware.ts.
+# The cyberware, on the pages of /cyberpunk/cyberware/, one page per category. Each row opens to its rules.
+# See src/lib/cyberpunk/cyberware.ts. Enhancements are in cyberware-enhancements.yaml.
 #   name:     the cyberware
-#   type:     where it goes, which is the group it shows in: fashionware, neuralware, cyberoptics, cyberaudio,
-#             internal, external, cyberarm, cyberfinger, cyberleg or borgware (a group with nothing in it doesn't show)
+#   type:     where it goes: fashionware, neuralware, cyberoptics, cyberaudio, internal, external, cyberarm,
+#             cyberfinger (shows on the cyberarms page), cyberleg, or cyberlimb (shows on both the cyberarms and
+#             the cyberlegs pages)
+#   borgware: true if it counts as Borgware, which tags it and shows the enhancements that fit any Borgware (optional)
 #   cost:     eurobucks
 #   hl:       0 or the Humanity Loss dice, like 2d6 (the average is worked out)
 #   install:  Mall, Clinic or Hospital, if it's decided
 #   summary:  one line for the table
 #   text:     the rules
 # Text can use *italics*, **bold** and links. Pieces show in the order they are in here, inside their group.
+# The first piece of a category with no page yet needs its page: see CYBERWARE_PAGES in cyberware.ts.
 
 - name: Biomonitor
   type: fashionware
