@@ -1,6 +1,6 @@
 ---
 title: Cyberware
-description: The server's own cyberware for Cyberpunk RED, with its cost and Humanity Loss.
+description: Cyberware for Cyberpunk RED, with installation locations, costs and Humanity Loss.
 tableOfContents: false
 ---
 
@@ -8,6 +8,10 @@ import Cyberware from '~/components/cyberpunk/Cyberware.astro';
 
 {/* The cyberware comes from src/content/cyberpunk/cyberware.yaml. */}
 
-This is our own cyberware, on top of what’s in the books. HL is the Humanity Loss: the average first, then the dice. Open a row to read its rules.
+:::note
+Multiple installations of the same Cyberware don’t stack unless mentioned otherwise.
+:::
+
+Open a row to read its rules. **HL** is Humanity Loss, shown as the average followed by the dice.
 
 <Cyberware />

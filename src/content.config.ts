@@ -1246,7 +1246,7 @@ export const collections = {
 			type: z.enum(['fashionware', 'neuralware', 'cyberoptics', 'cyberaudio', 'internal', 'external', 'cyberarm', 'cyberfinger', 'cyberleg', 'borgware']),
 			cost: z.number().int().positive(),
 			/** The Humanity Loss dice. */
-			hl: z.string().regex(/^\d+d6$/),
+			hl: z.union([z.literal(0), z.string().regex(/^\d+d6$/)]),
 			install: z.enum(['Mall', 'Clinic', 'Hospital']).optional(),
 			/** One line for the table. */
 			summary: text,

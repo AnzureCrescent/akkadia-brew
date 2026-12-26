@@ -3,11 +3,156 @@
 #   type:     where it goes, which is the group it shows in: fashionware, neuralware, cyberoptics, cyberaudio,
 #             internal, external, cyberarm, cyberfinger, cyberleg or borgware (a group with nothing in it doesn't show)
 #   cost:     eurobucks
-#   hl:       the Humanity Loss dice, like 2d6 (the average is worked out)
+#   hl:       0 or the Humanity Loss dice, like 2d6 (the average is worked out)
 #   install:  Mall, Clinic or Hospital, if it's decided
 #   summary:  one line for the table
 #   text:     the rules
 # Text can use *italics*, **bold** and links. Pieces show in the order they are in here, inside their group.
+
+- name: Biomonitor
+  type: fashionware
+  install: Mall
+  cost: 100
+  hl: 0
+  summary: Displays vital signs and syncs with your Agent.
+  text: |-
+    Subdermal implant which generates a constant LED readout of pulse, temperature, respiration, blood sugar, etc. You can link your Biomonitor to your Agent to allow it to track your wellness.
+
+- name: Chemskin
+  type: fashionware
+  install: Mall
+  cost: 100
+  hl: 0
+  summary: Changes skin color. Pair with Techhair for +2 Personal Grooming.
+  text: |-
+    Dyes and pigments infused into the skin to permanently change its hue, the applications of which can range from hiding blemishes to the desire for neon-green skin. Pigments can optionally be temperature-sensitive or reactant to hormone changes in the body.
+
+    **A user with Chemskin and Techhair adds +2 to their Personal Grooming Skill for having both. This bonus only applies once.**
+
+- name: EMP Threading
+  type: fashionware
+  install: Mall
+  cost: 100
+  hl: 0
+  summary: Silver circuitry under the skin. No proven EMP protection.
+  text: |-
+    Popularized by the media sensation UR, these thin silver lines run in circuit-like patterns across the body. Many people believe they act as a “Faraday cage” to protect you from radiation and EMP effects but so far there’s no scientific backing to these claims. But they sure do look cool. Most people wear EMP Threading as a fashion statement.
+
+- name: Heuristic Health Monitor
+  type: fashionware
+  install: Clinic
+  cost: 500
+  hl: 0
+  summary: Shows your current HP. Requires a Biomonitor.
+  text: |-
+    You work out. You eat well. You buy all the right muscle-enhancing chrome. Your body is a temple and you pray at it regularly. What’s the best way to show the world you’re better than everyone else because you’re so healthy?
+
+    The new Heuristic Health Monitor from Biotechnica! The Health Monitor plugs into your Biomonitor and simplifies all the fiddly data about your body, transforming it into a single Healthy Persons heuristic (HP) score you can show off to the world.
+
+    This is the Executive gift for the holiday season, so don’t miss out!
+
+    **Fashionware. Requires [Biomonitor](#biomonitor).** A system of sensors is installed in the user’s body to gather precise data on their health. The data allows a user’s Biomonitor Fashionware to track tissue health, bone density, and – most popularly – recent gains by muscle grouping.
+
+    The data is also used to rank the person using a proprietary Healthy Persons (HP) heuristic, which it tracks in real-time.
+
+    **This cyberware allows a Character to know their own Hit Points at a glance.**
+
+- name: Kill Display
+  type: fashionware
+  install: Mall
+  cost: 100
+  hl: 0
+  summary: Displays a count up to 999. Counts as a Light Tattoo.
+  text: |-
+    Now these are real retro-cool. You wanna look like one of those Edgerunners from the 2020s? You gotta get one of these on the forearm if you’re here for the throwback. But you don’t have to just use it for tracking your personal body lotto number – you can rep your Megabuilding, the number of exes you’ve got, or make sure the street knows your quote price.
+
+    You decide!
+
+    **Fashionware.** Bright and bold letters illuminated from under the user’s skin declare KILLS: followed by a number. The count is self-reported using a linked Agent and goes up to a maximum of 999. Counts as an installation of [Light Tattoo](#light-tattoo) fashionware, making it helpful for reaching the +2 Wardrobe & Style bonus for having three installations.
+
+- name: Lead’s Turn-On-Show-Off Nails
+  type: fashionware
+  install: Mall
+  cost: 100
+  hl: 0
+  summary: Programmable nail art. Counts as a Light Tattoo.
+  text: |-
+    **Fashionware.** A full set of 10 programmable lighted fingernails allows the user to bring the nail art of their dreams to life. Each purchase comes with a set of light pens for creating new nail art presets. Presets can also be downloaded from the CitiNet. Counts as an installation of [Light Tattoo](#light-tattoo) for reaching the +2 Wardrobe & Style bonus **[CP:R 358]**. Can be installed on both meat and Cyberware hands.
+
+- name: Light Tattoo
+  type: fashionware
+  install: Mall
+  cost: 100
+  hl: 0
+  summary: Three or more installations grant +2 Wardrobe & Style.
+  text: |-
+    Subdermal patches store light and project colored tattoos under the skin. The larger the piece, the more installations of this fashionware you need to complete it.
+
+    **A user with three or more Light Tattoo installations adds +2 to their Wardrobe & Style Skill. This bonus only applies once.**
+
+- name: Mood Eye
+  type: fashionware
+  install: Mall
+  cost: 100
+  hl: 0
+  summary: Eye color reflects your mood. Requires a Neural Link.
+  text: |-
+    Gotta admit, these are kinda weird. I guess they, uh, are for people with a unique fashion sense? Yeah, that’s it! Real trend setting product right here. Be on the newest wavelength of fashion with these! Just maybe don’t work a customer service job with them installed. Or do? I’ve never worked a real job in my life, maybe they would be cool with it? Customers actually care about the people serving them, right?
+
+    **Fashionware.** Color-changing lenses implanted into the user’s eye. User’s eye color changes based on the largest single characteristic of their current mood as interpreted from brain scans recorded by their Neural Link. Red = anger, Blue = sadness, Yellow = fear. Pink = arousal, Green = jealousy, Grey = dead.
+
+    Faking an emotion scan flawlessly enough to change your eye color while wearing these is a **DV 21 Acting Check**. Can be deactivated by the user at any time without an Action. **Requires Neural Link.**
+
+- name: The Perfect Smile
+  type: fashionware
+  install: Mall
+  cost: 100
+  hl: 0
+  summary: Dental nanomachines. Counts toward Personal Grooming.
+  text: |-
+    **Fashionware.** Nanomachines that keep the user’s dental hygiene in perfect shape. Counts as Personal Grooming fashionware, making it helpful for reaching the Personal Grooming bonus with 2 installations.
+
+- name: Shift Tacts
+  type: fashionware
+  install: Mall
+  cost: 100
+  hl: 0
+  summary: Switch one eye color and pattern on or off.
+  text: |-
+    Color-changing lenses implanted into the eye. Several patterns are also available. Lenses can optionally be temperature-sensitive or reactant to hormone changes in the body. Only one choice of color and pattern can be made, but the user can deactivate the color change at any time desired without an Action.
+
+- name: Skinwatch
+  type: fashionware
+  install: Mall
+  cost: 100
+  hl: 0
+  summary: Shows the time and date through your skin.
+  text: |-
+    Subdermal implant generates a constant LED readout of the current time and date visible through the skin.
+
+- name: Tailored Pheromones / Nano Groomers
+  type: fashionware
+  install: Mall
+  cost: 100
+  hl: 0
+  summary: Changes your scent. Counts toward Personal Grooming.
+  text: |-
+    **Fashionware.** Improves the body’s sweat glands and alters the pheromones and smells that the user gives off when they sweat. Counts as Personal Grooming fashionware, making it helpful for reaching the Personal Grooming bonus with 2 installations.
+
+- name: Techhair
+  type: fashionware
+  install: Mall
+  cost: 100
+  hl: 0
+  summary: Customizable hair. Pair with Chemskin for +2 Personal Grooming.
+  text: |-
+    Color-light-emitting artificial hair. Hair can optionally be temperature-sensitive, motorized to extend/retract, or reactant to hormone changes in the body.
+
+    **A user with Chemskin and Techhair adds +2 to their Personal Grooming Skill for having both. This bonus only applies once.**
+
+    > Pick a hairstyle and color for me. Reference UR, Michiko Sanderson, and Maz Despair for ideas and cross-reference them against what’s popular according to Night City Pulse. Send the specs directly to my Techhair while I’m in the shower.
+    >
+    > **– NIGHTINGALE to her Agent.**
 
 - name: Disarming Hex
   type: cyberaudio

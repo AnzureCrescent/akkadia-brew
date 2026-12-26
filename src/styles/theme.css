@@ -6463,7 +6463,7 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 }
 /* Cyberware (Cyberware.astro) is the same table with fewer columns. */
 .sl-markdown-content .ab-inv-table--ware .ab-inv-row {
-	grid-template-columns: minmax(10rem, 1fr) 5rem 5.5rem minmax(0, 2.4fr);
+	grid-template-columns: minmax(8rem, 1fr) 4.5rem 6rem 5rem minmax(0, 1.6fr);
 }
 /* So are the weapon attachments (WeaponTable.astro), with room for the weapons they fit. */
 .sl-markdown-content .ab-inv-table--attach .ab-inv-row {

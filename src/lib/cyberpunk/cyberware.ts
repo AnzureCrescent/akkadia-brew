@@ -6,7 +6,7 @@ import { slugify } from '../slug';
 
 /** The groups, in the order they show. A group with nothing in it doesn't show. */
 export const CYBERWARE_TYPES = [
-	{ key: 'fashionware', label: 'Fashionware' },
+	{ key: 'fashionware', label: 'Fashionware (7 option slots available)' },
 	{ key: 'neuralware', label: 'Neuralware' },
 	{ key: 'cyberoptics', label: 'Cyberoptics' },
 	{ key: 'cyberaudio', label: 'Cyberaudio' },
@@ -36,6 +36,6 @@ export async function getCyberware() {
 		...e.data,
 		anchor: slugify(e.data.name),
 		html: e.rendered?.html ?? '',
-		average: averageLoss(e.data.hl),
+		average: e.data.hl === 0 ? 0 : averageLoss(e.data.hl),
 	}));
 }

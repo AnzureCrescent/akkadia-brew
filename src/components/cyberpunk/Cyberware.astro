@@ -13,7 +13,8 @@ const groups = CYBERWARE_TYPES.map((t) => ({ ...t, pieces: pieces.filter((p) => 
 
 <div class="ab-inv-table ab-inv-table--pets ab-inv-table--ware" data-ware-table>
 	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
-		<span>Cyberware</span>
+		<span>Name</span>
+		<span>Install</span>
 		<span>Cost</span>
 		<span>HL</span>
 		<span>What it does</span>
@@ -21,18 +22,22 @@ const groups = CYBERWARE_TYPES.map((t) => ({ ...t, pieces: pieces.filter((p) => 
 	{
 		groups.map((g) => (
 			<>
-				<p class="ab-pets__group">{g.label}</p>
+				<p id={g.key} class="ab-pets__group">{g.label}</p>
 				{g.pieces.map((p) => (
 					<details class="ab-inv" id={p.anchor}>
 						<summary class="ab-inv-row">
 							<span class="ab-inv__name">{p.name}</span>
-							<span class="ab-pets__fact" data-l="Cost">{eb(p.cost)}</span>
-							<span class="ab-pets__fact" data-l="HL">{p.average} ({p.hl})</span>
+							<span class="ab-pets__fact" data-l="Install">{p.install ?? '—'}</span>
+							<span class="ab-pets__fact" data-l="Cost">
+								{eb(p.cost)}
+								{p.cost === 100 && <small> (Premium)</small>}
+								{p.cost === 500 && <small> (Expensive)</small>}
+							</span>
+							<span class="ab-pets__fact" data-l="HL">{p.average} ({p.hl || 'N/A'})</span>
 							<span class="ab-inv__sum">{p.summary}</span>
 						</summary>
 						<div class="ab-inv__body">
 							<Fragment set:html={p.html} />
-							{p.install && <p class="ab-pets__source">Installed at a {p.install}.</p>}
 						</div>
 					</details>
 				))}
