@@ -500,7 +500,7 @@ export default defineConfig({
 								{ label: 'Cyberoptics', slug: 'cyberpunk/cyberware/cyberoptics' },
 								{ label: 'Cyberaudio', slug: 'cyberpunk/cyberware/cyberaudio' },
 								{ label: 'Internal cyberware', slug: 'cyberpunk/cyberware/internal' },
-								none('External cyberware', '/cyberpunk/cyberware/'),
+								{ label: 'External cyberware', slug: 'cyberpunk/cyberware/external' },
 								{ label: 'Cyberarms', slug: 'cyberpunk/cyberware/cyberarms' },
 								none('Cyberlegs', '/cyberpunk/cyberware/'),
 							],

@@ -1812,7 +1812,7 @@
   text: |-
     A cybernetic organ bursting to full with nanomachines ready to regenerate the armor under your skin.
 
-    **Internal Body Cyberware.** Once per day, as an Action, activate to repair your Skinweave or Subdermal Armor to full SP. **Requires Skinweave or Subdermal Armor.** Each additional installation increases daily uses by 1.
+    **Internal Body Cyberware.** Once per day, as an Action, activate to repair your Skinweave or Subdermal Armor to full SP. **Requires [Skinweave](/cyberpunk/cyberware/external/#skin-weave) or [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor).** Each additional installation increases daily uses by 1.
 
 - name: Vampyres
   type: internal
@@ -1829,6 +1829,252 @@
     A Vial of Poison or Biotoxin (purchased separately, see Gear List) can be safely stored and concealed in a compartment in the roof of the mouth near the fangs without a Check. The contents of the stored vial can then be applied to the Vampyres silently anytime without an Action. Each application uses an entire vial and lasts for 30 minutes.
 
     Installation of Vampyres includes a complete rework of the user's mouth which prevents the possibility of poisoning yourself accidentally with your fangs halfway through a slice of pizza or due to a bad Check.
+
+- name: Combat Jaw
+  type: external
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 4d6
+  summary: Very Heavy Melee Weapon in your mouth. Takes 2 slots.
+  text: |-
+    **External Body Cyberware.** Requires 2 Option Slots. The user’s jaw is replaced with a sizable hydraulic jaw with two rows of reinforced teeth. Very Heavy Melee Weapon.
+
+- name: Combat Tail
+  type: external
+  install: Hospital
+  cost: 1000
+  rarity: Expensive
+  hl: 4d6
+  summary: A Heavy Melee Weapon you can also use for other tasks. Takes 2 slots.
+  text: |-
+    **External Body Cyberware.** Requires 2 Option Slots. User’s spine is extended to connect the nerves to a weaponized tail module. **Requires [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link).**
+
+    The tail functions as a Heavy Melee Weapon. At the GM’s discretion, a Character may use their Combat Tail for a task other than bludgeoning an opponent with a -4 penalty. While being utilized in this way the Combat Tail cannot be used as a weapon.
+
+- name: Eel Skin
+  type: external
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Skinware. Electrocute whoever grabs you, once an hour.
+  text: |-
+    **External Body Cyberware. Skinware.** If you’re Grappled, you can use an Action to Electrocute (see CP:R page 180) your Grabber for 1 Turn and immediately end the grab if they take damage. Has a 1 hour cooldown before it can be reused. Only 1 piece of Skinware can be installed at a time. **Requires [Skin Weave](#skin-weave) or [Subdermal Armor](#subdermal-armor).**
+
+- name: External Vidscreen
+  type: external
+  install: Clinic
+  cost: 50
+  rarity: Premium
+  hl: 1d6
+  summary: A touch screen on any part of your body, for your Agent or a Memory Chip.
+  text: |-
+    You’re gonna be the center of attention when you’ve got the big game blaring on your chest, and you’re walking down the street. Get an arm mounted external vidscreen for your [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent), and you’ve got the best of both worlds. Get one on your foot and… look stylish in sandals? I got nothing. Are you buying or not?
+
+    **External Body Cyberware.** A flexible rectangular Nu-Tek Touch TV panel, approximately the dimensions of the *Cyberpunk RED* core book, is installed subcutaneously, turning any desired part of the user’s body into a screen that can be utilized by a linked Agent or Memory Chip inserted into a user’s [Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket).
+
+- name: FBC Chameleon Coating
+  type: external
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: Stand still for a minute and nobody sees you. Full Body Conversions only.
+  text: |-
+    **External Body Cyberware. May only be installed in a Full Body Conversion.** When the user remains still for 1 minute (20 rounds), they can activate a cloak that hides from all visual senses, including Low Light/Infrared/UV, unless the perceiver succeeds at a DV17 Perception Check. Activating the cloak does not require an Action. The cloak is deactivated automatically if the user moves further than 2 m/yds (1 square) within 3 seconds (1 Round). A second installation reduces the amount of time the user must remain still before the cloak can be activated to 30 seconds (10 Rounds). A third installation reduces the time to 9 seconds (3 Rounds). Further installations do nothing.
+
+- name: Fireproof Coating
+  type: external
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Skinware. Halves the damage from being On Fire, until it runs out.
+  text: |-
+    **External Body Cyberware. Skinware.** Has an amount of Fireproof Coating (FC) equal to the max SP of your implanted armor. If you are On Fire at the end of your Turn, automatically spend 1 FC to reduce damage taken from fire by half. Doesn’t work against radiation. Recovers 1 FC for every 1 SP repaired, and 1 FC for each full day of natural healing. Only 1 piece of Skinware can be installed at a time. **Requires [Skin Weave](#skin-weave), [Subdermal Armor](#subdermal-armor), or [Sycust FleshWeave](#sycust-fleshweave).**
+
+- name: Hello Cutie Angel Wings
+  type: external
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: Holographic wings that can flash like a Flashbang once an hour. Takes 3 slots.
+  text: |-
+    Who needs a halo when you have these? Project an aura of pure, dazzling innocence... or menace. It’s all in how you angle the light.
+
+    This is a piece of **External Body Cyberware** installed on the user’s back that takes up 3 Option Slots. It consists of two small, concealable drone projectors.
+
+    **Holographic Wings:** As an Action, the user can deploy the drones, which hover just behind their shoulders and project a pair of large, intricate, holographic wings. The wings can be any color or style (angelic, demonic, butterfly, etc.) and provide no physical function. Secondarily, they can project any media the user has via Agent.
+
+    **Blinding Flash:** Once per hour, the user can have the wings emit a blinding flash of light as an Action. This functions identically to a Flashbang Grenade centered on the user, but does not affect the user themselves.
+
+    **Fragile Drones:** The projector drones are small and delicate. Each drone has 5 HP and can be targeted and destroyed. If one drone is destroyed, the wings vanish. (Replacement: 50eb)
+
+- name: Hello Cutie Follow-Me Tail
+  type: external
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: A tail that shows your feelings. +2 to charm, -2 to act. Takes 2 slots.
+  text: |-
+    Why should your expressions be limited to your face? The ‘Follow-Me Tail’ is the ultimate accessory for the Edgerunner who loves to be the center of attention. It wags when you’re happy, droops when you’re sad, and bristles when you’re angry! It’s an emotional support tail!
+
+    This is a stylish **External Body Cyberware that takes up 2 Option Slots**. **Requires [Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor).** The user has a fully functional, bio-mechanical tail installed, which can be customized to resemble various animals (cat, dog, fox, etc.).
+
+    **Expressive Movement:** The tail links to the user’s Biomonitor and automatically mimics their emotional state. This provides a +2 bonus to all Social Skill checks where conveying genuine emotion is beneficial (like Persuasion or Conversation).
+
+    **Annoying Distraction:** Conversely, the tail’s expressiveness makes it difficult to lie or remain stoic. The user takes a -2 penalty to all Acting and Resist Torture/Drugs checks.
+
+    **Balance Aid:** The tail’s internal gyros provide a minor balance assist. The user gains a +1 bonus to Athletics checks made to keep their balance.
+
+- name: Hidden Holster
+  type: external
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Hides a concealable weapon with no roll, and you draw it without an Action.
+  text: |-
+    **External Body Cyberware.** Holster inside the user's body can store a weapon already capable of concealment so that it can be successfully concealed without a roll. Weapon can be drawn from the hidden holster without an Action, as long as it is implanted in an easily accessible place on the user's body. You don't want one in your thigh unless you don't wear pants.
+
+- name: Holo Projector Palm
+  type: external
+  also: cyberarm
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6/2 rounded up
+  summary: Projects a hologram the size of a soda can. Can go in a meat arm.
+  text: |-
+    Now, this one’s just neat. Makes a great pop-up advertisement, a neat trick for those first dates, and it’s waterproof and doesn’t get covered up by your wetsuit, making it great for checking the news while you’re surfing. Somewhere else. Don’t surf in Night City, the water will kill you.
+
+    **Cyberarm Option.** A hologram projector built into the user’s palm. Can output a potentially interactive holographic projection roughly the size of a soda can when linked to an Agent. **Can be installed as the only piece of Cyberware in a meat arm.**
+
+- name: Impact Point Reinforcement Plates
+  type: external
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 1d6
+  summary: +1 to Brawling and Martial Arts. Requires a Linear Frame.
+  text: |-
+    **External Body Cyberware.** +1 to Brawling and Martial Arts. **Requires Linear Frame.**
+
+- name: Kiroshi OptiShield
+  type: external
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Mirrorshades in your brow. No flash can blind you while they’re out.
+  text: |-
+    **External Body Cyberware.** Retractable Anti-Dazzle Mirrorshades built into the brow can be extended or retracted with an Action. With the Mirrorshades extended, the user is immune to blindness or other effects caused by dangerous flashes of light, like those of a flashbang.
+
+- name: Medium Subdermal Armor
+  type: external
+  borgware: true
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: SP12 on body and head, with a penalty below BODY 12.
+  text: |-
+    **Borgware. External Body Cyberware. Subdermal Armor.** Installation requires BODY 8 unless the user is a Full Body Conversion. Armors the Body and Head at SP12 and the user takes a -2 Penalty to REF, DEX, and MOVE. The user takes no Penalty at BODY 12 or if they’re a Full Body Conversion.
+
+    Whenever the user completes a full day of natural healing, nanomachines present in it repair both the head and body for one point of lost SP.
+
+- name: Nu-Tek Skin Screen
+  type: external
+  install: Mall
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: Shows video anywhere on your skin.
+  text: |-
+    **External Body Cyberware.** Allows the user to project a video screen anywhere on their skin.
+
+- name: Optical Camo
+  type: external
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: Skinware. Go invisible and keep moving, as long as you wear nothing over it.
+  text: |-
+    **External Body Cyberware. Skinware.** Takes 1 minute to engage during which the user must not move. The cloaking only works if no other armor or clothing is worn over the skin. Once active, the user may move and is hidden from anyone who does not succeed on a DV17 Perception Check, even if they are otherwise aware of the user’s presence. While the user is hidden, their Melee Attacks automatically succeed and their Ranged Attacks cannot be dodged by targets. Any attempt to specifically target the cloaked user suffers a -4 penalty on Attack and Grab Checks. The cloaking is disrupted if the user deals or takes damage. Only 1 piece of Skinware can be installed at a time. **Requires [Skin Weave](#skin-weave), [Subdermal Armor](#subdermal-armor), or [Sycust FleshWeave](#sycust-fleshweave).**
+
+- name: Shock N Awe
+  type: external
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Skinware. Shock whoever grabs you to break the grapple.
+  text: |-
+    **External Body Cyberware. Skinware.** When you are the defender in a grapple, you can use an Action to send a pulse of electricity through your skin, forcing the attacker in the grapple to make a DV15 Resist Torture/Drugs Check. If they fail, the grapple ends immediately. Only 1 piece of Skinware can be installed at a time. **Requires [Skin Weave](#skin-weave), [Subdermal Armor](#subdermal-armor), or [Sycust FleshWeave](#sycust-fleshweave).**
+
+- name: Skin Weave
+  type: external
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: SP7 on body and head. Repairs 1 SP a day.
+  text: |-
+    **External Body Cyberware.** User's body and head are armored at SP7.
+
+    Your SP in any location is determined by your highest source of SP in that location. Additionally, whenever your armor is ablated in a location, all your sources of SP in that location are ablated at the same time.
+
+    Whenever the user successfully completes a day of natural healing, nanomachines present in the Skin Weave repair both the body and head location of the Skin Weave for one point of its lost SP.
+
+- name: Subdermal Armor
+  type: external
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: SP11 on body and head. Repairs 1 SP a day.
+  text: |-
+    **External Body Cyberware.** User's body and head are armored at SP11.
+
+    Your SP in any location is determined by your highest source of SP in that location. Additionally, whenever your armor is ablated in a location, all your sources of SP in that location are ablated at the same time.
+
+    Whenever the user successfully completes a day of natural healing, nanomachines present in the Subdermal Armor repair both the body and head location of the Subdermal Armor for one point of its lost SP.
+
+- name: Subdermal Pocket
+  type: external
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: A zipped pocket under your skin that nobody finds.
+  text: |-
+    **External Body Cyberware.** 2"x4" (5cm x 10cm) space with a Realskinn™ zipper. Contents can be successfully concealed without a Check.
+
+- name: Suppra-Dermal Weave
+  type: external
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Your bleeding counts as one category lower.
+  text: |-
+    **External Body Cyberware.** User treats bleeding severity as one category lower, to a minimum of Minor.
+
+- name: Sycust FleshWeave
+  type: external
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: SP7 on body and head. Back to full after 10 quiet minutes.
+  text: |-
+    **External Body Cyberware. Skin Weave.** The user’s body and head are armored at SP 7. Your SP in any location is determined by your highest source of SP in that location. Additionally, whenever your armor is ablated in a location, all sources of SP in that location are ablated at the same time.
+
+    After 10 minutes without strenuous activity, nanomachines present repair both the body and head location of the FleshWeave to full SP.
 
 - name: Rebuttal
   type: cyberarm

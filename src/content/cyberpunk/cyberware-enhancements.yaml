@@ -44,3 +44,12 @@
     Low-resistance cables are a greater rarity after the 4CW, but for the dedicated cyberlinked user, they can provide quite the notable boost in data transfer speeds for operating certain complex technology.
 
     **Interface Plug Cyberware Enhancement.** While utilizing the enhanced Interface Plug for operating any cyberlinked vehicle or similar machine, you gain a +1 bonus to the skill required to do so (Drive Land Vehicle, Drive Sea Vehicle, Pilot Air Vehicle, etc). When instead using the enhanced Interface Plug for connecting to a Cyberdeck actively being used for a Netrun, all of your rezzed Non-Black ICE programs gain a +1 bonus to their ATK or DEF (Your choice at start of netrun). This Cyberware Enhancement does not apply any bonus to using Smartgun Links or any similar smart-guided armaments.
+
+- name: Thermal Weave
+  fits: [Skin Weave, Subdermal Armor, Medium Subdermal Armor, Sycust FleshWeave]
+  install: Hospital
+  cost: 500
+  rarity: V. Expensive
+  hl: 2d6
+  text: |-
+    This upgrade reduces your thermal signature, allowing the user to hide in plain sight against someone using Infrared vision. Anyone using Infrared vision has to succeed at a DV17 Perception Check to see you with it. It doesn’t use an option slot.

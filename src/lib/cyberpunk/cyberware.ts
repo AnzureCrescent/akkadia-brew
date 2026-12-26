@@ -20,7 +20,7 @@ const LABELS = {
 	'audio-foundation': 'Foundational Cyberaudio',
 	cyberaudio: 'Cyberaudio',
 	internal: 'Internal cyberware (7 option slots available)',
-	external: 'External cyberware',
+	external: 'External cyberware (7 option slots available)',
 	cyberarm: 'Cyberarms',
 	cyberfinger: 'Cyberfingers',
 	cyberleg: 'Cyberlegs',

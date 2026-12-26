@@ -6,6 +6,12 @@
 
 - date: 2026-12-25
   system: cyberpunk
+  title: External cyberware
+  link: /cyberpunk/cyberware/external/
+  note: "The External cyberware page is up, with 21 things to put on your outside. Armor your skin, turn invisible, bite people with a hydraulic jaw, or get a tail that tells everyone how you feel. You can only have one Skinware, so pick well."
+
+- date: 2026-12-25
+  system: cyberpunk
   title: Cyber-Chimp Release System
   link: /cyberpunk/vehicles/#cyber-chimp-release-system
   note: "There's a Vehicle upgrades page now, and the first one is a button on your dashboard that lets a chimp out of the car. It needs Nomad Rank 5 and the chimp is included. The Cyber-Chimp got better too: 45 HP, Subdermal Armor, harder punches, and it can grab you with one half of its attack."
