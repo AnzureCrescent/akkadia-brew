@@ -245,22 +245,27 @@ const { src, secrets } = Astro.props;
 		font-weight: 400;
 		pointer-events: none;
 	}
+	/* A map pin, 27 pixels tall, whose point is on the spot. */
 	.ab-city .c-pin {
-		r: calc(7px * var(--u, 1));
+		transform: translate(var(--x), var(--y)) scale(var(--u, 1));
 		fill: var(--ab-link);
 		stroke: #0c0f13;
-		stroke-width: calc(2px * var(--u, 1));
+		stroke-width: 2px;
 		cursor: pointer;
+	}
+	.ab-city .c-pin circle {
+		fill: #0c0f13;
+		stroke: none;
 	}
 	.ab-city .c-pin--people {
 		fill: #ffd23f;
 	}
 	.ab-city .c-pin.is-dm {
 		stroke: var(--ab-acc);
-		stroke-width: calc(3.5px * var(--u, 1));
+		stroke-width: 3px;
 	}
 	.ab-city .c-pin:is(:hover, .is-open) {
-		r: calc(10px * var(--u, 1));
+		transform: translate(var(--x), var(--y)) scale(calc(1.2 * var(--u, 1)));
 	}
 	.ab-city svg:not([data-show~='districts']) :is(.c-district, .t-district, .t-hood),
 	.ab-city svg:not([data-show~='gangs']) .l-gangs,
@@ -427,15 +432,17 @@ const { src, secrets } = Astro.props;
 			if (i.place && !i.in) i.in = byName(i.place)?.in;
 			if ((i.type === 'places' || i.type === 'people') && !i.in && i.at) i.in = districts.find((d) => d.shape && !!d.outside !== inCity(i.at!) && inside(i.at!, d.shape))?.name;
 		}
-		const notes: { about: string; secret: string }[] = secrets?.notes ?? [];
+		const notes: { about: string; secret: string; page?: string }[] = secrets?.notes ?? [];
 		const lost = notes.filter((n) => !byName(n.about)).map((n) => n.about);
 
 		const base = (k: string) => `<path class="c-${k}" d="${city.shapes[k].map((p: Point[]) => path(p)).join('')}"/>`;
 		const label = (i: Item, cls: string, dy = 0) =>
 			`<text class="${cls}" data-item="${i.id}" tabindex="0" role="button" x="${i.at![0]}" y="${i.at![1]}"${dy ? ` style="transform:translateY(calc(${dy}px * var(--u, 1)))"` : ''}>${esc(i.name)}</text>`;
 		const of = (t: Item['type']) => items.filter((i) => i.type === t);
+		// Someone who is in a place is on that place's list, so only people with a spot of their own get a pin.
+		const pinned = (t: Item['type']) => of(t).filter((i) => i.at && !i.place);
 		const pins = (t: 'places' | 'people') =>
-			`<g class="l-${t}">${of(t).filter((i) => i.at).map((i) => `<circle class="c-pin c-pin--${t}${i.dm ? ' is-dm' : ''}" data-item="${i.id}" cx="${i.at![0]}" cy="${i.at![1]}"/>${label(i, 't-pin', -13)}`).join('')}</g>`;
+			`<g class="l-${t}">${pinned(t).map((i) => `<g class="c-pin c-pin--${t}${i.dm ? ' is-dm' : ''}" data-item="${i.id}" style="--x:${i.at![0]}px;--y:${i.at![1]}px"><path d="M0 0C-2-7-9-11-9-18A9 9 0 1 1 9-18C9-11 2-7 0 0Z"/><circle cy="-18" r="3.4"/></g>${label(i, 't-pin', -35)}`).join('')}</g>`;
 		// Land beyond the city goes under the city's ground, which covers it.
 		const areas = (outside: boolean) => districts.filter((d) => d.shape && !!d.outside === outside).map((d) => `<path class="c-district" data-item="${d.id}" d="${path(d.shape!)}"/>`).join('');
 		const line = (d: string, cls = '') => `<path class="c-wall" d="${d}"/><path class="c-wall c-wall--top${cls}" d="${d}"/>`;
@@ -453,10 +460,10 @@ const { src, secrets } = Astro.props;
 		status.textContent = lost.length ? `These secrets don't match anything on the map: ${lost.join(', ')}. Check the spelling.` : '';
 
 		/* Layers */
-		const LAYERS: [string, string, number][] = [['districts', 'Districts', districts.length], ['gangs', 'Gang turf', of('gangs').length], ['places', 'Places', of('places').length], ['people', 'People', of('people').length]];
+		const LAYERS: [string, string, number][] = [['districts', 'Districts', districts.length], ['gangs', 'Gang turf', of('gangs').length], ['places', 'Places', of('places').length], ['people', 'People', pinned('people').length]];
 		const show = new Set(LAYERS.filter((l) => l[2]).map((l) => l[0]));
 		const layers = $<HTMLElement>('[data-city-layers]');
-		layers.innerHTML = LAYERS.map(([k, t, n]) => `<button type="button" data-layer="${k}"${n ? '' : ' disabled'}>${t}${n ? '' : ' (none yet)'}</button>`).join('');
+		layers.innerHTML = LAYERS.filter(([k, , n]) => n || !of(k as Item['type']).length).map(([k, t, n]) => `<button type="button" data-layer="${k}"${n ? '' : ' disabled'}>${t}${n ? '' : ' (none yet)'}</button>`).join('');
 		const paint = () => {
 			svg.dataset.show = [...show].join(' ');
 			for (const b of layers.children as unknown as HTMLButtonElement[]) b.setAttribute('aria-pressed', String(show.has(b.dataset.layer!)));
@@ -538,14 +545,14 @@ const { src, secrets } = Astro.props;
 				<p class="ab-city__kind">${esc(i.kind ?? TYPE[i.type])}${i.dm ? ', DM only' : ''}</p>
 				<h2>${esc(i.name)}</h2>
 				${i.short ? paras(i.short) : mine.length ? '' : '<p class="ab-city__kind">Nothing written here yet.</p>'}
-				${mine.map((n) => `<div class="ab-city__secret">${paras(n.secret)}</div>`).join('')}
-				${i.page ? `<p><a href="${esc(new URL(i.page, box.dataset.src!.startsWith('http') ? box.dataset.src! : document.baseURI).href)}">Read more about ${esc(i.name)}</a></p>` : ''}
+				${mine.map((n) => `<div class="ab-city__secret">${paras(n.secret)}${n.page ? `<p><a href="${esc(n.page)}">DM page for ${esc(i.name)}</a></p>` : ''}</div>`).join('')}
+				${i.page ? `<p><a href="${esc(new URL(i.page, !i.dm && box.dataset.src!.startsWith('http') ? box.dataset.src! : document.baseURI).href)}">Read more about ${esc(i.name)}</a></p>` : ''}
 				${up ? `<ul>${row(up)}</ul>` : ''}${boss ? group('Runs with', [boss]) : ''}
 				${group('Neighborhoods', hoods)}${group('Gangs', gangs)}${group('Places', has('places'))}${group('People', has('people'))}`;
 			panel.hidden = false;
 			panel.scrollTop = 0;
-			mark(id);
-			const layer = i.type === 'district' || i.type === 'hood' ? '' : i.type;
+			mark(i.place ? byName(i.place)?.id : id);
+			const layer = i.type === 'district' || i.type === 'hood' ? '' : i.place ? 'places' : i.type;
 			if (layer && !show.has(layer)) {
 				show.add(layer);
 				paint();

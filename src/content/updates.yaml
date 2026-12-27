@@ -4,6 +4,12 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-27
+  system: cyberpunk
+  title: Death From Above
+  link: /cyberpunk/night-city/gangs/death-from-above/
+  note: "The first gang is on the map of Night City. They have wings, they rob convoys on the highway east of Santo Domingo, and they're looking for people. There's also a clinic nearby, in an old fire station, and Biotechnica has news about the RaptorForm."
+
 - date: 2026-12-26
   system: cyberpunk
   title: Night City

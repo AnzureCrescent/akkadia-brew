@@ -11,4 +11,8 @@
 #     - [[930, 880], [1000, 870], [1010, 950], [940, 960]]
 #   short: One or two lines.
 
-[]
+- name: Death From Above
+  color: "#b48cff"
+  turf:
+    - [[1108, 1146], [1185, 1138], [1300, 1108], [1306, 1132], [1190, 1172], [1108, 1172]]
+  short: People with wings who hit the convoys on the highway and the warehouses beside it, and are gone before anyone shoots straight.

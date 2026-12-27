@@ -14,4 +14,8 @@
 #   in: Kabuki
 #   short: One or two lines.
 
-[]
+- name: Ladder 14
+  kind: Clinic and shop
+  at: [1136, 1198]
+  in: Santo Domingo
+  short: An old fire station that somebody turned into a clinic and a shop. The radio tower on the roof is still standing.
