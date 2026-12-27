@@ -6,6 +6,18 @@
 
 - date: 2026-12-27
   system: cyberpunk
+  title: The Doll
+  link: /cyberpunk/roles/doll/
+  note: "There's a new Role. A Doll has a chip that swaps their mind for someone else's: a Rifleman, an EMT, a Con Artist or one made to order, each with its own Skills and even its own Roles. You don't remember what they do, and the more fun they have, the harder they are to turn off."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: The Courier, reworked
+  link: /cyberpunk/roles/courier/
+  note: "Couriers know the city better than anyone now. Home Turf gives them Safe Routes, a way between two neighborhoods that goes past every checkpoint, and Infiltrator lets them Slip Away in the middle of a crowd. The Bolt-Hole, the Command Centre and the Wardrobe have new upgrades for them too."
+
+- date: 2026-12-27
+  system: cyberpunk
   title: Ammunition
   link: /cyberpunk/weapons/ammunition/
   note: "The whole ammunition list is up, 41 kinds, from Junk rounds at 10eb for 50 to flechettes that explode inside the target. Pick what your weapon fires to see only what goes in it. There are grenades that stick people to the floor, batteries for your laser gun, and one that throws a rave."

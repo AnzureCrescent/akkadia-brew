@@ -33,7 +33,7 @@
   buys: 50 rounds
   summary: Five times cheaper than Basic, and bad against armor
   text: |-
-    Damage dealt by a weapon loaded with Junk Ammunition is reduced by 1d6 (minimum 1d6) against any target with 1 or more SP when fired in Single Shot, and the Autofire Rating of any weapon firing Junk Ammunition is reduced by 1 to a minimum of Autofire (3). Any weapon capable of firing Basic Ammunition can load Junk Ammunition.
+    Damage dealt by a weapon loaded with Junk Ammunition is reduced by 1d6 (minimum 1d6) against any target with 1 or more SP when fired in Single Shot, and the Autofire Rating of any weapon firing Junk Ammunition is reduced by 1 to a minimum of Autofire (3). Any weapon capable of firing Basic Bullets, Slugs or Arrows can load Junk Ammunition.
 
 - name: Small Game Ammunition
   group: plain-rounds
@@ -45,7 +45,7 @@
   lore: |-
     “Good for hunting. There may not be many birds around anymore but there are still plenty of rodents ripe for the taking in Night City if you know where to look. Protein is protein.”
   text: |-
-    A weapon loaded with Small Game Ammunition deals 2d6 less damage (minimum 1d6) with each bullet fired in Single Shot, and the Autofire Rating of any weapon firing Small Game Ammunition is reduced by 1 to a minimum of Autofire (3). Any weapon capable of firing Basic Ammunition can load Small Game Ammunition.
+    A weapon loaded with Small Game Ammunition deals 2d6 less damage (minimum 1d6) with each bullet fired in Single Shot, and the Autofire Rating of any weapon firing Small Game Ammunition is reduced by 1 to a minimum of Autofire (3). Any weapon capable of firing Basic Bullets can load Small Game Ammunition.
 
 # Against armor
 
@@ -77,9 +77,9 @@
   rarity: Expensive
   summary: Armor-Piercing and Expansive at once, but weaker against armor
   lore: |-
-    Armor piercing, or hollow points? Why choose! Dual-Purpose rounds use a dense, sub-caliber core of tungsten steel wrapped around a ball of rapid-mushrooming lead. When hitting armor, the lead sheath shreds away as the penetrator punches through, leaving a huge wound cavity.
+    Armor piercing, or hollow points? Why choose? Dual-Purpose rounds use a dense, sub-caliber core of tungsten steel wrapped around a ball of rapid-mushrooming lead. When hitting armor, the lead sheath shreds away as the penetrator punches through, leaving a huge wound cavity.
   text: |-
-    This ammunition functions as [Armor-Piercing](#armor-piercing-ammunition) and [Expansive](#expansive-ammunition) Ammunition. However, when firing this Ammunition at a target with 1 or more SP, all damage is reduced by 1d6 (minimum 1d6) in Single Shot, and the weapon’s Autofire Rating is reduced by 1 (Minimum of Autofire (3)).
+    This ammunition functions as [Armor-Piercing](#armor-piercing-ammunition) and [Expansive](#expansive-ammunition) Ammunition. However, when firing this Ammunition at a target with 1 or more SP, all damage is reduced by 1d6 (minimum 1d6) in Single Shot, and the weapon’s Autofire Rating is reduced by 1 (minimum of Autofire (3)).
 
 - name: Depleted Uranium Ammunition
   group: against-armor
@@ -90,7 +90,7 @@
   lore: |-
     According to Militech, they do not currently sell a consumer-ready version of their 30mm depleted uranium munitions for handheld firearms. According to arms dealers in Santo Domingo, those corpo jarheads are idiots. Neither can agree who designed these or what they’re truly made of, claiming everything from reforged radioactive metal from the Hot Zone to nano-reinforced tungsten from orbital factories, but both are quite aware of just how deadly they are to an armored convoy. With a few dozen of these loaded, AVs might not even stop you.
   text: |-
-    Functions as [Armor-Piercing Ammunition](#armor-piercing-ammunition) that, when attacking a non-meat target (Vehicles, Drones, FBCs, etc.) which isn’t Cover, if the attack’s rolled damage surpasses the target’s SP, you roll 1d6 and add its result to the total damage before armor, and the attack ablates an additional 2 points of SP (4 SP Total).
+    Functions as [Armor-Piercing Ammunition](#armor-piercing-ammunition). When attacking a non-meat target (Vehicles, Drones, FBCs, etc.) which isn’t Cover, if the attack’s rolled damage surpasses the target’s SP, you roll 1d6 and add its result to the total damage before armor, and the attack ablates an additional 2 points of SP (4 SP total).
 
 - name: Fragmentation Flechette Ammunition
   group: against-armor
@@ -99,7 +99,7 @@
   rarity: V. Expensive
   summary: Ablates armor by 3, and Critical Injuries come in pairs
   lore: |-
-    A Kendachi classic brought into the modern age. Each of these fin-stabilized darts are capable of achieving incredible speed, allowing them to punch through armor with extreme effectiveness. Once through, the gram of C6 explosive in the round detonates, breaking the flechette apart inside the target body to cause incredible internal damage. Through careful lobbying, this ammo is now legal in certain parts of the world, though still quite rare.
+    A Kendachi classic brought into the modern age. Each of these fin-stabilized darts is capable of achieving incredible speed, allowing them to punch through armor with extreme effectiveness. Once through, the gram of C6 explosive in the round detonates, breaking the flechette apart inside the target body to cause incredible internal damage. Through careful lobbying, this ammo is now legal in certain parts of the world, though still quite rare.
   text: |-
     When using this ammunition, you ablate armor by 3 instead of 1 whenever you would ablate armor. In addition, whenever you cause any Critical Injury, the victim rolls again on the Critical Injury table until they roll a Critical Injury that isn’t Foreign Object. The victim then suffers that Critical Injury as well. This second injury deals no Bonus Damage.
 
@@ -119,9 +119,9 @@
   types: [Bullets, Slugs, Arrows]
   cost: 500
   rarity: Expensive
-  summary: Leaves the target bleeding, 5 HP per turn until someone uses First Aid
+  summary: Lethal Bleeding on meat targets, 6 HP a Turn until someone beats a DV18 First Aid or DV15 Paramedic Check
   text: |-
-    When using this ammunition, whenever you deal damage to a target through their armor, you inflict a severe bleeding effect on the target. They lose 5 HP per turn until someone uses First Aid on them.
+    When using this ammunition, whenever you deal damage to a meat target through their armor, you inflict Lethal Bleeding on the target. They lose 6 HP whenever they end their Turn, until someone uses an Action to beat a DV18 First Aid or DV15 Paramedic Check on them. Multiple instances of this effect cannot stack.
 
 - name: Incendiary Ammunition
   group: wounds-and-fire
@@ -148,7 +148,7 @@
   rarity: Premium
   summary: A cheap Incendiary Grenade, 5d6, that can break on you
   text: |-
-    An [Incendiary](#incendiary-ammunition) Grenade that deals 5d6 damage. While a Character is carrying a Molotov Cocktail, if that unlucky choomba takes any damage that penetrates their armor, all Molotov Cocktails on their person have a 50 percent chance of being destroyed beyond repair. If that happens, it doesn’t explode but does set the choomba Deadly on Fire (see CP:R page 180) and destroys beyond repair all other Molotov Cocktails they’re carrying.
+    An [Incendiary](#incendiary-ammunition) Grenade that deals 5d6 damage. It cannot be loaded into a Grenade Launcher. While a Character is carrying any Molotov Cocktails, if that unlucky choomba takes any damage that penetrates their armor, roll once for all of them: there is a 50 percent chance that every Molotov Cocktail on their person is destroyed beyond repair. If that happens, they don’t explode but do set the choomba Deadly On Fire (see CP:R page 180).
 
 # Smart and tracer
 
@@ -183,7 +183,7 @@
   rarity: Expensive
   summary: The same as Improved Smart Ammunition, in Grenades and Rockets
   text: |-
-    The best ammunition for Smart Weapons. Improved Smart Ammunition only operates in a weapon designated as a [Smart Weapon](/cyberpunk/weapons/attachments/#smart-rebuild) – this does not include weapons with a Smartgun Link attachment. When using Improved Smart Ammunition, the user ignores all penalties due to darkness, smoke, fog, or any type of visual obscurement.
+    The best ammunition for Smart Weapons. Improved Smart Explosive Ammunition only operates in a weapon designated as a [Smart Weapon](/cyberpunk/weapons/attachments/#smart-rebuild) – this does not include weapons with a Smartgun Link attachment. When using Improved Smart Explosive Ammunition, the user ignores all penalties due to darkness, smoke, fog, or any type of visual obscurement.
 
     Additionally, whenever the user misses a ranged attack DV by 5 or less while using this weapon, they can immediately try to hit that target again.
 
@@ -219,7 +219,7 @@
   buys: 10 arrows
   summary: 5d6 damage on a 6 m by 6 m square
   text: |-
-    Arrows that explode on contact, dealing 5d6 damage in a 6x6 m/yds (3x3 square) area, following the rules for Explosives [CPR Pg. 174].
+    Arrows that explode on contact, dealing 5d6 damage in a 6 m/yd by 6 m/yd (3 by 3 squares) area, following the rules for Explosives (see CP:R page 174).
 
 - name: Curveball Ammunition
   group: explosives
@@ -241,7 +241,7 @@
 
     In other words, one SovOil security trooper standing on the deck outside the bridge can pop these babies out of a grenade launcher at mobs of pirates below all day and not worry about hurting the company’s profit margins.
   text: |-
-    This is Grenade Ammunition. It can be loaded into a Grenade Launcher or thrown. It is an [Armor Piercing](#armor-piercing-ammunition) Grenade that deals 5d6 damage to targets but causes no damage to cover.
+    This is Grenade Ammunition. It can be loaded into a Grenade Launcher or thrown. It is an [Armor-Piercing](#armor-piercing-ammunition) Grenade that deals 5d6 damage to targets but causes no damage to cover.
 
 - name: Shuriken Tornado Grenade
   group: explosives
@@ -250,13 +250,13 @@
   rarity: Premium
   summary: An Armor-Piercing Grenade that rolls its damage for each target
   lore: |-
-    When Great Lakes Cutlery decided to get into the arms business, they did it with the Shuriken Tornado. This pineapple-style grenade is packed tightly with stacked shuriken and high-powered electromagnets. The base is weighted, so it always lands in a perfect standing position. Once activated and thrown, as the grenade lands and rests, the electromagnet activates, sending twenty shuriken exploding outward at high velocity. The force is so great the shuriken penetrate concrete and shred flesh and bone. The grenade gets the “tornado” in its name from the aftermath of the detonation since it looks like one hit the area.
+    When Great Lakes Cutlery decided to get into the arms business, they did it with the Shuriken Tornado. This pineapple-style grenade is packed tightly with stacked shuriken and high-powered electromagnets. The base is weighted, so it always lands in a perfect standing position. Once activated and thrown, as the grenade lands and rests, the electromagnets activate, sending twenty shuriken exploding outward at high velocity. The force is so great the shuriken penetrate concrete and shred flesh and bone. The grenade gets the “tornado” in its name from the aftermath of the detonation since it looks like one hit the area.
   text: |-
-    This is Grenade Ammunition and does damage like an [Armor Piercing](#armor-piercing-ammunition) Grenade. It can be loaded into a Grenade Launcher or thrown. Unlike with other explosions, the damage dealt by the Shuriken Tornado is rolled separately for each target damaged by it.
+    This is Grenade Ammunition and does damage like an [Armor-Piercing](#armor-piercing-ammunition) Grenade. It can be loaded into a Grenade Launcher or thrown. Unlike with other explosions, the damage dealt by the Shuriken Tornado is rolled separately for each target damaged by it.
 
     Whenever damage caused by this grenade causes the Foreign Object Critical Injury, the victim rolls again on the Critical Injury table until they roll a Critical Injury that isn’t Foreign Object. The victim then suffers that Critical Injury as well. This second injury deals no Bonus Damage.
 
-- name: Cannister Shell
+- name: Canister Shell
   group: explosives
   types: [Rockets]
   cost: 500
@@ -265,7 +265,7 @@
   lore: |-
     Getting a shotgun blast to the face is bad enough, how about a tank showering you with over a thousand tungsten pellets? Well, we don’t have tanks here, but that rocket launcher will do.
   text: |-
-    The Cannister Shell deals 4d6 damage three times on a 10 m by 10 m square.
+    The Canister Shell deals 4d6 damage three times on a 10 m by 10 m square.
 
 - name: Cluster Munitions
   group: explosives
@@ -274,7 +274,7 @@
   rarity: Expensive
   summary: 6d6 damage on a 20 m by 20 m square
   lore: |-
-    Air dropped, or ground launched submunitions allow for much more area to be covered by shells than it otherwise would be by conventional munitions. Nicknamed popcorn. I guess the sound is familiar.
+    Air-dropped or ground-launched submunitions allow for much more area to be covered by shells than would otherwise be possible with conventional munitions. Nicknamed popcorn. I guess the sound is familiar.
   text: |-
     Cluster Munitions deal 6d6 damage on a 20 m by 20 m square.
 
@@ -285,7 +285,7 @@
   rarity: Expensive
   summary: 10d6 damage to anything lightly armored, 6d6 to the rest
   lore: |-
-    Also known as vacuum or fuel air bombs. First explosive disperse fuel in the blast radius, second burn it, creating significantly more energetic explosion than conventional load of equal measure.
+    Also known as vacuum or fuel-air bombs. The first explosive disperses fuel in the blast radius, the second burns it, creating a significantly more energetic explosion than a conventional load of equal measure.
   text: |-
     Thermobaric Ordnance deals 6d6 damage to Thick Cover and anything that has SP15 or above, or alternatively 10d6 damage to Thin Cover and anything that has SP14 or below, on a 10 m by 10 m square.
 
@@ -298,7 +298,7 @@
   rarity: Premium
   summary: DV13, or 2d6 damage straight to HP
   text: |-
-    When using this ammunition, you deal no damage with your attack. Anyone meat hit by your attack must instead attempt to beat a DV13 Resist Torture/Drugs Check. Anyone who fails is dealt 2d6 damage directly to their HP. Their armor isn't ablated because it wasn't interacted with.
+    When using this ammunition, you deal no damage with your attack. Any meat target hit by your attack must instead attempt to beat a DV13 Resist Torture/Drugs Check. Anyone who fails is dealt 2d6 damage directly to their HP. Their armor isn't ablated because it wasn't interacted with.
 
 - name: Biotoxin Ammunition
   group: toxins-and-gas
@@ -307,7 +307,7 @@
   rarity: Expensive
   summary: DV15, or 3d6 damage straight to HP
   text: |-
-    When using this ammunition, you deal no damage with your attack. Anyone meat hit by your attack must instead attempt to beat a DV15 Resist Torture/Drugs Check. Anyone who fails is dealt 3d6 damage directly to their HP. Their armor isn't ablated because it wasn't interacted with.
+    When using this ammunition, you deal no damage with your attack. Any meat target hit by your attack must instead attempt to beat a DV15 Resist Torture/Drugs Check. Anyone who fails is dealt 3d6 damage directly to their HP. Their armor isn't ablated because it wasn't interacted with.
 
 - name: Sleep Ammunition
   group: toxins-and-gas
@@ -316,7 +316,7 @@
   rarity: Expensive
   summary: DV13, or fall asleep for 1 minute
   text: |-
-    When using this ammunition, you deal no damage with your attack. Anyone meat hit by your attack must instead attempt to beat a DV13 Resist Torture/Drugs Check. Anyone who fails is now Prone and Unconscious for 1 minute or until they are woken by taking damage, or by someone else using an Action that touches them.
+    When using this ammunition, you deal no damage with your attack. Any meat target hit by your attack must instead attempt to beat a DV13 Resist Torture/Drugs Check. Anyone who fails is now Prone and Unconscious for 1 minute or until they are woken by taking damage, or by someone else using an Action to touch them.
 
 - name: Teargas Ammunition
   group: toxins-and-gas
@@ -325,7 +325,7 @@
   rarity: Costly
   summary: DV13, or a Damaged Eye for 1 minute
   text: |-
-    When using this ammunition, you deal no damage with your attack. Anyone with meat eyes hit by your attack must instead attempt to beat a DV13 Resist Torture/Drugs Check. Anyone who fails suffers the Damaged Eye Critical injury (see CP:R page 188) for the next minute. You do not take the Bonus Damage from the Critical Injury.
+    When using this ammunition, you deal no damage with your attack. Anyone with meat eyes hit by your attack must instead attempt to beat a DV13 Resist Torture/Drugs Check. Anyone who fails suffers the Damaged Eye Critical Injury (see CP:R page 188) for the next minute. They do not take the Bonus Damage from the Critical Injury.
 
 # Rubber, nets and flashbangs
 
@@ -336,7 +336,7 @@
   rarity: Cheap
   summary: Leaves people at 1 HP instead of killing them
   text: |-
-    Damage dealt using this ammunition cannot cause a Critical Injury. Additionally, attacks made with this ammunition cannot ablate armor. If damage dealt by this ammunition would reduce a target with more than 1 HP to less than 0 HP, they are instead left at 1 HP. Rubber Ammunition counts as Basic Ammunition for the purposes of use with Exotic Weapons.
+    Damage dealt using this ammunition cannot cause a Critical Injury. Additionally, attacks made with this ammunition cannot ablate armor. If damage dealt by this ammunition would reduce a target with more than 1 HP to 0 HP or less, they are instead left at 1 HP. Rubber Ammunition counts as Basic Ammunition for the purposes of use with Exotic Weapons.
 
 - name: Rubber Grenades
   group: rubber-nets-and-flashbangs
@@ -345,7 +345,7 @@
   rarity: Everyday
   summary: Doesn’t explode, and leaves people at 1 HP instead of killing them
   text: |-
-    This ammunition does not explode. Damage dealt by this ammunition cannot cause a Critical Injury and doesn't ablate armor. If damage dealt by this ammunition would reduce a target with more than 1 HP to less than 0 HP, they are instead left at 1 HP. Cannot be thrown or used with an Aimed Shot.
+    This ammunition does not explode. Damage dealt by this ammunition cannot cause a Critical Injury and doesn't ablate armor. If damage dealt by this ammunition would reduce a target with more than 1 HP to 0 HP or less, they are instead left at 1 HP. It cannot be thrown or used with an Aimed Shot.
 
 - name: Electrified Net
   group: rubber-nets-and-flashbangs
@@ -355,7 +355,7 @@
   rarity: Premium
   summary: 6d6 of electricity, and the net grapples the target
   text: |-
-    Damage dealt using this ammunition cannot cause a Critical Injury. Additionally, attacks made with this ammunition cannot ablate armor. If damage dealt by this ammunition would reduce a target with more than 1 HP to less than 0 HP, they are instead left at 1 HP. On a hit, the net grapples the target (see Black Chrome page 21 or 104). Electrocution deals 6d6 damage.
+    Damage dealt using this ammunition cannot cause a Critical Injury. Additionally, attacks made with this ammunition cannot ablate armor. If damage dealt by this ammunition would reduce a target with more than 1 HP to 0 HP or less, they are instead left at 1 HP. On a hit, the net electrocutes the target once for 6d6 damage and grapples them (see Black Chrome page 21 or 104).
 
 - name: Arachnid Grenade
   group: rubber-nets-and-flashbangs
@@ -368,9 +368,9 @@
 
     The Arachnid’s round design and purple chrome casing make it instantly recognizable in combat situations. The Arachnid is great for parties, prisons, and riots, with webbing in many fun colors. The CE Arachnid may be purchased at any Centurion Essentials kiosk or licensed retailer.
   text: |-
-    This is Grenade Ammunition. It can be loaded into a Grenade Launcher or thrown. Anyone hit by the grenade takes no damage but is covered by the Arachnid solution. Targets covered that do not take an Action to douse themselves in alcohol within the 30-second arming period (10 rounds in combat) or who are not covered in alcohol by someone else taking an Action to do so are grappled by it when it comes online.
+    This is Grenade Ammunition. It can be loaded into a Grenade Launcher or thrown. Anyone hit by the grenade takes no damage but is covered by the Arachnid solution. Covered targets who do not take an Action to douse themselves in alcohol within the 30-second arming period (10 Rounds in combat), and who are not doused by someone else taking an Action to do so, are grappled by it when it comes online.
 
-    While grappled by the solution, targets cannot use their Move Action. Targets also can’t make use of a weapon that requires two hands and take −2 to all Actions for as long as they remain grappled. The webbing solution surrounding a single target has 15 HP and is destroyed beyond repair when it reaches 0 HP. Firing a ranged weapon into an activated solution from outside of it deals damage to both the webbing and the person grappled by it. Destroying and escaping the webbing requires a DV15 Brawling Check that can be attempted by anyone within melee range.
+    While grappled by the solution, targets cannot use their Move Action. Targets also can’t make use of a weapon that requires two hands and take -2 to all Actions for as long as they remain grappled. The webbing solution surrounding a single target has 15 HP and is destroyed beyond repair when it reaches 0 HP. Firing a ranged weapon into an activated solution from outside of it deals damage to both the webbing and the person grappled by it. Escaping the webbing without destroying it requires a DV15 Brawling Check, which the target or anyone within melee range can attempt as an Action.
 
 - name: Flashbang Ammunition
   group: rubber-nets-and-flashbangs
@@ -379,7 +379,7 @@
   rarity: Premium
   summary: DV15, or a Damaged Eye and a Damaged Ear for 1 minute
   text: |-
-    When using this ammunition, you deal no damage with your attack. Anyone hit by your attack must instead attempt to beat a DV15 Resist Torture/Drugs Check. Anyone who fails suffers the Damaged Eye and Damaged Ear Critical Injuries (see CP:R page 188) for the next minute. You do not take the Bonus Damage from the Critical Injuries.
+    When using this ammunition, you deal no damage with your attack. Anyone hit by your attack must instead attempt to beat a DV15 Resist Torture/Drugs Check. Anyone who fails suffers the Damaged Eye and Damaged Ear Critical Injuries (see CP:R page 188) for the next minute. They do not take the Bonus Damage from the Critical Injuries.
 
 # Smoke, acid and EMP
 
@@ -390,7 +390,7 @@
   rarity: Costly
   summary: Fills a 10 m by 10 m square with smoke for a minute
   text: |-
-    When using this ammunition, you deal no damage with your attack. Obscures a 10m/yd by 10m/yd area with smoke for a minute on impact. The typical penalty for trying to perform a task obscured by smoke is -4.
+    When using this ammunition, you deal no damage with your attack. It obscures a 10 m/yd by 10 m/yd area with smoke for a minute on impact. The typical penalty for trying to perform a task obscured by smoke is -4.
 
 - name: Hello Cutie Chromatic Rave Grenade
   group: smoke-acid-and-emp
@@ -403,7 +403,7 @@
   text: |-
     This is Grenade Ammunition. It cannot be loaded into a Grenade Launcher. When thrown, the grenade sticks to a surface in the square it landed in and initiates a thumping bass beat and colorful light show (either in generic techno club style or using the music from an inserted Memory Chip).
 
-    Anyone who starts their Turn within a 10 m/yd by 10 m/yd (5 Square by 5 Square) area centered on the grenade during the show must succeed at a DV13 Concentration Check or suffer a -2 penalty to all Checks until the end of their Turn. The light and sound show lasts for 2 Rounds.
+    Anyone who starts their Turn within a 10 m/yd by 10 m/yd (5 by 5 squares) area centered on the grenade during the show must succeed at a DV13 Concentration Check or suffer a -2 penalty to all Checks until the end of their Turn. The light and sound show lasts for 2 Rounds.
 
     At the top of the third Round, the grenade explodes, acting like a [Smoke](#smoke-ammunition) Grenade (see CP:R page 347) but with much more glitter. If a Memory Chip was slotted into the grenade, it is destroyed by the explosion.
 
@@ -414,7 +414,7 @@
   rarity: Everyday
   summary: Paint, or acid that ablates everything in the area by 2 SP
   text: |-
-    Grenades that come filled with paint and thus, deal no damage. Can be filled with acid instead. Acid filled grenades deal no damage but ablate the armor of everything in the radius by 2 SP. The cost is the same, whether the grenade is filled with paint or acid.
+    Grenades that come filled with paint and thus deal no damage. They can be filled with acid instead. Acid-filled grenades deal no damage but ablate the armor of everything in the radius by 2 SP. The cost is the same, whether the grenade is filled with paint or acid.
 
 - name: Binary Ammunition
   group: smoke-acid-and-emp
@@ -426,7 +426,7 @@
   lore: |-
     Take the tube of an arrow, or the core of a shell of some kind, hollow it out, and pack it full of a highly corrosive, solids-eating substance that splats on impact, and you have a projectile that even the thickest megacorp walls can’t stop. Shame about losing direct lethality, though.
   text: |-
-    When firing this Ammunition, you deal no damage with your Attack. However, when this Ammunition hits Cover (and only Cover), it coats the Cover in modified Binary Compound (Going Quiet DLC). For the next 9 Seconds (3 Rounds), the hit Cover suffers 6d6 damage per Round. If the Cover is layered, this Ammunition only eats the first layer. For Grenades, this ammunition only explodes in a 6 m by 6 m (3 by 3 squares) area.
+    When firing this Ammunition, you deal no damage with your Attack. However, when this Ammunition hits Cover (and only Cover), it coats the Cover in modified Binary Compound (Going Quiet DLC). For the next 9 seconds (3 Rounds), the hit Cover suffers 6d6 damage per Round. If the Cover is layered, this Ammunition only eats the first layer. For Grenades, this ammunition only explodes in a 6 m by 6 m (3 by 3 squares) area.
 
 - name: EMP Ammunition
   group: smoke-acid-and-emp
@@ -463,6 +463,6 @@
   buys: 1 battery
   summary: A battery with the effect of a special ammunition
   lore: |-
-    You won’t find these often on the open market - they’re not banned or anything, there’s just no demand for them. Essentially, if regular cheap Battery Packs aren’t enough to get the job done, you can find modified variants that give your laser gun a better bang - it’s just like buying specialised bullets for your kinetic guns.
+    You won’t find these often on the open market - they’re not banned or anything, there’s just no demand for them. Essentially, if regular cheap Battery Packs aren’t enough to get the job done, you can find modified variants that give your laser gun a better bang - it’s just like buying specialized bullets for your kinetic guns.
   text: |-
-    An easily rechargeable battery pack that powers [energy weapons](/cyberpunk/weapons/attachments/#rebuilds). When used as ammunition, your attack gains an additional effect depending on the variant of the Battery Pack. Common variants include [Armor Piercing](#armor-piercing-ammunition) or [Incendiary](#incendiary-ammunition).
+    An easily rechargeable battery pack that powers [energy weapons](/cyberpunk/weapons/attachments/#rebuilds). When used as ammunition, your attack gains an additional effect depending on the variant of the Battery Pack. Common variants include [Armor-Piercing](#armor-piercing-ammunition) and [Incendiary](#incendiary-ammunition).

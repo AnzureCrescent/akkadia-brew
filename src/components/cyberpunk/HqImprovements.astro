@@ -42,6 +42,7 @@ const helpsText = (keys: string[]) => keys.map((k) => label[k]).join(', ');
 						<b>{i.cost}</b>
 						{i.upgradeCost ? <> · {i.upgradeCost}</> : <span class="ab-hq__none"> · —</span>}
 						{upgradeNote(i) && <small>{upgradeNote(i)}</small>}
+						{i.roleUpgrades.map((r) => <small>{r.role}: {r.cost}</small>)}
 					</span>
 					<span class="ab-hq__helps">{helpsText(i.helps)}</span>
 					<span class="ab-inv__sum">{i.summary}</span>
@@ -59,6 +60,12 @@ const helpsText = (keys: string[]) => keys.map((k) => label[k]).join(', ');
 							<Fragment set:html={i.upgradeHtml} />
 						</div>
 					)}
+					{i.roleUpgrades.map((r) => (
+						<div class="ab-move">
+							<p class="ab-move__name">{r.role} Upgrade · {r.cost} IP</p>
+							<Fragment set:html={r.html} />
+						</div>
+					))}
 				</div>
 			</details>
 		))

@@ -1,7 +1,7 @@
 # The Headquarters Improvements, on /cyberpunk/headquarters/improvements/ and in the HQ Planner.
 # Costs are personal IP (there is no HQ IP). See src/lib/cyberpunk/hq.ts.
 #   name:          the improvement
-#   helps:         for the filter: crew, champion, cyberpets, exec, fixer, lawman, media, medtech, netrunner,
+#   helps:         for the filter: crew, champion, courier, cyberpets, exec, fixer, lawman, media, medtech, netrunner,
 #                  nomad, roboticist, rockerboy, solo, tech, trooper
 #   cost:          IP for the Improvement
 #   upgrade_cost:  IP for each Upgrade (leave it out if it has none)
@@ -13,6 +13,8 @@
 #   summary:       one line for the table
 #   text:          the Improvement’s rules
 #   upgrade:       the Upgrade’s rules
+#   role_upgrades: Upgrades for one Role, apart from the one above and bought in any order. Each has
+#                  a name: (the Role, as the filter writes it), a cost: and a text:
 # Text can use *italics*, **bold** and tables.
 
 - name: Armory
@@ -27,10 +29,10 @@
   upgrade: When an Armory is upgraded, a Solo crew member can use Weapons Tech to Upgrade, Fabricate, and Invent Weapons and ammunition or Upgrade weapons as if they were a Tech using the Maker Role Ability (CP:R 148). Consider the Solo Upgrade, Fabrication, or Invention Expertise to be equal to their Combat Awareness for this purpose.
 
 - name: Bolt-Hole
-  helps: [crew]
+  helps: [crew, courier]
   cost: 100
   upgrade_cost: 100
-  summary: A secret exit into the sewers or tunnels; upgraded, the whole HQ can seal itself in Lockdown Mode.
+  summary: A secret exit into the sewers or tunnels; upgraded, the whole HQ can seal itself in Lockdown Mode, or Couriers get another Safe Route.
   text: |-
     A concealed exit is professionally installed in the HQ or Housing unit, leading to a nearby city infrastructure system like a sewer main, utility tunnel, or abandoned subway line. The entrance is disguised as a mundane feature (a maintenance panel, a reinforced closet wall, a section of flooring) and is designed for quiet, single-file passage.
 
@@ -39,6 +41,10 @@
     The entire HQ or housing unit is retrofitted with a total environmental lockdown system. When activated, heavy steel and ceramic shutters slam down over all external windows and doors, the ventilation shifts to a closed-loop scrubber, and all external network connections are physically air-gapped. The HQ becomes a vault, and the Bolt-Hole becomes the only way in or out.
 
     Activating or deactivating Lockdown Mode is an Action taken at a designated terminal within the HQ, or through a linked Agent. All standard external entrances and windows are sealed by shutters with 50 HP. While in Lockdown Mode, no wireless signals can enter or leave the HQ. The crew also cannot make remote calls or access the Data Pool wirelessly. The internal atmosphere recyclers provide 72 hours of breathable air. After this time, characters inside will begin to suffocate (CP:R 180). The clock pauses if the Lockdown is deactivated.
+  role_upgrades:
+  - name: Courier
+    cost: 100
+    text: When a Bolt-Hole has this Upgrade, Couriers in the crew gain one more [Safe Route](/cyberpunk/roles/courier/#home-turf). It has to start in the neighborhood where the HQ is.
 
 - name: Combat Simulator
   helps: [solo]
@@ -49,15 +55,17 @@
   upgrade: When a Combat Simulator is upgraded, Solos in the crew gain a second point to spend on their Combat Awareness abilities. Additionally, they can choose one of their weapons to treat as Excellent Quality as long as they are using it.
 
 - name: Command Centre
-  helps: [crew]
+  helps: [crew, courier]
   cost: 100
-  summary: Built-in comms gear for four, and +2 to the owner’s Tactics checks.
+  upgrade_cost: 100
+  summary: Built-in comms gear for four, and +2 to the owner’s Tactics checks; upgraded, a Courier’s Stealth covers whoever follows them.
   text: |-
     Many a mercenary contract has fallen apart because a team lacked proper coordination and leadership. Disorganized edgerunners tossed together for an operation can often become a cohesive fighting force if one member is well versed in taking charge, but oftentimes they lack the experience, or equipment, to properly coordinate. Everyone’s seen that one guy with no radio communicator before. A Command Centre can help an edgerunner who wants to play team leader fix at least one of those problems.
 
     A Command Centre comes with an Excellent Quality Agent, a Laptop, and a Radio Scanner/Music Player (Tech Upgraded to have city-wide range) built into the room when purchased. It also contains removable equipment: four Radio Communicators, four Scrambler/Descramblers, and four Virtuality Goggles (Tech Upgraded to appear as Mirrorshades, Sunglasses, or Glasses fashion, decided upon purchase).
 
     All of the provided items are connected to a communications grid via the built-in Agent, Laptop, and Radio Scanner/Music Player, allowing for seamless communications among users as long as they remain within the Radio Scanner/Music Player’s range. This confers a +2 to all Tactics checks made by the owner of the Command Centre, or any other person who has been authorized as a priority user by the owner. Only one person other than the owner can benefit from this bonus at a time, and it takes a minute to transfer priority status to a different user. Other sets of Radio Communicators, Scrambler/Descramblers, and Virtuality (either Virtuality Goggles or via Cybereyes) can be synced temporarily with the Command Centre if the owner authorises it. Synced virtuality displays, if allowed by a user, allow users on the grid to view each others’ Biomonitor readouts, location, and (if connected to a Smart weapon or a weapon with a Smartgun Link) current rounds left in their magazine, if applicable.
+  upgrade: When a Command Centre is upgraded, a Courier crew member can spend one week of downtime going over the plan with the crew. Until the next time the crew receives IP from the Group column after a mission is completed, anyone following the Courier uses the Courier’s Stealth Check instead of making their own. The rest of the crew doesn’t have to spend that week on it. Only the Courier can [Slip Away](/cyberpunk/roles/courier/#infiltrator).
 
 - name: Cyberpet Care Center
   helps: [cyberpets, medtech]
@@ -414,12 +422,16 @@
     When upgraded, it allows a user to uninstall and install upgrades between vehicles of the same general type (Air, Land, or Sea).
 
 - name: Wardrobe
-  helps: [crew]
+  helps: [crew, courier]
   cost: 100
   upgrade_cost: 100
-  summary: 2,000eb of clothes and +2 to grooming, style and disguise; upgraded, 10,000eb more and +1 Reputation.
+  summary: 2,000eb of clothes and +2 to grooming, style and disguise; upgraded, 10,000eb more and +1 Reputation, or Couriers hide bigger things.
   text: The crew obtains a wardrobe which can be made up to 2,000eb of any type of clothing (including fashion armor).  In addition, all crew members gain +2 to Personal Grooming, Wardrobe/Style, and Acting checks (Acting checks require the crew member to be attempting to disguise themselves) while wearing anything from their Wardrobe. Any damaged clothing placed into the wardrobe is repaired as though it was placed into a Jeeves Executive Garment Bag.
   upgrade: When a Wardrobe is upgraded, another 10,000eb of clothing can be added. In addition, members of the crew treat their reputation as 1 higher while wearing anything from the Wardrobe.
+  role_upgrades:
+  - name: Courier
+    cost: 50
+    text: When a Wardrobe has this Upgrade, a Courier wearing anything from it can try to conceal medium-sized objects and handguns that normally can’t be concealed. The Conceal/Reveal Object Check has a -10 penalty, and the bonus from [Infiltrator](/cyberpunk/roles/courier/#infiltrator) counts for it as usual.
 
 - name: Workshop
   helps: [tech]

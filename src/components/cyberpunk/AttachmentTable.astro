@@ -1,13 +1,14 @@
 ---
 /**
  * One group of weapon attachments (group="rebuilds"), as rows of the weapon sheet (WeaponTable.astro). Opening one puts
- * its block in the row's place, in cyan on black like the user's own: the name, its cost, slots and what it fits, the
- * description in italics and the rules. The search, the filters, folding a group and opening one from a link are in
- * WeaponTools.astro. The data is src/content/cyberpunk/attachments.yaml. CSS: .ab-attsheet, theme.css section 25.
+ * its block in the row's place, in the look of a weapon's: the name, the description in italics, its cost, slots and what
+ * it fits, and the rules. The search, the filters, folding a group and opening one from a link are in WeaponTools.astro.
+ * The data is src/content/cyberpunk/attachments.yaml. CSS: .ab-gun--attach and .ab-gunsheet, theme.css section 25.
  */
 import { getAttachments } from '../../lib/cyberpunk/weapons';
 import type { AttachmentGroup } from '../../lib/cyberpunk/plain-weapons';
 import { eb } from '../../lib/cyberpunk/hq';
+import Features from './WeaponFeatures.astro';
 
 interface Props {
 	group: AttachmentGroup;
@@ -48,22 +49,24 @@ const attachments = (await getAttachments(Astro.props.group)).map((a) => ({
 						<span aria-hidden="true">−</span>
 					</span>
 				</summary>
-				<div class="ab-attsheet">
+				<div class="ab-gunsheet">
 					<h3>{a.name}</h3>
-					<p>
-						<b>Cost:</b> {a.price} ({a.rarity.replace('V.', 'Very')}) <span class="ab-attsheet__dot">♦</span>{' '}
-						<span class="ab-attsheet__slots">
-							<b>Required Slots:</b> {a.slots}
-						</span>
-					</p>
-					<p>
-						<b>Fits:</b> {a.fits}
-					</p>
 					{a.lore?.split(/\n\s*\n/).map((p) => (
-						<p class="ab-attsheet__lore">{p}</p>
+						<p class="ab-gunsheet__lore">{p}</p>
 					))}
-					<div class="ab-attsheet__rules">
-						<Fragment set:html={a.html} />
+					<div class="ab-gunsheet__stats">
+						<div>
+							<p>
+								<b>Cost:</b> {a.price} ({a.rarity.replace('V.', 'Very')})<span class="ab-gunsheet__dot">&nbsp;•</span>{' '}
+								<span class="ab-gunsheet__short">
+									<b>Required Slots:</b> {a.slots}
+								</span>
+							</p>
+							<p>
+								<b>Fits:</b> {a.fits}
+							</p>
+						</div>
+						<Features html={a.html} label="What it does" />
 					</div>
 				</div>
 			</details>

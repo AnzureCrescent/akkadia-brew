@@ -17,6 +17,7 @@ export const PLANNER_PAGE = 'cyberpunk/headquarters/planner/';
 export const HELPS: { key: string; label: string }[] = [
 	{ key: 'crew', label: 'Whole crew' },
 	{ key: 'champion', label: 'Champion' },
+	{ key: 'courier', label: 'Courier' },
 	{ key: 'cyberpets', label: 'Cyberpets' },
 	{ key: 'exec', label: 'Exec' },
 	{ key: 'fixer', label: 'Fixer' },
@@ -97,6 +98,8 @@ export interface Improvement {
 	summary: string;
 	html: string;
 	upgradeHtml: string;
+	/** Upgrades for one Role, bought apart from the other one and in any order. */
+	roleUpgrades: { role: string; cost: number; html: string }[];
 	/** Everything in it as plain lower-case text, for the search. */
 	search: string;
 }
@@ -130,12 +133,15 @@ export async function getImprovements(): Promise<Improvement[]> {
 	);
 	const names = new Set(entries.map((e) => e.data.name));
 	const known = new Set(HELPS.map((h) => h.key));
+	const keyOf = new Map(HELPS.map((h) => [h.label, h.key]));
 	for (const { data: d } of entries) {
 		for (const h of d.helps) if (!known.has(h)) problems.push(`${d.name}: helps: names "${h}", which isn't in HELPS in src/lib/cyberpunk/hq.ts.`);
 		for (const [field, other] of [['slot', d.slot], ['excludes', d.excludes]] as const)
 			if (other && !names.has(other)) problems.push(`${d.name}: ${field}: names "${other}", which isn't an improvement.`);
 		if ((d.upgrade == null) !== (d.upgrade_cost == null)) problems.push(`${d.name}: give it both upgrade_cost: and upgrade:, or neither.`);
 		if (d.upgrades != null && d.upgrade == null) problems.push(`${d.name}: upgrades: is set but it has no upgrade:.`);
+		for (const r of d.role_upgrades ?? [])
+			if (!d.helps.includes(keyOf.get(r.name) ?? '')) problems.push(`${d.name}: role_upgrades: has one for "${r.name}", so that Role has to be in helps: too, and in HELPS in src/lib/cyberpunk/hq.ts.`);
 	}
 	failOnProblems(where, problems);
 
@@ -143,6 +149,7 @@ export async function getImprovements(): Promise<Improvement[]> {
 		const d = e.data;
 		const html = e.rendered?.html ?? '';
 		const upgradeHtml = d.html?.upgrade ?? '';
+		const roleUpgrades = (d.role_upgrades ?? []).map((r) => ({ role: r.name, cost: r.cost, html: r.html.text }));
 		const anchor = slugify(d.name);
 		return {
 			name: d.name,
@@ -158,7 +165,8 @@ export async function getImprovements(): Promise<Improvement[]> {
 			summary: d.summary,
 			html,
 			upgradeHtml,
-			search: plain([d.name, d.summary, html, upgradeHtml].join(' ')),
+			roleUpgrades,
+			search: plain([d.name, d.summary, html, upgradeHtml, ...roleUpgrades.map((r) => `${r.role} ${r.html}`)].join(' ')),
 		};
 	});
 }

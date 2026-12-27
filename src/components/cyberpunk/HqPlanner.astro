@@ -18,6 +18,7 @@ const data = {
 		up: i.upgradeCost ?? 0,
 		times: i.upgrades,
 		note: upgradeNote(i),
+		roles: i.roleUpgrades.map((r) => ({ role: r.role, cost: r.cost })),
 		slot: id(i.slot),
 		slotName: i.slot ?? '',
 		upSlot: i.upgradeSlot,
@@ -59,8 +60,9 @@ const data = {
 
 <script>
 	interface Home { id: string; name: string; rent: number | null; reduced: number | null; beds: number; slots: number }
-	interface Imp { id: string; name: string; href: string; cost: number; up: number; times: number | 'beds' | 'many'; note: string; slot: string; slotName: string; upSlot: boolean; excludes: string }
-	interface Pick { id: string; n: number }
+	interface Imp { id: string; name: string; href: string; cost: number; up: number; times: number | 'beds' | 'many'; note: string; roles: { role: string; cost: number }[]; slot: string; slotName: string; upSlot: boolean; excludes: string }
+	/** n: how many times it's Upgraded. r: the Roles whose own Upgrade is bought too. */
+	interface Pick { id: string; n: number; r?: string[] }
 	const box = document.querySelector<HTMLElement>('[data-ab-hqplan]');
 	if (box) {
 		const D: { homes: Home[]; improvements: Imp[] } = JSON.parse(box.querySelector('[data-hq-data]')!.textContent!);
@@ -119,7 +121,8 @@ const data = {
 			let slots = num(biz, 0, 12);
 			const rows = picks.map((p, k) => {
 				const i = imp(p.id);
-				const ip = i.cost + p.n * i.up;
+				const bought = i.roles.filter((r) => p.r?.includes(r.role));
+				const ip = i.cost + p.n * i.up + bought.reduce((sum, r) => sum + r.cost, 0);
 				const s = (i.slot && !has(i.slot) ? 1 : 0) + (i.upSlot ? p.n : 0);
 				total += ip;
 				slots += s;
@@ -129,9 +132,12 @@ const data = {
 					: max === 1
 						? `<label class="ab-hqplan__tick"><input type="checkbox" data-n="${k}"${p.n ? ' checked' : ''} /> ${i.up} IP</label>`
 						: `<label class="ab-num ab-hqplan__count"><input type="number" min="0" max="${max}" value="${p.n}" inputmode="numeric" data-n="${k}" aria-label="${i.name} upgrades" /><small>× ${i.up} IP${i.times === 'many' ? '' : `, up to ${max}`}</small></label>`;
+				const roleTicks = i.roles
+					.map((r) => `<label class="ab-hqplan__tick"><input type="checkbox" data-role="${r.role}" data-pick="${k}"${bought.includes(r) ? ' checked' : ''} /> ${r.role}, ${r.cost} IP</label>`)
+					.join('');
 				const slotNote = i.slot ? (has(i.slot) ? `<small>free with ${i.slotName}</small>` : `<small>none with ${i.slotName}</small>`) : i.upSlot ? '<small>one per upgrade</small>' : '';
 				return (
-					`<tr><td><a href="${i.href}">${i.name}</a></td><td data-l="Cost">${i.cost} IP</td><td data-l="Upgrades">${control}</td>` +
+					`<tr><td><a href="${i.href}">${i.name}</a></td><td data-l="Cost">${i.cost} IP</td><td data-l="Upgrades">${roleTicks ? `<span class="ab-hqplan__ticks">${control}${roleTicks}</span>` : control}</td>` +
 					`<td data-l="IP"><b>${ip}</b></td><td data-l="HQ slots">${s}${slotNote}</td>` +
 					`<td class="ab-plan__drop"><button type="button" data-drop="${k}" aria-label="Remove ${i.name}">×</button></td></tr>`
 				);
@@ -176,6 +182,12 @@ const data = {
 		});
 		box.addEventListener('change', (e) => {
 			const t = e.target as HTMLInputElement;
+			if (t.dataset.role) {
+				const p = picks[Number(t.dataset.pick)];
+				p.r = [...(p.r ?? []).filter((r) => r !== t.dataset.role), ...(t.checked ? [t.dataset.role] : [])];
+				draw();
+				return;
+			}
 			if (t.dataset.n == null || t.type !== 'checkbox') return;
 			picks[Number(t.dataset.n)].n = t.checked ? 1 : 0;
 			draw();

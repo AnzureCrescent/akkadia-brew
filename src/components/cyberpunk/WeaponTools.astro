@@ -73,7 +73,7 @@ const noun = show === 'ammunition' ? 'kinds of ammunition' : show;
 		/** What the search looks in: all of the weapon except its labels, or "fire" would find every Rate of Fire. */
 		const words = (el: HTMLElement) => {
 			const copy = el.cloneNode(true) as HTMLElement;
-			for (const label of copy.querySelectorAll('b, .ab-gun__close')) if (!label.closest('.ab-attsheet__rules')) label.remove();
+			for (const label of copy.querySelectorAll('b, .ab-gun__close')) label.remove();
 			return plain(copy.textContent ?? '');
 		};
 

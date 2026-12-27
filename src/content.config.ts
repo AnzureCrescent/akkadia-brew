@@ -426,7 +426,7 @@ function markdownListLoader(path: string, fields: string[] = []): Loader {
 						const fileURL = new URL(`#${name}-${field}`, url);
 						html[field] = (await renderMarkdown(String(entry[field]), { fileURL })).html;
 					}
-					const versions = (entry.variants ?? entry.options ?? entry.moves) as Record<string, unknown>[] | undefined;
+					const versions = (entry.variants ?? entry.options ?? entry.moves ?? entry.role_upgrades) as Record<string, unknown>[] | undefined;
 					if (versions?.some((v) => v.text != null)) {
 						for (const v of versions) {
 							const rendered: Record<string, string> = {};
@@ -1197,6 +1197,8 @@ export const collections = {
 			summary: text,
 			text,
 			upgrade: text.optional(),
+			/** Upgrades for one Role, bought apart from the one above. The loader fills in each html. */
+			role_upgrades: z.array(z.strictObject({ name: text, cost: z.number().int().positive(), text, html: z.record(z.string(), z.string()) })).min(1).optional(),
 			/** Filled in by the loader. */
 			html: z.record(z.string(), z.string()).optional(),
 		}),

@@ -6406,11 +6406,25 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-hqplan .ab-plan__empty {
 	color: var(--ab-muted);
 }
+.sl-markdown-content .ab-hqplan .ab-select,
+.sl-markdown-content .ab-hqplan .ab-select select {
+	min-width: 0;
+	max-width: 100%;
+}
 .sl-markdown-content .ab-hqplan__tick {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.45rem;
 	white-space: nowrap;
+}
+.sl-markdown-content .ab-hqplan__ticks {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.3rem;
+}
+.sl-markdown-content .ab-hqplan__ticks > * {
+	margin: 0;
 }
 .sl-markdown-content .ab-hqplan__count input {
 	width: 4rem;
@@ -6865,9 +6879,8 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
    lines, white cells and a black bar with its features: those colours are the sheet's, not the site's. Open, its stat
    block (.ab-gunsheet) takes the row's place: the name and the description beside the picture, and the labelled numbers
    and rules in two columns under them. The attachments and the ammunition (AttachmentTable.astro, AmmunitionTable.astro)
-   are the same rows, and open to a block
-   (.ab-attsheet) in the cyan, black and red of the user's own. The plain guns and the Clip Chart (RangedTypes.astro) are
-   rows with nothing to open. */
+   are the same rows and blocks, with fewer labels. The plain guns and the Clip Chart (RangedTypes.astro) are rows with
+   nothing to open. */
 .sl-markdown-content .ab-gun {
 	--red: #c00a10;
 	background: var(--red);
@@ -7083,71 +7096,21 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-gun--ammo .ab-gun__row {
 	grid-template-columns: minmax(0, 1.7fr) minmax(0, 2.4fr) minmax(0, 1.4fr);
 }
-.sl-markdown-content .ab-gun--attach > .ab-gun__item > .ab-attsheet {
-	margin: 0;
-}
-.sl-markdown-content .ab-gun--attach .ab-gun__item[open] .ab-gun__close {
-	color: #0ff;
-}
-.sl-markdown-content div.ab-attsheet {
-	padding: 0.8rem 1rem 1.1rem;
-	background: #000;
-	color: #0ff;
-	font-size: 1rem;
-	line-height: 1.5;
-}
-.sl-markdown-content .ab-attsheet :is(h3, p, div, b, span) {
-	margin: 0;
-}
-.sl-markdown-content .ab-attsheet h3 {
-	padding-inline-end: 1.75rem;
-	color: #0ff;
-	font-size: 1.25rem;
-	font-weight: 700;
-	line-height: 1.3;
-	overflow-wrap: break-word;
-}
-.sl-markdown-content .ab-attsheet :is(b, strong, th) {
-	color: #0ff;
-	font-weight: 700;
-}
-.sl-markdown-content .ab-attsheet__dot {
-	color: #ff3b45;
-}
-.sl-markdown-content .ab-attsheet__slots {
-	white-space: nowrap;
-}
-.sl-markdown-content .ab-attsheet p.ab-attsheet__lore {
-	margin-top: 0.5rem;
-	font-style: italic;
-}
-.sl-markdown-content .ab-attsheet div.ab-attsheet__rules {
-	margin-top: 0.7rem;
-	padding-bottom: 0.9rem;
-	border-bottom: 1px solid #ff3b45;
-}
-.sl-markdown-content .ab-attsheet div.ab-attsheet__rules > * + * {
-	margin-top: 0.7rem;
-}
-.sl-markdown-content .ab-attsheet__rules a {
-	color: inherit;
-	text-decoration: underline;
-	text-underline-offset: 0.15em;
-}
-.sl-markdown-content .ab-attsheet__rules a:hover {
-	color: #fff;
+/* Their few labels go in one column, over the rules. */
+.sl-markdown-content .ab-gun--attach .ab-gunsheet div.ab-gunsheet__stats {
+	grid-template-columns: minmax(0, 1fr);
 }
 /* The range table of the Electrothermal Rebuild. */
-.sl-markdown-content .ab-attsheet__rules table {
+.sl-markdown-content .ab-gunsheet__special table {
 	display: table;
 	width: 100%;
+	margin-top: 0.6rem;
 	border-collapse: collapse;
-	font-size: 0.9375rem;
 	font-variant-numeric: tabular-nums;
 }
-.sl-markdown-content .ab-attsheet__rules :is(th, td) {
+.sl-markdown-content .ab-gunsheet__special :is(th, td) {
 	padding: 0.25rem 0.35rem;
-	border: 1px solid #0a5f5f;
+	border: 1px solid var(--ab-line);
 	background: none;
 	text-align: center;
 	vertical-align: middle;
@@ -7263,20 +7226,20 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	.sl-markdown-content .ab-gun--clips .ab-gun__row > span[data-l]:last-child {
 		grid-column: auto;
 	}
-	.sl-markdown-content .ab-attsheet__rules table {
+	.sl-markdown-content .ab-gunsheet__special table {
 		table-layout: fixed;
 		font-size: 0.75rem;
 	}
-	.sl-markdown-content .ab-attsheet__rules :is(th, td):is(th, td) {
+	.sl-markdown-content .ab-gunsheet__special :is(th, td):is(th, td) {
 		min-width: 0;
 		padding: 0.25rem 0.1rem;
 		overflow-wrap: break-word;
 	}
-	.sl-markdown-content .ab-attsheet__rules th:is(th) {
+	.sl-markdown-content .ab-gunsheet__special th:is(th) {
 		font-size: 0.6875rem;
 		letter-spacing: 0;
 	}
-	.sl-markdown-content .ab-attsheet__rules :is(th, td):first-child {
+	.sl-markdown-content .ab-gunsheet__special :is(th, td):first-child {
 		width: 21%;
 	}
 	.sl-markdown-content .ab-gun__row > span[data-l]::before {

@@ -498,7 +498,7 @@ export default defineConfig({
 							items: [
 								{ label: 'Roles overview', slug: 'cyberpunk/roles' },
 								{ label: 'Changes to the core roles', slug: 'cyberpunk/roles/core-roles' },
-								...['Arasaka Assassin', 'Champion', 'Cleaner', 'Courier', 'Grifter', 'Militech Mercenary', 'Private Detective', 'Roboticist', 'Shaman', 'Streetpunk', 'Trooper'].map(
+								...['Arasaka Assassin', 'Champion', 'Cleaner', 'Courier', 'Doll', 'Grifter', 'Militech Mercenary', 'Private Detective', 'Roboticist', 'Shaman', 'Streetpunk', 'Trooper'].map(
 									(label) => ({ label, slug: `cyberpunk/roles/${label.toLowerCase().replace(' ', '-')}` }),
 								),
 							],

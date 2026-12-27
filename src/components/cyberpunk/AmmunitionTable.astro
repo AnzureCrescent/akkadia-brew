@@ -1,13 +1,14 @@
 ---
 /**
- * One group of ammunition (group="against-armor"), as the rows and blocks of the attachments (AttachmentTable.astro):
- * the name, the ammo types and the cost, and open, the description in italics and the rules. The search, the filters,
- * folding a group and opening one from a link are in WeaponTools.astro. The data is
- * src/content/cyberpunk/ammunition.yaml. CSS: .ab-gun--ammo and .ab-attsheet, theme.css section 25.
+ * One group of ammunition (group="against-armor"), as the rows and blocks of the weapons (WeaponTable.astro): the name,
+ * the ammo types and the cost, and open, the name, the description in italics, the labels and the rules. The search, the
+ * filters, folding a group and opening one from a link are in WeaponTools.astro. The data is
+ * src/content/cyberpunk/ammunition.yaml. CSS: .ab-gun--ammo and .ab-gunsheet, theme.css section 25.
  */
 import { getAmmunition } from '../../lib/cyberpunk/weapons';
 import type { AmmoGroup } from '../../lib/cyberpunk/plain-weapons';
 import { eb } from '../../lib/cyberpunk/hq';
+import Features from './WeaponFeatures.astro';
 
 interface Props {
 	group: AmmoGroup;
@@ -48,19 +49,21 @@ const ammunition = (await getAmmunition(Astro.props.group)).map((a) => ({
 						<span aria-hidden="true">−</span>
 					</span>
 				</summary>
-				<div class="ab-attsheet">
+				<div class="ab-gunsheet">
 					<h3>{a.name}</h3>
-					<p>
-						<b>Cost:</b> {a.price}
-					</p>
-					<p>
-						<b>Ammo Types:</b> {a.fits}
-					</p>
 					{a.lore?.split(/\n\s*\n/).map((p) => (
-						<p class="ab-attsheet__lore">{p}</p>
+						<p class="ab-gunsheet__lore">{p}</p>
 					))}
-					<div class="ab-attsheet__rules">
-						<Fragment set:html={a.html} />
+					<div class="ab-gunsheet__stats">
+						<div>
+							<p>
+								<b>Cost:</b> {a.price}
+							</p>
+							<p>
+								<b>Ammo Types:</b> {a.fits}
+							</p>
+						</div>
+						<Features html={a.html} label="What it does" />
 					</div>
 				</div>
 			</details>
