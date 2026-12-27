@@ -23,7 +23,7 @@
   rarity: Cheap
   summary: Nothing special
   text: |-
-    This is the standard ammunition for the weapon, with no special features.
+    This is the standard ammunition for the weapon. It has no special features.
 
 - name: Junk Ammunition
   group: plain-rounds
@@ -33,9 +33,7 @@
   buys: 50 rounds
   summary: Five times cheaper than Basic, and bad against armor
   text: |-
-    In Single Shot, it deals 1d6 less damage (minimum 1d6) to any target with 1 or more SP. The Autofire Rating of a weapon firing it is reduced by 1, to a minimum of Autofire (3).
-
-    Any weapon that can fire Basic Ammunition can load it.
+    Damage dealt by a weapon loaded with Junk Ammunition is reduced by 1d6 (minimum 1d6) against any target with 1 or more SP when fired in Single Shot, and the Autofire Rating of any weapon firing Junk Ammunition is reduced by 1 to a minimum of Autofire (3). Any weapon capable of firing Basic Ammunition can load Junk Ammunition.
 
 - name: Small Game Ammunition
   group: plain-rounds
@@ -45,11 +43,9 @@
   buys: 100 rounds
   summary: Ten times cheaper than Basic, and only good for hunting
   lore: |-
-    It’s for hunting. Most of the birds are gone, but if you know where to look, Night City never runs out of rats, and a rat is still dinner.
+    “Good for hunting. There may not be many birds around anymore but there are still plenty of rodents ripe for the taking in Night City if you know where to look. Protein is protein.”
   text: |-
-    In Single Shot, each bullet deals 2d6 less damage (minimum 1d6). The Autofire Rating of a weapon firing it is reduced by 1, to a minimum of Autofire (3).
-
-    Any weapon that can fire Basic Ammunition can load it.
+    A weapon loaded with Small Game Ammunition deals 2d6 less damage (minimum 1d6) with each bullet fired in Single Shot, and the Autofire Rating of any weapon firing Small Game Ammunition is reduced by 1 to a minimum of Autofire (3). Any weapon capable of firing Basic Ammunition can load Small Game Ammunition.
 
 # Against armor
 
@@ -61,7 +57,7 @@
   rarity: Premium
   summary: Ablates armor by 2 instead of 1
   text: |-
-    Whenever you would ablate armor with this ammunition, you ablate it by 2 instead of 1.
+    When using this ammunition, you ablate armor by 2 instead of 1 whenever you would ablate armor.
 
 - name: Armor-Piercing Incendiary Ammunition
   group: against-armor
@@ -83,7 +79,7 @@
   lore: |-
     Armor piercing, or hollow points? Why choose! Dual-Purpose rounds use a dense, sub-caliber core of tungsten steel wrapped around a ball of rapid-mushrooming lead. When hitting armor, the lead sheath shreds away as the penetrator punches through, leaving a huge wound cavity.
   text: |-
-    This ammunition functions as [Armor-Piercing](#armor-piercing-ammunition) and [Expansive](#expansive-ammunition) Ammunition. However, when firing it at a target with 1 or more SP, all damage is reduced by 1d6 (minimum 1d6) in Single Shot, and the weapon’s Autofire Rating is reduced by 1 (minimum of Autofire (3)).
+    This ammunition functions as [Armor-Piercing](#armor-piercing-ammunition) and [Expansive](#expansive-ammunition) Ammunition. However, when firing this Ammunition at a target with 1 or more SP, all damage is reduced by 1d6 (minimum 1d6) in Single Shot, and the weapon’s Autofire Rating is reduced by 1 (Minimum of Autofire (3)).
 
 - name: Depleted Uranium Ammunition
   group: against-armor
@@ -94,7 +90,7 @@
   lore: |-
     According to Militech, they do not currently sell a consumer-ready version of their 30mm depleted uranium munitions for handheld firearms. According to arms dealers in Santo Domingo, those corpo jarheads are idiots. Neither can agree who designed these or what they’re truly made of, claiming everything from reforged radioactive metal from the Hot Zone to nano-reinforced tungsten from orbital factories, but both are quite aware of just how deadly they are to an armored convoy. With a few dozen of these loaded, AVs might not even stop you.
   text: |-
-    Functions as [Armor-Piercing Ammunition](#armor-piercing-ammunition). When attacking a non-meat target (Vehicles, Drones, FBCs, etc.) which isn’t Cover, if the attack’s rolled damage surpasses the target’s SP, you roll 1d6 and add its result to the total damage before armor, and the attack ablates an additional 2 points of SP (4 SP total).
+    Functions as [Armor-Piercing Ammunition](#armor-piercing-ammunition) that, when attacking a non-meat target (Vehicles, Drones, FBCs, etc.) which isn’t Cover, if the attack’s rolled damage surpasses the target’s SP, you roll 1d6 and add its result to the total damage before armor, and the attack ablates an additional 2 points of SP (4 SP Total).
 
 - name: Fragmentation Flechette Ammunition
   group: against-armor
@@ -116,7 +112,7 @@
   rarity: Premium
   summary: A Foreign Object comes with a second Critical Injury
   text: |-
-    Whenever you cause the Foreign Object Critical Injury with this ammunition, the target rolls again on the Critical Injury table (see CP:R page 187) until they get one that isn’t Foreign Object, and suffers that one as well. The second injury deals no Bonus Damage.
+    When using this ammunition, whenever you cause the Foreign Object Critical Injury, the victim rolls again on the Critical Injury table (see CP:R page 187) until they roll a Critical Injury that isn't Foreign Object. The victim then suffers that Critical Injury as well. This second injury deals no Bonus Damage.
 
 - name: Serrated Ammunition
   group: wounds-and-fire
@@ -134,7 +130,7 @@
   rarity: Premium
   summary: Sets the target on fire for 2 damage a Turn, straight to HP
   text: |-
-    Whenever this ammunition deals damage to a target through their armor, it ignites them. Until they spend an Action to put themselves out, they take 2 damage directly to their HP at the end of each of their Turns. Multiple instances of this effect cannot stack.
+    When using this ammunition, whenever you deal damage to a target through their armor, you ignite the target. Until your target spends an Action to put themselves out, they take 2 damage directly to their HP whenever they end their Turn. Multiple instances of this effect cannot stack.
 
 - name: Thermite Incendiary Ammunition
   group: wounds-and-fire
@@ -152,9 +148,7 @@
   rarity: Premium
   summary: A cheap Incendiary Grenade, 5d6, that can break on you
   text: |-
-    It’s an [Incendiary](#incendiary-ammunition) Grenade that deals 5d6 damage.
-
-    If you’re carrying Molotov Cocktails and take any damage that gets through your armor, each one has a 50 percent chance of being destroyed beyond repair. When one is, it doesn’t explode, but it sets you Deadly On Fire (see CP:R page 180) and destroys all the others you’re carrying.
+    An [Incendiary](#incendiary-ammunition) Grenade that deals 5d6 damage. While a Character is carrying a Molotov Cocktail, if that unlucky choomba takes any damage that penetrates their armor, all Molotov Cocktails on their person have a 50 percent chance of being destroyed beyond repair. If that happens, it doesn’t explode but does set the choomba Deadly on Fire (see CP:R page 180) and destroys beyond repair all other Molotov Cocktails they’re carrying.
 
 # Smart and tracer
 
@@ -165,9 +159,9 @@
   rarity: Expensive
   summary: A second chance to hit when you miss by 4 or less. Needs a Targeting Scope
   text: |-
-    You need a [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) to use it. Without one, it won’t fire even if you pull the trigger, as a safety feature.
+    [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) Cyberware is required in order to make use of Smart Ammunition. When fired by a User without Targeting Scope Cyberware, Smart Ammunition won't fire even when the trigger is pulled, as a safety feature.
 
-    Whenever you miss by 4 or less in Single Shot, that shot immediately gets a second chance to hit. You roll again against the same DV, and add 10 to the d10 instead of everything you would normally add. You can still add LUCK. A target that can dodge bullets can dodge this attack too.
+    When using this ammunition, whenever you miss a shot by 4 or less when using a weapon's single shot firing mode, your missed shot immediately has a second chance to hit your target. This second chance to hit is made by rolling again to hit the exact same shot DV on the range table which you missed, except that you add 10 to the d10 instead of anything you would typically add to the Check, with the only exception being LUCK. A target that can dodge bullets can choose to dodge this ranged attack as normal.
 
 - name: Improved Smart Ammunition
   group: smart-and-tracer
@@ -176,9 +170,11 @@
   rarity: Costly
   summary: Ignores darkness and smoke, and gets a second chance to hit. Only for Smart Weapons
   text: |-
-    It only works in a Smart Weapon, such as one with a [Smart Rebuild](/cyberpunk/weapons/attachments/#smart-rebuild). A Smartgun Link isn’t enough. When you use it, you ignore all penalties due to darkness, smoke, fog, or anything else that obscures your target.
+    The best ammunition for Smart Weapons. Improved Smart Ammunition only operates in a weapon designated as a [Smart Weapon](/cyberpunk/weapons/attachments/#smart-rebuild) – this does not include weapons with a Smartgun Link attachment. When using Improved Smart Ammunition, the user ignores all penalties due to darkness, smoke, fog, or any type of visual obscurement.
 
-    Whenever you miss a Ranged Attack DV by 5 or less with it, you can immediately try to hit that target again. The second attempt goes against the DV of the original attack, and you add 14 to your roll instead of your STAT, your Skill and any bonuses. You can still add LUCK. All penalties from the first shot carry over to the second one.
+    Additionally, whenever the user misses a ranged attack DV by 5 or less while using this weapon, they can immediately try to hit that target again.
+
+    When the user makes this second attempt, they add 14 to their roll (remember, they can still add LUCK) instead of the standard STAT + Skill + any bonuses against the DV from the original attack. All penalties from their first shot carry over to their second attempt.
 
 - name: Improved Smart Explosive Ammunition
   group: smart-and-tracer
@@ -187,9 +183,11 @@
   rarity: Expensive
   summary: The same as Improved Smart Ammunition, in Grenades and Rockets
   text: |-
-    It only works in a Smart Weapon, such as one with a [Smart Rebuild](/cyberpunk/weapons/attachments/#smart-rebuild). A Smartgun Link isn’t enough. When you use it, you ignore all penalties due to darkness, smoke, fog, or anything else that obscures your target.
+    The best ammunition for Smart Weapons. Improved Smart Ammunition only operates in a weapon designated as a [Smart Weapon](/cyberpunk/weapons/attachments/#smart-rebuild) – this does not include weapons with a Smartgun Link attachment. When using Improved Smart Ammunition, the user ignores all penalties due to darkness, smoke, fog, or any type of visual obscurement.
 
-    Whenever you miss a Ranged Attack DV by 5 or less with it, you can immediately try to hit that target again. The second attempt goes against the DV of the original attack, and you add 14 to your roll instead of your STAT, your Skill and any bonuses. You can still add LUCK. All penalties from the first shot carry over to the second one.
+    Additionally, whenever the user misses a ranged attack DV by 5 or less while using this weapon, they can immediately try to hit that target again.
+
+    When the user makes this second attempt, they add 14 to their roll (remember, they can still add LUCK) instead of the standard STAT + Skill + any bonuses against the DV from the original attack. All penalties from their first shot carry over to their second attempt.
 
 - name: Tracer Ammunition
   group: smart-and-tracer
@@ -221,7 +219,7 @@
   buys: 10 arrows
   summary: 5d6 damage on a 6 m by 6 m square
   text: |-
-    Arrows that explode on contact, dealing 5d6 damage in a 6 m by 6 m (3 by 3 squares) area, following the rules for Explosives (see CP:R page 174).
+    Arrows that explode on contact, dealing 5d6 damage in a 6x6 m/yds (3x3 square) area, following the rules for Explosives [CPR Pg. 174].
 
 - name: Curveball Ammunition
   group: explosives
@@ -239,9 +237,11 @@
   rarity: Premium
   summary: An Armor-Piercing Grenade, 5d6, that doesn’t damage cover
   lore: |-
-    SovOil’s security carries these on its ships, where the wrong explosion sets the whole cargo on fire. They’re loud and they hurt, but they can’t break a fuel tank, so one trooper with a grenade launcher can keep the pirates off the deck all day without costing the company anything.
+    KTech Security Grenades are carried primarily by SovOil naval security units aboard ships where fire and explosions can be a significant concern. These pineapple-style grenades offer a large bang but carry no risk of rupturing fuel tanks and damaging the extremely flammable petroleum within.
+
+    In other words, one SovOil security trooper standing on the deck outside the bridge can pop these babies out of a grenade launcher at mobs of pirates below all day and not worry about hurting the company’s profit margins.
   text: |-
-    It’s an [Armor-Piercing](#armor-piercing-ammunition) Grenade that deals 5d6 damage to targets, but none to cover. You can throw it or load it into a Grenade Launcher.
+    This is Grenade Ammunition. It can be loaded into a Grenade Launcher or thrown. It is an [Armor Piercing](#armor-piercing-ammunition) Grenade that deals 5d6 damage to targets but causes no damage to cover.
 
 - name: Shuriken Tornado Grenade
   group: explosives
@@ -250,11 +250,11 @@
   rarity: Premium
   summary: An Armor-Piercing Grenade that rolls its damage for each target
   lore: |-
-    This is how Great Lakes Cutlery got into the arms business: a grenade full of shuriken stacked around a strong electromagnet. The base is heavy, so it always lands standing up. Then the magnet turns on and twenty shuriken fly out in every direction, hard enough to go into concrete. The place looks like a tornado went through it, and that’s where the name comes from.
+    When Great Lakes Cutlery decided to get into the arms business, they did it with the Shuriken Tornado. This pineapple-style grenade is packed tightly with stacked shuriken and high-powered electromagnets. The base is weighted, so it always lands in a perfect standing position. Once activated and thrown, as the grenade lands and rests, the electromagnet activates, sending twenty shuriken exploding outward at high velocity. The force is so great the shuriken penetrate concrete and shred flesh and bone. The grenade gets the “tornado” in its name from the aftermath of the detonation since it looks like one hit the area.
   text: |-
-    It does damage like an [Armor-Piercing](#armor-piercing-ammunition) Grenade, but unlike with other explosions, you roll the damage separately for each target. You can throw it or load it into a Grenade Launcher.
+    This is Grenade Ammunition and does damage like an [Armor Piercing](#armor-piercing-ammunition) Grenade. It can be loaded into a Grenade Launcher or thrown. Unlike with other explosions, the damage dealt by the Shuriken Tornado is rolled separately for each target damaged by it.
 
-    Whenever its damage causes the Foreign Object Critical Injury, the target rolls again on the Critical Injury table until they get one that isn’t Foreign Object, and suffers that one as well. The second injury deals no Bonus Damage.
+    Whenever damage caused by this grenade causes the Foreign Object Critical Injury, the victim rolls again on the Critical Injury table until they roll a Critical Injury that isn’t Foreign Object. The victim then suffers that Critical Injury as well. This second injury deals no Bonus Damage.
 
 - name: Cannister Shell
   group: explosives
@@ -298,7 +298,7 @@
   rarity: Premium
   summary: DV13, or 2d6 damage straight to HP
   text: |-
-    Your attack deals no damage. Anyone meat hit by it must instead beat a DV13 Resist Torture/Drugs Check, or take 2d6 damage directly to their HP. Their armor isn’t ablated, because it wasn’t interacted with.
+    When using this ammunition, you deal no damage with your attack. Anyone meat hit by your attack must instead attempt to beat a DV13 Resist Torture/Drugs Check. Anyone who fails is dealt 2d6 damage directly to their HP. Their armor isn't ablated because it wasn't interacted with.
 
 - name: Biotoxin Ammunition
   group: toxins-and-gas
@@ -307,7 +307,7 @@
   rarity: Expensive
   summary: DV15, or 3d6 damage straight to HP
   text: |-
-    Your attack deals no damage. Anyone meat hit by it must instead beat a DV15 Resist Torture/Drugs Check, or take 3d6 damage directly to their HP. Their armor isn’t ablated, because it wasn’t interacted with.
+    When using this ammunition, you deal no damage with your attack. Anyone meat hit by your attack must instead attempt to beat a DV15 Resist Torture/Drugs Check. Anyone who fails is dealt 3d6 damage directly to their HP. Their armor isn't ablated because it wasn't interacted with.
 
 - name: Sleep Ammunition
   group: toxins-and-gas
@@ -316,7 +316,7 @@
   rarity: Expensive
   summary: DV13, or fall asleep for 1 minute
   text: |-
-    Your attack deals no damage. Anyone meat hit by it must instead beat a DV13 Resist Torture/Drugs Check, or be Prone and Unconscious for 1 minute. They wake up before that if they take damage, or if someone uses an Action to touch them and wake them.
+    When using this ammunition, you deal no damage with your attack. Anyone meat hit by your attack must instead attempt to beat a DV13 Resist Torture/Drugs Check. Anyone who fails is now Prone and Unconscious for 1 minute or until they are woken by taking damage, or by someone else using an Action that touches them.
 
 - name: Teargas Ammunition
   group: toxins-and-gas
@@ -325,7 +325,7 @@
   rarity: Costly
   summary: DV13, or a Damaged Eye for 1 minute
   text: |-
-    Your attack deals no damage. Anyone with meat eyes hit by it must instead beat a DV13 Resist Torture/Drugs Check, or suffer the Damaged Eye Critical Injury (see CP:R page 188) for the next minute, without its Bonus Damage.
+    When using this ammunition, you deal no damage with your attack. Anyone with meat eyes hit by your attack must instead attempt to beat a DV13 Resist Torture/Drugs Check. Anyone who fails suffers the Damaged Eye Critical injury (see CP:R page 188) for the next minute. You do not take the Bonus Damage from the Critical Injury.
 
 # Rubber, nets and flashbangs
 
@@ -336,9 +336,7 @@
   rarity: Cheap
   summary: Leaves people at 1 HP instead of killing them
   text: |-
-    Damage from this ammunition can’t cause a Critical Injury, and its attacks can’t ablate armor. If the damage would take a target with more than 1 HP to less than 0 HP, they’re left at 1 HP instead.
-
-    It counts as Basic Ammunition for Exotic Weapons.
+    Damage dealt using this ammunition cannot cause a Critical Injury. Additionally, attacks made with this ammunition cannot ablate armor. If damage dealt by this ammunition would reduce a target with more than 1 HP to less than 0 HP, they are instead left at 1 HP. Rubber Ammunition counts as Basic Ammunition for the purposes of use with Exotic Weapons.
 
 - name: Rubber Grenades
   group: rubber-nets-and-flashbangs
@@ -347,7 +345,7 @@
   rarity: Everyday
   summary: Doesn’t explode, and leaves people at 1 HP instead of killing them
   text: |-
-    This ammunition does not explode, and it cannot be thrown or used with an Aimed Shot. Damage dealt by it cannot cause a Critical Injury and doesn’t ablate armor. If damage dealt by this ammunition would reduce a target with more than 1 HP to less than 0 HP, they are instead left at 1 HP.
+    This ammunition does not explode. Damage dealt by this ammunition cannot cause a Critical Injury and doesn't ablate armor. If damage dealt by this ammunition would reduce a target with more than 1 HP to less than 0 HP, they are instead left at 1 HP. Cannot be thrown or used with an Aimed Shot.
 
 - name: Electrified Net
   group: rubber-nets-and-flashbangs
@@ -366,11 +364,13 @@
   rarity: Premium
   summary: Covers everyone in goo that sets in 30 seconds and grapples them
   lore: |-
-    Centurion Essentials makes a grenade that doesn’t hurt anybody, it just leaves a huge mess. The round purple shell is full of a sticky goo that turns to rubber thirty seconds after it touches the air, and whoever is covered in it stays where they are. The webbing comes in a lot of fun colors, so take it to a riot, a prison or a party. You can buy it at any of their kiosks.
-  text: |-
-    You can throw it or load it into a Grenade Launcher. Anyone hit takes no damage, but is covered by the Arachnid solution. It sets after 30 seconds (10 Rounds in combat). Until then, a target can take an Action to douse themselves in alcohol and get rid of it, or someone else can take an Action to do it for them. Anyone still covered when it sets is grappled by it.
+    The Arachnid is a non-lethal net grenade designed by the big brains at Centurion Essentials. This spherical explosive is filled with a highly flexible and sticky solution. Thirty seconds after exposure to oxygen, the solution takes on a rubbery consistency that remains sticky, making it almost impossible for anyone to move while covered in the material. So, when the Arachnid goes off, it makes a major mess.
 
-    While grappled by the solution, a target can’t use their Move Action or a weapon that requires two hands, and takes -2 to all Actions. The webbing around a single target has 15 HP, and is destroyed beyond repair at 0 HP. Firing a Ranged Weapon into it from outside damages both the webbing and the person inside. Anyone within melee range can also attempt a DV15 Brawling Check to destroy the webbing and escape it.
+    The Arachnid’s round design and purple chrome casing make it instantly recognizable in combat situations. The Arachnid is great for parties, prisons, and riots, with webbing in many fun colors. The CE Arachnid may be purchased at any Centurion Essentials kiosk or licensed retailer.
+  text: |-
+    This is Grenade Ammunition. It can be loaded into a Grenade Launcher or thrown. Anyone hit by the grenade takes no damage but is covered by the Arachnid solution. Targets covered that do not take an Action to douse themselves in alcohol within the 30-second arming period (10 rounds in combat) or who are not covered in alcohol by someone else taking an Action to do so are grappled by it when it comes online.
+
+    While grappled by the solution, targets cannot use their Move Action. Targets also can’t make use of a weapon that requires two hands and take −2 to all Actions for as long as they remain grappled. The webbing solution surrounding a single target has 15 HP and is destroyed beyond repair when it reaches 0 HP. Firing a ranged weapon into an activated solution from outside of it deals damage to both the webbing and the person grappled by it. Destroying and escaping the webbing requires a DV15 Brawling Check that can be attempted by anyone within melee range.
 
 - name: Flashbang Ammunition
   group: rubber-nets-and-flashbangs
@@ -379,7 +379,7 @@
   rarity: Premium
   summary: DV15, or a Damaged Eye and a Damaged Ear for 1 minute
   text: |-
-    Your attack deals no damage. Anyone hit by it must instead beat a DV15 Resist Torture/Drugs Check, or suffer the Damaged Eye and Damaged Ear Critical Injuries (see CP:R page 188) for the next minute, without their Bonus Damage.
+    When using this ammunition, you deal no damage with your attack. Anyone hit by your attack must instead attempt to beat a DV15 Resist Torture/Drugs Check. Anyone who fails suffers the Damaged Eye and Damaged Ear Critical Injuries (see CP:R page 188) for the next minute. You do not take the Bonus Damage from the Critical Injuries.
 
 # Smoke, acid and EMP
 
@@ -390,7 +390,7 @@
   rarity: Costly
   summary: Fills a 10 m by 10 m square with smoke for a minute
   text: |-
-    Your attack deals no damage. A 10 m by 10 m area is obscured by smoke for a minute. Trying to do something the smoke obscures typically has a -4 penalty.
+    When using this ammunition, you deal no damage with your attack. Obscures a 10m/yd by 10m/yd area with smoke for a minute on impact. The typical penalty for trying to perform a task obscured by smoke is -4.
 
 - name: Hello Cutie Chromatic Rave Grenade
   group: smoke-acid-and-emp
@@ -399,13 +399,13 @@
   rarity: Premium
   summary: Two Rounds of rave that distract everyone, and then glitter and smoke
   lore: |-
-    Throw one of these and any dull corner turns into the best club in town. It has a chip slot, so it plays the music you like, and when the party is over it says goodbye with a bang of glitter and colored smoke.
+    Play it loud, play it bright, play it anywhere! Chromatic Rave Grenades turn any situation into a party. Just throw one to transform a drab location into the hottest club around. A chip slot in each grenade ensures it will play the tunes you pick out! When the party’s over? The grenade explodes into a shower of glitter and chromatic smoke to end things with a festive bang!
   text: |-
-    You throw it, and it can’t be loaded into a Grenade Launcher. It sticks to a surface in the square it lands in, and starts a loud beat and a light show, with generic techno or the music from a Memory Chip you put in it.
+    This is Grenade Ammunition. It cannot be loaded into a Grenade Launcher. When thrown, the grenade sticks to a surface in the square it landed in and initiates a thumping bass beat and colorful light show (either in generic techno club style or using the music from an inserted Memory Chip).
 
-    The show lasts for 2 Rounds. Anyone who starts their Turn during it, in a 10 m by 10 m area centered on the grenade, must succeed at a DV13 Concentration Check or take -2 to all Checks until the end of their Turn.
+    Anyone who starts their Turn within a 10 m/yd by 10 m/yd (5 Square by 5 Square) area centered on the grenade during the show must succeed at a DV13 Concentration Check or suffer a -2 penalty to all Checks until the end of their Turn. The light and sound show lasts for 2 Rounds.
 
-    At the top of the third Round the grenade explodes. It acts like a [Smoke](#smoke-ammunition) Grenade, but with much more glitter. If it had a Memory Chip, the explosion destroys it.
+    At the top of the third Round, the grenade explodes, acting like a [Smoke](#smoke-ammunition) Grenade (see CP:R page 347) but with much more glitter. If a Memory Chip was slotted into the grenade, it is destroyed by the explosion.
 
 - name: Paint Grenade
   group: smoke-acid-and-emp
@@ -435,7 +435,7 @@
   rarity: Expensive
   summary: DV15, or 2 pieces of Cyberware or electronics stop working for 1 minute
   text: |-
-    Your attack deals no damage. Anyone hit by it must instead beat a DV15 Cybertech Check. If they fail, the GM chooses 2 pieces of their Cyberware or carried electronics, which become inoperable for 1 minute. An inoperable Cyberlimb acts like a meat limb that has been dismembered (see CP:R page 187), but it still hangs loosely.
+    When using this ammunition, you deal no damage with your attack. Anyone hit by your attack must instead attempt to beat a DV15 Cybertech Check. If they fail, the GM chooses 2 pieces of their Cyberware or carried electronics to become inoperable for 1 minute. Cyberlimbs that are rendered inoperable act as their meat counterparts do when they have been dismembered, but they still hang loosely (see CP:R page 187).
 
 # Casings and batteries
 
@@ -448,11 +448,11 @@
   buys: a box of 10
   summary: Fire any Bullet as a Shotgun Slug
   lore: |-
-    With these machined metal casings, your shotgun can use whatever bullets you scavenge, and that’s pretty neat.
+    “Hi, I’m Joe Anderson. I’ll be following you around today and making sure everything is alright. I see you looking at some of those casings. Those are cool because they let you use scavenged ammunition in your shotguns, which is super useful. I just think they are neat.”
   text: |-
-    They let you fire any Bullet ammunition from any weapon that can fire Shotgun Slugs. A converted bullet acts as if it’s a Shotgun Slug.
+    These solid, machined metal adapter casings allow you to fire any bullet ammunition from any weapon capable of firing shotgun slugs. When converted using adapter casings, the converted bullets act as if they are shotgun slugs. A box of Bullet to Slug Adapter Casings comes with 10 casings. Loading 10 bullets into 10 adapter casings can be done as an Action with a jig included in every box.
 
-    Every box includes a jig, and with it you can load 10 bullets into 10 casings as an Action. By hand, loading a single bullet into a casing takes an Action. The casings are reusable.
+    When done by hand, loading a single bullet into an adapter casing takes an Action. Adapter casings are reusable.
 
 - name: Variant Battery Pack
   group: casings-and-batteries
