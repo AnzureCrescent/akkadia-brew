@@ -1,0 +1,17 @@
+---
+title: Invented Tech Upgrades
+description: Invented Tech Upgrades for Cyberpunk RED on this server, with what they go on and their costs.
+---
+
+import ItemTable from '~/components/cyberpunk/ItemTable.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
+
+{/* The upgrades come from src/content/cyberpunk/tech-upgrades.yaml. The groups show in the order they are in here. */}
+
+The cost of an upgrade is on top of what the item costs. Open one to read its rules.
+
+<WeaponTools show="upgrades" />
+
+## Weapons
+
+<ItemTable upgrades="weapons" />

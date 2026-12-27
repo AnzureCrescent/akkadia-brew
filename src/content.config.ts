@@ -10,8 +10,10 @@ import type { Loader } from 'astro/loaders';
 import { AMMO_GROUPS, AMMO_TYPES, ATTACHMENT_GROUPS } from './lib/cyberpunk/plain-weapons';
 import { APP_FONTS, APP_GROUPS, type AppFont } from './lib/cyberpunk/app-groups';
 import { GEAR_GROUPS } from './lib/cyberpunk/gear-groups';
+import { TECH_UPGRADE_GROUPS } from './lib/cyberpunk/tech-upgrade-groups';
 import { ARMOR_GROUPS, ARMOR_PLACES } from './lib/cyberpunk/armor-groups';
-import { VEHICLE_KINDS } from './lib/cyberpunk/vehicle-groups';
+import { FASHION_ITEMS } from './lib/cyberpunk/fashion-items';
+import { UPGRADE_FITS, UPGRADE_GROUPS, VEHICLE_KINDS } from './lib/cyberpunk/vehicle-groups';
 import { SECTIONS, TOOL_SECTIONS } from './lib/dnd/gear-sections';
 
 const text = z.string().trim().min(1);
@@ -467,9 +469,6 @@ const petNumber = z.union([z.number().int().positive(), z.tuple([z.number().int(
 
 /** How hard a Cyberpunk item is to get: always written in its data, never worked out from its price. */
 const RARITIES = ['Cheap', 'Everyday', 'Costly', 'Premium', 'Expensive', 'V. Expensive', 'Luxury', 'Super Luxury'] as const;
-/** The vehicles an upgrade can go on, as the groups of the vehicle upgrades table, in order. */
-const VEHICLE_GROUPS = ['All vehicles', 'All vehicles except Bikes, Jetskis and Gyrocopters', 'All land vehicles', 'All air vehicles', 'All sea vehicles'] as const;
-
 export const collections = {
 	/** src/content/i18n/es.json: Starlight's own words in Spanish, where ours differ. */
 	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
@@ -1504,6 +1503,24 @@ export const collections = {
 		}).refine((g) => typeof g.cost === 'string' || g.rarity !== undefined, { message: 'rarity: is missing' }),
 	}),
 
+	/** src/content/cyberpunk/tech-upgrades.yaml (see its header): the Invented Tech Upgrades, in src/lib/cyberpunk/gear.ts. */
+	cpTechUpgrades: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/tech-upgrades.yaml'),
+		schema: z.strictObject({
+			name: text,
+			group: z.enum(TECH_UPGRADE_GROUPS),
+			/** What it goes on. */
+			fits: text,
+			/** Eurobucks on top of the item's own cost, or in words when it depends on something. */
+			cost: z.union([z.number().int().positive(), text]),
+			rarity: z.enum(RARITIES).optional(),
+			/** The black bar on its row. */
+			summary: text,
+			lore: text.optional(),
+			text,
+		}).refine((u) => typeof u.cost === 'string' || u.rarity !== undefined, { message: 'rarity: is missing' }),
+	}),
+
 	/** src/content/cyberpunk/drugs.yaml (see its header): the street drugs, in src/lib/cyberpunk/drugs.ts. */
 	cpDrugs: defineCollection({
 		loader: markdownListLoader('./src/content/cyberpunk/drugs.yaml', ['primary', 'secondary']),
@@ -1520,6 +1537,18 @@ export const collections = {
 			primary: text,
 			secondary: text,
 			html: z.object({ primary: z.string(), secondary: z.string() }),
+		}),
+	}),
+
+	/** src/content/cyberpunk/fashion.yaml (see its header): the fashion styles, in src/lib/cyberpunk/fashion.ts. */
+	cpFashion: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/fashion.yaml'),
+		schema: z.strictObject({
+			name: text,
+			/** The black bar on its row. */
+			look: text,
+			lore: text.optional(),
+			pieces: z.array(z.strictObject({ item: z.enum(FASHION_ITEMS), cost: z.number().int().positive(), text: text.optional() })),
 		}),
 	}),
 
@@ -1595,13 +1624,15 @@ export const collections = {
 		loader: markdownListLoader('./src/content/cyberpunk/vehicle-upgrades.yaml'),
 		schema: z.strictObject({
 			name: text,
+			group: z.enum(UPGRADE_GROUPS),
 			cost: z.number().int().positive(),
 			rarity: z.enum(RARITIES),
-			/** The Nomad Rank it needs. */
-			rank: z.number().int().min(1).max(10),
-			fits: z.enum(VEHICLE_GROUPS),
-			/** One line for the table. */
+			/** The Nomad Rank it needs. Left out for bicycles. */
+			rank: z.number().int().min(1).max(10).optional(),
+			fits: text.refine((f) => f in UPGRADE_FITS, { message: "isn't in UPGRADE_FITS (src/lib/cyberpunk/vehicle-groups.ts)" }),
+			/** The black bar on its row. */
 			summary: text,
+			lore: text.optional(),
 			text,
 		}),
 	}),

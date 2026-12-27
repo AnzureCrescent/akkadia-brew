@@ -6,6 +6,30 @@
 
 - date: 2026-12-27
   system: cyberpunk
+  title: Vehicle upgrades
+  link: /cyberpunk/vehicles/
+  note: "There are 63 upgrades now, 21 of them for bicycles, and you can filter them by the vehicle you have. Put a harpoon on your boat, make your car fly, or turn your bicycle into a glider. The vehicles link to the upgrades they come with."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Toys for High Rollers
+  link: /cyberpunk/gear/#gambling-and-cons
+  note: "Gear has five new things for a night at the casino: dice that land where you want, shades that count cards, a coin that makes people like you, a pocket watch that finds your crew, and cufflinks that explode."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: More weapon attachments
+  link: /cyberpunk/weapons/attachments/
+  note: "There are eight new attachments. The Short Magazine lets you reload with your Move Action, the Ammo Feed holds as much as four Extended Magazines, and the Defensive Guard lets you block with your own weapon. There's also Express Ammunition, an app that helps you install attachments, and a new page for Invented Tech Upgrades."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Fashion
+  link: /cyberpunk/fashion/
+  note: "Clothes have a page of their own now. The first style is High Roller Chic, for whoever wants to look like they own the casino, with what every piece costs, from the hat to the boots."
+
+- date: 2026-12-27
+  system: cyberpunk
   title: Sea vehicles
   link: /cyberpunk/vehicles/sea/
   note: "The last kind of vehicle is up: the Jetski, the Speedboat, the Cabin Cruiser and the Yacht. You buy the last two by the room, with at least two rooms."

@@ -154,6 +154,23 @@
     </tbody>
     </table>
 
+- name: Shotgun Rechamber
+  group: rebuilds
+  goes: [Shotgun, Exotic Ranged Weapons]
+  cost: 1000
+  rarity: V. Expensive
+  slots: 0
+  fits: All Ranged Weapons that fire slugs or shells, Exotic ones too
+  summary: +1d6 damage, but you need two hands and it never comes off
+  lore: |-
+    This is a last resort sorta thing, but if you got the eds to burn, burn ‘em now. Not like you’ll be living long enough to spend them somewhere else. I got a Deathstalker here for you to pair it with, too!
+  text: |-
+    Attaching it requires a DV17 Weaponstech Check. Once installed, it cannot be uninstalled.
+
+    This weapon’s damage increases by 1d6 to a maximum of 6d6 (or 5d6 when installed on a ROF 2 weapon) when fired in Single Shot or the Shotgun Shell Alternate Firing Mode. Unless installed in cyberware, this weapon must be fired with two hands, even if it was previously a one-handed weapon.
+
+    It can’t go on a Flamethrower with a [Volatile Fuel Mixture](/cyberpunk/tech-upgrades/#volatile-fuel-mixture).
+
 # Sights and scopes
 
 - name: Laser Sight
@@ -263,6 +280,18 @@
   text: |-
     You add +1 to Ranged Attack Checks made with the weapon. This doesn’t stack with the bonus from a [Smartgun Link](#smartgun-link). Unlike a Smartgun Link, the scope doesn’t need any cyberware to work, and it doesn’t make the weapon a Smartgun.
 
+- name: Targeting Scope, External
+  group: sights-and-scopes
+  goes: [Ranged Weapons]
+  cost: 500
+  rarity: Expensive
+  fits: All non-Exotic Ranged Weapons
+  summary: +1 to Aimed Shots, and it can fire Smart Ammunition with no cyberware
+  lore: |-
+    You wanna make sure you hit the guy, right? Well, I got a case of smart ammo and one of these. Assuming that is, that you didn’t shell out the dough for a full on implant.
+  text: |-
+    While installed, the user can fire [Smart Ammunition](/cyberpunk/weapons/ammunition/#smart-ammunition) from this weapon. All Aimed Shots made with this weapon gain a +1 Bonus. Does not stack with [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) cyberware.
+
 # Links and targeting
 
 - name: Smartgun Link
@@ -292,7 +321,7 @@
 
     It can hold three magazines at a time, each with a different ammo type. You can’t load two or more magazines of the same type into it. Once per Turn you can command your linked Agent to swap the currently loaded magazine with another one of them.
 
-    You can’t use an Extended or Drum Magazine while the Ammo Skip System is attached.
+    You can’t use an Extended Magazine, a Drum Magazine or an Ammo Feed while the Ammo Skip System is attached.
 
 - name: Desperado Link (SMG)
   group: links-and-targeting
@@ -394,6 +423,32 @@
   summary: Even more shots, on the Drum column of the Clip Chart
   text: |-
     The weapon holds as many shots as its Drum entry on the [Clip Chart](#clip-chart). A weapon can only have one clip attached at a time. While this is attached to a weapon, it can’t be concealed under clothing.
+
+- name: Short Magazine
+  group: magazines
+  goes: [Handguns, Shoulder Arms]
+  cost: 50
+  rarity: Costly
+  fits: All non-Exotic, non-explosive Ranged Weapons except Bows, Crossbows and Light Machine Guns
+  summary: Half the shots, but you can reload with your Move Action
+  lore: |-
+    Night City mercs tend to think bigger is better. But, a lot of the time, something more manageable does the job better. Just ask a eurosolo. You think that drum magazine won’t be bulging out of your coat when you go through a checkpoint?
+  text: |-
+    When installed, the weapon has a capacity equal to half of the standard capacity (rounding down), unless that weapon type already has a standard capacity of 4 or less. It’s the Short entry on the [Clip Chart](#clip-chart). Instead of spending their Action to reload this weapon, the user may instead spend their Move Action to use the Reload Action on this weapon. Incompatible with all other magazine attachments.
+
+- name: Ammo Feed
+  group: magazines
+  goes: [Handguns, Shoulder Arms, Launchers]
+  cost: 500
+  rarity: Expensive
+  fits: All non-Exotic Ranged Weapons except Bows, Crossbows and Light Machine Guns
+  summary: Four Extended Magazines in one, but it weighs like Flak armor and takes 10 Rounds to reload
+  lore: |-
+    If you still think bigger is better, then this is what you want. Best used on an ACPA or a weapon mount of some kind.
+  text: |-
+    When installed, the weapon has a capacity equal to 4 [Extended Magazines](#extended-magazine) of that weapon type. It’s the Ammo Feed entry on the [Clip Chart](#clip-chart). Unless mounted, a user without BODY 14 or higher is treated as wearing Flak armor for the purposes of penalties. This does not stack with any existing armor penalties.
+
+    Reloading a weapon with an Ammo Feed attachment takes 30 seconds (10 Rounds). While attached, the weapon cannot be concealed nor can it be installed into Pop-Up Cyberware without some kind of Tech Upgrade. Incompatible with all other magazine attachments.
 
 - name: Flared Magwell
   group: magazines
@@ -517,6 +572,30 @@
   text: |-
     As an Action, you can unfold the Bipod and rest it on a horizontal surface. The weapon counts as mounted until it’s moved, and moving it folds the Bipod by itself.
 
+- name: Traversable Bipod
+  group: handling-and-carrying
+  goes: [Shoulder Arms, Launchers, Light Machine Gun]
+  cost: 200
+  rarity: Premium
+  fits: All non-Exotic Two-Handed Ranged Weapons except Bows and Crossbows
+  summary: A Bipod that stays unfolded if you move 4 m/yds or less in a Turn
+  lore: |-
+    This’ll do you for a sniper, too, but’ll also work if you decide on an AR instead. Gives you some more mobility for just a bit extra. Worth it if you ask me.
+  text: |-
+    A Tech Upgraded [Bipod](#bipod). Instead of automatically folding when the user moves, it now only folds upon the user moving more than 4 m/yds in one Turn.
+
+- name: Improved Ergonomics
+  group: handling-and-carrying
+  goes: [Ranged Weapons]
+  cost: 100
+  rarity: Premium
+  fits: All non-Exotic Ranged Weapons
+  summary: Another +1 when you use LUCK
+  lore: |-
+    This case has your garden variety of ergonomic improvements. We’re talkin’ foregrips, stocks, you name it. A lot of my customers skip over these for a Smart Gun Link, but sometimes some extra control over your weapon will let you hit a shot you otherwise would’ve whiffed.
+  text: |-
+    When the user spends at least one point of LUCK on an Attack Check made with this weapon, they gain an additional +1 Bonus to that Attack Check. It stacks with a weapon that already gives you a bonus like this one.
+
 - name: Folding Action
   group: handling-and-carrying
   goes: [Very Heavy Pistol, Heavy SMG]
@@ -599,3 +678,23 @@
   summary: Ignores armor lower than SP7
   text: |-
     Damage dealt by the user’s melee attacks with this weapon ignores the target’s armor entirely if it is lower than SP7.
+
+- name: Defensive Guard
+  group: melee-weapons
+  goes: [Melee Weapons]
+  cost: 50
+  rarity: Costly
+  fits: All Melee Weapons
+  summary: Block melee attacks with your own Melee Weapon Check
+  text: |-
+    Must be applied with a DV17 Weaponstech or Melee Weapon Check. Allows the user to ‘block’ incoming attacks made with the Melee Weapon Skill with a contested Melee Weapon Check. If applied to an Excellent Quality Weapon, you gain a +1 to this Check. If installed on a Poor Quality Weapon, Critical Failures on this Check ‘jam’ the Weapon.
+
+- name: Improved Grip
+  group: melee-weapons
+  goes: [Melee Weapons]
+  cost: 100
+  rarity: Premium
+  fits: All Melee Weapons
+  summary: Another +1 when you use LUCK
+  text: |-
+    Must be applied with a DV17 Weaponstech or Melee Weapon Check. When the user spends at least one point of LUCK on an Attack Check made with this weapon, they gain an additional +1 Bonus.

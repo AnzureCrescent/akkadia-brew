@@ -21,16 +21,21 @@ const types = RANGED_TYPES.filter((t) => !of || page(t) === of);
 		<div class="ab-gun ab-gun--clips">
 			<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
 				<span>Type</span>
+				<span>Short</span>
 				<span>Standard</span>
 				<span>Extended</span>
 				<span>Drum</span>
+				<span>Ammo Feed</span>
 			</div>
 			{types.filter((t) => t.extended !== null).map((t) => (
 				<div class="ab-gun__row">
 					<span class="ab-gun__name">{t.name}</span>
+					{/* Half, except for the ones with 4 shots or fewer. It doesn't go on the explosive ones. */}
+					<span data-l="Short">{t.features === 'Explosive' ? 'N/A' : t.shots! > 4 ? Math.floor(t.shots! / 2) : t.shots}</span>
 					<span data-l="Standard">{t.shots}</span>
 					<span data-l="Extended">{t.extended}</span>
 					<span data-l="Drum">{t.drum}</span>
+					<span data-l="Ammo Feed">{t.extended! * 4}</span>
 				</div>
 			))}
 		</div>

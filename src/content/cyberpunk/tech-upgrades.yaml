@@ -1,0 +1,24 @@
+# The Invented Tech Upgrades, on /cyberpunk/tech-upgrades/. Each one is a row that opens to its block. See src/lib/cyberpunk/gear.ts.
+#   name:     the upgrade
+#   group:    the group it shows in (TECH_UPGRADE_GROUPS in src/lib/cyberpunk/tech-upgrade-groups.ts)
+#   fits:     what it goes on
+#   cost:     eurobucks, on top of what the item costs, or in words when it depends on something
+#   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
+#             Luxury), which is separate from the cost
+#   summary:  the black bar on its row (What it does)
+#   lore:     its description, in italics (a blank line starts a paragraph; optional)
+#   text:     the rules. Only what the labels above don't say.
+# Text can use *italics*, **bold** and links. Upgrades show in the order they are in here, inside their group.
+
+# Weapons
+
+- name: Volatile Fuel Mixture
+  group: weapons
+  fits: Flamethrowers
+  cost: 1000
+  rarity: V. Expensive
+  summary: The Flamethrower halves SP, like a melee weapon
+  lore: |-
+    You know, this won’t help you kill that councilman. Unless- Man, don’t go so fucking loud. This is exclusive stuff too, you’ll trace this back to me!
+  text: |-
+    When fired in the Shotgun Shell Alternate Firing Mode, the Flamethrower now halves SP like a melee weapon. Incompatible with the [Shotgun Rechamber](/cyberpunk/weapons/attachments/#shotgun-rechamber).

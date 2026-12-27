@@ -1,0 +1,83 @@
+---
+/**
+ * The fashion styles, as the rows and blocks of the weapons (WeaponTable.astro): the name, what its pieces cost and the
+ * words that sum it up, and open, the description in italics and a table with every piece. There are few enough to need
+ * no search, so opening one from a link is in here, like the drugs (DrugTable.astro). The data is
+ * src/content/cyberpunk/fashion.yaml. CSS: .ab-gun--gear, .ab-gunsheet and .ab-fashion, theme.css section 25.
+ */
+import { getFashion } from '../../lib/cyberpunk/fashion';
+import { eb } from '../../lib/cyberpunk/hq';
+
+const styles = await getFashion();
+---
+
+<div class="ab-gun ab-gun--attach ab-gun--gear" data-fashion-table>
+	<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
+		<span>Style</span>
+		<span>Cost per Piece</span>
+	</div>
+	{
+		styles.map((s) => (
+			<details class="ab-gun__item" id={s.anchor}>
+				<summary>
+					<span class="ab-gun__row">
+						<span class="ab-gun__name">{s.name}</span>
+						<span data-l="Cost">
+							<span>{s.from === s.to ? eb(s.from) : `${eb(s.from)} to ${eb(s.to)}`}</span>
+						</span>
+					</span>
+					<span class="ab-gun__bar">
+						<b>Look:</b> {s.look}
+					</span>
+					<span class="ab-gun__close">
+						<span class="sr-only">Close {s.name}</span>
+						<span aria-hidden="true">−</span>
+					</span>
+				</summary>
+				<div class="ab-gunsheet">
+					<h3>{s.name}</h3>
+					{s.lore?.split(/\n\s*\n/).map((p) => (
+						<p class="ab-gunsheet__lore">{p}</p>
+					))}
+					<p class="ab-fashion__look">
+						<b>Look:</b> {s.look}
+					</p>
+					<table class="ab-fashion">
+						<thead>
+							<tr>
+								<th scope="col">Item</th>
+								<th scope="col">Cost</th>
+								{s.pieces.some((p) => p.text) && <th scope="col">Description</th>}
+							</tr>
+						</thead>
+						<tbody>
+							{s.pieces.map((p) => (
+								<tr>
+									<th scope="row">{p.item}</th>
+									<td>{eb(p.cost)}</td>
+									{s.pieces.some((x) => x.text) && <td>{p.text}</td>}
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	const open = () => {
+		const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+		if (!(target instanceof HTMLDetailsElement) || !target.closest('[data-fashion-table]')) return;
+		target.open = true;
+		target.scrollIntoView({ block: 'start' });
+	};
+	// The address doesn't change when the same link is pressed again, after closing the style.
+	document.addEventListener('click', (e) => {
+		const link = e.target instanceof Element && e.target.closest('a');
+		if (link && link.hash && link.hash === location.hash && link.pathname === location.pathname) open();
+	});
+	window.addEventListener('hashchange', open);
+	open();
+</script>

@@ -1,12 +1,51 @@
 ---
 title: Vehicle upgrades
-description: The server's own vehicle upgrades for Cyberpunk RED, with the Nomad Rank they need and their costs.
+description: The vehicle and bicycle upgrades for Cyberpunk RED on this server, with what they fit, the Nomad Rank they need and their costs.
 ---
 
 import VehicleUpgrades from '~/components/cyberpunk/VehicleUpgrades.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
 
-{/* The upgrades come from src/content/cyberpunk/vehicle-upgrades.yaml. */}
+{/* The upgrades come from src/content/cyberpunk/vehicle-upgrades.yaml. The groups show in the order they are in here. */}
 
-These are our own vehicle upgrades, on top of what’s in the books. A Nomad can pick one with their Moto Role Ability once they have the Rank it needs. You can only put the same upgrade on a vehicle once, unless it says otherwise. Open a row to read its rules.
+A Nomad can pick one with their Moto Role Ability once they have the Rank it needs. Unless stated otherwise, an option can only be taken once per vehicle.
 
-<VehicleUpgrades />
+These upgrades are also rarely sold on the open market (increase the Streetwise Check to one category up). Rank 1 Upgrades are sold at Very Expensive (1,000eb). Rank 2 to 10 Upgrades are sold at Luxury (5,000eb), except the [AV-4 Engine Upgrade](#av-4-engine-upgrade), which costs 20,000eb.
+
+<WeaponTools show="vehicle upgrades" />
+
+## Armor and protection
+
+<VehicleUpgrades group="armor-and-protection" />
+
+## Weapons
+
+<VehicleUpgrades group="weapons" />
+
+## Speed and handling
+
+<VehicleUpgrades group="speed-and-handling" />
+
+## Air and water
+
+<VehicleUpgrades group="air-and-water" />
+
+## Security and electronics
+
+<VehicleUpgrades group="security-and-electronics" />
+
+## Room and storage
+
+<VehicleUpgrades group="room-and-storage" />
+
+## Bicycle upgrades
+
+<div class="ab-gunrules">
+
+You aren’t limited to the stock model when it comes to your [bicycle](/cyberpunk/vehicles/land/#bicycles). You can choose to upgrade it right at purchase or take it back to Yang’s Wheels or your local Tech for an upgrade further down the line. The following upgrades are available. **A bicycle can only benefit from one of each type of upgrade.**
+
+</div>
+
+<VehicleUpgrades group="bicycle-upgrades" />
+
+<p class="ab-table-note">Some of these are adapted from the Cyberpunk RED core book, Black Chrome and other official Cyberpunk RED releases.</p>

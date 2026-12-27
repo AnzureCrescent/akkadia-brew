@@ -1,21 +1,670 @@
 # The vehicle upgrades, on /cyberpunk/vehicles/. Each row opens to its rules. See src/lib/cyberpunk/vehicles.ts.
-#   name:     the upgrade
-#   rank:     the Nomad Rank it needs
-#   cost:     eurobucks (Rank 1 upgrades are 1,000eb, Rank 2 to 10 are 5,000eb)
+#   name:     the upgrade. The vehicles that name it in vehicles.yaml link here by themselves.
+#   group:    its heading on the page (src/lib/cyberpunk/vehicle-groups.ts)
+#   rank:     the Nomad Rank it needs. Leave it out for bicycles, which Nomads can't upgrade
+#   cost:     eurobucks (Rank 1 upgrades are 1,000eb, Rank 2 to 10 are 5,000eb, and the AV-4 Engine is 20,000eb)
 #   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
 #             Luxury). It is separate from the cost.
-#   fits:     the vehicles it can go on, which is its group in the table (VEHICLE_GROUPS in src/content.config.ts)
-#   summary:  one line for the table
+#   fits:     the vehicles it can go on (UPGRADE_FITS in vehicle-groups.ts, which the "For any vehicle" filter reads)
+#   summary:  the black bar on its row
+#   lore:     its description, in italics, if it has one
 #   text:     the rules
-# Text can use *italics*, **bold** and links. Upgrades show in the order they are in here.
+# Text can use *italics*, **bold** and links; lore can't. Upgrades show in the order they are in here.
+
+- name: Armored Chassis
+  group: armor-and-protection
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: All vehicles
+  summary: SP13 for the vehicle, but not for its glass
+  text: |-
+    Armors the vehicle at SP13. Doesn’t affect the vehicle’s glass.
+
+- name: Bulletproof Glass
+  group: armor-and-protection
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles
+  summary: 'Glass becomes cover: 15 HP, or 30 HP with a second one'
+  text: |-
+    Instead of providing no protection, all glass on the vehicle is now considered to be cover: Thin Bulletproof Glass (15 HP). If upgraded a second time, it becomes Thick Bulletproof Glass (30 HP). All windows on the vehicle sustain damage individually.
+
+- name: Bulwark Armor
+  group: armor-and-protection
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: All vehicles except Bikes, Jetskis and Gyrocopters
+  summary: '+2 SP, then +3 for each more, and slower each time'
+  lore: |-
+    When punknaughts roam and GunMart rockets fly, you can’t rely on basic repurposed 4CW armor paneling to protect your expensive ride. Add some extra layers, spacing, and slopes, and then you’re ready to resist the (relatively) big guns.
+  text: |-
+    **Requires Heavy Chassis and Armored Chassis.** Increases the vehicle’s SP by 2. Can be installed multiple times, with each subsequent installment increasing the amount of SP provided by 3 (2, then 5, then 8, then 11, and so on).
+
+    Each one reduces the vehicle’s MOVE by 5 and its Narrative Speed by 20 MPH / 32 KPH, down to a minimum of MOVE 8 and a Narrative Speed of 12 MPH / 19 KPH. Once the vehicle is at MOVE 8, you can’t install another one.
+
+- name: Hazmat Protection
+  group: armor-and-protection
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles except Bikes, Jetskis and Gyrocopters
+  summary: Closed doors and windows keep out radiation, chemicals and germs
+  text: |-
+    While the vehicle’s doors and windows are closed, the vehicle’s interior is protected from radiation, harmful chemicals, and harmful biological agents.
+
+- name: Heavy Chassis
+  group: armor-and-protection
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles except Bikes, Jetskis and Gyrocopters
+  summary: '+20 SDP, tows up to 10 tons, and other upgrades need it'
+  text: |-
+    Adds 20 SDP to the vehicle. This doesn’t affect the vehicle’s glass. A vehicle with this upgrade can tow up to 10 tons. It might even have a large tow cable, appearance-wise. This upgrade is a prerequisite for some of the heavier duty vehicle upgrades.
+
+- name: Roll Cage
+  group: armor-and-protection
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All land vehicles
+  summary: Always lands on its wheels, with no Whiplash inside
+  text: |-
+    The vehicle’s cabin is suspended from its drivetrain, insulating it from sudden impacts it suffers while it rights itself. A vehicle with a Roll Cage will always land on its wheels, ready to continue driving regardless of rollover crashes. The passengers inside do not suffer Whiplash when the vehicle is involved in a crash. **This Vehicle Upgrade provides no benefits if the vehicle has a Heavy Chassis.**
+
+- name: Shock Absorption Plating
+  group: armor-and-protection
+  rank: 3
+  cost: 5000
+  rarity: Luxury
+  fits: All vehicles
+  summary: Half damage from crashes
+  text: |-
+    The chassis is reinforced against collisions, halving any crash damage the vehicle takes. **Requires Heavy Chassis.**
+
+- name: Thunder Run Heavy Armored Chassis
+  group: armor-and-protection
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: All vehicles
+  summary: SP15 for the vehicle, but not for its glass
+  text: |-
+    Armors the vehicle at SP15. Doesn’t affect the vehicle’s glass. A vehicle’s SP is determined by the highest SP in that location and does not stack. All vehicle armor is ablated at the same time. **Requires Heavy Chassis.**
+
+- name: Combat Plow
+  group: weapons
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All land and sea vehicles except Bikes and Jetskis
+  summary: Ram things with no damage to you, and +2d6 with NOS
+  text: |-
+    Whenever you slam the front of the vehicle into a piece of cover, another vehicle, or an unlucky pedestrian, your vehicle doesn’t take any damage and nobody in your vehicle suffers the Whiplash Critical Injury. If your vehicle was boosted by NOS on the Turn when you slammed the front of your vehicle into a piece of cover, other vehicle, or unlucky pedestrian, damage dealt by your vehicle’s ramming increases by 2d6.
+
+- name: Deployable Spike Strip
+  group: weapons
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All Groundcars
+  summary: 4d6 to the weak point of whoever is right behind you
+  text: |-
+    Can be deployed by the driver as an Action. When deployed, any closely trailing vehicles with tires must make a DV17 Drive Land Vehicle Check. Should they fail the Check, their vehicle takes 4d6 damage to its weak point (damage that gets through any vehicle’s SP is multiplied by 2). Replacement spike strips are 10eb (Cheap). Multiple upgrades increase the amount of spike strips that can be deployed before the mechanism needs to be reloaded, which can’t happen while the vehicle is moving.
+
+- name: Enhanced Heavy Weapon Interface
+  group: weapons
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles
+  summary: The driver fires the mounted weapons with Interface Plugs
+  text: |-
+    All Vehicle Heavy Weapon Mounts on the vehicle are outfitted with an enhanced Interface Plug integration, allowing the pilot/driver to operate them while driving with Interface Plugs and make use of any [Smartgun Links](/cyberpunk/weapons/attachments/#smartgun-link) mounted weapons may have. A Vehicle Heavy Weapon Mount controlled by the driver/pilot cannot be controlled by anyone else in the vehicle. Transferring control to or from the driver/pilot takes an Action, which can be performed by the driver/pilot or whoever is sitting in the gunner seat if the driver/pilot allows. **Requires Vehicle Heavy Weapon Mount.**
+
+- name: Fortified Firepower
+  group: weapons
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: All vehicles except Bikes, Jetskis and Gyrocopters
+  summary: A vehicle weapon gets damage, ablation, +1 to hit or an Attachment Slot
+  lore: |-
+    “Yes officer, I’m aware the window tint is too dark. Oh the cannon? Made it myself. Just takes some screws, a blowtorch, a leftover hover-panzer, a few hours, and old fashioned ingenuity. Anybody can do it.” — Anonymous Night City Resident
+  text: |-
+    **Requires Heavy Chassis.** Upgrades one of the vehicle’s installed weapons (Onboard Flamethrower, Onboard Machine Gun, Onboard Rocket Pod, or Vehicle Heavy Weapon Mount) with one of the following enhancements:
+
+    | Pick | What it does |
+    | --- | --- |
+    | Damage | Deals 1d6 additional damage in Single Shot, and any Autofire Rating it has is increased by 1. |
+    | Rending | Any ablation the weapon deals is increased by 1. |
+    | Targeting | Any user firing the weapon gains a +1 bonus to the Attack Check to do so. |
+    | Capacity | The weapon/mount gains an Attachment Slot, which can accept any valid Attachments. For Vehicle Heavy Weapon Mounts, Attachments installed into the mount apply to any installed weapon, but do not consume an Attachment Slot on the weapon itself. |
+
+    The provided enhancement is chosen at the time of installment and cannot be changed without uninstalling this upgrade, which causes it to become Damaged and thus must be repaired before it can be installed again. This can be installed multiple times, and apply multiple enhancements to a single weapon, but each enhancement only once per weapon. For Vehicle Heavy Weapon Mounts, the enhancements only apply to a weapon while it is installed, and do not modify the weapon itself.
+
+- name: Heavy Harpoon System
+  group: weapons
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: All vehicles except Bikes, Jetskis and Gyrocopters
+  summary: 5d6, halves armor, and can drag the target to you with a cable
+  text: |-
+    An Exotic Crossbow, incapable of making Aimed Shots. It is fired with the Heavy Weapons Skill instead of the Archery Skill. Instead of arrows, this weapon can only fire harpoons. Each harpoon costs 10eb (Cheap). Before the weapon can be fired, a harpoon must be loaded, which takes an Action. When fired, it deals 5d6 damage and ignores half of the defender’s armor. If recovered, a fired harpoon can be reloaded into the Heavy Harpoon System. Firing this weapon requires it to be mounted on a vehicle. **Requires Heavy Chassis.**
+
+    Optionally, each harpoon can be attached with 50 m/yds of steel cable (25 HP), costing 50eb (Costly). A target hit by this harpoon is connected to the vehicle via the steel cable. At the start of each Round, the target will be pulled 10 m/yds closer to the vehicle. If the target is larger, the vehicle is pulled towards it instead. Destroying the steel cable or loading a new harpoon ends the connection.
+
+- name: Minelayer
+  group: weapons
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles
+  summary: Drops the mine you loaded next to the vehicle
+  text: |-
+    A mine launcher is added to the vehicle. Land and sea vehicles mount it on the rear, and air vehicles mount it underneath. One [Directional Charge](/cyberpunk/gear/#directional-charge), [Proximity Charge](/cyberpunk/gear/#proximity-charge), or [Timed Charge](/cyberpunk/gear/#timed-charge) can be loaded in the Minelayer as part of the Demolitions Skill Check to set it. The driver can fire it using their Action. When the Minelayer is fired, the charge is deployed immediately adjacent to the vehicle in the direction it is mounted and will detonate when its trigger condition is met. Motion-sensitive triggers are not activated by being dropped, but they may land on a moving target. Charges dropped from an aircraft will immediately fall to the ground at a rate of 40 m/yds per turn at the end of the driver/pilot’s turn; directional charges may be oriented in any direction, chosen when the charge is set.
+
+- name: Mounted Weapon Auto-Feeder
+  group: weapons
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: All vehicles
+  summary: Doubles a mounted weapon’s magazine and reloads it by itself
+  text: |-
+    An autoloader is installed into any one currently-installed mounted weapon with a magazine. This weapon’s magazine capacity is doubled, or treated as a Drum Magazine if it would be greater. When the weapon runs out of ammunition, the autoloader reloads it over the course of two turns, even if it is normally incapable of being reloaded while the vehicle is in operation. This cannot be sped up in any way.
+
+- name: Onboard Flamethrower
+  group: weapons
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles
+  summary: A Flamethrower the driver fires with their Action
+  text: |-
+    A Flamethrower you can mount front, side, or back-facing on the exterior of a vehicle. The driver can fire it using their Action. Cannot be reloaded while driving. Weapon cannot be removed and cannot accept weapon attachments.
+
+    Multiple upgrades can be installed.
+
+- name: Onboard Machine Gun
+  group: weapons
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles
+  summary: An Assault Rifle with 30 rounds, Autofire only, that the driver fires
+  text: |-
+    An Assault Rifle with 30 rounds only capable of using Autofire that you can mount front facing on the exterior of a vehicle. The driver can fire it using their Action. Cannot be reloaded while driving. Weapon cannot be removed and cannot accept weapon attachments.
+
+    Multiple upgrades can be installed.
+
+- name: Onboard Melee Weapon
+  group: weapons
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All land and sea vehicles
+  summary: A Very Heavy Melee Weapon the driver attacks with
+  text: |-
+    A Very Heavy Melee Weapon you can mount front, side, or back facing on the exterior of a vehicle. The driver can attack with it using their Action. Weapon cannot be removed. Multiple upgrades can be installed.
+
+- name: Onboard Rocket Pod
+  group: weapons
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: All vehicles except Bikes, Jetskis and Gyrocopters
+  summary: A Rocket Launcher with 3 rockets that the driver fires
+  text: |-
+    A Rocket Launcher with a drum of three rockets that you can mount front facing on the exterior of a vehicle. The driver can fire it using their Action. Cannot be reloaded while driving. Weapon cannot be removed and cannot accept weapon attachments.
+
+    Multiple upgrades can be installed, but what job requires more than three rockets...? **Requires Heavy Chassis.**
+
+- name: Vehicle Heavy Weapon Mount
+  group: weapons
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: All vehicles except Bikes, Jetskis and Gyrocopters
+  summary: A seat becomes a mount for any two-handed ranged weapon
+  text: |-
+    Upgrade transforms one of the vehicle’s seats into a swiveling mount for any two-handed ranged weapon, which can be fired by a passenger using their Action. The passenger also can reload this mounted weapon while the vehicle is in motion. This weapon can be removed or reinstalled using an Action. The first time a Nomad upgrades one of their vehicles with one of these, their Family will include with it a [Tsunami Arms Helix](/cyberpunk/weapons/machine-guns/#tsunami-arms-helix), Rhinemetall EMG-86 Railgun, or [Militech “Cowboy” U-56 Grenade Launcher](/cyberpunk/weapons/heavy-weapons/#militech-cowboy-u-56-grenade-launcher) as a gift, but all others are up to the Nomad to source. If the vehicle has Bulletproof Glass, a bubble of the same glass protects the gunner.
+
+    Multiple upgrades can only be installed on Cabin Cruisers, Yachts, Aerozeps, and Groundcars that already have the Housing Capacity Upgrade installed. **Requires Heavy Chassis.**
+
+- name: Enhanced Airframe/Aquatic Interface Plug Integration
+  group: speed-and-handling
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: Gyrocopters and Jetskis
+  summary: With Interface Plugs and REF 8, you dodge attacks while you drive
+  text: |-
+    When you use your Interface Plugs to operate your Gyrocopter or Jetski with this upgrade, if you can dodge bullets (REF 8 or higher), and you, a passenger on your vehicle, or your vehicle are targeted by an attack that you could dodge or otherwise avoid on foot, you can attempt to dodge or avoid that attack with your Evasion Skill, just like you would if you were on foot. Your choice to dodge “becomes” the chosen defense of your passenger automatically. In the case of an explosive or other area attack, your vehicle swerves out of its range if you successfully dodge, just as such an effect would cause you to do if you were on foot.
+
+- name: Enhanced Interface Plug Integration
+  group: speed-and-handling
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: All Bikes
+  summary: With Interface Plugs and REF 8, you dodge attacks while you ride
+  text: |-
+    When you use your Interface Plugs to drive your bike with this upgrade, if you can dodge bullets (REF 8 or higher), and you, a passenger on your bike, or your bike are targeted by an attack that you could dodge or otherwise avoid on foot, you can attempt to dodge or avoid that attack with your Evasion Skill, just like you would if you were on foot. Your choice to dodge “becomes” the chosen defense of your passenger automatically. In the case of an explosive or other area attack, your bike swerves out of its range if you successfully dodge, just as such an effect would cause you to do if you were on foot.
+
+- name: High Performance Tuning
+  group: speed-and-handling
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles
+  summary: '+10 MOVE and 50% more Narrative Speed'
+  text: |-
+    The vehicle’s engine is enhanced for a higher top speed. Its Combat Speed increases by 10 MOVE, and its Narrative Speed increases by 50% of its unmodified speed. **This Vehicle Upgrade provides no benefits if the vehicle has a Heavy Chassis.** It cannot be installed on the Zonda Metrocar.
+
+- name: NOS
+  group: speed-and-handling
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles
+  summary: Use your Action for an extra Move Action, once per day per tank
+  text: |-
+    A burst of power when you need it. Allows you to use your Action to use an additional Move Action when driving a vehicle. Each tank of NOS can be used once per day. Each additional upgrade adds an additional tank. The tanks capture nitrogen and oxygen from the air and synthesize nitrous oxide on their own, never needing refilling.
+
+- name: Omni-Wheels
+  group: speed-and-handling
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All land vehicles
+  summary: Drives in any direction without turning
+  text: |-
+    The vehicle’s drivetrain and wheel arches are redesigned to accommodate special wheels that allow you to drive in any direction without turning. Make strafing runs\! Parallel park with ease\! You’re still bound by momentum, though. GMs should consider your new movement capabilities when calling for Maneuver Checks.
+
+- name: AV-4 Engine Upgrade
+  group: air-and-water
+  rank: 7
+  cost: 20000
+  rarity: Luxury
+  fits: All land vehicles
+  summary: Your ride flies like an AV-4
+  text: |-
+    This upgrade adds a vectored thrust turbofan engine to the vehicle, allowing flight\! As far as movement is concerned, treat the vehicle as an [AV-4](/cyberpunk/vehicles/air/#av-4-multipurpose-aerodyne) while it is in the air. The vehicle is piloted using the Pilot Air Vehicle Skill instead of the Drive Land Vehicle Skill when it is in the air.
+
+- name: Dolphin Pads
+  group: air-and-water
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All air vehicles
+  summary: Lands on water and takes off from it
+  text: |-
+    Large pontoons are attached to the aircraft’s landing gear, allowing it to land on and take off from water. While on water, it has a Combat Speed of 5 MOVE and a Narrative Speed of 10 MPH / 16 KPH.
+
+- name: Gliding System
+  group: air-and-water
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All land and air vehicles
+  summary: If it falls, it glides down and nobody gets hurt
+  text: |-
+    A quick-deploy glider/autogyro system that activates automatically when the vehicle begins falling. (Diving in an aircraft does not activate it.) While the system is active, the vehicle falls 20 m/yds per turn and continues in whatever direction it was heading relative to the ground when the system activated, at the same speed. Upon contact with the ground, the vehicle and those inside are not harmed, and the vehicle comes to a stop. **This Vehicle Upgrade provides no benefits if the vehicle has a Heavy Chassis.**
+
+- name: Hover Upgrade
+  group: air-and-water
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: All land vehicles
+  summary: Travels over water like a Cabin Cruiser
+  text: |-
+    This upgrade installs a series of powerful fans onto the base of the vehicle that allow it to travel across the surface of the water at the speed of a [Cabin Cruiser](/cyberpunk/vehicles/sea/#cabin-cruiser).
+
+- name: Hydroplane System
+  group: air-and-water
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All land vehicles
+  summary: Crosses water in a straight line at top speed
+  text: |-
+    While moving at its top speed, the vehicle can continue in a straight line across the surface of water. Doing so requires a DV15 Maneuver Check from the driver each turn the vehicle is on water. The GM may determine a body of water is too large to cross in this manner, but anything smaller than a large lake is typically small enough to cross. **This Vehicle Upgrade provides no benefits if the vehicle has a Heavy Chassis.**
+
+- name: Submersible Conversion
+  group: air-and-water
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: All sea vehicles except Submarines and Jetskis
+  summary: Goes underwater
+  text: |-
+    The watercraft’s chassis is redesigned with watertight seals and an air supply for underwater operation. Vehicles with this upgrade have a Combat Speed of 10 MOVE and a Narrative Speed of 15 MPH / 24 KPH while underwater.
+
+- name: Cloaking Accelerator
+  group: security-and-electronics
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles
+  summary: The Security Upgrade’s cloak takes 30 seconds, or 9 with a second one
+  text: |-
+    If installed into a vehicle with a Security Upgrade, this upgrade reduces the time required for the cloaking system to engage from 1 minute to 30 seconds. A second installation of this upgrade reduces it further to 9 seconds.
+
+- name: Communications Center
+  group: security-and-electronics
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles
+  summary: A console with an Agent, radios, scramblers and tracers
+  text: |-
+    Easily accessible touchscreen console with onboard Agent and storage space loaded with removable tech: 6 [Radio Communicators](/cyberpunk/gear/#radio-communicator), 6 [Scrambler/Descramblers](/cyberpunk/gear/#scrambler-descrambler), a [Radio Scanner/Music Player](/cyberpunk/gear/#radio-scanner-music-player), a [Homing Tracer](/cyberpunk/gear/#homing-tracer) with 6 button-sized linked tracers, and an [Audio Recorder](/cyberpunk/gear/#audio-recorder).
+
+- name: Radar/Sonar Countermeasures
+  group: security-and-electronics
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: All vehicles
+  summary: Radar and sonar can’t detect it
+  text: |-
+    The vehicle’s chassis is upgraded with radar/sonar baffling materials and/or contours. It cannot be detected by a Radar/Sonar System. It’s still visible, though.
+
+- name: Radar/Sonar System
+  group: security-and-electronics
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles
+  summary: Shows every vehicle moving within 1 mile
+  text: |-
+    The vehicle is outfitted with a radar and/or sonar system for detecting large, fast-moving objects. A screen inside the vehicle displays the direction and speed of all vehicles or vehicle-sized objects moving within 1 mile, but the system cannot detect people on foot or small vehicles such as a motorcycle or jetski, and it is blocked by cover and terrain features. Using radar requires contact with the air, and using sonar requires contact with the water; you cannot detect anything underwater from the air or on land, and you cannot detect anything above water while underwater.
+
+- name: Security Upgrade
+  group: security-and-electronics
+  rank: 5
+  cost: 5000
+  rarity: Luxury
+  fits: All vehicles
+  summary: DNA locks that shock thieves, and a cloak while it stays still
+  text: |-
+    Replaces all the locks on the vehicle with DNA locks, which can be set up to accept a thumbprint, iris scan, blood sample, or any other desired biometric method. Such a lock cannot be unlocked without either its biometric key or a DV17 Electronics/Security Tech Check.
+
+    A person who presents an inaccurate biometric key, or fails a Check to open one of the locks without the correct biometric key is struck as if they had been hit in the body by a [Stun Baton](/cyberpunk/weapons/melee/#stun-baton) if they are within 2 m/yds of the vehicle.
+
+    Additionally, the Security Upgrade adds a cloaking feature to the vehicle, allowing it to hide itself from all but a DV17 Perception Check, assuming it remains still. System takes a minute to engage, and operates by taking a video of the vehicle’s surroundings and projecting it on the surface of the vehicle in real time, aided in part by nanomachines which cover hard-to-reach areas.
+
+- name: Smart Vehicle System
+  group: security-and-electronics
+  rank: 3
+  cost: 5000
+  rarity: Luxury
+  fits: All vehicles
+  summary: The vehicle drives itself
+  text: |-
+    This upgrade adds a 6-floor NET Architecture to the vehicle’s cybermodem complete with a Demon programmed to pilot the vehicle following instructions sent by the user’s linked Agent or by voice commands. Linking your Agent or transferring to a new one takes 5 minutes, during which time you must be within 6 m/yds of the vehicle. Only one Agent can be linked at a time. The layout of the Architecture is described below. Features can be added to the NET Architecture following the rules and price guidelines in the core book (see CP:R pages 217-218). The Demon and Control Node can be replaced with better versions, but the Smart Vehicle System will not operate without a Control Node to control the vehicle and a Demon to operate it. The Demon is only capable of Normal Driving and cannot make Maneuver Checks, though it is always capable of take-off and landing under standard conditions. It will follow all traffic laws. Navigation relies on GPS data provided by the user’s linked Agent. A Smart Vehicle System cannot be Countered by Electronics/Security Tech.
+
+    | Floor | Smart Vehicle Default Architecture |
+    | --- | --- |
+    | 1 to 4 | Empty |
+    | 5 | Control Node, DV6. Vehicle control |
+    | 6 | Imp |
+
+- name: SovOil Spectrum SmartPaint™
+  group: security-and-electronics
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles
+  summary: Changes color and pattern with an Action
+  text: |-
+    Cosmetic upgrade allows color and pattern changes to be made as an Action.
 
 - name: Cyber-Chimp Release System
   rank: 5
   cost: 5000
   rarity: Luxury
+  group: room-and-storage
   fits: All vehicles except Bikes, Jetskis and Gyrocopters
-  summary: A button that lets a Cyber-Chimp out of your car.
+  summary: A button that lets a Cyber-Chimp out of your car
   text: |-
     A hatch containing a [Cyber-Chimp](/cyberpunk/cyberpets/#cyber-chimp) (included) that can be released with a button installed in the front console of the vehicle. Pressing the button takes an Action, and from then on the Cyber-Chimp acts on its own turns.
 
     If the Cyber-Chimp is damaged or destroyed, it will be repaired when the vehicle is fully repaired normally. It still requires the Lifestyle of a Cyber-Chimp, but it sleeps in the hatch, so it doesn’t take a bed in your Housing.
+
+- name: Housing Capacity
+  group: room-and-storage
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: Aerozeps, AV-4s, Cabin Cruisers, Groundcars and Yachts
+  summary: A bed, a toilet, a shower and a kitchen, or one more room
+  text: |-
+    When installed in a Groundcar or AV-4, this upgrade adds a sleeping area with 1 bed, a toilet, a shower, and a small kitchen to the vehicle, turning it into a Kombi. When installed in a Cabin Cruiser, Yacht, or Aerozep, the upgrade instead adds one room to the vehicle.
+
+    **Requires a Heavy Chassis on Compact Groundcar and High Performance Groundcar.**
+
+- name: Seating Upgrade
+  group: room-and-storage
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles
+  summary: '+2 seats, and any seat can be an ejector seat'
+  text: |-
+    Adds two seats to the vehicle. If desired, these extra seats can come in a sidecar, which can be fully enclosed with the same glass as the rest of the vehicle, with side windows optional. Additionally, any seats in a vehicle with this upgrade can be rigged as ejector seats, firing the contents of the seat 10 m/yds into the air above the vehicle, through a trapdoor mechanism in the ceiling of the vehicle, if needed.
+
+    An ejected passenger struck by a helicopter blade during such an ejection takes damage as if they had been struck by a Very Heavy Melee Weapon. Typically, these ejection seats are rigged with parachutes, but these could always be removed.
+
+    This upgrade can be taken multiple times for all vehicles except Bikes, Jetskis, and Gyrocopters.
+
+- name: Smuggling Upgrade
+  group: room-and-storage
+  rank: 1
+  cost: 1000
+  rarity: V. Expensive
+  fits: All vehicles
+  summary: Two Hidden Holsters and a big hidden space
+  text: |-
+    Upgrades the vehicle with two onboard [Hidden Holsters](/cyberpunk/cyberware/external/#hidden-holster) (exactly the same rules-wise as the Cyberware of the same name) which provide the driver and one passenger with an easily accessible concealed weapon, and one large space hidden somewhere within the vehicle for smuggling purposes. These spaces can only be discovered with a DV17 Conceal/Reveal Object Check.
+
+    This upgrade can be taken multiple times with all vehicles except Bikes, Jetskis, and Gyrocopters.
+
+- name: Bottle Dynamo
+  group: bicycle-upgrades
+  cost: 20
+  rarity: Everyday
+  fits: Bicycles
+  summary: An hour’s ride charges a battery pack
+  text: |-
+    A generator attaches to the wheels, allowing you to generate enough electrical power to charge a single battery pack, of the sort used to power Microwavers and similar weapons, with an hour’s ride.
+
+- name: Bicycle Bulletproof Glass
+  group: bicycle-upgrades
+  cost: 50
+  rarity: Costly
+  fits: Bicycles
+  summary: The Enclosure’s windows become cover with 7 HP
+  text: |-
+    Upgrade your trike’s plastic windows with glass, serving as Thin Cover with 7 HP (see CP:R page 182). **Requires the Enclosure upgrade.**
+
+- name: Convertible Drive Kit
+  group: bicycle-upgrades
+  cost: 500
+  rarity: Expensive
+  fits: Bicycles
+  summary: Lets the bicycle take conversion kits
+  text: |-
+    Allows for your bike to accept “conversion kits”, recommended to those who want to up their bike game a bit with some exotic options. A bike may only have a single conversion kit benefiting it at once, and conversion time takes the longer of the two kits if swapping between them.
+
+- name: Cycle Armor
+  group: bicycle-upgrades
+  cost: 100
+  rarity: Premium
+  fits: Bicycles
+  summary: The bicycle has SP7
+  text: |-
+    Plating and reinforcement is added to your bicycle, making it more resistant to damage. It now has 7 SP. **Requires the Reinforced Frame upgrade.**
+
+- name: Electric Pedal Assist
+  group: bicycle-upgrades
+  cost: 100
+  rarity: Premium
+  fits: Bicycles
+  summary: Faster, and +4 to Endurance after long rides
+  text: |-
+    A small motor is added to the bicycle, making it almost effortless to pedal. Increase the bicycle’s Speed (Narrative) to the next BODY tier or add 5 MPH (8 KPH) to Speed (Narrative) if it is at the highest tier. In addition, the rider gains a +4 to Endurance Checks made to resist exhaustion after long rides.
+
+- name: Enclosure
+  group: bicycle-upgrades
+  cost: 100
+  rarity: Premium
+  fits: Bicycles
+  summary: A trike with walls that keep out the weather
+  text: |-
+    The bicycle is upgraded to a trike and adds a frame and enclosing fiberglass and plastic walls around the rider to keep out the weather. If you have the Cycle Armor upgrade it extends to the enclosure walls. **Incompatible with the Folding Frame upgrade.**
+
+- name: Extended Seat
+  group: bicycle-upgrades
+  cost: 20
+  rarity: Everyday
+  fits: Bicycles
+  summary: Room for a passenger
+  text: |-
+    A longer-than-normal seat is mounted onto the bicycle, allowing the bicycle to carry a passenger behind the rider.
+
+- name: Folding Frame
+  group: bicycle-upgrades
+  cost: 100
+  rarity: Premium
+  fits: Bicycles
+  summary: Folds to the size of a large briefcase
+  text: |-
+    The bicycle can now be folded into an easy-to-carry/stow package roughly the size of a large briefcase. **Incompatible with the Enclosure, Reinforced Frame, and Smuggling Compartment upgrades.**
+
+- name: Glider Bike Conversion Kit
+  group: bicycle-upgrades
+  cost: 5000
+  rarity: Luxury
+  fits: Bicycles
+  summary: Turns the bicycle into a small glider
+  text: |-
+    Converts your bike into a small glider, including a pedal-powered motor and propeller. When in glider form it requires at least 20 m/yds of space to take off or land. While airborne you must stay moving at a minimum of 5 MOVE, can passively climb up to 10 m/yds every minute out of combat, and in combat requires a “Climb Maneuver” at a DV17 Athletics Check to gain 10 m/yds. Cannot be folded while converted, and any trailer must be detached before converting. Takes 5 minutes to convert between a land bike and glider.
+
+- name: Gun Mount
+  group: bicycle-upgrades
+  cost: 100
+  rarity: Premium
+  fits: Bicycles
+  summary: Holds an Assault Rifle, Heavy SMG or Shotgun, and leaves your hands free
+  text: |-
+    A mount for an Assault Rifle, Heavy SMG, or Shotgun is attached to the bicycle’s handlebars, complete with a trigger button on the grip. You do not need a free hand to fire the weapon but it can only shoot forward. You cannot reload while in transit. Attaching and detaching a weapon takes an Action.
+
+- name: Nano-Camper Trailer
+  group: bicycle-upgrades
+  cost: 500
+  rarity: Expensive
+  fits: Bicycles
+  summary: A trailer to sleep in
+  text: |-
+    A trailer that attaches to the back of your bicycle, effectively giving you the benefits of a portable Cube Hotel. However, you have no water or electricity, and will be asked to leave if caught sleeping in Corporate, Executive, or Moderate Zones.
+
+- name: Neon Lighting
+  group: bicycle-upgrades
+  cost: 20
+  rarity: Everyday
+  fits: Bicycles
+  summary: Counts as a Light Tattoo while you’re near it
+  text: |-
+    Battery-powered fiber-optic neon lighting is integrated into your bicycle’s frame and wheels to add some serious style to its substance. This counts as 1 installation of a [Light Tattoo](/cyberpunk/cyberware/fashionware/#light-tattoo) when riding, sitting on, or being near your bike, for the purposes of the +2 Wardrobe & Style bonus.
+
+- name: Off Road Conversion Kit
+  group: bicycle-upgrades
+  cost: 100
+  rarity: Premium
+  fits: Bicycles
+  summary: Full movement on difficult terrain
+  text: |-
+    Converts your bike to an Off Road configuration, allowing full movement on difficult terrain. Takes 1 minute to convert to and from a basic setup.
+
+- name: Reinforced Frame
+  group: bicycle-upgrades
+  cost: 100
+  rarity: Premium
+  fits: Bicycles
+  summary: '+5 SDP, and carries BODY 11 or higher'
+  text: |-
+    The bicycle’s frame is reinforced with additional cross-sections and bracing. This adds 5 SDP and allows those with a BODY of 11 or higher to ride. **Incompatible with the Folding Frame upgrade.**
+
+- name: Seatbelt
+  group: bicycle-upgrades
+  cost: 50
+  rarity: Costly
+  fits: Bicycles
+  summary: You don’t get thrown off in a collision
+  text: |-
+    Prevents the user from getting ejected from the bicycle in case of a collision. **Requires the Enclosure upgrade.**
+
+- name: Security System
+  group: bicycle-upgrades
+  cost: 500
+  rarity: Expensive
+  fits: Bicycles
+  summary: Shocks thieves, and Yang’s Wheels returns it if it’s stolen
+  text: |-
+    When activated by an app on your Agent, the bicycle is electrified. Anyone attempting to grab it must succeed at a DV13 Resist Torture/Drugs Check or release the bike immediately.
+
+    The bicycle is also registered with a nano-VIN and Yang’s Wheels guarantees they’ll call you and return it, at no charge, should someone steal it and attempt to sell it to them. They’ll even rebuild it, free of charge, if someone brings it in as parts.
+
+- name: Smuggling Compartment
+  group: bicycle-upgrades
+  cost: 50
+  rarity: Costly
+  fits: Bicycles
+  summary: A tiny hidden space in the frame
+  text: |-
+    A small, cleverly concealed storage space is built into the frame. It can hold objects up to 1 inch x 6 inches (2.54cm x 15.24cm). Discovering it requires a DV17 Conceal/Reveal Object Check. **Incompatible with the Folding Frame upgrade.**
+
+- name: Stunt Frame
+  group: bicycle-upgrades
+  cost: 100
+  rarity: Premium
+  fits: Bicycles
+  summary: '+2 to Athletics for maneuvers'
+  text: |-
+    Modifications are made to make the bicycle lighter and more agile. The rider gains +2 to Athletics Skill Checks made to perform maneuvers while on the bicycle.
+
+- name: Trailer
+  group: bicycle-upgrades
+  cost: 50
+  rarity: Costly
+  fits: Bicycles
+  summary: Carries cargo behind you
+  text: |-
+    A small trailer you can hook onto your bicycle with a cargo area measuring 5 feet (1.5 meters) long and 1.5 feet (.46 meters) wide. It can be attached or detached from the bicycle with an Action.
+
+    If the bicycle has the Folding Frame upgrade, the trailer must be detached before it is folded.
+
+- name: Trick Melee Weapon
+  group: bicycle-upgrades
+  cost: 100
+  rarity: Premium
+  fits: Bicycles
+  summary: Attack with Athletics while you ride
+  text: |-
+    Adds a Medium Melee Weapon to the bike, allowing the user to attack without ramming the target. Use an Athletics Check to attack instead of Melee Weapon. It counts as a maneuver, so the Stunt Frame’s +2 applies. For 200eb you can instead install a Heavy Melee Weapon (requires the Reinforced Frame and Stunt Frame upgrades). Both count as an attack of ROF 1.
+
+- name: Water Bike Conversion Kit
+  group: bicycle-upgrades
+  cost: 1000
+  rarity: V. Expensive
+  fits: Bicycles
+  summary: Rides on water
+  text: |-
+    Converts your bike to be usable on water, with oversized, plastic wheels that also make this a trike. Cannot be folded while converted, and any trailer must be detached before arriving at the water. Cannot be used on land while converted. Takes 5 minutes to convert between a land and a water bike.

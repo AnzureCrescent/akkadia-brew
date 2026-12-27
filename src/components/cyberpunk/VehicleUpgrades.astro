@@ -1,53 +1,77 @@
 ---
 /**
- * The vehicle upgrades on /cyberpunk/vehicles/, grouped by the vehicles they go on. Each row opens to its rules.
- * The data is src/content/cyberpunk/vehicle-upgrades.yaml (see src/lib/cyberpunk/vehicles.ts). A link to #<name>
- * opens that row.
+ * One group of vehicle upgrades (group="weapons"), as the rows and blocks of the weapon attachments
+ * (AttachmentTable.astro), with the Nomad Rank in place of the slots. The bicycles' have no rank and all fit the same,
+ * so their rows only have the name and the cost. The search, the filters, folding a group and opening one from a link
+ * are in WeaponTools.astro. The data is src/content/cyberpunk/vehicle-upgrades.yaml. CSS: .ab-gun--attach and
+ * .ab-gunsheet, theme.css section 25.
  */
 import { getVehicleUpgrades } from '../../lib/cyberpunk/vehicles';
+import type { UpgradeGroup } from '../../lib/cyberpunk/vehicle-groups';
 import { eb } from '../../lib/cyberpunk/hq';
+import Features from './WeaponFeatures.astro';
 
-const upgrades = await getVehicleUpgrades();
-const groups = [...new Set(upgrades.map((u) => u.fits))].map((label) => ({ label, rows: upgrades.filter((u) => u.fits === label) }));
+interface Props {
+	group: UpgradeGroup;
+}
+const upgrades = await getVehicleUpgrades(Astro.props.group);
+const ranked = upgrades.some((u) => u.rank);
 ---
 
-<div class="ab-inv-table ab-inv-table--pets ab-inv-table--attach" data-vehicle-table>
-	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+<div class:list={['ab-gun ab-gun--attach', !ranked && 'ab-gun--gear']} data-weapon-table>
+	<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
 		<span>Upgrade</span>
+		{ranked && <span>Fits</span>}
+		{ranked && <span>Nomad Rank</span>}
 		<span>Cost</span>
-		<span>Nomad Rank</span>
-		<span>What it does</span>
 	</div>
 	{
-		groups.map((g) => (
-			<>
-				<p class="ab-pets__group">{g.label}</p>
-				{g.rows.map((u) => (
-					<details class="ab-inv" id={u.anchor}>
-						<summary class="ab-inv-row">
-							<span class="ab-inv__name">{u.name}</span>
-							<span class="ab-pets__fact" data-l="Cost">{eb(u.cost)} <small>({u.rarity})</small></span>
-							<span class="ab-pets__fact" data-l="Nomad Rank">{u.rank}</span>
-							<span class="ab-inv__sum">{u.summary}</span>
-						</summary>
-						<div class="ab-inv__body">
-							<Fragment set:html={u.html} />
+		upgrades.map((u) => (
+			<details class="ab-gun__item" id={u.anchor} data-goes={u.goes} data-cost={u.cost} data-rank={u.rank}>
+				<summary>
+					<span class="ab-gun__row">
+						<span class="ab-gun__name">{u.name}</span>
+						{ranked && <span data-l="Fits">{u.fits}</span>}
+						{ranked && <span data-l="Nomad Rank">{u.rank}</span>}
+						<span data-l="Cost">
+							<span>{eb(u.cost)}</span>
+							<span>({u.rarity})</span>
+						</span>
+					</span>
+					<span class="ab-gun__bar">
+						<b>What it does:</b> {u.summary}
+					</span>
+					<span class="ab-gun__close">
+						<span class="sr-only">Close {u.name}</span>
+						<span aria-hidden="true">−</span>
+					</span>
+				</summary>
+				<div class="ab-gunsheet">
+					<h3>{u.name}</h3>
+					{u.lore?.split(/\n\s*\n/).map((p) => (
+						<p class="ab-gunsheet__lore">{p}</p>
+					))}
+					<div class="ab-gunsheet__stats">
+						<div>
+							<p>
+								<b>Cost:</b> {eb(u.cost)} ({u.rarity.replace('V.', 'Very')})
+								{u.rank && (
+									<>
+										<span class="ab-gunsheet__dot">&nbsp;•</span>{' '}
+										<span class="ab-gunsheet__short"><b>Nomad Rank:</b> {u.rank}</span>
+									</>
+								)}
+							</p>
+							{ranked && (
+								<p>
+									<b>Fits:</b> {u.fits}
+								</p>
+							)}
 						</div>
-					</details>
-				))}
-			</>
+						<Features html={u.html} label="What it does" />
+					</div>
+				</div>
+			</details>
 		))
 	}
 </div>
-
-<script>
-	const openFromHash = () => {
-		const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-		if (target instanceof HTMLDetailsElement && target.closest('[data-vehicle-table]')) {
-			target.open = true;
-			target.scrollIntoView({ block: 'start' });
-		}
-	};
-	window.addEventListener('hashchange', openFromHash);
-	openFromHash();
-</script>

@@ -1,11 +1,13 @@
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
 import { getAmmunition, getAttachments, getWeapons, WEAPON_TYPES } from './lib/cyberpunk/weapons';
 import { AMMO_GROUPS, ATTACHMENT_GROUPS } from './lib/cyberpunk/plain-weapons';
-import { getGear } from './lib/cyberpunk/gear';
+import { getGear, getTechUpgrades } from './lib/cyberpunk/gear';
 import { GEAR_GROUPS } from './lib/cyberpunk/gear-groups';
+import { TECH_UPGRADE_GROUPS } from './lib/cyberpunk/tech-upgrade-groups';
 import { getDrugs } from './lib/cyberpunk/drugs';
-import { VEHICLE_KINDS } from './lib/cyberpunk/vehicle-groups';
-import { getVehicles } from './lib/cyberpunk/vehicles';
+import { getFashion } from './lib/cyberpunk/fashion';
+import { UPGRADE_GROUPS, VEHICLE_KINDS } from './lib/cyberpunk/vehicle-groups';
+import { getVehicles, getVehicleUpgrades } from './lib/cyberpunk/vehicles';
 import { getCyberArmor } from './lib/cyberpunk/armor';
 import { ARMOR_GROUPS } from './lib/cyberpunk/armor-groups';
 import { getArmor } from './lib/dnd/armor';
@@ -102,9 +104,21 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		}
 	}
 
+	if (here === normalizePath(withBase('cyberpunk/tech-upgrades/')) && route.toc) {
+		for (const item of route.toc.items) {
+			const group = TECH_UPGRADE_GROUPS.find((g) => g === item.slug);
+			if (group) item.children.push(...(await getTechUpgrades(group)).map((u) => ({ depth: 3, slug: u.anchor, text: u.name, children: [] })));
+		}
+	}
+
 	if (here === normalizePath(withBase('cyberpunk/drugs/')) && route.toc) {
 		const list = route.toc.items.find((i) => i.slug === 'street-drugs');
 		if (list) list.children.push(...(await getDrugs()).map((d) => ({ depth: 3, slug: d.anchor, text: d.name, children: [] })));
+	}
+
+	if (here === normalizePath(withBase('cyberpunk/fashion/')) && route.toc) {
+		const list = route.toc.items.find((i) => i.slug === 'styles');
+		if (list) list.children.push(...(await getFashion()).map((s) => ({ depth: 3, slug: s.anchor, text: s.name, children: [] })));
 	}
 
 	if (here === normalizePath(withBase('cyberpunk/armor/')) && route.toc) {
@@ -118,6 +132,13 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 		for (const item of route.toc.items) {
 			const group = VEHICLE_KINDS.find((g) => g === item.slug);
 			if (group) item.children.push(...(await getVehicles(group)).map((v) => ({ depth: 3, slug: v.anchor, text: v.name, children: [] })));
+		}
+	}
+
+	if (here === normalizePath(withBase('cyberpunk/vehicles/')) && route.toc) {
+		for (const item of route.toc.items) {
+			const group = UPGRADE_GROUPS.find((g) => g === item.slug);
+			if (group) item.children.push(...(await getVehicleUpgrades(group)).map((u) => ({ depth: 3, slug: u.anchor, text: u.name, children: [] })));
 		}
 	}
 

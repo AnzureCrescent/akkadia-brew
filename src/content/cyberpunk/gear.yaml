@@ -247,6 +247,50 @@
   text: |-
     Each mask’s worth of nanopaste costs 50eb (Costly). Designing the mask’s face to perfectly match someone else’s requires possessing photographs of the other person, 30 minutes of time beating a DV15 Paint/Draw/Sculpt Check. On a failure, the time is wasted. Printing the mask takes another 30 minutes. When worn, anyone of similar size, stature and sex can pass off as said person if they can mimic the person’s voice. Wearing the mask gives you +2 on Acting Checks made to impersonate that person.
 
+- name: TimeKeeper
+  group: spying-and-disguises
+  cost: 2500
+  rarity: V. Expensive
+  summary: A pocket watch that finds your team, records audio and hides a vial
+  lore: |-
+    “A pocket watch of fine design, this accessory is one any High Roller should keep on their person! Waterproof, Fire resistant, Impact resistant… not to mention its… other uses!” said Joker to his crew, as they all synched their TimeKeepers, ready for the heist of a lifetime.
+  text: |-
+    This pocket watch not only keeps time, but can pair with other TimeKeepers to know distances and directions of teammates, up to 1 mile away. It also has compass functionality, a microphone with included [memory chip](#memory-chips) capable of recording up to 1 hour of audio, as well as enough space in a small compartment to store a single Vial of [Poison](#vial-of-poison) or dose of [drugs](/cyberpunk/drugs/). Anything in the compartment is concealed without a Check.
+
+# Gambling and cons
+
+- name: Irene’s Ivories
+  group: gambling-and-cons
+  cost: 2500
+  rarity: V. Expensive
+  summary: Dice that land on whatever you want. +2 to Gamble to hide it
+  lore: |-
+    This unassuming set of dice always seems to land on the exact result needed… they can’t be loaded, there are changing results every go… they can’t be programmed, these are old school with no displays, only painted dots…
+  text: |-
+    Irene’s Ivories are a set of dice with an intricate, one of a kind programmable MicroWeight shifting system that links to an [Agent](#agent). They can be programmed mid roll to shift their weights for a guaranteed roll. Spotting the cheating requires a Human Perception Check against the user’s Gamble Skill. This Gamble roll is made at a +2.
+
+- name: SeeAll Shades
+  group: gambling-and-cons
+  cost: 1000
+  rarity: V. Expensive
+  summary: Mirrorshades that count cards. +2 to Gamble
+  lore: |-
+    Jaden “Full House” McDonna smirked playfully, knowing full well once she called Hit, that 4 of hearts would land her perfectly at 21. The onlooking crowd cheering at how boldly she called hit on 17.
+  text: |-
+    This pair of Mirrorshades in the [High Roller Chic](/cyberpunk/fashion/#high-roller-chic) fashion has a built in Probability Calculator, as well as card counting software and a one way display. While wearing them, the user gains a +2 to Gamble Checks in any game with cards or odds they can see. When worn by an unauthorized user, the mirrorshades act as a normal pair of mirrorshades.
+
+- name: Whistling Coin
+  group: gambling-and-cons
+  cost: 500
+  rarity: Expensive
+  summary: +2 to Social Skill Checks while you play with it in plain sight
+  lore: |-
+    That low droning, barely understandable… so soothing… What did the stranger say, again? “He and his colleagues are here to check the security system?” I mean, no uniforms but… he seems nice, man I feel relaxed.
+  text: |-
+    This shiny, precious metal coin is made with microscopic channels bored into it. When being handled (tossed into the air repeatedly or via coin tricks or twirling in the fingers) by someone who knows what it is, the barely audible whistles biohack an unsuspecting target’s thoughts, making the user appear more charismatic than normal.
+
+    When “fidgeting” with this coin, the user gains a +2 to Social Skill Checks with anyone they are having a direct conversation with. This adds up with other bonuses to those Checks, like the one from [CASIE](/cyberpunk/cyberware/neuralware/#casie). The coin must not be hidden during the conversation.
+
 # Detectors, radar and jamming
 
 - name: Bug Detector
@@ -619,6 +663,22 @@
     You set it by plugging it into a wall socket. Instead of making the Check, you can also set it in 30 seconds (10 Rounds). It ablates armor by 2 instead of 1.
 
     Anyone can see it, but it looks like a normal outlet adapter. Telling what it is takes a DV15 Criminology, Demolitions or Electronics/Security Tech Check, or a DV21 Perception Check.
+
+- name: Boom-bastic Cufflinks
+  group: explosives
+  cost: 500
+  rarity: Expensive
+  trigger: 1 minute after you set it
+  damage: "6d6"
+  summary: A pair of cufflinks that blow small holes in things. DV13 to set
+  lore: |-
+    “Ever wish that you could have precision explosives that no one will ever check you on? Boom-bastics are right up your alley! Simply pop a cufflink off, mix both of the contained materials for a neat, clean application!”
+  text: |-
+    They come as a pair, and count as [High Roller Chic](/cyberpunk/fashion/#high-roller-chic) fashion accessories, but each cufflink is a binary explosive.
+
+    You set one by taking it off and compressing the plastic explosive inside, which sticks it to a surface. The Check to set it is DV13 instead of DV15, and instead of making the Check, you can also set it in 15 seconds (5 Rounds). It explodes 1 minute (20 Rounds) later by itself, without another Action.
+
+    Its small, directed explosion only covers a 1 m/yd by 1 m/yd area, which is useful for blowing small holes in objects. If you combine both cufflinks, they’re one Explosive that covers a 2 m/yd by 2 m/yd area.
 
 - name: KillChip 100
   group: explosives

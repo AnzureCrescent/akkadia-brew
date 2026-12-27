@@ -2,19 +2,26 @@
 /**
  * The search and filters of a weapon page, for all its WeaponTable groups, of the attachments (show="attachments"), for
  * its AttachmentTable groups, of the ammunition (show="ammunition"), for its AmmunitionTable groups, of the armor
- * (show="armor"), for its CyberArmorTable groups, of the gear (show="gear"), for its ItemTable groups, or of the
- * vehicles (show="vehicles"), for its VehicleTable groups, with the Rank a Nomad needs. Its script also makes each group's heading fold the group, and opens the row
+ * (show="armor"), for its CyberArmorTable groups, of the gear (show="gear") or the Invented Tech Upgrades
+ * (show="upgrades"), for their ItemTable groups, or of the
+ * vehicles (show="vehicles"), for its VehicleTable groups, or their upgrades (show="vehicle upgrades"), for its
+ * VehicleUpgrades groups, with the Rank a Nomad needs. Its script also makes each group's heading fold the group, and opens the row
  * a #link points at. CSS: .ab-guntools and .ab-gunfold, theme.css section 25.
  */
 import { GOES } from '../../lib/cyberpunk/weapons';
 import { AMMO_TYPES } from '../../lib/cyberpunk/plain-weapons';
+import { VEHICLE_CHOICES } from '../../lib/cyberpunk/vehicle-groups';
 import { slugify } from '../../lib/slug';
 
 interface Props {
-	show?: 'weapons' | 'attachments' | 'ammunition' | 'armor' | 'gear' | 'vehicles';
+	show?: 'weapons' | 'attachments' | 'ammunition' | 'armor' | 'gear' | 'vehicles' | 'vehicle upgrades' | 'upgrades';
 }
 const { show = 'weapons' } = Astro.props;
-const attachments = show === 'attachments';
+/** The filter by what it goes on. */
+const goes = {
+	attachments: { any: 'For any weapon', list: GOES },
+	'vehicle upgrades': { any: 'For any vehicle', list: VEHICLE_CHOICES.map((name) => ({ name, value: slugify(name) })) },
+}[show as string];
 const chips = {
 	weapons: [
 		{ key: '1', label: '1 hand' },
@@ -30,10 +37,12 @@ const chips = {
 	],
 	gear: [],
 	vehicles: [],
+	'vehicle upgrades': [],
+	upgrades: [],
 }[show];
-const prices = { weapons: [100, 500, 1000, 5000, 10000], attachments: [100, 500, 1000], ammunition: [10, 50, 100, 500], armor: [50, 100, 500, 1000, 5000], gear: [20, 50, 100, 500, 1000, 5000], vehicles: [20000, 40000, 50000, 60000] }[show];
+const prices = { weapons: [100, 500, 1000, 5000, 10000], attachments: [100, 500, 1000], ammunition: [10, 50, 100, 500], armor: [50, 100, 500, 1000, 5000], gear: [20, 50, 100, 500, 1000, 5000], vehicles: [20000, 40000, 50000, 60000], 'vehicle upgrades': [50, 100, 500, 1000, 5000], upgrades: [100, 500, 1000, 5000] }[show];
 /** What the counter counts. */
-const noun = { weapons: 'weapons', attachments: 'attachments', ammunition: 'kinds of ammunition', armor: 'pieces', gear: 'items', vehicles: 'vehicles' }[show];
+const noun = { weapons: 'weapons', attachments: 'attachments', ammunition: 'kinds of ammunition', armor: 'pieces', gear: 'items', vehicles: 'vehicles', 'vehicle upgrades': 'upgrades', upgrades: 'upgrades' }[show];
 ---
 
 <div class="ab-inv-tools ab-guntools" data-weapon-tools={noun} hidden data-pagefind-ignore>
@@ -47,20 +56,20 @@ const noun = { weapons: 'weapons', attachments: 'attachments', ammunition: 'kind
 			)
 		}
 		{
-			attachments && (
+			goes && (
 				<label class="ab-select">
 					<select data-goes-on aria-label="What it goes on">
-						<option value="">For any weapon</option>
-						{GOES.map((g) => <option value={g.value}>{g.name}</option>)}
+						<option value="">{goes.any}</option>
+						{goes.list.map((g) => <option value={g.value}>{g.name}</option>)}
 					</select>
 				</label>
 			)
 		}
 		{
-			show === 'vehicles' && (
+			show.startsWith('vehicle') && (
 				<label class="ab-select">
-					<select data-nomad aria-label="Nomad Access">
-						<option value="">Any Nomad Access</option>
+					<select data-nomad aria-label="Nomad Rank">
+						<option value="">{show === 'vehicles' ? 'Any Nomad Access' : 'Any Nomad Rank'}</option>
 						{Array.from({ length: 10 }, (_, i) => <option value={i + 1}>{i ? `Rank ${i + 1} or lower` : 'Rank 1'}</option>)}
 					</select>
 				</label>

@@ -264,6 +264,14 @@
   lore: Being a medtech is probably one of the most exhausting jobs in the city, and app founder Ambrose knew he needed a place to get together with the only people who’d really understand him. From a few hundred subscribers to nearly ten thousand, The Medicine Hut has become a hub of medical professionals to share hilarious mishaps, heartwarming tales, and some of the sickest pictures of gore you’ve ever seen along with swapping in-depth medical knowledge, making it more valuable than most outsiders would assume.
   text: While the uplifting stories and other content is nice, the true benefit this app provides is the knowledge it can impart. If you have the Pharmaceuticals Medtech Role ability, as long as you are subscribed to this app, you gain access to a pharmaceutical of your choice. At the beginning of each session, roll a d10. On a 1, your chosen pharmaceutical is not available due to not enough information being available for you to synthesize it this session. On a 10, you can choose a second pharmaceutical to access this session.
 
+- name: Militech MyMods
+  group: work
+  cost: 0
+  look: [condensed, '#3d4a2a', '#f3ecd2']
+  summary: +2 to install a Weapon Attachment
+  lore: With the new Militech MyMods app, exercising your second amendment rights has never been so convenient! Simply scan your weapon and the desired attachments using your Agent, and our algorithms will give your SAAI all it needs to walk you through the process in a personalized tutorial.
+  text: When installing a [Weapon Attachment](/cyberpunk/weapons/attachments/) using the MyMods app, the user gains a +2 Complementary Bonus to any Weaponstech Check made as part of the installation. This bonus increases to a +4 if the user has an external Excellent Quality Agent. Installing an attachment using MyMods takes at least 30 seconds.
+
 - name: Rent-A-Crew!
   group: work
   cost: 0

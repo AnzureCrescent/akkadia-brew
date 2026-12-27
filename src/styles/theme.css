@@ -7139,6 +7139,55 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-gun--attach .ab-gunsheet div.ab-gunsheet__stats {
 	grid-template-columns: minmax(0, 1fr);
 }
+/* The pieces of a fashion style (FashionTable.astro). */
+.sl-markdown-content .ab-gunsheet p.ab-fashion__look {
+	margin-top: 0.7rem;
+}
+.sl-markdown-content .ab-gunsheet table.ab-fashion {
+	display: table;
+	width: 100%;
+	margin-top: 0.7rem;
+	border-collapse: collapse;
+	font-size: 0.9375rem;
+}
+.sl-markdown-content .ab-fashion :is(th, td) {
+	padding: 0.4rem 0.6rem;
+	border: 1px solid var(--ab-line);
+	background: none;
+	text-align: start;
+	vertical-align: top;
+}
+.sl-markdown-content .ab-fashion th {
+	color: var(--ab-ink);
+	font-weight: 700;
+}
+.sl-markdown-content .ab-fashion td:nth-child(2) {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+/* On a phone, the description goes under the item and its cost. */
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-gunsheet .ab-fashion :is(thead, tbody) {
+		display: block;
+	}
+	.sl-markdown-content .ab-gunsheet .ab-fashion thead {
+		display: none;
+	}
+	.sl-markdown-content .ab-gunsheet .ab-fashion tr {
+		display: grid;
+		grid-template-columns: 1fr auto;
+	}
+	.sl-markdown-content .ab-gunsheet .ab-fashion tr > * {
+		margin: 0;
+		border: 0;
+	}
+	.sl-markdown-content .ab-gunsheet .ab-fashion tr > :not(:nth-child(3)) {
+		background: var(--ab-surface, rgb(255 255 255 / 5%));
+	}
+	.sl-markdown-content .ab-gunsheet .ab-fashion td:nth-child(3) {
+		grid-column: 1 / -1;
+	}
+}
 /* The range table of the Electrothermal Rebuild. */
 .sl-markdown-content .ab-gunsheet__special table {
 	display: table;
@@ -7155,7 +7204,7 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	vertical-align: middle;
 }
 .sl-markdown-content .ab-gun--clips .ab-gun__row {
-	grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+	grid-template-columns: minmax(0, 1.6fr) repeat(5, minmax(0, 1fr));
 }
 .sl-markdown-content .ab-gun--clips > .ab-gun__row + .ab-gun__row,
 .sl-markdown-content .ab-gun--plain > .ab-gun__item {
@@ -7280,9 +7329,11 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 		width: 6.5rem;
 		margin-inline-end: 0.8rem;
 	}
-	.sl-markdown-content .ab-gun--armor .ab-gun__row > span[data-l]:last-child,
-	.sl-markdown-content .ab-gun--clips .ab-gun__row > span[data-l]:last-child {
+	.sl-markdown-content .ab-gun--armor .ab-gun__row > span[data-l]:last-child {
 		grid-column: auto;
+	}
+	.sl-markdown-content .ab-gun--clips .ab-gun__row > span[data-l]:last-child {
+		grid-column: span 2;
 	}
 	.sl-markdown-content .ab-gunsheet__special table {
 		table-layout: fixed;

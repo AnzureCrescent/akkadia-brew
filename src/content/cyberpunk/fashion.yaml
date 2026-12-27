@@ -1,0 +1,41 @@
+# The fashion styles, on /cyberpunk/fashion/. Each one is a row that opens to its pieces. See src/lib/cyberpunk/fashion.ts.
+#   name:     the style. Its link is made from it.
+#   look:     the words that sum it up, on the black bar of its row
+#   lore:     its description, in italics (a blank line starts a paragraph; optional)
+#   pieces:   what you can buy in that style, each with item:, cost: (eurobucks) and text: (what it looks like; optional).
+#             Every style has the nine items, in any order: Bottom, Top, Jacket, Footwear, Jewelry, Mirrorshades,
+#             Glasses, Contact Lenses and Hat. They always show in that order.
+# The styles show in the order they are in here. Armored clothes and smart fashion aren't here: they are in armor.yaml.
+
+- name: High Roller Chic
+  look: Bold, Calculated, Charismatic
+  lore: |-
+    Dapper Western charm, consisting of wide brim hats, tailored suits, vests, and with an air of confidence. Base components of an outfit seem to be rather tame, while accessories tend to be vastly more flashy.
+  pieces:
+    - item: Bottom
+      cost: 250
+      text: Clean, pleated slacks typically in a dark, neutral color, with only front facing pockets.
+    - item: Top
+      cost: 100
+      text: White or light colored button up shirt, typically worn with either a Tie, Bowtie, or Bolo Tie and Cufflinks.
+    - item: Jacket
+      cost: 250
+      text: Well fitted vest or blazer should either be the same color as the bottoms or a fully standout color if the top is white.
+    - item: Footwear
+      cost: 250
+      text: Polished leather boots, with fine trim and buckles. Almost always a dark, neutral color if the outfit isn’t monochrome.
+    - item: Jewelry
+      cost: 7500
+      text: This is where a High Roller shows off their winnings, Ivory inlaid pocket watches, Rings so iced out they count as diamond knuckles, Jeweled chain from private collections.
+    - item: Mirrorshades
+      cost: 750
+      text: Gold frames with dark silver lenses, or black frames with gold lenses, as long as they cannot read your eyes.
+    - item: Glasses
+      cost: 750
+      text: Proper in appearance, and not rarely are they seen worn as a nice monocle or Pince-Nez styling.
+    - item: Contact Lenses
+      cost: 100
+      text: Typically almost invisible, or simply changing the color of one’s irises to match the outfit.
+    - item: Hat
+      cost: 1000
+      text: Wide brim, almost “Cowboy but rich” styled hats. Nomad inherited some Arasaka family wealth in appearance. Always accessorized with an exotic feather or a playing card.

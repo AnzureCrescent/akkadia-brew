@@ -546,7 +546,9 @@ export default defineConfig({
 							],
 						},
 						{ label: 'Armor', slug: 'cyberpunk/armor' },
+						{ label: 'Fashion', slug: 'cyberpunk/fashion' },
 						{ label: 'Gear', slug: 'cyberpunk/gear' },
+						{ label: 'Invented Tech Upgrades', slug: 'cyberpunk/tech-upgrades' },
 						{ label: 'Drugs', slug: 'cyberpunk/drugs' },
 						{
 							label: 'Vehicles',

@@ -157,9 +157,9 @@
   types: [Bullets, Slugs, Arrows, Rockets]
   cost: 500
   rarity: Expensive
-  summary: A second chance to hit when you miss by 4 or less. Needs a Targeting Scope
+  summary: A second chance to hit when you miss by 4 or less. Needs a Targeting Scope, in your eye or on the gun
   text: |-
-    [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) Cyberware is required in order to make use of Smart Ammunition. When fired by a User without Targeting Scope Cyberware, Smart Ammunition won't fire even when the trigger is pulled, as a safety feature.
+    [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) Cyberware, or an [External Targeting Scope](/cyberpunk/weapons/attachments/#targeting-scope-external) on the weapon, is required in order to make use of Smart Ammunition. When fired by a User without either of them, Smart Ammunition won't fire even when the trigger is pulled, as a safety feature.
 
     When using this ammunition, whenever you miss a shot by 4 or less when using a weapon's single shot firing mode, your missed shot immediately has a second chance to hit your target. This second chance to hit is made by rolling again to hit the exact same shot DV on the range table which you missed, except that you add 10 to the d10 instead of anything you would typically add to the Check, with the only exception being LUCK. A target that can dodge bullets can choose to dodge this ranged attack as normal.
 
@@ -188,6 +188,17 @@
     Additionally, whenever the user misses a ranged attack DV by 5 or less while using this weapon, they can immediately try to hit that target again.
 
     When the user makes this second attempt, they add 14 to their roll (remember, they can still add LUCK) instead of the standard STAT + Skill + any bonuses against the DV from the original attack. All penalties from their first shot carry over to their second attempt.
+
+- name: Express Ammunition
+  group: smart-and-tracer
+  types: [Bullets, Slugs]
+  cost: 250
+  rarity: Expensive
+  summary: +2 to hit anyone who isn’t evading
+  lore: |-
+    If you won’t be going for that smart stuff, this is your next best bet. Doubt you got the skills to use the targeted Hiprec stuff that Militech shits out these days, so this is the next best thing.
+  text: |-
+    When attacking with this ammunition, the user gains a +2 bonus so long as the target is not evading.
 
 - name: Tracer Ammunition
   group: smart-and-tracer
