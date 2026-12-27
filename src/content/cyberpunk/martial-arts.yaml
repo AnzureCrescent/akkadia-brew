@@ -366,7 +366,7 @@
   - name: Pain Overdose
     requirement: It is your turn. You hit the same target with 2 melee attacks using Martial Arts, Brawling or melee weapons during this turn. This target is Seriously or Mortally wounded.
     text: |-
-      Whenever you fulfill this requirement, you can use the Martial Arts Special Move resolution to attempt to beat a DV15. You can use your WILL instead of REF for this Martial Arts Special Move. If you succeed, this target death save penalty and wound state penalty to all actions increases by 1 until the end of the combat or they are healed from their wound state. Targets ignoring some effects of wounds states -like a target under the primary effect of Black Lace- still suffer from Pain Overdose effect.
+      Whenever you fulfill this requirement, you can use the Martial Arts Special Move resolution to attempt to beat a DV15. You can use your WILL instead of REF for this Martial Arts Special Move. If you succeed, this target death save penalty and wound state penalty to all actions increases by 1 until the end of the combat or they are healed from their wound state. Targets ignoring some effects of wounds states -like a target under the primary effect of [Black Lace](/cyberpunk/drugs/#black-lace)- still suffer from Pain Overdose effect.
 
       Pain Overdose can’t increase the wound state penalty to all actions to 5 or higher while the target is in the Seriously Wounded wound state.
 

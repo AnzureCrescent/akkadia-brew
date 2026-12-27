@@ -1,0 +1,59 @@
+---
+title: Armor
+description: The armor, shields and smart fashion for Cyberpunk RED on this server, with its SP, Armor Penalty and costs.
+---
+
+import CyberArmorTable from '~/components/cyberpunk/CyberArmorTable.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
+
+{/* The armor comes from src/content/cyberpunk/armor.yaml. The groups show in the order they are in here. */}
+
+You buy the armor for your head and the armor for your body separately. The ones that say “Head and body” are one suit for a single price. If you wear several pieces with an Armor Penalty, you only take the worst one.
+
+Open one to read its rules.
+
+<WeaponTools show="armor" />
+
+## Plain armor
+
+<CyberArmorTable group="plain-armor" />
+
+## Armored clothes
+
+<CyberArmorTable group="armored-clothes" />
+
+## Bodyweight suits and netsuits
+
+<CyberArmorTable group="bodyweight-suits-and-netsuits" />
+
+## Riding armor
+
+<CyberArmorTable group="riding-armor" />
+
+## Combat and rescue armor
+
+<CyberArmorTable group="combat-and-rescue-armor" />
+
+## Metalgear and power armor
+
+<CyberArmorTable group="metalgear-and-power-armor" />
+
+## Shields
+
+<CyberArmorTable group="shields" />
+
+## Armor upgrades
+
+<div class="ab-gunrules">
+
+Each piece of armor has 3 Attachment Slots, so your head and your body have 3 each, and a suit for both has 3 in total. Each upgrade takes one. Equipping the same attachment twice does nothing, unless it says otherwise. Armor attachments need only be purchased once for an armor set.
+
+</div>
+
+<CyberArmorTable group="armor-upgrades" />
+
+## Fashion
+
+<CyberArmorTable group="fashion" />
+
+<p class="ab-table-note">Some of these are adapted from the Cyberpunk RED core book, Black Chrome and other official Cyberpunk RED releases.</p>

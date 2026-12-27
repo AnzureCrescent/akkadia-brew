@@ -1,17 +1,19 @@
 ---
 /**
  * The plain ranged weapons (src/lib/cyberpunk/plain-weapons.ts), in the look of the weapon sheet (WeaponTable.astro)
- * and with nothing to open. of="handguns" shows only the handguns and of="rest" the others. show="clips" is their Clip Chart. CSS: .ab-gun--plain and .ab-gun--clips, theme.css section 25.
+ * and with nothing to open. of="…" shows only the ones of that page. show="clips" is their Clip Chart. CSS: .ab-gun--plain and .ab-gun--clips, theme.css section 25.
  */
 import { RANGED_TYPES } from '../../lib/cyberpunk/plain-weapons';
 import { eb } from '../../lib/cyberpunk/hq';
 
 interface Props {
 	show?: 'weapons' | 'clips';
-	of?: 'handguns' | 'rest';
+	of?: 'handguns' | 'shoulder-arms' | 'archery' | 'heavy-weapons' | 'machine-guns';
 }
 const { show = 'weapons', of } = Astro.props;
-const types = RANGED_TYPES.filter((t) => !of || (t.skill === 'Handgun') === (of === 'handguns'));
+const PAGE: Record<string, Props['of']> = { Handgun: 'handguns', 'Shoulder Arms': 'shoulder-arms', Archery: 'archery', 'Heavy Weapons': 'heavy-weapons' };
+const page = (t: (typeof RANGED_TYPES)[number]) => (t.name.endsWith('Machine Gun') ? 'machine-guns' : PAGE[t.skill]);
+const types = RANGED_TYPES.filter((t) => !of || page(t) === of);
 ---
 
 {
@@ -23,7 +25,7 @@ const types = RANGED_TYPES.filter((t) => !of || (t.skill === 'Handgun') === (of 
 				<span>Extended</span>
 				<span>Drum</span>
 			</div>
-			{types.filter((t) => t.shots !== null).map((t) => (
+			{types.filter((t) => t.extended !== null).map((t) => (
 				<div class="ab-gun__row">
 					<span class="ab-gun__name">{t.name}</span>
 					<span data-l="Standard">{t.shots}</span>

@@ -6,26 +6,86 @@
 
 - date: 2026-12-27
   system: cyberpunk
+  title: Sea vehicles
+  link: /cyberpunk/vehicles/sea/
+  note: "The last kind of vehicle is up: the Jetski, the Speedboat, the Cabin Cruiser and the Yacht. You buy the last two by the room, with at least two rooms."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Land vehicles
+  link: /cyberpunk/vehicles/land/
+  note: "Groundcars, bikes and bicycles have their own page now, from a 100eb bicycle to the MegaHauler, a truck with 200 SDP. The CyberHorse is there too, with its armor, its upgrades and a carriage."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Air vehicles
+  link: /cyberpunk/vehicles/air/
+  note: "You can look up everything that flies now: aerodynes, helicopters, gyrocopters, the Aerozep and the Icarus, a jetpack you fly with Athletics. Nomads can filter them by the Rank they need."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Drugs
+  link: /cyberpunk/drugs/
+  note: "There's a page for the 12 street drugs, from a 10eb can of Smash to Chronos, which lets you spend LUCK after you roll and can kill you if you stop taking it. Open one to see what it does and what being addicted to it costs you."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: The app store
+  link: /cyberpunk/apps/
+  note: "There are 44 apps for your Agent. Some give +1 to a Skill, some help one Role, and others fry the loser's Agent or read you the stars. Get the ones you want and the store adds up what they cost you."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Armor
+  link: /cyberpunk/armor/
+  note: "Armor has its own page now, from 20eb leathers to a 40,000eb Militech power armor. There are clothes that stop bullets, suits for netrunners and firefighters, shields, and smart fashion like glasses and boots that hold cyberware options. Every piece also has 3 slots for upgrades, like a cloaking mesh or frills that shock whoever grabs you. You can filter it by head, body and Armor Penalty. The Bodyweight Suits moved here from Gear."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Gear
+  link: /cyberpunk/gear/
+  note: "The gear page now looks like the weapons, in 16 groups you can close and search. There are 126 new items, from Agents, explosives and skateboards to a printer that makes a mask of anybody's face and a cyberchair on four legs."
+
+- date: 2026-12-27
+  system: cyberpunk
   title: The Asset
   link: /cyberpunk/roles/asset/
   note: "There's a new Role. An Asset makes a new plan for every job with someone else's money: borrowed gear and a car, the right clothes to pass for almost anyone, or maneuvers to lead the crew in a fight. They always keep a Plan D too, so when everything goes wrong, they already had something ready."
 
 - date: 2026-12-27
   system: cyberpunk
+  title: Machine guns
+  link: /cyberpunk/weapons/machine-guns/
+  note: "Machine guns and railguns share a page now, and all machine guns work the same way. You use Heavy Weapons to fire a single round, which most of them can do, and Autofire for bursts. There's a plain light machine gun, one that holds 500 rounds, and a gatling laser."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Grenade and rocket launchers
+  link: /cyberpunk/weapons/heavy-weapons/
+  note: "There are 35 more launchers now. One covers people in glitter so you can see them behind thin cover, one is a mortar you carry on your back, and one decomposes after you use it."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Bows and crossbows
+  link: /cyberpunk/weapons/archery/
+  note: "There are 11 bows and 11 crossbows now, from a 50eb one made of fiberglass to a slingshot that fires orbs with six different effects. The shotguns and rifles also have a page of their own, Shoulder arms."
+
+- date: 2026-12-27
+  system: cyberpunk
   title: Sniper rifles
-  link: /cyberpunk/weapons/ranged/#sniper-rifles
+  link: /cyberpunk/weapons/shoulder-arms/#sniper-rifles
   note: "There are 23 sniper rifles now. One hides in a briefcase, one fires arrows, and another one has a jealous AI girlfriend who helps you aim once she gets to know you."
 
 - date: 2026-12-27
   system: cyberpunk
   title: Assault rifles
-  link: /cyberpunk/weapons/ranged/#assault-rifles
-  note: "There are 37 assault rifles now, and two more railguns. One rifle fires arrows, two are also sniper rifles, and another one is an anime character with room inside for a second gun."
+  link: /cyberpunk/weapons/shoulder-arms/#assault-rifles
+  note: "There are 36 assault rifles now, and two more railguns. One rifle fires arrows, two are also sniper rifles, and another one is an anime character with room inside for a second gun."
 
 - date: 2026-12-27
   system: cyberpunk
   title: Shotguns
-  link: /cyberpunk/weapons/ranged/#shotguns
+  link: /cyberpunk/weapons/shoulder-arms/#shotguns
   note: "There are 48 shotguns now, from a 20eb one made of plumbing supplies to a net launcher and five flamethrowers. One fires whatever scrap metal you put in it, and another one is covered in fur and you have to pet it to reload it."
 
 - date: 2026-12-27
@@ -157,7 +217,7 @@
 - date: 2026-12-26
   system: cyberpunk
   title: Weapons for an ACPA
-  link: /cyberpunk/weapons/ranged/
+  link: /cyberpunk/weapons/
   note: "There are 25 new weapons too heavy for anyone who isn't a borg or in a suit: autocannons, anti-tank rockets, railguns, a halberd and a sword made of 300 pounds of steel. Pilots also get two Bodyweight suits, two implants and a Munition Plant for the HQ, and the gear page has a polymer that patches a vehicle for a day."
 
 - date: 2026-12-26

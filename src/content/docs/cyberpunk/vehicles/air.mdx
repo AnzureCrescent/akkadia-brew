@@ -1,0 +1,27 @@
+---
+title: Air vehicles
+description: The aerodynes, helicopters, gyrocopters, Aerozeps and jetpacks for Cyberpunk RED on this server, with their SDP, seats, speeds, Nomad Access and costs.
+---
+
+import VehicleTable from '~/components/cyberpunk/VehicleTable.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
+
+{/* The vehicles come from src/content/cyberpunk/vehicles.yaml. The groups show in the order they are in here. */}
+
+Nomad Access is the Rank a Nomad needs to pick that vehicle with their Moto Role Ability. Open one to read about it.
+
+<WeaponTools show="vehicles" />
+
+## Aerodynes
+
+<VehicleTable group="aerodynes" />
+
+## Helicopters and gyrocopters
+
+<VehicleTable group="helicopters-and-gyrocopters" />
+
+## Aerozeps and jetpacks
+
+<VehicleTable group="aerozeps-and-jetpacks" />
+
+<p class="ab-table-note">Some of these are adapted from the Cyberpunk RED core book, Black Chrome and other official Cyberpunk RED releases.</p>

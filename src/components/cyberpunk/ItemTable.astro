@@ -1,46 +1,88 @@
 ---
-/** The gear, in groups (src/lib/cyberpunk/gear.ts), as a price list whose rows open to their rules. A link to #<name> opens that row. */
+/**
+ * One group of gear (group="survival"), as the rows and blocks of the weapons (WeaponTable.astro): the name and the cost,
+ * and open, the name, the description in italics, the cost and the rules. The Explosives also have what sets them off and
+ * their damage, and the upgrades what they go on, on the row and in the block. The search, the price filter, folding a group and opening one from a link are
+ * in WeaponTools.astro. The data is src/content/cyberpunk/gear.yaml. CSS: .ab-gun--gear, .ab-gun--blast and .ab-gunsheet,
+ * theme.css section 25.
+ */
 import { getGear } from '../../lib/cyberpunk/gear';
+import type { GearGroup } from '../../lib/cyberpunk/gear-groups';
 import { eb } from '../../lib/cyberpunk/hq';
+import Features from './WeaponFeatures.astro';
 
-const groups = await getGear();
+interface Props {
+	group: GearGroup;
+}
+const gear = (await getGear(Astro.props.group)).map((g) => ({ ...g, price: typeof g.cost === 'number' ? eb(g.cost) : g.cost }));
+/** The columns only some groups have: the Explosives' two, and what an upgrade goes on. */
+const blast = gear.some((g) => g.trigger);
+const fits = gear.some((g) => g.fits);
 ---
 
-<div class="ab-inv-table ab-inv-table--pets ab-inv-table--attach ab-inv-table--gear" data-item-table>
-	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+<div class:list={['ab-gun ab-gun--attach', blast ? 'ab-gun--blast' : fits ? 'ab-gun--ammo' : 'ab-gun--gear']} data-weapon-table>
+	<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
 		<span>Item</span>
+		{fits && <span>Fits</span>}
+		{blast && <span>Goes off</span>}
+		{blast && <span>Damage</span>}
 		<span>Cost</span>
-		<span>What it does</span>
 	</div>
 	{
-		groups.map((g) => (
-			<>
-				<p class="ab-pets__group">{g.label}</p>
-				{g.rows.map((r) => (
-					<details class="ab-inv" id={r.anchor}>
-						<summary class="ab-inv-row">
-							<span class="ab-inv__name">{r.name}</span>
-							<span class="ab-pets__fact" data-l="Cost">{eb(r.cost)} <small>({r.rarity})</small></span>
-							<span class="ab-inv__sum">{r.summary}</span>
-						</summary>
-						<div class="ab-inv__body">
-							<Fragment set:html={r.html} />
+		gear.map((g) => (
+			<details class="ab-gun__item" id={g.anchor} data-cost={typeof g.cost === 'number' ? g.cost : undefined}>
+				<summary>
+					<span class="ab-gun__row">
+						<span class="ab-gun__name">{g.name}</span>
+						{fits && <span data-l="Fits">{g.fits ?? '—'}</span>}
+						{blast && <span data-l="Goes off">{g.trigger ?? '—'}</span>}
+						{blast && <span data-l="Damage">{g.damage ?? '—'}</span>}
+						<span data-l="Cost">
+							<span>
+								{g.price}
+								{g.rarity && ` (${g.rarity})`}
+							</span>
+						</span>
+					</span>
+					<span class="ab-gun__bar">
+						<b>What it does:</b> {g.summary}
+					</span>
+					<span class="ab-gun__close">
+						<span class="sr-only">Close {g.name}</span>
+						<span aria-hidden="true">−</span>
+					</span>
+				</summary>
+				<div class="ab-gunsheet">
+					<h3>{g.name}</h3>
+					{g.lore?.split(/\n\s*\n/).map((p) => (
+						<p class="ab-gunsheet__lore">{p}</p>
+					))}
+					<div class="ab-gunsheet__stats">
+						<div>
+							<p>
+								<b>Cost:</b> {g.price}
+								{g.rarity && ` (${g.rarity.replace('V.', 'Very')})`}
+							</p>
+							{g.fits && (
+								<p>
+									<b>Fits:</b> {g.fits}
+								</p>
+							)}
+							{g.trigger && (
+								<p>
+									<b>Goes off:</b> {g.trigger}
+								</p>
+							)}
+							{g.damage && (
+								<p>
+									<b>Damage:</b> {g.damage}
+								</p>
+							)}
 						</div>
-					</details>
-				))}
-			</>
+						<Features html={g.html} label="What it does" />
+					</div>
+				</div>
+			</details>
 		))
 	}
 </div>
-
-<script>
-	const openFromHash = () => {
-		const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-		if (target instanceof HTMLDetailsElement && target.closest('[data-item-table]')) {
-			target.open = true;
-			target.scrollIntoView({ block: 'start' });
-		}
-	};
-	window.addEventListener('hashchange', openFromHash);
-	openFromHash();
-</script>

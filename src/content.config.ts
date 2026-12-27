@@ -8,6 +8,10 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import type { Loader } from 'astro/loaders';
 import { AMMO_GROUPS, AMMO_TYPES, ATTACHMENT_GROUPS } from './lib/cyberpunk/plain-weapons';
+import { APP_FONTS, APP_GROUPS, type AppFont } from './lib/cyberpunk/app-groups';
+import { GEAR_GROUPS } from './lib/cyberpunk/gear-groups';
+import { ARMOR_GROUPS, ARMOR_PLACES } from './lib/cyberpunk/armor-groups';
+import { VEHICLE_KINDS } from './lib/cyberpunk/vehicle-groups';
 import { SECTIONS, TOOL_SECTIONS } from './lib/dnd/gear-sections';
 
 const text = z.string().trim().min(1);
@@ -1236,6 +1240,27 @@ export const collections = {
 		loader: markdownListLoader('./src/content/cyberpunk/rent-a-crew-people.yaml'),
 		schema: z.strictObject({ name: text, job: text, rank: z.enum(['green', 'quality', 'seasoned']), photo: text, text, review: text }),
 	}),
+	/** src/content/cyberpunk/apps.yaml (see its header): the app store, in src/lib/cyberpunk/apps.ts. */
+	cpApps: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/apps.yaml'),
+		schema: z
+			.strictObject({
+				name: text,
+				group: z.enum(APP_GROUPS.map((g) => g.key)),
+				cost: z.number().int().min(0),
+				per: z.enum(['month', 'book']).optional(),
+				rarity: z.enum(RARITIES).optional(),
+				/** What it says instead of the cost. */
+				price: text.optional(),
+				page: text.optional(),
+				/** The font, the tile's color and the letters' color. */
+				look: z.tuple([z.enum(Object.keys(APP_FONTS) as [AppFont, ...AppFont[]]), z.string().regex(/^#[0-9a-f]{6}$/i), z.string().regex(/^#[0-9a-f]{6}$/i)]),
+				summary: text,
+				lore: text.optional(),
+				text,
+			})
+			.refine((a) => (a.cost > 0) === (a.rarity !== undefined), { message: 'an app that costs something needs a rarity:, and a free one has none' }),
+	}),
 	/** src/content/cyberpunk/gang-upgrades.yaml (see its header): the Gang Upgrades, in src/lib/cyberpunk/hq.ts. */
 	cpGangUpgrades: defineCollection({
 		loader: markdownListLoader('./src/content/cyberpunk/gang-upgrades.yaml'),
@@ -1374,7 +1399,7 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			/** Its group (WEAPON_TYPES in src/lib/cyberpunk/weapons.ts). */
-			type: z.enum(['gloves-melee', 'thrown-melee', 'light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'plasmatic-revolvers', 'long-barreled-pistols', 'medium-pistols', 'heavy-pistols', 'very-heavy-pistols', 'smgs', 'heavy-smgs', 'shotguns', 'assault-rifles', 'sniper-rifles', 'archery', 'heavy-weapons', 'heavy-machine-guns', 'light-machine-guns', 'railguns']),
+			type: z.enum(['gloves-melee', 'thrown-melee', 'light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'plasmatic-revolvers', 'long-barreled-pistols', 'medium-pistols', 'heavy-pistols', 'very-heavy-pistols', 'smgs', 'heavy-smgs', 'shotguns', 'assault-rifles', 'sniper-rifles', 'bows', 'crossbows', 'grenade-launchers', 'rocket-launchers', 'heavy-machine-guns', 'light-machine-guns', 'railguns']),
 			/** Its manufacturer, when its name doesn't say it. */
 			maker: text.optional(),
 			/** A file in src/assets/weapons/. */
@@ -1397,7 +1422,7 @@ export const collections = {
 			/** A number, or both of a weapon with two ways to use it, like 2, or 1 revved. */
 			rof: z.union([z.number().int().positive(), text]),
 			hands: z.union([z.number().int().min(1).max(2), text]),
-			/** The BODY it asks for. */
+			/** The BODY it asks for. A number on a ranged weapon says "unless mounted" too; one in quotes, or with more words, is shown as it is. */
 			body: z.union([z.number().int().positive(), text]).optional(),
 			/** When it isn't one Action. */
 			reload: text.optional(),
@@ -1463,13 +1488,105 @@ export const collections = {
 		loader: markdownListLoader('./src/content/cyberpunk/gear.yaml'),
 		schema: z.strictObject({
 			name: text,
-			/** Its group (GEAR_GROUPS in src/lib/cyberpunk/gear.ts). */
-			group: z.enum(['drones', 'suits', 'weapons', 'repairs', 'signals']),
+			group: z.enum(GEAR_GROUPS),
+			/** Eurobucks, or in words when it depends on something. */
+			cost: z.union([z.number().int().positive(), text]),
+			rarity: z.enum(RARITIES).optional(),
+			/** What sets an Explosive off, and the damage of the explosion. */
+			trigger: text.optional(),
+			damage: text.optional(),
+			/** What an upgrade goes on. */
+			fits: text.optional(),
+			/** The black bar on its row. */
+			summary: text,
+			lore: text.optional(),
+			text,
+		}).refine((g) => typeof g.cost === 'string' || g.rarity !== undefined, { message: 'rarity: is missing' }),
+	}),
+
+	/** src/content/cyberpunk/drugs.yaml (see its header): the street drugs, in src/lib/cyberpunk/drugs.ts. */
+	cpDrugs: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/drugs.yaml', ['primary', 'secondary']),
+		schema: z.strictObject({
+			name: text,
+			/** Eurobucks for a dose. */
 			cost: z.number().int().positive(),
 			rarity: z.enum(RARITIES),
-			/** One line for the table. */
+			lasts: text,
+			dv: z.number().int().positive(),
+			/** The black bar on its row. */
 			summary: text,
+			lore: text.optional(),
+			primary: text,
+			secondary: text,
+			html: z.object({ primary: z.string(), secondary: z.string() }),
+		}),
+	}),
+
+	/** src/content/cyberpunk/armor.yaml (see its header): the armor, in src/lib/cyberpunk/armor.ts. */
+	cpArmor: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/armor.yaml'),
+		schema: z.strictObject({
+			name: text,
+			group: z.enum(ARMOR_GROUPS),
+			where: z.enum(ARMOR_PLACES).optional(),
+			/** What an upgrade goes on. */
+			fits: text.optional(),
+			/** A number, or words when it isn't armor. */
+			sp: z.union([z.number().int().positive(), text]).optional(),
+			/** None if left out. */
+			penalty: text.optional(),
+			/** Of each piece, when it goes on the head or the body. */
+			cost: z.number().int().positive(),
+			rarity: z.enum(RARITIES),
+			style: text.optional(),
+			maker: text.optional(),
+			users: text.optional(),
+			/** The black bar on its row. */
+			features: text,
+			lore: text.optional(),
+			notice: text.optional(),
 			text,
+			picture: text.optional(),
+			alt: text.optional(),
+			credit: text.optional(),
+		}).refine((a) => {
+			const plain = a.sp === undefined && a.where === undefined;
+			if (a.group === 'armor-upgrades') return plain && a.fits !== undefined;
+			if (a.group === 'fashion') return plain && a.fits === undefined;
+			return a.sp !== undefined && a.where !== undefined && a.fits === undefined;
+		}, {
+			message: 'armor needs where: and sp:, an upgrade only needs fits:, and Fashion has none of them',
+		}),
+	}),
+
+	/** src/content/cyberpunk/vehicles.yaml (see its header): the vehicles, in src/lib/cyberpunk/vehicles.ts. */
+	cpVehicles: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/vehicles.yaml'),
+		schema: z.strictObject({
+			name: text,
+			group: z.enum(VEHICLE_KINDS),
+			sdp: z.number().int().positive(),
+			/** A number, or words ("2 per room"). */
+			seats: z.union([z.number().int().positive(), text]),
+			/** Its Combat Speed: a number, or words ("BODY Dependent"). */
+			move: z.union([z.number().int().positive(), text]),
+			/** Its Narrative Speed, the same way; the KPH are worked out from the number. */
+			mph: z.union([z.number().int().positive(), text]),
+			cost: z.number().int().positive(),
+			/** For one sold by parts: what the cost is for, and the fewest you can buy. */
+			per: text.optional(),
+			least: z.number().int().positive().optional(),
+			rarity: z.enum(RARITIES),
+			/** The Rank a Nomad needs. Left out when they can't get it. */
+			rank: z.number().int().min(1).max(10).optional(),
+			/** The black bar on its row. None if left out. */
+			features: text.optional(),
+			lore: text.optional(),
+			text: text.optional(),
+			picture: text.optional(),
+			alt: text.optional(),
+			credit: text.optional(),
 		}),
 	}),
 

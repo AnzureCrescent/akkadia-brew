@@ -1,0 +1,796 @@
+# The vehicles, on the pages in src/content/docs/cyberpunk/vehicles/. See src/lib/cyberpunk/vehicles.ts.
+#   name:     the vehicle
+#   group:    its heading on the page (src/lib/cyberpunk/vehicle-groups.ts)
+#   sdp:      its SDP
+#   seats:    a number, or words
+#   move:     its Speed (Combat), a number or words
+#   mph:      its Speed (Narrative), the same way; the KPH are worked out from it
+#   cost:     eurobucks. A model costs its plain vehicle plus its upgrades (1,000eb for Rank 1, 5,000eb for the rest)
+#   per:      for one sold by the room, what the cost is for, with least:, the fewest you can buy
+#   rarity:   how hard it is to get. It is separate from the cost.
+#   rank:     Nomad Access: the plain vehicle's rank plus 1 for each upgrade, up to 10. Leave it out for N/A
+#   features: the black bar, Upgrades/Notes. Leave it out for None
+#   lore:     the description, in italics
+#   text:     the rules
+#   picture:  a WebP in src/assets/vehicles/, with alt: and, if known, credit:
+# Text can use *italics*, **bold** and links; lore can't. Vehicles show in the order they are in here.
+
+- name: AV-4 Multipurpose Aerodyne
+  group: aerodynes
+  sdp: 100
+  seats: 6
+  move: 40
+  mph: 200
+  cost: 50000
+  rarity: Super Luxury
+  rank: 7
+  lore: |-
+    The nearest thing to a science-fiction jet-car, the AV-4 was originally developed as a light assault aircraft capable of operation in close urban areas where rotary and tiltwing aircraft cannot penetrate. Short, bulbous, and equipped with only rudimentary maneuver wings, the AV-4 has the aerodynamic characteristics of a rock, relying on the brute force of its huge jet engine to keep it aloft (the original engine lifted a 19,550 lb. jumpjet, while a fully loaded AV-4 weighs about 8,600 lbs).
+
+    The AV-4 is used by police or Corporate troops for urban assault after being upgraded with a belly-mounted onboard machine gun. They are also used as emergency vehicles by the Trauma Team, and as Corporate vehicles for making special deliveries. The most common upgrade made to an AV-4 is to armor its chassis.
+
+- name: AV-9 Super Aerodyne
+  group: aerodynes
+  sdp: 60
+  seats: 2
+  move: 60
+  mph: 300
+  cost: 100000
+  rarity: Super Luxury
+  rank: 9
+  lore: |-
+    A relatively recent development of the AV class, these are smaller aerodynes designed to fulfill the role of a sports car, with twin vectored thrust turbofans mounted in heavily armored side housings. In addition to the increase in thrust provided by the second fan, the reduction in weight gained from its minimal cabin allows the AV-9 to scream through the air at extreme speeds. They are primarily purchased for recreation by the wealthy, but a select few on the street have found their own uses for them.
+
+- name: SovOil Mi-60
+  group: aerodynes
+  sdp: 120
+  seats: 8
+  move: 40
+  mph: 200
+  cost: 65000
+  rarity: Super Luxury
+  rank: 10
+  features: Armored Chassis • Bulletproof Glass • Heavy Chassis • NOS • Onboard Machine Gun • Onboard Rocket Pod • Seating Upgrade
+  lore: |-
+    Even though NC4-2 popped into existence thanks to the assistance of Stick and Twist’s uncle, a high-ranking Trauma Team Exec, the squad started off at the bottom of the ladder regarding equipment. Instead of a shiny new Zetatech AV, NC4-2 found themselves stuck with a surplus SovOil Mi-60 left rotting in the basement since before the 4th Corporate War. The other squads giggled, certain NC4-2 wouldn’t make it through their first call in the rusted old skyskimmer, much less through their first week on the job.
+
+    What they hadn’t counted on was Rockabye. She called in every favour she had with her family and, a week later, the old Mi-60 shone like new, packed full of Nomad upgrades, and ready to out-perform any AV in Trauma Team Night City’s fleet.
+  text: |-
+    Trauma Team Squad NC4-2’s SovOil Mi-60 is an AV-4 Multipurpose Aerodyne with an Armored Chassis, Bulletproof Glass, a Heavy Chassis, NOS, an Onboard Machine Gun, an Onboard Rocket Pod, and a Seating Upgrade.
+
+- name: Zetatech AeroCop
+  group: aerodynes
+  sdp: 120
+  seats: 6
+  move: 40
+  mph: 200
+  cost: 59000
+  rarity: Super Luxury
+  rank: 10
+  features: Armored Chassis • Bulletproof Glass x2 • Heavy Chassis • Onboard Machine Gun
+  lore: &aerovox |-
+    The Zetatech AeroVox is an economy-class aerodyne popular with up-and-coming corporate types with just enough cash to afford a full-size aerodyne and a bland taste for something standard and dependable. Since entering the AV market Zetatech has acquired a reputation for building extremely sturdy vehicles and the AeroVox is no exception. The police variant of the AeroVox is popular with law enforcement because of its solid build and lack of gimmicks. It seems all you need to “protect and serve” is a bulletproof aerodyne outfitted with a machine gun.
+  text: |-
+    The AeroCop is an AV-4 Multipurpose Aerodyne with a Heavy Chassis, Armored Chassis, two Bulletproof Glass Upgrades, and an Onboard Machine Gun.
+
+- name: Zetatech AeroVox
+  group: aerodynes
+  sdp: 120
+  seats: 6
+  move: 40
+  mph: 200
+  cost: 51000
+  rarity: Super Luxury
+  rank: 8
+  features: Heavy Chassis
+  lore: *aerovox
+  text: |-
+    The AeroVox is an AV-4 Multipurpose Aerodyne with a Heavy Chassis.
+
+- name: Zetatech Destination
+  group: aerodynes
+  sdp: 100
+  seats: 4
+  move: 40
+  mph: 200
+  cost: 40000
+  rarity: Super Luxury
+  rank: 6
+  features: Incompatible with some upgrades
+  lore: |-
+    The Zetatech Destination is a standard compact aerodyne for the modern age. Widely considered affordable and reliable for a vehicle in its class, Zetatech brags they’ve sold more than 2 million units globally. While not fancy by any means, the Destination offers safety and comfortable seating, which is more than enough for most customers in its price range. If you want a compact aerodyne at a great price all roads lead to the Destination.
+
+    The Future begins with Z.
+  text: |-
+    The Destination is an AV-4 Multipurpose Aerodyne with only four seats. It is incompatible with the Heavy Chassis and Seating Upgrades.
+
+- name: Zetatech Herakles
+  group: aerodynes
+  sdp: 120
+  seats: 8
+  move: 40
+  mph: 200
+  cost: 64000
+  rarity: Super Luxury
+  rank: 10
+  features: Armored Chassis • Bulletproof Glass • Heavy Chassis • Seating Upgrade • Onboard Machine Gun • Vehicle Heavy Weapon Mount
+  lore: |-
+    The Zetatech Herakles is a workhorse of an aerodyne designed specifically for the defense market. Perfect for both troop transport and crowd control, the Herakles has proven popular with private security providers and C-SWAT teams alike.
+
+    Not generally available on the civilian market, the Herakles is armored, armed, and ready to unleash hell on the ground below in order to clear the landing zone or provide overwatch to friendlies in the field.
+  text: |-
+    The Herakles is an AV-4 Multipurpose Aerodyne with an Armored Chassis, Bulletproof Glass, a Heavy Chassis, a Seating Upgrade, an Onboard Machine Gun, and a Vehicle Heavy Weapon Mount.
+
+- name: Helicopter
+  group: helicopters-and-gyrocopters
+  sdp: 60
+  seats: 4
+  move: 40
+  mph: 200
+  cost: 40000
+  rarity: Super Luxury
+  rank: 5
+  lore: |-
+    Most helicopters mount two large, wide-propped engine nacelles at the ends of long, high-lift wings. The engines can be tilted from a forward-facing direction to a vertical position, allowing the aircraft to take off and hover vertically. The wings can also be folded back along the body for easy storage, making them a perfect vehicle to launch from rooftop helipads and airstrips.
+
+    A revolutionary concept when it was unveiled in 1988, the tilt rotor aircraft has become a standard vehicle throughout the 2000s. The military version served with distinction throughout the riots of the ’90s and the Central American Conflicts. Various civilian manufacturers have licensed the tilt-rotor design and applied it to smaller commercial and business applications.
+
+    Helicopters are used as commuter vehicles for trips between city centers and hub airports, or as Corporate aircraft operating from rooftop pads atop starscrapers. Small versions such as the AE-800 Featherlite are popular light aircraft throughout the world, allowing flight operations in even the most remote and unprepared sites.
+
+- name: Dayton TDT 004
+  group: helicopters-and-gyrocopters
+  sdp: 80
+  seats: 8
+  move: 40
+  mph: 200
+  cost: 43000
+  rarity: Super Luxury
+  rank: 8
+  features: Heavy Chassis • Seating Upgrade x2
+  lore: |-
+    The TDT’s design is a grand step forward in the world of troop transport at a price that notably undercuts Militech and other military vendors. At its size, it is unrivaled in speed and durability. Its sleek frame is aerodynamic while still properly reinforced for hard landings.
+
+    A tactical transport for smaller missions, the TDT has one primary rotor and utilizes micro rotors in the tail for maneuvering. Its side doors open vertically to unload corporate security teams and military operatives, perfect for operations anywhere in the world.
+  text: |-
+    The Dayton TDT 004 is a Helicopter with a Heavy Chassis and two Seating Upgrades.
+
+- name: Gyrocopter
+  group: helicopters-and-gyrocopters
+  sdp: 35
+  seats: 2
+  move: 20
+  mph: 100
+  cost: 20000
+  rarity: Super Luxury
+  rank: 1
+  lore: |-
+    The riots of the late ’90s required new tactics for operating in urban areas. Chief among these was the introduction of light, low passenger helicopters or “gyrocopters.”
+
+    Currently used by police units, Corporate defense teams, Solo assault operations teams, and drug-running gangs. Unarmed versions are popular as recreational vehicles.
+
+- name: SH-45 Patroller
+  group: helicopters-and-gyrocopters
+  sdp: 35
+  seats: 1
+  move: 20
+  mph: 100
+  cost: 16000
+  rarity: Super Luxury
+  rank: 2
+  features: Bulletproof Glass • Incompatible with some upgrades
+  lore: &patroller |-
+    The Dayton SH-45 Patroller is a serious upgrade to the old Dayton SH-35. The most striking change was replacing the open cockpit of the SH-35 with an enclosed one just large enough for the pilot. All the essential information is projected onto the cockpit glass using a holographic projector, giving the pilot a splendid view of their surroundings. Both civilian and police versions of the gyrocopter were developed and released simultaneously. During the initial launch of the Patroller, Dayton accidentally shipped the police variant to several of their civilian customers, feeding the black market and causing the company to quickly make a public apology. The rumor is they did it intentionally as a marketing stunt. Intentional or not, it worked.
+  text: |-
+    The Patroller is a Gyrocopter with only one seat and Bulletproof Glass. It is incompatible with the Seating Upgrade.
+
+- name: SH-45 Patroller Law
+  group: helicopters-and-gyrocopters
+  sdp: 35
+  seats: 1
+  move: 20
+  mph: 100
+  cost: 18000
+  rarity: Super Luxury
+  rank: 4
+  features: Bulletproof Glass x2 • Onboard Machine Gun • Incompatible with some upgrades
+  lore: *patroller
+  text: |-
+    The Patroller Law is a Gyrocopter with only one seat, two Bulletproof Glass Upgrades, and an Onboard Machine Gun. It is incompatible with the Seating Upgrade.
+
+- name: Tanson Bellhop
+  group: helicopters-and-gyrocopters
+  sdp: 35
+  seats: 1
+  move: 20
+  mph: 100
+  cost: 16000
+  rarity: Super Luxury
+  rank: 1
+  features: Can fold into a rolling case • Incompatible with some upgrades
+  lore: |-
+    Laugh all you want but K-pop performers have made the Tanson Bellhop the trendiest transport copter of 2045. Folded down, the Bellhop can be wheeled around like a large piece of luggage. When activated, the case opens into a small, scooter-sized gyrocopter.
+
+    Solos also enjoy the Bellhop for those times when they just need to get out of reach or over to the next block quickly or to keep in the trunk as an emergency escape plan.
+
+    Last year a hilarious video hopped around the Night City Data Pool showing a ganger piloting a Bellhop into the Old Combat Zone only to be blown to bits by a rocket, all set to music from an old British comedy show.
+  text: |-
+    The Bellhop is a Gyrocopter with only one seat that can transform to and from an easy-to-carry mode with an Action. It is incompatible with the Seating Upgrade.
+
+- name: Aerozep
+  group: aerozeps-and-jetpacks
+  sdp: 100
+  seats: 2 per room
+  move: 20
+  mph: 100
+  cost: 30000
+  per: per room below deck (minimum two rooms)
+  least: 2
+  rarity: Super Luxury
+  rank: 9
+  features: You pay for each room below deck (minimum two rooms)
+  lore: |-
+    Based on the pre-War U.S. Army’s popular Overlord design, this Aerozep is now used primarily as a cargo hauler, redesigned to move up to ten cargo modules between staging areas. They are the primary heavy lift transports for aerial-based Nomad Families, and do not operate anywhere near a potential Combat Zone; they are always kept as far away as operationally possible, guarded by several fast-strike combat AVs or air-superiority fighters. The K151 can be piloted with a crew of 2, although this is rare; usually a K151 is the primary workhorse of a single Nomad Family with upwards of 30 people onboard, or sometimes more when cargo is not being carried.
+
+- name: Tanson “Icarus” Jetpack
+  group: aerozeps-and-jetpacks
+  sdp: 20
+  seats: 1
+  move: 15
+  mph: 30
+  cost: 10000
+  rarity: Super Luxury
+  features: Worn like a backpack • Maneuvers use Athletics • Takes a hand or Interface Plugs • Can’t be upgraded
+  text: |-
+    The Icarus is an Air Vehicle with only one seat, which is worn like a backpack. It has 20 SDP (HP) and requires an Aimed Shot to damage it. If it drops to 0 SDP while you’re in the air, it stops working and you fall, taking falling damage as normal. To pilot the Icarus, a user must either plug in one of their Interface Plugs for hands-free control or dedicate a hand to operating the control joystick. While using a hand to pilot the Icarus, that hand cannot be used to do anything else. The jetpack’s pilot cannot be forcefully removed from the jetpack as long as they are conscious.
+
+    The Icarus is piloted like an Air Vehicle, except the pilot makes maneuvers using the Athletics Skill. Basic movement does not require a minimum Skill Base. It provides 15 MOVE in combat and has a Narrative Speed of 30 MPH (48 KPH). It cannot be upgraded by Nomad Vehicle Upgrades or a Tech.
+
+# Land
+
+- name: Compact Groundcar
+  group: compact-groundcars
+  sdp: 50
+  seats: 4
+  move: 20
+  mph: 100
+  cost: 30000
+  rarity: Super Luxury
+  rank: 1
+  lore: &groundcar |-
+    There haven’t been any major changes in automobiles since the 1980s—externally. Most cars are still basically a box on wheels, with smooth or hard edges. The Cyberpunk ethos being, “If it works, keep it ’til it doesn’t work.” In the cash poor environment of the 2000s, auto manufacturers have kept to conservative, unimaginative designs, so that by today the average family car is little changed from its practically antique roots.
+
+    With the extremely high price of petroleum, almost all cars of the 2000s are powered by tanks of liquefied methane or meta-alcohol fuels such as CHOOH2. Electric cars are the exception, not the rule, simply because the infrastructure for rapid charging is non-existent.
+
+- name: AmeriCar EconoCompact
+  group: compact-groundcars
+  sdp: 50
+  seats: 3
+  move: 20
+  mph: 100
+  cost: 20000
+  rarity: Super Luxury
+  rank: 1
+  features: Incompatible with some upgrades
+  lore: |-
+    Rising from the Corporate ashes of New American Motors, the EconoCompact, AmeriCar’s flagship product, is a highly affordable, no-frills, reliable automobile. It appeals to those who can’t afford a typical compact but still need a car. Equipped to seat three passengers, the rear seat folds down to provide a small storage space. The engine is in the back where a fourth seat would be.
+  text: |-
+    The EconoCompact is a Compact Groundcar with only three seats. It is incompatible with the Heavy Chassis and Seating Upgrades.
+
+- name: AmeriCar Family Star Van
+  group: compact-groundcars
+  sdp: 50
+  seats: 6
+  move: 20
+  mph: 100
+  cost: 31000
+  rarity: Super Luxury
+  rank: 2
+  features: Seating Upgrade
+  lore: |-
+    When it comes to family comfort and transportation, look no further than the AmeriCar Family Star. Following AmeriCar’s plan for affordable, modern transport, the Family Star makes waves with its throwback design and comfortable interior. From self-storing compartment seating to digital screens for each passenger, the Family Star has enough to keep your family entertained for those long car trips. The exterior has a high-end gloss finish, which AmeriCar claims won’t fade or rust.
+  text: |-
+    The Family Star Van is a Compact Groundcar with a Seating Upgrade.
+
+- name: Diego Motors Chupacabra
+  group: compact-groundcars
+  sdp: 70
+  seats: 6
+  move: 20
+  mph: 100
+  cost: 33000
+  rarity: Super Luxury
+  rank: 4
+  features: Heavy Chassis • NOS • Seating Upgrade
+  lore: |-
+    Diego Motors knows how to make no-nonsense transportation, and the Chupacabra is the perfect example. The bastard child of an off-roader and a military vehicle that dreamed of being a muscle car when it grew up, the Chupacabra is one hell of a racer with the four-wheel drive to back it up. A monster on and off the road, you don’t want to be behind one when the turbo kicks in and sprays mud out the back tires like a Biotechnica-engineered killer whale at the Night City Aquarium. The one thing it’s missing is what most modern punks want: gadgets. Made of refurbished trucks, muscle cars, and ancient, recycled technology, most Chupacabras don’t even have digital dials in the dashboard, and many sport parts easily twice as old as their drivers. Despite this, the Chupacabra still shines like brand new. It’s a muscle machine, and that never goes out of style.
+
+    Getting your hands on one isn’t always easy. Diego Motors, a Nomad operation run by an offshoot of the Jode family, operates all over South America but not in North America. It’s far easier to call a Fixer with Jode contacts than track the company down, although it would be worth the trip if you did.
+  text: |-
+    The Chupacabra is a Compact Groundcar with NOS, a Seating Upgrade, and a Heavy Chassis.
+
+- name: The Grundy
+  group: compact-groundcars
+  sdp: 70
+  seats: 4
+  move: 20
+  mph: 100
+  cost: 37000
+  rarity: Super Luxury
+  rank: 4
+  features: Armored Chassis (SP13) • Combat Plow • Heavy Chassis
+  lore: |-
+    After running out of space in their junkyards, Grundy Salvage International decided to diversify their business. They started by pulling all the armor plating they had and stacking it in one part of their yard. They then pulled all the fully functional truck engines and placed them in a different section. By the time they finished, Grundy Salvage had organized enough material to begin manufacturing their own vehicles. Building transportation out of scrap metal wasn’t that difficult but marketing them was. Luckily, one of the Grundy brothers was a former SovOil operator. He contacted some of his former buddies and soon Grundy Salvage was shipping the “Grundy” to warzones across Europe and beyond.
+
+    Built entirely from scrap in a Polish scrapyard, the Grundy is a fully functional truck engine set in a durable frame, plated with myriad metals — a mobile bunker rolling on four sturdy tires. When you live in a Combat Zone, you likely don’t need much else but every Grundy also sports a fantastically useful combat plow to make up for the lack of bulletproof glass on the vehicle, as the driver can easily drive through the building in which their attacker is taking cover.
+  text: |-
+    The Grundy is a Compact Groundcar with a Heavy Chassis, Armored Chassis, and a Combat Plow.
+
+- name: Kaukaz Volkhov
+  group: compact-groundcars
+  sdp: 70
+  seats: 4
+  move: 20
+  mph: 100
+  cost: 41000
+  rarity: Super Luxury
+  rank: 4
+  features: Armored Chassis (SP13) • Heavy Chassis • Vehicle Heavy Weapon Mount
+  lore: |-
+    The Kaukaz Volkhov is a multipurpose armored pickup truck offering plenty of cargo space, a hauling capacity of 8 tons, and a reinforced frame and chassis. The Volkhov is most often associated with SovOil security forces, who make heavy use of the vehicle, but is also found in the hands of Eastern European military groups and dissidents. Equipped with a heavy weapons mount, the Volkhov isn’t an uncommon sight on Soviet battlefields. The interior of the Volkhov comes standard with comfortable padded seating, a median-quality radio, and LED dashboard gauges. The Volkhov also comes with floorboard and dash heating for those cold Russian nights and a shoddy air conditioner — but where you need a Volkhov, you probably won’t notice.
+  text: |-
+    The Volkhov is a Compact Groundcar with a Heavy Chassis, Armored Chassis, and a Vehicle Heavy Weapon Mount with a [Techtronika Russia BMG-500](/cyberpunk/weapons/machine-guns/#techtronika-russia-bmg-500) attached. Each purchase also comes with 500 rounds of Basic Rifle Ammunition and a bottle of real vodka.
+
+- name: Makigai Ebi
+  group: compact-groundcars
+  sdp: 35
+  seats: 4
+  move: 20
+  mph: 100
+  cost: 23000
+  rarity: Super Luxury
+  rank: 1
+  features: Incompatible with some upgrades
+  lore: |-
+    The Makigai Ebi is a reliable mini-hatchback built for the city. It has great fuel efficiency, decent cargo space, comfortable seating, and better-than-average environmental controls. What more could you want? Most Ebi are owned by Corporate carpoolers who are too poor for aerodynes or luxury vehicles but who still want the status boost of owning a car. Small families enjoy these hatchbacks as well, especially the feature where the car says hello and goodbye as you enter and exit. The Ebi wasn’t designed for speed and the chassis is mostly plastic, so driving it into the Combat Zone would be a bad idea.
+  text: |-
+    The Ebi is a Compact Groundcar with 35 SDP. It is incompatible with the Heavy Chassis Upgrade.
+
+- name: Militech Gorgon Security Van
+  group: compact-groundcars
+  sdp: 50
+  seats: 6
+  move: 20
+  mph: 100
+  cost: 37000
+  rarity: Super Luxury
+  rank: 4
+  features: Armored Chassis (SP13) • Bulletproof Glass • Seating Upgrade
+  lore: |-
+    While Militech focuses most of its manufacturing might on weapons technologies, it still produces ground vehicles such as the Gorgon. A van designed for security teams and mercs, the Gorgon is tough, with a chassis capable of withstanding a beating and bulletproof glass in the few places it needs it. After all, the last thing any seasoned pro wants is to have their extraction transportation fail them. The Gorgon is built to roll into Combat Zones, unload operators for a mission, and then pick them up again. Just like the professionals who trust in it, the Gorgon takes a barrage of bullets and keeps moving.
+  text: |-
+    The Militech Gorgon Security Van is a Compact Groundcar with an Armored Chassis, Bulletproof Glass, and a Seating Upgrade.
+
+- name: Nomad Blast Buggy
+  group: compact-groundcars
+  sdp: 70
+  seats: 4
+  move: 20
+  mph: 100
+  cost: 46000
+  rarity: Super Luxury
+  rank: 9
+  features: Bulletproof Glass (windshield and rear window only) • Communications Center • Heavy Chassis • NOS x2 • Smuggling Upgrade • Onboard Rocket Pod x2 (19 rockets each)
+  lore: |-
+    Some have asked, “What job requires more than three rockets?” Others have said, “Don’t tell me what I can or can’t do with my ride.” The latter party are responsible for the creation of the colloquially termed Blast Buggy, a modded offroad 4x4 with heavy military rocket pods strapped to the roof. To offset the weight from the rockets, much of the exterior plating was removed, lending this vehicle an air of daredevil-like thrill seeking. You’ll obliterate whatever’s in your path for sure, but whether or not the occupants can remember to keep all arms and legs inside the vehicle is another question. While not an exact model or specific design, every Nomad family has at least one or two members willing to ignore advice and construct this master of destructive mayhem.
+  text: |-
+    The Blast Buggy is a Compact Groundcar with Bulletproof Glass (windshield and rear window only; no side windows), a Communications Center, a Heavy Chassis, two NOS Upgrades, a Smuggling Upgrade, and two Tech Upgraded Onboard Rocket Pods (each holds 19 rockets). Unlike the standard Onboard Rocket Pod, the front seat passenger of this vehicle can also fire either Rocket Pod using their Action. If this vehicle later receives the Armored Chassis Upgrade, then it regains its side doors and windows.
+
+- name: TetraCorp America Badger Corporate Bus
+  group: compact-groundcars
+  sdp: 70
+  seats: 12
+  move: 20
+  mph: 100
+  cost: 46000
+  rarity: Super Luxury
+  rank: 9
+  features: Armored Chassis (SP13) • Bulletproof Glass • Heavy Chassis • Seating Upgrade x4 • Security Upgrade • Bonus Items
+  lore: |-
+    The TetraCorp America Badger Corporate Bus is a high-end shuttle designed with the corporate world in mind. Constructed from durable polymers, the Badger is a secure vehicle perfect for protecting Corporate assets. The bus’s interior feels more like a boardroom than a transport vehicle, complete with a synthetic walnut table and black faux leather seating. Holographic projectors along the walls project a tasteful office setting of the boardroom back at HQ, giving an air of legitimacy.
+
+    After business ends, at the push of a button, the table rotates into the floor to reveal a full-size bar powered by a Drink Master 3000. The holographic walls switch modes automatically, providing a party atmosphere. In party mode, the walls scroll lyrics for karaoke, which is why each bus comes with two Banshee Microphones.
+  text: |-
+    The TetraCorp America Badger Corporate Bus is a Compact Groundcar with a Heavy Chassis, Armored Chassis, Bulletproof Glass, Security Upgrade, and four Seating Upgrades. Each purchase comes with a [Drink Master 3000](/cyberpunk/gear/#the-drink-master-3000) and two [KillStrom Banshee Microphones](/cyberpunk/gear/#killstrom-banshee-microphone).
+
+- name: TetraCorp America MegaHauler
+  group: compact-groundcars
+  sdp: 200
+  seats: 4
+  move: 20
+  mph: 100
+  cost: 143000
+  rarity: Super Luxury
+  rank: 10
+  features: Armored Chassis (SP13) • Bulletproof Glass x2 • Communications Center • Combat Plow • Heavy Chassis • Housing Capacity • Limited Security • Smuggling Upgrade x3
+  lore: |-
+    This monster cargo transport can be found on almost every major land route as the crown jewel in a well-protected caravan. The MegaHauler can manage up to three cargo containers at once using a detachable secondary engine locked into place in the rear of the cargo train. This dual-engine design takes stress off the main engine, helpful for getting a full load of assault rifles and Kibble up the side of a mountain pass.
+
+    Inside the heavily armored cab, the MegaHauler is state-of-the-art, with optical sensors in the dashboard watching the driver and activating the radio if a drooping eyelid is detected. A full suite of communication tools stud the console, ready to connect the trucker to nearby backup in case of road pirates.
+  text: |-
+    The TetraCorp America MegaHauler is a Compact Groundcar with 200 SDP, a number which includes the SDP from its Heavy Chassis upgrade. It also sports an Armored Chassis, Communications Center, Combat Plow, Housing Capacity Upgrade, two installations of Bulletproof Glass, and three Smuggling Upgrades. The cab and all three cargo container units have the biometric locking feature of the Security Upgrade but lack its cloaking ability.
+
+- name: The Zacatzontli Pickup Truck (aka The Zac)
+  group: compact-groundcars
+  sdp: 70
+  seats: 4
+  move: 20
+  mph: 100
+  cost: 32000
+  rarity: Super Luxury
+  rank: 3
+  features: Heavy Chassis • Housing Upgrade • Bonus Items
+  lore: |-
+    Ortiz Auto’s standout offering is the Zacatzontli. During the last few years the truck made its way into the North American market, though it has long been a best seller in Central America. The Zac’s chunky tires, reinforced chassis, and excellent clearance are all tuned to handle the daily life of its main customers: the Nomads. The interior of its sleeping compartment is adorned with synthetic leather upholstery, utilitarian furnishings, and a bed comfortable enough for a life of long and dusty road trips. But it’s something else that makes the Zac unique: stowed in several compartments beneath the truck’s bed, one finds all the technology needed to live comfortably when the Outskirts get wild. There’s only one god of the road, and its name is the Zac!
+  text: |-
+    The Zacatzontli is a Compact Groundcar with a Heavy Chassis and a Housing upgrade. Additionally, each Zac comes with a [WorldSat Aerial Sphere](/cyberpunk/gear/#worldsat-aerial-sphere), a [Mr. Biscuit Multi-Food Processor](/cyberpunk/gear/#mr-biscuit-multi-food-processor), and five [Everest VentureWare AirWell 50s](/cyberpunk/gear/#everest-ventureware-airwell-50) stowed inside.
+
+- name: Zonda Molly 1K
+  group: compact-groundcars
+  sdp: 50
+  seats: 2
+  move: 20
+  mph: 60
+  cost: 15000
+  rarity: Super Luxury
+  rank: 1
+  features: Cannot be driven using Interface Plugs • Incompatible with some upgrades
+  lore: |-
+    Despite the recent release of the Zonda Molly 2K in Japan, the original 1K model remains the workhorse of the off-road market. Biotechnica uses Mollys to haul researchers through their Reference Forests. Petrochem uses Mollys to patrol their oil fields. Even Nomads consider the Molly a perfect starter vehicle. Many Nomads got their first taste of the open road behind the wheel of a Zonda Molly 1K.
+
+    First released in the early 2000s, Zonda sold the Molly 1K essentially unchanged for decades. As a result, it lacks many of the features of even 4th Corporate War era vehicles, such as Interface Plug control integration.
+  text: |-
+    The Zonda Molly 1K is a Compact Groundcar with only two seats. It cannot be driven using Interface Plugs and has a Narrative Speed of 60 MPH (97 KPH). It is incompatible with the Heavy Chassis and Seating Upgrades.
+
+- name: High Performance Groundcar
+  group: high-performance-and-super-groundcars
+  sdp: 50
+  seats: 4
+  move: 40
+  mph: 200
+  cost: 50000
+  rarity: Super Luxury
+  rank: 5
+  lore: *groundcar
+
+- name: Super Groundcar
+  group: high-performance-and-super-groundcars
+  sdp: 50
+  seats: 2
+  move: 60
+  mph: 300
+  cost: 100000
+  rarity: Super Luxury
+  rank: 9
+  lore: *groundcar
+
+- name: The Paladin 500
+  group: high-performance-and-super-groundcars
+  sdp: 50
+  seats: 4
+  move: 40
+  mph: 200
+  cost: 59000
+  rarity: Super Luxury
+  rank: 10
+  features: Armored Chassis (SP13) • NOS x2 • Onboard Machine Gun x2
+  lore: |-
+    The Paladin 500 is Turbo Neon Motors’ premiere offering. Starting with old Max Interceptor frames bought wholesale, the garage’s engineers reworked the transmission and engine, polishing its performance to a mirrored sheen and making other improvements along the way.
+
+    They then reinforced the frame to meet the combat demands of Edgerunners without sacrificing speed for protection. Best of all, its trademark front-mounted twin machine guns look scary in a rear-view mirror and will keep that fast lane nice and clear.
+  text: |-
+    The Paladin 500 is a High Performance Groundcar with an Armored Chassis, two front-mounted Onboard Machine Guns, and two NOS Upgrades.
+
+- name: Quadra Thunder-X
+  group: high-performance-and-super-groundcars
+  sdp: 50
+  seats: 4
+  move: 40
+  mph: 200
+  cost: 57000
+  rarity: Super Luxury
+  rank: 8
+  features: Armored Chassis (SP13) • Bulletproof Glass • NOS
+  lore: |-
+    During a short-lived classic car renaissance at the start of the 4th Corporate War, Quadra released the Thunder-X, their modern homage to the vintage muscle cars of the mid-20th century.
+
+    Wherever possible to do so invisibly, Quadra layered modern conveniences into the design, like armoring and a bulletproof windshield, while maintaining the classic interior of a classic 20th-century ride.
+
+    The Thunder-X boasts keyed ignition and period-accurate analog gauges on its dashboard. The muffler roars when the accelerator is pressed, but it’s nothing compared to the thunder of the NOS.
+  text: |-
+    The Thunder-X is a High Performance Groundcar with an Armored Chassis, Bulletproof Glass, and NOS.
+
+- name: Street King Combat Vehicle
+  group: high-performance-and-super-groundcars
+  sdp: 70
+  seats: 6
+  move: 40
+  mph: 200
+  cost: 60000
+  rarity: Super Luxury
+  rank: 10
+  features: Armored Chassis (SP13) • Bulletproof Glass x2 • Heavy Chassis • NOS • Seating Upgrade • Slightly Uncomfortable Seats
+  lore: |-
+    Although less popular than the Paladin 500, the Street King is still an impressive beast of a vehicle. At its heart, the Street King reimagines the classic military transport that saw heavy use during the 4th Corporate War for the modern age. The vehicle incorporates a surplus military chassis modified with ceramic plating to cut down on weight.
+
+    The engine is new, having been replaced with a modern design that partially incorporates the turbo system found in the Paladin 500. Redesigned by Turbo Neon Motors, the seats were intentionally left just a little uncomfortable to retain the spartan feeling of the military original.
+  text: |-
+    The Street King is a High Performance Groundcar with a Heavy Chassis, Armored Chassis, two Bulletproof Glass Upgrades, a Seating Upgrade, and NOS.
+
+- name: Roadbike
+  group: bikes
+  sdp: 35
+  seats: 2
+  move: 20
+  mph: 100
+  cost: 20000
+  rarity: Super Luxury
+  rank: 1
+  lore: &bike |-
+    There’s a huge number of bikes and trikes out there these days as well. Most are hydro or CHOOH2 fueled. Models include Kundalini, Harlon-Dawson, Zonda, and Toyo-Tomo.
+
+- name: Superbike
+  group: bikes
+  sdp: 35
+  seats: 2
+  move: 60
+  mph: 300
+  cost: 100000
+  rarity: Super Luxury
+  rank: 7
+  lore: *bike
+
+- name: Diego Motors Range Trike
+  group: bikes
+  sdp: 55
+  seats: 3
+  move: 20
+  mph: 100
+  cost: 27000
+  rarity: Super Luxury
+  rank: 4
+  features: Armored Chassis (SP13) • Heavy Chassis • Incompatible with some upgrades
+  lore: |-
+    The Range Trike is the product of Diego Motors, a company run by a distant offshoot of the Jode Family operating primarily in South America. These Nomads have a natural talent for making custom trikes. Each piece is handcrafted and forged, carefully assembled, and finished with a wax job you could shave with. Each trike is a work of sturdy and reliable moving art. That’s why, when you want one, getting your hands on it isn’t easy. It’s far easier to call a Fixer than to track down the Jode Caravan carrying a shipment of Diego Motors offerings, although it would certainly be worth the trip. If you fancy getting hold of the Diego Motors Caravan yourself, prepare for quite the ride before you actually get to ride.
+  text: |-
+    The Diego Motors Range Trike is a Roadbike with three seats, an Armored Chassis, and a Heavy Chassis. It is incompatible with the Seating Upgrade.
+
+- name: The Harvey 100
+  group: bikes
+  sdp: 35
+  seats: 2
+  move: 20
+  mph: 100
+  cost: 20000
+  rarity: Super Luxury
+  rank: 1
+  lore: &harvey |-
+    The Harvey 100 was marketed as the “motorcycle for everyone” but became better known for its number of cross-used parts from older motorcycles, with one reviewer dubbing it the “Frankenbike”. But it was this feature of its design that also drove sales. As they grew in popularity, it became standard for owners to take their Harvey 100 apart and customize it.
+
+    Wanting to expand its market, AmeriCar released a more “feminine” redesign dubbed the Harriet 100. This variant came with “fashion-forward parts” and saddlebags, further fueling the obsession with Harvey customization. Edgerunners also found a use for the Harvey by stuffing it full of weapons.
+  text: |-
+    The Harvey 100 is a Roadbike.
+
+- name: The Harriet 100
+  group: bikes
+  sdp: 35
+  seats: 2
+  move: 20
+  mph: 100
+  cost: 21000
+  rarity: Super Luxury
+  rank: 2
+  features: Smuggling Upgrade
+  lore: *harvey
+  text: |-
+    The Harriet 100 is a Roadbike with a Smuggling Upgrade.
+
+- name: The Harvey Merc
+  group: bikes
+  sdp: 35
+  seats: 2
+  move: 20
+  mph: 100
+  cost: 26000
+  rarity: Super Luxury
+  rank: 3
+  features: Onboard Machine Gun • Onboard Rocket Pod
+  lore: *harvey
+  text: |-
+    The Harvey Merc is a Roadbike with an Onboard Machine Gun and Onboard Rocket Pod.
+
+- name: Highway Master Artemis
+  group: bikes
+  sdp: 35
+  seats: 2
+  move: 20
+  mph: 100
+  cost: 60000
+  rarity: Super Luxury
+  rank: 5
+  features: Armored Chassis (SP13) • Bulletproof Glass x2 • Supercharge Mode
+  lore: |-
+    The Highway Master Artemis from Brennan is a luxurious street chariot for the new age. The bike drives like a low-rider, with a sleek canopy sliding over the driver to create a self-contained environment — bulletproof, of course — or retracted for an open-air experience. The Artemis can convert to “race mode” at the touch of a button, which pushes the seat to a configuration seen commonly on race bikes and supercharges the engine, but which the bike cannot sustain indefinitely without damage — usually long enough to win the race, though.
+  text: |-
+    The Highway Master Artemis is a Roadbike with an Armored Chassis. With an Action, the driver can engage or retract the canopy, which fully encloses the cabin behind two Bulletproof Glass Upgrades. Additionally, the driver can use an Action to supercharge the bike, causing it to act as if it was a Superbike in terms of both Combat and Narrative Speed for up to 10 minutes. Using this feature twice within the same day destroys the bike at the end of the second 10-minute supercharge.
+
+- name: Yang’s Wheels Rickshaw
+  group: bikes
+  sdp: 35
+  seats: 4
+  move: 20
+  mph: 100
+  cost: 21000
+  rarity: Super Luxury
+  rank: 2
+  features: Detachable Carriage • Seating Upgrade
+  lore: |-
+    The Yang’s Wheels Rickshaw is the brainchild of Gabriel Yang, the reigning bicycle monarch out of Night City. After seeing a need in the market for cheap, fast, and agile hired transport, he purchased hundreds of wrecked motorcycles from local salvagers and retooled part of his factory operation to refurbish them into rickshaws.
+
+    Each unit is a mix of random parts mashed together into a functional motorcycle with a carriage in the back. Despite being salvage, each rickshaw looks slick, with a fresh coat of paint to impress the customers.
+  text: |-
+    These rickshaws are Roadbikes with a Seating Upgrade. As an Action, the driver can disconnect the carriage and its two seats from the Roadbike.
+
+- name: Zonda Parallax Cybercycle™
+  group: bikes
+  sdp: 35
+  seats: 2
+  move: 60
+  mph: 300
+  cost: 111000
+  rarity: Super Luxury
+  rank: 10
+  features: Armored Chassis (SP13) • Enhanced Interface Plug Integration • NOS
+  lore: |-
+    The Zonda Parallax Cybercycle™ is the high-end evolution of motorcycle mania. Considered the bike for elite riders, the Parallax boasts fantastic speed and control, with durability surpassing standard models. Thanks to its state-of-the-art neural network integration, its riders love the feeling of responsiveness as they share senses with their bike at extreme speeds.
+
+    Those who can afford it are more than willing to pay for the privilege. For those who can’t, the Parallax brings a new meaning to dream motorcycle. Braindances centering around the experience of riding one are common.
+  text: |-
+    The Parallax is a Superbike with an Armored Chassis, NOS, and Enhanced Interface Plug Integration.
+
+- name: Zonda Sliver
+  group: bikes
+  sdp: 35
+  seats: 2
+  move: 20
+  mph: 100
+  cost: 27000
+  rarity: Super Luxury
+  rank: 4
+  features: Bulletproof Glass • Communications Center • Security Upgrade
+  lore: |-
+    The Sliver by Zonda comes loaded with gadgets and these extra bells and whistles make it worth every Eurobuck. The most beloved feature of the bike is the holographic display on the windshield, a touchscreen collecting everything the bike can do into a compact set of excellently designed menus.
+
+    Zonda produced a few thousand bikes in the initial run before the company realized that they were selling the Sliver for far less than people were willing to pay. After the price was increased, demand dropped off.
+  text: |-
+    The Sliver is a Roadbike with a Communications Center, Bulletproof Glass, and a Security Upgrade.
+
+- name: Bicycle
+  group: bicycles
+  sdp: 15
+  seats: 1
+  move: BODY Dependent
+  mph: BODY Dependent
+  cost: 100
+  rarity: Premium
+  features: Incompatible with some upgrades
+
+- name: Yang 5k Professional
+  group: bicycles
+  sdp: 15
+  seats: 1
+  move: BODY Dependent
+  mph: BODY Dependent
+  cost: 1000
+  rarity: Premium
+  features: Convertible Drive Kit • Security System • Electric Pedal Assist
+
+- name: Flak’s Customs Yang Champion
+  group: bicycles
+  sdp: 20
+  seats: 2
+  move: BODY Dependent
+  mph: BODY Dependent
+  cost: 1500
+  rarity: Premium
+  features: Bottle Dynamo • Bulletproof Glass • Convertible Drive Kit • Cycle Armor • Electric Pedal Assist • Enclosure • Extended Seat • Gun Mount • Neon Lighting • Reinforced Frame • Security System • Smuggling Compartment • Stunt Frame • Trailer • Off Road Conversion Kit
+
+- name: Tanson JetBoy Hoverboard
+  group: hoverboards-and-cyberhorses
+  sdp: 10
+  seats: 1
+  move: 15
+  mph: 30
+  cost: 1000
+  rarity: V. Expensive
+  features: Uses Athletics Skill for maneuver Checks • Can’t be upgraded
+  lore: |-
+    Nothing says speed and style like the JetBoy. First released a decade ago, the JetBoy quickly became popular among young gangers. Who needs an expensive motorcycle when a hoverboard is far cheaper and — frankly — cooler? This hoverboard moves utilizing two turbines built into the deck, controlled by balancing and adjusting foot pressure. An intake vent on the front of the board provides a counterbalance for the heavy motor and doubles as a cooling feature. The highlight for most teenagers is JetBoy’s killer sound system that easily links to their Agent. This feature is also the most common complaint concerned citizens have raised about the JetBoy. Even in places with a ban in place, law enforcement often finds they have much better and less dangerous things to do than chase down armed teenagers on hoverboards.
+  text: |-
+    The JetBoy is a Land Vehicle with 10 SDP (HP) and only one seat that hovers just above the ground. It can always be driven with no hands as if the user had connected Interface Plugs. You make maneuvers on the JetBoy using the Athletics Skill. Basic movement does not require a minimum Skill Base. It provides 15 MOVE in combat, and has a Narrative Speed of 30 MPH (48 KPH). It cannot be upgraded by a Nomad or a Tech but feel free to give it a premium custom paint job.
+
+- name: Zhirafa CyberHorse
+  group: hoverboards-and-cyberhorses
+  sdp: 35
+  seats: 2
+  move: 15
+  mph: 44
+  cost: 10000
+  rarity: Super Luxury
+  rank: 1
+  features: Uses the Riding Skill • 4 Option Slots • Has its own upgrades
+  text: |-
+    This rideable mechanical horse is a Land Vehicle that’s driven using the Riding Skill. Basic movement does not require a Check if the rider’s Riding Skill Base is at least 10. Maneuvers are made using the user’s Riding Skill. It can be driven with no hands if the user is connected via Interface Plugs. Otherwise, it requires one free hand to control it. The CyberHorse has 4 Option Slots for installing Cyberleg or Cyberlimb options. All options count as if they were paired, and it costs the same as installing the option once. The CyberHorse can only take the Armored Chassis and Enhanced Interface Plug Integration Nomad Vehicle Upgrades. The CyberHorse cannot be upgraded by a Tech.
+
+    | CyberHorse Upgrade | Effect | Cost |
+    | --- | --- | --- |
+    | Light Horse Armor | 7 SP | 500eb |
+    | Medium Horse Armor | 11 SP | 1,000eb |
+    | Heavy Horse Armor | 13 SP | 5,000eb |
+    | Reinforced Synthflesh | +5 SDP | 1,000eb |
+    | Enhanced Hydraulics System | +5 MOVE | 5,000eb |
+    | Horse Drawn Carriage | +2 seats | 1,000eb |
+    | Enhanced Interface Plug Compatibility Port | Dodge attacks while riding | 5,000eb |
+
+    **Fashionware:** Light tats, chemskin, and techhair can be used on the CyberHorse. It provides the rider an additional +2 to their respective skill (3 light tats required for Wardrobe & Style, techhair and chemskin required for Personal Grooming).
+
+    **Enhanced Interface Plug Compatibility Port:** When you use your Interface Plugs to ride your CyberHorse with this upgrade, if you can dodge bullets (REF 8 or higher), and you, a passenger on your CyberHorse, or your CyberHorse are targeted by an attack that you could dodge or otherwise avoid on foot, you can attempt to dodge or avoid that attack with your Evasion Skill, just like you would if you were on foot. Your choice to dodge “becomes” the chosen defense of your passenger automatically. In the case of an explosive or other area attack, your CyberHorse gallops/jumps out of its range if you successfully dodge, just as such an effect would cause you to do if you were on foot.
+
+# Sea
+
+- name: Jetski
+  group: boats-and-jetskis
+  sdp: 35
+  seats: 2
+  move: 20
+  mph: 60
+  cost: 20000
+  rarity: Super Luxury
+  rank: 1
+
+- name: Speedboat
+  group: boats-and-jetskis
+  sdp: 50
+  seats: 4
+  move: 20
+  mph: 60
+  cost: 30000
+  rarity: Super Luxury
+  rank: 5
+  lore: |-
+    Any one of a number of small, light, mono-hulled performance craft designed for smuggling, rescue, law enforcement ops, piracy, or (rarely) water-skiing. Hulls are made primarily of a flexible dense polymer with titanium reinforcement. Common upgrades include onboard machine guns and other heavy weapons.
+
+- name: Cabin Cruiser
+  group: boats-and-jetskis
+  sdp: 60
+  seats: 2 per room
+  move: 10
+  mph: 15
+  cost: 30000
+  per: per room below deck (minimum two rooms)
+  least: 2
+  rarity: Super Luxury
+  rank: 7
+  features: You pay for each room below deck (minimum two rooms)
+
+- name: Yacht
+  group: boats-and-jetskis
+  sdp: 100
+  seats: 4 per room
+  move: 10
+  mph: 15
+  cost: 50000
+  per: per room below deck (minimum two rooms)
+  least: 2
+  rarity: Super Luxury
+  rank: 9
+  features: You pay for each room below deck (minimum two rooms)

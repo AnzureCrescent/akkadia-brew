@@ -1,54 +1,16 @@
 ---
 title: Ranged weapons
-description: The server's own ranged weapons for Cyberpunk RED, by type.
+description: Where each kind of ranged weapon is now.
+pagefind: false
+tableOfContents: false
 ---
 
-import RangedTypes from '~/components/cyberpunk/RangedTypes.astro';
-import WeaponTable from '~/components/cyberpunk/WeaponTable.astro';
-import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
+{/* Not in the menu. It's here so links to the old Ranged weapons page still lead somewhere. */}
 
-{/* The weapons come from src/content/cyberpunk/weapons.yaml, and the plain ones from src/lib/cyberpunk/plain-weapons.ts. */}
+Every kind of ranged weapon has its own page now:
 
-Pistols, revolvers and SMGs are in [Handguns](/cyberpunk/weapons/handguns/).
-
-These are the plain ones. Each holds three [attachments](/cyberpunk/weapons/attachments/), and with a [Rebuild](/cyberpunk/weapons/attachments/#rebuilds) it can become a Power, Smart or Tech Weapon.
-
-<RangedTypes of="rest" />
-
-Open a weapon to read its rules.
-
-<WeaponTools />
-
-## Shotguns
-
-<WeaponTable type="shotguns" />
-
-## Assault rifles
-
-<WeaponTable type="assault-rifles" />
-
-## Sniper rifles
-
-<WeaponTable type="sniper-rifles" />
-
-## Archery
-
-<WeaponTable type="archery" />
-
-## Heavy weapons
-
-<WeaponTable type="heavy-weapons" />
-
-## Heavy machine guns
-
-<WeaponTable type="heavy-machine-guns" />
-
-## Light machine guns
-
-<WeaponTable type="light-machine-guns" />
-
-## Railguns
-
-<WeaponTable type="railguns" />
-
-<p class="ab-table-note">Some of these are adapted from the Cyberpunk RED core book, Black Chrome and other official Cyberpunk RED releases.</p>
+- [Handguns](/cyberpunk/weapons/handguns/): pistols, revolvers and SMGs.
+- [Shoulder arms](/cyberpunk/weapons/shoulder-arms/): shotguns, assault rifles and sniper rifles.
+- [Archery](/cyberpunk/weapons/archery/): bows and crossbows.
+- [Heavy weapons](/cyberpunk/weapons/heavy-weapons/): grenade and rocket launchers.
+- [Machine guns](/cyberpunk/weapons/machine-guns/): light and heavy machine guns, and railguns.

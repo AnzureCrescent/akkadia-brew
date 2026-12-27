@@ -537,15 +537,23 @@ export default defineConfig({
 								{ label: 'Weapons overview', slug: 'cyberpunk/weapons' },
 								{ label: 'Melee weapons', slug: 'cyberpunk/weapons/melee' },
 								{ label: 'Handguns', slug: 'cyberpunk/weapons/handguns' },
-								{ label: 'Ranged weapons', slug: 'cyberpunk/weapons/ranged' },
+								{ label: 'Shoulder arms', slug: 'cyberpunk/weapons/shoulder-arms' },
+								{ label: 'Archery', slug: 'cyberpunk/weapons/archery' },
+								{ label: 'Heavy weapons', slug: 'cyberpunk/weapons/heavy-weapons' },
+								{ label: 'Machine guns', slug: 'cyberpunk/weapons/machine-guns' },
 								{ label: 'Attachments', slug: 'cyberpunk/weapons/attachments' },
 								{ label: 'Ammunition', slug: 'cyberpunk/weapons/ammunition' },
 							],
 						},
+						{ label: 'Armor', slug: 'cyberpunk/armor' },
 						{ label: 'Gear', slug: 'cyberpunk/gear' },
+						{ label: 'Drugs', slug: 'cyberpunk/drugs' },
 						{
 							label: 'Vehicles',
 							items: [
+								{ label: 'Land vehicles', slug: 'cyberpunk/vehicles/land' },
+								{ label: 'Air vehicles', slug: 'cyberpunk/vehicles/air' },
+								{ label: 'Sea vehicles', slug: 'cyberpunk/vehicles/sea' },
 								{ label: 'Vehicle upgrades', slug: 'cyberpunk/vehicles' },
 								{ label: 'Bikes, skates and boards', slug: 'cyberpunk/vehicles/tricks' },
 							],
@@ -571,7 +579,13 @@ export default defineConfig({
 								{ label: 'ACPA planner', slug: 'cyberpunk/acpa/planner' },
 							],
 						},
-						{ label: 'Apps', items: [{ label: 'Rent-A-Crew!', slug: 'cyberpunk/apps/rent-a-crew' }] },
+						{
+							label: 'Apps',
+							items: [
+								{ label: 'App store', slug: 'cyberpunk/apps' },
+								{ label: 'Rent-A-Crew!', slug: 'cyberpunk/apps/rent-a-crew' },
+							],
+						},
 						{
 							label: 'Downtime',
 							items: [
@@ -593,7 +607,6 @@ export default defineConfig({
 						{
 							label: 'Coming later',
 							items: [
-								soon('Armor', '/cyberpunk/#coming-later'),
 								soon('Netrunning', '/cyberpunk/#coming-later'),
 							],
 						},

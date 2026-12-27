@@ -1,6 +1,13 @@
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
 import { getAmmunition, getAttachments, getWeapons, WEAPON_TYPES } from './lib/cyberpunk/weapons';
 import { AMMO_GROUPS, ATTACHMENT_GROUPS } from './lib/cyberpunk/plain-weapons';
+import { getGear } from './lib/cyberpunk/gear';
+import { GEAR_GROUPS } from './lib/cyberpunk/gear-groups';
+import { getDrugs } from './lib/cyberpunk/drugs';
+import { VEHICLE_KINDS } from './lib/cyberpunk/vehicle-groups';
+import { getVehicles } from './lib/cyberpunk/vehicles';
+import { getCyberArmor } from './lib/cyberpunk/armor';
+import { ARMOR_GROUPS } from './lib/cyberpunk/armor-groups';
 import { getArmor } from './lib/dnd/armor';
 import { getClassSpells, levelHeading } from './lib/dnd/class-spells';
 import { getCombatOptions } from './lib/dnd/combat';
@@ -35,7 +42,7 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  *    site, so listing every weapon there made each new weapon grow all of them.
  * 3. Adds the weapon tables, bombs, properties, combat options, feats, armor tables, armor
  *    properties, whetblades, conditions, a class spell list's levels and a material type's
- *    materials to "On this page". On the Cyberpunk weapon pages, each group's weapons, attachments or ammunition.
+ *    materials to "On this page". On the Cyberpunk weapon, armor, gear, drugs and vehicle pages, each group's weapons, attachments, ammunition, armor, gear, drugs or vehicles.
  * 4. On a spell card, marks its level page in the sidebar. On an echo's page, marks its tier page.
  *    On an armor piece's page, marks Armor tables. On a graft's page, marks the Grafts overview.
  *    On a magic item's page, marks its kind's list (Consumables…). On a room's or a room modification's
@@ -85,6 +92,32 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 			if (group) item.children.push(...(await getAttachments(group)).map((a) => ({ depth: 3, slug: a.anchor, text: a.name, children: [] })));
 			const ammo = AMMO_GROUPS.find((g) => g === item.slug);
 			if (ammo) item.children.push(...(await getAmmunition(ammo)).map((a) => ({ depth: 3, slug: a.anchor, text: a.name, children: [] })));
+		}
+	}
+
+	if (here === normalizePath(withBase('cyberpunk/gear/')) && route.toc) {
+		for (const item of route.toc.items) {
+			const group = GEAR_GROUPS.find((g) => g === item.slug);
+			if (group) item.children.push(...(await getGear(group)).map((g) => ({ depth: 3, slug: g.anchor, text: g.name, children: [] })));
+		}
+	}
+
+	if (here === normalizePath(withBase('cyberpunk/drugs/')) && route.toc) {
+		const list = route.toc.items.find((i) => i.slug === 'street-drugs');
+		if (list) list.children.push(...(await getDrugs()).map((d) => ({ depth: 3, slug: d.anchor, text: d.name, children: [] })));
+	}
+
+	if (here === normalizePath(withBase('cyberpunk/armor/')) && route.toc) {
+		for (const item of route.toc.items) {
+			const group = ARMOR_GROUPS.find((g) => g === item.slug);
+			if (group) item.children.push(...(await getCyberArmor(group)).map((a) => ({ depth: 3, slug: a.anchor, text: a.name, children: [] })));
+		}
+	}
+
+	if (['air', 'land', 'sea'].some((page) => here === normalizePath(withBase(`cyberpunk/vehicles/${page}/`))) && route.toc) {
+		for (const item of route.toc.items) {
+			const group = VEHICLE_KINDS.find((g) => g === item.slug);
+			if (group) item.children.push(...(await getVehicles(group)).map((v) => ({ depth: 3, slug: v.anchor, text: v.name, children: [] })));
 		}
 	}
 

@@ -1,0 +1,32 @@
+---
+title: Shoulder arms
+description: The server's own shotguns, assault rifles and sniper rifles for Cyberpunk RED, by type.
+---
+
+import RangedTypes from '~/components/cyberpunk/RangedTypes.astro';
+import WeaponTable from '~/components/cyberpunk/WeaponTable.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
+
+{/* The weapons come from src/content/cyberpunk/weapons.yaml, and the plain ones from src/lib/cyberpunk/plain-weapons.ts. */}
+
+These are the plain ones. Each holds three [attachments](/cyberpunk/weapons/attachments/), and with a [Rebuild](/cyberpunk/weapons/attachments/#rebuilds) it can become a Power, Smart or Tech Weapon.
+
+<RangedTypes of="shoulder-arms" />
+
+Open a weapon to read its rules.
+
+<WeaponTools />
+
+## Shotguns
+
+<WeaponTable type="shotguns" />
+
+## Assault rifles
+
+<WeaponTable type="assault-rifles" />
+
+## Sniper rifles
+
+<WeaponTable type="sniper-rifles" />
+
+<p class="ab-table-note">Some of these are adapted from the Cyberpunk RED core book, Black Chrome and other official Cyberpunk RED releases.</p>

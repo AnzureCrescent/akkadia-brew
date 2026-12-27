@@ -14,6 +14,7 @@ export const RANGED_TYPES = [
 	{ name: 'Bows & Crossbows', skill: 'Archery', damage: '4d6', shots: null, ammo: 'Arrow', rof: 1, hands: 2, conceal: false, cost: 100, rarity: 'Premium', features: 'Arrows', extended: null, drum: null },
 	{ name: 'Grenade Launcher', skill: 'Heavy Weapons', damage: '6d6', shots: 2, ammo: 'Grenade', rof: 1, hands: 2, conceal: false, cost: 500, rarity: 'Expensive', features: 'Explosive', extended: 4, drum: 6 },
 	{ name: 'Rocket Launcher', skill: 'Heavy Weapons', damage: '8d6', shots: 1, ammo: 'Rocket', rof: 1, hands: 2, conceal: false, cost: 500, rarity: 'Expensive', features: 'Explosive', extended: 2, drum: 3 },
+	{ name: 'Light Machine Gun', skill: 'Heavy Weapons', damage: '5d6', shots: 100, ammo: 'Rifle', rof: 1, hands: 2, conceal: false, cost: 1000, rarity: 'Expensive', features: 'Autofire (5) * Suppressive Fire', extended: null, drum: null },
 ] as const;
 
 const named = (fits: (w: (typeof RANGED_TYPES)[number]) => boolean): string[] => RANGED_TYPES.filter(fits).map((w) => w.name);

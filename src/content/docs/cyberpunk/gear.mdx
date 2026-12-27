@@ -1,13 +1,105 @@
 ---
 title: Gear
-description: The server's own gear for Cyberpunk RED, with its costs.
-tableOfContents: false
+description: The gear for Cyberpunk RED on this server, with its costs.
 ---
 
 import ItemTable from '~/components/cyberpunk/ItemTable.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
 
-{/* The rows come from src/content/cyberpunk/gear.yaml. */}
+{/* The gear comes from src/content/cyberpunk/gear.yaml. The groups show in the order they are in here. */}
 
-This is our own gear, on top of what’s in the books. Open a row to read its rules.
+Open an item to read its rules.
 
-<ItemTable />
+<WeaponTools show="gear" />
+
+## Phones and radios
+
+<ItemTable group="phones-and-radios" />
+
+## Agents
+
+<ItemTable group="agents" />
+
+## Computers and chips
+
+<ItemTable group="computers-and-chips" />
+
+## Spying and disguises
+
+<ItemTable group="spying-and-disguises" />
+
+## Detectors, radar and jamming
+
+<ItemTable group="detectors-radar-and-jamming" />
+
+## Security and break-ins
+
+<ItemTable group="security-and-break-ins" />
+
+## Weapons and fighting
+
+<ItemTable group="weapons-and-fighting" />
+
+## Explosives
+
+<div class="ab-gunrules">
+
+**Setting one** takes an Action and a DV15 Demolitions Check. If you fail, it isn’t set, but it doesn’t go off and you keep it. Your roll becomes the Explosive’s DV, and an Explosive set without a Check has DV15. You can only set one in each 2 m/yd by 2 m/yd square.
+
+**Setting it off** takes another Action, with no Check. You use it to start its timer, turn on its trigger, or detonate it with its switch or a linked Agent, which can do it from any distance. Damaging an Explosive sets it off too.
+
+**The explosion** covers a 10 m/yd by 10 m/yd (5 by 5 squares) area, follows the rules for Explosives (see CP:R page 174) and can cause Critical Injuries. Someone with REF 8 or higher who can see the Explosive can try to dodge it, with an Evasion Check against its DV. If you’re caught in several explosions at once, you only take the damage of the highest roll, and your armor is only ablated once, by the one that ablates the most. You still suffer the other effects of all of them, like EMP or being set on fire.
+
+**Finding one** takes a Perception or Conceal/Reveal Object Check against its DV, unless it’s in plain sight.
+
+**Disarming one** takes 1 minute and a Demolitions Check against its DV, and if you fail, it goes off. If you set it yourself, you don’t need the Check. You can get to one with a motion sensor without setting it off if you move very slowly, and that’s part of the minute.
+
+</div>
+
+<ItemTable group="explosives" />
+
+## Medgear
+
+<div class="ab-gunrules">
+
+**Bleeding** makes you lose HP whenever you end your Turn, until someone stops it. You only bleed when what hurt you says so, like [Serrated Ammunition](/cyberpunk/weapons/ammunition/#serrated-ammunition), or when you lose a meat limb, which causes Lethal Bleeding. You only lose HP for the worst Bleeding you have, and two of the same level don’t add up, but each one has to be stopped by itself. If a hit would cause more than one level, it only causes the worst.
+
+| Bleeding | HP you lose |
+| --- | --- |
+| Light | 2 |
+| Medium | 3 |
+| Lethal | 6 |
+
+</div>
+
+<ItemTable group="medgear" />
+
+## Tools and repairs
+
+<ItemTable group="tools-and-repairs" />
+
+## For drones
+
+<ItemTable group="for-drones" />
+
+## Mobility
+
+<ItemTable group="mobility" />
+
+## Skate, board and scooter upgrades
+
+<ItemTable group="skate-board-and-scooter-upgrades" />
+
+## Survival
+
+<ItemTable group="survival" />
+
+## Lifestyle
+
+<ItemTable group="lifestyle" />
+
+## Entertainment
+
+<ItemTable group="entertainment" />
+
+<p class="ab-table-note">Some of these are adapted from the Cyberpunk RED core book, Black Chrome and other official Cyberpunk RED releases.</p>

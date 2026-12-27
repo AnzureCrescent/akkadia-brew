@@ -56,6 +56,7 @@ export const INTERNAL_WEAPONS: { group: string; dv: number; time: string; items:
 			{ name: 'Shotgun', slots: 3 },
 			{ name: 'Assault Rifle', slots: 3 },
 			{ name: 'Sniper Rifle', slots: 3 },
+			{ name: 'Light Machine Gun', slots: 4 },
 			{ name: 'Bow', slots: 3 },
 			{ name: 'Crossbow', slots: 3 },
 			{ name: 'Flamethrower', slots: 3 },

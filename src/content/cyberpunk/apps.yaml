@@ -1,0 +1,530 @@
+# The apps, on /cyberpunk/apps/. Each one is a tile in the store that opens its own page. See src/lib/cyberpunk/apps.ts.
+#   name:     the app. Its link is made from it.
+#   group:    the shelf it's on (APP_GROUPS in src/lib/cyberpunk/apps.ts)
+#   cost:     eurobucks, 0 if it's free
+#   per:      month or book, if you pay more than once
+#   rarity:   Cheap, Everyday, Costly, Premium, Expensive… It is separate from the cost. A free one has none.
+#   price:    what the store says instead of the cost, when it needs words (optional)
+#   page:     its own page on the site, if it has one (optional)
+#   look:     how its name is painted on the tile: a font (APP_FONTS in src/lib/cyberpunk/apps.ts), the tile's color
+#             and the letters' color
+#   summary:  one line for the tile
+#   lore:     its description, in italics (a blank line starts a paragraph; optional)
+#   text:     the rules
+# The text can use *italics*, **bold**, tables and links. Apps show in the order they are in here, inside their group.
+
+# Talk and pay
+
+- name: BabelChat
+  group: talk
+  cost: 0
+  look: [baloo, '#ffd84a', '#1b2a6b']
+  summary: Texts, instant messages and video chats
+  lore: From Ziggurat. The most popular text and instant messaging app, partly because it’s pre-installed on all Agents. Users can spend money on additional themes, emotes, and camera effects.
+  text: Allows user to send text messages and exchange instant messages or video chats with other users.
+
+- name: ZPost
+  group: talk
+  cost: 0
+  look: [archivo, '#f2f2ee', '#c8102e']
+  summary: Email, probably not being read by anyone else
+  lore: From Ziggurat. ZPost manages email. It has decent features and (probably) isn’t being remote monitored.
+  text: Enables the user’s Agent to send, receive, read, and organize email and attached files.
+
+- name: The Garden
+  group: talk
+  cost: 0
+  look: [yellowtail, '#1f7a3d', '#fff6c9']
+  summary: See and share content on the local Data Pool
+  lore: From Ziggurat. Ziggurat’s most popular app after Ask Alex Anything, the Garden allows users to view and share content via the local Data Pool (see CP:R page 280). Almost anyone who wants social visibility has a personal Garden Patch, and the majority of Night City’s citizens use the Garden to keep up with friends and trends.
+  text: Grants the user access to Garden content. Users with Garden accounts can also comment, post, and edit their own content.
+
+- name: BangMe!
+  group: talk
+  cost: 10
+  rarity: Cheap
+  look: [chango, '#ff4f9a', '#ffffff']
+  summary: Pay people and shops with a tap
+  lore: From Eurobank. Still paying for things with actual bills? Bang ’em your money instead! Open your Agents, agree on an amount, then trade cash with a tap! BangMe! is available in all Oasis stores.
+  text: Allows money transfers, either to a business’s BangMe!-equipped pay point or between two Agents with the app installed.
+
+# Find things out
+
+- name: Ask Alex Anything
+  group: find
+  cost: 0
+  look: [quicksand, '#12b5a6', '#04211f']
+  summary: Searches the local CitiNet
+  lore: From Ziggurat. The most popular netcrawler round, Ask Alex Anything comes installed on all Agents (or downloads automatically the first time it connects to a Ziggurat-run CitiNet). An Agent’s SAAI engine plugs directly into Ask Alex Anything to compile its reports or hunt for information.
+  text: Allows a user to search for and display data from the local CitiNet.
+
+- name: BIG SAAI
+  group: find
+  cost: 100
+  rarity: Premium
+  look: [bowlby, '#ff5a1f', '#150500']
+  summary: Your Agent gives +3 to Library Search instead of +2
+  lore: From Ziggurat. This add-on enhances your Agent’s SAAI, improving results and speed. It also tracks your Agent usage and quietly reports on you to Ziggurat.
+  text: While installed, your Agent grants you a +3 to Library Search instead of +2.
+
+- name: Meta Square
+  group: find
+  cost: 500
+  rarity: Expensive
+  look: [jost, '#2b59ff', '#ffffff']
+  summary: "+1 or +2 to Library Search about a person or a group"
+  lore: Not everyone is looking to become a star of the digital age, and people are searching for a social media that’s easier to use without overcrowding them with wanna be actors, comedians, and everything else. That’s the niche Meta Square fills in, the social media for those who just want to drop rambling thoughts, their latest meal, and anything else that would bore a normal person to tears. But with how easy it is to post without having anything to say, it’s become a popular hub for oversharing, leading to a wealth of information on there for anyone who’s willing to sift through the mounds of digital garbage… or pay for some backdoor access.
+  text: While the base use of Meta Square is completely free, the cost listed is paid to the notoriously money hungry sys admins who are always willing to take one’s money for access to back end information. Access to this information grants a +1 to Library Search checks when looking up an individual or group. You can make a DV17 Deduction check when using this app to increase the bonus to +2, but failing this check means the app provides no bonus to your Library Search check.
+
+- name: NCPD Crime Database
+  group: find
+  cost: 500
+  rarity: Expensive
+  look: [courier, '#0b2545', '#e8eefc']
+  summary: Take a photo of somebody and see if they’re wanted
+  lore: |-
+    The NCPD Crime Database links your Agent’s camera to the city’s crime records. The app allows the user to upload digital photos to the database, and then alerts the user if the people in the photo are wanted for any crimes, of any bounties on them, or if they have a criminal record.
+
+    This process, which the app refers to as a records request, takes one hour to complete. The information it returns is limited to whatever the NCPD has publicly on file. NCPD has full access to the photograph and any embedded metadata.
+
+    Following the NCPD’s release of their app, many other major cities have released similar apps using their own databases.
+  text: Requires CitiNet access in Night City. It takes 1 hour for the app to return results.
+
+- name: Network 54 25/7 News
+  group: find
+  cost: 500
+  rarity: Expensive
+  look: [condensed, '#d90416', '#ffffff']
+  summary: A Media hears rumors more easily
+  lore: Lots of people get their news from their Garden Feed or other social news apps, but Network 54’s app focuses on the news that matters most to people in their area along with major coverage of global events. How this all comes together is a hideous mishmash of too much information to make any of it worthwhile, but that’s the Network 54 promise; you’ll get to know everything, even if you won’t understand a bit of it.
+  text: The base app is completely free, but also devoid of any content filtering of any kind, making almost all of the information useless (and advertisement laden) garbage. But a one time payment for the news plus service will remove the terrible layout and allow one to actually use the app. If you have the Rumors Media role ability, once every two weeks, you can choose to roll against the Passive DV for a rumor in place of the Active DV when actively looking for a rumor.
+
+- name: Z-Map
+  group: find
+  cost: 100
+  rarity: Premium
+  look: [teko, '#c6f135', '#0f1a00']
+  summary: "+1 to Local Expert"
+  text: A GPS map with information about every point of interest in Night City. Powered by Ziggurat. +1 to all Local Expert Checks.
+
+- name: Ziggurat City Database
+  group: find
+  cost: 100
+  rarity: Premium
+  look: [marcellus, '#4a1259', '#ffc9ef']
+  summary: "+1 to Local Expert in one city"
+  lore: The Ziggurat City Database is a passion project of Vice President of User Experience and party legend Bastion D. Fashion. Rumor has it they made use of their wide range of carousing contacts to gather the information needed to fill the database through allegedly illicit means. The City Database is a one-stop shop for information about whatever city you are in at the time. From restaurants to concerts to sex workers, it covers it all. Each Ziggurat City Database covers a single city and must be purchased separately.
+  text: Owning a Ziggurat City Database for a given city gives the user a +1 bonus to all Local Expert Skill Checks related to the communities and neighborhoods making up that city.
+
+# Get better at something
+
+- name: Abacus Canvas
+  group: skills
+  cost: 100
+  rarity: Premium
+  look: [playfair, '#f7e9d7', '#b3261e']
+  summary: "+1 to Paint/Draw/Sculpt"
+  text: The best digital drawing/art platform, with an AI assistant that can help you take your art to a whole new level. Lacking inspiration? The AI is also capable of studying any art you have previously drawn using the software or from publicly available art on CitiNet and coming up with new combinations. +1 to Paint/Draw/Sculpt Checks.
+
+- name: Abacus PhotoRoom
+  group: skills
+  cost: 100
+  rarity: Premium
+  look: [playfair, '#b3261e', '#f7e9d7']
+  summary: "+1 to Photography/Film"
+  text: A detailed photo/video editing software that comes with AI-driven resolution-enhancing technology, light/shadow modifications, color palettes, image settings, filters, etc. Apart from the Agent’s camera, the Agent can be linked with any other camera, allowing instant file transfer and rapid auto-processing. +1 to Photography/Film Checks.
+
+- name: E-Book App
+  group: skills
+  cost: 100
+  per: book
+  rarity: Premium
+  look: [fell, '#e9dcb8', '#2a1c08']
+  summary: "+2 to one Education Skill for each book"
+  lore: Due to the ongoing education problem, Zetatech has risen to the rescue. Creators of the classic E-Book Microcomp, Zetatech have taken the rise of the Agent and used it to pare down the microcomp to a series of apps. This has proved popular with Night City residents thanks to the cheap price and variety.
+  text: |-
+    The user gets an account with a set amount of book slots. A book adds a +2 to checks for a specific skill under the “Education Skills” category (e.g.: Bureaucracy, Education, Tactics) except for Local Expert. Each book is for a separate skill and cannot be used for multiple skills or stack multiple times. Installing or uninstalling a “book” takes 1 hour and buying a book is 100eb (Premium) each.
+
+    A user has a maximum of 3 “books” with a Kibble lifestyle. They gain an additional “book” with Generic Prepak, 2 with Good Prepak, and 3 with Fresh Food.
+
+- name: GrammarPal
+  group: skills
+  cost: 100
+  rarity: Premium
+  look: [courier, '#d7f5e3', '#0c5a35']
+  summary: "+1 to Composition"
+  text: An AI-powered typing assistant that checks grammar, punctuation, clarity, sentence construction, and plagiarism. It also suggests better alternatives for your choice of words. +1 to Composition Checks.
+
+- name: InfoSoft Translator
+  group: skills
+  cost: 100
+  rarity: Premium
+  look: [exo, '#0077a8', '#ffffff']
+  summary: "+1 to Language"
+  text: Has a database of over 100 languages. Can translate text, text in images, and audio. +1 to Language Skill Checks.
+
+- name: MarketWatch
+  group: skills
+  cost: 100
+  rarity: Premium
+  look: [mono, '#062b16', '#4dff9a']
+  summary: "+1 to Business"
+  text: Provides real-time stock market information. Also sends regular business, investment, management, and marketing tips. An Exec’s best friend. +1 to Business Checks.
+
+- name: NCU DigiPedia
+  group: skills
+  cost: 500
+  rarity: Expensive
+  look: [cinzel, '#6b0f1a', '#f5d98b']
+  summary: "+1 to Education and Science"
+  text: A digital encyclopedia that is updated regularly by Night City University. Contains useful information about a variety of academic subjects. +1 to Education and Science Skill Checks.
+
+- name: YouCam
+  group: skills
+  cost: 100
+  rarity: Premium
+  look: [italiana, '#ffc7d6', '#5b0d2b']
+  summary: "+1 to Personal Grooming"
+  text: This handy app uses your Agent’s selfie camera to suggest the optimal makeup based on the season, weather, facial features, and mood. +1 to Personal Grooming Checks.
+
+# Work and money
+
+- name: Fertilizer Feed
+  group: work
+  cost: 10
+  rarity: Cheap
+  look: [alfa, '#5b3a1c', '#b8f04a']
+  summary: A Media pays influencers to back up a story
+  lore: Even the best stories can die on the vine if the right people don’t get the word out. Created by a former Garden Patch star, Mercer Black, Fertilizer Feed gets stories into the hands of those famous people who can make sure people care about what’s being said. Stated to be the fertilizer that helps grow the truth, the fact is that these empty headed icons will say anything if the money’s right. But it doesn’t matter if it’s true, it just matters who tells you it’s true.
+  text: |-
+    If you have the Publishing Stories or Scoops Media role ability, you can pay to increase the amount of evidence you are considered to have when publishing a story due to the credibility given to you by influencers. You must have at least 1 piece of actual evidence to use this app, as the influencers need a shred of plausible deniability in case your story turns up false later (no additional charge for crying apology videos). Overuse of this app will hurt the user’s credibility once it’s discovered they filter their news through influencers.
+
+    | Media Role Rank | 1 Evidence | 2 Evidence | 3 Evidence |
+    | --- | --- | --- | --- |
+    | 1-2 | 25eb | 50eb | 100eb |
+    | 3-4 | 50eb | 100eb | 200eb |
+    | 5-6 | 250eb | 500eb | 1,000eb |
+    | 7-8 | 500eb | 1,000eb | 2,000eb |
+    | 9 | 1,000eb | 2,500eb | 5,000eb |
+    | 10 | 2,500eb | 5,000eb | 10,000eb |
+
+- name: Helloployment
+  group: work
+  cost: 50
+  per: month
+  rarity: Costly
+  look: [baloo, '#ffb000', '#3b1600']
+  summary: Roll your hustle twice and pick one
+  lore: The world of employment and the gig economy as a whole is as dangerous a place to venture as any concrete jungle. That’s why the people of Helloployment are happy to get individuals off the street and into gainful employment. Subsidized by the city itself, it’s believed that a Night City that’s employed is one that’s far less likely to turn to crime. But when one of the best industries in the city is crime, it’s hard to know how much the app has helped.
+  text: Whenever you make a hustle roll, you may roll twice, taking whichever result you want. If you are rolling on the role ability rank 5-7 table, the subscription cost increases to 100eb (Premium), and if you are rolling on the role ability rank 8-10 table, the subscription cost increases to 200eb (Premium).
+
+- name: HusTool
+  group: work
+  cost: 20
+  rarity: Everyday
+  look: [bungee, '#ffe600', '#111111']
+  summary: Half-hour errands for 10eb each
+  lore: "From No/Brainer (a division of GunMart). Everyone needs extra cash. HusTool lets you do odd jobs whenever you have a spare hour. Just hit the big PAY ME button to get an errand: delivering takeout, humping a sofa up some stairs, or driving someone a short distance (if you have a vehicle). Easy money!"
+  text: The GM determines what errands are available. Each errand takes half an hour (not including travel time) to complete and pays 10eb. Roll 1d10. On a 1, the errand goes sour (customer’s not there, the restaurant is closed, and so forth) and the user spends the time but doesn’t get paid. On a 10, the user finishes the gig but encounters trouble. Roll on the appropriate Encounter Table for the area and time of day (see CP:R page 417) to determine what kind.
+
+- name: Kastle Employment
+  group: work
+  cost: 10
+  per: month
+  rarity: Cheap
+  look: [cinzel, '#dfe3e8', '#1d2b3a']
+  summary: An Exec hires better people for their team
+  lore: The life of an exec is an exhausting one, and terrible employees who drain your time and your company’s payrolls are easily the worst part about it. The Kastle Corporation has come together to create the perfect database of employable individuals with the skills modern execs need to synergize their potential into maximizing earnings and every other possible buzzword you can think of… proactive.
+  text: Kastle Employment is what you need if you’re looking to beef up your work force. If you have the Teamwork role ability, whenever you hire a new employee, you can pay 100eb. If you do, roll twice when determining their statistics, taking whichever roll you like. For 500eb per STAT roll, you can instead select the result of your roll.
+
+- name: Lazarus Group
+  group: work
+  cost: 500
+  per: month
+  rarity: Expensive
+  look: [archivo, '#44494d', '#ffffff']
+  summary: A Lawman’s Backup comes from Lazarus
+  lore: Everyone wants the biggest, the best, the baddest individuals coming to help them out, and when law enforcement officers are facing staffing shortages, the private sector is always there to help. The company leases out an elite staff of its private securities force to police and other organizations that don’t wish to risk their own men, confident that their personnel will be up to any task. Given their track record, it’s hard to turn down Lazarus Group personnel.
+  text: |-
+    If you have the Backup Lawman role ability, once per session when you roll for backup, you can filter your backup through Lazarus Group, having them reply instead of your normal backup. Select one of the following options to apply to your backup (all Lazarus Group personnel also come with body cams):
+
+    - +1 Combat Number
+    - +10 Hit Points
+    - Tech Upgraded Armor (+1 SP)
+
+    However, Lazarus Group has its own rules for backup. If more than half of the backup sent do not return or if any of the backup’s gear are not accounted for, you are charged double your subscription cost immediately. Failure to pay will cancel your subscription and may lead to retaliation from the service. If you are Lawman role rank 5-7, the subscription cost increases to 1,000eb (Very Expensive). If you are Lawman role rank 8-10, the subscription cost increases to 2,000eb (Very Expensive).
+
+- name: The Medicine Hut
+  group: work
+  cost: 100
+  per: month
+  rarity: Premium
+  look: [nunito, '#ffffff', '#d0021b']
+  summary: A Medtech gets one more pharmaceutical
+  lore: Being a medtech is probably one of the most exhausting jobs in the city, and app founder Ambrose knew he needed a place to get together with the only people who’d really understand him. From a few hundred subscribers to nearly ten thousand, The Medicine Hut has become a hub of medical professionals to share hilarious mishaps, heartwarming tales, and some of the sickest pictures of gore you’ve ever seen along with swapping in-depth medical knowledge, making it more valuable than most outsiders would assume.
+  text: While the uplifting stories and other content is nice, the true benefit this app provides is the knowledge it can impart. If you have the Pharmaceuticals Medtech Role ability, as long as you are subscribed to this app, you gain access to a pharmaceutical of your choice. At the beginning of each session, roll a d10. On a 1, your chosen pharmaceutical is not available due to not enough information being available for you to synthesize it this session. On a 10, you can choose a second pharmaceutical to access this session.
+
+- name: Rent-A-Crew!
+  group: work
+  cost: 0
+  price: Free, with paid accounts
+  page: /cyberpunk/apps/rent-a-crew/
+  look: [anybody, '#35d461', '#000000']
+  summary: Hire extra hands for one job
+  text: This app for your Agent allows you to find a freelance Hireling on a job by job basis.
+
+- name: Silver’s Stash
+  group: work
+  cost: 100
+  per: month
+  rarity: Premium
+  look: [gloock, '#c9ced6', '#14171c']
+  summary: A night market that delivers. +1 to a Fixer’s Trading
+  lore: You don’t stay a fixer by ignoring the ushering in of the information age, and that’s just what Earl Silvertongue did when creating Silver’s Stash. A digital marketplace that provides everything an edgerunner could need, some consider it an electronic night market. Anonymous fixers from all over the city have accounts, making it a great way to get into contact with whomever you’d need, and a connection to the best delivery service in the area keeps the cash flowing.
+  text: |-
+    Once every week, roll for each category of item that could show up in a night market, placing those items for sale on Silver’s Stash. In addition, the GM should select 1 item of 500eb or higher to show up on the list. Items purchased on this app are delivered to a location of the owner’s choosing, with the app’s subscription cost covering processing and shipping costs (opposed Trading checks against your Fixer are still required, during which Fixers can still apply their Grease role ability).
+
+    Items put up for sale on the app sell within 1 day, and Fixers using the app gain a +1 bonus to Trading Checks. Users can make a Library Search check with a -2 penalty in place of a Streetwise check to find Fixers who have specific items as per the rules listed in Black Chrome (see Black Chrome page 129). If you have the Grease Fixer role ability, once per month, you can attempt a Trading check with the DV listed below to source a specific item that would normally be above your purchasing limit.
+
+    | Fixer Role Rank | Trading DV | Item Cost |
+    | --- | --- | --- |
+    | 1-3 | 19 | 1,000eb (Very Expensive) |
+    | 4-6 | 23 | 5,000eb (Luxury) |
+    | 7-8 | 27 | 10,000eb and up (Super Luxury) |
+
+- name: The Trove
+  group: work
+  cost: 100
+  per: month
+  rarity: Expensive
+  look: [vt323, '#2b1b00', '#ffb52e']
+  summary: "+1 to inventions and upgrades, and trade blueprints"
+  lore: Designer Kenta Sakuraba designed The Trove as a place for the technical knowledge of the streets to have a place to live and breathe, safe from corporate influence (at least for now). The app serves as a repository for all sorts of unique inventions, fascinating debate, and an overall nerd vibe that is hard to handle if you’re not in the culture yourself. But for those who can suss through all the tech talk, the beating mechanical heart of the street can be found at the tap of a screen.
+  text: |-
+    This app serves as a hub of street techs, with heavily policed moderation to keep (most) corps out. If you have the Invention Expertise or Upgrade Expertise role ability, you can put an idea for an invention or upgrade up once per week, waiting 1 week for feedback. If you do, you gain a +1 on your check to create that invention or upgrade. Users can make a Library Search check with a -2 penalty in place of a Streetwise check to find Techs who can fabricate specific items as per the rules listed in Black Chrome (see Black Chrome page 129).
+
+    In addition, you can trade blueprints created with other techs on a one for one basis, purchase blueprints (but not the patents for them) even if you aren’t a tech, or offer blueprints for sale (blueprints are worth 2 price categories lower than the cost of fabricating the item), making it a great place to put blueprints for new homebrew items. Whenever you put up a blueprint for sale, roll 1d10. On a 1, the idea has been stolen by a corporation who managed to sneak onto the app, being patented within 1 week, giving you time to possibly stop the process or patent it yourself.
+
+# Body and mind
+
+- name: Accolade Pocket Neurologist
+  group: mind
+  cost: 500
+  per: month
+  rarity: Expensive
+  look: [quicksand, '#dff1ff', '#0b3a66']
+  summary: 1d6 Humanity back every two weeks
+  lore: Mental health is something that’s taken for granted more and more each day, and most people are unable to get the help that they so desperately need. Making therapy appointments can take weeks and even then, it’s hard to know if you can even find a therapist who can help you. That’s where the Accolade Pocket Neurologist comes in, pairing users with therapists using complex algorithms and requiring almost no time at all each day to provide a modicum of mental stability. It’s a great tool for execs to solos, with everyone being able to cram it into their busy lives. Just don’t worry about any lingering thoughts, those are completely natural.
+  text: This app is connected to your Agent, providing passive therapy during your day, simply requiring a way for you to listen and watch the screen. The app is designed to be able to be used during other activities during your downtime, and does not take any time to use (although GMs are free to say certain activities are too demanding to properly absorb the therapy). Once every two weeks, you regain 1d6 (3) Humanity while using this app; those with an [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent) and [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron) cyberware roll twice, selecting whichever result they prefer due to having a better connection to the therapy being given. This app cannot be used during a week in which the user is currently undergoing therapy.
+
+- name: Almost Intimate Companions
+  group: mind
+  cost: 10
+  per: month
+  rarity: Expensive
+  look: [yellowtail, '#3d0a2e', '#ff8fc7']
+  summary: An AI companion. Some Humanity back, and it’s addictive
+  lore: Finding love in the world was already a crapshoot when things weren’t a hellscape outside, and people were getting even more desperate for any connection they could cling to. That’s where Almost Intimate Companions came in, offering up simple AI companions loaded with personalities market tested to appeal to the widest range of individuals and thousands of prewritten phrases and emotions jammed into them. As the corporation grew, so did their list of available companions, and now it’s believed that as many as two percent of Night City residents are getting their emotional support through these manipulative AIs.
+  text: |-
+    This app provides a simple AI companion in your Agent which can speak to you at any time, taking on a variety of different personas and visuals (check out our new limited edition Danger Gal line up and have Mouse on speed dial to your heart today!) which provide perfect companionship to the user. Once every two weeks, you regain 1d6/2 (2) Humanity while using this app, although it cannot raise your Humanity over 30. This app can also connect your AI companion to your [Mr. Studd](/cyberpunk/cyberware/internal/#mr-studdtm-sexual-implant) or [Midnight Lady](/cyberpunk/cyberware/internal/#midnight-ladytm-sexual-implant) cyberware to stimulate it as desired.
+
+    At the end of 1 month of total time using this app, the user must make a DV15 Resist Torture/Drugs check or become addicted to the app; this check increases by 1 for each month the app is used. After the first month, the price increases to 100eb per month, and once per week the user must make the same Resist Torture/Drugs check to avoid buying in-app purchases totaling 50eb to make their companion happy. If an addicted user ceases to use the app, once per week they must make the same Resist Torture/Drugs check or lose 1d6/2 (2) Humanity. This addiction is treated as a drug addiction, and can be treated the same way with therapy or by making three successful Resist Torture/Drugs checks in a row to avoid Humanity loss.
+
+- name: Brainwasher
+  group: mind
+  cost: 50
+  per: month
+  rarity: Costly
+  look: [bowlby, '#8ad8ff', '#0a2a7a']
+  summary: Therapy ends a day early, or a day late
+  lore: From No/Brainer (a division of GunMart). This SAAI-powered therapy app claims to be as good as any licensed professional. Brainwasher provides rudimentary talk therapy but cannot prescribe the Biotechnica medications or braindance chips that make modern therapy so effective. Its user agreement is abnormally long and notably does not mention anything regarding data privacy.
+  text: If a user spends at least one hour a day with the app for seven days immediately prior to entering therapy (see CP:R page 229), roll 1d10. On an even result, the user completes therapy a day early due to improved insight into their mental health. On an odd result, therapy requires an extra day because “insight” gained by the app blocks progress.
+
+- name: Trauma-Gotchi
+  group: mind
+  cost: 100
+  rarity: Premium
+  look: [chango, '#a80f2b', '#d8ffd0']
+  summary: Look after a virtual human and get 1d6/2 Humanity a month
+  lore: |-
+    Take care of yourself while taking care of a virtual human! The Trauma-Gotchi™ helps improve your overall health both mentally and physically. Connect to your Biomonitor for the best results!
+
+    When you drink, they drink! When you eat, they eat! When you sleep, they sleep! When you get injured, they get injured.
+
+    Send them to work, earn money and upgrade their lifestyle! Move from living in a cardboard box on the street to a swanky apartment with a great city view! Make friends in their digital world and help solve their problems in a positive way, improving their overall connection to the City. Talk to them about their current dilemmas and how best to resolve their struggles.
+  text: |-
+    If a User solves their Trauma-Gotchi’s daily problem in a positive way for 1 straight month they gain 1d6/2 points of Humanity.
+
+    The App listens to conversations that happen around the Agent and if it overhears something troubling you its AI will pose a related question to you about a similar topic.
+
+    If this scenario helps the User, add 1d6 to Humanity gained. If it did not help, subtract 1d6 from the Humanity gained, to a minimum of 0. If it hindered the User, subtract 1d6 Humanity regardless of how much time they spent with their Trauma-Gotchi this month.
+
+- name: Trauma Team MedScan
+  group: mind
+  cost: 20
+  rarity: Everyday
+  look: [condensed, '#e8f6ee', '#00704a']
+  summary: Pay a specialist for +1 to First Aid, Paramedic or surgery
+  lore: While calling Trauma Team to fly in and save your ass might be tempting, it does come at a cost, and not everyone can afford a subscription. So why spend your hard-earned money when you can just download Trauma Team MedScan to patch yourself up remotely? Simply snap a photo of your injury to be connected to a Trauma Team specialist who can walk you through simple medical procedures and ensure the highest quality in-home care. Trauma Team is not liable for any malpractice you may commit while using the app.
+  text: Requires CitiNet access. MedScan connects you to a Trauma Team Remote Specialist but their actual guidance costs extra. For 100eb, the specialist will stay connected for up to 1 hour after being paid and provide a +1 bonus to any First Aid or Paramedic Skill Check made to Stabilize a patient or perform a Quick Fix. For 500eb, a Trauma Team Remote Specialist can be paid through the app to guide the entire duration of a single 4-hour treatment, installation, bodysculpt, or surgery, providing a +1 bonus to the Medical Tech or Surgery Skill Check. A Trauma Team Executive subscriber can make use of this app at no additional cost once purchased, but access to the service may be terminated if misused.
+
+# Around the house
+
+- name: 4Tify
+  group: home
+  cost: 100
+  rarity: Premium
+  look: [alfa, '#6d7a45', '#f4f1dc']
+  summary: "+1d6 to the next damage against cover you scan"
+  lore: |-
+    Let’s be honest. The world isn’t safe. Gangs roam the streets and, if worse comes to worst, the cops are too overworked to come to your aid unless you’ve got major eb. You’ve got to protect yourself!
+
+    4Tify transforms your Agent into a scanner to map out the weakest points in your doors, walls, and windows. Just scan your structural surfaces and you’ll know precisely where to reinforce your home to transform it into a fortress!
+  text: Absolutely useless for its intended purpose but if a user spends 5 minutes scanning a section of cover with the app they gain +1d6 to the next damage done against it using this information. To perform a proper scan the user and their Agent must be within 1 m/yd of the cover for the entire 5 minutes.
+
+- name: Castle
+  group: home
+  cost: 20
+  rarity: Everyday
+  look: [cinzel, '#f0b429', '#3a0d12']
+  summary: "+1 to look for a new place to live"
+  lore: |-
+    Everyone’s home is their Castle, find yours today! Browse, search, tour, and book your next place instantly. From short-term to long-term rentals, you’ll find whatever suits your needs with Castle.
+
+    Castle lists living spaces across Night City with real images of the space and confirmed amenities via various employees.
+  text: |-
+    For 100eb, a Castle security member will escort you to the location for a tour within any non-combat zone. For 500eb two Castle security members will protect you while you move. They will not move anything for you.
+
+    Using the Castle app provides a +1 bonus to searches for a new place to live.
+
+    Ads looking for people to take photos and visit locations are often available on the [HusTool](#hustool) app.
+
+- name: Siren’s Call
+  group: home
+  cost: 100
+  rarity: Premium
+  look: [teko, '#f4c20d', '#111111']
+  summary: A very loud warning before extreme weather
+  lore: Created by the Storm Riders nomad pack, this app will blare a loud tornado warning siren sound, for ten seconds, whenever an extreme weather effect is about to hit your location.
+  text: |-
+    Gives the User a warning before an extreme weather event hits, for one time segment lower than the event is set to last.
+
+    If an event would last X days, they’ll be notified X hours before it hits. If it lasts X hours, they’ll be notified X minutes before it hits. If it lasts X minutes, they’ll be notified X seconds before it hits.
+
+    Due to the volume of the siren, those who install this app onto an [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent) without proper sound dampening protection will suffer the Damaged Ear critical injury if it goes off.
+
+- name: WatchBox
+  group: home
+  cost: 50
+  rarity: Costly
+  look: [mono, '#d8d8d8', '#b00020']
+  summary: Your Agent becomes the alarm of a room
+  lore: From No/Brainer (a division of GunMart). WatchBox uses your Agent’s existing sensors to cheaply secure whatever room the Agent is currently in. It’s easy to evade, but better than nothing.
+  text: When the user sets the Agent in the center of a room and activates WatchBox, it spends 5 minutes assessing the room, which must be no bigger than 20 m/yds by 20 m/yds (10 squares by 10 squares) in size. Afterward, so long as the Agent isn’t moved, any loud noise, flash of bright light, or movement by people not in the space during the assessment detected triggers a loud audio alarm. WatchBox doesn’t work on Internal Agents. Intruders who succeed at a DV13 Stealth Check do not trigger the alarm.
+
+# Luck and games
+
+- name: Bad Star Horoscopes
+  group: games
+  cost: 10
+  per: month
+  rarity: Cheap
+  look: [gloock, '#1c1147', '#ffe08a']
+  summary: Good or bad luck once per session
+  lore: No one ever stops wanting to know the future, and anyone who says otherwise is doing a bad job of lying. The stars are the only thing you can really trust, and for just a small subscription cost, you can know what they’re thinking, what your lucky number is (which could be the body lotto), and if your crush is really into you.
+  text: |-
+    Once per session, the user can check their horoscope by having their GM roll a d6. On a 1, the GM will roll on the “bad luck” chart. On a 6, the GM will roll on the “good luck” chart listed below. On any other result, the user gets a mundane horoscope which may be a great place to drop in plot hints.
+
+    All effects of this app only last for 1 session, even if their conditions were not met. There is also a premium “good luck booster” package for 500eb per month.
+
+    | Good Luck Roll | Effect |
+    | --- | --- |
+    | 1 | The user finds an item worth up to 100eb |
+    | 2 | The user makes a new contact with a randomly chosen NPC |
+    | 3 | The first skill check that the user makes this session that rolls a 1 can be rerolled, ignoring the previous result |
+    | 4 | The user gains 1 Luck that only lasts for this session |
+    | 5 | The first successful attack roll the user makes this session is considered a critical hit regardless of the damage rolled. If it would already be a critical, it is instead a tarot critical (see [Night City Tarot](https://rtalsoriangames.com/wp-content/uploads/2021/11/RTG-CPR-DLC-NightCityTarot-v1.2.pdf)) |
+    | 6 | The user can find an item for sale that is normally one price category higher than would normally be available to them (500eb for non fixers) |
+
+- name: Triple Moon Tarot
+  group: games
+  cost: 0
+  look: [italiana, '#e7e1f5', '#3a1d6e']
+  summary: Pay for a reading that can refill your Luck
+  lore: The Goddess guides us. Let us guide you. For 100eb, connect to a Triple Moon Priestess and obtain your personalized tarot reading.
+  text: |-
+    Once per in-game week, the User may pay 100eb for a short-term tarot reading. Draw three Tarot cards from the deck and place them in a row. Have the Player pick one. During that in-game week, if that tarot card appears, instantly replenish any spent luck points for that Player.
+
+    The tarot occurs as normal.
+
+- name: Digital Gladiator
+  group: games
+  cost: 20
+  rarity: Everyday
+  look: [bungee, '#7a0000', '#ffcf5c']
+  summary: A duel where the loser’s Agent gets fried
+  lore: |-
+    Do you have a grudge against a rival? Hesitant to shoot it out in The Street? Want to hit them where it really hurts (their wallet)? Look no further than the Digital Gladiator app from Segotari! Designed for head-to-head play, the app links two Agents, allowing the users to duke it out in a virtual arena. The prize?
+
+    The winner’s Agent is safe, while the loser’s Agent gets hit with a power surge, destroying it. If the loser was playing using Internal Agent Cyberware it also fries their brain. The cost of replacing an Agent makes Digital Gladiator an expensive hobby, encouraging the widespread trend of playing for money. But hey, it’s cheaper than dying in the street! Don’t waste ammo on a foolish grudge — waste their Agent instead with Digital Gladiator!
+  text: |-
+    To play, players must first create a Digital Gladiator: a Rank 4 Solo made using the Complete Package method (see CP:R page 78), with 62 STAT points, 86 Skill points, and 2,550eb to spend on whatever you want, except explosives. To be legal combatants, Gladiators must have a Humanity higher than 0. In Digital Gladiator matches, all purchased ammunition is restored at the end of a match, at which point the winner’s Gladiator is reset to its pre-match state.
+
+    Gameplay is represented by a single combat encounter to the death between Solos, cannot be stopped once it has begun except through mutual decision of the players, and takes place in an arena of the GM’s design.
+
+    The loser’s Agent is fried, destroying it beyond repair. If the loser played using an [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent), they suffer the Brain Injury Critical Injury in addition to it being destroyed beyond repair.
+
+- name: Elflines Next Top Model
+  group: games
+  cost: 0
+  look: [playfair, '#0f5132', '#f7d6e6']
+  summary: Dress up your elf and win a prize every day
+  lore: We all know fashion is the true end game. Every day you can pay 5eb to enter the daily fashion contest where Users across the CitiNet vote for the best dressed Elf. Winners are chosen at midnight and have 24 hours to claim their prize.
+  text: |-
+    A User may pay 5eb once per day to enter that day’s fashion contest. Every day the Segotari AI creates a daily theme for the contest.
+
+    Have participating players roll a Local Expert (Elflands) DV21. If the User does not have Local Expert (Elflands) they take a -4 penalty. Wardrobe/Style is a solid choice for a Complementary Skill Check if they want to try again before submitting their final look.
+
+    If they succeed, they win the daily contest! Roll 1d10 and choose their prize from the chart.
+
+    | Number | Prize |
+    | --- | --- |
+    | 1 | 1,000 Gold |
+    | 2 | Five Sacred Herbs |
+    | 3 | Dungeonstone |
+    | 4 | Weapon Glow Vial |
+    | 5 | 10 Spellstones |
+    | 6 | 1 month sub to ELO |
+    | 7 | Rank Up Elixir |
+    | 8 | 2,000 Gold |
+    | 9 | 2 month sub to ELO |
+    | 10 | Tiny Draglin |
+
+- name: Elflines Online Elftracker
+  group: games
+  cost: 50
+  rarity: Costly
+  look: [fell, '#123524', '#f2d675']
+  summary: Your elf’s stats, trades and chat
+  lore: From Segotari. Obsessive players connect their ELO account to this app to check or show off their elf’s stats, trade items, organize raids, keep up with chat, and possibly track down that doomba who PK’d you and return the favor in real life.
+  text: Users with an Elflines Online account can view their elf’s stats, arrange trades, and participate in elfline chat rooms.
+
+- name: ELO TCG
+  group: games
+  cost: 0
+  look: [alfa, '#c79a2e', '#0d2b1c']
+  summary: The Elflines card game, with a virtual deck
+  lore: Elflines Online fans are not patient people, and dozens of unofficial ELO TCG apps have existed before this one. But Puddleforge Games knew they had to tamp down on the piracy, creating the official app for their rabid player base. With tournaments, giveaways, and all sorts of other unique integration of cards, ELO TCG has become the hip new way to play, with physical cards being seen as quaint in the face of a growing digital marketplace which has quietly eclipsed it.
+  text: |-
+    This app allows the owner to buy and play the Elflines Online trading card game (see [Elflines Online the Trading Card Game](https://rtalsoriangames.com/wp-content/uploads/2022/10/RTG-CPR-DLC-ElflinesOnlinetheTCGv1.3.pdf)) at any time with a virtual deck. Upon purchasing this app, the owner will be given a randomized deck of cards (but no face cards), and the ability to buy virtual cards for the same price as physical cards. Users can make a DV17 Electronics/Security Tech check to generate any card they desire which already exists, but failing this check will trip the app’s protection, imparting a fine of 50eb per attempt. Developers often use ELO TCG to test out new cards, trying out one at a time. Use joker cards to represent this test card as a place to demo new ideas for cards.
+
+    Online matchmaking for the game means that there’s always opponents around, and money matches are available for up to 50eb per game (money is deducted at the start of a game, and leaving a game is treated as a forfeit). An Agent with this app can be connected to a [Duel Caster](/cyberpunk/weapons/handguns/#duel-caster), projecting their digital cards onto the device, and the flywheel will instead fling forward small holograms of the cards in your deck. All cheating checks are now done with Electronics/Security Tech instead of their listed skill when done online.
+
+- name: Roach Race
+  group: games
+  cost: 20
+  rarity: Everyday
+  look: [vt323, '#2f9bff', '#fff200']
+  summary: A digital horse runs, jumps and eats carrots
+  lore: From CDP S. A. The sidescrolling arcade hit makes the jump to your Agent! Play a glitchy digital horse as it races through fantasy landscapes, fleeing its white-haired rider, evading monsters, jumping obstacles, and eating carrots. Players can pay extra for different skins of the main character, including a hilarious stuffed unicorn.
+  text: A pixel-art video game from Poland.

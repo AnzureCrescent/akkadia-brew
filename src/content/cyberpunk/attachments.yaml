@@ -51,7 +51,7 @@
 
 - name: Tech Rebuild
   group: rebuilds
-  goes: [Handguns, Shoulder Arms, Bows & Crossbows, Exotic Ranged Weapons]
+  goes: [Handguns, Shoulder Arms, Light Machine Gun, Bows & Crossbows, Exotic Ranged Weapons]
   cost: 1000
   rarity: V. Expensive
   slots: 0
@@ -68,7 +68,7 @@
 
 - name: Laser Rebuild
   group: rebuilds
-  goes: [Handguns, Shoulder Arms, Exotic Ranged Weapons]
+  goes: [Handguns, Shoulder Arms, Light Machine Gun, Exotic Ranged Weapons]
   cost: 1000
   rarity: Luxury
   slots: 0
@@ -87,7 +87,7 @@
 
 - name: Magnetic Rebuild
   group: rebuilds
-  goes: [Handguns, Shoulder Arms, Exotic Ranged Weapons]
+  goes: [Handguns, Shoulder Arms, Light Machine Gun, Exotic Ranged Weapons]
   cost: 1000
   rarity: Luxury
   slots: 0
@@ -102,7 +102,7 @@
 
 - name: Plasma Rebuild
   group: rebuilds
-  goes: [Handguns, Shoulder Arms, Exotic Ranged Weapons]
+  goes: [Handguns, Shoulder Arms, Light Machine Gun, Exotic Ranged Weapons]
   cost: 1000
   rarity: Luxury
   slots: 0
@@ -119,7 +119,7 @@
 
 - name: Electrothermal Enhancement (ETE) Rebuild
   group: rebuilds
-  goes: [Handguns, Shoulder Arms, Exotic Ranged Weapons]
+  goes: [Handguns, Shoulder Arms, Light Machine Gun, Exotic Ranged Weapons]
   cost: Twice the weapon’s cost
   rarity: one Price Category over the weapon’s, and at least V. Expensive
   slots: 0
@@ -353,7 +353,7 @@
 
 - name: Silencer
   group: muzzle
-  goes: [Handguns, Shoulder Arms]
+  goes: [Handguns, Shoulder Arms, Light Machine Gun]
   cost: 100
   rarity: Expensive
   fits: All non-Exotic, non-explosive Ranged Weapons except Bows and Crossbows
@@ -380,7 +380,7 @@
   goes: [Handguns, Shoulder Arms, Launchers]
   cost: 100
   rarity: Premium
-  fits: All non-Exotic Ranged Weapons except Bows and Crossbows
+  fits: All non-Exotic Ranged Weapons except Bows, Crossbows and Light Machine Guns
   summary: More shots, on the Extended column of the Clip Chart
   text: |-
     The weapon holds as many shots as its Extended entry on the [Clip Chart](#clip-chart). A weapon can only have one clip attached at a time. While this is attached to a weapon, it can’t be concealed under clothing.
@@ -390,18 +390,18 @@
   goes: [Handguns, Shoulder Arms, Launchers]
   cost: 500
   rarity: Expensive
-  fits: All non-Exotic Ranged Weapons except Bows and Crossbows
+  fits: All non-Exotic Ranged Weapons except Bows, Crossbows and Light Machine Guns
   summary: Even more shots, on the Drum column of the Clip Chart
   text: |-
     The weapon holds as many shots as its Drum entry on the [Clip Chart](#clip-chart). A weapon can only have one clip attached at a time. While this is attached to a weapon, it can’t be concealed under clothing.
 
 - name: Flared Magwell
   group: magazines
-  goes: [Ranged Weapons, Exotic Ranged Weapons]
+  goes: [Handguns, Shoulder Arms, Launchers, Bows & Crossbows, Exotic Ranged Weapons]
   cost: 100
   rarity: Premium
   slots: 0, or 1 on an Exotic weapon
-  fits: All Ranged Weapons
+  fits: All Ranged Weapons except Light Machine Guns
   summary: Adds a slot that only a magazine can use
   lore: |-
     By resizing, restructuring, and reshaping a weapon’s ammo-hungry maw, larger feeding methods can be supplied without needing extensive customization.

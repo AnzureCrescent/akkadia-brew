@@ -1,0 +1,106 @@
+---
+/**
+ * One group of armor (group="shields"), as the rows of the weapons (WeaponTable.astro): the name, where it goes, its
+ * SP, its Armor Penalty and the cost. Open, the picture on the left, if there is one, with the text around it: the name,
+ * the numbers, the description in italics and the rules. A group where nothing has SP only has the name and the cost
+ * (Fashion), and what each one fits (the upgrades). The search, the filters, folding a group and opening one from a link are in WeaponTools.astro. The data is
+ * src/content/cyberpunk/armor.yaml. CSS: .ab-gun--armor and .ab-gunsheet--armor, theme.css section 25.
+ */
+import { Image } from 'astro:assets';
+import { getCyberArmor } from '../../lib/cyberpunk/armor';
+import type { ArmorGroup } from '../../lib/cyberpunk/armor-groups';
+import { eb } from '../../lib/cyberpunk/hq';
+
+interface Props {
+	group: ArmorGroup;
+}
+const armor = (await getCyberArmor(Astro.props.group)).map((a) => ({
+	...a,
+	penalty: a.penalty ?? 'None',
+	/** What the Head and Body buttons find. */
+	places: ['head', 'body'].filter((p) => a.where?.toLowerCase().includes(p)).join(' '),
+	price: `${eb(a.cost)} (${a.rarity.replace('V.', 'Very')})${a.where === 'Head or body' ? ' for each piece' : ''}`,
+}));
+/** Whether this group has the armor's three columns. */
+const plated = armor.some((a) => a.sp !== undefined);
+/** Whether they're upgrades, which say what they go on. */
+const fits = armor.some((a) => a.fits);
+---
+
+<div class:list={['ab-gun', plated ? 'ab-gun--armor' : fits ? 'ab-gun--attach ab-gun--ammo' : 'ab-gun--attach ab-gun--gear']} data-weapon-table>
+	<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
+		<span>{plated ? 'Armor Name' : fits ? 'Upgrade' : 'Item'}</span>
+		{fits && <span>Fits</span>}
+		{plated && <span>Location</span>}
+		{plated && <span>SP</span>}
+		{plated && <span>Armor Penalty</span>}
+		<span>Cost</span>
+	</div>
+	{
+		armor.map((a) => (
+			<details class="ab-gun__item" id={a.anchor} data-types={a.places} data-cost={a.cost} data-free={plated && a.places && a.penalty === 'None' ? '' : undefined}>
+				<summary>
+					<span class="ab-gun__row">
+						<span class="ab-gun__name">{a.name}</span>
+						{fits && <span data-l="Fits">{a.fits}</span>}
+						{plated && <span data-l="Location">{a.where}</span>}
+						{plated && <span data-l="SP">{a.sp}</span>}
+						{plated && <span data-l="Armor Penalty">{a.penalty}</span>}
+						<span data-l="Cost">
+							<span>{eb(a.cost)}</span>
+							<span>({a.rarity})</span>
+						</span>
+					</span>
+					<span class="ab-gun__bar">
+						<b>Special Features:</b> {a.features}
+					</span>
+					<span class="ab-gun__close">
+						<span class="sr-only">Close {a.name}</span>
+						<span aria-hidden="true">−</span>
+					</span>
+				</summary>
+				<div class="ab-gunsheet ab-gunsheet--armor">
+					{a.image && <Image class:list={[a.image.height > a.image.width * 1.2 && 'ab-gunsheet__tall']} src={a.image} alt={a.alt ?? ''} width={400} />}
+					<h3>{a.name}</h3>
+					{a.credit && <p class="ab-gunsheet__credit">({a.credit})</p>}
+					<p>
+						<b>Cost:</b> {a.price}
+						{a.style && (
+							<>
+								<span class="ab-gunsheet__dot">&nbsp;•</span>{' '}
+								<b>Style:</b> {a.style}
+							</>
+						)}
+					</p>
+					{plated && (
+						<p>
+							<span class="ab-gunsheet__short"><b>Location:</b> {a.where}<span class="ab-gunsheet__dot">&nbsp;•</span></span>{' '}
+							<span class="ab-gunsheet__short"><b>SP:</b> {a.sp}<span class="ab-gunsheet__dot">&nbsp;•</span></span>{' '}
+							<span class="ab-gunsheet__short"><b>Armor Penalty:</b> {a.penalty}</span>
+						</p>
+					)}
+					{a.fits && (
+						<p>
+							<b>Fits:</b> {a.fits}
+						</p>
+					)}
+					{a.maker && (
+						<p>
+							<b>Manufacturer:</b> {a.maker}
+						</p>
+					)}
+					{a.users && (
+						<p>
+							<b>Known Users:</b> {a.users}
+						</p>
+					)}
+					{a.lore?.split(/\n\s*\n/).map((p) => (
+						<p class="ab-gunsheet__lore">{p}</p>
+					))}
+					{a.notice && <p class="ab-gunsheet__notice">{a.notice}</p>}
+					<div class="ab-gunsheet__rules" set:html={a.html} />
+				</div>
+			</details>
+		))
+	}
+</div>

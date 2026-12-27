@@ -1,0 +1,157 @@
+---
+/**
+ * The app store of an Agent. The front is a wall of tiles, each one the app's own name in its own font and colors, on
+ * shelves. A tile opens the app's page in the same place, and "All apps" goes back to where you were. The bar at the
+ * bottom adds up what the apps you got cost, and stays on this device.
+ *
+ * Apps: src/content/cyberpunk/apps.yaml. Shelves and fonts: src/lib/cyberpunk/app-groups.ts. Look: src/styles/app-store.css.
+ * #castle opens Castle. The name on the front, ZApps, is on this file only.
+ */
+import '~/styles/app-store.css';
+import { getApps } from '~/lib/cyberpunk/apps';
+import { APP_GROUPS } from '~/lib/cyberpunk/app-groups';
+import { withBase } from '~/lib/url';
+
+const apps = await getApps();
+---
+
+<div class="zap not-content" data-zap>
+	<div class="zap-front" data-front>
+		<div class="zap-top">
+			<p class="zap-logo">ZApps</p>
+			<div class="zap-find">
+				<input type="search" data-q placeholder="Search" aria-label="Search the apps" />
+				<select data-pay aria-label="How you pay">
+					<option value="">Any price</option>
+					<option value="free">Free</option>
+					<option value="once">Pay once</option>
+					<option value="month">Pay every month</option>
+					<option value="mine">On my Agent</option>
+				</select>
+			</div>
+		</div>
+		{
+			APP_GROUPS.map((g) => (
+				<section data-shelf>
+					<h2>{g.name}</h2>
+					<ul>
+						{apps.filter((a) => a.group === g.key).map((a) => (
+							<li data-app={a.anchor} data-pays={a.pay}>
+								<a href={`#${a.anchor}`}>
+									<span class="zap-tile" style="container-type:inline-size"><span style={a.tile}><span>{a.pieces.map((w, i) => <>{i > 0 && !a.pieces[i - 1].endsWith('-') && ' '}<span class="zap-word">{w}</span><wbr /></>)}</span></span></span>
+									<span class="zap-sum">{a.summary}</span>
+									<span class="zap-price">{a.price}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+		<p class="zap-none" data-none hidden>Nothing here fits that.</p>
+	</div>
+
+	{
+		apps.map((a) => (
+			<article id={a.anchor} data-page={a.anchor} data-cost={a.cost} data-per={a.per} tabindex="-1" hidden>
+				<button type="button" class="zap-back" data-back>← All apps</button>
+				<div class="zap-head">
+					<div class="zap-tile" style="container-type:inline-size"><h2 style={a.tile}><span>{a.pieces.map((w, i) => <>{i > 0 && !a.pieces[i - 1].endsWith('-') && ' '}<span class="zap-word">{w}</span><wbr /></>)}</span></h2></div>
+					<div class="zap-buy">
+						<p>{a.price}{a.rarity && <small> ({a.rarity.replace('V.', 'Very')})</small>}</p>
+						<button type="button" data-get={a.anchor} aria-pressed="false">Get</button>
+						{a.page && <a href={withBase(a.page)}>Open the app</a>}
+					</div>
+				</div>
+				{a.lore && <div class="zap-lore">{a.lore.split(/\n\s*\n/).map((p) => <p>{p}</p>)}</div>}
+				<div class="zap-rules" set:html={a.html} />
+			</article>
+		))
+	}
+	<div class="zap-bar" aria-live="polite" data-total></div>
+</div>
+
+<script>
+	const box = document.querySelector<HTMLElement>('[data-zap]');
+	if (box) {
+		const KEY = 'akkadia-apps';
+		const all = (s: string) => [...box.querySelectorAll<HTMLElement>(s)];
+		const plain = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase();
+		const front = box.querySelector<HTMLElement>('[data-front]')!;
+		const q = box.querySelector<HTMLInputElement>('[data-q]')!;
+		const pay = box.querySelector<HTMLSelectElement>('[data-pay]')!;
+		const pages = new Map(all('[data-page]').map((p) => [p.dataset.page!, p]));
+		const tiles = all('[data-app]').map((el) => ({ el, id: el.dataset.app!, text: plain(`${el.textContent} ${pages.get(el.dataset.app!)!.textContent}`) }));
+		const eb = (n: number) => `${n.toLocaleString('en-US')}eb`;
+		let mine = new Set<string>();
+		try {
+			mine = new Set((JSON.parse(localStorage.getItem(KEY) ?? '[]') as string[]).filter((id) => pages.has(id)));
+		} catch {}
+		let back = 0;
+
+		const draw = () => {
+			const words = plain(q.value).split(/\s+/).filter(Boolean);
+			for (const t of tiles) {
+				t.el.hidden = !words.every((w) => t.text.includes(w)) || (pay.value === 'mine' ? !mine.has(t.id) : !!pay.value && t.el.dataset.pays !== pay.value);
+				t.el.classList.toggle('is-mine', mine.has(t.id));
+			}
+			for (const s of all('[data-shelf]')) s.hidden = !s.querySelector('[data-app]:not([hidden])');
+			box.querySelector<HTMLElement>('[data-none]')!.hidden = tiles.some((t) => !t.el.hidden);
+			for (const b of all('[data-get]')) {
+				const on = mine.has(b.dataset.get!);
+				b.setAttribute('aria-pressed', String(on));
+				b.textContent = on ? 'Remove' : 'Get';
+			}
+			let once = 0;
+			let month = 0;
+			for (const id of mine) {
+				const p = pages.get(id)!.dataset;
+				if (p.per === 'month') month += Number(p.cost);
+				else once += Number(p.cost);
+			}
+			box.querySelector('[data-total]')!.innerHTML = `<b>${mine.size ? `${mine.size} ${mine.size > 1 ? 'apps' : 'app'} on your Agent` : 'Nothing on your Agent yet'}</b><span>${eb(once)} to buy</span><span>${eb(month)} a month</span>`;
+			try {
+				localStorage.setItem(KEY, JSON.stringify([...mine]));
+			} catch {}
+		};
+		/** Shows an app's page, or the front with no app. */
+		const show = (id = '') => {
+			const page = pages.get(id);
+			if (!front.hidden && page) back = scrollY;
+			const from = !!front.hidden;
+			front.hidden = !!page;
+			for (const p of pages.values()) p.hidden = p !== page;
+			if (page) {
+				page.focus({ preventScroll: true });
+				box.scrollIntoView({ block: 'start' });
+			} else if (from) scrollTo({ top: back, behavior: 'instant' });
+		};
+		const go = (id: string) => {
+			try {
+				history.pushState(null, '', id ? `#${id}` : location.pathname + location.search);
+			} catch {}
+			show(id);
+		};
+
+		box.addEventListener('click', (e) => {
+			const el = (e.target as HTMLElement).closest<HTMLElement>('a, button');
+			if (!el) return;
+			const id = el.getAttribute('href')?.match(/^#(.+)$/)?.[1];
+			if (id && pages.has(id) && !(e.ctrlKey || e.metaKey || e.shiftKey)) {
+				e.preventDefault();
+				e.stopPropagation();
+				go(id);
+			} else if (el.dataset.back !== undefined) go('');
+			else if (el.dataset.get) {
+				if (!mine.delete(el.dataset.get)) mine.add(el.dataset.get);
+				draw();
+			}
+		});
+		q.addEventListener('input', draw);
+		pay.addEventListener('change', draw);
+		const read = () => show(decodeURIComponent(location.hash.slice(1)));
+		addEventListener('popstate', read);
+		draw();
+		if (pages.has(decodeURIComponent(location.hash.slice(1)))) read();
+	}
+</script>

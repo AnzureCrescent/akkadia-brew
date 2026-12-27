@@ -1,0 +1,201 @@
+# The street drugs, on /cyberpunk/drugs/. Each one is a row that opens to its block. See src/lib/cyberpunk/drugs.ts.
+#   name:       the drug. Its link is made from it.
+#   cost:       eurobucks for a dose
+#   rarity:     how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
+#               Luxury). It is separate from the cost.
+#   lasts:      how long the Primary Effect lasts
+#   dv:         the DV of the Check against the Secondary Effect
+#   summary:    the black bar on its row (What it does)
+#   lore:       its description, in italics (a blank line starts a paragraph; optional)
+#   primary:    the Primary Effect
+#   secondary:  the Secondary Effect
+# The effects can use *italics*, **bold** and links. The drugs show in the order they are in here. The rules for all of
+# them are at the top of src/content/docs/cyberpunk/drugs.mdx.
+
+- name: Black Lace
+  cost: 50
+  rarity: Costly
+  lasts: 24 hours
+  dv: 17
+  summary: Ignore being Seriously Wounded, for 2d6 Humanity Loss
+  primary: |-
+    User takes 2d6 Humanity Loss upon taking a dose, which is returned if the user isn’t affected by Black Lace’s Secondary Effect.
+
+    For the duration of the Primary Effect, the user ignores the effects of the Seriously Wounded Wound State.
+  secondary: |-
+    Humanity Loss from Primary Effect isn’t returned.
+
+    If the user wasn’t already addicted to Black Lace, they are now. While addicted, unless the user is currently experiencing the Primary Effect of Black Lace, their REF is lowered by 2 points.
+
+- name: Blue Glass
+  cost: 20
+  rarity: Everyday
+  lasts: 4 hours
+  dv: 15
+  summary: Bursts of color that cost you Actions
+  primary: |-
+    For the duration of the Primary Effect, the GM will occasionally tell you when you are “flashing out,” meaning you are hallucinating swirls of vibrant colors in short, powerful bursts. You lose your ability to do an Action on a Turn while in this state.
+  secondary: |-
+    If the user wasn’t already addicted to Blue Glass, they are now.
+
+    While addicted, the GM will occasionally tell you when you are “flashing out,” hallucinating in short powerful bursts that cause you to lose your ability to do an Action on a Turn while in this state.
+
+    A Blue Glass Junkie will typically “flash out” once every hour, but this can vary heavily from person to person.
+
+    While addicted to Blue Glass, its Primary Effect changes: Instead of causing you to “flash out”, you are instead immune to “flashing out” while experiencing the Primary Effect of Blue Glass. Now, you take it for stability.
+
+- name: Boost
+  cost: 50
+  rarity: Costly
+  lasts: 24 hours
+  dv: 17
+  summary: +2 INT
+  primary: |-
+    For the duration of the Primary Effect, the user’s INT increases by 2 points. This can raise your INT above 8.
+  secondary: |-
+    If the user wasn’t already addicted to Boost, they are now. While addicted, unless the user is currently experiencing the Primary Effect of Boost, their INT is lowered by 2 points.
+
+- name: Chronos
+  cost: 1000
+  rarity: V. Expensive
+  lasts: 24 hours
+  dv: 19
+  summary: +1 REF, MOVE and DEX, dodge better, and spend LUCK after you roll. Quitting can kill you
+  lore: |-
+    This combat enhancing drug is an exceedingly rare product thought to have been discontinued after the last corpo war. Allowing its user to catch glimpses of the future and perceive time at a slower rate, Chronos can be the difference between a job well done and a wannabe solo’s brains being splattered on some guy’s wall. Its side effects are… well, you don’t need to worry about that, now do you?
+
+    “Years in that godforsaken war. Killing soldiers wasn’t so bad. I hardly remember it. But shooting those workers, watching those bystanders cry for help... I see it every day. It’s not ptsd, it’s the drug. It’s only been a week, but it feels like a year. Every word is getting longer, the mosquitoes are getting louder. When the drug runs out, time stops, and you’re stuck in the war forever. It’s... grains of sand in a shrinking hourglass. I know what comes next.” - Unknown
+  primary: |-
+    User takes 2d6 Humanity Loss.
+
+    For the duration of the Primary Effect, whenever the user attempts to evade an attack, they can roll twice and choose the higher Evasion roll. Additionally, they do not need REF 8 in order to attempt to dodge an attack.
+
+    Time appears to wrap around the user, slowing down to a crawl or returning to normal whenever they please. Whenever the user makes an attack or uses a skill, they can spend LUCK points after seeing the result of their roll rather than before. Aimed attacks or shots get a -6 instead of a -8 for the duration of the Primary Effect.
+
+    The user’s REF, MOVE and DEX increase by 1 for the duration of the Primary Effect. This can raise them above 8.
+  secondary: |-
+    If the user wasn’t already addicted to Chronos, they are now. While addicted, the user’s health, both in body and mind, begins to deteriorate while not under the effects of Chronos. Their REF, MOVE and DEX are all lowered by 2, unless the user is currently experiencing the Primary Effect of Chronos.
+
+    While addicted to Chronos, your GM will occasionally tell you you’re seeing visions, having strange dreams, and your perception of time will deteriorate to the point where you will suddenly appear somewhere else with no memory of how you got there. You also begin to suffer from memory loss, forgetting details about yourself and people around you. You should do your best to roleplay accordingly.
+
+    While addicted to Chronos, you begin having withdrawal symptoms. For every day that you do not take Chronos, make a DV15 Endurance Check. On a failed Check, you instantly take 2d6 Humanity Loss and suffer the Brain Injury Critical Injury while not under the effects of Chronos. This Critical Injury cannot be treated by a Medtech or other similar professional, as it is mostly psychosomatic. Additionally, your total HP is reduced by 5 every time you fail the Endurance Check. You get that HP back when you take another dose of Chronos, or when therapy frees you from the addiction. Upon reaching 0 total HP, you die. If a Chronos user goes through withdrawal and dies, they not only die a painful death, but are also stuck inside of a time loop within their minds, stuck in eternal agony as they relive the moment of their death again and again.
+
+- name: Clarity
+  cost: 100
+  rarity: Premium
+  lasts: 12 hours
+  dv: 15
+  summary: +2 TECH
+  primary: |-
+    For the duration of the Primary Effect, the user’s TECH is raised by 2 points. This can raise your TECH above 8.
+
+    User feels hyper-focused on their tasks, rarely taking their eyes off.
+  secondary: |-
+    If the user wasn’t addicted, they are now. While addicted, their TECH is lowered by 2 points unless the user is currently experiencing the Primary Effect of Clarity.
+
+- name: Haste
+  cost: 100
+  rarity: Premium
+  lasts: 4 hours
+  dv: 15
+  summary: Get up without an Action, and armor slows you down less
+  lore: |-
+    “This military drug was used a lot by troops during the old wars decades ago. Boosts their movements in order to get them to the rendezvous site fast. But when it wears off, the user feels like shit. Like they’re a snail or something”
+  primary: |-
+    This removes any movement penalties from tasks such as jumping, reduces Armor Penalties for MOVE by 1, and recovering from prone does not require an Action. While under the effect of Haste, the user feels jumpy and quick to move.
+  secondary: |-
+    If the user wasn’t addicted, they are now. Unless under the Primary Effect of Haste, the user takes a -2 to MOVE and Initiative rolls. While not experiencing the Primary Effect during addiction, the user feels lethargic and slow.
+
+- name: Immunoblockers
+  cost: 100
+  rarity: Premium
+  lasts: 1 month
+  dv: 21
+  summary: 2d6 Humanity back for a month, and a crash that can take 4d6. Not addictive
+  lore: |-
+    Despite the name, this drug used to treat patients in danger of cyberpsychosis is actually a cocktail of immunoblockers, anti-psychotics, and other such chemicals.
+  primary: |-
+    User restores 2d6 Humanity. This increase in Humanity cannot take the user above the Maximum Humanity allowed via therapy. This lasts for one month but may wear off early as defined by the GM due to an inopportune and stressful moment.
+
+    The user can take several doses at once. Each one makes its own Check when it wears off. If the user beats it, they only lose the Humanity that dose gave them.
+  secondary: |-
+    Any Humanity gained via the drug is lost. The user’s head feels strange and their vision becomes riddled with mild hallucinations, giving them a -2 to all Checks for 60 seconds (20 Rounds). If within that 60 seconds the user does not inject 2 doses of Immunoblockers as an Action, they take 4d6 Humanity Loss at the end of the 60 seconds (20 Rounds). This Humanity Loss does not impact the user’s Maximum Humanity allowed via therapy. Those 2 doses also work like any other: they restore Humanity, and make their own Checks when they wear off.
+
+    The GM may increase the amount of doses needed depending on how close the character is to 0 Humanity and the stress of their current situation.
+
+    If this Humanity Loss reduces the user to negative Humanity, they enter Extreme Cyberpsychosis, and the Character is handed to the GM, who plays them according to their worst tendencies. Unlike typical Extreme Cyberpsychosis, the GM may choose to grant the Character a +2 to any Check for the duration of the effect. The Character is handed back to the Player if their Humanity becomes a positive number again. Unlike other Street Drugs, Immunoblockers are not technically addictive. The Secondary Effect DV is just to avoid the above effects.
+
+- name: Painkiller
+  cost: 10
+  rarity: Everyday
+  lasts: 1 hour
+  dv: 17
+  summary: No penalties from being Seriously Wounded, and quick-fixes a Torn Muscle
+  lore: |-
+    The classic. Pops in your pocket, makes the world a little less sharp. Found in every vending machine and back-alley clinic, these unregulated pills are a cheap way to ignore the pain and keep fighting. They’re also party-popular for a reason—and dangerously addictive.
+  primary: |-
+    For the duration of the Primary Effect, negates all STAT and Action penalties from the Seriously Wounded Wound State. Quick-fixes the Torn Muscle Critical Injury.
+  secondary: |-
+    Upon the effect’s expiration, the user must succeed on a DV17 Resist Torture/Drugs Check or become addicted. While addicted, Painkillers no longer provide their Primary Effect and the user suffers a -2 penalty to Resist Torture/Drugs Checks when not under the effects of a pain-relieving substance.
+
+- name: Piranha Smash
+  cost: 10
+  rarity: Costly
+  lasts: 4 hours
+  dv: 9
+  summary: +2 to six social and body Skills, and easier to resist than Smash
+  lore: |-
+    Yellow, foamy, with lime-tinted flavor. Harder to find than its name-brand counterpart.
+  primary: |-
+    For the duration of the Primary Effect, the user feels euphoric, loose, happy, and ready to party. In game terms this gives the user +2 to the following Skills: Dance, Contortionist, Conversation, Human Perception, Persuasion, and Acting.
+
+    It counts as [Smash](#smash), so their bonuses don’t add up.
+  secondary: |-
+    If the user wasn’t already addicted to Smash, they are now. While addicted, unless the user is currently experiencing the Primary Effect of Smash, they feel a loss of interest in normally enjoyable activities and have -2 to the following Skills: Dance, Contortionist, Conversation, Human Perception, Persuasion, and Acting.
+
+    While addicted to Smash, your GM will occasionally tell you when you crave more Smash, and you should do your best to roleplay accordingly.
+
+- name: Roid
+  cost: 50
+  rarity: Costly
+  lasts: 24 hours
+  dv: 15
+  summary: +1 BODY, +5 Temporary HP and +2 Athletics
+  primary: |-
+    For the duration of the Primary Effect, the user gains +1 BODY (doesn’t affect HP), +5 [Temporary HP](/cyberpunk/roles/shaman/#rank-5-endure), and +2 to Athletics Checks. It can raise your BODY above 8.
+
+    For the duration of the Primary Effect, your GM will occasionally tell you when you feel agitated or angry. You should do your best to roleplay accordingly.
+  secondary: |-
+    If the user wasn’t already addicted to Roid, they are now. While addicted, they suffer -1 BODY (doesn’t affect HP) and -2 to Athletics Checks, unless the user is currently experiencing the Primary Effect of Roid.
+
+    While addicted to Roid, your GM will occasionally tell you when you crave more Roid, and you should do your best to roleplay accordingly.
+
+- name: Smash
+  cost: 10
+  rarity: Cheap
+  lasts: 4 hours
+  dv: 15
+  summary: +2 to six social and body Skills
+  lore: |-
+    Yellow, foamy, and sold in cans everywhere.
+  primary: |-
+    For the duration of the Primary Effect, the user feels euphoric, loose, happy, and ready to party. In game terms this gives the user +2 to the following Skills: Dance, Contortionist, Conversation, Human Perception, Persuasion, and Acting.
+  secondary: |-
+    If the user wasn’t already addicted to Smash, they are now. While addicted, unless the user is currently experiencing the Primary Effect of Smash, they feel a loss of interest in normally enjoyable activities and have -2 to the following Skills: Dance, Contortionist, Conversation, Human Perception, Persuasion, and Acting.
+
+    While addicted to Smash, your GM will occasionally tell you when you crave more Smash, and you should do your best to roleplay accordingly.
+
+- name: Synthcoke
+  cost: 20
+  rarity: Everyday
+  lasts: 4 hours
+  dv: 15
+  summary: +1 REF and paranoia
+  primary: |-
+    For the duration of the Primary Effect, the user’s REF increases by 1 point. This can raise your REF above 8. In addition, they are prone to paranoid ideation.
+
+    For the duration of the Primary Effect, your GM will occasionally tell you when you feel paranoid, and you should do your best to roleplay accordingly.
+  secondary: |-
+    If the user wasn’t already addicted to Synthcoke, they are now. While addicted, their REF is lowered by 2 points, unless the user is currently experiencing the Primary Effect of Synthcoke.
+
+    While addicted to Synthcoke, your GM will occasionally tell you when you crave more Synthcoke, and you should do your best to roleplay accordingly.

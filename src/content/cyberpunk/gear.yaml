@@ -1,195 +1,1482 @@
-# The gear, on /cyberpunk/gear/. Each row opens to its rules. See src/lib/cyberpunk/gear.ts.
+# The gear, on /cyberpunk/gear/. Each one is a row that opens to its block. See src/lib/cyberpunk/gear.ts.
 #   name:     the item. Its link is made from the name without what's in brackets.
-#   group:    the group it shows in (GEAR_GROUPS in src/lib/cyberpunk/gear.ts)
-#   cost:     eurobucks
+#   group:    the group it shows in (GEAR_GROUPS in src/lib/cyberpunk/gear-groups.ts)
+#   cost:     eurobucks, or in words when it depends on something, and then it has no rarity
 #   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
 #             Luxury). It is separate from the cost.
-#   summary:  one line for the table
+#   trigger:  for the Explosives, what sets it off (Goes off). A tool has none.
+#   damage:   for the Explosives, the damage of the explosion
+#   fits:     for an upgrade, what it goes on
+#   summary:  the black bar on its row (What it does)
+#   lore:     its description, in italics (a blank line starts a paragraph; optional)
 #   text:     the rules
-# Text can use *italics*, **bold** and links. Gear shows in the order it is in here, inside its group.
+# The text can use *italics*, **bold** and links. Gear shows in the order it is in here, inside its group. The order of
+# the groups is the order of the headings in src/content/docs/cyberpunk/gear.mdx.
 
-- name: Drone Control Station
-  group: drones
+# Phones and radios
+
+- name: Disposable Cell Phone
+  group: phones-and-radios
+  cost: 50
+  rarity: Costly
+  summary: A phone for people who don’t want to be tracked
+  text: |-
+    There are still billions of the things around. A good choice for Fixers and other people who don’t want to be tracked.
+
+- name: Radio Communicator
+  group: phones-and-radios
   cost: 100
   rarity: Premium
-  summary: A briefcase to control one NET or Autonomous Drone.
+  summary: Talk by radio, up to 1 mile away
   text: |-
-    Briefcase loaded with electronics necessary to work with drones through radio transmissions.
+    Earpiece allowing user to communicate via radio, 1-mile range.
 
+- name: WorldSat “First Responder” Radio
+  group: phones-and-radios
+  cost: 1000
+  rarity: V. Expensive
+  summary: A radio with a 2 mile range that helps a Lawman call for Backup
+  text: |-
+    The First Responder radio is a military-grade walkie-talkie that is integrally connected to WorldSat’s communication network. When a Lawman uses their Role Ability (see CP:R page 158) to call for Backup using this radio, reduce their 1d10 roll by 1 (e.g., a roll of 9 becomes an 8) down to a minimum roll of 1. Additionally, the First Responder functions as a [Radio Scanner/Music Player](#radio-scanner-music-player) and as a [Radio Communicator](#radio-communicator) with a 2-mile range.
+
+- name: Radio Scanner/Music Player
+  group: phones-and-radios
+  cost: 50
+  rarity: Costly
+  summary: Plays music, and tunes into any radio band within a mile
+  text: |-
+    Music player can link to the Data Pool to listen to the hottest music, or play directly from a [Memory Chip](#memory-chips). User can also scan all radio bands within a mile that are currently being used and tune into them, though some channels might require a [Descrambler](#scrambler-descrambler) to understand.
+
+- name: Scrambler/Descrambler
+  group: phones-and-radios
+  cost: 500
+  rarity: Expensive
+  summary: Nobody understands what you send without a descrambler
+  text: |-
+    Allows user to scramble outgoing communications so they cannot be understood without a descrambler, which is also included at no extra charge.
+
+- name: WorldSat Aerial Sphere
+  group: phones-and-radios
+  cost: 1000
+  rarity: V. Expensive
+  summary: A balloon that connects you to a CitiNet up to 50 miles away
+  lore: |-
+    With the fall of the global NET, WorldSat suffered devastating financial losses. As they struggled to keep communications afloat, their R&D department devised ways to link cities and long-distance networks using something similar to weather balloons. Unfortunately, a single unit simply wasn’t capable of handling the amount of data necessary to serve as a link between cities, so project funding and scope were slashed until the remaining skeleton crew released a much smaller unit than was originally imagined to little fanfare.
+
+    The WorldSat Aerial Sphere (WSAS) comes in a compact plastic box, crammed full of a small helium cartridge, control unit, two stakes, a spool of high tensile wire, and an inflatable balloon with a solar panel layer and transmission webbing. To use the WSAS, simply inflate the balloon, attach the wire, and let it rise. While it’s ascending, activate the control unit and hit the on switch. When the balloon is high enough to link to a communications tower, lock the wire spool and you’ll have made a connection to the closest CitiNet that’s just strong enough to get the job done.
+  text: |-
+    The WorldSat Aerial Sphere takes 1 hour to set up. Once set up, it cannot be moved without first being deconstructed, which also takes 1 hour. While set up, the WorldSat Aerial Sphere provides a connection to a CitiNet so long as you are within 50 miles (80 km) of it or another Aerial Sphere with a connection. You must be within 100 m/yds of the control unit to access the CitiNet. Should the wire (with 10 HP) tethering the balloon to the ground be cut, service terminates immediately and the Aerial Sphere is destroyed beyond repair.
+
+# Agents
+
+- name: Agent
+  group: agents
+  cost: 100
+  rarity: Premium
+  summary: A smartphone that runs your life. +2 to Library Search and Wardrobe & Style
+  lore: |-
+    Self-adaptive-AI powered smartphone that “learns” how best to fit your needs simply by interacting with you. While not a true AI, it is more than capable of replacing any need for a secretary. When you sit back and allow your Agent to manage your life, everything is easier, including making sure you have time to do what you need to do (crimes, killing people, getting away with it, and so forth) instead of going to the store to get something you forgot. There are many reasons why almost everyone has one.
+  text: |-
+    Things your Agent can do, before you put any [apps](/cyberpunk/apps/) on it:
+
+    * Make phone calls in voice or video and record them, forward them, or send them to voicemail, which pretty much only Agents actually end up listening to nowadays.
+
+    * Surf the Data Pool.
+
+    * Scan the Data Pool to locate a known location and bring up directions.
+
+    * Keep your schedule for you and act independently on events, like ordering a gift and having it delivered to the recipient.
+
+    * Maintain a personality complete with name, voice, and virtual body. Some particularly lonely individuals reprogram their Agents to act as surrogate lovers or friends.
+
+    * Suggest clothes for you to buy.
+
+    * Record audio and video to the Agent’s standard Memory Chip.
+
+    * Link to your Cyberware to share data storage with them and the Agent’s Memory Chip.
+
+    * Link to most appliances in your living space.
+
+    * Monitor your use of easily acquired resources (Cheap, Everyday, or Costly) and automatically reorder them when you get low at market price.
+
+    * Recommend a future course of action based on your personal goals. AI may suggest unwise actions.
+
+    In addition to all this, an Agent gives the user +2 to their Library Search Skill and +2 to their Wardrobe & Style Skill, but only if you wear the clothes your Agent suggests for you, which change every season. Multiple Agents don’t multiply these bonuses.
+
+    An Excellent Quality Agent gives +3 to Library Search instead of +2. A Poor Quality one malfunctions whenever you roll a Critical Failure on a Check you make with it, and you have to use an Action to fix it before you can use it again. The same goes for an [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent).
+
+- name: Segotari Doble Agent
+  group: agents
+  cost: 500
+  rarity: Costly
+  summary: Poor Quality Agent
+  lore: |-
+    The classic, with its peak 2020s styling: black clamshell case with a brushed finish and abstract silver circuit patterns. Feels cheap because it is cheap.
+  text: |-
+    A Poor Quality [Agent](#agent) with a touchscreen and audio for input, and a second display-only screen and speaker for output. Onboard accessories: camera, microphone.
+
+- name: Zetatech Grade A
+  group: agents
+  cost: 100
+  rarity: Premium
+  summary: Standard Quality Agent
+  lore: |-
+    One of the most ubiquitous Agent models. Unobtrusive. Effective. Rectangular. Available everywhere.
+  text: |-
+    A Standard Quality [Agent](#agent) with a single touchscreen for input and output, a microphone for audio input, and a speaker for audio output. Onboard accessories: camera, flashlight, microphone.
+
+- name: Zetatech Grade A-Plus
+  group: agents
+  cost: 500
+  rarity: Expensive
+  summary: Excellent Quality Agent with a holo-projector
+  lore: |-
+    An upgraded version of the Grade A.
+  text: |-
+    An Excellent Quality [Agent](#agent) with a single touchscreen for input and output, a microphone for audio input, a speaker for audio output, and holo-projector for additional visual output. Onboard accessories: camera, flashlight, microphone.
+
+- name: Wyzard Technologies Merlyn
+  group: agents
+  cost: 1000
+  rarity: V. Expensive
+  summary: Excellent Quality Agent for your wrist, and +1 to Wardrobe & Style
+  lore: |-
+    People wear a Merlyn to be seen wearing a Merlyn. The dense little wrist-mounted Agent and its flashy holo-display show that you care about taste.
+  text: |-
+    An Excellent Quality [Agent](#agent) that straps to the wrist like a watch. Touchscreen and audio input. Holographic and speaker output. A user adds +1 to Wardrobe & Style Skill Checks when visibly wearing a Merlyn. Onboard accessories: camera, flashlight, microphone.
+
+- name: Breacher
+  group: agents
+  cost: 500
+  rarity: Expensive
+  summary: Hacks other Agents, and does nothing else
+  lore: |-
+    A specialized tool designed for hacking Agents.
+  text: |-
+    An Agent upgraded with special hardware and software used to hack other Agents remotely. Breachers can only be used for hacking and will not function as a normal Agent, nor can it be hacked like one.
+
+# Computers and chips
+
+- name: Computer
+  group: computers-and-chips
+  cost: 50
+  rarity: Costly
+  summary: A laptop or a desktop
+  text: |-
+    Laptop or desktop computer, used mostly for comfortable word processing and surfing the Data Pool.
+
+- name: Memory Chips
+  group: computers-and-chips
+  cost: 10
+  rarity: Cheap
+  summary: Store any kind of information
+  text: |-
+    Thin wafers of doped plastic that store information in all forms. Some of these are larger than others.
+
+- name: Virtuality Goggles
+  group: computers-and-chips
+  cost: 100
+  rarity: Premium
+  summary: See cyberspace over the real world
+  text: |-
+    Headset that projects cyberspace imagery over your view of the world around you. Highly advised for Netrunners.
+
+- name: Raven Microtech Restoration Chip Drive
+  group: computers-and-chips
+  cost: 1000
+  rarity: V. Expensive
+  summary: Repairs damaged and destroyed Programs and Chipware
+  text: |-
+    A Chip Drive that repairs and restores the destroyed chip placed within the electronic, back to its factory standard settings. It can repair a single piece of damaged or destroyed (but not destroyed beyond repair) Program or Chipware at a time. It cannot repair Luxury or Super Luxury items.
+
+    The amount of time it takes the Drive to repair an item to perfect condition is based on the Price Category of the item.
+
+    Cheap/Everyday: 1 Hour. Costly: 6 Hours. Premium: 1 Day. Expensive: 1 Week. Very Expensive: 2 Weeks.
+
+# Spying and disguises
+
+- name: Binoculars
+  group: spying-and-disguises
+  cost: 50
+  rarity: Costly
+  summary: See things two or three times bigger
+  text: |-
+    You look through them. They double or triple the size of what you are seeing.
+
+- name: Audio Bug
+  group: spying-and-disguises
+  cost: 50
+  rarity: Costly
+  summary: Listen in from up to 300 m/yds away
+  lore: |-
+    A dime-sized, adhesive audio device that can be attached to any solid surface.
+  text: |-
+    The Audio Bug’s signal can be tuned in using a [Radio Scanner/Music Player](#radio-scanner-music-player) for remote listening from up to 300 m/yds away. The bug’s frequency can also be scrambled, requiring a [Scrambler/Descrambler](#scrambler-descrambler) to decode the signal before it can be heard on a Radio Scanner/Music Player. The bug has a 7-day battery life. It can be hidden using a Conceal/Reveal Object Check. Finding the exact location of the bug requires beating the roll with a Conceal/Reveal Object Check or using a [Bug Detector](#bug-detector) (no roll needed), when within 2 m/yds of the bug.
+
+- name: Audio Recorder
+  group: spying-and-disguises
+  cost: 100
+  rarity: Premium
+  summary: Records up to 24 hours of audio
+  text: |-
+    Device records up to 24 hours of audio before its output fills up a standard [Memory Chip](#memory-chips) stored in the device.
+
+- name: Video Camera
+  group: spying-and-disguises
+  cost: 100
+  rarity: Premium
+  summary: Records up to 12 hours of video and audio
+  text: |-
+    When held in a hand, user can record up to 12 hours of video and audio before its output fills up a standard [Memory Chip](#memory-chips) stored in the device.
+
+- name: Homing Tracer
+  group: spying-and-disguises
+  cost: 500
+  rarity: Expensive
+  summary: Follows a tracer up to 1 mile away
+  text: |-
+    Device can follow a linked tracer up to 1-mile away. Comes with a free button sized linked tracer. Replacement linked tracers are 50eb.
+
+- name: "3D Mask Printer"
+  group: spying-and-disguises
+  cost: 1000
+  rarity: V. Expensive
+  summary: Prints a mask of anybody’s face
+  lore: |-
+    A portable, briefcase sized 3D printer that can be filled with a synthetic nanopaste. The printer then makes a life-like mask of a person’s face using the nanopaste. When solidified it almost perfectly mimics real skin and hair.
+  text: |-
+    Each mask’s worth of nanopaste costs 50eb (Costly). Designing the mask’s face to perfectly match someone else’s requires possessing photographs of the other person, 30 minutes of time beating a DV15 Paint/Draw/Sculpt Check. On a failure, the time is wasted. Printing the mask takes another 30 minutes. When worn, anyone of similar size, stature and sex can pass off as said person if they can mimic the person’s voice. Wearing the mask gives you +2 on Acting Checks made to impersonate that person.
+
+# Detectors, radar and jamming
+
+- name: Bug Detector
+  group: detectors-radar-and-jamming
+  cost: 500
+  rarity: Expensive
+  summary: Beeps near a hidden microphone
+  text: |-
+    Device beeps when user is within 2 m/yds of a tap, bug, or other listening device.
+
+- name: Canary Radiation Alarm & Plotter (CRAP)
+  group: detectors-radar-and-jamming
+  cost: 500
+  rarity: Expensive
+  summary: Warns you of radiation within 50 m/yds
+  lore: |-
+    The CRAP is a portable Geiger Counter usually worn on a belt to passively sample the user’s surroundings and give warning when near concerning radiation sources.
+  text: |-
+    The device can sample an area of 50 m/yds radius around the user and will alert the user to dangerous radiation. It cannot tell the direction of the radiation reading, but the beeping and visual indicator will intensify as the user gets closer to a radiation source along with giving a precise reading in mR/hr.
+
+- name: Radar Detector
+  group: detectors-radar-and-jamming
+  cost: 500
+  rarity: Expensive
+  summary: Beeps if there’s an active radar beam within 100 m/yds
+  text: |-
+    Device beeps if an active radar beam is present within 100 m/yds.
+
+- name: Signal Jammer
+  group: detectors-radar-and-jamming
+  cost: 1000
+  rarity: V. Expensive
+  summary: No wireless communication within 50 m/yds
+  lore: |-
+    Device designed to jam all radio signals in the vicinity. Almost always briefcase sized.
+  text: |-
+    All wireless communication devices within 50 m/yds cease to send or receive communications.
+
+- name: Passive Radar
+  group: detectors-radar-and-jamming
+  cost: 5000
+  rarity: Luxury
+  summary: Warns you of anything new within 10 miles, and nobody knows
+  lore: |-
+    Passive protection unit that covertly scans its surroundings for any suspicious signatures without ping.
+  text: |-
+    The Passive Radar constantly scans its surroundings within up to 10 miles, including underwater, for new threats. The user receives a beep from the GM along with the direction of its source whenever a new moving object, radiation signature or active radio communication is detected.
+
+- name: Active Radar
+  group: detectors-radar-and-jamming
+  cost: 5000
+  rarity: Luxury
+  summary: Shows you what’s coming within 10 miles, and gives you away
+  lore: |-
+    Active protection unit that sends pulses to triangulate non emitting object with constant pinging.
+  text: |-
+    The Active Radar constantly scans its surroundings within up to 10 miles, including underwater, for new threats. The user receives a beep from the GM along with range, vector and a silhouette accurate enough to identify one vehicle from another, but not fine detail like exact upgrades or the gear a person carries, whenever a new moving object (including non-emitting ones), radiation signature or active radio communication is detected. An Active Radar sends an easy to pinpoint ping at the end of every Round.
+
+- name: Drone Area Denial System (D.A.D.S.)
+  group: detectors-radar-and-jamming
+  cost: 5000
+  rarity: Luxury
+  summary: An EMP on everyone within a mile, once a minute
+  lore: |-
+    Favoured amongst special forces and corporate hit squads alike, the device constantly emits microwaves to damage and slowly but surely fry any electronic devices unlucky enough to end up within its effective range.
+  text: |-
+    The D.A.D.S. forces anyone within a 1 mile sphere to attempt to beat a DV15 Cybertech Check as if hit by EMP Ammunition (see CP:R page 345) at the end of each minute (20 Rounds).
+
+# Security and break-ins
+
+- name: Lock Picking Set
+  group: security-and-break-ins
+  cost: 20
+  rarity: Everyday
+  summary: For opening mechanical locks
+  text: |-
+    A small pouch of tools for cracking mechanical locks.
+
+- name: Expanded Lockpick Set
+  group: security-and-break-ins
+  cost: 500
+  rarity: Expensive
+  summary: "+2 to Pick Lock on non-electronic locks"
+  lore: |-
+    A set of tools, picks, and wrenches needed to handle difficult lock mechanisms.
+  text: |-
+    Adds a +2 to the user’s Pick Lock when handling non-electronic locks.
+
+- name: Autopicker
+  group: security-and-break-ins
+  cost: 500
+  rarity: Expensive
+  summary: Picks mechanical locks for you, with 10 + 1d10
+  lore: |-
+    Smart lock-picking tool that is programmed to pick mechanical locks on its own.
+  text: |-
+    When using the Autopicker to pick a mechanical lock, you can roll 10 + 1d10 instead of your TECH + Pick Lock + 1d10. You cannot add anything you could typically add to the Check, except LUCK.
+
+- name: Blank Keycard
+  group: security-and-break-ins
+  cost: 10
+  rarity: Cheap
+  summary: Goes in a Keycard Copier
+  text: |-
+    A blank keycard which can have information keyed into it with a [keycard copier](#keycard-copier). Useless on its own.
+
+- name: Keycard Copier
+  group: security-and-break-ins
+  cost: 100
+  rarity: Premium
+  summary: Copies a keycard in 30 seconds
+  lore: |-
+    A handheld device with a keycard slot at the top and the bottom.
+  text: |-
+    While you have a [blank keycard](#blank-keycard) slotted into the bottom slot of the device you can slot a keycard with identifying information stored on it into the top and after 30 seconds the information will be copied onto the blank keycard.
+
+    When you print your new keycard make a Forgery + TECH + 1d10 check to determine how accurate looking the card is to any person who looks at it (Using their own Forgery skill to determine if it’s false or not.)
+
+- name: Handcuffs
+  group: security-and-break-ins
+  cost: 50
+  rarity: Costly
+  summary: Hold anyone with BODY 10 or lower
+  text: |-
+    Book ’em, Danno. Can be broken easily if your BODY is higher than 10.
+
+- name: Tactical Briefcase
+  group: security-and-break-ins
+  cost: 100
+  rarity: Premium
+  summary: Hides an SMG, and fires it from the handle
+  lore: |-
+    Popular among corporate assassins and edgerunners alike.
+  text: |-
+    This X-ray and metal detection proof briefcase can conceal an SMG or Heavy SMG. The concealed gun can be linked to a switch on the briefcase handle which can then be used to fire the gun easily. Ports exist for reloading without having to take out the gun. However, reloading a gun inside a Tactical Briefcase takes 2 Actions and thus can only be done over the course of two turns. The gun is stored in a locked hidden compartment, concealed by documents and other normal briefcase contents. Any attempt to see through the concealment requires a Conceal/Reveal Object Check, beating the user’s Conceal/Reveal Object Check or DV17 (user’s choice). You don’t benefit from any kind of sight or scope attachments on the gun while using it from within the briefcase. The gun can’t have an attachment that keeps it from being concealed, like an [Extended or Drum Magazine](/cyberpunk/weapons/attachments/#magazines).
+
+- name: Streetcase by SecSystems
+  group: security-and-break-ins
+  cost: 500
+  rarity: Expensive
+  summary: A pistol on the outside and a Smoke Grenade inside
+  lore: |-
+    Part of the ExecAttire line, the Streetcase by SecSystems has everything you need to survive the corporate ladder, with ample room inside for your important papers, a laptop computer, a holster for a Heavy Pistol, a removable ChipVault, and a smoke screen which activates at the touch of a button. And yes, like all products in the ExecAttire line, it floats!
+  text: |-
+    A specially designed holster located on the outside of the Streetcase can store an easily accessible Heavy Pistol. Drawing the Heavy Pistol from the Streetcase does not take an Action. Inside the Streetcase, there is just enough space for a laptop computer, a [ChipVault](#chipvault-by-secsystems), and a single [Smoke Grenade](/cyberpunk/weapons/ammunition/#smoke-ammunition) (one included with purchase). As an Action, while holding the handle of the suitcase, the user can detonate the Smoke Grenade at their position, which causes the grenade to drop to the ground below through a hatch. Instead of a typical Heavy Pistol, a [ModFire 10x](/cyberpunk/weapons/handguns/#modfire-10x) and all of its spare parts can also fit into the case, as long as the ModFire 10x is stored in its Heavy Pistol mode. When stored in this manner, the ModFire 10x is easily accessible. The ChipVault is sold separately.
+
+- name: RapiDeploy Sheath
+  group: security-and-break-ins
+  cost: 500
+  rarity: Expensive
+  summary: "+2 to conceal a weapon"
+  lore: |-
+    Handmade by Gambler out of their workshop in Texas, this multipurpose rapid deployment sheath can be configured to fit pistols as well as light melee weapons and can be easily swapped between wrist and center-back deployment configurations. Its streamlined build is designed for comfortable concealment in either position.
+  text: |-
+    When used to conceal a weapon already capable of concealment under clothing, the RapiDeploy Sheath grants the user a +2 to their Conceal/Reveal Object Skill Check. If a RapiDeploy Sheath would be destroyed beyond repair, it is instead simply destroyed. Additionally, if a RapiDeploy Sheath would be destroyed, but not beyond repair, it is instead left entirely unscathed.
+
+- name: ChipVault by SecSystems
+  group: security-and-break-ins
+  cost: 100
+  rarity: Premium
+  summary: Keeps 8 pieces of Chipware safe from thieves and EMPs
+  lore: |-
+    Transporting Chipware can be a challenge, especially when someone is looking to steal it. SecSystems offers a solution with their ChipVault: a reinforced, moisture-free environment protected by the security of a biometric lock. EMP shielding safeguards your Chipware from those pesky microwavers, and the entire unit is as small as a deck of cards. It even floats in water! Peace of mind is now available at your local office supply store.
+  text: |-
+    The ChipVault holds up to 8 pieces of Chipware. Chipware stored inside the ChipVault cannot be rendered inoperable by EMP effects, like Microwaver pulses. Its biometric lock can be set up to accept a thumbprint, iris scan, blood sample, or any other desired biometric method. Such a lock cannot be unlocked without either its biometric key or a DV17 Electronics/Security Tech Check. Unfortunately, the ChipVault is also vulnerable due to an exposed hinge on the side of the device, a weakness that can easily be discovered and exploited with a DV10 Pick Lock Check.
+
+- name: Doberman 500 Marking Scent
+  group: security-and-break-ins
+  cost: 50
+  rarity: Costly
+  summary: Air Pistol ammunition that makes someone easy to track
+  lore: |-
+    It didn’t take long for security forces at SovOil to realize the benefits of the KTech Doberman 500’s Tracking Mode. It also didn’t take long for the dissidents they were tracking to engineer clever ways to throw the drone off their scent. Boosting the Doberman 500’s olfactory sensors wasn’t an option, so KTech developed a work around: a scent marker, undetectable to the baseline human nose, for the drone to lock onto. Referred to as “doberman piss” by some, this marking scent made it easy for SovOil security to mark protesters at rallies and then track them to their lairs at their leisure.
+  text: |-
+    Doberman 500 Marking Scent is a unique form of ammunition for the [Air Pistol](/cyberpunk/weapons/handguns/#air-pistol) (see CP:R page 347). It does no damage but, instead, marks the target with a scent they can’t wash off except by dousing themselves in alcohol. The scent lasts 24 hours before wearing off naturally. [Doberman 500 drones](/cyberpunk/drones/catalogue/#doberman-500) tracking a target marked with the scent gain a +4 to their Tracking Skill Check. Others with enhanced capabilities, such as biological bloodhounds and humans with [Olfactory Boost](/cyberpunk/cyberware/neuralware/#olfactory-boost) chipware gain a +2 to their Tracking Skill Check when tracking a target marked with the scent. Comes in packs of 12.
+
+# Weapons and fighting
+
+- name: Amateur Gloves
+  group: weapons-and-fighting
+  cost: 50
+  rarity: Costly
+  summary: Your punches and kicks can’t kill or cause a Critical Injury
+  lore: |-
+    These cushioned hand and feet guards are designed to make sure fighters wearing them are kept far more safe than others, often used for sparring and more athletic fights.
+  text: |-
+    While wearing them, brawling and martial arts attacks made with the hands and feet cannot cause a critical injury. While wearing these, if damage dealt by brawling or martial arts attacks would reduce a target to under 1 HP, they are instead Unconscious at 1 HP.
+
+- name: Professional Gloves
+  group: weapons-and-fighting
+  cost: 50
+  rarity: Costly
+  summary: Your punches and kicks can’t kill
+  lore: |-
+    These cushioned hand and feet guards are designed to keep fighters from deadly injuries.
+  text: |-
+    While wearing these, if damage dealt by brawling or martial arts attacks would reduce a target to under 1 HP, they are instead Unconscious at 1 HP.
+
+- name: Monowire Garrote
+  group: weapons-and-fighting
+  cost: 500
+  rarity: Expensive
+  summary: Chokes people silently, and kills them in 3 Rounds
+  lore: |-
+    An assassin’s tool made of monowire, used to choke the life out of people and slice/sever the throat in time.
+  text: |-
+    You must perform a Grab or Choke Action using two arms instead of one, when using a Garrote. Any Grab attempt made with a Garrote has a -8 penalty to hit (best used from stealth as unaware targets cannot dodge). Choke Actions with a Garrote deal extra damage equal to your Melee Weapon Skill and instantly kills any victim whose HP is reduced to 0 or is Choked for 3 successive Rounds with it. A Full Body Conversion can’t be killed this way, and only takes the damage. A target Grabbed with a Garrote cannot speak, shout or otherwise vocalize. The [Slice ‘N Dice](/cyberpunk/cyberware/cyberarms/#slice-n-dice) cyberware can be used as an implanted Monowire Garrote following the same rules for Grab and Choke.
+
+- name: Vial of Poison
+  group: weapons-and-fighting
+  cost: 100
+  rarity: Premium
+  summary: "Coats a Light Melee Weapon: DV13, or 2d6 straight to HP"
+  text: |-
+    An entire vial of poison can be smeared on any Light Melee Weapon as an Action. For the next 30 minutes after application, instead of dealing the weapon’s typical damage, anyone meat hit by the poisoned Light Melee Weapon must instead attempt to beat a DV13 Resist Torture/Drugs Check. Anyone who fails is dealt 2d6 damage directly to their HP. Their armor isn’t ablated because it wasn’t interacted with.
+
+- name: Vial of Biotoxin
+  group: weapons-and-fighting
+  cost: 500
+  rarity: Expensive
+  summary: "Coats a Light Melee Weapon: DV15, or 3d6 straight to HP"
+  text: |-
+    An entire vial of biotoxin can be smeared on any Light Melee Weapon as an Action. For the next 30 minutes after application, instead of dealing the weapon’s typical damage, anyone meat hit by the biotoxin-coated Light Melee Weapon must instead attempt to beat a DV15 Resist Torture/Drugs Check. Anyone who fails is dealt 3d6 damage directly to their HP. Their armor isn’t ablated because it wasn’t interacted with.
+
+- name: Weapon Mount
+  group: weapons-and-fighting
+  cost: 500
+  rarity: Expensive
+  summary: A stand on four legs. Lowers a weapon’s BODY requirement by 4
+  lore: |-
+    Quadrupedal mount complete gyroscopic stabilizers. Fairly popular for the sole reason of being cheaper than any linear frame. One of the easiest ways to multiply your firepower on the battlefield.
+  text: |-
+    Deploying the Weapon Mount is an Action, during which it drills into the ground and stabilises itself for the user to mount their weapon as part of the same Action. While mounted, the weapon’s BODY requirement is lowered by 4. Retracting the weapon and stowing the Weapon Mount is an Action. A weapon you can’t fire without enough BODY “unless it is mounted” still needs the lowered BODY here: only mounts on vehicles and the like take the requirement away.
+
+- name: Ammo-Buddy 3000
+  group: weapons-and-fighting
+  cost: 5000
+  rarity: Luxury
+  summary: A workbench that lets anyone handy make Basic Ammunition
+  lore: |-
+    Fully automated stationary workbench for most basic bullet assembly. User only feeds it materials. More skilled personnel can still benefit from some automation in process of making other munition.
+  text: |-
+    Anyone with a Weaponstech Skill Base of 10 or more, in a Role other than Tech, can use the Ammo-Buddy 3000 to fabricate Basic Ammunition with a successful DV11 Weaponstech Check. For a Tech it halves the time needed to create any Ammunition with Fabrication Expertise. It can be Tech Upgraded to autofabricate one variety of Non-Basic Ammunition.
+
+# Explosives
+
+- name: C-8 Plastic Explosive
+  group: explosives
+  cost: 100
+  rarity: Premium
+  trigger: Timer or Agent
+  damage: "8d6 or more"
+  summary: The better your Check and the more blocks you use, the bigger it is
+  lore: |-
+    A block of plastic explosive that can be attached to any solid surface.
+  text: |-
+    You can set several blocks together as one Explosive. It deals 2d6 damage for each point your Check beats DV15 by, up to 8d6 with one block, and each extra block raises that limit by 2d6. It ablates 1 SP per block.
+
+    | Blocks | Check for full damage | Full damage | SP ablated |
+    | --- | --- | --- | --- |
+    | 1 | 19 | 8d6 | 1 |
+    | 2 | 20 | 10d6 | 2 |
+    | 3 | 21 | 12d6 | 3 |
+    | 4 | 22 | 14d6 | 4 |
+    | 5 | 23 | 16d6 | 5 |
+
+    There’s no limit of blocks, and more than 5 go on the same way.
+
+- name: Satchel Charge
+  group: explosives
+  cost: 100
+  rarity: Premium
+  trigger: Timer or Agent
+  damage: "8d6"
+  summary: Ablates 2 SP
+  lore: |-
+    A block of plastic explosive in a nano-adhesive satchel that can be attached to any surface.
+  text: |-
+    It ablates armor by 2 instead of 1.
+
+- name: Timed Charge
+  group: explosives
+  cost: Same as its Grenade
+  trigger: Timer
+  damage: Its Grenade’s, +2d6
+  summary: Any Grenade, on a timer
+  lore: |-
+    Explosive with a detonation timer.
+  text: |-
+    You buy it as any [Ammunition](/cyberpunk/weapons/ammunition/) that comes in Grenades, for the price of that Grenade. It has all the effects of the Grenade, and deals 2d6 more damage if the Grenade deals any. You choose the time when you start its timer.
+
+- name: Proximity Charge
+  group: explosives
+  cost: Same as its Grenade
+  trigger: Someone moves within 2 m/yds of it
+  damage: Its Grenade’s, +2d6
+  summary: Any Grenade, with a motion sensor
+  lore: |-
+    Explosive with a motion sensor.
+  text: |-
+    You buy it as any [Ammunition](/cyberpunk/weapons/ammunition/) that comes in Grenades, for the price of that Grenade. It has all the effects of the Grenade, and deals 2d6 more damage if the Grenade deals any.
+
+    Its motion sensor only covers the square it’s in.
+
+- name: Directional Charge
+  group: explosives
+  cost: Same as its Grenade
+  trigger: Someone moves within 6 m/yds in front of it
+  damage: Its Grenade’s, +2d6
+  summary: Any Grenade, in the area of a Shotgun Shell
+  lore: |-
+    Explosive with a directional motion sensor.
+  text: |-
+    You buy it as any [Ammunition](/cyberpunk/weapons/ammunition/) that comes in Grenades, for the price of that Grenade. It has all the effects of the Grenade, and deals 2d6 more damage if the Grenade deals any.
+
+    Its motion sensor and its explosion cover the area of a Shotgun Shell in front of it (see CP:R page 174), instead of the normal one.
+
+- name: Explosive Mine
+  group: explosives
+  cost: 100
+  rarity: Premium
+  trigger: Someone or something steps on it or crosses its laser
+  damage: "8d6"
+  summary: A pressure plate or a laser tripwire. Ablates 2 SP
+  lore: |-
+    A small explosive device that can either be placed on the ground or attached to a vertical surface.
+  text: |-
+    On the ground, it goes off with a pressure plate, and on a vertical surface, with a laser tripwire. The laser is up to 10 m/yds long, and needs a straight line to another vertical surface with nothing in between.
+
+    It ablates armor by 2 instead of 1.
+
+- name: Proximity Mine
+  group: explosives
+  cost: 100
+  rarity: Premium
+  trigger: Anyone without its Agent moves in its area
+  damage: "8d6"
+  summary: Ignores whoever has its Agent. Ablates 2 SP
+  lore: |-
+    A small explosive device, with a motion sensor, that can be attached to any solid surface.
+  text: |-
+    It goes off when anyone moves into or inside the 10 m/yd by 10 m/yd (5 by 5 squares) area around it, unless they have its linked [Agent](/cyberpunk/gear/#agent). With that Agent, you can turn on the mine from up to 12 m/yds away, and disarm it without a Check.
+
+    It ablates armor by 2 instead of 1. The [Militech XM-8 Mine Launcher](/cyberpunk/weapons/heavy-weapons/#militech-xm-8-mine-launcher) fires these.
+
+- name: GunMart Door Cracker
+  group: explosives
+  cost: 50
+  rarity: Costly
+  trigger: Switch or Agent
+  damage: "6d6, only to Cover"
+  summary: Opens a 2 m by 2 m hole in a door or a wall
+  lore: |-
+    The GunMart Door Cracker is a cheap explosive device made for hard entry. The bomb itself is 1 inch (2.54 cm) in diameter and 1 inch (2.54 cm) thick. The base is magnetic with sticky tape around its edges in case the door (or wall or whatever) isn’t metal. GunMart Door Crackers are popular with police and gangs alike and priced cheaply enough to be affordable to both.
+  text: |-
+    Instead of making the Check, you can also set it in 30 seconds (10 Rounds). It only damages the 2 m/yd by 2 m/yd section of Cover it’s on, and nothing else.
+
+- name: OUTLet Explosive
+  group: explosives
+  cost: 100
+  rarity: Premium
+  trigger: Switch or Agent
+  damage: "6d6"
+  summary: Looks like an outlet adapter. Ablates 2 SP
+  lore: |-
+    An OUTLet Explosive looks just like a standard outlet adapter, but it’s actually a small yet powerful micro-explosive. When plugged into a wall socket the OUTLet can be set to detonate via a remote trigger. The explosive burns hot and, in most cases, makes it look like victims died due to an electrical fire.
+
+    It was only after a hit in Night City that a fire investigator realized the true nature of the OUTLet. When word got out, dozens of murder investigations were re-opened worldwide.
+  text: |-
+    You set it by plugging it into a wall socket. Instead of making the Check, you can also set it in 30 seconds (10 Rounds). It ablates armor by 2 instead of 1.
+
+    Anyone can see it, but it looks like a normal outlet adapter. Telling what it is takes a DV15 Criminology, Demolitions or Electronics/Security Tech Check, or a DV21 Perception Check.
+
+- name: KillChip 100
+  group: explosives
+  cost: 100
+  rarity: Premium
+  trigger: Someone plugs it into their Chipware Socket
+  damage: "6d6 straight to HP"
+  summary: A Memory Chip that explodes in your head
+  lore: |-
+    The origin of the KillChip 100 has been a mystery since the first one exploded a head during the 4th Corporate War. The KillChip looks just like a standard memory chip, and reads like it too when plugged into an Agent. When plugged into Chipware Socket Neuralware, however, it detonates. Law enforcement and intelligence agencies have been looking for the original source of the KillChip for the years with no luck. By now, thousands of KillChips have flooded the streets, making the technology easy to reverse-engineer.
+  text: |-
+    You don’t have to set it. It looks like a standard [Memory Chip](#memory-chips), and works like one in an Agent. It only explodes in a [Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket), and only hurts whoever plugged it in: they take the damage straight to their HP, and suffer the Brain Injury Critical Injury (see CP:R page 188).
+
+    Telling what it is takes a DV15 Criminology, Cybertech, Demolitions or Electronics/Security Tech Check, or a DV21 Perception Check.
+
+- name: Micro Hydrogen Combustor
+  group: explosives
+  cost: 500
+  rarity: Expensive
+  trigger: "30 seconds after it’s covered in liquid"
+  damage: "6d6"
+  summary: Turns a full bottle into a bomb, and fills the area with steam. Ablates 2 SP
+  lore: |-
+    The Hydrosubsidium Micro Hydrogen Combustor is a small explosive device designed for deployment in full bottles. All units are rigged with a thirty-second timer that begins the countdown once the device is submerged entirely in liquid. The device then superheats, causing the bottle and its contents to explode violently. The resulting explosion sprays ultra-hot fluids and steam over everything in the blast radius. The Micro Hydrogen Combustor is popular with burgling Netrunners and covert operators. Just one can create a hell of a distraction.
+  text: |-
+    You don’t make a Check to set it: you put it in a full bottle, or anywhere else where the liquid covers it completely, and it explodes 30 seconds (10 Rounds) later. It ablates armor by 2 instead of 1.
+
+    The explosion also fills its area with thick steam for 1 minute. The typical penalty for trying to do something obscured by steam is -4.
+
+- name: TR-4 Detonator Fluid
+  group: explosives
+  cost: 500
+  rarity: Expensive
+  trigger: The vehicle starts
+  damage: "6d6, doubled for the vehicle"
+  summary: Blows up a vehicle the next time it starts
+  lore: |-
+    TR-4 Detonator Fluid is a reactionary liquid capable of transforming ordinary CHOOH2 into a super explosive devastating to vehicles. To use TR-4, all one must do is pour the fluid into a fuel tank, where it mixes with the CHOOH2. When the vehicle starts, the mix flows to the engine where it fires and detonates. TR-4 is completely undetectable without full chemical analysis and has no smell. The detonator fluid was originally manufactured by Yakuza-funded scientists to create a new method of assassinating enemies. The fluid has since been reverse-engineered and almost any chemical Tech can create a batch.
+  text: |-
+    You set it by pouring it into a vehicle’s CHOOH2 tank. Instead of making the Check, you can also set it in 30 seconds (10 Rounds). You usually can’t get to the tank of a vehicle you couldn’t start yourself.
+
+    The next time the vehicle starts, its tank explodes. The explosion ignores the vehicle’s armor and always hits its weak point, for double damage.
+
+    The fluid has no smell, and the only way to find it is a full chemical analysis, like the one of a [Chemical Analyzer](#chemical-analyzer).
+
+- name: Remote Detonator
+  group: explosives
+  cost: 50
+  rarity: Costly
+  summary: Sets off any Explosive you set, from up to 1 mile away
+  lore: |-
+    A remote control detonator designed for use with placed explosives.
+  text: |-
+    You can pair it with any Explosive you set. Then the Explosive doesn’t go off with its normal timer or trigger, but when you use an Action to send it a radio signal, from up to 1 mile away.
+
+- name: Mine Detector
+  group: explosives
+  cost: 500
+  rarity: Expensive
+  summary: Finds and disarms Explosives from 6 m/yds away
+  lore: |-
+    A small hand-held device that can be used to detect and disarm mines at a safe distance of 6 m/yds (3 squares) from the center of the explosion, using directed radio waves.
+  text: |-
+    You have +2 to Checks to find hidden Explosives. You can also disarm them from 6 m/yds (3 squares) away, outside of the explosion, and it takes you an Action instead of 1 minute.
+
+# Medgear
+
+- name: Hemostatic Bandage
+  group: medgear
+  cost: 10
+  rarity: Everyday
+  summary: Stops one Bleeding effect that isn’t Lethal
+  lore: |-
+    It’s not fancy, but it’s the difference between walking away and leaving a trail for the scavs. This is your first line of defense against turning into a puddle.
+  text: |-
+    Consumable Med-Gear. Requires 1 Action to apply to self or another character. Upon use, it immediately stops a single instance of Bleeding and is consumed.
+
+    This item cannot stop Lethal Bleeding, unless applied by a Medtech that succeeds a DV18 First Aid or a DV15 Paramedic Check. Cannot stop bleeding from a Lost Limb.
+
+- name: Hemostatic Tourniquet/Splint
+  group: medgear
+  cost: 50
+  rarity: Costly
+  summary: Stops all the Bleeding of an arm or a leg, and holds it if it’s broken
+  lore: |-
+    A grim necessity for when a limb is mangled, broken, or bleeding profusely. This military-grade tool isolates the damaged limb, keeping your blood in your core where it belongs. It’s a quick and dirty fix for a broken bone, too.
+  text: |-
+    Worn Med-Gear. Requires 1 Action to apply to a limb that’s bleeding or broken. A tourniquet provides the following effects:
+
+    Grants the user +5 [Temporary HP](/cyberpunk/roles/shaman/#rank-5-endure). A second one doesn’t give more.
+
+    Stops any active Bleeding effect on the associated limb, including Lethal Bleeding.
+
+    Quick-fixes the Broken Limb Critical Injury. If applied to an arm: User suffers a -1 penalty to ranged attack Checks.
+
+    If applied to a leg: User suffers a -1 penalty to their MOVE stat.
+
+    Critical: Must be removed by a character with the Medtech Role Ability within 6 hours of application. Failure results in the limb being permanently lost. This item has no effect, positive or negative, when applied to a cyberlimb.
+
+- name: Field Surgery Kit
+  group: medgear
+  cost: 200
+  rarity: Expensive
+  summary: Puts a limb back on or treats a bad injury with a DV15 Paramedic Check, once
+  lore: |-
+    A pre-packaged, single-use “miracle in a box.” Contains scalpels, clamps, nanosutures, and a preem can of spray-on skin. Everything a choom with a steady hand needs to play ripperdoc when the bullets are still flying.
+  text: |-
+    Consumable Med-Gear. A single-use item consumed upon attempting an advanced medical procedure. Using it takes 1 minute. When making a successful DV15 Paramedic Check, this kit allows the user to perform one of the following:
+
+    Reattach a Lost Limb. Unless applied by a Medtech, this is considered a Quick Fix, and the limb suffers a -2 penalty to all Checks made with it.
+
+    Treat a Foreign Object, Collapsed Lung, or Broken Ribs Critical Injury.
+
+- name: Medtech Bag
+  group: medgear
+  cost: 100
+  rarity: Premium
+  summary: All the tools to save a life, if you know how
+  text: |-
+    Medical toolkit that includes everything from dermal staplers to spray skin applicators to sterile scalpels. All you need to save lives using your skills and training.
+
+- name: Medscanner
+  group: medgear
+  cost: 1000
+  rarity: V. Expensive
+  summary: "+2 to First Aid and Paramedic"
+  text: |-
+    Scanner with external probes and contacts that diagnoses injury and illness, assisting user in medical emergencies not requiring Surgery. User adds +2 to their First Aid and Paramedic Skills. This doesn’t stack with itself.
+
+- name: Airhypo
+  group: medgear
+  cost: 50
+  rarity: Costly
+  summary: Gives someone a dose of a drug, willing or not
+  lore: |-
+    Easy to use drug distribution platform which uses a quick burst of compressed air to force a drug through the skin.
+  text: |-
+    Allows user to use an Action to administer a single dose of a desired drug to a willing target, or try to make a Melee Weapon Attack to administer a single dose to an unwilling target on a hit instead of dealing damage. Reloading the Airhypo with a dose of your desired drug isn’t an Action.
+
+- name: Chemical Analyzer
+  group: medgear
+  cost: 1000
+  rarity: V. Expensive
+  summary: Tells you what any substance is made of
+  text: |-
+    Can test substances as an Action to find their precise chemical composition, identifying most substances instantly from a wide database of samples.
+
+- name: Cryopump
+  group: medgear
+  cost: 5000
+  rarity: Luxury
+  summary: Keeps a dying person alive for up to a week. Only for Medtechs
+  lore: |-
+    A Cryopump is a briefcase-sized tool containing a body bag hooked up to a powerful pump.
+  text: |-
+    Once willing/unconscious targets have been placed into the bag and hooked up to the pump as an Action, the pump forces a hyper-cooled chemical fluid into the bag, draining one of the Cryopump’s charges per target put in stasis (one per person, if the Cryopump can accept multiple people). While in stasis, targets are unconscious and no longer roll any Death Saves for up to a week, as long as they remain inside the bag and the bag has at least 1 HP. A Character in a cryopump bag is considered to be behind a piece of cover that has 15 HP. The bag’s transparent top and gloves molded into the lining allow the target to undergo surgery and be stabilized while in stasis, which is much less dangerous to the patient. A standard Cryopump has only 1 charge and can only hold a single roughly human-sized target. Refueling a Cryopump costs 50eb (Costly) per charge. A Character who is not a Medtech cannot operate a Cryopump.
+
+- name: Cryotank
+  group: medgear
+  cost: 5000
+  rarity: Luxury
+  summary: Stasis for as long as you want, and healing twice as fast. Only for Medtechs
+  lore: |-
+    A Cryotank is a human-sized container which can hold a fully grown adult.
+  text: |-
+    Assuming the Medtech succeeds at a DV13 Medical Tech Check, the Cryotank keeps 1 person in stasis as long as desired. While in the Cryotank, they are considered to be unconscious, but they heal at double the normal rate as long as they remain inside the tank and the tank has at least 1 HP. A Character in a Cryotank is considered to be behind a piece of cover that has 30 HP. A Character who is not a Medtech cannot operate a Cryotank.
+
+# Tools and repairs
+
+- name: Duct Tape
+  group: tools-and-repairs
+  cost: 20
+  rarity: Everyday
+  summary: Comes in many colors, and can glow in the dark
+  text: |-
+    Comes in many colors and optionally can glow in the dark. Glowing duct tape is often used to mark tunnels, dead drops, or caches. It glows in the dark even if there has been no light exposure.
+
+- name: Techtool
+  group: tools-and-repairs
+  cost: 100
+  rarity: Premium
+  summary: All the small tools in one
+  text: |-
+    An all-in-one tool. The various parts, including a small utility blade, pliers, various screwdrivers, files, and clippers all fold up into a compact and easy to carry package.
+
+- name: Tech Bag
+  group: tools-and-repairs
+  cost: 500
+  rarity: Expensive
+  summary: Tools to fix electronics and machines
+  text: |-
+    Small bag of tools for fixing electronics and machines. Includes a [Techtool](#techtool), electrical parts like tape and wire wraps, asst. screws and bolts, plug in modules for repairs, heat torch, 2 small prybars, and hammer.
+
+- name: Techscanner
+  group: tools-and-repairs
+  cost: 1000
+  rarity: V. Expensive
+  summary: "+2 to the Skills for repairing things"
+  text: |-
+    Scanner diagnoses a wide variety of machinery and electronics, assisting the user in repairs, or other technical work. User adds +2 to their Basic Tech, Cybertech, Land Vehicle Tech, Sea Vehicle Tech, Air Vehicle Tech, Electronics/Security Tech, and Weaponstech Skills. This doesn’t stack with itself.
+
+- name: Zetatech Porta-Printer
+  group: tools-and-repairs
+  cost: 1000
+  rarity: V. Expensive
+  summary: A Tech’s workspace in a backpack
+  lore: |-
+    Zetatech emerged at the tail end of the 4th Corporate War as a household name for economy 3D printers. Their latest product is the Porta-Printer, a reliable 3D printer built into a backpack for the Tech on the go.
+
+    The Porta-Printer is a workshop in miniature and can replace your need for a dedicated workspace.
+  text: |-
+    A Porta-Printer allows a Tech to use their Upgrade and Fabrication Expertise anywhere so long as they have adequate tools for post-printing assembly work. It doesn’t count as a [Workshop](/cyberpunk/headquarters/improvements/#workshop), so there’s no second project with it.
+
+- name: Fire Extinguisher
+  group: tools-and-repairs
+  cost: 20
+  rarity: Everyday
+  summary: Puts out a 6 m by 6 m fire, once
+  lore: |-
+    CO2/Foam system capable of putting down flames in matter of seconds.
+  text: |-
+    A single use fire extinguisher can be used to extinguish fire (see CP:R page 180) on a 6 m by 6 m square.
+
+- name: NCFD Service Hose
+  group: tools-and-repairs
+  cost: 500
+  rarity: Expensive
+  summary: Puts out fires from 25 m/yds away, and pushes people from a hydrant
+  lore: |-
+    Though the NCFD Service Hose’s heyday has long since passed in favor of CO2 grenades and fire defense drones, the old equipment of heroes can still be found throughout Night City’s ample trash heaps.
+  text: |-
+    A man portable hose and included pump pack must be attached to a water source to function. The hose can tether to a water source up to 20 meters away. Carrying an NCFD Service Hose incurs an Armor Penalty of -2 to REF, DEX, and MOVE.
+
+    Firing the NCFD Service Hose uses the Heavy Weapons skill and the Rocket Launcher range table, with a maximum range of 25 meters. Hits cover a 5 meter radius around the target, extinguishing all flames within.
+
+    Old Night City hydrants can be opened with the help of gear from a [Techbag](#tech-bag) or any person with Body of 8 and above. Hooking up to pressurized water sources like this will extend the maximum range of an NCFD Service Hose to 100 meters, and cause targets within 25 meters that have less than Body 8 to be pushed backwards by 6 meters on a hit, and targets that have less than Body 6 are knocked prone. Being pushed into a hard surface causes 3d6 damage.
+
+- name: Crack Fix Polymer
+  group: tools-and-repairs
+  cost: 500
+  rarity: Expensive
+  summary: "20 temporary SDP for a day"
+  lore: |-
+    Spraying unit loaded with self-hardening polymer. Fully cured, within one minute it forms tough seal in applied space allowing for quick repairs. No workshop visit need. Formula loses its grip after 24 hours.
+  text: |-
+    Using the entire can takes a minute, after which it restores 20 temporary SDP. Temporary SDP vanish after one day. Only one can works at a time: a second one doesn’t add to the first.
+
+- name: Automated Armor Repair Station
+  group: tools-and-repairs
+  cost: 5000
+  rarity: Luxury
+  summary: Repairs a Body Armor and a Head Armor at the same time
+  lore: |-
+    The Automated Armor Repair Station is a human-sized container featuring robotic arms and nanite-powered repair protocols.
+  text: |-
+    It can repair one piece of Body Armor and one piece of Head Armor simultaneously. The Armor can be damaged or destroyed, but not destroyed beyond repair.
+
+    The amount of time it takes the station to repair an item to perfect condition (and full SP) is based on the Price Category of the item. Cheap/Everyday: 1 Hour. Costly: 6 Hours. Premium: 1 Day. Expensive: 1 Week. Very Expensive: 2 Weeks. Luxury/Super Luxury: 1 Month. The unit is too heavy to be easily moved, carried, or kept in a car.
+
+- name: Chop Shop
+  group: tools-and-repairs
+  cost: 20000
+  rarity: Super Luxury
+  summary: A workshop in a container. Halves the time to repair a Vehicle
+  lore: |-
+    Entire workstation equipped with powered tools, spare parts, technical manuals, diagnose stations that fit nicely into one cargo container sized package with its own power source. Used by convoys of really epic proportions, it allows for any scale repairs without making detours to nearby cities.
+  text: |-
+    Access to a Chop Shop halves the Repair time for a Vehicle. Setting up a Chop Shop takes an hour.
+
+- name: Master Mechanic’s Tool Kit
+  group: tools-and-repairs
+  cost: 20000
+  rarity: Super Luxury
+  summary: "+4 to a Tech’s Skills when used for their Maker Speciality"
+  lore: |-
+    Even Hephaestus used a hammer to forge metal. The highest end tools, Master Mechanics are the utensils of a god of creation. Are you worthy to wield them? Accept no substitutes. Not even those made by your own hand.
+  text: |-
+    A Master Mechanic’s Tool Kit grants a Tech +4 to their Basic Tech, Cybertech, Land Vehicle Tech, Sea Vehicle Tech, Air Vehicle Tech, Electronics/Security Tech, Weaponstech, and ACPA Tech Skill Checks when used for any Maker Speciality (see CP:R page 147) purpose. Due to the size and density of the tool set’s housing it counts as a piece of Thick Steel Cover and cannot be moved except by a Character with BODY 10 or higher without special equipment.
+
+# For drones
+
+- name: Drone Control Station
+  group: for-drones
+  cost: 100
+  rarity: Premium
+  summary: A briefcase to control one NET or Autonomous Drone
+  lore: |-
+    Briefcase loaded with electronics necessary to work with drones through radio transmissions.
+  text: |-
     A Drone Terminal capable of connecting and controlling a single NET or Autonomous Drone at a time as if they were controlled via NET Architecture. Controlling a drone through a Drone Control Station is a Meat Action that requires 2 hands. It can also be done with a single hand at a -2 penalty.
 
 - name: Drone Speaker
-  group: drones
+  group: for-drones
   cost: 100
   rarity: Premium
-  summary: Talk through your drone.
+  summary: Talk through your drone
   text: |-
     A small speaker that clips onto any drone, Toy Drones too, without taking an Upgrade Slot. While you control the drone, everyone near it hears you as if you were there, in your own voice or from text. You can use your Acting, Conversation and Persuasion through it.
 
 - name: Drone Perch
-  group: drones
+  group: for-drones
   cost: 10
   rarity: Cheap
-  summary: A place for your drone to sit while it charges.
+  summary: A place for your drone to sit while it charges
   text: |-
     A charging stand your drone sits on. It charges like at any other power outlet, in 1 hour. Most owners decorate it until it looks more like a throne.
 
 - name: Fiberoptic Cable Tube
-  group: drones
+  group: for-drones
   cost: 100
   rarity: Premium
-  summary: A new 20 km cable for Fiberoptic Controls.
-  text: |-
+  summary: A new 20 km cable for Fiberoptic Controls
+  lore: |-
     Economic scarcity times require economic scarcity solutions. Ought to last for about 20 kilometers.
-
+  text: |-
     Can be installed in a drone with the [Fiberoptic Controls](/cyberpunk/drones/upgrades/#fiberoptic-controls) upgrade as an Action. The tube comes with adapters that allow fiberoptic cables to be easily connected to Interface Plugs if desired. Spooling the fiberoptic cable back once extracted takes some time and a DV13 Basic Tech Check, which destroys the cable when failed.
 
 - name: Autonomous Recharge Solar Engine (A.R.S.E.)
-  group: drones
+  group: for-drones
   cost: 100
   rarity: Expensive
-  summary: "Charges drones and vehicles anywhere there’s sun."
-  text: |-
+  summary: Charges drones and vehicles anywhere there’s sun
+  lore: |-
     Compact, field-deployable solar charging blanket designed to keep drones, vehicles, and field stations operational far from the grid. Foldable 2×2 m photovoltaic sheet, controller hub, and tether kit. Once deployed, it tracks light automatically and feeds power through a built-in charge regulator.
-
+  text: |-
     The A.R.S.E. can be used as a substitute for a standard outlet while under direct sunlight.
 
-- name: Bodyweight Puppeteer Suit
-  group: drones
-  cost: 1000
-  rarity: V. Expensive
-  summary: A Bodyweight Suit with a Drone Link built in.
-  text: |-
-    Skin tight suit ridden with impact absorbing gel. It’s not only comfortable but also provides protection that comes with a brand. This model features build in Drone Link with holographic HUD that processes commands to universal patchwork language based on your muscle and eye movement.
-
-    The Bodyweight Puppeteer Suit follows the rules of the Bodyweight Suit (see CP:R page 350), but instead of a Hardware Option Slot for a Cyberdeck it grants you a single NET Action (as if you were a Rank 1 Netrunner) that requires minimal body movement, and can only be used to control drones. Its Drone Link works like the [Neuralware one](/cyberpunk/cyberware/neuralware/#drone-link).
-
 - name: Advanced Drone Automatic Maintenance (A.D.A.M.)
-  group: drones
+  group: for-drones
   cost: 10000
   rarity: Super Luxury
-  summary: A station that repairs drones by itself.
-  text: |-
+  summary: A station that repairs drones by itself
+  lore: |-
     A gift that keeps on giving, A.D.A.M. is an investment that, despite it’s fairly high price, will surely pay off in no time. Station comes with integrated sensors, diagnostics computer, power tools, and its own rudimentary AI capable of detecting damage, and performing repairs using rail mounted arms.
-
+  text: |-
     The A.D.A.M. is a cargo container sized station that can [repair drones](/cyberpunk/drones/rules/#repairing-a-drone) autonomously with a Skill Base of 10.
 
-- name: Bodyweight Medical Suit
-  group: suits
-  cost: 1000
-  rarity: V. Expensive
-  summary: "SP11 for body and head, with a Small Pharma built in."
-  text: |-
-    Skin tight suit ridden with impact absorbing gel. It’s not only comfortable but also provides protection like Netrunner suits of the same brand. Equipped with medical hardware instead.
+# Mobility
 
-    Unlike other armour, a Bodyweight Medical Suit isn’t bought in two pieces, and must always be worn on both your body and head location. Each location has its own SP11. When repaired, both pieces are repaired at the same time. You can’t wear more than one Bodyweight Medical Suit. Wearing it gives you access to a single Small Pharma (see Golden Chrome) as if installed as a cyberware.
-
-- name: Bodyweight Combat Suit
-  group: suits
-  cost: 1000
-  rarity: V. Expensive
-  summary: "SP12 for body and head."
-  text: |-
-    Another Iteration of comfortable protection. While it doesn’t pack any hardware typical for Bodyweight line of Suits, it uses leftover space to pack additional protection.
-
-    Unlike other armour, a Bodyweight Combat Suit isn’t bought in two pieces, and must always be worn on both your body and head location. Each location has its own SP12. When repaired, both pieces are repaired at the same time. You can’t wear more than one Bodyweight Combat Suit.
-
-- name: Weapon Mount
-  group: weapons
-  cost: 500
-  rarity: Expensive
-  summary: "A stand on four legs. Lowers a weapon’s BODY requirement by 4."
-  text: |-
-    Quadrupedal mount complete gyroscopic stabilizers. Fairly popular for the sole reason of being cheaper than any linear frame. One of the easiest ways to multiply your firepower on the battlefield.
-
-    Deploying the Weapon Mount is an Action, during which it drills into the ground and stabilises itself for the user to mount their weapon as part of the same Action. While mounted, the weapon’s BODY requirement is lowered by 4. Retracting the weapon and stowing the Weapon Mount is an Action. A weapon you can’t fire without enough BODY “unless it is mounted” still needs the lowered BODY here: only mounts on vehicles and the like take the requirement away.
-
-- name: Ammo-Buddy 3000
-  group: weapons
-  cost: 5000
-  rarity: Luxury
-  summary: "A workbench that lets anyone handy make Basic Ammunition."
-  text: |-
-    Fully automated stationary workbench for most basic bullet assembly. User only feeds it materials. More skilled personnel can still benefit from some automation in process of making other munition.
-
-    Anyone with a Weaponstech Skill Base of 10 or more, in a Role other than Tech, can use the Ammo-Buddy 3000 to fabricate Basic Ammunition with a successful DV11 Weaponstech Check. For a Tech it halves the time needed to create any Ammunition with Fabrication Expertise. It can be Tech Upgraded to autofabricate one variety of Non-Basic Ammunition.
-
-- name: Chop Shop
-  group: repairs
-  cost: 20000
-  rarity: Super Luxury
-  summary: "A workshop in a container. Halves the time to repair a Vehicle."
-  text: |-
-    Entire workstation equipped with powered tools, spare parts, technical manuals, diagnose stations that fit nicely into one cargo container sized package with its own power source. Used by convoys of really epic proportions, it allows for any scale repairs without making detours to nearby cities.
-
-    Access to a Chop Shop halves the Repair time for a Vehicle. Setting up a Chop Shop takes an hour.
-
-- name: Crack Fix Polymer
-  group: repairs
-  cost: 500
-  rarity: Expensive
-  summary: "20 temporary SDP for a day."
-  text: |-
-    Spraying unit loaded with self-hardening polymer. Fully cured, within one minute it forms tough seal in applied space allowing for quick repairs. No workshop visit need. Formula loses its grip after 24 hours.
-
-    Using the entire can takes a minute, after which it restores 20 temporary SDP. Temporary SDP vanish after one day. Only one can works at a time: a second one doesn’t add to the first.
-
-- name: Fire Extinguisher
-  group: repairs
+- name: Rope (60 m/yds)
+  group: mobility
   cost: 20
   rarity: Everyday
-  summary: "Puts out a 6 m by 6 m fire, once."
+  summary: Holds up to 800 lbs (360 kg)
   text: |-
-    CO2/Foam system capable of putting down flames in matter of seconds.
+    Nylon rope. Can come in colors if desired. Holds up to 800lbs (360kg).
 
-    A single use fire extinguisher can be used to extinguish fire (see CP:R page 180) on a 6 m by 6 m square.
-
-- name: Master Mechanic’s Tool Kit
-  group: repairs
-  cost: 20000
-  rarity: Super Luxury
-  summary: "+4 to a Tech’s Skills when used for their Maker Speciality."
+- name: Grapple Gun
+  group: mobility
+  cost: 100
+  rarity: Premium
+  summary: A line you can climb, up to 30 m/yds away
   text: |-
-    Even Hephaestus used a hammer to forge metal. The highest end tools, Master Mechanics are the utensils of a god of creation. Are you worthy to wield them? Accept no substitutes. Not even those made by your own hand.
+    When wielded in a hand, user as an Action can fire a rocket propelled grapple that will attach securely to any “thick” cover up to 30 m/yds away. Line can only support two times the user’s body weight, and has 10 HP. The user negates the normal movement penalty for climbing when they climb this line, and can retract the line without an Action, including as they climb. When used as a grapple, user can’t hold anything in the hand used to wield the grapple gun. Ineffective as a weapon, and cannot be used to make the Grab Action.
 
-    A Master Mechanic’s Tool Kit grants a Tech +4 to their Basic Tech, Cybertech, Land Vehicle Tech, Sea Vehicle Tech, Air Vehicle Tech, Electronics/Security Tech, Weaponstech, and ACPA Tech Skill Checks when used for any Maker Speciality (see CP:R page 147) purpose. Due to the size and density of the tool set’s housing it counts as a piece of Thick Steel Cover and cannot be moved except by a Character with BODY 10 or higher without special equipment.
+- name: Parachute
+  group: mobility
+  cost: 100
+  rarity: Premium
+  summary: Fall from 100 m/yds or higher and walk away
+  text: |-
+    Someone falling from a height of 100 m/yds or higher and wearing a parachute may, as an Action, attempt to beat a DV13 Athletics Check to deploy it. Strong winds or a crowded/congested environment impose a -2 penalty to the Athletics Check while a storm imposes a -4 penalty. If successful, they descend at a rate of 20 m/yds per Turn and take no falling damage or Broken Leg Critical Injury at the end of the fall. While falling with a deployed parachute, a person cannot dodge Ranged Attacks, even if they have REF 8 or higher.
 
-- name: Signal Jammer
-  group: signals
+    Spare parachutes are sold for an additional price of 50eb (Costly). A parachute that has a spare may, as an Action, attempt to beat a second DV13 Athletics Check if the first one is unsuccessful. You cannot wear more than 2 parachutes at a time. Each parachute can be used once and then discarded. Parachutes have 10 HP. If reduced to 0 HP, the parachute is destroyed, and the user starts falling.
+
+- name: Inline Skates
+  group: mobility
+  cost: 50
+  rarity: Costly
+  summary: "4 m/yds more when you use the Run Action"
+  lore: |-
+    A pair of roller skates with four wheels arranged in a single line.
+  text: |-
+    [Inline Skates](/cyberpunk/vehicles/tricks/#inline-skates) increase movement by 4 m/yds when using the Run Action. Pulling the skates on or taking them off requires an Action. Any options stored in a Cyberleg or meat leg are inaccessible while the skates are worn.
+
+    At the GM’s discretion, performing a physical task involving the legs or balance while wearing skates might count as a Complex Task (see CP:R page 130) and impose a -2 modifier to Checks.
+
+- name: Skateboard
+  group: mobility
+  cost: 50
+  rarity: Costly
+  summary: "4 m/yds more when you use the Run Action, but not uphill"
+  lore: |-
+    A deck, two trucks, and four wheels and a staple of extreme sports enthusiasts the world over.
+  text: |-
+    In addition to allowing the rider to perform [sick tricks](/cyberpunk/vehicles/tricks/#skateboard), skateboards increase movement by 4 m/yds when using the Run Action so long as it is being used on level or downward sloping ground.
+
+    At the GM’s discretion, performing a physical task involving the legs or balance while on a skateboard might count as a Complex Task (see CP:R page 130) and impose a -2 modifier to Checks.
+
+- name: Water Scooter
+  group: mobility
+  cost: 500
+  rarity: Expensive
+  summary: MOVE 8 in the water and no swimming penalty, with both hands on it
+  text: |-
+    A 2 handed device that allows you to move through water easily, sets your MOVE to 8 in the water. The normal movement penalty for swimming doesn’t apply.
+
+- name: Mercurius Cyberchair
+  group: mobility
+  cost: 100
+  rarity: Premium
+  summary: A motorized chair with MOVE 5 that climbs stairs
+  lore: |-
+    A sport model motorized mobility device with an impressive number of features for its accessible price point, the Mercurius is Rocklin Augmentics’ most affordable Cyberchair. Seating one with Rocklin’s comfortable and secure automatic harnessing system, the Mercurius is the consumer model of the regulation wheelchair used by the Night City Nuke, Night City’s Murderball team.
+  text: |-
+    To pilot the Mercurius, a user must either plug in one of their [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) for hands-free control, or dedicate a hand to operating the armrest’s control panel. While using a hand to pilot the Mercurius, that hand cannot be used to do anything else. While piloted, any attacks targeted at the Cyberchair are instead targeted at its pilot.
+
+    The chair’s pilot cannot be removed from the Cyberchair as long as they are conscious.
+
+    When controlling the Mercurius, the pilot’s MOVE becomes 5 (minus any Armor Penalties), and all movement options (Run, Jump, Climb, Swim, Get Up, and so forth) are available to them. Stairs pose no challenge to the Mercurius’s specially engineered wheel system and can be climbed with no penalty. Any Critical Injury the pilot suffers that lowers their MOVE will instead lower the MOVE granted to the pilot by the Cyberchair. Quick Fixes and Treatment to remove the effects of the Critical Injury are applied to the chair and follow the rules for Critical Injuries and Cybertech (see CP:R page 223).
+
+    The Mercurius Cyberchair cannot be rendered inoperable by EMP effects, like Microwaver pulses, or Non-Black ICE Program Effects.
+
+- name: Spider Cyberchair
+  group: mobility
   cost: 1000
   rarity: V. Expensive
-  summary: No wireless communication within 50 m/yds.
+  summary: A chair on four legs, with MOVE 5 and 4 Option Slots
+  lore: |-
+    This Cyberchair is Rocklin’s top of the line model, and it shows. It seats one and secures comfortably to the user with an automatic harnessing system. The Spider’s initial activation is a remarkable sight as four hydraulic limbs splay below the user with a hiss and lift the pilot into the air.
   text: |-
-    Device designed to jam all radio signals in the vicinity. Almost always briefcase sized.
+    To pilot the Spider, a user must either plug in one of their [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) for hands free control, or dedicate a hand to operating the armrest’s control panel. While using a hand to pilot the Spider, that hand cannot be used to do anything else. While piloted, any attacks targeted at the Cyberchair are instead targeted at its pilot. The chair’s pilot cannot be removed from the Cyberchair as long as they are conscious.
 
-    All wireless communication devices within 50 m/yds cease to send or receive communications.
+    When controlling the Spider, the pilot’s MOVE becomes 5 (minus any Armor Penalties), and all movement options (Run, Jump, Climb, Swim, Get Up, etc.) are available to them.
 
-- name: Passive Radar
-  group: signals
+    Any Critical Injury the pilot suffers that lowers their MOVE will instead lower the MOVE granted to the pilot by the Cyberchair. Quick Fixes and Treatment to remove the effects of the Critical Injury are applied to the chair and follow the rules for Critical Injuries and Cybertech on page 223 of the Cyberpunk RED core rulebook.
+
+    The Spider has 4 Option Slots for installing Cyberarm, Cyberleg, or Cyberlimb Options. Options installed into the Cyberchair always count as if they were paired. Installing an option into the Cyberchair costs the same as installing it into a Cyberlimb.
+
+    The Spider Cyberchair, along with any options installed within it, cannot be rendered inoperable by EMP effects, like Microwaver pulses, or Non-Black ICE Program Effects.
+
+# Skate, board and scooter upgrades
+
+- name: Conceal-a-wheels
+  group: skate-board-and-scooter-upgrades
+  cost: 500
+  rarity: Expensive
+  fits: Inline Skates
+  summary: "6 m/yds more instead of 4, and nobody sees them"
+  text: |-
+    The skates operate as if they were the [Skate Foot](/cyberpunk/cyberware/cyberlegs/#skate-foot) cyberware. Upgrade affects both skates.
+
+- name: Inline Blade
+  group: skate-board-and-scooter-upgrades
+  cost: 50
+  rarity: Costly
+  fits: Inline Skates
+  summary: A hidden Light Melee Weapon in the toe
+  text: |-
+    A concealable light melee weapon hidden in the toe of the skate. Does not require an action to draw/stow. Does not require a conceal check. Can be coated with [poisons](#vial-of-poison).
+
+- name: WallRail
+  group: skate-board-and-scooter-upgrades
+  cost: 500
+  rarity: Expensive
+  fits: Inline Skates
+  summary: Skate along walls for up to 6 seconds
+  text: |-
+    This device allows the user to skate along any steep surface, while you cannot climb vertically, you can skate along any vertical surface for up to 6 seconds before losing its grip.
+
+- name: EM BOOST
+  group: skate-board-and-scooter-upgrades
+  cost: 250
+  rarity: Premium
+  fits: Inline Skates
+  summary: Doubles the speed bonus of your skates, 5 times
+  text: |-
+    Using an internal battery and kinetic energy conversion system, these skate upgrades can provide quick bursts of speed in a pinch! Using 1 charge of the unique internal batteries, the user can double their speed bonus from skates. The batteries hold up to 5 charges and require skating for 10 minutes to recharge.
+
+- name: Reinforced Deck
+  group: skate-board-and-scooter-upgrades
+  cost: 100
+  rarity: Premium
+  fits: Skateboard
+  summary: A board that doesn’t break, even on somebody’s head
+  text: |-
+    Protects the skateboard from damage from impacts. Allows the skateboard to be used as a [Very Heavy Melee Weapon](/cyberpunk/weapons/melee/) as well.
+
+- name: Micromotor wheels
+  group: skate-board-and-scooter-upgrades
+  cost: 200
+  rarity: Premium
+  fits: Skateboard
+  summary: Your skateboard goes uphill too
+  text: |-
+    Wheels and trucks have micromotors installed, storing energy when in motion to allow uphill movement. Removes the restriction of moving uphill.
+
+- name: Glideboard
+  group: skate-board-and-scooter-upgrades
+  cost: 500
+  rarity: Expensive
+  fits: Skateboard
+  summary: Fall slowly and land without damage
+  text: |-
+    Adds deployable wings to the side of the board that reduces falling speed to a maximum of 6m/s. You take no falling damage.
+
+- name: Spark Kit
+  group: skate-board-and-scooter-upgrades
+  cost: 50
+  rarity: Costly
+  fits: Skateboard
+  summary: "+1 to tricks made to impress"
+  text: |-
+    Adds spark strips to the truck, creating a spray of sparks whenever a [trick](/cyberpunk/vehicles/tricks/#tricks) is done, add +1 to any Trick roll made to impress.
+
+- name: Headlight
+  group: skate-board-and-scooter-upgrades
+  cost: 100
+  rarity: Premium
+  fits: Water Scooter
+  summary: Lights up to 25 m/yds in front of you
+  text: |-
+    Adds a hydro powered headlight on the front of the scooter that lights up to 25m in front of it.
+
+- name: Storage space
+  group: skate-board-and-scooter-upgrades
+  cost: 200
+  rarity: Premium
+  fits: Water Scooter
+  summary: Room for 2 Shoulder Arms and their ammunition
+  text: |-
+    Adds a storage space to the scooter, sizing 1 foot by 1 meter, deep enough to carry up to 2 Shoulder Arms and ammo, or anything else.
+
+- name: Nano-Harpoon
+  group: skate-board-and-scooter-upgrades
+  cost: 500
+  rarity: Expensive
+  fits: Water Scooter
+  summary: A harpoon gun with one shot. 3d6
+  text: |-
+    Adds a single shot Nano-Harpoon weapon system to the scooter, a magnetically launched system that fires proprietary Nano-Harpoons (10eb per 10), magazine size 1, using Crossbow DV Range, deals 3d6 damage. Uses either Archery or Shoulder Arms, whichever is higher.
+
+# Survival
+
+- name: Food Stick
+  group: survival
+  cost: 10
+  rarity: Cheap
+  summary: One meal, and it tastes awful
+  text: |-
+    Grainy, dried food bar that comes in a variety of (awful) flavors. One meal.
+
+- name: Kibble Pack
+  group: survival
+  cost: 10
+  rarity: Cheap
+  summary: One meal of something like pet food
+  text: |-
+    One foil package of dry, pet food-like cereal or wafers equivalent to a single meal. Usually identified by number rather than the fake appetizing label and description.
+
+- name: MRE
+  group: survival
+  cost: 10
+  rarity: Cheap
+  summary: One hot meal in 2 minutes
+  text: |-
+    Self-heating plastic and foil meal bag. Add water, snap the tab on the top, and in 2 minutes you have something that resembles a single hot, nourishing meal.
+
+- name: Mr. Biscuit Multi-Food Processor
+  group: survival
+  cost: 500
+  rarity: Expensive
+  summary: Food for up to 10 people, out of anything organic
+  lore: |-
+    Everest VentureWare developed the Mr. Biscuit Multi-Food Processor with increasingly common food scarcity in mind. Any organic material can be fed into the machine for processing. This means hay, grass, leaves, squirrels, woodchips, and more! The machine then breaks down the organic material using nano-technology to draw out any favorable nutrients. After ten minutes it prints a series of (usually) green wafers. Despite somehow tasting worse than Kibble these wafers are filling and nutritious.
+  text: |-
+    Using a Mr. Biscuit, a group of up to 10 people can survive without paying for a Lifestyle so long as they live in a location with an Outskirts Threat Rating. There isn’t enough organic material to feed a Mr. Biscuit regularly inside a city.
+
+- name: Everest VentureWare AirWell 50
+  group: survival
+  cost: 100
+  rarity: Premium
+  summary: Makes water out of the air, slowly
+  lore: |-
+    The Everest VentureWare AirWell 50 draws moisture from the atmosphere and converts it into drinkable water, making it ideal for long trips where water might be in short supply. The device is cylindrical and equipped with a solar-powered battery pack, a condensate mechanism, and a reverse osmosis filter. The potable water is collected in an easy-to-drink-from container. Popular with Nomad outriders who enjoy a refreshing drink after a long day’s ride.
+  text: |-
+    An AirWell 50 produces 17 ounces (.5 liters) of water per 5 hours of operation. This is enough water to sustain a person but not quench their thirst.
+
+- name: Inflatable Bed & Sleep-bag
+  group: survival
+  cost: 20
+  rarity: Everyday
+  summary: A bed that folds into a small package
+  text: |-
+    It’s a self-inflating air mattress that comes packed with a thin sleeping bag. The whole thing folds to a 6"x6" package for easy storage.
+
+- name: Tent & Camping Equipment
+  group: survival
+  cost: 50
+  rarity: Costly
+  summary: A tent for one, a pot that heats itself and a spork
+  text: |-
+    Small one-person tube tent with plastic stakes, one self-heating, rechargeable pot to boil water (takes 5 min to recharge, lasts 2 hours) and a cheap metal spork that couldn’t hurt a fly.
+
+- name: Everest VentureWare One Touch Habitat
+  group: survival
+  cost: 100
+  rarity: Premium
+  summary: A tent for 2 with heating that sets itself up
+  lore: |-
+    When it comes to the evolution of camping equipment, Everest VentureWare has cornered the market. Crafted from AW-003 nylon, their One Touch Habitat (OTH) can withstand extreme climates and boasts a durable carbon composite frame. Each OTH comes with a built-in environmental control system that offers both heating and air conditioning, depending on the outside temperature. True to its name, to set up the One Touch Habitat, all a person must do is unlock the side latches on the carrying case, place it on the ground, and push a button. The OTH then sets itself up using a series of internal springs. Next time you take the family camping, think only once, think One Touch!
+  text: |-
+    The One Touch Habitat provides protection from Exposure to Extreme Elements (see CP:R page 181). Sleeping in a One Touch Habitat counts as Sleeping in the Wilderness (see CP:R page 377) unless you are camping in the city, in which case it counts as Sleeping on the Street. Additionally, sleeping in a One Touch Habitat with more than 2 people is considered Being Crammed (see CP:R page 377). Deploying/undeploying the One Touch Habitat requires an Action.
+
+- name: Anti-Smog Breathing Mask
+  group: survival
+  cost: 20
+  rarity: Everyday
+  summary: Immune to toxic gas and fumes
+  text: |-
+    Useful for filtering out toxins and smoke from the local environment. User is immune to the effects of toxic gasses, fumes, and all similar dangers that must be inhaled to affect the user.
+
+- name: Auto Level Dampening Ear Protectors
+  group: survival
+  cost: 1000
+  rarity: V. Expensive
+  summary: Immune to deafness and loud noises
+  text: |-
+    Compact ear protection. When worn, user is immune to deafness or other effects caused by dangerously loud noises, like those produced by a flashbang.
+
+- name: Flashlight
+  group: survival
+  cost: 20
+  rarity: Everyday
+  summary: A 100 m/yds beam for 10 hours
+  text: |-
+    Rechargeable. 100 m/yds beam, lasts up to 10 hours on a charge.
+
+- name: Glow Stick
+  group: survival
+  cost: 10
+  rarity: Cheap
+  summary: Lights a 4 m/yds area for 10 hours, once
+  text: |-
+    Light tube to illuminate a 4 m/yds area for up to 10 hours. One use only.
+
+- name: Road Flare
+  group: survival
+  cost: 10
+  rarity: Cheap
+  summary: Lights a 100 m/yds area for 1 hour, once
+  text: |-
+    Lights an area of 100 m/yds for 1 hour. Different colors. One use.
+
+- name: Glow Paint
+  group: survival
+  cost: 20
+  rarity: Everyday
+  summary: Spray paint that glows in the dark
+  text: |-
+    Glow in the dark paint for marking locations and creating art. Comes in a spray can. Also good for tagging.
+
+- name: Petrochem Nitro Ultra9
+  group: survival
+  cost: 100
+  rarity: Premium
+  summary: Fills a tank in an instant, and makes the vehicle faster and easier to blow up
+  lore: |-
+    When the fuel gauge sits on E and there isn’t a station for miles, break out a canister of Ultra9 to fill up your tank in an instant. This highly volatile chemical blend charged by ethanol molecularity reacts instantly with air to create a fume-based fuel. Unfortunately, this revolutionary road savior is a little too efficient after its initial reaction with the air and runs the vehicle’s engine superhot — hot enough to cause the engine to explode in the event of sudden impact (aka a crash). Most people ignore the negative press, especially gang members who don’t mind blowing up a ride they’ve just jacked.
+  text: |-
+    A canister of Nitro Ultra9 can be poured into a vehicle’s CHOOH2 tank as an Action to instantly refill it. Typically, you can’t access the vehicle’s tank without being able to start the vehicle yourself. For 24 hours after a canister of Nitro Ultra9 is poured into the tank, whenever the vehicle rams something or is rammed by something which would cause the vehicle to take 6d6 damage, it instead takes 12d6 damage. Additionally, for these 24 hours, the vehicle is considered to have a MOVE of 5 higher than its standard Combat Speed. Narrative Speed is unaffected. A second canister doesn’t make it any faster.
+
+# Lifestyle
+
+- name: Carryall
+  group: lifestyle
+  cost: 20
+  rarity: Everyday
+  summary: A bag, from small to nearly the size of a person
+  text: |-
+    Heavy ripstop nylon bags of varying sizes, from messenger to nearly man-sized duffel bags.
+
+- name: Personal CarePak
+  group: lifestyle
+  cost: 20
+  rarity: Everyday
+  summary: What you need to stay clean
+  text: |-
+    Toothpaste-loaded toothbrush, all body wet-wipes, depilatory paste, comb, etc.
+
+- name: Shower in a Can
+  group: lifestyle
+  cost: 10
+  rarity: Cheap
+  summary: Get clean without a shower, once
+  text: |-
+    Stuck in a stake-out? Trapped in a transport? Lost in a long-term engagement? Just because you can’t shower doesn’t mean you should smell like it! The original S•I•C will disinfect and deodorize in two easy steps. Just spray on the foam, wipe it off, and you’re ready to go. Now available in Classic Clean and Fresh Pine. One use per can.
+
+- name: SovOil Lubricant
+  group: lifestyle
+  cost: 10
+  rarity: Cheap
+  summary: Medical, personal or industrial. Read the label
+  text: |-
+    SovOil sells a number of petroleum-based lubricants for various purposes. Their three most popular provide lubrication for medical uses such as first aid on burns and scrapes, personal use to ease sexual intercourse, and industrial uses such as loosening nuts and bolts and quieting squeaking hinges. For obscure reasons, all SovOil lubricant products are packaged in identical cans with similar design so be sure to read the label before use.
+
+- name: Solo of Fortune Bodypillow
+  group: lifestyle
+  cost: 100
+  rarity: Premium
+  summary: A famous Solo from the 2020s, on a pillow
+  lore: |-
+    “These are collector’s items, I guess, cause these people were famous in ancient times? The metal guy’s kinda hot if you’re into that sort of thing.”
+  text: |-
+    Bodypillows featuring images of famous Solos from the 2020 era, including Morgan Blackhand, Boa Boa Weyland, and Adam Smasher. Most of the body pillows are 20 inches x 54 inches (50.8 cm x 137.16 cm) but the Adam Smasher model is so large it reduces the number of people a housing option can host, comfortably, by one.
+
+- name: Triti-Fizz
+  group: lifestyle
+  cost: 10
+  rarity: Cheap
+  summary: The most popular soft drink in North America
+  text: |-
+    Tasty. Thirst quenching. And not at all addictive (according to Continental Brands ads). Triti-Fizz remains the powerhouse of the soft drink industry, with many colorful flavors lining the shelves of Oasis stores across North America. Triti-Fizz isn’t just a brand but a passion, with Fizzheads everywhere eagerly awaiting the next limited edition flavor release.
+
+- name: The Drink Master 3000
+  group: lifestyle
+  cost: 1000
+  rarity: V. Expensive
+  summary: Mixes 3,000 different drinks, and Smash
+  lore: |-
+    Execs in the know rely on the Drink Master 3000 to lubricate negotiations and to keep the party going until morning as they celebrate their latest business success!
+
+    This savior of office holiday parties is a large rolling unit. The unit is designed to hold 32 separate fluids, such as Karmotrine and MCA, and combine them to produce one of 3,000 drinks of choice, dispensed via the unit’s programmable bar gun at the temperature desired. The back of the unit can zip open to reveal sturdy backpack straps to instantly make you the life of the party. Special novelty units can also be ordered directly from Hammered Industries.
+  text: |-
+    The Drink Master 3000 can dispense 10 beverages before it must be refilled with 100eb worth of chemicals and materials. It can dispense all manner of delicious beverages, in addition to the popular Street Drug, [Smash](/cyberpunk/drugs/#smash).
+
+- name: Jeeves Executive Garment Bag
+  group: lifestyle
+  cost: 1000
+  rarity: V. Expensive
+  summary: Cleans your clothes, and repairs clothes and armor
+  lore: |-
+    Jeeves Executive Garment Bags from Nu-Tek are immensely popular among Execs, especially those in countries with little or no established infrastructure. These large garment bags clean and make minor repairs to any clothing placed inside.
+
+    Jeeves comes to the rescue when you need to keep your clothes up to company standards in the middle of a jungle, desert, or other potentially filthy environments.
+  text: |-
+    The Jeeves Executive Garment Bag can repair a single piece of damaged or destroyed (but not destroyed beyond repair) Fashion, Body Armor, or Head Armor at a time. It cannot repair Luxury or Super Luxury items.
+
+    The amount of time it takes the bag to repair an item to perfect condition (and full SP) is based on the Price Category of the item. Cheap/Everyday: 1 Hour. Costly: 6 Hours. Premium: 1 Day. Expensive: 1 Week. Very Expensive: 2 Weeks.
+
+- name: Hydrosubsidium Universal Aqualung
+  group: lifestyle
   cost: 5000
   rarity: Luxury
-  summary: "Warns you of anything new within 10 miles, and nobody knows."
+  summary: Breathe underwater, up to 10 m/yds deep
+  lore: |-
+    This donut-shaped neck device comes with two water filtration and conversion filters that pull oxygen from seawater and deliver it to the wearer’s mouthpiece. The Hydrosubsidium Universal Aqualung was originally designed with underwater labor in mind. The premise was to make oxygen tanks obsolete and allow for longer dive times. After initial testing, Hydrosubsidium found that the lung was more expensive to produce than they budgeted for, and the filtration system struggled due to pressure issues when diving. Instead of scrapping the product, Hydrosubsidium glamoured it up and released it as a recreational toy for the wealthy, complete with a high-pressure advertising campaign and big influencer endorsements to justify the obscene price point.
   text: |-
-    Passive protection unit that covertly scans its surroundings for any suspicious signatures without ping.
+    A user wearing the Universal Aqualung can breathe water, as long as they are within 10 m/yds of the surface.
 
-    The Passive Radar constantly scans its surroundings within up to 10 miles, including underwater, for new threats. The user receives a beep from the GM along with the direction of its source whenever a new moving object, radiation signature or active radio communication is detected.
+# Entertainment
 
-- name: Active Radar
-  group: signals
-  cost: 5000
-  rarity: Luxury
-  summary: "Shows you what’s coming within 10 miles, and gives you away."
+- name: Braindance Viewer
+  group: entertainment
+  cost: 1000
+  rarity: V. Expensive
+  summary: Live someone else’s recorded experience
   text: |-
-    Active protection unit that sends pulses to triangulate non emitting object with constant pinging.
+    Allows the user to experience braindance content. Braindances are digital recordings of an experience which you view through the eyes of the actor. The experience includes all the subject’s senses, and you feel every emotion felt, for better or worse.
 
-    The Active Radar constantly scans its surroundings within up to 10 miles, including underwater, for new threats. The user receives a beep from the GM along with range, vector and a silhouette accurate enough to identify one vehicle from another, but not fine detail like exact upgrades or the gear a person carries, whenever a new moving object (including non-emitting ones), radiation signature or active radio communication is detected. An Active Radar sends an easy to pinpoint ping at the end of every Round.
-
-- name: Drone Area Denial System (D.A.D.S.)
-  group: signals
-  cost: 5000
-  rarity: Luxury
-  summary: "An EMP on everyone within a mile, once a minute."
+- name: Electric Guitar or another Instrument
+  group: entertainment
+  cost: 500
+  rarity: Expensive
+  summary: Any instrument you want
   text: |-
-    Favoured amongst special forces and corporate hit squads alike, the device constantly emits microwaves to damage and slowly but surely fry any electronic devices unlucky enough to end up within its effective range.
+    Use your imagination. But remember that you will need an amp to be heard with any electronic-based instrument.
 
-    The D.A.D.S. forces anyone within a 1 mile sphere to attempt to beat a DV15 Cybertech Check as if hit by EMP Ammunition (see CP:R page 345) at the end of each minute (20 Rounds).
+- name: Drum Synthesizer
+  group: entertainment
+  cost: 500
+  rarity: Expensive
+  summary: Sounds like almost any drum
+  text: |-
+    Flat plastic pads of varying sizes, linked by cables to a central processor. Can simulate almost any kind of drum. Requires some type of amplification to be heard.
+
+- name: Poor Quality Musical Instrument
+  group: entertainment
+  cost: 100
+  rarity: Premium
+  summary: Cheap, and malfunctions on a Critical Failure
+  text: |-
+    Malfunctions whenever you roll a Critical Failure, requiring you to use an Action to reverse the malfunction before it can be used again.
+
+- name: Excellent Quality Musical Instrument
+  group: entertainment
+  cost: 1000
+  rarity: V. Expensive
+  summary: "+1 to Play Instrument"
+  text: |-
+    +1 to Play Instrument Checks with it.
+
+- name: Laser Light Electric Guitar
+  group: entertainment
+  cost: 1000
+  rarity: V. Expensive
+  summary: "+1 to Play Instrument (Guitar), and counts as a Light Tattoo"
+  lore: |-
+    There is no show like one played on a Laser Light Electric Guitar. Lasers in the frets light up the strings, making them dance as the guitar is played. The head of the guitar is studded with six lasers programmed by default to mirror the strings, so even the back of the crowd can see the show. When linked to an Agent, the guitar’s settings are completely customizable, making it easy to create exactly the light show you want. This wireless guitar allows the artist to move freely around the stage but can also accept a hard connection if desired.
+  text: |-
+    A Laser Light Electric Guitar gives its user +1 to their Play Instrument (Guitar) Skill Checks. This bonus only applies once and won’t combine with other instruments that grant bonuses to the Play Instrument Skill. Additionally, this guitar counts as 1 installation of [Light Tattoo](/cyberpunk/cyberware/fashionware/#light-tattoo) Fashionware when worn openly, making it helpful for reaching the +2 Wardrobe & Style bonus for having 3 installations of Light Tattoo.
+
+- name: Synthlink
+  group: entertainment
+  cost: 500
+  rarity: Expensive
+  summary: "+1 to Play Instrument through your Interface Plugs"
+  text: |-
+    Smart Link modification for Musical Instruments. +1 to Play Instrument Checks with the instrument when connected via [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs). It adds up with the instrument’s own bonus, but not with the [Synthlink](/cyberpunk/cyberware/cyberarms/#synthlink) of a Cyberarm.
+
+- name: KillStrom Banshee Microphone
+  group: entertainment
+  cost: 1000
+  rarity: V. Expensive
+  summary: "+2 to Play Instrument (Singing)"
+  lore: |-
+    The Banshee has been called the clearest wireless microphone headset on the market today. In addition to crisply capturing vocals, it also automatically filters out background noise and links up to your Agent.
+
+    Its sound quality and portability make carrying a Banshee the solution for impromptu rebel yells and moments of musical inspiration. With a Banshee, 1 hour of charging is all you need to rock for 48 hours straight.
+  text: |-
+    The Banshee Microphone gives its user a +2 to their Play Instrument (Singing) Skill Checks. This bonus only applies once and won’t combine with other instruments that grant bonuses to the Play Instrument Skill.
+
+- name: Pocket Amplifier
+  group: entertainment
+  cost: 50
+  rarity: Costly
+  summary: Two instruments, heard up to 100 m/yds away
+  text: |-
+    About the size of a large book, this rechargeable amplifier delivers sound up to 100 m/yds for up to 6 hours. Can support two instruments.
+
+- name: KillStrom Sonic Boom Amp
+  group: entertainment
+  cost: 1000
+  rarity: V. Expensive
+  summary: Deafens everyone near its speaker. DV15
+  lore: |-
+    Nothing screams like the KillStrom Sonic Boom Amp by KillStrom Music Technologies. With its ability to pump up the power and make instruments into weapons of mass destruction, the Sonic Boom is well known for its ability to blow speakers and shatter eardrums.
+
+    This amplifier is a must-have for any hardcore metal band. All that power must come from somewhere, however, and the Sonic Boom requires a solid power source, otherwise it’s likely to blow a fuse halfway through the first riff. The owner’s manual suggests using a nuclear reactor to kick it up to eleven.
+  text: |-
+    When playing an instrument linked to this amp a user can take an Action to force everyone within 10 m/yds of a connected speaker to make a DV15 Resist Torture/Drugs Check. Anyone who fails suffers the Damaged Ear Critical Injury for 1 minute but does not take the Injury’s Bonus Damage. The Sonic Boom must be plugged into an active electrical outlet to function.
+
+- name: KillStrom Typhoid Speaker
+  group: entertainment
+  cost: 500
+  rarity: Expensive
+  summary: Takes the Sonic Boom Amp to 100 m/yds and DV16
+  lore: |-
+    The Typhoid by KillStrom Music Technologies is a speaker with the heart and mouth of a monster. Created as the perfect speaker to pair with the KillStrom Amp, test footage shows it cracking concrete and rattling garbage cans as far away as the length of a football field. There is nothing wireless about the Typhoid. Something this powerful requires a hardline. Much like the KillStrom Amp, it also requires a decent power source. Once connected, the Typhoid brings the house down with ear-shattering sound. And unlike other super speakers, the Typhoid boasts enough dampeners to ensure the noise is as clear as a unicorn’s song and not just a blast of incoherent thunder.
+  text: |-
+    When connected to a KillStrom Typhoid Speaker, the DV of any Resist Torture/Drugs Check caused by the [KillStrom Sonic Boom Amp](#killstrom-sonic-boom-amp) is increased by 1, and the range of the Amp’s ability to cause a Resist Torture/Drugs Check is increased by 90 m/yds. The Typhoid Speaker must be plugged into an active electrical outlet to function. A second Typhoid Speaker doesn’t raise them again.
+
+- name: Visual Adapter
+  group: entertainment
+  cost: 100
+  rarity: Premium
+  summary: Puts 2 Cybereye Option Slots in your Video Camera
+  lore: |-
+    Tired of your old, worn out video cam? Want to shoot your newest POV Combat Zone footage in the highest possible resolutions, in any lighting, and become a true media professional? With this simple gadget, any modern recorder can be enhanced with a wide array of already standardized systems, giving you the power to become the ultimate garden patch videographer!
+  text: |-
+    When purchased, this item allows the user to upgrade one [Video Camera](#video-camera) (Gear) they own, providing it with 2 Option Slots for [Cybereye Options](/cyberpunk/cyberware/cyberoptics/), such as Image Enhance or Low Light/Infrared/UV, and so on. Any Cybereye Options installed into the camera count as Paired, and any bonuses they provide only do so if the camera is being currently held and viewed through during the relevant check(s). There is no installation cost for installing the Cybereye Options into the Video Camera, but the options themselves must still be purchased separately.

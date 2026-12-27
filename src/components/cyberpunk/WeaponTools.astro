@@ -1,15 +1,17 @@
 ---
 /**
  * The search and filters of a weapon page, for all its WeaponTable groups, of the attachments (show="attachments"), for
- * its AttachmentTable groups, or of the ammunition (show="ammunition"), for its AmmunitionTable groups. Its script also makes each group's heading fold the group, and opens the row a #link
- * points at. CSS: .ab-guntools and .ab-gunfold, theme.css section 25.
+ * its AttachmentTable groups, of the ammunition (show="ammunition"), for its AmmunitionTable groups, of the armor
+ * (show="armor"), for its CyberArmorTable groups, of the gear (show="gear"), for its ItemTable groups, or of the
+ * vehicles (show="vehicles"), for its VehicleTable groups, with the Rank a Nomad needs. Its script also makes each group's heading fold the group, and opens the row
+ * a #link points at. CSS: .ab-guntools and .ab-gunfold, theme.css section 25.
  */
 import { GOES } from '../../lib/cyberpunk/weapons';
 import { AMMO_TYPES } from '../../lib/cyberpunk/plain-weapons';
 import { slugify } from '../../lib/slug';
 
 interface Props {
-	show?: 'weapons' | 'attachments' | 'ammunition';
+	show?: 'weapons' | 'attachments' | 'ammunition' | 'armor' | 'gear' | 'vehicles';
 }
 const { show = 'weapons' } = Astro.props;
 const attachments = show === 'attachments';
@@ -21,10 +23,17 @@ const chips = {
 	],
 	attachments: [],
 	ammunition: AMMO_TYPES.map((label) => ({ key: slugify(label), label })),
+	armor: [
+		{ key: 'head', label: 'Head' },
+		{ key: 'body', label: 'Body' },
+		{ key: 'free', label: 'No Armor Penalty' },
+	],
+	gear: [],
+	vehicles: [],
 }[show];
-const prices = { weapons: [100, 500, 1000, 5000, 10000], attachments: [100, 500, 1000], ammunition: [10, 50, 100, 500] }[show];
+const prices = { weapons: [100, 500, 1000, 5000, 10000], attachments: [100, 500, 1000], ammunition: [10, 50, 100, 500], armor: [50, 100, 500, 1000, 5000], gear: [20, 50, 100, 500, 1000, 5000], vehicles: [20000, 40000, 50000, 60000] }[show];
 /** What the counter counts. */
-const noun = show === 'ammunition' ? 'kinds of ammunition' : show;
+const noun = { weapons: 'weapons', attachments: 'attachments', ammunition: 'kinds of ammunition', armor: 'pieces', gear: 'items', vehicles: 'vehicles' }[show];
 ---
 
 <div class="ab-inv-tools ab-guntools" data-weapon-tools={noun} hidden data-pagefind-ignore>
@@ -43,6 +52,16 @@ const noun = show === 'ammunition' ? 'kinds of ammunition' : show;
 					<select data-goes-on aria-label="What it goes on">
 						<option value="">For any weapon</option>
 						{GOES.map((g) => <option value={g.value}>{g.name}</option>)}
+					</select>
+				</label>
+			)
+		}
+		{
+			show === 'vehicles' && (
+				<label class="ab-select">
+					<select data-nomad aria-label="Nomad Access">
+						<option value="">Any Nomad Access</option>
+						{Array.from({ length: 10 }, (_, i) => <option value={i + 1}>{i ? `Rank ${i + 1} or lower` : 'Rank 1'}</option>)}
 					</select>
 				</label>
 			)
@@ -66,9 +85,12 @@ const noun = show === 'ammunition' ? 'kinds of ammunition' : show;
 		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
 		const price = tools.querySelector<HTMLSelectElement>('[data-price]')!;
 		const goes = tools.querySelector<HTMLSelectElement>('[data-goes-on]');
+		const nomad = tools.querySelector<HTMLSelectElement>('[data-nomad]');
 		const chips = [...tools.querySelectorAll<HTMLButtonElement>('[data-chip]')];
 		const all = tools.querySelector<HTMLButtonElement>('[data-fold-all]')!;
 		const on = new Set<string>();
+		/** The ones that go together with any other button. */
+		const extra = ['conceal', 'free'];
 
 		/** What the search looks in: all of the weapon except its labels, or "fire" would find every Rate of Fire. */
 		const words = (el: HTMLElement) => {
@@ -77,11 +99,12 @@ const noun = show === 'ammunition' ? 'kinds of ammunition' : show;
 			return plain(copy.textContent ?? '');
 		};
 
-		// A group is a heading and the table (or the "None for now") after it, with or without a paragraph between them.
+		// A group is a heading and the table (or the "None for now") after it, with or without a paragraph
+		// (or a div.ab-gunrules with several) between them.
 		// The heading becomes its button.
 		const groups = [...document.querySelectorAll<HTMLElement>('[data-weapon-table], .ab-gun__none')].flatMap((body) => {
 			const before = body.previousElementSibling;
-			const intro = before instanceof HTMLParagraphElement ? before : null;
+			const intro = before instanceof HTMLElement && before.matches('p, .ab-gunrules') ? before : null;
 			const head = intro ? intro.previousElementSibling : before;
 			const h2 = head?.querySelector('h2');
 			if (!(head instanceof HTMLElement) || !h2) return [];
@@ -106,9 +129,9 @@ const noun = show === 'ammunition' ? 'kinds of ammunition' : show;
 		function draw() {
 			const search = plain(q.value).split(/\s+/).filter(Boolean);
 			const max = Number(price.value) || Infinity;
-			// The hands of a weapon, or the ammo type.
-			const kind = [...on].filter((k) => k !== 'conceal');
-			const filtering = search.length > 0 || on.size > 0 || max < Infinity || !!goes?.value;
+			// The hands of a weapon, the ammo type, or where an armor goes.
+			const kind = [...on].filter((k) => !extra.includes(k));
+			const filtering = search.length > 0 || on.size > 0 || max < Infinity || !!goes?.value || !!nomad?.value;
 			let shown = 0;
 			for (const g of groups) {
 				let here = 0;
@@ -117,7 +140,10 @@ const noun = show === 'ammunition' ? 'kinds of ammunition' : show;
 						search.every((w) => text.includes(w)) &&
 						(kind.length === 0 || kind.some((k) => (el.dataset.hands ?? el.dataset.types)!.split(' ').includes(k))) &&
 						(!on.has('conceal') || el.dataset.conceal !== undefined) &&
+						(!on.has('free') || el.dataset.free !== undefined) &&
 						(!goes?.value || el.dataset.goes!.split(' ').includes(goes.value)) &&
+						// One a Nomad can't get has no rank, and never fits.
+						(!nomad?.value || Number(el.dataset.rank ?? 99) <= Number(nomad.value)) &&
 						// One whose price depends on the weapon has no number, and always fits.
 						Number(el.dataset.cost ?? 0) <= max;
 					// A weapon opened from a link stays, whatever the filters say.
@@ -153,12 +179,13 @@ const noun = show === 'ammunition' ? 'kinds of ammunition' : show;
 		q.addEventListener('input', draw);
 		price.addEventListener('change', draw);
 		goes?.addEventListener('change', draw);
+		nomad?.addEventListener('change', draw);
 		for (const c of chips)
 			c.addEventListener('click', () => {
 				const key = c.dataset.chip!;
 				if (!on.delete(key)) on.add(key);
 				// Only one of them at a time: both hands at once would be no filter at all.
-				if (key !== 'conceal') for (const k of on) if (k !== key && k !== 'conceal') on.delete(k);
+				if (!extra.includes(key)) for (const k of on) if (k !== key && !extra.includes(k)) on.delete(k);
 				for (const x of chips) x.setAttribute('aria-pressed', String(on.has(x.dataset.chip!)));
 				draw();
 			});

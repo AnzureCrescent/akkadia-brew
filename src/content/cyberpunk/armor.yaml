@@ -1,0 +1,754 @@
+# The armor, on /cyberpunk/armor/. Each one is a row that opens to its block. See src/lib/cyberpunk/armor.ts.
+#   name:     the armor
+#   group:    the group it shows in (ARMOR_GROUPS in src/lib/cyberpunk/armor-groups.ts)
+#   where:    Head, Body, Head or body (sold one by one), Head and body (one suit) or Arm. Fashion with no armor has none.
+#   sp:       its SP, or words
+#   penalty:  its Armor Penalty. None if left out.
+#   cost:     eurobucks. For Head or body, the cost of each piece.
+#   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
+#             Luxury). It is separate from the cost.
+#   style:    the Fashion it looks like (optional)
+#   maker:    the company that makes it (Manufacturer), also when its name says it. Left out when nobody has said it.
+#   users:    who is known to wear it (optional)
+#   features: the black bar on its row, with * between two features
+#   lore:     its description, in italics (a blank line starts a paragraph; optional)
+#   notice:   a small notice under the description (optional)
+#   text:     the rules
+#   picture:  a WebP in src/assets/armor/, with alt: (what it shows) and, if known, credit: (Art by…)
+# An upgrade has no where: or sp:, but fits: (what it goes on). The Mimic Clothing Kit is in Armored clothes, and
+# armor.ts shows it again with the upgrades.
+# The Battleglove isn't in here: it comes from weapons.yaml, and shows in Fashion after the MechaMan Smart Glove.
+# The text can use *italics*, **bold** and links. Armor shows in the order it is in here, inside its group. The order of
+# the groups is the order of the headings in src/content/docs/cyberpunk/armor.mdx.
+
+# Plain armor
+
+- name: Leathers
+  group: plain-armor
+  where: Head or body
+  sp: 4
+  cost: 20
+  rarity: Everyday
+  features: None
+  text: |-
+    SP4 Armor with no Armor Penalty.
+
+- name: Kevlar®
+  group: plain-armor
+  where: Head or body
+  sp: 7
+  cost: 50
+  rarity: Costly
+  features: None
+  text: |-
+    SP7 Armor with no Armor Penalty.
+
+- name: Light Armorjack
+  group: plain-armor
+  where: Head or body
+  sp: 11
+  cost: 100
+  rarity: Premium
+  features: None
+  text: |-
+    SP11 Armor with no Armor Penalty.
+
+- name: Medium Armorjack
+  group: plain-armor
+  where: Head or body
+  sp: 12
+  penalty: -2 REF, DEX and MOVE
+  cost: 100
+  rarity: Premium
+  features: None
+  text: |-
+    SP12 Armor with an Armor Penalty of -2 to REF, DEX and MOVE.
+
+- name: Heavy Armorjack
+  group: plain-armor
+  where: Head or body
+  sp: 13
+  penalty: -2 REF, DEX and MOVE
+  cost: 500
+  rarity: Expensive
+  features: None
+  text: |-
+    SP13 Armor with an Armor Penalty of -2 to REF, DEX and MOVE.
+
+- name: Flak
+  group: plain-armor
+  where: Head or body
+  sp: 15
+  penalty: -4 REF, DEX and MOVE
+  cost: 500
+  rarity: Expensive
+  features: None
+  text: |-
+    SP15 Armor with an Armor Penalty of -4 to REF, DEX and MOVE.
+
+- name: Scavenged Armor
+  group: plain-armor
+  where: Head or body
+  sp: 11
+  cost: 50
+  rarity: Costly
+  features: Can’t be repaired * Falls off at 0 SP
+  text: |-
+    Scavenged Armor is body or head armor with SP11. Once ablated, its SP cannot be restored by any means. At 0 SP, it falls off the wearer.
+
+# Armored clothes
+
+- name: Corporate Island
+  group: armored-clothes
+  where: Body
+  sp: 11
+  cost: 500
+  rarity: Expensive
+  style: Businesswear
+  maker: Nu-Tek
+  features: Looks like Businesswear
+  lore: |-
+    Looking for that island style but need that corporate appearance? Nu-Tek has just the outfit for you!
+
+    Crafted from static-free, tear-proof synthetic silk, the Corporate Island line slides right over cyberware and concealed weapons. So, while the other guy is looking like a stiff, you can flex all you want and not worry about having to replace your beautiful outfit!
+
+    The Corporate Island comes in two styles: dress and casual. The dress style is totally corporate, with solid colors, and is wrinkle-free. The casual style includes pastels and island prints and is not wrinkle-free.
+  text: |-
+    The Corporate Island is Light Armorjack Body Armor with the appearance of Businesswear Fashion.
+
+- name: The Dirk Combat Jacket
+  group: armored-clothes
+  where: Body
+  sp: 11
+  cost: 500
+  rarity: Expensive
+  style: Leisurewear
+  maker: Zhukova International
+  features: Looks like Leisurewear * Hides two clips
+  lore: |-
+    Nothing says style like the Dirk Combat Jacket. This fine synthetic leather jacket, reinforced with a thick layer of Kevlar®, is popular with Solos who like to party. The Dirk isn’t a long coat, but instead a puffy coat that offers not only protection but space to store guns and clips.
+
+    They say when a Solo hits the dance floor in a Dirk, it means they are out for blood, and someone is going to die. The Dirk’s design allows for quick movement, crashing through windows and breaking through the occasional table. The Dirk is manufactured by Zhukova International, a Russian fashion company specializing in trendy wear for “ruffians.”
+  text: |-
+    The Dirk is Light Armorjack Body Armor with the appearance of Leisurewear Fashion.
+
+    Two standard-size clips of ammunition can be concealed in the jacket without a Check.
+
+- name: Executive Armor
+  group: armored-clothes
+  where: Body
+  sp: 11
+  cost: 1000
+  rarity: V. Expensive
+  style: Businesswear
+  maker: Torrell and Chiang
+  features: Looks like Businesswear * Repairs itself
+  lore: |-
+    When it comes to prestige and class, the name Torrell and Chiang stands above the rest. Night City’s premiere apparelists now offer custom-tailored executive armor. Each suit is made from Kevlar® layered with ceramic plating and is completely stain-resistant.
+
+    Got dirt or oil on your suit? Hose it down and it’s as good as new. Got an embarrassing bullet hole? Just wait, and let the suit’s nanomachines fix it for you. Don’t settle for peasantwear when you can dress like a noble of old. Torrell and Chiang: keeping prestige modern.
+  text: |-
+    Torrell and Chiang Executive Armor is Light Armorjack Body Armor with the appearance of Businesswear Fashion.
+
+    Each day that the Torrell and Chiang Executive Armor does not lose SP, nanomachines present in the armor repair it for 1 point of lost SP.
+
+- name: Laser Light Street Jacket
+  group: armored-clothes
+  where: Body
+  sp: 11
+  cost: 500
+  rarity: Expensive
+  style: Urban Flash
+  features: Looks like Urban Flash * Counts as a Light Tattoo
+  lore: |-
+    Whether slamming at a club or prowling dark alleys, the Laser Light Street Jacket is a must-have for the modern dance floor hustler. These fine black synthetic leather jackets, lined with Kevlar® and weave, stand out in a crowd thanks to their fiber optic lighting displays. Each jacket comes with an internal rechargeable battery.
+
+    The fiber optics can produce the following light displays: solid black light, strobe black light, solid red, strobe red, solid green, strobe green, solid white, strobe white, club scene streaming, club scene strobe, firefight ignite (flashes red every time the trigger is pulled if you have a gun connected to a Smartgun Link) and off.
+
+    Don’t be caught on the streets without one!
+  text: |-
+    A Laser Light Jacket is Light Armorjack Body Armor with the appearance of Urban Flash Fashion. Additionally, it counts as 1 installation of [Light Tattoo](/cyberpunk/cyberware/fashionware/#light-tattoo) Fashionware when worn, making it helpful for reaching the +2 Wardrobe & Style bonus for having 3 installations of Light Tattoo.
+
+- name: Montage Variable Clothing Line
+  group: armored-clothes
+  where: Body
+  sp: 11
+  cost: 500
+  rarity: Expensive
+  style: Generic Chic or Gang Colors
+  maker: Montage
+  features: Looks like Generic Chic or Gang Colors * Changes color and pattern
+  lore: |-
+    With Montage’s new Variable Clothing Line, color coordination is a hassle of the past! These smart clothing pieces change color and pattern to match the user’s desires. Each piece is crafted from programmable micro-imaging fibers and connected to a chip that stores style information. Using your Agent, link to the chip and upload your style for the day. Be camouflage one day and go khaki casual the next with no fuss! Each Variable comes with three standard programmed styles. To buy more, visit Montage on the Data Pool! With Montage, there’s less fuss and more fashion!
+  text: |-
+    The Montage Variable Clothing Line is Light Armorjack with the appearance of either Generic Chic or Gang Colors, depending on which color/pattern is being displayed. With an Action, a user can change between purchased colors/patterns using a paired Agent. The chip comes preprogrammed with one color/pattern of the buyer’s choice. Additional colors/patterns cost 20eb (Everyday) each and can be purchased and downloaded from an Agent in as little as 1 minute.
+
+- name: Mimic Clothing Kit
+  group: armored-clothes
+  where: Body
+  sp: 11
+  cost: 100
+  rarity: Premium
+  features: Turns a Jacket or Top into Light Armorjack
+  lore: |-
+    Designed for the individual who wants to keep their personal style without sacrificing protection. Included in every box is a complete set of molded ceramic plates and ballistic fiber segments designed to attach to your favorite clothing and suitable for any body type. Turn your favorite sweater into your favorite armored sweater with no pesky sewing required!
+  text: |-
+    A Mimic Clothing Kit can be combined with any Fashion Jacket or Top to turn it into a piece of Light Armorjack Body Armor with the appearance of the appropriate Fashion. Once combined, removing the armor plates is impossible. Each kit can make one piece of Body Armor.
+
+- name: SkidRow Trench
+  group: armored-clothes
+  where: Body
+  sp: 13
+  penalty: -4 REF, DEX and MOVE
+  cost: 100
+  rarity: Premium
+  maker: SkidRow Limited
+  features: An armored trench coat
+  lore: |-
+    The SkidRow Trench by SkidRow Limited is a stylish take on the classic trench coat. Coming in a variety of colors, from film noir gray to flamboyant pink, this armored fashion statement tells the world you’ve got both style and substance.
+
+    Lined with durable armor plating, this jacket has proven popular with Execs who like a little mystery in their wardrobe. Even Fixers have been drawn to the deep pockets provided by the trench coat.
+
+    The price isn’t bad either, which helps keep SkidRow Limited relevant in the fashion industry. It is pretty heavy, though.
+  text: |-
+    The SkidRow Trench is Flak Body Armor with an SP of 13 instead of 15. It can take the [Lightened Armorjack](#lightened-armorjack) upgrade.
+
+- name: Masetto Holo-Wear
+  group: armored-clothes
+  where: Body
+  sp: Emperor’s New Clothes
+  cost: 1000
+  rarity: V. Expensive
+  maker: Masetto Tech Clothing
+  features: Wear a hologram of any outfit
+  lore: |-
+    Forget ever doing laundry again! Going on a date and need an outfit, but don’t have anything you like? Let Holo-Wear by Masetto Tech Clothing take care of that for you! Simply slap on the ankle, neck, waist, and wrist units, jump on your Agent, and download your outfit. Who needs closet space when you’re wearing light sculpted by the best fashion designers in the industry!
+
+    Each unit houses a compact holographic projector, working together with its mates to project the outfit over the customer’s body. Instant style! Masetto does advise users to wear some form of underwear in case an EMP goes off.
+  text: |-
+    Masetto Holo-Wear gives the user the appearance of wearing clothing of the type shown by the hologram. With an Action, a user can change between purchased outfits using a paired Agent.
+
+    Each Holo-Wear comes with one outfit for free, and additional outfits of any fashion can be purchased and downloaded from an Agent in as little as 1 minute at 100eb (Premium) each. If the user is hit by an EMP, Microwaver pulse, or similar effect, their Masetto Holo-Wear automatically shuts down and remains inoperable for 1 minute. This is in addition to any other effects inflicted on their Cyberware or carried electronics. Bulky worn clothing or items may clip through the hologram.
+
+# Bodyweight suits and netsuits
+
+- name: Bodyweight Suit
+  group: bodyweight-suits-and-netsuits
+  where: Head and body
+  sp: 11
+  cost: 1000
+  rarity: V. Expensive
+  features: One Hardware Option Slot for your Cyberdeck
+  lore: |-
+    Skinsuit with impact absorbing, sintered armorgel layered in key body areas. Surprisingly, they are also breathable and quite comfortable. Besides giving you a measure of protection, a Bodyweight Suit also has a place to store your Cyberdeck and supports your Interface Plugs so they stay out of the way while you’re busy brain-burning that fool who just dared to pop a Hellhound on you. Many Netrunners wear clothing over their Bodyweight Suits, but plenty don’t. It’s a matter of personal style.
+  text: |-
+    Unlike other armor, a Bodyweight Suit isn’t bought in two pieces, and must always be worn on both your body and head location. Each location has its own SP11. When repaired, both pieces are repaired at the same time. You can’t wear more than one Bodyweight Suit. Wearing a Bodyweight Suit adds one Hardware only Option Slot to a Cyberdeck connected to it. Hardware installed in the Bodyweight Suit cannot be accessed if the armor isn’t worn and can only take up 1 Option Slot.
+
+- name: Bodyweight Medical Suit
+  group: bodyweight-suits-and-netsuits
+  where: Head and body
+  sp: 11
+  cost: 1000
+  rarity: V. Expensive
+  features: A Small Pharma built in
+  lore: |-
+    Skin tight suit ridden with impact absorbing gel. It’s not only comfortable but also provides protection like Netrunner suits of the same brand. Equipped with medical hardware instead.
+  text: |-
+    Unlike other armour, a Bodyweight Medical Suit isn’t bought in two pieces, and must always be worn on both your body and head location. Each location has its own SP11. When repaired, both pieces are repaired at the same time. You can’t wear more than one Bodyweight Medical Suit. Wearing it gives you access to a single Small Pharma (see Golden Chrome) as if installed as a cyberware.
+
+- name: Bodyweight Combat Suit
+  group: bodyweight-suits-and-netsuits
+  where: Head and body
+  sp: 12
+  cost: 1000
+  rarity: V. Expensive
+  features: None
+  lore: |-
+    Another Iteration of comfortable protection. While it doesn’t pack any hardware typical for Bodyweight line of Suits, it uses leftover space to pack additional protection.
+  text: |-
+    Unlike other armour, a Bodyweight Combat Suit isn’t bought in two pieces, and must always be worn on both your body and head location. Each location has its own SP12. When repaired, both pieces are repaired at the same time. You can’t wear more than one Bodyweight Combat Suit.
+
+- name: Bodyweight Puppeteer Suit
+  group: bodyweight-suits-and-netsuits
+  where: Head and body
+  sp: 11
+  cost: 1000
+  rarity: V. Expensive
+  features: Drone Link * One NET Action, only for drones
+  lore: |-
+    Skin tight suit ridden with impact absorbing gel. It’s not only comfortable but also provides protection that comes with a brand. This model features a Drone Link with holographic HUD that processes commands to universal patchwork language based on your muscle and eye movement.
+  text: |-
+    The Bodyweight Puppeteer Suit follows the rules of the [Bodyweight Suit](#bodyweight-suit), but instead of a Hardware Option Slot for a Cyberdeck it grants you a single NET Action (as if you were a Rank 1 Netrunner) that requires minimal body movement, and can only be used to control drones. Its Drone Link works like the [Neuralware one](/cyberpunk/cyberware/neuralware/#drone-link).
+
+- name: Lotos Netsuit
+  group: bodyweight-suits-and-netsuits
+  where: Head and body
+  sp: 13
+  penalty: -2 REF, DEX and MOVE
+  cost: 5000
+  rarity: Luxury
+  maker: Lotos
+  features: One Hardware Option Slot for your Cyberdeck * Comes with an Excellent Quality Cyberdeck
+  lore: |-
+    When it comes to fashion and netrunning, nothing says efficiency, flash, and sleek like the Lotos Netsuit by indie designer Lotos. This netsuit allows the user to link to and manage their Cyberdeck with ease. The suit is lined with ceramic and titanium plating, with an underlying nanotube layer. This makes the Lotos a must-have for Netrunners on the go who find themselves caught up in firefights. Lotos makes these suits custom for her clientele; they don’t come cheap but are worth every cent.
+  text: |-
+    Wearing a Lotos Netsuit gives your Cyberdeck 1 extra slot (stored on the suit instead of the Cyberdeck) that can only be used for Hardware. When you take off the Netsuit, Hardware on the suit is automatically uninstalled from the Cyberdeck. Unlike other armor, a Lotos Netsuit isn’t bought in two pieces, and must always be worn on both your body and head location. Each location has its own SP13, and while worn, lowers the user’s REF, DEX and MOVE by 2. When repaired, both pieces are repaired at the same time. You can’t wear a Netsuit with similar armor or fashion, such as a [Bodyweight Suit](#bodyweight-suit). Every purchase comes with an Excellent Quality Cyberdeck (see CP:R page 351).
+
+- name: Stealth Suit
+  group: bodyweight-suits-and-netsuits
+  where: Head and body
+  sp: 11
+  cost: 1000
+  rarity: V. Expensive
+  features: +2 to Stealth, with nothing over it
+  text: |-
+    Skinsuit with an SP of 11. The armor has built in active camouflage technology granting you +2 to all Stealth Checks made while wearing this armor, if no other armor or clothing is worn over the Stealth Suit. The suit comes with both body and head armor with separately tracked SP, like a [Bodyweight Suit](#bodyweight-suit). There is no Armor Penalty for wearing a Stealth Suit.
+
+# Riding armor
+
+- name: Masetto AirRider
+  group: riding-armor
+  where: Body
+  sp: 7
+  cost: 100
+  rarity: Premium
+  maker: Masetto Tech Clothing
+  features: An airbag that prevents Whiplash
+  lore: |-
+    The Masetto AirRider is a motorcycle suit with a built-in airbag system. Constructed out of a rubberized Kevlar® blend, the AirRider inflates in the event of a crash using a CO2 cartridge that slots comfortably next to a back-fitted water bottle. So next time you hit the highway for some two-wheeled action, be smart and be prepared to bounce with AirRider!
+  text: |-
+    The AirRider is Kevlar® Body Armor. Whenever the user would experience the Whiplash Critical Injury as a result of a crash, the AirRider inflates to prevent it. Once inflated, the user’s MOVE is reduced by 5 (minimum 1) until the AirRider is deflated with an Action. After being inflated once, the AirRider’s 20eb (Everyday) CO2 tank must be replaced before it can be used again (otherwise the rider will look like a saggy baggy elephant).
+
+- name: Zonda Street Viper Riding Suit
+  group: riding-armor
+  where: Body
+  sp: 7
+  cost: 100
+  rarity: Premium
+  maker: Zonda
+  features: Two Medium Melee Weapons, always drawn
+  lore: |-
+    When it comes to the best in riding suits, the Street Viper comes out on top. Produced by Zonda, the Street Viper Riding Suit is manufactured from Kevlar® with a special low-friction layer incorporated into elbow blades, designed to aid in sliding. The blades are responsible for the Viper’s unique silhouette and are quite sharp. Zonda offers their riding suit in dozens of assorted designs, the most popular schemes being black with red blades, and neon yellow with black blades. More than just being an excellent suit, this feature has boosted the popularity of the Street Viper, making it a perfect fashion choice for any occasion, whether you arrived on a bike or not. Friday night at the Afterlife, you are bound to see someone wearing a Street Viper.
+  text: |-
+    The Street Viper Riding Suit is Kevlar® Body Armor that incorporates 2 Medium Melee Weapons into the design. The weapons are always considered drawn while the armor is being worn.
+
+    With a [Zonda Street Viper Helmet](#zonda-street-viper-helmet), they count as Excellent Quality Heavy Melee Weapons.
+
+- name: Zonda Street Viper Helmet
+  group: riding-armor
+  where: Head
+  sp: 11
+  cost: 1000
+  rarity: V. Expensive
+  maker: Zonda
+  features: Chyron * Targeting Scope * Improves the Street Viper Riding Suit
+  text: |-
+    The Zonda Street Viper Helmet is Light Armorjack Head Armor with integrated [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron) and [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) cyberware. When worn with a [Zonda Street Viper Riding Suit](#zonda-street-viper-riding-suit), the suit’s Medium Melee Weapons count as Excellent Quality Heavy Melee Weapons.
+
+- name: Tokyo Dynamics MechaMan Suit
+  group: riding-armor
+  where: Body
+  sp: 14
+  penalty: -2 REF, DEX and MOVE
+  cost: 5000
+  rarity: Luxury
+  maker: Tokyo Dynamics
+  features: Techscanner * Techtool * Lowers the MechaMan Motorcycle Helmet’s Armor Penalty
+  text: |-
+    The MechaMan Suit is Tech-upgraded Heavy Armorjack Body Armor (SP14) that incorporates a [Techscanner](/cyberpunk/gear/#techscanner) and [Techtool](/cyberpunk/gear/#techtool). When the suit is worn with a [MechaMan Motorcycle Helmet](#mechaman-motorcycle-helmet), the helmet’s Armor Penalty to REF, DEX, and MOVE is reduced by 2.
+
+- name: MechaMan Motorcycle Helmet
+  group: riding-armor
+  where: Head
+  sp: 15
+  penalty: -4 REF, DEX and MOVE
+  cost: 5000
+  rarity: Luxury
+  maker: Tokyo Dynamics
+  features: Tech upgraded Smart Glasses with Chyron and Low Light/Infrared/UV
+  lore: |-
+    Looking for that machine look while flying down the highway on your turbocharged street bike? Want to catch the attention of your next potential input/output? Then grab the Tokyo Dynamics MechaMan motorcycle helmet! This stylish, futuristic helmet is fully illuminated for riding without headlights past sunset. It even runs a built-in HUD display to really drive home that robot feel. The helmet has built-in speakers for both interior and exterior use and can link to your Agent. Each MechaMan is manufactured from a ceramic and metal framework, making it super durable. Putting on the MechaMan is ultra-easy, with a clam feature that closes after the user’s head is in place.
+  text: |-
+    The MechaMan Motorcycle Helmet is Flak Head Armor with built-in Tech upgraded [Smart Glasses](#smart-glasses), which come installed with [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron) and [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) Cybereye options.
+
+# Combat and rescue armor
+
+- name: Shock Armor
+  group: combat-and-rescue-armor
+  where: Body
+  sp: 7
+  cost: 500
+  rarity: Expensive
+  style: Leisurewear
+  maker: Gibson Battlegear
+  features: Shocks whoever grapples you
+  lore: |-
+    Gibson Battlegear specifically designed their Shock Armor for prison use. A corrections officer wearing the Shock Armor not only has the benefit of a Kevlar® suit but the uniform is also lined with microfilament capacitors capable of delivering a powerful shock to anyone touching it.
+
+    The interior of the armor is rubber-lined, offering immunity to the outer charge. Shock Armor is widely issued in private prisons in the United States as the armor has proven capable of reducing the abundance of prison riots by a significant margin.
+  text: |-
+    Gibson Battlegear Shock Armor is Kevlar® Body Armor. When you are the defender in a grapple, you can use an Action to send a pulse of electricity into the armor, forcing the attacker in the grapple to make a DV15 Resist Torture/Drugs Check. If they fail, the grapple ends immediately.
+
+- name: Tactical Smart Armor
+  group: combat-and-rescue-armor
+  where: Head and body
+  sp: 12
+  penalty: -2 REF, DEX and MOVE
+  cost: 1000
+  rarity: V. Expensive
+  maker: Gibson Battlegear
+  features: Smart Glasses
+  lore: |-
+    Gibson Battlegear Tactical Smart Armor is a popular combat armor worn by many Solos in the post-4th Corporate War United States. Reminiscent of old-school SWAT gear, Tactical Smart Armor offers innovative technology and high durability. The armor includes elbow, knee, and shin guards crafted from Kevlar® and ballistic-proof plastics.
+
+    Additionally, the integrated helmet is constructed from high-density polymers and comes with built-in Smart Glasses. With all of this armor, a Solo can confidently storm into a safehouse and withstand at least the first volley of gunfire almost completely unharmed.
+  text: |-
+    The Gibson Battlegear Tactical Smart Armor is Medium Armorjack Armor with built-in [Smart Glasses](#smart-glasses). Unlike other armor, it isn’t bought in two pieces and must always be worn on both your body and head location. When repaired, both pieces are repaired at the same time.
+
+- name: Nomad Reinforced Carapace
+  group: combat-and-rescue-armor
+  where: Head and body
+  sp: 13
+  penalty: -1 REF and DEX, -2 MOVE
+  cost: 2500
+  rarity: V. Expensive
+  maker: Various Nomad Groups
+  users: Aldecaldo Lobos, SoCal NUS Marshals, Texas Rangers, and a few lone wanderers
+  features: Smart Glasses with Low Light/Infrared/UV * Anti-Smog Breathing Mask * Hot and Cold-Weather Lining
+  lore: |-
+    The ‘N.R.C. Armor’ is a derivative of heavy riot gear from maximum security prisons abandoned during The Collapse, and inspired by the needs of various nomad security and special forces units — primarily those of the Aldecaldos’ Lobos. While no two sets are identical, they all utilize the same basic makeup of a high-density polymer armored vest typically worn underneath an additional layer of thick weather-resistant fabric.
+
+    The smartgoggle equipped helmet sports a full air filtration system and low-light imaging, aiding in night raids and long-range recon. However, the more common NRC sets tend to sacrifice heavy protection for improved dexterity, but some nomads claim there’s a few wanderers with far more advanced variants. Regardless, when you don this armor, you’ll feel like a true ranger patrolling the Mojave and leave your foes hesitant to draw first.
+  text: |-
+    Heavy Armorjack with built-in [Smart Glasses](#smart-glasses) (with pre-installed and non-removable [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) Cybereye Options) and an [Anti-Smog Breathing Mask](/cyberpunk/gear/#anti-smog-breathing-mask). Has an Armor Penalty of -2 to MOVE, but only a -1 to REF and DEX. This armor also functions as a Nomad Leathers Jacket with Hot-Weather and Cold-Weather Jacket Lining (see Night City Weather DLC, page 6). This armor isn’t bought in two pieces and must always be worn on both your body and head locations. When repaired, both pieces are repaired at the same time.
+
+    This armor is also available in Advanced (SP14) and Elite (SP15) versions with the same Armor Penalty. However, these variants are exceedingly rare even among nomads (Luxury and Super Luxury, respectively), and thus also have no easily set price.
+
+- name: Gibson Battlegear Amphibious Armor
+  group: combat-and-rescue-armor
+  where: Head and body
+  sp: 11
+  cost: 1000
+  rarity: V. Expensive
+  maker: Gibson Battlegear
+  features: 30 minutes of air * Flashlight * No movement penalty when swimming
+  text: |-
+    The Gibson Battlegear Amphibious Armor is Light Armorjack Armor. Unlike other armor, this armored scuba diving suit isn’t bought in two pieces, and must always be worn on both your body and head location. Each location has its own SP11. When repaired, both pieces are repaired at the same time. The helmet comes with a flashlight and an airtight seal that can be activated without an Action. If the seal is activated, the user is immune to the effects of any toxins that must be inhaled. The armor also comes with an oxygen tank hooked up to its helmet. The tank contains 30 minutes of air, after which the tank must be refilled from the ambient atmosphere, which takes 1 hour. Additionally, wearing this armor negates the movement penalty when swimming.
+
+- name: Fire Brand Bunker Gear
+  group: combat-and-rescue-armor
+  where: Head and body
+  sp: 7
+  cost: 1000
+  rarity: V. Expensive
+  maker: Fire Brand
+  features: Immune to fire * Gas mask * 30 minutes of air
+  lore: |-
+    When it comes to reliable gear for firefighters, nothing says fireproof like Fire Brand. Based out of Texas, Fire Brand emerged in 2040 with gear guaranteed to be both fireproof and bulletproof. Crafted from state-of-the-art materials, Bunker Gear consists of a jacket with a hood that slides under the helmet, leggings that seal tight around the ankles of the boots, and sleeves that do the same around the gloves. Plus both a built-in gas mask and oxygen tank! The next time you need to head into the Combat Zone to fight a four-alarm fire, go in prepared. Go in Fire Brand!
+  text: |-
+    Fire Brand Bunker Gear is Kevlar® Armor. Unlike other armor, it isn’t bought in two pieces and must always be worn on both your body and head locations. When repaired, both pieces are repaired at the same time. When the armor is worn, the user is immune to being damaged by fire (including incendiary ammunition) and cannot be set on fire.
+
+    The helmet comes with a built-in gas mask they can choose to slide down and activate without an Action. If the gas mask is activated, the user is immune to the effects of toxic gasses, fumes, and all similar dangers that must be inhaled. In addition, the armor comes with an oxygen tank hooked up to the gas mask, which contains 30 minutes of air, before the tank must be refilled from the ambient atmosphere, which takes 1 hour.
+
+- name: Fire Control Blaze Armor
+  group: combat-and-rescue-armor
+  where: Head and body
+  sp: 12
+  cost: 5000
+  rarity: Luxury
+  maker: Fire Control
+  features: Immune to fire * Resists EMP * Smart Glasses with Low Light/Infrared/UV * 30 minutes of air * Comes with the Callout Axe
+  lore: |-
+    The Texas-based Fire Brand’s reputation in Europe has been less than stellar ever since their main product, the Bunker Gear fireproof armor, came onto the market. This is in part due to the Eurocorps’ hesitation at buying American-made firefighter equipment, but also due to a somewhat serious factor: European cities have more lavish infrastructure to protect than your average North American contemporary does. As such, response teams must be capable of responding to any call with speed, precision, and most of all, the very best equipment Eurobank’s charitable loans can provide. So, in 2044, Fire Control, a not-so-subtle copy of Fire Brand, was put to task on retrofitting the armor of the EEC’s foremost emergency services. The result was the Blaze Armor, a high-end set of fireproof gear designed to withstand anything from a raging inferno to a protestor’s molotov cocktail while providing ample speed, protection from misfiring electrical systems, and the tools to break through any collapsing structure. The Blaze Armor also came with the innovative Callout Axe, a foldable multi-use weapon with a hardened carbon-titanium edge to ensure it can shatter any door before a corpo gets splattered by debris. The rumors of firefighters provided this armor now using it in protests against the governments that paid for it have not been confirmed by any reputable European news outlet.
+  text: |-
+    Blaze Armor is SP12 Light Armorjack. This armor isn’t bought in two pieces and must always be worn on both your body and head locations. When repaired, both pieces are repaired at the same time. When the armor is worn, the user is immune to being damaged by fire from any source (including incendiary ammunition and flamethrowers) and cannot be set on fire. Due to the significant use of non-conductive materials, until this armor is below SP10, whenever more than one piece of the user’s cyberware would be rendered inoperable by a single EMP effect, only one piece of their cyberware is disabled instead.
+
+    The helmet comes with a built-in [Anti-Smog Breathing Mask](/cyberpunk/gear/#anti-smog-breathing-mask), [Auto Level Dampening Ear Protectors](/cyberpunk/gear/#auto-level-dampening-ear-protectors), and a visor that can be raised or lowered without an Action. While lowered, the visor completely obscures the user’s face and functions as [Smart Glasses](#smart-glasses) with a pre-installed [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) Cybereye Option. In addition, the armor comes with an oxygen tank hooked up to the Anti-Smog Breathing Mask, which contains 30 minutes of air. Once depleted, the tank must be refilled from the ambient atmosphere, which takes 1 hour. The armor also has a spot to store an easily-accessible [Radio Communicator](/cyberpunk/gear/#radio-communicator) or [Agent](/cyberpunk/gear/#agent) on the user’s shoulder. Finally, when this armor is purchased normally, at no additional cost it also comes with a unique weapon called the Callout Axe.
+
+    The Callout Axe is a One-Handed Excellent Quality Heavy Melee Weapon which deals an additional 2d6 damage (5d6) to Cover and only Cover, doubles as a basic [Techtool](/cyberpunk/gear/#techtool), and can be folded up with an Action to become concealable. This is the only way to purchase this weapon, which for the purposes of Tech Upgrades and Repair Checks, counts as Very Expensive.
+
+# Metalgear and power armor
+
+- name: Light Metalgear®
+  group: metalgear-and-power-armor
+  where: Head or body
+  sp: 16
+  penalty: -3 REF, DEX and MOVE
+  cost: 1000
+  rarity: V. Expensive
+  features: None
+  lore: |-
+    The ultimate in full combat protection has just evolved. Today’s battlefields are faster than those of yesterday. Our new lighter model provides the same all-over clamshell protection you expect from us in a more mobile package than ever before. Segmentation is the new modularity.
+  text: |-
+    Light Metalgear® is Metalgear® with an SP of 16 and an Armor Penalty of -3 to REF, DEX, and MOVE.
+
+- name: Hybrid Metalgear®
+  group: metalgear-and-power-armor
+  where: Head or body
+  sp: 17
+  penalty: -3 REF, -4 DEX and MOVE
+  cost: 2552
+  rarity: V. Expensive
+  features: None
+  lore: |-
+    The needs of the battlefield are unceasing, and demand the perfect blend of offense and defense. Our half-segmented model provides the same all-over clamshell protection you expect from Metalgear® with the knee and elbow mobility you love about Light Metalgear®.
+  text: |-
+    Hybrid Metalgear® is Metalgear® with an SP of 17 and an Armor Penalty of -3 to REF, -4 to DEX, and -4 to MOVE.
+
+- name: Metalgear®
+  group: metalgear-and-power-armor
+  where: Head or body
+  sp: 18
+  penalty: -4 REF, DEX and MOVE
+  cost: 5000
+  rarity: Luxury
+  features: None
+  text: |-
+    SP18 Armor with an Armor Penalty of -4 to REF, DEX and MOVE.
+
+- name: Heavy Metalgear®
+  group: metalgear-and-power-armor
+  where: Head or body
+  sp: 19
+  penalty: -4 REF, -5 DEX and MOVE
+  cost: 5000
+  rarity: Luxury
+  features: None
+  lore: |-
+    The heat of some battlefields rival the fires of hell. Our maximum hardplate model provides maximum clamshell protection to survive the most intense firefights.
+  text: |-
+    Heavy Metalgear® is Metalgear® with an SP of 19 and an Armor Penalty of -4 to REF, -5 to DEX, and -5 to MOVE.
+
+- name: Militech T-45 Power Armor
+  group: metalgear-and-power-armor
+  where: Head and body
+  sp: 18
+  penalty: -2 REF, DEX and MOVE
+  cost: 40000
+  rarity: Super Luxury
+  maker: Militech
+  features: Linear Frame Σ (Sigma) * Nothing halves its SP * Immune to fire * Two Battlegloves and a pair of Cyberlegs * Gas mask, Smart Ears and Smart Glasses
+  text: |-
+    Metalgear® armor with an integrated External [Linear Frame Σ (Sigma)](/cyberpunk/cyberware/linear-frames/#linear-frame-sigma). Unlike typical Metalgear®, the Armor Penalty for this armor is only -2 to REF, DEX, and MOVE. Getting in or out of the armor takes an Action. Using the linear frame and the armor requires plugging into it using two installations of [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs). Unlike other armor, it isn’t bought in two pieces and must always be worn on both your body and head location. When repaired, both pieces are repaired at the same time. The armor can be repaired using the Cybertech Skill and Vehicle Repair rules (see CP:R page 140).
+
+    The Metalgear® is hardened. Its SP is not halved by Melee Weapon Attacks, Martial Arts, or Tech Weapons. Moreover, wearing this armor makes the user immune to being set on or damaged by fire (including incendiary ammunition).
+
+    Both arms of the armor come with a built-in [Battleglove](/cyberpunk/weapons/melee/#battleglove). The armor’s legs count as paired Cyberlegs, each containing 2 Option Slots for Cyberleg or Cyberlimb options (no HL). While wearing the armor, these options can be accessed.
+
+    The helmet comes with built-in [Auto Level Dampening Ear Protectors](/cyberpunk/gear/#auto-level-dampening-ear-protectors), Smart Ears (see 12DoR page 4), [Smart Glasses](#smart-glasses), and a gas mask the user can slide down and activate without an Action. If the gas mask is activated, the user is immune to the effects of toxic gasses, fumes, and all similar dangers that must be inhaled.
+
+# Shields
+
+- name: Bulletproof Shield
+  group: shields
+  where: Arm
+  sp: 10 HP
+  cost: 100
+  rarity: Premium
+  features: Portable cover that takes up one arm
+  text: |-
+    It has no SP, it has 10 HP, and damage lowers them. It has no Armor Penalty, but it always takes up one arm (see CP:R page 97).
+
+- name: Armored Shield
+  group: shields
+  where: Arm
+  sp: 4 SP, over a shield
+  cost: 100
+  rarity: Expensive
+  features: Gives a Bulletproof Shield SP4
+  text: |-
+    Armor upgrade that can be applied to a basic [Bulletproof Shield](#bulletproof-shield). Applying the upgrade requires beating a DV15 Basic Tech Check. You don’t need to be a Tech to do this. Once added, the Bulletproof Shield permanently gains an SP of 4. The SP can be further increased by 1 using a Tech’s Upgrade Expertise (see CP:R page 148). The SP of the shield is depleted only when using the shield as cover and only reduces damage done to the shield’s HP.
+
+- name: BrutalCombat™ Shield
+  group: shields
+  where: Arm
+  sp: 25 HP
+  penalty: -2 MOVE while revved
+  cost: 500
+  rarity: Expensive
+  features: A shield and a Very Heavy Melee Weapon in one
+  lore: |-
+    Become the greatest combatant this side of the galaxy. Designed in partnership with SegoTari to emulate the titular ability of their newest release’s iconic final boss, this vortex-creating piece of equipment can transform any swindling-induced brawl into a one-sided affair. With the press of a button, the heavy reinforced blades blast off and spin dozens of times a second, providing not only a deadly weapon that slices and dices, but also protection against any onslaught. So, the next time you go into battle, be big, be bad, and be brutal.
+  text: |-
+    While being worn over one arm, this item blocks that arm’s ability to be used for Two-Handed Ranged Weapons. As an Action, this item can be folded out and revved up. Once revved, it will remain so until it is dropped, reduced to 0 HP, or until revved down as an Action. While revved, this item functions as a [Bulletproof Shield](#bulletproof-shield) with 25 HP and a One-Handed Very Heavy Melee Weapon which is permanently attached to the shield, but reduces the user’s MOVE by 2, to a minimum of 2. Additionally, while revved, the user cannot hold anything in that arm’s hand other than this item. Cannot be installed into a [Popup Shield](/cyberpunk/cyberware/cyberarms/#popup-shield).
+
+# Armor upgrades
+
+- name: Auto-Injector
+  group: armor-upgrades
+  fits: Any armor
+  cost: 500
+  rarity: Expensive
+  features: Injects you with a drug when your conditions are met
+  text: |-
+    Requires a linked [Agent](/cyberpunk/gear/#agent). If one or more pre-programmed conditions are met (set by the user), the auto-injector immediately injects the user with whatever drug is loaded in the auto-injector. This is usually paired with a biomonitor to prevent overdosing.
+
+- name: Cloaking Tech
+  group: armor-upgrades
+  fits: Any armor
+  cost: 1000
+  rarity: V. Expensive
+  features: +2 to Stealth for 5 minutes * Hide in plain sight at a -8
+  text: |-
+    This coating covers your armor in a reflective mesh that can be activated as an Action. While the Cloaking Tech is active, the wearer gains a +2 to Stealth and can hide in plain sight at a -8 (the +2 doesn’t add to it). This attachment’s effect lasts for a total of 5 minutes before it must be recharged during a 1 hour cooldown period. The Cloaking Tech can be deactivated without an Action.
+
+- name: Fire Treated Fabric
+  group: armor-upgrades
+  fits: Any armor
+  cost: 500
+  rarity: Expensive
+  features: Immune to Mild and Strong fire
+  text: |-
+    User gains immunity to Mild and Strong fire damage, excluding fire effects caused by Netrunning.
+
+- name: Flash Fabric
+  group: armor-upgrades
+  fits: Any armor
+  cost: 1000
+  rarity: V. Expensive
+  features: Goes off like a flashbang, once
+  text: |-
+    As an Action, you can activate the specially made fabric of this upgrade to cause your clothes to light up like a [flashbang](/cyberpunk/weapons/ammunition/#flashbang-ammunition). Must be linked to an [Agent](/cyberpunk/gear/#agent) to activate, and does not require a free hand to activate. Can only be activated once before needing to be repaired to use again.
+
+- name: Lightened Armorjack
+  group: armor-upgrades
+  fits: Body Armorjack under SP14, but not a suit for head and body
+  cost: 500
+  rarity: Expensive
+  features: 1 less Armor Penalty, down to -1
+  text: |-
+    Lightened Armorjack is an enhancement for any body-worn Armorjacks that provide less than 14 SP and are not purchased as two pieces simultaneously. This enhancement reduces the REF/DEX/MOVE penalty incurred by the Armorjack by 1 across the board to a minimum of -1. The [SkidRow Trench](#skidrow-trench) can take it too.
+
+    It works together with the [Armored Shoulder Rig](#armored-shoulder-rig) and the [Armored Thigh Rig](#armored-thigh-rig), which can still turn a -1 into no penalty.
+
+- name: Lightened Plating
+  group: armor-upgrades
+  fits: Heavy body armor with SP14 or more, but not a suit for head and body
+  cost: 2500
+  rarity: Luxury
+  features: 1 less Armor Penalty, down to -1
+  text: |-
+    Lightened Plating is an enhancement for any body-worn Heavy Armor that provides 14 SP or more and is not purchased as two pieces simultaneously. This enhancement reduces the REF/DEX/MOVE penalty incurred by the Heavy Armor by 1 across the board to a minimum of -1.
+
+    It works together with the [Armored Shoulder Rig](#armored-shoulder-rig) and the [Armored Thigh Rig](#armored-thigh-rig), which can still turn a -1 into no penalty.
+
+- name: Shock Absorption
+  group: armor-upgrades
+  fits: Any armor
+  cost: 500
+  rarity: Expensive
+  features: 1d6 less Electricity damage * You can take it more than once
+  text: |-
+    Reduces Electricity Damage by 1d6. (So roll 5d6 instead of 6d6.) This attachment may be taken multiple times for an additional effect.
+
+- name: Shock Weave
+  group: armor-upgrades
+  fits: Any armor
+  cost: 1000
+  rarity: V. Expensive
+  features: 6d6 to anyone in a grapple with you
+  text: |-
+    As an Action, you can activate newly installed shock frills that electrocute anyone you are in a grapple with for 6d6 damage, resisted normally by armor. The shock frills remain active for only one Turn before shutting down and needing to be recharged. Recharging the frills takes an hour with your armor off.
+
+- name: Thermal Damping
+  group: armor-upgrades
+  fits: Any armor
+  cost: 500
+  rarity: Expensive
+  features: Infrared doesn’t help anyone see you
+  text: |-
+    This upgrade reduces your thermal signature, the inner layers designed to capture and hide your body heat. Someone using Infrared vision has to see you like anyone without it, so in the dark, smoke or fog it doesn’t help them.
+
+# Fashion
+
+- name: Armored Shoulder Rig
+  group: fashion
+  cost: 1000
+  rarity: V. Expensive
+  features: Halves the REF penalty of your armor
+  lore: |-
+    Armor rig worn on the arm to assist the user with the weight from ballistic plates.
+  text: |-
+    Any REF skill penalties caused by heavy armor are reduced by half, rounding down. If the user is wearing armor with a -1 penalty, they are treated as having no penalty.
+
+- name: Armored Thigh Rig
+  group: fashion
+  cost: 1000
+  rarity: V. Expensive
+  features: Halves the MOVE penalty of your armor
+  lore: |-
+    Armor rig worn on the leg to assist the user with the weight from ballistic plates.
+  text: |-
+    Any MOVE penalties caused by heavy armor are reduced by half, rounding down. If the user is wearing armor with a -1 penalty, they are treated as having no penalty with MOVE.
+
+- name: MechaMan Smart Glove
+  group: fashion
+  cost: 500
+  rarity: Expensive
+  maker: Tokyo Dynamics
+  features: Subdermal Grip * One Option Slot for a Cyberarm or Cyberlimb option
+  lore: |-
+    You’re on the open road, being chased by a pack of GoGangers screaming for your blood. Slow down and they’ll recycle both you and your bike for parts. So, you pull your pistol from its holster, look back at the pack’s leader, extend your arm, and fire.
+
+    Luckily, you’re wearing a MechaMan Smart Glove from Tokyo Dynamics. It’s not just a stylish biking glove perfect for keeping a firm hold on your bike during crap weather. It also comes with a built-in Subdermal Grip. That means the Smart Glove’s always ready-set-go to enhance your aim and ensure your enemy hits the road the hard way.
+  text: |-
+    The MechaMan Smart Glove comes preinstalled with a [Subdermal Grip](/cyberpunk/cyberware/cyberarms/#subdermal-grip) and has 1 additional Option Slot for a Cyberarm or Cyberlimb option. When worn, the options stored in the glove can be accessed. Putting on a Smart Glove and taking one off is an Action. The cost to purchase and install a Cyberarm or Cyberlimb option into the Smart Glove is the same cost as doing so in a Cyberarm. Any options stored in a Cyberhand or meat hand the Smart Glove is worn over are inaccessible while the Smart Glove is being worn. A [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) is still required to make use of the Subdermal Grip. Cannot be concealed.
+
+- name: Wyzard Technologies Bionic Boots
+  group: fashion
+  cost: 1000
+  rarity: V. Expensive
+  maker: Wyzard Technologies
+  features: Two Option Slots for Cyberleg or Cyberlimb options in each boot
+  lore: |-
+    A pair of durable plasteel tech boots that reach up to your knees.
+  text: |-
+    Each Bionic Boot contains 2 Option Slots for Cyberleg or Cyberlimb options. When worn, the options stored in the boots can be accessed. Putting on a Bionic Boot or taking one off is an Action (it takes two Actions to wear or take off a pair). The cost to purchase and install a Cyberleg option into a Bionic Boot is the same as doing so in a Cyberleg. Options that must be paired need to be purchased twice and installed in both boots. Any options stored in a Cyberleg or meat leg that the Bionic Boot is being worn over are inaccessible while the boot is being worn. If a Tech upgrades Bionic Boots, both boots gain the benefit of the upgrade.
+
+- name: Smart Glasses
+  group: fashion
+  cost: 500
+  rarity: Expensive
+  features: Two Option Slots for Cybereye options, always paired
+  text: |-
+    Contains two Option Slots for Cybereye options. When worn, Smart Glasses give the user access to the benefits of these options. When Cybereye options are installed into the glasses, they always count as if they were paired, and it costs the same as installing the option once in a Cybereye. You can only wear a single pair at a time. Enthusiasts often replace the frames of their Smart Glasses with nicer ones, as they aren’t the prettiest out of the box.
+
+- name: Smart Lens
+  group: fashion
+  cost: 500
+  rarity: Expensive
+  features: One Option Slot for a Cybereye option
+  text: |-
+    Takes the form of either a contact lens or a monocle worn over the eye. A Smart Lens gives a user access to a single Option Slot for a Cybereye Option.
+
+    Installing a Cybereye Option into a Smart Lens costs the same as installing it into a Cybereye, and Options requiring pairing cannot be installed. You can only wear one Smart Lens per eye.
+
+- name: Smart Headphones
+  group: fashion
+  cost: 1000
+  rarity: V. Expensive
+  features: Two Option Slots for Cyberaudio options
+  text: |-
+    Headphones that contain two Option Slots for Cyberaudio options. When worn, Smart Headphones give the user access to the benefits of these options. You can only wear a single set of Headphones at a time.
+
+- name: Superflash Jacket
+  group: fashion
+  cost: 500
+  rarity: Expensive
+  style: Urban Flash
+  features: Goes off like a Flashbang Grenade
+  text: |-
+    A stylish Urban Flash jacket. As an Action, the wearer can destroy a replaceable 50eb (Costly) battery, converting it into 7 megacandela of blinding light. Treat the effect like a [Flashbang Grenade](/cyberpunk/weapons/ammunition/#flashbang-ammunition) going off centered on the jacket without the temporary Damaged Ear Critical Injury. Batteries sold separately.
+
+- name: SkidRow SuperSpur
+  group: fashion
+  cost: 50
+  rarity: Costly
+  maker: SkidRow Limited
+  features: +1 to Facedowns when you make an entrance
+  lore: |-
+    While technically an official product, the SuperSpur is not new technology, nor is it unique. Inspired by the boot-worn spurs of the old west, this modern take is not innovative in the slightest, but it’s a lot easier to get a hold of than the custom-forged ones Nomads won’t sell to outsiders. Regardless of origin, the iconic jingle-jangle these give off can elevate one’s entrance or presence in any environment. Unless you’re trying to be sneaky, but what self-respecting outlaw isn’t going to challenge their rival when the sun’s at its highest peak?
+  text: |-
+    This item can be equipped to one piece of Generic Chic or Nomad Leathers footwear. Once done, that piece of fashion, while worn, can provide a +1 to Facedowns if the GM feels that the user successfully manages to enhance their performance with the sound these give off.
+
+    However, while worn, at GM discretion, these can incur a -2 penalty to any Stealth Check made for the purposes of moving quietly. Also, anyone with a ‘real’ pair will likely sneer at you for being a copycat.

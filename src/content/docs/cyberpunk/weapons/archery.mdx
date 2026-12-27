@@ -1,0 +1,28 @@
+---
+title: Archery
+description: The server's own bows and crossbows for Cyberpunk RED.
+---
+
+import RangedTypes from '~/components/cyberpunk/RangedTypes.astro';
+import WeaponTable from '~/components/cyberpunk/WeaponTable.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
+
+{/* The weapons come from src/content/cyberpunk/weapons.yaml, and the plain ones from src/lib/cyberpunk/plain-weapons.ts. */}
+
+This is the plain one. It holds three [attachments](/cyberpunk/weapons/attachments/), and with a [Rebuild](/cyberpunk/weapons/attachments/#rebuilds) it can become a Power, Smart or Tech Weapon.
+
+<RangedTypes of="archery" />
+
+Open a weapon to read its rules.
+
+<WeaponTools />
+
+## Bows
+
+<WeaponTable type="bows" />
+
+## Crossbows
+
+<WeaponTable type="crossbows" />
+
+<p class="ab-table-note">Some of these are adapted from the Cyberpunk RED core book, Black Chrome and other official Cyberpunk RED releases.</p>

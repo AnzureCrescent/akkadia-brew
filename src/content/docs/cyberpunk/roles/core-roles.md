@@ -112,7 +112,7 @@ Grants immunity to penalties from the Seriously Wounded Wound State. Halves all 
 
 **Secondary Effect (DV19)**
 
-Upon the effect’s expiration, the user must succeed on a DV19 Resist Torture/Drugs Check or become Addicted. While Addicted, the beneficial primary effects of Painkillers and Morphine no longer work (the Quick-Fix function remains). When not under the effect, the user suffers a -4 penalty to all actions.
+Upon the effect’s expiration, the user must succeed on a DV19 Resist Torture/Drugs Check or become Addicted. While Addicted, the beneficial primary effects of [Painkillers](/cyberpunk/drugs/#painkiller) and Morphine no longer work (the Quick-Fix function remains). When not under the effect, the user suffers a -4 penalty to all actions.
 
 ### Norepinephrine
 

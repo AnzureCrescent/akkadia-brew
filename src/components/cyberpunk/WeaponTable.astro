@@ -40,7 +40,7 @@ const weapons = (await getWeapons(Astro.props.type)).map((w) => {
 		[['Cost', prices.map((p) => `${eb(p.cost)} (${p.rarity.replace('V.', 'Very')})`).join(', or ')], ...(w.maker ? [['Manufacturer', w.maker] as Field] : [])],
 		[['Class', w.class], ['Skill', w.skill], ['Range', w.range]],
 		[['Damage', w.damage], ['Capacity', w.capacity], ['ROF', w.rof], ['Hands', w.hands]],
-		[...(w.body ? [['Minimum BODY', w.melee || `${w.body}`.includes('mounted') ? w.body : `${w.body}, unless mounted`] as Field] : []), ...(w.reload ? [['Reload', w.reload] as Field] : [])],
+		[...(w.body ? [['Minimum BODY', w.melee || typeof w.body !== 'number' ? w.body : `${w.body}, unless mounted`] as Field] : []), ...(w.reload ? [['Reload', w.reload] as Field] : [])],
 		[['Alt. Firing Modes', w.modes]],
 	];
 	const extras: Field[][] = [

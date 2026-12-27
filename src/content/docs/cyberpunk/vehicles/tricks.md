@@ -3,11 +3,11 @@ title: Bikes, Skates and Boards
 description: Maneuvers and tricks for bicycles, inline skates and skateboards in Cyberpunk RED, with the DV of each one.
 ---
 
-Since bicycles are vehicles, they can perform maneuvers during combat. And, of course, there’s an entire culture of cyclists and skaters who use their wheels less for transportation and more for extreme sports competitions.
+Since [bicycles are vehicles](/cyberpunk/vehicles/land/#bicycles), they can perform maneuvers during combat. And, of course, there’s an entire culture of cyclists and skaters who use their wheels less for transportation and more for extreme sports competitions.
 
 Everything on this page is an Athletics Check, and that includes a bicycle’s maneuvers, which don’t use Drive Land Vehicle.
 
-If you fight on wheels, look at [Asphalt Flow](/cyberpunk/martial-arts/styles/#asphalt-flow), the martial arts style for bikes, skates and boards.
+If you fight on wheels, look at [Asphalt Flow](/cyberpunk/martial-arts/styles/#asphalt-flow), the martial arts style for bikes, skates and boards. You can buy the [skates and the skateboard](/cyberpunk/gear/#mobility) and [their upgrades](/cyberpunk/gear/#skate-board-and-scooter-upgrades) with the rest of the gear.
 
 ## Bicycle maneuvers
 

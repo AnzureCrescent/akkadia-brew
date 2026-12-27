@@ -1,0 +1,73 @@
+/* The app store (AppStore.astro). The store itself is black and quiet, because every tile is another company's sign: the
+   app's name in its own font and colors, from look: in apps.yaml. */
+@import '@fontsource/alfa-slab-one/latin-400.css';
+@import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource/archivo-black/latin-400.css';
+@import '@fontsource/baloo-2/latin-800.css';
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+@import '@fontsource/bowlby-one/latin-400.css';
+@import '@fontsource/bungee/latin-400.css';
+@import '@fontsource/chango/latin-400.css';
+@import '@fontsource/courier-prime/latin-700.css';
+@import '@fontsource/gloock/latin-400.css';
+@import '@fontsource/im-fell-english/latin-400.css';
+@import '@fontsource/italiana/latin-400.css';
+@import '@fontsource/playfair-display/latin-700.css';
+@import '@fontsource/quicksand/latin-700.css';
+@import '@fontsource/teko/latin-600.css';
+@import '@fontsource/vt323/latin-400.css';
+@import '@fontsource/yellowtail/latin-400.css';
+.zap{--z-line:#3a3d40;position:relative;margin:1.25rem 0 2.5rem;border:1px solid var(--z-line);background:#0b0c0d;color:#f2f2ee;font:400 1.0625rem/1.45 Barlow,sans-serif;container-type:inline-size;scroll-margin-top:calc(var(--sl-nav-height,3.5rem) + .5rem)}
+.zap *{box-sizing:border-box;margin:0}
+.zap [hidden]{display:none!important}
+.sl-markdown-content .zap a{color:inherit}
+.zap :is(button,input,select){border-radius:0;font:600 1rem/1.2 Barlow,sans-serif}
+.zap button{cursor:pointer}
+.zap :is(a,button,input,select):focus-visible{outline:3px solid #ff5a1f;outline-offset:2px}
+.zap article:focus{outline:none}
+
+.zap-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.5rem;padding:1rem}
+.zap-logo{font:400 2.6rem/1 'Archivo Black',sans-serif;letter-spacing:-.04em}
+.zap-find{display:flex;flex:1;justify-content:flex-end;gap:.5rem;min-width:0}
+.zap-find :is(input,select){min-width:0;min-height:2.6rem;padding:0 .8rem;border:1px solid #6b6f73;background:#0b0c0d;color:#f2f2ee}
+.zap-find input{flex:1;width:8rem;max-width:16rem;font-weight:400}
+.zap-find input::placeholder{color:#b4b8bb}
+
+.sl-markdown-content .zap section h2{margin:0;padding:1.1rem 1rem .7rem;border:0;border-top:1px solid var(--z-line);background:none;color:inherit;font:600 1.35rem/1.2 Barlow,sans-serif;text-transform:none!important;letter-spacing:0}
+.sl-markdown-content .zap section h2::after{display:none}
+.zap section ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.3rem 1rem;padding:0 1rem 1.5rem;list-style:none}
+.zap li a{display:flex;flex-direction:column;height:100%;text-decoration:none}
+.zap-tile{display:block}
+.zap-tile>*{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:0 5cqi;text-align:center;overflow:hidden}
+.zap-word{white-space:nowrap}
+.zap li a:hover .zap-tile{outline:3px solid #f2f2ee;outline-offset:2px}
+.zap-sum{margin-top:.55rem;line-height:1.3}
+.zap-price{margin-top:auto;padding-top:.3rem;font-weight:600}
+.zap .is-mine .zap-price::after{content:' · On your Agent';font-weight:400}
+.zap-none{padding:1rem}
+
+.zap article{padding:1rem 1rem 1.8rem}
+.zap-back{min-height:2.6rem;padding:0 .9rem 0 0;border:0;background:none;color:inherit}
+.zap-back:hover{text-decoration:underline}
+.zap-head{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:1.5rem;align-items:end;margin-top:.4rem}
+.sl-markdown-content .zap .zap-head h2{border:0;text-transform:none!important;letter-spacing:normal}
+.sl-markdown-content .zap .zap-head h2::after{display:none}
+.zap-buy p{font:600 1.75rem/1.2 Barlow,sans-serif}
+.zap-buy small{font-size:1.0625rem;font-weight:400}
+.zap-buy>:is(button,a){display:inline-flex;align-items:center;min-height:2.8rem;margin:.8rem .6rem 0 0;padding:0 1.5rem;border:2px solid #f2f2ee;background:#f2f2ee;color:#0b0c0d;font-weight:600;text-decoration:none}
+.zap .zap-buy>a,.zap-buy>button[aria-pressed='true']{background:none;color:#f2f2ee}
+.zap-buy>:is(button,a):hover{border-color:#ff5a1f}
+.zap-lore,.zap-rules{max-width:44rem;margin-top:1.4rem}
+.zap-lore{font-style:italic;color:#cfd2d4}
+.zap :is(.zap-lore,.zap-rules)>*+*{margin-top:.8rem}
+.zap-rules :is(ul,ol){padding-left:1.3rem}
+.sl-markdown-content .zap-rules table{display:table;width:100%;border:0;border-radius:0;border-collapse:collapse;background:none;font-size:1.0625rem}
+.sl-markdown-content .zap-rules :is(th,td){padding:.45rem .8rem .45rem 0!important;border:0;border-bottom:1px solid var(--z-line)!important;background:none!important;color:inherit!important;text-align:left;vertical-align:top}
+.sl-markdown-content .zap-rules :is(tr,thead){background:none!important}
+
+.zap-bar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:.1rem 1.5rem;padding:.7rem 1rem;background:#f2f2ee;color:#0b0c0d}
+.zap-bar b{flex:1;font-weight:600;white-space:nowrap}
+@container (max-width:44rem){.zap section ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:32rem){.zap section ul{grid-template-columns:repeat(2,minmax(0,1fr))}.zap-find{flex:0 0 100%}.zap-find input{max-width:none}.zap-head{grid-template-columns:minmax(0,1fr)}.zap-head .zap-tile{max-width:18rem}.zap-bar b{flex-basis:100%}}

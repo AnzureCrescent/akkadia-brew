@@ -471,8 +471,8 @@
           text: Gain Combat Number of 10.
       weapons:
         - name: BMG-500
-          skill: Autofire
-          damage: 2d6 (4)
+          skill: Heavy Weapons
+          damage: 5d6, or 2d6 (5)
           rof: 1
           ammo: 500
           quality: Standard
@@ -1856,8 +1856,8 @@
           text: No penalties from darkness, smoke or fog. Takes 2 Option Slots.
       weapons:
         - name: Militech Mk.31 HMG
-          skill: Autofire
-          damage: 4d6, up to 8d6
+          skill: Heavy Weapons
+          damage: 5d6, or up to 8d6
           rof: 1
           ammo: 100
           quality: Excellent
@@ -1874,7 +1874,7 @@
           ammo: None
           quality: Standard
   text: |-
-    Large-sized bipedal, heavy combat drone. Its Militech Mk.31 HMG spends 20 bullets each time it fires, and deals 4d6 damage plus 1d6 for each point you beat the DV by, up to 4. Reloading it takes two Actions.
+    Large-sized bipedal, heavy combat drone. Its Militech Mk.31 HMG can fire a single round for 5d6 damage. Its Autofire spends 20 bullets, and deals 4d6 damage plus 1d6 for each point you beat the DV by, up to 4. Reloading it takes two Actions.
 
 - name: Savannah Eagle
   maker: Zhirafa

@@ -734,7 +734,7 @@
   conceal: false
   features: Sets the target Strongly On Fire * Runs on Ultra9
   text: |-
-    It has a small fuel tank near the handle that can hold a full canister of Petrochem Nitro Ultra9 (see Black Chrome page 49) or similar fuel. As an Action, you can use up all the Ultra9 in the tank to light the weapon on fire for 1 minute. While it's on fire, if you damage a target through their armor using this weapon, you ignite the target Strongly On Fire. While ignited, targets take 4 damage to their HP at the end of their turns, until they spend an Action to put themselves out. If they were already on fire, this effect replaces one that would deal less damage.
+    It has a small fuel tank near the handle that can hold a full canister of [Petrochem Nitro Ultra9](/cyberpunk/gear/#petrochem-nitro-ultra9) or similar fuel. As an Action, you can use up all the Ultra9 in the tank to light the weapon on fire for 1 minute. While it's on fire, if you damage a target through their armor using this weapon, you ignite the target Strongly On Fire. While ignited, targets take 4 damage to their HP at the end of their turns, until they spend an Action to put themselves out. If they were already on fire, this effect replaces one that would deal less damage.
 
 - name: GunMart Rip’n Tear Chainsword
   type: very-heavy-melee
@@ -1049,229 +1049,6 @@
 
     On their next turn, the target can use an Action to try to pull it out with a DV13 First Aid Check. If they succeed, they take 2d6 damage. If they fail, or don't try, the charge detonates at the end of that turn: they take 4d6 damage and their armor loses 2 SP instead of the usual 1. Halve the target's SP against either one.
 
-- name: Arachno-foam Launcher
-  type: heavy-weapons
-  lore: |-
-    This device electrifies and vaporises the Arachnid Grenades fluid to change its properties, then ejects the resulting foam in one spot. In this state, the adhesive hardens in a fraction of a second.
-  cost: 500
-  rarity: Expensive
-  class: Exotic Grenade Launcher
-  skill: Heavy Weapons
-  range: Grenade Launcher
-  damage: "None"
-  capacity: 6
-  rof: 1
-  hands: 2
-  conceal: false
-  features: Creates Thick Foam on hit * Can only load Arachnid Grenades
-  text: |-
-    It can only fire [Arachnid Grenades](/cyberpunk/weapons/ammunition/#arachnid-grenade). When launched in this fashion, the Arachnid Grenade’s explosion covers a 2 m by 2 m square with Thick Foam Cover (15 HP). Anyone hit by the foam is grappled by it, and cannot use their Move Action or two-handed weapons, taking -2 to all Actions.
-
-    The grapple ends when the foam is destroyed or one minute passes, after which the Cover crumbles to dust. Escaping the foam requires a DV15 Brawling Check that can be attempted by the target or anyone in melee range as an Action.
-
-- name: Electro-Smoke Launcher
-  type: heavy-weapons
-  lore: |-
-    A weapon that uses one of a kind unique ammunition with unusual properties normally unseen in EMP weaponry. Due to its prototype nature, it’s highly susceptible to malfunctions.
-  cost: 1000
-  rarity: V. Expensive
-  class: Poor Quality Exotic Grenade Launcher
-  skill: Heavy Weapons
-  range: Grenade Launcher
-  damage: EMP
-  capacity: 5
-  rof: 1
-  hands: 2
-  conceal: false
-  features: Creates smoke that forces prolonged area of effect EMP
-  text: |-
-    It is only capable of firing its own unique EMP Ammunition, which obscures a 10 m/yd by 10 m/yd area with smoke sparking with electricity for a minute on impact. The typical penalty for trying to perform a task obscured by smoke is -4.
-
-    Anyone within the electrified smoke must attempt to beat a DV13 Cybertech Check each Round as if hit by an EMP (see CP:R page 345). This ammunition costs the same as typical EMP Ammunition does, and can only be fired by the Electro-Smoke Launcher.
-
-- name: Target Lock Rocket Launcher
-  type: heavy-weapons
-  lore: |-
-    An alternative take on smart weapons systems, born out of eternal corporate arms race. Instead of trying to hit a target on their own, weapon tries to aim exactly where the user thinks of hitting.
-  cost: 5000
-  rarity: Luxury
-  class: Excellent Quality Exotic Rocket Launcher
-  skill: Heavy Weapons
-  range: Rocket Launcher
-  damage: "8d6"
-  capacity: 1
-  rof: 1
-  hands: 2
-  conceal: false
-  attachments: Smartgun Link, permanently installed
-  features: Roll double d10, choose higher result * No second chance
-  text: |-
-    It can only fire Smart Rockets. The weapon will not function unless its user has [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) Cyberware and is connected (via [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip)).
-
-    Whenever attacking with this weapon, you roll two d10s and choose the higher result to hit before applying LUCK. Despite using Smart Ammunition, it cannot trigger a second chance feature.
-
-- name: High Calibre Chain-gun
-  type: heavy-machine-guns
-  lore: |-
-    How high calibre exactly? Well, it’s a belt fed with .50 BMG rounds. Ammo capacity leaves much to one’s desire, but once you manage the excessive recoil, you have a final say in a world of automatic infantry weapons. It’s a common practice for Pilots to extend its magazine right after buying one.
-  cost: 10000
-  rarity: Super Luxury
-  class: Exotic Assault Rifle
-  skill: Autofire
-  range: Assault Rifle
-  damage: "3d6 (4)"
-  capacity: 20
-  rof: 1
-  hands: 2
-  body: 15
-  reload: 2 Actions, over 2 Turns
-  modes: Autofire (4)
-  conceal: false
-  features: BODY 15 or higher * Reloaded in 2 Turns * Autofire only
-  text: |-
-    It can only be fired using Autofire and it cannot make Aimed Shots or fire in single shot. If you hit, you roll 3d6 for damage, and multiply it by the amount you beat the DV to hit your target, up to a maximum of 4.
-
-- name: Autocannon
-  type: heavy-machine-guns
-  lore: |-
-    When your target is really heavily armoured, you need really heavy bullets to destroy it. Do your .50 BMG rounds aren’t cutting it anymore? Good thing is you can go bigger, and hit them with extreme firepower. Once you go ACPA you never go small. Think big, and get yourself a 20mm autocannon.
-  cost: 20000
-  rarity: Super Luxury
-  class: Exotic Assault Rifle
-  skill: Autofire
-  range: Assault Rifle
-  damage: "3d6 (4) +10"
-  capacity: 20
-  rof: 1
-  hands: 2
-  body: 19
-  reload: 2 Actions, over 2 Turns
-  modes: Autofire (4)
-  conceal: false
-  features: BODY 19 or higher * Reloaded in 2 Turns * Autofire only
-  text: |-
-    It can only be fired using Autofire and it cannot make Aimed Shots or fire in single shot. If you hit, you roll 3d6 for damage, and multiply it by the amount you beat the DV to hit your target, up to a maximum of 4. Then you add a flat +10 damage.
-
-- name: Napalm Caster
-  type: heavy-weapons
-  lore: |-
-    You thought whatever UrbanTech was cooking was big enough? Well, there’s always a bigger fish, or a flamethrower for that matter. This massive incendiary device spew a literal jet of fire, bursting Napalm that instantly adheres to all unlucky targets in far greater range than usual. Possession is a crime.
-  cost: 5000
-  rarity: Luxury
-  class: Exotic Grenade Launcher
-  skill: Heavy Weapons
-  range: Grenade Launcher
-  damage: "4d6"
-  capacity: 4
-  rof: 1
-  hands: 2
-  body: 11
-  reload: 2 Actions, over 2 Turns
-  conceal: false
-  features: BODY 11 or higher * Reloaded in 2 Turns * Always ignites Deadly On Fire
-  text: |-
-    Mechanically, it’s a Grenade Launcher that can only fire Incendiary Grenades (ammunition cost is the same). On a hit, targets suffer 4d6 damage instead of 6d6 and are ignited Deadly On Fire (6 damage at the end of the turn) even if no damage was dealt. Multiple instances of this effect cannot stack. Damage dealt by this weapon cannot cause a Critical Injury.
-
-- name: Anti-Tank Rocket System
-  type: heavy-weapons
-  lore: |-
-    Infantry carried missile launcher designed to destroy highly armoured targets with sheer devastating firepower. Surprisingly small, for its punch. Ammunition for this thing isn’t exactly easy to come by, but since you already have five thousands to spare why not double down and stock up for future?
-  cost: 5000
-  rarity: Luxury
-  class: Exotic Rocket Launcher
-  skill: Heavy Weapons
-  range: Rocket Launcher
-  damage: "10d6"
-  capacity: 1
-  rof: 1
-  hands: 2
-  body: 11
-  reload: 2 Actions, over 2 Turns
-  conceal: false
-  features: BODY 11 or higher * Reloaded in 2 Turns * Unique ammunition
-  text: |-
-    It uses unique proprietary rockets worth 500eb.
-
-- name: Drummed U-56 Cowboy
-  type: heavy-weapons
-  lore: |-
-    The U-56 Cowboy Grenade Launcher beloved by heavy hitters has a single design flaw, that is you have to reload it sooner than later, and almost certainly at the wrong time. This rebuild increases the weight extensively, but provides ludicrous ammo capacity.
-  cost: 10000
-  rarity: Super Luxury
-  class: Exotic Grenade Launcher
-  skill: Heavy Weapons
-  range: Grenade Launcher
-  damage: "6d6"
-  capacity: 12
-  rof: 2
-  hands: 2
-  body: 15
-  reload: 2 Actions, over 2 Turns
-  conceal: false
-  features: BODY 15 or higher * Reloaded in 2 Turns * Can fire all Grenade Ammunition
-  text: |-
-    Despite being an Exotic Weapon, it is capable of firing all forms of Grenade Ammunition.
-
-- name: Dual Anti-Tank Rocket System
-  type: heavy-weapons
-  lore: |-
-    Advanced, or rather doubled version of a rocket launcher designed to kill tanks. Using revolutionary revolver magazine, it can shoot twice before reloading. What’s better than a big ass rocket that can blow up armoured vehicles? Two big ass rocket that can blow up armoured vehicles!
-  cost: 10000
-  rarity: Super Luxury
-  class: Exotic Rocket Launcher
-  skill: Heavy Weapons
-  range: Rocket Launcher
-  damage: "10d6"
-  capacity: 2
-  rof: 1
-  hands: 2
-  body: 15
-  reload: 2 Actions, over 2 Turns
-  conceal: false
-  features: BODY 15 or higher * Reloaded in 2 Turns * Unique ammunition
-  text: |-
-    It uses unique proprietary rockets worth 500eb.
-
-- name: Overclocked U-56 Cowboy
-  type: heavy-weapons
-  lore: |-
-    It’s uh, yeah, it’s a U-56 alright. At least that’s what its serial number states. Listen, at this point the weapon has been modified so much, it has lost nearly all its original parts. Both the hardware and software were jailbroken and rebuilt for even more raw firepower. Overkill much?
-  cost: 20000
-  rarity: Super Luxury
-  class: Exotic Grenade Launcher
-  skill: Heavy Weapons
-  range: Grenade Launcher
-  damage: "6d6"
-  capacity: 12
-  rof: 3
-  hands: 2
-  body: 19
-  reload: 2 Actions, over 2 Turns
-  conceal: false
-  features: BODY 19 or higher * Reloaded in 2 Turns * Can fire all Grenade Ammunition
-  text: |-
-    Despite being an Exotic Weapon, it is capable of firing all forms of Grenade Ammunition.
-
-- name: Anti-Tank Rocket Salvo
-  type: heavy-weapons
-  lore: |-
-    More of an encampment gun at this point, but that never stopped the heaviest powered troops, didn’t it? The weapon was fitted with rapid succession fire system that ensures equally rapid target acquisition with virtually no recoil. What there’s more to ask for? A tank?
-  cost: 20000
-  rarity: Super Luxury
-  class: Exotic Rocket Launcher
-  skill: Heavy Weapons
-  range: Rocket Launcher
-  damage: "10d6"
-  capacity: 2
-  rof: 2
-  hands: 2
-  body: 19
-  reload: 2 Actions, over 2 Turns
-  conceal: false
-  features: BODY 19 or higher * Reloaded in 2 Turns * Unique ammunition
-  text: |-
-    It uses unique proprietary rockets worth 500eb for a single rocket.
-
 - name: Anti-Material Railgun
   type: railguns
   lore: |-
@@ -1288,9 +1065,9 @@
   body: 11
   reload: 2 Actions, over 2 Turns
   conceal: false
-  features: BODY 11 or higher * Reloaded in 2 Turns * Ignores armour lower than SP13
+  features: BODY 11 or higher * Reloaded in 2 Turns * Ignores armor lower than SP13
   text: |-
-    It is incapable of Aimed Shots. Damage dealt by this weapon ignores the target’s armour entirely if it is lower than SP13. Armour with a higher SP is still interacted with as normal.
+    You can’t make Aimed Shots with it. Its damage ignores the target’s armor entirely if it’s lower than SP13. Armor with SP13 or higher works as normal.
 
 - name: Metal Storm Railgun
   type: railguns
@@ -1308,9 +1085,9 @@
   body: 11
   reload: 2 Actions, over 2 Turns
   conceal: false
-  features: BODY 11 or higher * Reloaded in 2 Turns * Ignores armour lower than SP7
+  features: BODY 11 or higher * Reloaded in 2 Turns * Ignores armor lower than SP7
   text: |-
-    Damage dealt by this weapon ignores the target’s armour entirely if it is lower than SP7. Armour with a higher SP is still interacted with as normal. This weapon uses unique ammunition which costs the same as Armour Piercing Ammunition.
+    Its damage ignores the target’s armor entirely if it’s lower than SP7. Armor with SP7 or higher works as normal. It can only load its own ammunition, which costs the same as [Armor-Piercing Ammunition](/cyberpunk/weapons/ammunition/#armor-piercing-ammunition).
 
 - name: Low Calibre Railgun
   type: railguns
@@ -1330,7 +1107,7 @@
   conceal: false
   features: BODY 15 or higher * Reloaded in 2 Turns * Ignores the first 10 SP
   text: |-
-    It is incapable of Autofire and Aimed Shots. It ignores the target’s first 10 SP. It uses unique ammo bought for 500eb (Expensive) for 8 projectiles.
+    You can’t use Autofire or make Aimed Shots with it. It ignores the first 10 SP of the target’s armor. It can only load its own ammunition, which costs 500eb (Expensive) for 8 rounds.
 
 - name: Anti-Tank Railgun
   type: railguns
@@ -1350,7 +1127,7 @@
   conceal: false
   features: BODY 15 or higher * Reloaded in 2 Turns * Ignores the first 10 SP
   text: |-
-    It is incapable of Aimed Shots. It ignores the target’s first 10 SP. It uses unique ammo bought for 500eb (Expensive) for 5 projectiles.
+    You can’t make Aimed Shots with it. It ignores the first 10 SP of the target’s armor. It can only load its own ammunition, which costs 500eb (Expensive) for 5 rounds.
 
 - name: Tank Railgun
   type: railguns
@@ -1370,7 +1147,7 @@
   conceal: false
   features: BODY 19 or higher * Reloaded in 2 Turns * Ignores the first 10 SP
   text: |-
-    It is incapable of Aimed Shots. It ignores the target’s first 10 SP. It uses unique ammo bought for 500eb for a single projectile.
+    You can’t make Aimed Shots with it. It ignores the first 10 SP of the target’s armor. It can only load its own ammunition, which costs 500eb for each round.
 
 - name: Pulse Railgun
   type: railguns
@@ -1388,9 +1165,11 @@
   body: 19
   reload: 2 Actions, over 2 Turns
   conceal: false
-  features: BODY 19 or higher * Reloaded in 2 Turns * Ignores the first 10 SP * DV15 EMP
+  features: BODY 19 or higher * Reloaded in 2 Turns * Ignores the first 10 SP * Shuts down cyberware and electronics
   text: |-
-    It is incapable of Autofire and Aimed Shots. On a hit it ignores the target’s first 10 SP, and forces the target to try to beat a DV15 Cybertech Check as if hit by a Microwaver (see CP:R page 348). It uses unique ammo bought for 1,000eb (Expensive) for 4 projectiles.
+    You can’t use Autofire or make Aimed Shots with it. It ignores the first 10 SP of the target’s armor. It can only load its own ammunition, which costs 1,000eb (Expensive) for 4 rounds.
+
+    Anyone you hit also has to beat a DV15 Cybertech Check, or the GM chooses two pieces of their cyberware or carried electronics to stop working for a minute, like with a [Microwaver](/cyberpunk/weapons/handguns/#microwaver).
 
 - name: Rhinemetall EMG-85 Railgun
   type: railguns
@@ -1639,7 +1418,7 @@
   capacity: 6
   rof: 1
   hands: 1
-  body: 10
+  body: '10'
   conceal: false
   slots: 3
   attachments: ETE Rebuild
@@ -1721,7 +1500,7 @@
   conceal: true
   features: No damage * Acid paint balls lower SP
   text: |-
-    It fires paint balls, which deal no damage. You can fill them with acid instead of paint. An acid paint ball still deals no damage, but every hit lowers the SP of the target’s armor in the location you hit by 1. Ammunition costs the same as for a normal Medium Pistol, even if it’s filled with acid.
+    It fires paint balls, which deal no damage. You can fill them with acid instead of paint. An acid paint ball still deals no damage, but every hit lowers the SP of the target’s armor in the location you hit by 1. Ammunition costs the same as for a normal Medium Pistol, even if it’s filled with acid. It can also fire [Doberman 500 Marking Scent](/cyberpunk/gear/#doberman-500-marking-scent).
 
 - name: Dai Lung Streetmaster
   type: medium-pistols
@@ -4850,7 +4629,7 @@
   attachments: Poor Quality Net Launcher that can’t be removed
   features: Shotgun Shell * Also a Net Launcher
   text: |-
-    Its Poor Quality [Net Launcher](/cyberpunk/weapons/ranged/#pursuit-security-net-launcher) holds 2 nets, has ROF 1 and uses the Shoulder Arms Skill and the range table for slugs, but it can’t hit a target more than 25 m/yds away. Its nets work like the ones of any Net Launcher, and only one can grapple a target at a time.
+    Its Poor Quality [Net Launcher](/cyberpunk/weapons/shoulder-arms/#pursuit-security-net-launcher) holds 2 nets, has ROF 1 and uses the Shoulder Arms Skill and the range table for slugs, but it can’t hit a target more than 25 m/yds away. Its nets work like the Pursuit Security ones, and only one can grapple a target at a time.
 
 - name: Faisal’s “Dragonfire” Flamethrower
   type: shotguns
@@ -4871,7 +4650,7 @@
 
     Its damage can’t cause a Critical Injury, and you can’t make Aimed Shots with it.
 
-    Instead of Shells, it uses canisters of Petrochem Nitro Ultra9 (see Black Chrome page 49) or similar fuel. Each one is enough for 10 shots, and it feeds straight into the weapon, which has no magazine. Reloading it takes 1 Action.
+    Instead of Shells, it uses canisters of [Petrochem Nitro Ultra9](/cyberpunk/gear/#petrochem-nitro-ultra9) or similar fuel. Each one is enough for 10 shots, and it feeds straight into the weapon, which has no magazine. Reloading it takes 1 Action.
 
 - name: Faisal’s OnlyChance
   type: shotguns
@@ -5151,7 +4930,7 @@
   capacity: 12
   rof: 1
   hands: 2
-  body: 9, or paired Cyberarms
+  body: 9, paired Cyberarms or mounted
   reload: 2 Actions, over 2 Turns
   modes: Shotgun Shell
   conceal: false
@@ -6417,25 +6196,6 @@
 
     Its shots are silent. You can’t use Autofire or Suppressive Fire with it. Its capacity can’t be expanded by any means.
 
-- name: Tsunami Arms Helix
-  type: assault-rifles
-  cost: 5000
-  rarity: Luxury
-  class: Exotic Assault Rifle
-  skill: Autofire
-  range: Assault Rifle
-  damage: "2d6 (5)"
-  capacity: 40
-  rof: 1
-  hands: 2
-  body: 11
-  reload: 2 Actions, over 2 Turns
-  modes: Autofire (5)
-  conceal: false
-  features: BODY 11 or higher * Reloaded in 2 Turns * Autofire (5) only, with 20 bullets
-  text: |-
-    It can only be fired using Autofire, and it can’t make Aimed Shots or fire in Single Shot. Each Attack uses 20 bullets instead of 10. If you hit, you roll 2d6 for damage and multiply it by the amount you beat the DV by, up to a maximum of 5.
-
 - name: Tsunami Arms Kyubi
   type: assault-rifles
   cost: 2000
@@ -6908,3 +6668,1399 @@
   features: Tech Weapon * Shoots through Thick Cover while charged
   text: |-
     It comes with a [Tech Rebuild](/cyberpunk/weapons/attachments/#tech-rebuild). While it’s charged, it can also shoot through Thick Cover, and its scope shows you simple outlines of the targets behind it.
+
+- name: Arasaka Origami
+  type: bows
+  lore: |-
+    The Arasaka Origami, aka the ninja special, is a recurve bow with spring-loaded action that allows it to be folded and unfolded with a flick of the wrist.
+  cost: 200
+  rarity: Premium
+  class: Bow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: true
+  slots: 3
+  features: Arrows * Can be concealed when folded
+  text: |-
+    You can fold or unfold it without an Action, and it can only be concealed while it’s folded.
+
+- name: Eagletech Bearcat
+  type: bows
+  lore: |-
+    A recurve bow made out of high-strength composites, maximizing the power-to-weight ratio for better performance with every pull of the bowstring.
+  cost: 500
+  rarity: Expensive
+  class: Excellent Quality Bow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 3
+  features: Arrows
+
+- name: Eagletech Predator
+  type: bows
+  cost: 1000
+  rarity: V. Expensive
+  class: Excellent Quality Exotic Bow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "5d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  body: '10'
+  conceal: false
+  features: Arrows * BODY 10 or higher * 5d6 damage * Loads Non-Basic Ammunition
+  text: |-
+    Despite being Exotic, it can load Non-Basic Ammunition.
+
+- name: Eagletech Tigercat
+  type: bows
+  lore: |-
+    A compound bow with computerized targeting built in to help chipped-in archers hit the bullseye every time.
+  cost: 1000
+  rarity: V. Expensive
+  class: Excellent Quality Bow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 1
+  attachments: Smartgun Link
+  features: Arrows * +1 to hit when connected
+
+- name: Eagletech Tomcat
+  type: bows
+  lore: |-
+    A professional compound bow, perfect for target shooting or silent assassination.
+  cost: 100
+  rarity: Premium
+  class: Bow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 1
+  features: Arrows
+
+- name: Furtive Steppe
+  type: bows
+  cost: 500
+  rarity: Expensive
+  class: Exotic Bow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "3d6"
+  capacity: "N/A"
+  rof: 2
+  hands: 2
+  conceal: false
+  features: Arrows * ROF 2 * Loads Non-Basic Ammunition
+  text: |-
+    Despite being Exotic, it can load Non-Basic Ammunition.
+
+- name: GunMart Hawk’s Eye
+  type: bows
+  lore: |-
+    GunMart studied the Arasaka Origami and wondered what would happen if you made it roughly twenty-per-cent less awesome. The result is the GunMart Hawk’s Eye.
+  cost: 100
+  rarity: Premium
+  class: Poor Quality Bow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: true
+  slots: 3
+  features: Arrows * Can be concealed when folded
+  text: |-
+    You can fold or unfold it without an Action, and it can only be concealed while it’s folded.
+
+- name: GunMart Sherwood
+  type: bows
+  lore: |-
+    A cheap fiberglass bow with an easily worn plastic grip. What else can you expect from GunMart?
+  cost: 50
+  rarity: Costly
+  class: Poor Quality Bow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 3
+  features: Arrows
+
+- name: Hello Cutie Longbow of Piercing Hearts
+  type: bows
+  lore: |-
+    Who needs bullets when you can deliver your affection the old-fashioned way? Each arrow is a love letter, and the postman is death. Comes with a matching, and very stylish, quiver!
+
+    It’s made from a bright pink, high-tensile polymer. The riser is shaped like a stylized heart, and the limbs are adorned with holographic decals of blooming roses.
+  cost: 1000
+  rarity: V. Expensive
+  class: Exotic Bow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Arrows * Its own Heartseeker Arrows ablate 2 SP
+  text: |-
+    As well as normal Arrows, it can fire its own Heartseeker Arrows, which ablate armor by 2 instead of 1. It comes with a quiver of 12, and another one costs 100eb (Premium).
+
+- name: Scarlet Blackbow (As seen in Elflines Online)
+  type: bows
+  lore: |-
+    A premium cosplay recreation of the popular Scarlet Blackbow from Elflines Online. It really works and plays sounds from the game when drawn to full extension! Makes a great gift for the elf in your life.
+  cost: 50
+  rarity: Costly
+  class: Poor Quality Exotic Bow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Arrows * Destroys itself and shocks you on a 1
+  text: |-
+    It comes with a quiver of 6 Arrows of [Rubber Ammunition](/cyberpunk/weapons/ammunition/#rubber-ammunition).
+
+    Whenever you roll a Critical Failure (a 1) when you fire it, it destroys itself beyond repair, and its battery pack electrocutes you. You take 6d6 damage, which your armor soaks as normal.
+
+- name: Wheelbow Precision Hunter
+  type: bows
+  maker: Eagletech
+  lore: |-
+    Specifically designed for Biotechnica’s Reclamation Forest Protection Division (RFPD), the Wheelbow incorporates rapid-cycling technology from top of the line revolvers into a specially designed magazine that can store auto-telescoping arrows. Akin to a Militech IFV’s autoloader, these arrows are fed directly into the bow string perfectly every single time, improving fire rate and overall style.
+  cost: 2500
+  rarity: Luxury
+  class: Excellent Quality Bow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: 6
+  rof: "2, or 1 with fewer than 2 Arrows in the magazine"
+  hands: 2
+  conceal: false
+  slots: 1
+  attachments: Smartgun Link, its own Drum Magazine
+  features: Arrows * ROF 2 while its magazine lasts * Load it with a mix of ammunition * +1 to hit when connected
+  text: |-
+    Unlike other Bows, it has a Drum Magazine, which holds 6 Arrows of any type. You can load it with up to three different types of ammunition, and every time you fire it you choose which one.
+
+    While there are at least 2 Arrows in its Drum Magazine, it has ROF 2. Once the Drum Magazine is empty, the bow has ROF 1 until you spend an Action to reload it.
+
+- name: Eagletech Arbalest
+  type: crossbows
+  lore: |-
+    The latest version of the Eagletech Arbalest trades power for accuracy by adding a smart targeting system. Rumor has it Biotechnica’s rangers favor the Arbalest exclusively, pairing it with sedative arrows to bring down experimental wildlife.
+  cost: 1000
+  rarity: V. Expensive
+  class: Excellent Quality Crossbow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 1
+  attachments: Smartgun Link
+  features: Arrows * +1 to hit when connected
+
+- name: Eagletech “Manticore” Repeating Crossbow
+  type: crossbows
+  cost: 2000
+  rarity: Luxury
+  class: Excellent Quality Exotic Crossbow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: 10
+  rof: "1, or 2 if you fired it in the previous Round"
+  hands: 2
+  reload: 2 Actions, over 2 Turns
+  conceal: false
+  features: Arrows * ROF 2 if you keep firing * Reloaded in 2 Turns
+  text: |-
+    If you fired it in the previous Round, it has ROF 2. Unlike other Crossbows, it has a magazine of 10 Arrows, and you only reload it when they run out.
+
+- name: Eagletech Scorpion
+  type: crossbows
+  lore: |-
+    A giant of a crossbow, so powerful it comes standard with a cocking winch. Those rare Solos who prefer old-world style over firearms substance swear by the Scorpion.
+  cost: 500
+  rarity: Expensive
+  class: Excellent Quality Crossbow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 3
+  features: Arrows
+
+- name: Eagletech Stryker
+  type: crossbows
+  lore: |-
+    The gold standard in sports crossbows, used by competition shooters everywhere to ensure an even playing field, where skill matters more than how much you spend on gear.
+  cost: 100
+  rarity: Premium
+  class: Crossbow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 3
+  features: Arrows
+
+- name: Eagletech Survivalist
+  type: crossbows
+  lore: |-
+    The Eagletech Survivalist is a combination rifle and crossbow rolled into one impressive piece of kit. The bow components are built into the middle section of the assault rifle, giving the weapon the appearance of a larger crossbow. The rifle barrel runs above and parallel to the arrow track, allowing for faster firing. Arrows are loaded directly into the arrow track, which automatically draws them back. The ammo clip for the assault rifle slides into the stock of the weapon to cut down on weight.
+
+    The Eagletech Survivalist was originally marketed to hunters and wilderness guides, and it initially sold only modestly. Sales picked up as ammunition shortages struck the northern territories of the Americas, leading more Nomads and other wilderness types to turn to reliable crossbows to solve their lack-of-bullet woes. Nowadays, you can find many of these weapons second-hand floating around the Night Markets.
+  cost: 500
+  rarity: Expensive
+  class: Exotic Crossbow and Assault Rifle
+  skill: Archery
+  range: Bows & Crossbows, or Assault Rifle as a rifle
+  damage: "4d6, or 5d6 as a rifle"
+  capacity: "10 as a rifle"
+  rof: 1
+  hands: 2
+  conceal: false
+  attachments: Sniping Scope
+  features: Arrows * Crossbow and assault rifle in one * No Autofire or Suppressive Fire * Loads Non-Basic Ammunition
+  text: |-
+    It’s a Crossbow and an Assault Rifle in one. As a rifle, it holds 10 rounds, and even though it fires bullets, you use the Archery Skill instead of Shoulder Arms. You can’t use Autofire or Suppressive Fire with it.
+
+    Both of them use its Sniping Scope and, despite being Exotic, can load Non-Basic Ammunition.
+
+- name: Everest VentureWare Mountaineer
+  type: crossbows
+  lore: |-
+    When you’re hunting in high areas, there’s always a chance the ground will crumble beneath your feet. Don’t panic. Just use the Mountaineer’s undermounted grapple and you’ll swing to safety and get back to bagging the ultimate game.
+  cost: 200
+  rarity: Premium
+  class: Crossbow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 2
+  attachments: Grapple Gun Underbarrel
+  features: Arrows * Built-in grapple gun
+
+- name: GunMart Hunter
+  type: crossbows
+  lore: |-
+    GunMart delivers the “best” of both worlds with the Hunter by combining the plasticized engineering you’d expect from a kid’s toy with the deadly potential of an actual weapon. If that sounds good, you should probably grow a sense of cynicism about marketing.
+  cost: 50
+  rarity: Costly
+  class: Poor Quality Crossbow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 3
+  features: Arrows
+
+- name: GunMart Midnight Hunter
+  type: crossbows
+  lore: |-
+    The GunMart Midnight Hunter is the same piece of junk as the Hunter but comes with a nightvision scope to make your dreams of hunting under the moon a reality.
+  cost: 550
+  rarity: Expensive
+  class: Poor Quality Crossbow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 2
+  attachments: Infrared Nightvision Scope
+  features: Arrows * No penalties for darkness, smoke or fog
+
+- name: Hand Crossbow
+  type: crossbows
+  cost: 100
+  rarity: Premium
+  class: Exotic Crossbow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "3d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 1
+  conceal: true
+  features: Arrows * One-Handed * Silent * Loads Non-Basic Ammunition
+  text: |-
+    Its shots are silent. Despite being Exotic, it can load Non-Basic Ammunition.
+
+- name: SlamDance “Ripper” Saw Launcher
+  type: crossbows
+  cost: 1000
+  rarity: V. Expensive
+  class: Poor Quality Exotic Crossbow
+  skill: Heavy Weapons
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Fires its own saw blades * Ignores half of their armor
+  text: |-
+    Instead of Arrows, it fires its own SlamDance “DiscBlade” circular saw blades, which ignore half of the target’s armor on a hit. It comes with 5 of them, and 5 more cost 500eb (Expensive). You can use them again if you recover them.
+
+- name: Volture Kinetic Slinger
+  type: crossbows
+  maker: Eagletech
+  lore: |-
+    When press questioned Eagletech’s decision to copy the arm brace tech from a Militech Perseus, the ammo of Sanroo’s ModBall Gun, and put them into an autoloading, winch-fed, orb-firing revolver slingshot, they offered no comment. When targets of the Volture get nailed by its specialized tech-marbles that grow in a nanomachine vat, they also tend to be left speechless and gasping for air.
+  cost: 1500
+  rarity: V. Expensive
+  class: Excellent Quality Exotic Crossbow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  capacity: 6
+  rof: 1
+  hands: 1
+  conceal: false
+  attachments: Short Scope, its own Drum Magazine that can’t be removed
+  features: One-Handed * Fires BattleOrbs with six different effects * Load it with a mix of ammunition
+  text: |-
+    Unlike other Crossbows, it has a Drum Magazine, which holds 6 rounds and takes an Action to reload. You can load it with up to six different types of ammunition, and every time you fire it you choose which one.
+
+    It can only load its own ammunition, BattleOrbs. Unlike Arrows, you can’t recover them, because they’re destroyed on impact.
+
+    | BattleOrb | What it does | Cost | To make it |
+    | --- | --- | --- | --- |
+    | Electro | Works like [EMP Ammunition](/cyberpunk/weapons/ammunition/#emp-ammunition), but only on the target you hit. | 20eb (Everyday) | 19eb, DV15 |
+    | Multicolor | Works like [Rubber Ammunition](/cyberpunk/weapons/ammunition/#rubber-ammunition), but it still ablates armor. | 5eb (Dirt Cheap) | 4eb, DV9 |
+    | NapTime | Works like [Sleep Ammunition](/cyberpunk/weapons/ammunition/#sleep-ammunition), but the target is Unconscious for 15 seconds (5 Rounds) instead of 1 minute. | 20eb (Everyday) | 19eb, DV15 |
+    | Omega | Works like [Fragmentation Flechette Ammunition](/cyberpunk/weapons/ammunition/#fragmentation-flechette-ammunition), but deals 3d6 damage instead of 4d6. | 50eb (Costly) | 25eb, DV17 |
+    | Spicy | Works like [Teargas Ammunition](/cyberpunk/weapons/ammunition/#teargas-ammunition), but only on the target you hit. | 10eb (Cheap) | 9eb, DV13 |
+    | Thermo | Works like [Incendiary Ammunition](/cyberpunk/weapons/ammunition/#incendiary-ammunition), but the target is Strongly On Fire (4 damage per Turn). | 20eb (Costly) | 19eb, DV15 |
+
+    Anyone who isn’t a Tech can make BattleOrbs with a BattleOrb Synthesizer, which costs 100eb (Premium), as if they were a Tech with Fabrication Expertise 2. Each one takes 1 hour. A Tech doesn’t need the Synthesizer, and uses the normal Fabrication rules.
+
+- name: Arachno-foam Launcher
+  type: grenade-launchers
+  lore: |-
+    This device electrifies and vaporises the Arachnid Grenades’ fluid to change its properties, then ejects the resulting foam in one spot. In this state, the adhesive hardens in a fraction of a second.
+  cost: 500
+  rarity: Expensive
+  class: Exotic Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "None"
+  capacity: 6
+  rof: 1
+  hands: 2
+  conceal: false
+  features: No damage * Covers a square in Thick Foam Cover * Only loads Arachnid Grenades
+  text: |-
+    It can only load [Arachnid Grenades](/cyberpunk/weapons/ammunition/#arachnid-grenade). When it fires them, they cover a 2 m/yd by 2 m/yd (1 square) area with Thick Foam Cover (15 HP) instead.
+
+    Anyone hit by the foam is grappled by it. They can’t use their Move Action or any weapon that needs two hands, and they have a -2 penalty to all Actions. The grapple ends when the foam is destroyed, or after 1 minute, when the Cover crumbles to dust. The target or anyone in melee range can also spend an Action to get them out with a DV15 Brawling Check.
+
+- name: Drummed U-56 Cowboy
+  type: grenade-launchers
+  lore: |-
+    The U-56 Cowboy Grenade Launcher beloved by heavy hitters has a single design flaw, that is you have to reload it sooner than later, and almost certainly at the wrong time. This rebuild increases the weight extensively, but provides ludicrous ammo capacity.
+  cost: 10000
+  rarity: Super Luxury
+  class: Exotic Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "6d6"
+  capacity: 12
+  rof: 2
+  hands: 2
+  body: 15
+  reload: 2 Actions, over 2 Turns
+  conceal: false
+  features: BODY 15 or higher * Reloaded in 2 Turns * Explosive * ROF 2 * Loads Non-Basic Ammunition
+  text: |-
+    Despite being Exotic, it can load Non-Basic Ammunition.
+
+- name: Electro-Smoke Launcher
+  type: grenade-launchers
+  lore: |-
+    A weapon that uses one of a kind unique ammunition with unusual properties normally unseen in EMP weaponry. Due to its prototype nature, it’s highly susceptible to malfunctions.
+  cost: 1000
+  rarity: V. Expensive
+  class: Poor Quality Exotic Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: EMP
+  capacity: 5
+  rof: 1
+  hands: 2
+  conceal: false
+  features: No damage * Covers an area in electrified smoke * Unique ammunition
+  text: |-
+    It can only load its own EMP Ammunition, which costs the same as normal [EMP Ammunition](/cyberpunk/weapons/ammunition/#emp-ammunition) and only works in this weapon.
+
+    On impact, it covers a 10 m/yd by 10 m/yd (5 by 5 squares) area with smoke and sparks for 1 minute. The typical penalty for trying to do something obscured by smoke is -4. Every Round, anyone inside has to beat a DV13 Cybertech Check, or they suffer the effects of an EMP (see CP:R page 345).
+
+- name: Flare Gun
+  type: grenade-launchers
+  lore: |-
+    Everybody needs a flare gun. Even if it’s just for celebrating your choomba’s quinceañera, one of these will really light up their special night.
+  cost: 100
+  rarity: Premium
+  class: Exotic Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "6d6"
+  capacity: 1
+  rof: 1
+  hands: 1
+  conceal: false
+  features: Explosive * One-Handed * Also fires road flares * Loads Non-Basic Ammunition
+  text: |-
+    Despite being Exotic, it can load Non-Basic Ammunition. It can also fire road flares (see CP:R page 351), with the Grenade Launcher range table. They don’t explode or deal damage, but they can be seen from up to 3 miles away while they’re in the air. Once they land, they work like any other road flare.
+
+    Despite being One-Handed, it can’t be installed in a [Popup Ranged Weapon](/cyberpunk/cyberware/cyberarms/#popup-ranged-weapon).
+
+- name: GunMart Porta-Morta
+  type: grenade-launchers
+  lore: |-
+    When the Porta-Morta failed to attract attention from Corporate and national military forces, GunMart released this monster of engineering onto the market for “home explosion enthusiasts to enjoy.”
+  cost: 600
+  rarity: Expensive
+  class: Poor Quality Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "6d6"
+  capacity: 6
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 2
+  attachments: Drum Magazine
+  features: Explosive
+
+- name: Hello Cutie Party Popper
+  type: grenade-launchers
+  lore: |-
+    Why should a grenade launcher be so drab? The ‘Party Popper’ makes every explosion a celebration! Comes with a complimentary packet of confetti to load into your first grenade!
+
+    It’s designed to look like an oversized, pastel-colored party favor. It is surprisingly light and features a built-in gyrostabilizer to reduce recoil.
+  cost: 1000
+  rarity: V. Expensive
+  class: Exotic Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "6d6"
+  capacity: 2
+  rof: 1
+  hands: 1
+  conceal: false
+  features: Explosive * One-Handed * Its Glitter Grenades show you people through Thin Cover
+  text: |-
+    It can only load [Armor-Piercing](/cyberpunk/weapons/ammunition/#armor-piercing-ammunition) Grenades and its own Glitter Grenades, which cost 50eb each and deal no damage. Thanks to its stabilizer, you can fire it in one hand, still with the Heavy Weapons Skill.
+
+    Anyone in the blast of a Glitter Grenade has to beat a DV17 Evasion Check, or they’re covered in thick, sticky glitter. While they are, they have a -4 penalty to all Stealth Checks, and the launcher’s sights show them to you through Thin Cover, so you can target them behind cover or around corners. Getting rid of the glitter takes at least 10 minutes of intense scrubbing in the shower.
+
+- name: Militech Apollo Launcher
+  type: grenade-launchers
+  lore: |-
+    Intended to increase the firepower of smaller Militech units, the Apollo is one of the most accurate grenade launchers on the market. Its custom fin-stabilized rounds are able to maneuver to targets with ease, and its built in smart-targeting ensures every grenade lands exactly where it’s meant to. The added feature of being able to load variable ammunition styles and swap between them on neural command is ingenious, and allows any modern security force the ability to rapidly respond to any heavy threat. Where the Cowboy can leave wanton destruction in its wake, the Apollo is a precision instrument of explosive power.
+  cost: 5000
+  rarity: Luxury
+  class: Excellent Quality Exotic Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "6d6"
+  capacity: 12
+  rof: 1
+  hands: 2
+  body: 9
+  conceal: false
+  attachments: Smartgun Link, modified Drum Magazine
+  features: BODY 9 or higher * Explosive * Everything it fires is also Smart * Load it with a mix of ammunition * +1 to hit when connected * Loads Non-Basic Ammunition
+  text: |-
+    You can load it with up to three different types of ammunition, and every time you fire it you choose which one. Despite being Exotic, it can load Non-Basic Ammunition.
+
+    All the Grenades you fire with it also work like [Smart Ammunition](/cyberpunk/weapons/ammunition/#smart-ammunition). If they already were, you add another +1 to the Attack Check, and +1 to the roll of their second chance to hit.
+
+- name: Militech “Cowboy” U-56 Grenade Launcher
+  type: grenade-launchers
+  cost: 5000
+  rarity: Luxury
+  class: Exotic Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "6d6"
+  capacity: 4
+  rof: 2
+  hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
+  conceal: false
+  features: BODY 11 or higher * Reloaded in 2 Turns * Explosive * ROF 2 * Loads Non-Basic Ammunition
+  text: |-
+    Despite being Exotic, it can load Non-Basic Ammunition.
+
+- name: Militech Mini-Grenade
+  type: grenade-launchers
+  lore: |-
+    By the end of the 4th Corporate War, the Mini-G became the standard for Militech troops, which means gangers and scavs plucked hundreds of them from the corpses of troopers who died during urban fighting operations.
+  cost: 500
+  rarity: Expensive
+  class: Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "6d6"
+  capacity: 2
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 3
+  features: Explosive
+
+- name: Militech XM-8 Mine Launcher
+  type: grenade-launchers
+  cost: 5000
+  rarity: Luxury
+  class: Exotic Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "8d6"
+  capacity: 4
+  rof: 1
+  hands: 2
+  reload: 2 Actions, over 2 Turns
+  conceal: false
+  attachments: Extended Magazine, permanently installed
+  features: Reloaded in 2 Turns * Explosive * Fires Proximity Mines instead of grenades
+  text: |-
+    Instead of grenades, it fires Proximity Mines, which cost 100eb (Premium) each. If your Attack Check hits, the mine sticks to any cover, ceiling, floor, wall or vehicle you choose, and it arms itself when it lands.
+
+    When anyone moves into or inside the 10 m/yd by 10 m/yd (5 by 5 squares) area around the mine, it explodes, deals 8d6 damage and ablates 2 SP. You can also detonate its mines remotely, with an Action for each one. Someone with REF 8 or higher can try to dodge the explosion with a DV15 Evasion Check, and disarming a mine takes a DV15 Demolitions Check.
+
+- name: Napalm Caster
+  type: grenade-launchers
+  lore: |-
+    You thought whatever UrbanTech was cooking was big enough? Well, there’s always a bigger fish, or a flamethrower for that matter. This massive incendiary device spew a literal jet of fire, bursting Napalm that instantly adheres to all unlucky targets in far greater range than usual. Possession is a crime.
+  cost: 5000
+  rarity: Luxury
+  class: Exotic Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "4d6"
+  capacity: 4
+  rof: 1
+  hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
+  conceal: false
+  features: BODY 11 or higher * Reloaded in 2 Turns * Explosive * Sets people Deadly On Fire even if their armor stops it
+  text: |-
+    It works like a Grenade Launcher that can only fire [Incendiary](/cyberpunk/weapons/ammunition/#incendiary-ammunition) Grenades, and its ammunition costs the same as they do. It deals 4d6 damage instead of 6d6, and it can’t cause a Critical Injury.
+
+    Anyone you hit is Deadly On Fire (see CP:R page 180), even if no damage gets through their armor, and takes 6 damage to their HP at the end of each of their Turns, until they spend an Action to put themselves out. If they were already on fire, this replaces a fire that deals less damage.
+
+- name: Net Launcher
+  type: grenade-launchers
+  cost: 500
+  rarity: Expensive
+  class: Exotic Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "None"
+  capacity: 2
+  rof: 1
+  hands: 2
+  conceal: false
+  features: No damage * Grabs the target with a net
+  text: |-
+    It can’t fire grenades, and it deals no damage. It fires nets at one target. If you hit, they suffer the same effects as being Grabbed (see CP:R page 177).
+
+    To get out, they have to spend an Action and beat a DV15 Athletics Check, with a -2 penalty because they’re Grabbed. Someone else can free them by spending an Action to beat the same Check, or by cutting the net with a sharp melee weapon. The nets are made of durable polymer, so they’re extremely hard to tear with bare hands. Each one costs 50eb (Costly), and you can use it again.
+
+- name: Overclocked U-56 Cowboy
+  type: grenade-launchers
+  lore: |-
+    It’s uh, yeah, it’s a U-56 alright. At least that’s what its serial number states. Listen, at this point the weapon has been modified so much, it has lost nearly all its original parts. Both the hardware and software were jailbroken and rebuilt for even more raw firepower. Overkill much?
+  cost: 20000
+  rarity: Super Luxury
+  class: Exotic Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "6d6"
+  capacity: 12
+  rof: 3
+  hands: 2
+  body: 19
+  reload: 2 Actions, over 2 Turns
+  conceal: false
+  features: BODY 19 or higher * Reloaded in 2 Turns * Explosive * ROF 3 * Loads Non-Basic Ammunition
+  text: |-
+    Despite being Exotic, it can load Non-Basic Ammunition.
+
+- name: Pursuit Security Incorporated TearJerker
+  type: grenade-launchers
+  cost: 500
+  rarity: Expensive
+  class: Excellent Quality Exotic Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "None"
+  capacity: 3
+  rof: 1
+  hands: 2
+  conceal: false
+  features: No damage * Only loads Smoke and Teargas
+  text: |-
+    It can only load [Smoke](/cyberpunk/weapons/ammunition/#smoke-ammunition) and [Teargas Ammunition](/cyberpunk/weapons/ammunition/#teargas-ammunition).
+
+- name: Rostović Mini-Katyusha
+  type: grenade-launchers
+  lore: |-
+    During the 4th Corporate War, SovOil engineers saw a possible need to defend their less protected installations against heavy armor, and desired the cheapest, simplest solution. The Mini-Katyusha, a double barrel ammunition-variable micro-missile-firing pistol built at the lowest bidding factory in Siberia, was the answer. A small handful of these weapons would be provided to stations deemed too important to have no explosive armament but also not vital enough to warrant importing tanks or actual rockets. After the war, and their lack of seeing any actual use, Rostović decided to license the design for lower-end consumer and security force acquisition. While now available for anyone on the street that happens to find one, the design is still lacking in quality, accuracy, reliability, and overall style. Yet, you do get the ability to have a miniature rocket launcher on your belt, which is hard to deny the advantages of.
+  cost: 250
+  rarity: Premium
+  class: Poor Quality Exotic Grenade Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher, up to 60 m/yds
+  damage: "6d6"
+  capacity: 2
+  rof: 1
+  hands: 1
+  conceal: true
+  features: Explosive, in a smaller area * One-Handed * Two barrels, each with its own ammunition * Loads Non-Basic Ammunition
+  text: |-
+    It uses the Rocket Launcher range table for all its Attacks, but it can’t hit a target more than 60 m/yds away. Its explosions only cover a 6 m/yd by 6 m/yd (3 by 3 squares) area.
+
+    You can load a different type of ammunition in each of its two barrels, and every time you fire it you choose which one. Despite being Exotic, it can load Non-Basic Ammunition. Its capacity can’t be expanded by any means.
+
+- name: SDF-30 ‘War in Pocket’
+  type: grenade-launchers
+  maker: Midnight Arms
+  lore: |-
+    Barely considered a ‘revolver,’ nor able to fit into any pockets, the SDF-30 was built for C-SWAT units in Dallas that wanted a backup urban launcher for when dissidents overwhelmed responding officers. In practice, it’s more akin to a scaled-down ACPA handgun a ‘borg can clip on their belt. It’s heavier than some armor sets, and while its 20mm ammunition does enable loading a full cylinder into a compact package, it greatly reduces overall destructive output. Nevertheless, the SDF-30 can enable one truly unsubtle user to wage a small war of their own.
+  cost: 1500
+  rarity: V. Expensive
+  class: Exotic Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "5d6"
+  capacity: 6
+  rof: 1
+  hands: 1
+  body: '10'
+  conceal: false
+  attachments: Drum Magazine
+  features: BODY 10 or higher * Explosive * One-Handed * Load it with a mix of ammunition * Loads Non-Basic Ammunition
+  text: |-
+    You can load it with up to six different types of ammunition, and every time you fire it you choose which one. Its Grenades deal 5d6 damage instead of 6d6. Despite being Exotic, it can load Non-Basic Ammunition.
+
+    Without BODY 13 or higher, your DEX and MOVE go down by 1 while you’re wielding it or carrying it.
+
+- name: Towa Manufacturing Type-G
+  type: grenade-launchers
+  lore: |-
+    The only way to get a more basic grenade launcher is to build it yourself out of plumbing supplies.
+  cost: 100
+  rarity: Premium
+  class: Poor Quality Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "6d6"
+  capacity: 2
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 3
+  features: Explosive
+
+- name: Towa Manufacturing Type-G*2
+  type: grenade-launchers
+  lore: |-
+    The Type-G*2 is the cornerstone of Towa’s experimental explosives division’s new concept of urban warfare. When collateral damage is no longer a consideration, drowning your enemy in mass-produced grenades is a foregone conclusion.
+  cost: 500
+  rarity: Expensive
+  class: Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "6d6"
+  capacity: 2
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 3
+  features: Explosive * Load it with a mix of ammunition
+  text: |-
+    You can load it with up to two different types of ammunition, and every time you fire it you choose which one. Its capacity can’t be expanded by any means.
+
+- name: Tsunami Arms Type-18
+  type: grenade-launchers
+  lore: |-
+    Originally developed for the Japanese SDF, the Tsunami Arms Type-18 uses gyro-stabilization and recoil compensation to deliver a superior launch vector.
+  cost: 1000
+  rarity: V. Expensive
+  class: Excellent Quality Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "6d6"
+  capacity: 2
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 3
+  features: Explosive
+
+- name: Tsunami Arms Type-18-S
+  type: grenade-launchers
+  lore: |-
+    An upgraded version of the Type-18, Tsunami Arms improved the model by adding computer-assisted targeting links.
+  cost: 1500
+  rarity: V. Expensive
+  class: Excellent Quality Grenade Launcher
+  skill: Heavy Weapons
+  range: Grenade Launcher
+  damage: "6d6"
+  capacity: 2
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 1
+  attachments: Smartgun Link
+  features: Explosive * +1 to hit when connected
+
+- name: Anti-Tank Rocket Salvo
+  type: rocket-launchers
+  lore: |-
+    More of an encampment gun at this point, but that never stopped the heaviest powered troops, didn’t it? The weapon was fitted with rapid succession fire system that ensures equally rapid target acquisition with virtually no recoil. What there’s more to ask for? A tank?
+  cost: 20000
+  rarity: Super Luxury
+  class: Exotic Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "10d6"
+  capacity: 2
+  rof: 2
+  hands: 2
+  body: 19
+  reload: 2 Actions, over 2 Turns
+  conceal: false
+  features: BODY 19 or higher * Reloaded in 2 Turns * Explosive * 10d6 damage * ROF 2 * Unique ammunition
+  text: |-
+    It can only load its own rockets, which cost 500eb each.
+
+- name: Anti-Tank Rocket System
+  type: rocket-launchers
+  lore: |-
+    Infantry carried missile launcher designed to destroy highly armoured targets with sheer devastating firepower. Surprisingly small, for its punch. Ammunition for this thing isn’t exactly easy to come by, but since you already have five thousands to spare why not double down and stock up for future?
+  cost: 5000
+  rarity: Luxury
+  class: Exotic Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "10d6"
+  capacity: 1
+  rof: 1
+  hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
+  conceal: false
+  features: BODY 11 or higher * Reloaded in 2 Turns * Explosive * 10d6 damage * Unique ammunition
+  text: |-
+    It can only load its own rockets, which cost 500eb each.
+
+- name: Arasaka White Flame
+  type: rocket-launchers
+  cost: 5000
+  rarity: Luxury
+  class: Exotic Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 3
+  rof: 1
+  hands: 2
+  conceal: false
+  attachments: Drum Magazine, permanently installed
+  features: Explosive * Sets people Strongly On Fire * Unique ammunition
+  text: |-
+    It can only load its own White Phosphorus Rockets, which cost 100eb (Premium) each and only work in this weapon. They work like explosive [Incendiary Ammunition](/cyberpunk/weapons/ammunition/#incendiary-ammunition), but anyone they ignite is Strongly On Fire (see CP:R page 180), and takes 4 damage to their HP at the end of each of their Turns, until they spend an Action to put themselves out. If they were already on fire, this replaces a fire that deals less damage.
+
+- name: Biotechnica Enviro-Launcher
+  type: rocket-launchers
+  lore: |-
+    I don’t remember where I got these. I think I traded a crate of Stolbovoys to a pack up north for them. They’ve been sitting in my garage for months, and I haven’t been able to locate any information about them on the Data Pool, so I assume they work as intended.
+  cost: 500
+  rarity: Expensive
+  class: Exotic Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 1
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Explosive * Only one shot * Decomposes after you use it
+  text: |-
+    It can only load [Armor-Piercing](/cyberpunk/weapons/ammunition/#armor-piercing-ammunition) Rockets, and it can only be fired once. After that, you can spend an Action to twist its handle and crush a vial of reactive enzyme, which decomposes the whole weapon in 1 hour.
+
+- name: Budget Arms Triple Treat
+  type: rocket-launchers
+  lore: |-
+    Not everybody has a huge budget when it comes to explosives. Some people have problems that are bigger than their bank balance. Save on hardware, splurge on ammunition.
+  cost: 500
+  rarity: Expensive
+  class: Poor Quality Exotic Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher, or Grenade Launcher with a grenade
+  damage: "8d6, or 6d6 with a grenade"
+  capacity: "2, or 1 grenade"
+  rof: 1
+  hands: 2
+  conceal: false
+  attachments: Poor Quality Exotic Grenade Launcher Underbarrel that can’t be removed
+  features: Explosive * Built-in grenade launcher * Loads Non-Basic Ammunition
+  text: |-
+    Despite being Exotic, the rocket launcher and its [Grenade Launcher Underbarrel](/cyberpunk/weapons/attachments/#grenade-launcher-underbarrel) can load Non-Basic Ammunition.
+
+- name: Dual Anti-Tank Rocket System
+  type: rocket-launchers
+  lore: |-
+    Advanced, or rather doubled version of a rocket launcher designed to kill tanks. Using revolutionary revolver magazine, it can shoot twice before reloading. What’s better than a big ass rocket that can blow up armoured vehicles? Two big ass rocket that can blow up armoured vehicles!
+  cost: 10000
+  rarity: Super Luxury
+  class: Exotic Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "10d6"
+  capacity: 2
+  rof: 1
+  hands: 2
+  body: 15
+  reload: 2 Actions, over 2 Turns
+  conceal: false
+  features: BODY 15 or higher * Reloaded in 2 Turns * Explosive * 10d6 damage * Unique ammunition
+  text: |-
+    It can only load its own rockets, which cost 500eb each.
+
+- name: GunMart Engage Rocket Launcher
+  type: rocket-launchers
+  lore: |-
+    GunMart’s introductory rocket launcher offering, this shoulder-mounted rocket launcher looks military grade — covered in rails and hardpoints, apparently allowing for almost endless customization. However, as is often the case with GunMart weapons, the brittle plastic “rails” and “hardpoints” are merely a cosmetic addition.
+
+    Rockets are loaded into the rear of the weapon via a hatch in the back closed with a plastic cap.
+
+    Stories of accidents caused by the Engage are common among Edgerunners but GunMart routinely pays Ziggurat to scrub them from the Data Pool.
+  cost: 100
+  rarity: Premium
+  class: Poor Quality Exotic Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 1
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Explosive * Blows up in your hands on a 1 * Only loads Armor-Piercing Rockets
+  text: |-
+    It can only load [Armor-Piercing](/cyberpunk/weapons/ammunition/#armor-piercing-ammunition) Rockets, and it comes with one already loaded.
+
+    If you roll a Critical Failure (a 1) when you fire it, or if you try to take a loaded rocket out of it, the ammunition inside explodes right away, centered on the weapon. This destroys the weapon (and sometimes you) beyond repair.
+
+- name: Hex-Shot Revolving Launcher
+  type: rocket-launchers
+  maker: Militech
+  lore: |-
+    Merging Perseus and Urban technology, the Hex-Shot is Militech’s latest entry to their lineup of “rapid fire and close quarters” launcher concepts. Its 6-round smartlinked drum can swap munitions between shots, and once spooled up like a chaingun, can output micro-rockets fast enough to drain a poor gonk’s wallet twice as fast as other anti-panzer implements. Perfect for class-divided warfare.
+  cost: 5000
+  rarity: Luxury
+  class: Excellent Quality Exotic Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 6
+  rof: "1, or 2 if you fired it in the previous Round"
+  hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
+  conceal: false
+  features: BODY 11 or higher * Reloaded in 2 Turns * Explosive, in a smaller area * ROF 2 if you keep firing * Load it with a mix of ammunition * Loads Non-Basic Ammunition
+  text: |-
+    If you fired it in the previous Round, it has ROF 2. Its rockets explode in a 6 m/yd by 6 m/yd (3 by 3 squares) area, but they still deal 8d6 damage.
+
+    You can load it with up to six different types of ammunition, and every time you fire it you choose which one. Despite being Exotic, it can load Non-Basic Ammunition. Its capacity can’t be expanded by any means.
+
+- name: MetaCorp Hela Smart Launcher
+  type: rocket-launchers
+  lore: |-
+    A MetaCorp weapon originally designed for internal use and then sold on the open market. The Hela is a solid rocket launcher equipped with smart targeting assist hardware, making it easier than ever to blow up the enemy.
+  cost: 1000
+  rarity: V. Expensive
+  class: Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 1
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 1
+  attachments: Smartgun Link
+  features: Explosive * +1 to hit when connected
+
+- name: Midnight Arms SDF-45
+  type: rocket-launchers
+  cost: 1000
+  rarity: V. Expensive
+  class: Exotic Rocket Launcher
+  skill: Heavy Weapons
+  range: Up to 400 m/yds
+  damage: "8d6"
+  capacity: 4
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Explosive * Fires two rockets at once, and the GM chooses where they hit
+  text: |-
+    It holds 4 [Armor-Piercing](/cyberpunk/weapons/ammunition/#armor-piercing-ammunition) Rockets, and every Attack fires two of them at once. You don’t make a Heavy Weapons Check. The GM chooses two points up to 50 m/yds away from your target and at least 10 m/yds away from each other, and a rocket hits each one. Its maximum range is 400 m/yds.
+
+    Only someone who can already dodge bullets can dodge one of its explosions, with a DV15 Evasion Check, and if they beat it they end up outside of the blast. The weapon can’t be Tech Upgraded to stop the GM from choosing.
+
+- name: Militech “4 Pack” Missile Launcher
+  type: rocket-launchers
+  cost: 1000
+  rarity: V. Expensive
+  class: Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6 four times"
+  capacity: 4
+  rof: 1
+  hands: 2
+  body: 11
+  conceal: false
+  features: BODY 11 or higher * Explosive * Four missiles in one Attack * Only one use
+  text: |-
+    It’s a box launcher you fire from the shoulder, and it fires its four missiles at once. You only make one Attack Check. If you hit, they all land in the same place, but each one counts as separate damage: SP is subtracted from each one, and each one ablates armor.
+
+    You have to buy the type of missile you want apart from the weapon. Once you’ve fired it, it can’t be reloaded or repaired.
+
+- name: Militech Archimedes
+  type: rocket-launchers
+  lore: |-
+    I’ll level with you. You can only really get these if you raid a Militech installation in the dead of night all quiet like. Otherwise, they’ll fire them before you can get close. Those jarheads got into their field to be the one pushing the big red button after all. They don’t even hesitate.
+
+    Once you get the bulky olive plastic carrying case open, the controls are pretty easy to grasp. Only requires a bit of basic flying and the right cyberware. The rocket’s targeting system does most of the work.
+  cost: 5000
+  rarity: Luxury
+  class: Excellent Quality Exotic Rocket Launcher
+  skill: Pilot Air Vehicle
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 1
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Explosive * Fired with Pilot Air Vehicle * Only loads Smart Rockets
+  text: |-
+    It can only load [Smart](/cyberpunk/weapons/ammunition/#smart-ammunition) Rockets, and it comes with one. To fire it, you need [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) Cyberware, and you use the Pilot Air Vehicle Skill instead of Heavy Weapons.
+
+- name: Militech Backpack Mortar
+  type: rocket-launchers
+  lore: |-
+    The Backpack Mortar is a self-contained, short-barreled 40mm mortar with powered servo traverse and elevation.
+  cost: 1000
+  rarity: V. Expensive
+  class: Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 4
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Explosive * Has to be set up on the ground * Fires over walls * You can fire it with your Agent
+  text: |-
+    Taking it off your back and setting it up on the ground takes an Action, and so does picking it back up. You can fire it by hand from any adjacent square, with the panel on its front, or remotely with your Agent from up to 6 m/yds away.
+
+    You can target any place that doesn’t have a roof over it, even if you don’t have line of sight.
+
+- name: Militech Electronic Laser Cannon
+  type: rocket-launchers
+  lore: |-
+    Get that boy some MELC!
+  cost: 5000
+  rarity: Luxury
+  class: Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "2d6 to 8d6"
+  capacity: "N/A"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Explosive * 2d6 damage for every Turn you charge it * No ammunition
+  text: |-
+    The Electronic Laser Cannon (MELC) doesn’t need ammunition, but it needs time to charge. For every Turn you spend holding its trigger, the shot gains 2d6 damage, up to 8d6. While you’re charging it, your MOVE is halved.
+
+- name: Militech Hotshot L-ATGM
+  type: rocket-launchers
+  lore: |-
+    After they “developed” the Urban, the R&D engineers at Militech returned to their previous project: Creating a rocket launcher capable of hitting the bullseye every time. The result was the L-ATGM aka the Hotshot.
+  cost: 1000
+  rarity: V. Expensive
+  class: Excellent Quality Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 1
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 3
+  features: Explosive
+
+- name: Militech Javelin AVGM
+  type: rocket-launchers
+  cost: 5000
+  rarity: Luxury
+  class: Excellent Quality Exotic Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 1
+  rof: 1
+  hands: 2
+  conceal: false
+  attachments: Smartgun Link
+  features: Explosive * Ignores half of a vehicle’s armor * Aimed Shots against vehicles * +1 to hit when connected * Only loads Smart Rockets
+  text: |-
+    It can only load [Smart](/cyberpunk/weapons/ammunition/#smart-ammunition) Rockets. To fire it, you need [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) Cyberware, and you have to be connected to it with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip). It comes with one Smart Rocket.
+
+    You can make Aimed Shots with it against vehicles, which deal twice the damage. When you hit a vehicle directly, with a Single Shot or an Aimed Shot, you ignore half of its armor, and half of the armor of anyone inside it.
+
+- name: Militech R-22 “Diplomat” Rocket Launcher
+  type: rocket-launchers
+  lore: |-
+    Ideal for diplomacy and problem solving.
+  cost: 10000
+  rarity: Super Luxury
+  class: Excellent Quality Exotic Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 2
+  rof: 2
+  hands: 2
+  body: 11
+  conceal: false
+  attachments: Extended Magazine
+  features: BODY 11 or higher * Explosive * ROF 2 * Loads Non-Basic Ammunition
+  text: |-
+    Despite being Exotic, it can load Non-Basic Ammunition.
+
+- name: Militech Starshot L-ATGM-N
+  type: rocket-launchers
+  lore: |-
+    In need of a solution for bombarding the enemy after sundown, Militech R&D engineers attached a nightvision scope to the Hotshot, gave it a new name, then went out for drinks.
+  cost: 1500
+  rarity: V. Expensive
+  class: Excellent Quality Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 1
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 2
+  attachments: Infrared Nightvision Scope
+  features: Explosive * No penalties for darkness, smoke or fog
+
+- name: Militech Urban
+  type: rocket-launchers
+  lore: |-
+    Legend has it the Urban was developed when a Militech general witnessed a borged-out cybermec decimate a host of Corporate troopers using nothing but a pop-up rocket launcher. The general took footage of the battle to the R&D division and demanded it “give me one of those anyone can use.” The engineers promised to deliver, slapped a new name on an existing rocket launcher, and shipped the general their new “prototype” the next day.
+  cost: 500
+  rarity: Expensive
+  class: Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 1
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 3
+  features: Explosive
+
+- name: Starlight Finale
+  type: rocket-launchers
+  lore: |-
+    Ready for your encore? The Starlight Finale ensures you’re always the star of the show, even in a firefight! It’s a dazzling performance with an explosive conclusion! Each rocket is a work of art, and so are the results!
+
+    It is built from lightweight, iridescent polymers in pastel colors, in the form factor of a recoilless launcher and features integrated speakers that play a dramatic musical sting of choice when the weapon is fired.
+  cost: 5000
+  rarity: Luxury
+  class: Exotic Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 1
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Explosive * Its Finale Rockets daze people before they explode
+  text: |-
+    It can only load [Armor-Piercing](/cyberpunk/weapons/ammunition/#armor-piercing-ammunition) Rockets and its own “Finale” Rockets, which cost 500eb each and go off in two stages.
+
+    First comes a massive, disorienting blast of sound, holographic hearts and shimmering stars, which deals no damage. Everyone in a 12 m/yd by 12 m/yd (6 by 6 squares) area has to beat a DV19 Resist Torture/Drugs Check, or they have a -2 penalty to all Actions for 2 Rounds.
+
+    Right after that, the rocket explodes and deals 8d6 damage to everyone in the same area.
+
+- name: Target Lock Rocket Launcher
+  type: rocket-launchers
+  lore: |-
+    An alternative take on smart weapons systems, born out of eternal corporate arms race. Instead of trying to hit a target on their own, weapon tries to aim exactly where the user thinks of hitting.
+  cost: 5000
+  rarity: Luxury
+  class: Excellent Quality Exotic Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 1
+  rof: 1
+  hands: 2
+  conceal: false
+  attachments: Smartgun Link, permanently installed
+  features: Explosive * Roll two d10 and use the higher one * +1 to hit when connected * Only loads Smart Rockets
+  text: |-
+    It can only load [Smart](/cyberpunk/weapons/ammunition/#smart-ammunition) Rockets. To fire it, you need [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) Cyberware, and you have to be connected to it with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip).
+
+    Every time you attack with it, you roll two d10 and use the higher one, before you apply LUCK. Even though it fires Smart Ammunition, it never gets the second chance to hit.
+
+- name: Towa Manufacturing Type-R
+  type: rocket-launchers
+  lore: |-
+    It isn’t the best rocket launcher in the world, but at least the Type-R won’t blow up in your face. I’m looking at you, GunMart.
+  cost: 100
+  rarity: Premium
+  class: Poor Quality Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 1
+  rof: 1
+  hands: 2
+  conceal: false
+  slots: 3
+  features: Explosive
+
+- name: Towa Manufacturing Type-R*2
+  type: rocket-launchers
+  lore: |-
+    A product of Towa’s experimental explosives division, which privileges capacity and choice over rapid reloading. Designed for explosive urban engagements that are over quickly.
+  cost: 500
+  rarity: Expensive
+  class: Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 2
+  rof: 1
+  hands: 2
+  reload: 2 Actions, over 2 Turns
+  conceal: false
+  slots: 3
+  features: Reloaded in 2 Turns * Explosive * Load it with a mix of ammunition
+  text: |-
+    You can load it with up to two different types of ammunition, and every time you fire it you choose which one. Its capacity can’t be expanded by any means.
+
+- name: Towa Pocket Launcher
+  type: rocket-launchers
+  lore: |-
+    Check this out. Pretty neat, huh? Fits in your purse, tactical fanny pack, or whatever else you need. Telescopes with the touch of a button. You’ll have to figure out how to hide a rocket of course. By the way, I’ve got plenty in stock.
+  cost: 500
+  rarity: Expensive
+  class: Poor Quality Exotic Rocket Launcher
+  skill: Heavy Weapons
+  range: Rocket Launcher
+  damage: "8d6"
+  capacity: 1
+  rof: 1
+  hands: 2
+  conceal: true
+  features: Explosive * Can be concealed while unloaded
+  text: |-
+    It can only load [Armor-Piercing](/cyberpunk/weapons/ammunition/#armor-piercing-ammunition) Rockets, and it can only be concealed while it’s unloaded.
+
+- name: Techtronika Russia BMG-500
+  type: light-machine-guns
+  lore: |-
+    The Techtronika BMG-500 has become a standard for SovOil’s Security Teams, and can be found mounted on most SovOil ground vehicles and helicopters.
+
+    The machine gun comes with an enormous under-locked ammo feed box. It is surprisingly easy to load despite its size, due to a unique “feed start” feature which automatically chambers the ammo belt using a magnetic arm once the box is locked into place. The BMG-500 can be held in two hands like a rifle, stabilized using the bipod under the barrel, or attached to a Vehicle Heavy Weapon Mount.
+
+    Designed to pour through ammunition, the BMG-500 has a water-cooled hydrotronika™ barrel, and its design makes good use of exhaust ports to keep the weapon on target, even after spitting out five hundred rounds.
+  cost: 1000
+  rarity: V. Expensive
+  class: Exotic Light Machine Gun
+  skill: Heavy Weapons
+  range: Assault Rifle, or Machine Gun on Autofire
+  damage: "5d6"
+  capacity: 500
+  rof: 1
+  hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
+  modes: Autofire (5), Suppressive Fire
+  conceal: false
+  attachments: Power Rebuild, Bipod
+  features: BODY 11 or higher * Reloaded in 2 Turns * Autofire (5) * Suppressive Fire * 500 rounds * Power Weapon
+  text: |-
+    It comes with a [Power Rebuild](/cyberpunk/weapons/attachments/#power-rebuild).
+
+    As an Action, you can unfold its [Bipod](/cyberpunk/weapons/attachments/#bipod) and rest it on a surface. The weapon counts as mounted until it’s moved, and moving it folds the Bipod by itself.
+
+- name: Autocannon
+  type: heavy-machine-guns
+  lore: |-
+    When your target is really heavily armoured, you need really heavy bullets to destroy it. Do your .50 BMG rounds aren’t cutting it anymore? Good thing is you can go bigger, and hit them with extreme firepower. Once you go ACPA you never go small. Think big, and get yourself a 20mm autocannon.
+  cost: 20000
+  rarity: Super Luxury
+  class: Exotic Machine Gun
+  skill: Heavy Weapons
+  range: Assault Rifle, or Machine Gun on Autofire
+  damage: "7d6"
+  capacity: 20
+  rof: 1
+  hands: 2
+  body: 19
+  reload: 2 Actions, over 2 Turns
+  modes: Autofire (4), Suppressive Fire
+  conceal: false
+  features: BODY 19 or higher * Reloaded in 2 Turns * Autofire (4) with 3d6, and 10 more damage * Suppressive Fire
+  text: |-
+    If you hit with Autofire, you roll 3d6 for damage instead of 2d6, and multiply it by the amount you beat the DV by, up to a maximum of 4. Then you add 10 more damage.
+
+- name: High Calibre Chain-gun
+  type: heavy-machine-guns
+  lore: |-
+    How high calibre exactly? Well, it’s a belt fed with .50 BMG rounds. Ammo capacity leaves much to one’s desire, but once you manage the excessive recoil, you have a final say in a world of automatic infantry weapons. It’s a common practice for Pilots to extend its magazine right after buying one.
+  cost: 10000
+  rarity: Super Luxury
+  class: Exotic Machine Gun
+  skill: Heavy Weapons
+  range: Assault Rifle, or Machine Gun on Autofire
+  damage: "6d6"
+  capacity: 20
+  rof: 1
+  hands: 2
+  body: 15
+  reload: 2 Actions, over 2 Turns
+  modes: Autofire (4), Suppressive Fire
+  conceal: false
+  features: BODY 15 or higher * Reloaded in 2 Turns * Autofire (4) with 3d6 * Suppressive Fire
+  text: |-
+    If you hit with Autofire, you roll 3d6 for damage instead of 2d6, and multiply it by the amount you beat the DV by, up to a maximum of 4.
+
+- name: Militech D3TH R4Y Gatling Laser
+  type: heavy-machine-guns
+  cost: 10000
+  rarity: Super Luxury
+  class: Excellent Quality Exotic Machine Gun
+  skill: Autofire
+  range: Machine Gun
+  damage: "3d6 (3)"
+  capacity: 40
+  rof: 1
+  hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
+  modes: Autofire (3)
+  conceal: false
+  attachments: Laser Rebuild
+  features: BODY 11 or higher * Reloaded in 2 Turns * Autofire (3) only, with 3d6 * Silent and invisible laser * Sets the target on fire * Rechargeable batteries
+  text: |-
+    It’s Autofire only, because its barrels have to spin. If you hit with Autofire, you roll 3d6 for damage instead of 2d6, and multiply it by the amount you beat the DV by, up to a maximum of 3.
+
+    It comes with a [Laser Rebuild](/cyberpunk/weapons/attachments/#laser-rebuild), and all its shots count as [Incendiary Ammunition](/cyberpunk/weapons/ammunition/#incendiary-ammunition). It holds 5 battery packs, and each one needs to be replaced after 8 shots and recharges in 1 hour. Another one costs 50eb (Costly). It can’t use any other type of ammunition.
+
+- name: Militech Mk.31 HMG
+  type: heavy-machine-guns
+  cost: 5000
+  rarity: Luxury
+  class: Excellent Quality Exotic Machine Gun
+  skill: Heavy Weapons
+  range: Assault Rifle, or Machine Gun on Autofire
+  damage: "5d6"
+  capacity: 100
+  rof: 1
+  hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
+  modes: Autofire, Suppressive Fire
+  conceal: false
+  attachments: Power Rebuild
+  features: BODY 11 or higher * Reloaded in 2 Turns * Autofire for up to 8d6, with 20 bullets * Suppressive Fire * Power Weapon
+  text: |-
+    It comes with a [Power Rebuild](/cyberpunk/weapons/attachments/#power-rebuild). Its Autofire uses 20 bullets instead of 10. If you hit with it, don’t multiply anything: you roll 4d6 for damage, plus 1d6 for every point you beat the DV by, up to 4 (8d6 total).
+
+- name: Tsunami Arms Helix
+  type: heavy-machine-guns
+  cost: 5000
+  rarity: Luxury
+  class: Exotic Machine Gun
+  skill: Autofire
+  range: Machine Gun
+  damage: "2d6 (5)"
+  capacity: 40
+  rof: 1
+  hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
+  modes: Autofire (5)
+  conceal: false
+  features: BODY 11 or higher * Reloaded in 2 Turns * Autofire (5) only, with 20 bullets
+  text: |-
+    It’s Autofire only, because its barrels have to spin. Each Attack uses 20 bullets instead of 10.

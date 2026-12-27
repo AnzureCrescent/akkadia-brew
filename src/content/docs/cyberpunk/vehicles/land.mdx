@@ -1,0 +1,68 @@
+---
+title: Land vehicles
+description: The groundcars, bikes, bicycles, hoverboard and CyberHorse for Cyberpunk RED on this server, with their SDP, seats, speeds, Nomad Access and costs.
+---
+
+import VehicleTable from '~/components/cyberpunk/VehicleTable.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
+
+{/* The vehicles come from src/content/cyberpunk/vehicles.yaml. The groups show in the order they are in here. */}
+
+Nomad Access is the Rank a Nomad needs to pick that vehicle with their Moto Role Ability. Open one to read about it.
+
+<WeaponTools show="vehicles" />
+
+## Compact Groundcars
+
+<VehicleTable group="compact-groundcars" />
+
+## High Performance and Super Groundcars
+
+<VehicleTable group="high-performance-and-super-groundcars" />
+
+## Bikes
+
+<VehicleTable group="bikes" />
+
+## Bicycles
+
+<div class="ab-gunrules">
+
+Bicycles are vehicles and generally follow the same rules as other vehicles in Cyberpunk RED (see CP:R page 191). Some differences exist, however, due to their unique form of locomotion.
+
+Bicycles have SDP 15, a single seat, a cost of 100eb (Premium), and their Speed is dependent upon the rider’s BODY as noted below.
+
+| Rider | Speed (Combat) | Speed (Narrative) |
+| --- | --- | --- |
+| BODY 3 or lower | 8 MOVE | 12 MPH / 19 KPH |
+| BODY 4 to 7 | 10 MOVE | 20 MPH / 32 KPH |
+| BODY 8 or higher | 15 MOVE | 30 MPH / 48 KPH |
+
+A rider with BODY 11 or higher is too heavy for a standard bicycle and cannot ride it properly without a Reinforced Frame upgrade.
+
+Bicycles can’t be acquired or upgraded using a Nomad’s Moto Role Ability. They are [ridden using the Athletics Skill](/cyberpunk/vehicles/tricks/#bicycle-maneuvers) instead of Drive Land Vehicle and they’re repaired using Basic Tech instead of Land Vehicle Tech. They cannot be controlled via Interface Plugs. Manual control only.
+
+When riding a bicycle you use your Initiative. You don’t go to the top of the queue.
+
+Damage for crashing/ramming is 3d6 for the bicycle and the target struck, instead of 6d6. In addition to suffering the Whiplash Critical Injury, the rider is thrown off the bike and considered Prone (see CP:R page 169). If a defender dodges a ramming attack from a bicycle, they do not have the option of landing on top of it.
+
+At the GM’s discretion, performing a physical task not related to riding while operating a bicycle, such as shooting a firearm, can count as a Complex Task (see CP:R page 130) and impose a -2 modifier to Checks.
+
+Riding a bicycle takes physical effort. If the GM deems it appropriate, they can ask for an Endurance Check based on the Riding Fatigue table at the end of a long ride. If the Character fails the Check, consider them fatigued, as if they had slept uncomfortably the night before (see CP:R page 130) for the rest of the day.
+
+| Hours Spent Riding | Endurance DV |
+| --- | --- |
+| 1 | 13 |
+| 3 | 15 |
+| 5 | 17 |
+| 6 or more | 21 |
+
+</div>
+
+<VehicleTable group="bicycles" />
+
+## Hoverboards and CyberHorses
+
+<VehicleTable group="hoverboards-and-cyberhorses" />
+
+<p class="ab-table-note">Some of these are adapted from the Cyberpunk RED core book, Black Chrome and other official Cyberpunk RED releases.</p>

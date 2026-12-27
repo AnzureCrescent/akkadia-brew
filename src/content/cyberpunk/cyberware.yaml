@@ -749,7 +749,7 @@
   text: |-
     **Chipware.** This chipware fires off a joyous and sociable feeling into the user’s Neural Link.
 
-    This cyberware gives a +2 to the following Skills: Dance, Contortionist, Conversation, Human Perception, Persuasion and Acting. This chipware does not stack with the effects of Smash. **Requires [Chipware Socket](#chipware-socket).**
+    This cyberware gives a +2 to the following Skills: Dance, Contortionist, Conversation, Human Perception, Persuasion and Acting. This chipware does not stack with the effects of [Smash](/cyberpunk/drugs/#smash). **Requires [Chipware Socket](#chipware-socket).**
 
 - name: Memory Chip
   type: chipware
@@ -1302,7 +1302,7 @@
   hl: 1d6
   summary: An Agent in your head, run by voice.
   text: |-
-    **Cyberaudio Option.** Fully functional Agent, controlled entirely via voice commands. Images are described, but output can be linked to a Cybereye with [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron) or a nearby screen if visual output is desired. The implanted Agent's Memory Chip cannot be removed without surgery. **Requires a [Cyberaudio Suite](#cyberaudio-suite).**
+    **Cyberaudio Option.** Fully functional [Agent](/cyberpunk/gear/#agent), controlled entirely via voice commands. Images are described, but output can be linked to a Cybereye with [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron) or a nearby screen if visual output is desired. The implanted Agent's Memory Chip cannot be removed without surgery. **Requires a [Cyberaudio Suite](#cyberaudio-suite).**
 
 - name: Level Damper
   type: cyberaudio
@@ -2699,7 +2699,7 @@
   hl: 1d6
   summary: A Medium Melee Weapon in your thumb. Can go in a meat arm.
   text: |-
-    **Cyberarm Option.** Monofilament whip implanted in the user’s thumb. A Medium Melee Weapon (2d6 damage, 2 ROF) that can be successfully concealed without a Check. When wielded as a weapon, user can’t hold anything in this arm’s hand. Can be installed as the only piece of Cyberware in a meat arm.
+    **Cyberarm Option.** Monofilament whip implanted in the user’s thumb. A Medium Melee Weapon (2d6 damage, 2 ROF) that can be successfully concealed without a Check. When wielded as a weapon, user can’t hold anything in this arm’s hand. It can also be used as a [Monowire Garrote](/cyberpunk/gear/#monowire-garrote). Can be installed as the only piece of Cyberware in a meat arm.
 
 - name: Subdermal Grip
   type: cyberarm
@@ -2720,7 +2720,7 @@
   hl: 1d6
   summary: +1 to Play Instrument.
   text: |-
-    **Cyberarm Option.** +1 to Play Instrument when playing any musical instrument. **Requires a Cyberarm.**
+    **Cyberarm Option.** +1 to Play Instrument when playing any musical instrument. It doesn’t add up with a [Synthlink](/cyberpunk/gear/#synthlink) in the instrument. **Requires a Cyberarm.**
 
 - name: Techscanner
   type: cyberarm

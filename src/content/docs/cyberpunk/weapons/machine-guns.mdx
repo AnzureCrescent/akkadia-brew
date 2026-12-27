@@ -1,0 +1,46 @@
+---
+title: Machine guns
+description: The server's own machine guns and railguns for Cyberpunk RED, and how machine guns work.
+---
+
+import RangedTypes from '~/components/cyberpunk/RangedTypes.astro';
+import WeaponTable from '~/components/cyberpunk/WeaponTable.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
+
+{/* The weapons come from src/content/cyberpunk/weapons.yaml, and the plain one from src/lib/cyberpunk/plain-weapons.ts. */}
+
+This is the plain one. It holds three [attachments](/cyberpunk/weapons/attachments/), and it comes with a [Power Rebuild](/cyberpunk/weapons/attachments/#power-rebuild). A Poor Quality one costs 500eb (Expensive), and an Excellent Quality one costs 2,000eb (Very Expensive).
+
+<RangedTypes of="machine-guns" />
+
+## How machine guns work
+
+You fire a single round with the Heavy Weapons Skill, and Autofire and Suppressive Fire use the Autofire Skill, like with any other weapon.
+
+A single round uses the Assault Rifle range table. A machine gun that’s Autofire only can’t fire one, and you can’t make Aimed Shots with any of them. On Autofire, they all use their own range table:
+
+| Distance (m/yds) | 0–6 | 7–12 | 13–25 | 26–50 | 51–100 |
+| --- | --- | --- | --- | --- | --- |
+| **DV** | 21 | 18 | 18 | 19 | 25 |
+
+They can’t take magazine attachments, and reloading one takes 2 Actions, over 2 Turns. You need BODY 8 or higher to fire a light machine gun, unless it’s mounted. The Exotic ones ask for more.
+
+You fire railguns with the Heavy Weapons Skill too, but they aren’t machine guns. The rest of their rules are on each one.
+
+Open a weapon to read its rules.
+
+<WeaponTools />
+
+## Light machine guns
+
+<WeaponTable type="light-machine-guns" />
+
+## Heavy machine guns
+
+<WeaponTable type="heavy-machine-guns" />
+
+## Railguns
+
+<WeaponTable type="railguns" />
+
+<p class="ab-table-note">Some of these are adapted from the Cyberpunk RED core book, Black Chrome and other official Cyberpunk RED releases.</p>

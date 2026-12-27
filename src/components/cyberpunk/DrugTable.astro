@@ -1,0 +1,76 @@
+---
+/**
+ * The drugs, as the rows and blocks of the weapons (WeaponTable.astro): the name, how long it lasts, the DV against its
+ * Secondary Effect and the cost, and open, the description in italics, the numbers and both effects. There are few
+ * enough to need no search, so opening one from a link is in here and not in WeaponTools.astro. The data is
+ * src/content/cyberpunk/drugs.yaml. CSS: .ab-gun--drug and .ab-gunsheet, theme.css section 25.
+ */
+import { getDrugs } from '../../lib/cyberpunk/drugs';
+import { eb } from '../../lib/cyberpunk/hq';
+import Features from './WeaponFeatures.astro';
+
+const drugs = await getDrugs();
+---
+
+<div class="ab-gun ab-gun--attach ab-gun--drug" data-drug-table>
+	<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
+		<span>Drug</span>
+		<span>Lasts</span>
+		<span>Secondary Effect</span>
+		<span>Cost per Dose</span>
+	</div>
+	{
+		drugs.map((d) => (
+			<details class="ab-gun__item" id={d.anchor}>
+				<summary>
+					<span class="ab-gun__row">
+						<span class="ab-gun__name">{d.name}</span>
+						<span data-l="Lasts">{d.lasts}</span>
+						<span data-l="Secondary Effect">DV{d.dv}</span>
+						<span data-l="Cost">
+							<span>{eb(d.cost)}</span>
+							<span>({d.rarity})</span>
+						</span>
+					</span>
+					<span class="ab-gun__bar">
+						<b>What it does:</b> {d.summary}
+					</span>
+					<span class="ab-gun__close">
+						<span class="sr-only">Close {d.name}</span>
+						<span aria-hidden="true">−</span>
+					</span>
+				</summary>
+				<div class="ab-gunsheet">
+					<h3>{d.name}</h3>
+					{d.lore?.split(/\n\s*\n/).map((p) => (
+						<p class="ab-gunsheet__lore">{p}</p>
+					))}
+					<div class="ab-gunsheet__stats">
+						<p>
+							<span class="ab-gunsheet__short"><b>Cost per Dose:</b> {eb(d.cost)} ({d.rarity.replace('V.', 'Very')})<span class="ab-gunsheet__dot">&nbsp;•</span></span>{' '}
+							<span class="ab-gunsheet__short"><b>Lasts:</b> {d.lasts}</span>
+						</p>
+						<Features html={d.html.primary} label="Primary Effect" />
+						<Features html={d.html.secondary} label={`Secondary Effect (DV${d.dv})`} />
+					</div>
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	const open = () => {
+		const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+		if (!(target instanceof HTMLDetailsElement) || !target.closest('[data-drug-table]')) return;
+		target.open = true;
+		target.scrollIntoView({ block: 'start' });
+	};
+	// The address doesn't change when the same link is pressed again, after closing the drug.
+	document.addEventListener('click', (e) => {
+		const link = e.target instanceof Element && e.target.closest('a');
+		if (link && link.hash && link.hash === location.hash && link.pathname === location.pathname) open();
+	});
+	window.addEventListener('hashchange', open);
+	open();
+</script>

@@ -323,8 +323,8 @@
       text: The suit ignores a single EMP effect per 24h.
   held:
     - name: Tech Upgraded High Calibre Chain-gun
-      skill: Autofire
-      damage: 3d6 (4)
+      skill: Heavy Weapons
+      damage: "6d6, or 3d6 (4)"
       rof: 1
       ammo: "40"
       quality: Excellent
@@ -451,8 +451,8 @@
     left:
       - name: High Calibre Chain-gun
         slots: 6
-        skill: Autofire
-        damage: 3d6 (4)
+        skill: Heavy Weapons
+        damage: "6d6, or 3d6 (4)"
         rof: 1
         ammo: "40"
         quality: Standard
@@ -496,8 +496,8 @@
       ammo: 2 + 2
       quality: Standard
     - name: Autocannon
-      skill: Autofire
-      damage: 3d6 (4) +10
+      skill: Heavy Weapons
+      damage: "7d6, or 3d6 (4) +10"
       rof: 1
       ammo: "40"
       quality: Standard
@@ -536,8 +536,8 @@
     left:
       - name: Tech Upgraded Autocannon
         slots: 5
-        skill: Autofire
-        damage: 3d6 (4) +10
+        skill: Heavy Weapons
+        damage: "7d6, or 3d6 (4) +10"
         rof: 1
         ammo: "20"
         quality: Standard

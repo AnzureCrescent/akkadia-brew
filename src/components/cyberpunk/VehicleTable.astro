@@ -1,0 +1,84 @@
+---
+/**
+ * One group of vehicles (group="aerodynes"), as the rows of the weapons (WeaponTable.astro): the name, SDP, seats, both
+ * speeds, Nomad Access and cost. Open, the block of the armor (CyberArmorTable.astro), with the picture on the left if
+ * there is one. The search, the filters, folding a group and opening one from a link are in WeaponTools.astro. The data
+ * is src/content/cyberpunk/vehicles.yaml. CSS: .ab-gun--vehicle and .ab-gunsheet--armor, theme.css section 25.
+ */
+import { Image } from 'astro:assets';
+import { getVehicles } from '../../lib/cyberpunk/vehicles';
+import type { VehicleKind } from '../../lib/cyberpunk/vehicle-groups';
+import { eb } from '../../lib/cyberpunk/hq';
+
+interface Props {
+	group: VehicleKind;
+}
+const vehicles = (await getVehicles(Astro.props.group)).map((v) => ({
+	...v,
+	combat: typeof v.move === 'number' ? `${v.move} MOVE` : v.move,
+	narrative: typeof v.mph === 'number' ? `${v.mph} MPH` : v.mph,
+	kph: typeof v.mph === 'number' ? ` / ${Math.round(v.mph * 1.609344)} KPH` : '',
+	access: v.rank ? `Rank ${v.rank}` : 'N/A',
+}));
+---
+
+<div class="ab-gun ab-gun--vehicle" data-weapon-table>
+	<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
+		<span>Name</span>
+		<span>SDP</span>
+		<span>Seats</span>
+		<span>Speed (Combat)</span>
+		<span>Speed (Narrative)</span>
+		<span>Nomad Access</span>
+		<span>Cost</span>
+	</div>
+	{
+		vehicles.map((v) => (
+			<details class="ab-gun__item" id={v.anchor} data-cost={v.cost * (v.least ?? 1)} data-rank={v.rank}>
+				<summary>
+					<span class="ab-gun__row">
+						<span class="ab-gun__name">{v.name}</span>
+						<span data-l="SDP">{v.sdp}</span>
+						<span data-l="Seats">{v.seats}</span>
+						<span data-l="Combat">{v.combat}</span>
+						<span data-l="Narrative">{v.narrative}</span>
+						<span data-l="Nomad Access">{v.access}</span>
+						<span data-l="Cost">
+							<span>{eb(v.cost)}{v.per && ' per room'}</span>
+							<span>({v.rarity})</span>
+						</span>
+					</span>
+					<span class="ab-gun__bar">
+						<b>Upgrades/Notes:</b> {v.features ?? 'None'}
+					</span>
+					<span class="ab-gun__close">
+						<span class="sr-only">Close {v.name}</span>
+						<span aria-hidden="true">−</span>
+					</span>
+				</summary>
+				<div class="ab-gunsheet ab-gunsheet--armor">
+					{v.image && <Image class:list={[v.image.height > v.image.width * 1.2 && 'ab-gunsheet__tall']} src={v.image} alt={v.alt ?? ''} width={400} />}
+					<h3>{v.name}</h3>
+					{v.credit && <p class="ab-gunsheet__credit">({v.credit})</p>}
+					<p>
+						<b>Cost:</b> {eb(v.cost)} ({v.rarity}){v.per && ` ${v.per}`}
+						<span class="ab-gunsheet__dot">&nbsp;•</span>{' '}
+						<span class="ab-gunsheet__short"><b>Nomad Access:</b> {v.access}</span>
+					</p>
+					<p>
+						<span class="ab-gunsheet__short"><b>SDP:</b> {v.sdp}<span class="ab-gunsheet__dot">&nbsp;•</span></span>{' '}
+						<span class="ab-gunsheet__short"><b>Seats:</b> {v.seats}</span>
+					</p>
+					<p>
+						<span class="ab-gunsheet__short"><b>Speed (Combat):</b> {v.combat}<span class="ab-gunsheet__dot">&nbsp;•</span></span>{' '}
+						<span class="ab-gunsheet__short"><b>Speed (Narrative):</b> {v.narrative}{v.kph}</span>
+					</p>
+					{v.lore?.split(/\n\s*\n/).map((p) => (
+						<p class="ab-gunsheet__lore">{p}</p>
+					))}
+					{v.html && <div class="ab-gunsheet__rules" set:html={v.html} />}
+				</div>
+			</details>
+		))
+	}
+</div>

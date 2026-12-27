@@ -221,7 +221,7 @@
   upgrade_cost: 100
   summary: The crew heals as if BODY were 2 higher and Medtechs get +2; upgraded, they make street drugs.
   text: With access to a Medbay, members of the crew naturally heal as if their BODY was 2 points higher. Medtech crew members using a Medbay gain a +2 bonus to First Aid, Paramedic, and Surgery Skills Checks.
-  upgrade: When a Medbay is upgraded, a Medtech crew member can use Science (Chemistry) to Upgrade, Fabricate, and Invent Street Drugs as if they were a Tech using the Maker Role Ability (CP:R 148). Consider the Medtech’s Upgrade, Fabrication, or Invention Expertise to be equal to their Medical Tech Skill Level for this purpose.
+  upgrade: When a Medbay is upgraded, a Medtech crew member can use Science (Chemistry) to Upgrade, Fabricate, and Invent [Street Drugs](/cyberpunk/drugs/) as if they were a Tech using the Maker Role Ability (CP:R 148). Consider the Medtech’s Upgrade, Fabrication, or Invention Expertise to be equal to their Medical Tech Skill Level for this purpose.
 
 - name: Meditation Room
   helps: [crew]
@@ -240,7 +240,7 @@
   text: |-
     A dedicated room for Medtechs to work on their pharmaceuticals (and other applications of their expertise).
 
-    With access to a Medlab, Medtech crew members can spend one week of downtime to re-spec their choices of Pharmaceutical taken via the Medical Tech (Pharmaceuticals) specialty. As part of this process, all pharmaceuticals in their inventory are discarded, regardless of the respec choices. In addition, a Medtech crew member can use Science (Chemistry) to Upgrade, Fabricate, and Invent Street Drugs and Poisons as if they were a Tech using the Maker Role Ability. Consider the Medtech’s Upgrade, Fabrication, or Invention Expertise to be equal to their Medical Tech Skill Level for this purpose.
+    With access to a Medlab, Medtech crew members can spend one week of downtime to re-spec their choices of Pharmaceutical taken via the Medical Tech (Pharmaceuticals) specialty. As part of this process, all pharmaceuticals in their inventory are discarded, regardless of the respec choices. In addition, a Medtech crew member can use Science (Chemistry) to Upgrade, Fabricate, and Invent [Street Drugs](/cyberpunk/drugs/) and Poisons as if they were a Tech using the Maker Role Ability. Consider the Medtech’s Upgrade, Fabrication, or Invention Expertise to be equal to their Medical Tech Skill Level for this purpose.
 
     A Medlab takes an HQ slot, unless the HQ also has a Medbay.
 
