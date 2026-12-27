@@ -1,0 +1,69 @@
+---
+/**
+ * One group of ammunition (group="against-armor"), as the rows and blocks of the attachments (AttachmentTable.astro):
+ * the name, the ammo types and the cost, and open, the description in italics and the rules. The search, the filters,
+ * folding a group and opening one from a link are in WeaponTools.astro. The data is
+ * src/content/cyberpunk/ammunition.yaml. CSS: .ab-gun--ammo and .ab-attsheet, theme.css section 25.
+ */
+import { getAmmunition } from '../../lib/cyberpunk/weapons';
+import type { AmmoGroup } from '../../lib/cyberpunk/plain-weapons';
+import { eb } from '../../lib/cyberpunk/hq';
+
+interface Props {
+	group: AmmoGroup;
+}
+const ammunition = (await getAmmunition(Astro.props.group)).map((a) => ({
+	...a,
+	price: a.prices.map((p) => `${eb(p.cost)} (${p.rarity.replace('V.', 'Very')})${p.buys ? ` for ${p.buys}` : ''}`).join(', or '),
+}));
+---
+
+<div class="ab-gun ab-gun--attach ab-gun--ammo" data-weapon-table>
+	<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
+		<span>Ammunition</span>
+		<span>Ammo Types</span>
+		<span>Cost</span>
+	</div>
+	{
+		ammunition.map((a) => (
+			<details class="ab-gun__item" id={a.anchor} data-types={a.types} data-cost={Math.min(...a.prices.map((p) => p.cost))}>
+				<summary>
+					<span class="ab-gun__row">
+						<span class="ab-gun__name">{a.name}</span>
+						<span data-l="Ammo Types">{a.fits}</span>
+						<span data-l="Cost">
+							{a.prices.map((p) => (
+								<span>
+									{eb(p.cost)} ({p.rarity})
+								</span>
+							))}
+							{a.prices.length === 1 && a.prices[0].buys && <span>for {a.prices[0].buys}</span>}
+						</span>
+					</span>
+					<span class="ab-gun__bar">
+						<b>What it does:</b> {a.summary}
+					</span>
+					<span class="ab-gun__close">
+						<span class="sr-only">Close {a.name}</span>
+						<span aria-hidden="true">−</span>
+					</span>
+				</summary>
+				<div class="ab-attsheet">
+					<h3>{a.name}</h3>
+					<p>
+						<b>Cost:</b> {a.price}
+					</p>
+					<p>
+						<b>Ammo Types:</b> {a.fits}
+					</p>
+					{a.lore?.split(/\n\s*\n/).map((p) => (
+						<p class="ab-attsheet__lore">{p}</p>
+					))}
+					<div class="ab-attsheet__rules">
+						<Fragment set:html={a.html} />
+					</div>
+				</div>
+			</details>
+		))
+	}
+</div>

@@ -1,13 +1,53 @@
 ---
-title: Special ammunition
-description: The server's own ammunition for Cyberpunk RED, with its costs and the ammo types it comes in.
-tableOfContents: false
+title: Ammunition
+description: The ammunition for Cyberpunk RED weapons on this server, with its costs and the ammo types it comes in.
 ---
 
-import ItemTable from '~/components/cyberpunk/ItemTable.astro';
+import AmmunitionTable from '~/components/cyberpunk/AmmunitionTable.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
 
-{/* The rows come from src/content/cyberpunk/ammunition.yaml. */}
+{/* The ammunition comes from src/content/cyberpunk/ammunition.yaml. */}
 
-Open a row to read its rules.
+You buy ammunition for the ammo type of your weapon: Bullets (Medium Pistol, Heavy Pistol, Very Heavy Pistol or Rifle), Slugs, Shotgun Shells, Arrows, Grenades or Rockets. Grenades and Rockets are sold one by one, and the rest in packs of 10, unless the price says something else.
 
-<ItemTable show="ammunition" />
+Open one to read its rules.
+
+<WeaponTools show="ammunition" />
+
+## Plain rounds
+
+<AmmunitionTable group="plain-rounds" />
+
+## Against armor
+
+<AmmunitionTable group="against-armor" />
+
+## Wounds and fire
+
+<AmmunitionTable group="wounds-and-fire" />
+
+## Smart and tracer
+
+<AmmunitionTable group="smart-and-tracer" />
+
+## Explosives
+
+<AmmunitionTable group="explosives" />
+
+## Toxins and gas
+
+<AmmunitionTable group="toxins-and-gas" />
+
+## Rubber, nets and flashbangs
+
+<AmmunitionTable group="rubber-nets-and-flashbangs" />
+
+## Smoke, acid and EMP
+
+<AmmunitionTable group="smoke-acid-and-emp" />
+
+## Casings and batteries
+
+<AmmunitionTable group="casings-and-batteries" />
+
+<p class="ab-table-note">Some of these are adapted from the Cyberpunk RED core book, Black Chrome and other official Cyberpunk RED releases.</p>

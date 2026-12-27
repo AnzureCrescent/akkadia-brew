@@ -6,6 +6,12 @@
 
 - date: 2026-12-27
   system: cyberpunk
+  title: Ammunition
+  link: /cyberpunk/weapons/ammunition/
+  note: "The whole ammunition list is up, 41 kinds, from Junk rounds at 10eb for 50 to flechettes that explode inside the target. Pick what your weapon fires to see only what goes in it. There are grenades that stick people to the floor, batteries for your laser gun, and one that throws a rave."
+
+- date: 2026-12-27
+  system: cyberpunk
   title: Weapon attachments and Rebuilds
   link: /cyberpunk/weapons/attachments/
   note: "There are 44 attachments now, from a 50eb Bipod to a guitar with a shotgun inside. Seven of them are Rebuilds, which turn a plain gun into a Power, Smart, Tech, Laser, Magnetic, Plasma or Electrothermal one without taking any slots. Pick your weapon to see only what goes on it. The plain guns are up too."

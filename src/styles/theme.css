@@ -6490,11 +6490,11 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-inv-table--drone .ab-inv-row {
 	grid-template-columns: minmax(9rem, 1.1fr) 6rem 3.25rem 5rem minmax(0, 1.6fr);
 }
-/* So are the ammunition and gear (ItemTable.astro), with room for the ammo types it comes in. */
+/* So are the vehicle upgrades (VehicleUpgrades.astro) and the gear (ItemTable.astro). */
 .sl-markdown-content .ab-inv-table--attach .ab-inv-row {
 	grid-template-columns: minmax(10rem, 1.1fr) 6rem minmax(8rem, 1fr) minmax(0, 1.7fr);
 }
-.sl-markdown-content .ab-inv-table--gear .ab-inv-row {
+.sl-markdown-content .ab-inv-table--attach.ab-inv-table--gear .ab-inv-row {
 	grid-template-columns: minmax(10rem, 1.2fr) 6.5rem minmax(0, 1.7fr);
 }
 .sl-markdown-content .ab-inv-table--pets .ab-pets__group {
@@ -6864,7 +6864,8 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 /* 25. Cyberpunk weapons (WeaponTable.astro). Closed, a weapon is a row of the user's weapon sheet, with a red header and
    lines, white cells and a black bar with its features: those colours are the sheet's, not the site's. Open, its stat
    block (.ab-gunsheet) takes the row's place: the name and the description beside the picture, and the labelled numbers
-   and rules in two columns under them. The attachments (AttachmentTable.astro) are the same rows, and open to a block
+   and rules in two columns under them. The attachments and the ammunition (AttachmentTable.astro, AmmunitionTable.astro)
+   are the same rows, and open to a block
    (.ab-attsheet) in the cyan, black and red of the user's own. The plain guns and the Clip Chart (RangedTypes.astro) are
    rows with nothing to open. */
 .sl-markdown-content .ab-gun {
@@ -7079,6 +7080,9 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	grid-template-columns: minmax(0, 1.5fr) minmax(0, 2.5fr) minmax(0, 0.8fr) minmax(0, 1.15fr);
 	text-wrap: balance;
 }
+.sl-markdown-content .ab-gun--ammo .ab-gun__row {
+	grid-template-columns: minmax(0, 1.7fr) minmax(0, 2.4fr) minmax(0, 1.4fr);
+}
 .sl-markdown-content .ab-gun--attach > .ab-gun__item > .ab-attsheet {
 	margin: 0;
 }
@@ -7249,7 +7253,11 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	.sl-markdown-content .ab-gun--attach .ab-gun__row > span[data-l]:last-child {
 		grid-column: span 2;
 	}
-	.sl-markdown-content .ab-gun--attach .ab-gun__row > span[data-l='Fits'] {
+	.sl-markdown-content .ab-gun--attach .ab-gun__row > span[data-l='Fits'],
+	.sl-markdown-content .ab-gun--ammo .ab-gun__row > span[data-l]:last-child {
+		grid-column: 1 / -1;
+	}
+	.sl-markdown-content .ab-gun--ammo .ab-gun__row > span[data-l='Ammo Types'] {
 		grid-column: 1 / -1;
 	}
 	.sl-markdown-content .ab-gun--clips .ab-gun__row > span[data-l]:last-child {

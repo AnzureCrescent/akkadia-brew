@@ -1,6 +1,6 @@
 /**
  * The plain ranged weapons (RangedTypes.astro and the Clip Chart), and the groups and filter names of the weapon
- * attachments (src/content/cyberpunk/attachments.yaml). Nothing here imports Astro, so content.config.ts can use it.
+ * attachments and the ammunition (attachments.yaml and ammunition.yaml in src/content/cyberpunk). Nothing here imports Astro, so content.config.ts can use it.
  */
 export const RANGED_TYPES = [
 	{ name: 'Medium Pistol', skill: 'Handgun', damage: '2d6', shots: 12, ammo: 'M Pistol', rof: 2, hands: 1, conceal: true, cost: 50, rarity: 'Costly', features: 'None', extended: 18, drum: 36 },
@@ -46,3 +46,20 @@ export const ATTACHMENT_GROUPS = [
 	'melee-weapons',
 ] as const;
 export type AttachmentGroup = (typeof ATTACHMENT_GROUPS)[number];
+
+/** The ammo types, as the buttons over the ammunition. */
+export const AMMO_TYPES = ['Bullets', 'Slugs', 'Shotgun Shells', 'Arrows', 'Grenades', 'Rockets', 'Batteries'] as const;
+
+/** The groups of ammunition, as the anchors of their headings in ammunition.mdx. */
+export const AMMO_GROUPS = [
+	'plain-rounds',
+	'against-armor',
+	'wounds-and-fire',
+	'smart-and-tracer',
+	'explosives',
+	'toxins-and-gas',
+	'rubber-nets-and-flashbangs',
+	'smoke-acid-and-emp',
+	'casings-and-batteries',
+] as const;
+export type AmmoGroup = (typeof AMMO_GROUPS)[number];

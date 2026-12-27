@@ -1,6 +1,6 @@
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
-import { getAttachments, getWeapons, WEAPON_TYPES } from './lib/cyberpunk/weapons';
-import { ATTACHMENT_GROUPS } from './lib/cyberpunk/plain-weapons';
+import { getAmmunition, getAttachments, getWeapons, WEAPON_TYPES } from './lib/cyberpunk/weapons';
+import { AMMO_GROUPS, ATTACHMENT_GROUPS } from './lib/cyberpunk/plain-weapons';
 import { getArmor } from './lib/dnd/armor';
 import { getClassSpells, levelHeading } from './lib/dnd/class-spells';
 import { getCombatOptions } from './lib/dnd/combat';
@@ -35,7 +35,7 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  *    site, so listing every weapon there made each new weapon grow all of them.
  * 3. Adds the weapon tables, bombs, properties, combat options, feats, armor tables, armor
  *    properties, whetblades, conditions, a class spell list's levels and a material type's
- *    materials to "On this page". On the Cyberpunk weapon pages, each group's weapons or attachments.
+ *    materials to "On this page". On the Cyberpunk weapon pages, each group's weapons, attachments or ammunition.
  * 4. On a spell card, marks its level page in the sidebar. On an echo's page, marks its tier page.
  *    On an armor piece's page, marks Armor tables. On a graft's page, marks the Grafts overview.
  *    On a magic item's page, marks its kind's list (Consumables…). On a room's or a room modification's
@@ -83,6 +83,8 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 			if (type) item.children.push(...(await getWeapons(type)).map((w) => ({ depth: 3, slug: w.anchor, text: w.name, children: [] })));
 			const group = ATTACHMENT_GROUPS.find((g) => g === item.slug);
 			if (group) item.children.push(...(await getAttachments(group)).map((a) => ({ depth: 3, slug: a.anchor, text: a.name, children: [] })));
+			const ammo = AMMO_GROUPS.find((g) => g === item.slug);
+			if (ammo) item.children.push(...(await getAmmunition(ammo)).map((a) => ({ depth: 3, slug: a.anchor, text: a.name, children: [] })));
 		}
 	}
 

@@ -1,27 +1,33 @@
 ---
 /**
- * The search and filters of a weapon page, for all its WeaponTable groups, or of the attachments (show="attachments"),
- * for its AttachmentTable groups. Its script also makes each group's heading fold the group, and opens the row a #link
+ * The search and filters of a weapon page, for all its WeaponTable groups, of the attachments (show="attachments"), for
+ * its AttachmentTable groups, or of the ammunition (show="ammunition"), for its AmmunitionTable groups. Its script also makes each group's heading fold the group, and opens the row a #link
  * points at. CSS: .ab-guntools and .ab-gunfold, theme.css section 25.
  */
 import { GOES } from '../../lib/cyberpunk/weapons';
+import { AMMO_TYPES } from '../../lib/cyberpunk/plain-weapons';
+import { slugify } from '../../lib/slug';
 
 interface Props {
-	show?: 'weapons' | 'attachments';
+	show?: 'weapons' | 'attachments' | 'ammunition';
 }
 const { show = 'weapons' } = Astro.props;
 const attachments = show === 'attachments';
-const chips = attachments
-	? []
-	: [
-			{ key: '1', label: '1 hand' },
-			{ key: '2', label: '2 hands' },
-			{ key: 'conceal', label: 'Concealable' },
-		];
-const prices = attachments ? [100, 500, 1000] : [100, 500, 1000, 5000, 10000];
+const chips = {
+	weapons: [
+		{ key: '1', label: '1 hand' },
+		{ key: '2', label: '2 hands' },
+		{ key: 'conceal', label: 'Concealable' },
+	],
+	attachments: [],
+	ammunition: AMMO_TYPES.map((label) => ({ key: slugify(label), label })),
+}[show];
+const prices = { weapons: [100, 500, 1000, 5000, 10000], attachments: [100, 500, 1000], ammunition: [10, 50, 100, 500] }[show];
+/** What the counter counts. */
+const noun = show === 'ammunition' ? 'kinds of ammunition' : show;
 ---
 
-<div class="ab-inv-tools ab-guntools" data-weapon-tools={show} hidden data-pagefind-ignore>
+<div class="ab-inv-tools ab-guntools" data-weapon-tools={noun} hidden data-pagefind-ignore>
 	<div class="ab-ware__tools">
 		<input class="ab-input" type="search" data-q placeholder={`Search ${show}`} aria-label={`Search ${show}`} />
 		{
@@ -100,7 +106,8 @@ const prices = attachments ? [100, 500, 1000] : [100, 500, 1000, 5000, 10000];
 		function draw() {
 			const search = plain(q.value).split(/\s+/).filter(Boolean);
 			const max = Number(price.value) || Infinity;
-			const hands = [...on].filter((k) => k !== 'conceal');
+			// The hands of a weapon, or the ammo type.
+			const kind = [...on].filter((k) => k !== 'conceal');
 			const filtering = search.length > 0 || on.size > 0 || max < Infinity || !!goes?.value;
 			let shown = 0;
 			for (const g of groups) {
@@ -108,7 +115,7 @@ const prices = attachments ? [100, 500, 1000] : [100, 500, 1000, 5000, 10000];
 				for (const { el, text } of g.items) {
 					const fits =
 						search.every((w) => text.includes(w)) &&
-						(hands.length === 0 || hands.some((h) => el.dataset.hands!.split(' ').includes(h))) &&
+						(kind.length === 0 || kind.some((k) => (el.dataset.hands ?? el.dataset.types)!.split(' ').includes(k))) &&
 						(!on.has('conceal') || el.dataset.conceal !== undefined) &&
 						(!goes?.value || el.dataset.goes!.split(' ').includes(goes.value)) &&
 						// One whose price depends on the weapon has no number, and always fits.
@@ -150,8 +157,8 @@ const prices = attachments ? [100, 500, 1000] : [100, 500, 1000, 5000, 10000];
 			c.addEventListener('click', () => {
 				const key = c.dataset.chip!;
 				if (!on.delete(key)) on.add(key);
-				// Both hands at once would be no filter at all.
-				if (key !== 'conceal' && on.has(key)) on.delete(key === '1' ? '2' : '1');
+				// Only one of them at a time: both hands at once would be no filter at all.
+				if (key !== 'conceal') for (const k of on) if (k !== key && k !== 'conceal') on.delete(k);
 				for (const x of chips) x.setAttribute('aria-pressed', String(on.has(x.dataset.chip!)));
 				draw();
 			});

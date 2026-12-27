@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
-import { GOES_CHOICES, GOES_ON, type AttachmentGroup } from './plain-weapons';
+import { GOES_CHOICES, GOES_ON, type AmmoGroup, type AttachmentGroup } from './plain-weapons';
 
 /** The weapons, weapon attachments and ammunition on /cyberpunk/weapons/ (src/content/cyberpunk/weapons.yaml, attachments.yaml, ammunition.yaml). */
 
@@ -57,4 +57,17 @@ export async function getAttachments(group: AttachmentGroup) {
 	);
 	return attachments.filter((a) => a.group === group).map((a) => ({ ...a, goes: [...new Set(a.goes.flatMap((g) => GOES_ON[g]))].map(slugify).join(' ') }));
 }
-export const getAmmunition = () => list('cpAmmunition', 'ammunition.yaml', 'ammunition');
+
+/** One group of ammunition, each with its price (or its two prices) and the filter values of the types it comes in. */
+export async function getAmmunition(group: AmmoGroup) {
+	const ammunition = await list('cpAmmunition', 'ammunition.yaml', 'ammunition');
+	const many = <T>(v: T | T[]) => (Array.isArray(v) ? v : [v]);
+	return ammunition
+		.filter((a) => a.group === group)
+		.map(({ cost, rarity, buys, ...a }) => ({
+			...a,
+			fits: a.fits ?? a.types.join(', '),
+			types: a.types.map(slugify).join(' '),
+			prices: many(cost).map((c, i) => ({ cost: c, rarity: many(rarity)[i], buys: buys === undefined ? undefined : many(buys)[i] })),
+		}));
+}

@@ -538,7 +538,7 @@ export default defineConfig({
 								{ label: 'Melee weapons', slug: 'cyberpunk/weapons/melee' },
 								{ label: 'Ranged weapons', slug: 'cyberpunk/weapons/ranged' },
 								{ label: 'Attachments', slug: 'cyberpunk/weapons/attachments' },
-								{ label: 'Special ammunition', slug: 'cyberpunk/weapons/ammunition' },
+								{ label: 'Ammunition', slug: 'cyberpunk/weapons/ammunition' },
 							],
 						},
 						{ label: 'Gear', slug: 'cyberpunk/gear' },

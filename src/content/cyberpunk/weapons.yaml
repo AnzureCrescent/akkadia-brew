@@ -1108,7 +1108,7 @@
   conceal: false
   features: Creates Thick Foam on hit * Can only load Arachnid Grenades
   text: |-
-    It can only fire Arachnid Grenades (see Black Chrome page 86). When launched in this fashion, the Arachnid Grenade’s explosion covers a 2 m by 2 m square with Thick Foam Cover (15 HP). Anyone hit by the foam is grappled by it, and cannot use their Move Action or two-handed weapons, taking -2 to all Actions.
+    It can only fire [Arachnid Grenades](/cyberpunk/weapons/ammunition/#arachnid-grenade). When launched in this fashion, the Arachnid Grenade’s explosion covers a 2 m by 2 m square with Thick Foam Cover (15 HP). Anyone hit by the foam is grappled by it, and cannot use their Move Action or two-handed weapons, taking -2 to all Actions.
 
     The grapple ends when the foam is destroyed or one minute passes, after which the Cover crumbles to dust. Escaping the foam requires a DV15 Brawling Check that can be attempted by the target or anyone in melee range as an Action.
 

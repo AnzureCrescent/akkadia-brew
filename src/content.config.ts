@@ -7,7 +7,7 @@ import { parse } from 'yaml';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import type { Loader } from 'astro/loaders';
-import { ATTACHMENT_GROUPS } from './lib/cyberpunk/plain-weapons';
+import { AMMO_GROUPS, AMMO_TYPES, ATTACHMENT_GROUPS } from './lib/cyberpunk/plain-weapons';
 import { SECTIONS, TOOL_SECTIONS } from './lib/dnd/gear-sections';
 
 const text = z.string().trim().min(1);
@@ -1429,18 +1429,27 @@ export const collections = {
 			text,
 		}).refine((a) => typeof a.cost === 'string' || RARITIES.some((r) => r === a.rarity), { message: `rarity: must be one of ${RARITIES.join(', ')}` }),
 	}),
-	/** src/content/cyberpunk/ammunition.yaml (see its header): the special ammunition, in src/lib/cyberpunk/weapons.ts. */
+	/** src/content/cyberpunk/ammunition.yaml (see its header): the ammunition, in src/lib/cyberpunk/weapons.ts. */
 	cpAmmunition: defineCollection({
 		loader: markdownListLoader('./src/content/cyberpunk/ammunition.yaml'),
 		schema: z.strictObject({
 			name: text,
-			cost: z.number().int().positive(),
-			rarity: z.enum(RARITIES),
-			/** The ammo types it comes in. */
-			fits: text,
-			/** One line for the table. */
+			group: z.enum(AMMO_GROUPS),
+			/** The ammo types it comes in, for the filter. */
+			types: z.array(z.enum(AMMO_TYPES)).min(1),
+			/** The same in words, when the list doesn't say it well. */
+			fits: text.optional(),
+			/** With two prices, cost, rarity and buys are lists of two. */
+			cost: z.union([z.number().int().positive(), z.array(z.number().int().positive()).length(2)]),
+			rarity: z.union([z.enum(RARITIES), z.array(z.enum(RARITIES)).length(2)]),
+			/** How much that buys, when it isn't 10 rounds, or one Grenade or Rocket. */
+			buys: z.union([text, z.array(text).length(2)]).optional(),
+			/** The black bar on its row. */
 			summary: text,
+			lore: text.optional(),
 			text,
+		}).refine((a) => Array.isArray(a.cost) === Array.isArray(a.rarity) && (!Array.isArray(a.cost) || Array.isArray(a.buys)), {
+			message: 'with two prices, cost:, rarity: and buys: must all be lists of two',
 		}),
 	}),
 
