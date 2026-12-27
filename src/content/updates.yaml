@@ -6,6 +6,12 @@
 
 - date: 2026-12-26
   system: cyberpunk
+  title: Night City
+  link: /cyberpunk/night-city/
+  note: "Night City has its own section now, and it starts with a map of the city in 2077. Click a district or a neighborhood to see what's there, or type a name to find it. Gangs, places and people will show up on it as they're written, and the wall is already standing."
+
+- date: 2026-12-26
+  system: cyberpunk
   title: Cyberwings
   link: /cyberpunk/cyberware/cyberwings/
   note: "If you have wings, you can now chrome them. A Cyberwing holds three options, like hidden blades, feathers that shoot as arrows, thrusters or a mount for your gun, and there's a way to fold everything under a jacket. Takeoff Assist Rockets go in arms, legs or wings. The Flying page has one set of rules for all of it."

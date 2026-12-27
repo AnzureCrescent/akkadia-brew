@@ -1,0 +1,77 @@
+# The districts of Night City, for the map on /cyberpunk/night-city/.
+#   name:          the district
+#   at:            where its name sits on the map, [x, y]
+#   short:         what the map's panel says about it (optional; plain text, a blank line starts a new paragraph)
+#   shape:         its border, as [x, y] corners; it can run over the water, only the part on land shows
+#   outside:       true for land beyond the city, like the Badlands
+#   neighborhoods: each with its name, at, and an optional short
+# Put a short in "quotes" if it has a comma or a colon.
+# A page at src/content/docs/cyberpunk/night-city/districts/<name>.md (kabuki.md, city-center.md) gets a
+# "Read more" link in the panel by itself. To find an [x, y], right-click the map on Akkadia Secret Brew.
+
+- name: Watson
+  at: [838, 846]
+  shape: [[640, 700], [560, 640], [1040, 560], [1070, 766], [1040, 766], [1013, 800], [1000, 835], [965, 857], [938, 870], [925, 890], [918, 925], [905, 960], [782, 968], [700, 960], [700, 900], [640, 840]]
+  neighborhoods:
+    - { name: Northside, at: [918, 700] }
+    - { name: Arasaka Waterfront, at: [797, 777] }
+    - { name: Little China, at: [838, 905] }
+    - { name: Kabuki, at: [914, 862] }
+
+- name: City Center
+  at: [838, 990]
+  shape: [[700, 960], [782, 968], [905, 960], [925, 1000], [952, 1050], [950, 1057], [908, 1065], [909, 1072], [905, 1091], [890, 1107], [868, 1113], [846, 1107], [831, 1091], [828, 1077], [705, 1076], [675, 1060], [675, 985]]
+  neighborhoods:
+    - { name: Downtown, at: [772, 1056] }
+    - { name: Corpo Plaza, at: [868, 1072] }
+
+- name: Westbrook
+  at: [1040, 1012]
+  shape: [[905, 960], [918, 925], [925, 890], [938, 870], [965, 857], [1000, 835], [1013, 800], [1040, 766], [1070, 766], [1200, 860], [1300, 1120], [1163, 1129], [1085, 1139], [996, 1082], [952, 1050], [925, 1000]]
+  neighborhoods:
+    - { name: Japantown, at: [980, 930] }
+    - { name: North Oaks, at: [1120, 1000] }
+    - { name: Charter Hill, at: [1072, 1090] }
+
+- name: Heywood
+  at: [852, 1172]
+  shape: [[675, 1060], [705, 1076], [828, 1077], [831, 1091], [846, 1107], [868, 1113], [890, 1107], [905, 1091], [909, 1072], [908, 1065], [950, 1057], [952, 1050], [996, 1082], [970, 1115], [880, 1242], [774, 1238], [690, 1200]]
+  neighborhoods:
+    - { name: Vista del Rey, at: [918, 1131], short: Most of it is behind the wall. }
+    - { name: Wellsprings, at: [772, 1136], short: The wall cuts through it. The south side is inside. }
+    - { name: The Glen, at: [848, 1198], short: The wall cuts through it. The south side is inside. }
+
+- name: Santo Domingo
+  at: [1040, 1226]
+  shape: [[996, 1082], [1085, 1139], [1163, 1129], [1300, 1120], [1300, 1500], [1000, 1450], [900, 1393], [946, 1322], [918, 1300], [880, 1242], [970, 1115]]
+  neighborhoods:
+    - { name: Arroyo, at: [972, 1182] }
+    - { name: Rancho Coronado, at: [1060, 1300] }
+
+- name: Pacifica
+  at: [800, 1335]
+  short: A big wall cuts it off from the rest of the city.
+  shape: [[880, 1242], [918, 1300], [946, 1322], [900, 1393], [880, 1520], [600, 1480], [600, 1300], [700, 1236], [774, 1238]]
+  neighborhoods:
+    - { name: Coastview, at: [826, 1290] }
+    - { name: West Wind Estate, at: [722, 1352] }
+    - { name: Dogtown, at: [882, 1314], short: "It has its own wall, inside the big one." }
+
+- name: Morro Rock
+  at: [562, 1000]
+  shape: [[430, 810], [600, 815], [675, 900], [675, 1005], [650, 1080], [430, 1080]]
+
+- name: North Badlands
+  at: [1270, 740]
+  outside: true
+  shape: [[40, 400], [1700, 400], [1700, 900], [1100, 1000], [1000, 1000], [40, 1000]]
+
+- name: Eastern Badlands
+  at: [1330, 1200]
+  outside: true
+  shape: [[1000, 1000], [1100, 1000], [1700, 900], [1700, 1520], [1250, 1430], [1050, 1390], [1000, 1390]]
+
+- name: South Badlands
+  at: [1000, 1432]
+  outside: true
+  shape: [[40, 1000], [1000, 1000], [1000, 1390], [1050, 1390], [1250, 1430], [1700, 1520], [1700, 1900], [40, 1900]]

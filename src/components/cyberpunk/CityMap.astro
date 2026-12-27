@@ -1,0 +1,652 @@
+---
+/**
+ * The Night City map. The same file is on Akkadia Brew and Akkadia Secret Brew: change both.
+ *
+ * It draws whatever Akkadia Brew publishes at /cyberpunk/night-city/city.json (from src/content/cyberpunk/night-city/
+ * there). On the DM site, `secrets` lays DM-only things on top: notes about anything on the map, and gangs, places and
+ * people that players don't see. A link to #kabuki opens Kabuki.
+ *
+ * The streets, water and ground were traced from a 7619 x 8000 picture, and PLACE puts them in the map's coordinates.
+ */
+interface Props {
+	src: string;
+	secrets?: object;
+}
+const { src, secrets } = Astro.props;
+---
+
+<div class="ab-city not-content" data-city data-src={src}>
+	{secrets && <script type="application/json" data-city-secrets set:html={JSON.stringify(secrets).replace(/</g, '\\u003c')} />}
+	<div class="ab-city__bar">
+		<input type="search" placeholder="Find something in the city" aria-label="Find something in the city" autocomplete="off" data-city-find />
+		<div class="ab-city__layers" data-city-layers></div>
+	</div>
+	<div class="ab-city__frame">
+		<svg viewBox="640 585 560 840" role="group" aria-label="Map of Night City" data-city-svg></svg>
+		<p class="ab-city__status" data-city-status>Loading the city…</p>
+		<div class="ab-city__tools">
+			<button type="button" data-city-in aria-label="Zoom in">+</button>
+			<button type="button" data-city-out aria-label="Zoom out">−</button>
+			<button type="button" data-city-reset>Whole city</button>
+		</div>
+		<section class="ab-city__panel" data-city-panel aria-live="polite" hidden></section>
+	</div>
+</div>
+
+<style is:global>
+	/* The map gets the whole width of the page. */
+	:root:has(.ab-city) {
+		--sl-content-width: 100rem;
+	}
+	.ab-city {
+		border: 1px solid var(--ab-line);
+		background: var(--ab-panel);
+	}
+	.ab-city :is(p, h2, h3, ul, li) {
+		margin: 0;
+	}
+	.ab-city__bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		padding: 0.6rem;
+		border-bottom: 1px solid var(--ab-line);
+	}
+	.ab-city__bar input {
+		flex: 1 1 15rem;
+		min-width: 0;
+		height: 2.75rem;
+		padding-inline: 0.8rem;
+		border: 1px solid var(--sl-color-gray-4);
+		background: var(--ab-bg);
+		color: var(--ab-ink);
+		font: inherit;
+	}
+	.ab-city__layers {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+	.ab-city button {
+		min-width: 2.75rem;
+		height: 2.75rem;
+		padding-inline: 0.8rem;
+		border: 1px solid var(--sl-color-gray-4);
+		background: var(--ab-panel);
+		color: var(--ab-ink);
+		font: inherit;
+		cursor: pointer;
+	}
+	.ab-city button:hover:not(:disabled) {
+		border-color: var(--ab-link);
+	}
+	.ab-city__layers button[aria-pressed='true'] {
+		border-color: var(--ab-link);
+		color: var(--ab-link);
+	}
+	.ab-city button:disabled {
+		color: var(--ab-muted);
+		border-color: var(--ab-line);
+		cursor: default;
+	}
+	.ab-city__frame {
+		position: relative;
+		height: min(82vh, 70rem);
+		min-height: 26rem;
+		overflow: hidden;
+		background: #1c1d1f;
+	}
+	.ab-city svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		cursor: grab;
+		touch-action: none;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.ab-city svg.is-dragging {
+		cursor: grabbing;
+	}
+	.ab-city__status {
+		position: absolute;
+		inset: 45% 1rem auto;
+		text-align: center;
+		pointer-events: none;
+	}
+	.ab-city__status:empty {
+		display: none;
+	}
+	.ab-city__tools {
+		position: absolute;
+		inset-block-start: 0.6rem;
+		inset-inline-end: 0.6rem;
+		display: flex;
+		gap: 0.4rem;
+	}
+
+	/* The drawing. The hairline in each shape's own colour keeps the thinnest roads visible from far away. */
+	.ab-city [data-base] path {
+		fill-rule: evenodd;
+		stroke-width: 0.5px;
+		stroke-linejoin: round;
+		vector-effect: non-scaling-stroke;
+		pointer-events: none;
+	}
+	.ab-city .c-city {
+		fill: #28282b;
+	}
+	.ab-city .c-water {
+		fill: #2c3844;
+		stroke: #40566a;
+	}
+	/* So a click on the sea doesn't open the land drawn under it. */
+	.ab-city [data-base] path.c-water {
+		pointer-events: auto;
+	}
+	.ab-city .c-street {
+		fill: #908278;
+		stroke: #908278;
+	}
+	.ab-city .c-highway {
+		fill: #a5a5a5;
+		stroke: #a5a5a5;
+	}
+	.ab-city .c-district {
+		fill: transparent;
+		cursor: pointer;
+	}
+	.ab-city .c-district:hover {
+		fill: rgb(63 224 208 / 0.07);
+	}
+	.ab-city .c-district.is-open {
+		fill: rgb(63 224 208 / 0.13);
+	}
+	.ab-city .c-turf {
+		fill: var(--c);
+		fill-opacity: 0.28;
+		stroke: var(--c);
+		stroke-width: 2px;
+		vector-effect: non-scaling-stroke;
+		cursor: pointer;
+	}
+	.ab-city .c-turf:is(:hover, .is-open) {
+		fill-opacity: 0.45;
+	}
+	.ab-city .c-wall {
+		fill: none;
+		stroke: #0c0f13;
+		stroke-width: 8px;
+		stroke-linejoin: round;
+		vector-effect: non-scaling-stroke;
+		pointer-events: none;
+	}
+	.ab-city .c-wall--top {
+		stroke: var(--ab-acc);
+		stroke-width: 4px;
+	}
+	/* --u is one screen pixel in map units, set by the script, so names and pins keep their size at every zoom. */
+	.ab-city text {
+		fill: #f2f6f9;
+		stroke: #0c0f13;
+		stroke-width: calc(4px * var(--u, 1));
+		paint-order: stroke;
+		stroke-linejoin: round;
+		font-family: var(--ab-cp-heading);
+		font-size: calc(15px * var(--u, 1));
+		font-weight: 500;
+		text-anchor: middle;
+	}
+	.ab-city text[data-item] {
+		cursor: pointer;
+	}
+	.ab-city text[data-item]:is(:hover, :focus-visible, .is-open) {
+		fill: var(--ab-link);
+		outline: none;
+	}
+	.ab-city .t-district {
+		font-size: calc(20px * var(--u, 1));
+		font-weight: 600;
+		text-transform: uppercase;
+	}
+	.ab-city .is-far .t-district {
+		font-size: calc(15px * var(--u, 1));
+	}
+	.ab-city .t-hood {
+		text-transform: uppercase;
+	}
+	.ab-city svg:not(.is-close) .t-hood,
+	.ab-city svg:not(.is-near) .t-pin:not(.is-open) {
+		display: none;
+	}
+	.ab-city .t-water {
+		fill: #8fa5b8;
+		stroke: none;
+		font-style: italic;
+		font-weight: 400;
+		pointer-events: none;
+	}
+	.ab-city .c-pin {
+		r: calc(7px * var(--u, 1));
+		fill: var(--ab-link);
+		stroke: #0c0f13;
+		stroke-width: calc(2px * var(--u, 1));
+		cursor: pointer;
+	}
+	.ab-city .c-pin--people {
+		fill: #ffd23f;
+	}
+	.ab-city .c-pin.is-dm {
+		stroke: var(--ab-acc);
+		stroke-width: calc(3.5px * var(--u, 1));
+	}
+	.ab-city .c-pin:is(:hover, .is-open) {
+		r: calc(10px * var(--u, 1));
+	}
+	.ab-city svg:not([data-show~='districts']) :is(.c-district, .t-district, .t-hood),
+	.ab-city svg:not([data-show~='gangs']) .l-gangs,
+	.ab-city svg:not([data-show~='places']) .l-places,
+	.ab-city svg:not([data-show~='people']) .l-people {
+		display: none;
+	}
+
+	/* The panel: beside the city on a wide screen, over its lower half on a phone. */
+	.ab-city__panel {
+		position: absolute;
+		inset: 0.6rem auto 0.6rem 0.6rem;
+		width: 22rem;
+		height: fit-content;
+		max-height: calc(100% - 1.2rem);
+		overflow-y: auto;
+		padding: 1rem 1.1rem 1.2rem;
+		border: 1px solid var(--ab-line);
+		border-top: 3px solid var(--ab-link);
+		background: var(--ab-panel);
+		color: var(--ab-ink);
+		line-height: 1.55;
+	}
+	.ab-city__panel[hidden] {
+		display: none;
+	}
+	.ab-city__panel > * + * {
+		margin-top: 0.7rem !important;
+	}
+	.ab-city__panel h2 {
+		padding-inline-end: 3rem;
+		border: 0;
+		font-family: var(--ab-cp-heading);
+		font-size: 1.5rem;
+		line-height: 1.2;
+	}
+	.ab-city__panel h3 {
+		font-family: var(--ab-cp-heading);
+		font-size: 1rem;
+		color: var(--ab-muted);
+	}
+	.ab-city__kind {
+		color: var(--ab-muted);
+	}
+	.ab-city__close {
+		position: absolute;
+		inset-block-start: 0.5rem;
+		inset-inline-end: 0.5rem;
+		border-color: transparent !important;
+		font-size: 1.4rem !important;
+	}
+	.ab-city__panel ul {
+		padding: 0;
+		list-style: none;
+	}
+	.ab-city__panel li button {
+		width: 100%;
+		height: auto;
+		min-height: 2.5rem;
+		padding: 0.35rem 0.5rem;
+		border-color: transparent;
+		text-align: start;
+	}
+	.ab-city__panel li small {
+		color: var(--ab-muted);
+		font-size: 0.9rem;
+	}
+	.ab-city__secret {
+		padding: 0.7rem 0.9rem;
+		border-inline-start: 3px solid var(--ab-acc);
+		background: var(--ab-bg);
+	}
+	.ab-city__secret p + p {
+		margin-top: 0.6rem;
+	}
+	@media (max-width: 50rem) {
+		.ab-city__panel {
+			inset: auto 0 0;
+			width: auto;
+			max-height: 55%;
+		}
+	}
+</style>
+
+<script>
+	type Point = [number, number];
+	interface Item {
+		id: string;
+		type: 'district' | 'hood' | 'gangs' | 'places' | 'people';
+		name: string;
+		at?: Point;
+		kind?: string;
+		short?: string;
+		page?: string;
+		in?: string;
+		gang?: string;
+		place?: string;
+		shape?: Point[];
+		outside?: boolean;
+		turf?: Point[][];
+		color?: string;
+		dm?: boolean;
+	}
+
+	const PLACE = 'translate(321.14 512.47) scale(0.16786)';
+	const WATER: [string, number, number][] = [['Pacific Ocean', 560, 1180], ['Del Coronado Bay', 660, 860], ['Reservoir', 1160, 1375]];
+	// How far the view can go (left, top, right, bottom), and what "Whole city" shows.
+	const EDGE = [70, 513, 1600, 1855];
+	const CITY = { x: 920, y: 1025, w: 560, h: 880 };
+	const MIN_UNIT = 0.08;
+
+	const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+	const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+	const path = (p: Point[], close = true) => `M${p.map((q) => q.join(' ')).join('L')}${close ? 'Z' : ''}`;
+	const paras = (s: string) => s.trim().split(/\n\s*\n/).map((t) => `<p>${esc(t)}</p>`).join('');
+	const clamp = (v: number, a: number, b: number) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v)));
+	const inside = ([x, y]: Point, s: Point[]) => {
+		let hit = false;
+		for (let i = 0, j = s.length - 1; i < s.length; j = i++) {
+			const [a, b] = [s[i], s[j]];
+			if (a[1] > y !== b[1] > y && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) hit = !hit;
+		}
+		return hit;
+	};
+	const TYPE = { district: 'District', hood: 'Neighborhood', gangs: 'Gang', places: 'Place', people: 'Person' };
+
+	for (const box of document.querySelectorAll<HTMLElement>('[data-city]')) start(box);
+
+	async function start(box: HTMLElement) {
+		const $ = <T extends Element>(s: string) => box.querySelector<T>(s)!;
+		const svg = $<SVGSVGElement>('[data-city-svg]');
+		const panel = $<HTMLElement>('[data-city-panel]');
+		const find = $<HTMLInputElement>('[data-city-find]');
+		const status = $<HTMLElement>('[data-city-status]');
+		const own = box.querySelector('[data-city-secrets]');
+		const secrets = own && JSON.parse(own.textContent!);
+
+		let city: any;
+		try {
+			const r = await fetch(box.dataset.src!);
+			if (!r.ok) throw new Error(String(r.status));
+			city = await r.json();
+		} catch {
+			status.textContent = secrets ? "The city didn't load. This map reads it from Akkadia Brew, so that site has to be up." : "The city didn't load. Try reloading the page.";
+			return;
+		}
+
+		const items: Item[] = [];
+		const add = (type: Item['type'], e: any, more = {}) => items.push({ ...e, ...more, type, id: slug(e.name) });
+		for (const d of city.districts) {
+			add('district', d);
+			for (const n of d.neighborhoods) add('hood', n, { in: d.name });
+		}
+		for (const type of ['gangs', 'places', 'people'] as const) {
+			for (const e of city[type]) add(type, e);
+			for (const e of secrets?.[type] ?? []) add(type, e, { dm: true });
+		}
+		const byName = (name?: string) => (name ? items.find((i) => i.id === slug(name)) : undefined);
+		const districts = items.filter((i) => i.type === 'district');
+		// The same numbers as PLACE, the other way around.
+		const inCity = ([x, y]: Point) => city.shapes.city.filter((p: Point[]) => inside([(x - 321.14) / 0.16786, (y - 512.47) / 0.16786], p)).length % 2 === 1;
+		for (const i of items) {
+			if (i.place && !i.at) i.at = byName(i.place)?.at;
+			if (i.place && !i.in) i.in = byName(i.place)?.in;
+			if ((i.type === 'places' || i.type === 'people') && !i.in && i.at) i.in = districts.find((d) => d.shape && !!d.outside !== inCity(i.at!) && inside(i.at!, d.shape))?.name;
+		}
+		const notes: { about: string; secret: string }[] = secrets?.notes ?? [];
+		const lost = notes.filter((n) => !byName(n.about)).map((n) => n.about);
+
+		const base = (k: string) => `<path class="c-${k}" d="${city.shapes[k].map((p: Point[]) => path(p)).join('')}"/>`;
+		const label = (i: Item, cls: string, dy = 0) =>
+			`<text class="${cls}" data-item="${i.id}" tabindex="0" role="button" x="${i.at![0]}" y="${i.at![1]}"${dy ? ` style="transform:translateY(calc(${dy}px * var(--u, 1)))"` : ''}>${esc(i.name)}</text>`;
+		const of = (t: Item['type']) => items.filter((i) => i.type === t);
+		const pins = (t: 'places' | 'people') =>
+			`<g class="l-${t}">${of(t).filter((i) => i.at).map((i) => `<circle class="c-pin c-pin--${t}${i.dm ? ' is-dm' : ''}" data-item="${i.id}" cx="${i.at![0]}" cy="${i.at![1]}"/>${label(i, 't-pin', -13)}`).join('')}</g>`;
+		// Land beyond the city goes under the city's ground, which covers it.
+		const areas = (outside: boolean) => districts.filter((d) => d.shape && !!d.outside === outside).map((d) => `<path class="c-district" data-item="${d.id}" d="${path(d.shape!)}"/>`).join('');
+		const walls = path(city.wall, false) + (city.innerWall ? path(city.innerWall) : '');
+		svg.innerHTML = `<defs><clipPath id="ab-city-land"><path transform="${PLACE}" clip-rule="evenodd" d="${city.shapes.city.map((p: Point[]) => path(p)).join('')}"/></clipPath></defs>
+			<g>${areas(true)}</g>
+			<g data-base transform="${PLACE}">${base('city')}</g>
+			<g clip-path="url(#ab-city-land)">${areas(false)}</g>
+			<g class="l-gangs">${of('gangs').map((g) => (g.turf ?? []).map((t) => `<path class="c-turf" data-item="${g.id}" style="--c:${esc(g.color)}" d="${path(t)}"/>`).join('')).join('')}</g>
+			<g data-base transform="${PLACE}">${base('water')}${base('street')}${base('highway')}</g>
+			<path class="c-wall" d="${walls}"/><path class="c-wall c-wall--top" d="${walls}"/>
+			${WATER.map(([t, x, y]) => `<text class="t-water" x="${x}" y="${y}">${t}</text>`).join('')}
+			${of('hood').map((i) => label(i, 't-hood')).join('')}${districts.map((i) => label(i, 't-district')).join('')}
+			${pins('places')}${pins('people')}`;
+		status.textContent = lost.length ? `These secrets don't match anything on the map: ${lost.join(', ')}. Check the spelling.` : '';
+
+		/* Layers */
+		const LAYERS: [string, string, number][] = [['districts', 'Districts', districts.length], ['gangs', 'Gang turf', of('gangs').length], ['places', 'Places', of('places').length], ['people', 'People', of('people').length]];
+		const show = new Set(LAYERS.filter((l) => l[2]).map((l) => l[0]));
+		const layers = $<HTMLElement>('[data-city-layers]');
+		layers.innerHTML = LAYERS.map(([k, t, n]) => `<button type="button" data-layer="${k}"${n ? '' : ' disabled'}>${t}${n ? '' : ' (none yet)'}</button>`).join('');
+		const paint = () => {
+			svg.dataset.show = [...show].join(' ');
+			for (const b of layers.children as unknown as HTMLButtonElement[]) b.setAttribute('aria-pressed', String(show.has(b.dataset.layer!)));
+		};
+		layers.addEventListener('click', (e) => {
+			const k = (e.target as HTMLElement).closest<HTMLElement>('[data-layer]')?.dataset.layer;
+			if (!k) return;
+			show.has(k) ? show.delete(k) : show.add(k);
+			paint();
+		});
+		paint();
+
+		/* The view */
+		let cx = CITY.x, cy = CITY.y, unit = 1, started = false;
+		const size = () => svg.getBoundingClientRect();
+		const cityUnit = () => { const r = size(); return Math.max(CITY.w / r.width, CITY.h / r.height); };
+		const maxUnit = () => { const r = size(); return Math.max(cityUnit(), Math.min((EDGE[2] - EDGE[0]) / r.width, (EDGE[3] - EDGE[1]) / r.height)); };
+		function draw() {
+			const r = size();
+			if (!r.width || !r.height) return;
+			unit = clamp(unit, MIN_UNIT, maxUnit());
+			const w = r.width * unit, h = r.height * unit;
+			cx = clamp(cx, EDGE[0] + w / 2, EDGE[2] - w / 2);
+			cy = clamp(cy, EDGE[1] + h / 2, EDGE[3] - h / 2);
+			svg.setAttribute('viewBox', `${cx - w / 2} ${cy - h / 2} ${w} ${h}`);
+			svg.style.setProperty('--u', String(unit));
+			svg.classList.toggle('is-near', unit < 0.3);
+			svg.classList.toggle('is-close', unit < 0.7);
+			svg.classList.toggle('is-far', unit > 1.15);
+		}
+		function reset() {
+			cx = CITY.x;
+			cy = CITY.y;
+			unit = cityUnit();
+			draw();
+		}
+		/** Zoom, keeping the spot under (px, py) where it is. */
+		function zoom(by: number, px?: number, py?: number) {
+			const r = size();
+			const dx = (px ?? r.left + r.width / 2) - r.left - r.width / 2;
+			const dy = (py ?? r.top + r.height / 2) - r.top - r.height / 2;
+			const next = clamp(unit / by, MIN_UNIT, maxUnit());
+			cx += dx * (unit - next);
+			cy += dy * (unit - next);
+			unit = next;
+			draw();
+		}
+
+		/* The panel */
+		const row = (i: Item) => `<li><button type="button" data-go="${i.id}">${esc(i.name)} <small>${esc(i.kind ?? (i.type === 'gangs' ? 'Gang' : i.type === 'hood' ? '' : TYPE[i.type]))}</small></button></li>`;
+		const group = (title: string, list: Item[]) => (list.length ? `<h3>${title}</h3><ul>${list.map(row).join('')}</ul>` : '');
+		const close = '<button type="button" class="ab-city__close" data-close aria-label="Close">×</button>';
+		const mark = (id?: string) => {
+			for (const e of svg.querySelectorAll('.is-open')) e.classList.remove('is-open');
+			if (id) for (const e of svg.querySelectorAll(`[data-item="${id}"]`)) e.classList.add('is-open');
+		};
+		/** Keeps what's open in the page's address. A preview panel may not allow it, and the map works without it. */
+		const address = (id: string) => {
+			try {
+				if (id || location.hash) history.replaceState(null, '', id ? `#${id}` : location.pathname + location.search);
+			} catch {}
+		};
+		function shut() {
+			panel.hidden = true;
+			mark();
+			address('');
+		}
+		function open(id: string, move = false) {
+			const i = items.find((x) => x.id === id);
+			if (!i) return;
+			const hoods = i.type === 'district' ? items.filter((x) => x.type === 'hood' && x.in === i.name) : [];
+			const here = new Set([i.name, ...hoods.map((h) => h.name)]);
+			const has = (t: Item['type']) => items.filter((x) => x.type === t && (i.type === 'gangs' ? x.gang === i.name : i.type === 'places' ? x.place === i.name : i.type !== 'people' && here.has(x.in ?? '')));
+			const gangs = i.type === 'district' || i.type === 'hood' ? of('gangs').filter((g) => (g.turf ?? []).some((t) => (i.at && inside(i.at, t)) || hoods.some((h) => inside(h.at!, t)))) : [];
+			const up = byName(i.place) ?? byName(i.in);
+			const mine = notes.filter((n) => slug(n.about) === i.id);
+			const boss = byName(i.gang);
+			panel.innerHTML = `${close}
+				<p class="ab-city__kind">${esc(i.kind ?? TYPE[i.type])}${i.dm ? ', DM only' : ''}</p>
+				<h2>${esc(i.name)}</h2>
+				${i.short ? paras(i.short) : mine.length ? '' : '<p class="ab-city__kind">Nothing written here yet.</p>'}
+				${mine.map((n) => `<div class="ab-city__secret">${paras(n.secret)}</div>`).join('')}
+				${i.page ? `<p><a href="${esc(new URL(i.page, box.dataset.src!.startsWith('http') ? box.dataset.src! : document.baseURI).href)}">Read more about ${esc(i.name)}</a></p>` : ''}
+				${up ? `<ul>${row(up)}</ul>` : ''}${boss ? group('Runs with', [boss]) : ''}
+				${group('Neighborhoods', hoods)}${group('Gangs', gangs)}${group('Places', has('places'))}${group('People', has('people'))}`;
+			panel.hidden = false;
+			panel.scrollTop = 0;
+			mark(id);
+			const layer = i.type === 'district' || i.type === 'hood' ? '' : i.type;
+			if (layer && !show.has(layer)) {
+				show.add(layer);
+				paint();
+			}
+			address(id);
+			if (move) {
+				const t = i.at ?? i.turf?.[0]?.reduce((a, p, _, l) => [a[0] + p[0] / l.length, a[1] + p[1] / l.length] as Point, [0, 0] as Point);
+				if (!t) return;
+				unit = i.outside ? Math.max(unit, 0.9) : Math.min(unit, i.type === 'district' ? 0.69 : 0.4);
+				const r = size();
+				// Leave room for the panel.
+				const wide = r.width > 700;
+				cx = t[0] - (wide ? 180 * unit : 0);
+				cy = t[1] + (wide ? 0 : r.height * 0.25 * unit);
+				draw();
+			}
+		}
+		panel.addEventListener('click', (e) => {
+			const t = e.target as HTMLElement;
+			if (t.closest('[data-close]')) return shut();
+			const go = t.closest<HTMLElement>('[data-go]')?.dataset.go;
+			if (go) {
+				find.value = '';
+				open(go, true);
+			}
+		});
+		find.addEventListener('input', () => {
+			const q = slug(find.value);
+			if (!q) return shut();
+			const hits = items.filter((i) => i.id.includes(q) || slug(i.kind ?? '').includes(q)).sort((a, b) => +!a.id.startsWith(q) - +!b.id.startsWith(q)).slice(0, 30);
+			mark();
+			panel.innerHTML = close + (hits.length ? `<ul>${hits.map(row).join('')}</ul>` : '<p>Nothing by that name.</p>');
+			panel.hidden = false;
+		});
+		find.addEventListener('keydown', (e) => {
+			const first = panel.querySelector<HTMLElement>('[data-go]');
+			if (e.key === 'Enter' && find.value && first) first.click();
+		});
+		box.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape') shut();
+			const id = (e.target as HTMLElement).dataset?.item;
+			if (id && (e.key === 'Enter' || e.key === ' ')) {
+				e.preventDefault();
+				open(id);
+			}
+		});
+
+		/* Mouse and fingers */
+		svg.addEventListener('wheel', (e) => {
+			e.preventDefault();
+			zoom(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0018)), e.clientX, e.clientY);
+		}, { passive: false });
+		const fingers = new Map<number, { x: number; y: number }>();
+		let from = { x: 0, y: 0 }, moved = false;
+		svg.addEventListener('pointerdown', (e) => {
+			if (e.button) return;
+			if (!fingers.size) {
+				from = { x: e.clientX, y: e.clientY };
+				moved = false;
+			} else moved = true;
+			fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+		});
+		svg.addEventListener('pointermove', (e) => {
+			const was = fingers.get(e.pointerId);
+			if (!was) return;
+			const now = { x: e.clientX, y: e.clientY };
+			if (!moved) {
+				if (Math.hypot(now.x - from.x, now.y - from.y) < 5) return;
+				moved = true;
+				svg.setPointerCapture(e.pointerId);
+				svg.classList.add('is-dragging');
+			}
+			const other = [...fingers].find(([id]) => id !== e.pointerId)?.[1];
+			fingers.set(e.pointerId, now);
+			const share = other ? 0.5 : 1;
+			cx -= (now.x - was.x) * unit * share;
+			cy -= (now.y - was.y) * unit * share;
+			if (other) {
+				const before = Math.hypot(was.x - other.x, was.y - other.y);
+				const after = Math.hypot(now.x - other.x, now.y - other.y);
+				if (before > 0 && after > 0) return zoom(after / before, (now.x + other.x) / 2, (now.y + other.y) / 2);
+			}
+			draw();
+		});
+		const lift = (e: PointerEvent) => {
+			fingers.delete(e.pointerId);
+			if (!fingers.size) svg.classList.remove('is-dragging');
+		};
+		svg.addEventListener('pointerup', lift);
+		svg.addEventListener('pointercancel', lift);
+		svg.addEventListener('pointerleave', (e) => !moved && lift(e));
+		svg.addEventListener('click', (e) => {
+			if (moved) return;
+			const id = (e.target as Element).closest<SVGElement>('[data-item]')?.dataset.item;
+			find.value = '';
+			id ? open(id) : shut();
+		});
+		// On the DM map, a right-click gives the spot to write in a file.
+		if (secrets)
+			svg.addEventListener('contextmenu', (e) => {
+				e.preventDefault();
+				const r = size();
+				const at = `[${Math.round(cx + (e.clientX - r.left - r.width / 2) * unit)}, ${Math.round(cy + (e.clientY - r.top - r.height / 2) * unit)}]`;
+				navigator.clipboard?.writeText(at).catch(() => {});
+				mark();
+				panel.innerHTML = `${close}<p class="ab-city__kind">This spot, copied</p><h2>${at}</h2>`;
+				panel.hidden = false;
+			});
+
+		$('[data-city-in]').addEventListener('click', () => zoom(1.6));
+		$('[data-city-out]').addEventListener('click', () => zoom(1 / 1.6));
+		$('[data-city-reset]').addEventListener('click', reset);
+		const fromHash = () => location.hash && open(decodeURIComponent(location.hash.slice(1)), true);
+		addEventListener('hashchange', fromHash);
+		new ResizeObserver(() => {
+			if (started) return draw();
+			if (!size().width) return;
+			started = true;
+			reset();
+			fromHash();
+		}).observe(svg);
+	}
+</script>

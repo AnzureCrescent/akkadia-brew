@@ -1,0 +1,14 @@
+# Gang turf on the Night City map.
+#   name:  the gang
+#   color: its colour on the map ("#d94f8a")
+#   turf:  one or more areas, each a list of [x, y] corners
+#   short: what the panel says (optional)
+# Its page, if it has one: src/content/docs/cyberpunk/night-city/gangs/<name>.md
+#
+# - name: Example Gang
+#   color: "#d94f8a"
+#   turf:
+#     - [[930, 880], [1000, 870], [1010, 950], [940, 960]]
+#   short: One or two lines.
+
+[]

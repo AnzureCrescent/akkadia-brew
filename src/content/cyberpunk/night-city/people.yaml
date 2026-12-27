@@ -1,0 +1,14 @@
+# People on the Night City map: citizens and NPCs.
+#   name:  the person
+#   kind:  what they are ("Fixer", "Ripperdoc")
+#   place: where to find them, as written in places.yaml, or instead
+#   at:    [x, y]
+#   in, gang, short: as in places.yaml
+# Their page, if they have one: src/content/docs/cyberpunk/night-city/people/<name>.md
+#
+# - name: Example Person
+#   kind: Fixer
+#   place: Example Bar
+#   short: One or two lines.
+
+[]

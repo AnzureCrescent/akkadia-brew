@@ -1,0 +1,12 @@
+---
+title: Night City
+description: A map of Night City in 2077, with its streets and districts.
+tableOfContents: false
+---
+
+import CityMap from '~/components/cyberpunk/CityMap.astro';
+import { withBase } from '~/lib/url';
+
+Drag to move around, and scroll or pinch to zoom.
+
+<CityMap src={withBase('cyberpunk/night-city/city.json')} />

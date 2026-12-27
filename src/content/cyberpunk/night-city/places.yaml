@@ -1,0 +1,17 @@
+# Places on the Night City map: bars, shops, clinics, towers.
+#   name:  the place
+#   kind:  what it is ("Bar", "Ripperdoc")
+#   at:    [x, y]; right-click the map on Akkadia Secret Brew to get it
+#   in:    its neighborhood or district (optional; without it, the map works out the district)
+#   gang:  the gang that runs it, as written in gangs.yaml (optional)
+#   short: what the panel says (optional)
+# Its page, if it has one: src/content/docs/cyberpunk/night-city/places/<name>.md
+# Something only DMs should know goes in Akkadia Secret Brew, never here.
+#
+# - name: Example Bar
+#   kind: Bar
+#   at: [914, 870]
+#   in: Kabuki
+#   short: One or two lines.
+
+[]

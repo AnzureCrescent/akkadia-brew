@@ -13,6 +13,16 @@ const text = z.string().trim().min(1);
 // A cell can be written as a dash (—) to mean "none", just like in the brew.
 const cell = z.union([z.string(), z.number()]).transform((v) => String(v).trim());
 
+/** The lists behind the Night City map (see the header of each file in src/content/cyberpunk/night-city/). */
+const spot = z.tuple([z.number(), z.number()]);
+const border = z.array(spot).min(3);
+const cityList = (name: string) =>
+	file(`./src/content/cyberpunk/night-city/${name}.yaml`, {
+		parser: (raw) => (parse(raw) ?? []).map((entry: Record<string, unknown>, i: number) => ({ ...entry, id: String(i) })),
+	});
+const cityArea = { name: text, at: spot, short: text.optional() };
+const cityPin = { name: text, kind: text, in: text.optional(), gang: text.optional(), short: text.optional() };
+
 /** One weapon row. Unknown field names are an error, so typos get caught. */
 const weapon = z.strictObject({
 	name: text,
@@ -1191,6 +1201,19 @@ export const collections = {
 		}),
 	}),
 
+	cityDistricts: defineCollection({
+		loader: cityList('districts'),
+		schema: z.object({ ...cityArea, shape: border.optional(), outside: z.boolean().default(false), neighborhoods: z.array(z.strictObject(cityArea)).default([]) }),
+	}),
+	cityGangs: defineCollection({
+		loader: cityList('gangs'),
+		schema: z.object({ name: text, color: z.string().regex(/^#[0-9a-f]{6}$/i), turf: z.array(border).min(1), short: text.optional() }),
+	}),
+	cityPlaces: defineCollection({ loader: cityList('places'), schema: z.object({ ...cityPin, at: spot }) }),
+	cityPeople: defineCollection({
+		loader: cityList('people'),
+		schema: z.object({ ...cityPin, at: spot.optional(), place: text.optional() }).refine((p) => p.at || p.place, 'Give a person a place or an at.'),
+	}),
 	/** src/content/cyberpunk/gang-upgrades.yaml (see its header): the Gang Upgrades, in src/lib/cyberpunk/hq.ts. */
 	cpGangUpgrades: defineCollection({
 		loader: markdownListLoader('./src/content/cyberpunk/gang-upgrades.yaml'),
