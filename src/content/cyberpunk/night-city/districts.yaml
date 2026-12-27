@@ -55,7 +55,7 @@
   neighborhoods:
     - { name: Coastview, at: [826, 1290] }
     - { name: West Wind Estate, at: [722, 1352] }
-    - { name: Dogtown, at: [882, 1314], short: "It has its own wall, inside the big one." }
+    - { name: Dogtown, at: [889, 1318], short: "It has its own wall, inside the big one." }
 
 - name: Morro Rock
   at: [562, 1000]

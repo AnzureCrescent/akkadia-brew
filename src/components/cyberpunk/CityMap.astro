@@ -186,6 +186,24 @@ const { src, secrets } = Astro.props;
 		stroke: var(--ab-acc);
 		stroke-width: 4px;
 	}
+	/* Dogtown's wall is the colour of the highways. */
+	.ab-city .c-wall--inner {
+		stroke: #a5a5a5;
+		stroke-width: 3px;
+	}
+	.ab-city .c-stadium {
+		fill: #333338;
+		stroke: #6f6761;
+		stroke-width: 1.5px;
+		stroke-linejoin: round;
+		pointer-events: none;
+	}
+	.ab-city .c-stadium > * {
+		vector-effect: non-scaling-stroke;
+	}
+	.ab-city .c-stadium ellipse {
+		fill: none;
+	}
 	/* --u is one screen pixel in map units, set by the script, so names and pins keep their size at every zoom. */
 	.ab-city text {
 		fill: #f2f6f9;
@@ -420,14 +438,15 @@ const { src, secrets } = Astro.props;
 			`<g class="l-${t}">${of(t).filter((i) => i.at).map((i) => `<circle class="c-pin c-pin--${t}${i.dm ? ' is-dm' : ''}" data-item="${i.id}" cx="${i.at![0]}" cy="${i.at![1]}"/>${label(i, 't-pin', -13)}`).join('')}</g>`;
 		// Land beyond the city goes under the city's ground, which covers it.
 		const areas = (outside: boolean) => districts.filter((d) => d.shape && !!d.outside === outside).map((d) => `<path class="c-district" data-item="${d.id}" d="${path(d.shape!)}"/>`).join('');
-		const walls = path(city.wall, false) + (city.innerWall ? path(city.innerWall) : '');
+		const line = (d: string, cls = '') => `<path class="c-wall" d="${d}"/><path class="c-wall c-wall--top${cls}" d="${d}"/>`;
+		const stadium = city.stadium ? `<g class="c-stadium"><path d="${path(city.stadium.outline)}"/>${city.stadium.stands.map(([x, y, w, h]: number[]) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}"/>`).join('')}</g>` : '';
 		svg.innerHTML = `<defs><clipPath id="ab-city-land"><path transform="${PLACE}" clip-rule="evenodd" d="${city.shapes.city.map((p: Point[]) => path(p)).join('')}"/></clipPath></defs>
 			<g>${areas(true)}</g>
 			<g data-base transform="${PLACE}">${base('city')}</g>
 			<g clip-path="url(#ab-city-land)">${areas(false)}</g>
 			<g class="l-gangs">${of('gangs').map((g) => (g.turf ?? []).map((t) => `<path class="c-turf" data-item="${g.id}" style="--c:${esc(g.color)}" d="${path(t)}"/>`).join('')).join('')}</g>
 			<g data-base transform="${PLACE}">${base('water')}${base('street')}${base('highway')}</g>
-			<path class="c-wall" d="${walls}"/><path class="c-wall c-wall--top" d="${walls}"/>
+			${stadium}${city.innerWall ? line(path(city.innerWall), ' c-wall--inner') : ''}${line(path(city.wall, false))}
 			${WATER.map(([t, x, y]) => `<text class="t-water" x="${x}" y="${y}">${t}</text>`).join('')}
 			${of('hood').map((i) => label(i, 't-hood')).join('')}${districts.map((i) => label(i, 't-district')).join('')}
 			${pins('places')}${pins('people')}`;
