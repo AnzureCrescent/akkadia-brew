@@ -1251,9 +1251,11 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			/** Its group (CYBERWARE_TYPES in src/lib/cyberpunk/cyberware.ts). */
-			type: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'optics-foundation', 'cyberoptics', 'audio-foundation', 'cyberaudio', 'internal', 'external', 'arm-foundation', 'cyberarm', 'cyberfinger', 'leg-foundation', 'cyberleg', 'cyberlimb']),
+			type: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'optics-foundation', 'cyberoptics', 'audio-foundation', 'cyberaudio', 'internal', 'external', 'arm-foundation', 'cyberarm', 'cyberfinger', 'leg-foundation', 'cyberleg', 'cyberlimb', 'wing-foundation', 'cyberwing', 'linear-frame']),
 			/** A second group, for a piece that shows in two places. */
-			also: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'optics-foundation', 'cyberoptics', 'audio-foundation', 'cyberaudio', 'internal', 'external', 'arm-foundation', 'cyberarm', 'cyberfinger', 'leg-foundation', 'cyberleg', 'cyberlimb']).optional(),
+			also: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'optics-foundation', 'cyberoptics', 'audio-foundation', 'cyberaudio', 'internal', 'external', 'arm-foundation', 'cyberarm', 'cyberfinger', 'leg-foundation', 'cyberleg', 'cyberlimb', 'wing-foundation', 'cyberwing', 'linear-frame']).optional(),
+			/** How a linear frame is worn. For both, install and hl are the internal one's. */
+			frame: z.enum(['external', 'internal', 'both']).optional(),
 			/** Counts as Borgware: tagged, and takes the enhancements that fit any Borgware. */
 			borgware: z.boolean().default(false),
 			/** One price, or two for a cheaper and a better version. */
@@ -1299,6 +1301,23 @@ export const collections = {
 			loss: text.optional(),
 			/** The Cyberdecks it comes with, as a list. */
 			decks: text.optional(),
+			text,
+			html: z.record(z.string(), z.string()).optional(),
+		}),
+	}),
+
+	/** src/content/cyberpunk/bioexotics.yaml (see its header), in Bioexotics.astro. */
+	cpBioexotics: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/bioexotics.yaml', ['cyberware']),
+		schema: z.strictObject({
+			name: text,
+			group: z.enum(['minor', 'major', 'fantaform']),
+			cost: z.number().int().positive(),
+			rarity: z.enum(RARITIES),
+			hl: z.number().int().positive(),
+			summary: text,
+			cyberware: text,
+			limit: text.optional(),
 			text,
 			html: z.record(z.string(), z.string()).optional(),
 		}),

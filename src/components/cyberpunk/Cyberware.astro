@@ -66,9 +66,10 @@ const chips = [
 						<summary class="ab-inv-row">
 							<span class="ab-inv__name">
 								{p.name}{' '}
-								{p.borgware && <span class="ab-tag ab-ware__tag">Borgware</span>}
+								{p.borgware && <span class="ab-tag ab-ware__tag">{p.frame === 'both' ? 'Borgware if internal' : 'Borgware'}</span>}
+								{p.frame === 'external' && <span class="ab-tag ab-ware__tag">External only</span>}
 							</span>
-							<span class="ab-pets__fact" data-l="Install">{p.install ?? '—'}</span>
+							<span class="ab-pets__fact" data-l="Install">{p.frame === 'both' ? `None or ${p.install}` : (p.install ?? '—')}</span>
 							<span class="ab-pets__fact" data-l="Cost">
 								{[p.cost].flat().map((c, i) => (
 									<>
@@ -78,7 +79,7 @@ const chips = [
 									</>
 								))}
 							</span>
-							<span class="ab-pets__fact" data-l="HL">{showLoss(p.hl)}</span>
+							<span class="ab-pets__fact" data-l="HL">{p.frame === 'both' ? `0 or ${showLoss(p.hl)}` : showLoss(p.hl)}</span>
 							<span class="ab-inv__sum">{p.summary}</span>
 						</summary>
 						<div class="ab-inv__body">

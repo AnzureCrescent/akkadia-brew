@@ -6482,6 +6482,10 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-ware__tools .ab-count {
 	margin-inline-start: auto;
 }
+/* So are the Bioexotics (Bioexotics.astro), without Install. */
+.sl-markdown-content .ab-inv-table--exotic .ab-inv-row {
+	grid-template-columns: minmax(9rem, 1fr) 7rem 5.5rem minmax(0, 1.7fr);
+}
 /* So are the drone upgrades (DroneUpgrades.astro). */
 .sl-markdown-content .ab-inv-table--drone .ab-inv-row {
 	grid-template-columns: minmax(9rem, 1.1fr) 6rem 3.25rem 5rem minmax(0, 1.6fr);

@@ -6,6 +6,24 @@
 
 - date: 2026-12-26
   system: cyberpunk
+  title: Cyberwings
+  link: /cyberpunk/cyberware/cyberwings/
+  note: "If you have wings, you can now chrome them. A Cyberwing holds three options, like hidden blades, feathers that shoot as arrows, thrusters or a mount for your gun, and there's a way to fold everything under a jacket. Takeoff Assist Rockets go in arms, legs or wings. The Flying page has one set of rules for all of it."
+
+- date: 2026-12-26
+  system: cyberpunk
+  title: Linear frames
+  link: /cyberpunk/cyberware/linear-frames/
+  note: "Nine frames are up, from the Sigma at 1,000eb to Militech's Centaur, which carries its own laser cannon. Most of them can be worn over your body or built into it, and the page says what each way asks of you. One of them, the Avian Adaptation Frame, is the first cyberware here that lets you really fly."
+
+- date: 2026-12-26
+  system: cyberpunk
+  title: Bioexotics
+  link: /cyberpunk/cyberware/bioexotics/
+  note: "You can spend a month at Biotechnica's Zoo and come home as something else. There are eighteen packages, each with its cyberware already in it and less Humanity Loss than buying the pieces yourself. The cheapest are 2,100eb, like the rabbit or the elf, and the dearest is the bird of prey, at 21,000eb."
+
+- date: 2026-12-26
+  system: cyberpunk
   title: More Full Body Conversions
   link: /cyberpunk/cyberware/full-body-conversions/
   note: "There are eighteen borg bodies now. The cheapest is the Ratnik, Soviet surplus for 3,200eb, and the dearest is Militech's Dragoon, at 35,000eb with no weapons. Between them are a firefighter, a diver, a surgeon, an archer, a four-armed spy and one that passes for a person."

@@ -1,0 +1,196 @@
+# The Bioexotics packages, on /cyberpunk/cyberware/bioexotics/ (Bioexotics.astro).
+#   name:      the package
+#   group:     minor, major or fantaform
+#   cost:      eurobucks
+#   rarity:    how hard it is to get, separate from the cost
+#   hl:        the package's Humanity Loss, a fixed number (the Zoo's therapy is already counted)
+#   summary:   one line for the table
+#   cyberware: what's in it, as a list
+#   limit:     who can't buy it, or an exception to the rules (optional)
+#   text:      what it is
+# The month at the Zoo and the Exotic Bodysculpting come with all of them, so the page says it once.
+# They are in alphabetical order inside each group.
+# Text and the list can use *italics*, **bold** and links.
+
+- name: Demonique
+  group: minor
+  cost: 2100
+  rarity: V. Expensive
+  hl: 14
+  summary: A demon, with hooves and a tail that hits.
+  cyberware: "[Combat Tail](/cyberpunk/cyberware/external/#combat-tail), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Voice Stress Analyzer](/cyberpunk/cyberware/cyberaudio/#voice-stress-analyzer)), [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link), [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor)"
+  text: |-
+    The one people order when they want every head at the party to turn. Biotechnica sells it as its most seductive body: horns, a tail, and hooves that end your shoe budget for good. It took the place of an older package, the Playbeing, after the journalist Fiona Hayes reported that crime syndicates were forcing it on people and Biotechnica was pretending not to notice.
+
+- name: Embrace Rodentia
+  group: minor
+  cost: 2100
+  rarity: V. Expensive
+  hl: 16
+  summary: A rodent with eyes and ears to match.
+  cyberware: "[Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Amplified Hearing](/cyberpunk/cyberware/cyberaudio/#amplified-hearing)), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2 (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2), [Sensor Array](/cyberpunk/cyberware/cyberaudio/#sensor-array)"
+  text: |-
+    For street rats who want it in writing. The Sensor Array is hidden in the ears, and the catalog of ears is long: mouse, chipmunk, ferret, mink and plenty more. Biotechnica has been selling rodents for decades and still brings out new ones.
+
+- name: KatNip
+  group: minor
+  cost: 2200
+  rarity: V. Expensive
+  hl: 18
+  summary: A cat, claws included.
+  cyberware: "[Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2 (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2), [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), [Scratchers](/cyberpunk/cyberware/cyberarms/#scratchers) x2"
+  text: |-
+    The best seller, and it has been for as long as anyone remembers. A cheap ripperdoc will give you the ears and call it a day. This one comes with the legs to land on and the claws to go with them.
+
+- name: LagoForm
+  group: minor
+  cost: 2100
+  rarity: V. Expensive
+  hl: 16
+  summary: A rabbit that jumps like one.
+  cyberware: "[Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Amplified Hearing](/cyberpunk/cyberware/cyberaudio/#amplified-hearing)), [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2 (with [Jump Booster](/cyberpunk/cyberware/cyberlegs/#jump-booster) x2), [Sensor Array](/cyberpunk/cyberware/cyberaudio/#sensor-array)"
+  text: |-
+    Why carry a lucky foot when you can have two? The Jump Boosters are Rocklin Augmentics, and Biotechnica never lets you forget it. You choose whether you want the fluffy tail.
+
+- name: LupaForm
+  group: minor
+  cost: 2200
+  rarity: V. Expensive
+  hl: 20
+  summary: A dog or a wolf, with the nose and the bite.
+  cyberware: "[Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket) (with [Olfactory Boost](/cyberpunk/cyberware/neuralware/#olfactory-boost), which can’t be taken out), [Combat Jaw](/cyberpunk/cyberware/external/#combat-jaw), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Amplified Hearing](/cyberpunk/cyberware/cyberaudio/#amplified-hearing)), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2 (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  text: |-
+    The answer to KatNip, for people who picked the other side long ago. No other package comes in so many looks: if it walks on four legs and would chase a ball, somebody at the Zoo can turn you into it.
+
+- name: Serpentize Yourself
+  group: minor
+  cost: 2100
+  rarity: V. Expensive
+  hl: 16
+  summary: A snake, with fangs and a forked tongue.
+  cyberware: "[Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket) (with [Olfactory Boost](/cyberpunk/cyberware/neuralware/#olfactory-boost), which can’t be taken out), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2 (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link), [Vampyres](/cyberpunk/cyberware/internal/#vampyres)"
+  text: |-
+    Scales, a forked tongue and a pair of fangs, for anyone who never saw the point of fur. The ads spend a lot of time on what the tongue is good for.
+
+- name: AquaForm
+  group: major
+  cost: 4500
+  rarity: V. Expensive
+  hl: 22
+  summary: A shark, or another big swimmer.
+  cyberware: "[Combat Jaw](/cyberpunk/cyberware/external/#combat-jaw), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2 (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2), [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2 (with [Web Foot](/cyberpunk/cyberware/cyberlegs/#web-foot) x2), [Gills](/cyberpunk/cyberware/internal/#gills), [Radar/Sonar Implant](/cyberpunk/cyberware/internal/#radar-sonar-implant)"
+  text: |-
+    Popular with people who love the sea and, for some reason, with lawyers. Plenty of them book it the week they pass the bar. The skin is real shark texture, made to slip through the water, and if a shark is too much you can be a seal, a dolphin or an orca.
+
+- name: BigKatt
+  group: major
+  cost: 7000
+  rarity: Luxury
+  hl: 36
+  summary: A lion, a tiger or any other big cat.
+  cyberware: "[Combat Jaw](/cyberpunk/cyberware/external/#combat-jaw), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2 (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2), [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2 (with [Grip Foot](/cyberpunk/cyberware/cyberlegs/#grip-foot) x2 and [Jump Booster](/cyberpunk/cyberware/cyberlegs/#jump-booster) x2), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace) x2, [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Reflex Co-Processor](/cyberpunk/cyberware/neuralware/#reflex-co-processor) and [Sandevistan](/cyberpunk/cyberware/neuralware/#sandevistan)), [Wolvers](/cyberpunk/cyberware/cyberarms/#wolvers) x2"
+  text: |-
+    What KatNip customers save up for. Lion, tiger, puma, cheetah, or one of the crosses in between, with the muscle and the speed of the real animal. This is the one Tora has.
+
+- name: Bughouse
+  group: major
+  cost: 6600
+  rarity: Luxury
+  hl: 48
+  summary: An insect with six eyes and too many joints.
+  cyberware: "[Combat Jaw](/cyberpunk/cyberware/external/#combat-jaw), [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2 (with [Extra-Jointed Cyberlimb Upgrade](/cyberpunk/cyberware/cyberarms/#extra-jointed-cyberlimb-upgrade) x2), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x6 (with [Image Enhance](/cyberpunk/cyberware/cyberoptics/#image-enhance) x2, [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2 and [MicroOptics](/cyberpunk/cyberware/cyberoptics/#microoptics)), [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2 (with [Extra-Jointed Cyberlimb Upgrade](/cyberpunk/cyberware/cyberarms/#extra-jointed-cyberlimb-upgrade) x2 and [Jump Booster](/cyberpunk/cyberware/cyberlegs/#jump-booster) x2), [MultiOptic Mount](/cyberpunk/cyberware/cyberoptics/#multioptic-mount)"
+  text: |-
+    Very few people buy it. The ones who do give it the best marks of any package, every single year, in the few surveys they send back.
+
+- name: NeuHuman
+  group: major
+  cost: 4000
+  rarity: V. Expensive
+  hl: 32
+  summary: Still human, only better at it.
+  cyberware: "[Appetite Controller](/cyberpunk/cyberware/internal/#appetite-controller), [Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor), [Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket) (with [Pain Editor](/cyberpunk/cyberware/neuralware/#pain-editor), which can’t be taken out), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2 (with [Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle) x2 and [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron)), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Level Damper](/cyberpunk/cyberware/cyberaudio/#level-damper) and [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent)), [Enhanced Antibodies](/cyberpunk/cyberware/internal/#enhanced-antibodies), [Heuristic Health Monitor](/cyberpunk/cyberware/fashionware/#heuristic-health-monitor), [Nasal Filters](/cyberpunk/cyberware/internal/#nasal-filters), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Reflex Co-Processor](/cyberpunk/cyberware/neuralware/#reflex-co-processor)), [NeuTongue](/cyberpunk/cyberware/internal/#neutongue), [Toxin Binders](/cyberpunk/cyberware/internal/#toxin-binders)"
+  text: |-
+    No fur and no tail: just you, the way you would look if somebody had taken their time. It comes with normal Bodysculpting instead of Exotic Bodysculpting. Corpos love it, because you can wear it to a board meeting and still walk home alone afterwards. The Health Monitor is thrown in as a gift.
+
+- name: RaptorForm
+  group: major
+  cost: 21000
+  rarity: Super Luxury
+  hl: 34
+  summary: A bird of prey with wings that fly.
+  cyberware: "Biosystem, [Avian Adaptation](/cyberpunk/cyberware/linear-frames/#avian-adaptation-frame), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2 (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2 and [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics)), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), [Cyberwing](/cyberpunk/cyberware/cyberwings/#cyberwing) x2, [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2 (with [Talon Foot](/cyberpunk/cyberware/cyberlegs/#talon-foot), [Jump Booster](/cyberpunk/cyberware/cyberlegs/#jump-booster) x2 and [Takeoff Assist Rocket](/cyberpunk/cyberware/cyberwings/#takeoff-assist-rocket) x2)"
+  limit: The RaptorForm’s Cyberlegs hold all the options they come with, and have no Option Slots left over.
+  text: |-
+    Soar like an Eagle in this new Avian form! Gravity is no longer a shackle as a wingspan gives authentic flight while a Biosystem ensures that a hard landing isn’t one you can’t survive, in Biotechnica’s first foray into a Full Borg conversion.
+
+- name: UrsaForm
+  group: major
+  cost: 8200
+  rarity: Luxury
+  hl: 52
+  summary: A bear, with a linear frame under the fur.
+  cyberware: "[Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket) (with [Pain Editor](/cyberpunk/cyberware/neuralware/#pain-editor), which can’t be taken out), [Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket) (with [Olfactory Boost](/cyberpunk/cyberware/neuralware/#olfactory-boost), which can’t be taken out), [Combat Jaw](/cyberpunk/cyberware/external/#combat-jaw), [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2 (with [Wolvers](/cyberpunk/cyberware/cyberarms/#wolvers) x2), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Amplified Hearing](/cyberpunk/cyberware/cyberaudio/#amplified-hearing)), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2 (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2), [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2 (with [Grip Foot](/cyberpunk/cyberware/cyberlegs/#grip-foot) x2), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), [Implanted Linear Frame Sigma](/cyberpunk/cyberware/linear-frames/#linear-frame-sigma), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  limit: You need BODY 4 or higher, or Biotechnica won’t install the Linear Frame.
+  text: |-
+    No other Exotic carries this much chrome, and Biotechnica’s researchers are very proud of it. They also make you see a psychologist first, because the bear doesn’t suit everybody. Some customers have had short episodes of cyberpsychosis, which the brochure calls a side effect.
+
+- name: Draconic FantaForm
+  group: fantaform
+  cost: 11000
+  rarity: Super Luxury
+  hl: 32
+  summary: A dragon that breathes fire.
+  cyberware: "[Combat Jaw](/cyberpunk/cyberware/external/#combat-jaw), [Combat Tail](/cyberpunk/cyberware/external/#combat-tail), [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) x2, [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2, [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2, [Firebreather](/cyberpunk/cyberware/internal/#firebreather), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace) x2, [Implanted Linear Frame Beta](/cyberpunk/cyberware/linear-frames/#linear-frame-beta), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link), [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor), [Wolvers](/cyberpunk/cyberware/cyberarms/#wolvers) x2"
+  limit: You need BODY 4 or higher, or Biotechnica won’t install the Linear Frame.
+  text: |-
+    The first FantaForm and still the biggest. Biotechnica has been improving its dragon for decades, and the current one breathes real fire. People who went through it before you teach you how to be a dragon, and the month ends in a mountain lair, where a party of dwarves comes to take your treasure.
+
+- name: Dwarvish FantaForm
+  group: fantaform
+  cost: 2100
+  rarity: V. Expensive
+  hl: 12
+  summary: A tough dwarf who sees in the dark.
+  cyberware: "[Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2 (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), [Toxin Binders](/cyberpunk/cyberware/internal/#toxin-binders)"
+  text: |-
+    You spend the month crossing the mountains with the other dwarves, looking for old halls and older gold. Nobody at the Zoo mentions the dragon until you meet it.
+
+- name: Elvish FantaForm
+  group: fantaform
+  cost: 2100
+  rarity: V. Expensive
+  hl: 16
+  summary: An elf with sharp eyes and ears.
+  cyberware: "[Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Amplified Hearing](/cyberpunk/cyberware/cyberaudio/#amplified-hearing)), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2 (with [Image Enhance](/cyberpunk/cyberware/cyberoptics/#image-enhance) x2 and [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2)"
+  text: |-
+    For Elflines Online players who are tired of logging out. You bring your character, the Zoo builds it, and the two of you spend the month in a forest that takes the game very seriously.
+
+- name: Merish FantaForm
+  group: fantaform
+  cost: 3600
+  rarity: V. Expensive
+  hl: 24
+  summary: A mermaid or merman who can live underwater.
+  cyberware: "[Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket) (with [Tactile Boost](/cyberpunk/cyberware/neuralware/#tactile-boost), which can’t be taken out), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2 (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2), [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) x2 (with [Web Foot](/cyberpunk/cyberware/cyberlegs/#web-foot) x2), [Gills](/cyberpunk/cyberware/internal/#gills), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link)"
+  text: |-
+    The only package where you never see the camp. You spend the month in LARPlantis, on the sea floor off Oregon, learning to use your gills while somebody in the group is murdering the rest. It’s a game, and one of you is picked to be the murderer.
+
+- name: Ogrish FantaForm
+  group: fantaform
+  cost: 4000
+  rarity: V. Expensive
+  hl: 12
+  summary: An ogre who doesn’t feel pain.
+  cyberware: "[Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket) (with [Pain Editor](/cyberpunk/cyberware/neuralware/#pain-editor), which can’t be taken out), [Enhanced Antibodies](/cyberpunk/cyberware/internal/#enhanced-antibodies), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link), [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor)"
+  text: |-
+    The Pain Editor is the same model Militech gives its soldiers, and so is the instructor: a real Militech operative teaches you to lead a company of orcs, and then you take them to war. If you get hurt, the contract says that’s your problem.
+
+- name: Orcish FantaForm
+  group: fantaform
+  cost: 2500
+  rarity: V. Expensive
+  hl: 12
+  summary: An orc, hard to cut and good in the dark.
+  cyberware: "[Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) x2 (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) x2), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), [Skin Weave](/cyberpunk/cyberware/external/#skin-weave)"
+  text: |-
+    You train, eat and fight beside the ogres for a month, against an army of sculpted actors. At the end you have earned being an orc, and the people who went through it have nothing nice to say about anyone who got the look some other way. The contract is the same as the ogres’, injuries included.

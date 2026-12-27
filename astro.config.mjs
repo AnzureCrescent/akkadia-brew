@@ -506,7 +506,10 @@ export default defineConfig({
 								{ label: 'External cyberware', slug: 'cyberpunk/cyberware/external' },
 								{ label: 'Cyberarms', slug: 'cyberpunk/cyberware/cyberarms' },
 								{ label: 'Cyberlegs', slug: 'cyberpunk/cyberware/cyberlegs' },
+								{ label: 'Cyberwings', slug: 'cyberpunk/cyberware/cyberwings' },
+								{ label: 'Linear frames', slug: 'cyberpunk/cyberware/linear-frames' },
 								{ label: 'Full Body Conversions', slug: 'cyberpunk/cyberware/full-body-conversions' },
+								{ label: 'Bioexotics', slug: 'cyberpunk/cyberware/bioexotics' },
 							],
 						},
 						{

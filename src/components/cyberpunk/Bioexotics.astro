@@ -1,0 +1,62 @@
+---
+/**
+ * One group of Bioexotics packages (group="minor"): one row each, opening to what it is and the cyberware in it.
+ * They are src/content/cyberpunk/bioexotics.yaml. The table is the cyberware's (Cyberware.astro), without Install.
+ */
+import { getCollection } from 'astro:content';
+import { failOnProblems, findDuplicates } from '../../lib/checks';
+import { eb } from '../../lib/cyberpunk/hq';
+import { slugify } from '../../lib/slug';
+
+interface Props {
+	group: 'minor' | 'major' | 'fantaform';
+}
+const where = 'src/content/cyberpunk/bioexotics.yaml';
+const all = (await getCollection('cpBioexotics')).sort((a, b) => Number(a.id) - Number(b.id));
+failOnProblems(where, findDuplicates(all.map((e) => ({ name: e.data.name, where: `${where} (${e.data.name})` })), 'Bioexotics package', 'Each one gets its own place on the page, found by its name.'));
+const packages = all.filter((e) => e.data.group === Astro.props.group);
+---
+
+<div class="ab-inv-table ab-inv-table--pets ab-inv-table--ware ab-inv-table--exotic" data-exotic-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Name</span>
+		<span>Cost</span>
+		<span>Package HL</span>
+		<span>What you become</span>
+	</div>
+	{
+		packages.map(({ data, rendered }) => (
+			<details class="ab-inv" id={slugify(data.name)}>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">{data.name}</span>
+					<span class="ab-pets__fact" data-l="Cost">
+						{eb(data.cost)}
+						<small> ({data.rarity})</small>
+					</span>
+					<span class="ab-pets__fact" data-l="Package HL">{data.hl}</span>
+					<span class="ab-inv__sum">{data.summary}</span>
+				</summary>
+				<div class="ab-inv__body">
+					<Fragment set:html={rendered?.html ?? ''} />
+					{data.limit && <p>{data.limit}</p>}
+					<div class="ab-move">
+						<p class="ab-move__name">Cyberware</p>
+						<Fragment set:html={data.html?.cyberware ?? ''} />
+					</div>
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	/** Opens the row a #link points at. */
+	function openFromHash() {
+		const row = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+		if (!(row instanceof HTMLDetailsElement) || !row.closest('[data-exotic-table]')) return;
+		row.open = true;
+		row.scrollIntoView({ block: 'start' });
+	}
+	window.addEventListener('hashchange', openFromHash);
+	openFromHash();
+</script>

@@ -26,7 +26,10 @@ const LABELS = {
 	cyberfinger: 'Cyberfingers',
 	'leg-foundation': 'Foundational Cyberlegs',
 	cyberleg: 'Cyberlegs',
-	cyberlimb: 'Cyberlimbs (arms and legs)',
+	cyberlimb: 'Cyberlimbs (arms, legs and wings)',
+	'wing-foundation': 'Wings',
+	cyberwing: 'Cyberwing options',
+	'linear-frame': 'Linear frames',
 } as const;
 type Group = keyof typeof LABELS;
 
@@ -44,6 +47,8 @@ export const CYBERWARE_PAGES: { slug: string; title: string; text: string; group
 	{ slug: 'external', title: 'External cyberware', text: 'Chrome that goes on the outside.', groups: ['external'] },
 	{ slug: 'cyberarms', title: 'Cyberarms', text: 'Arms, hands and cyberfingers, and their options.', groups: ['arm-foundation', 'cyberarm', 'cyberlimb', 'cyberfinger'] },
 	{ slug: 'cyberlegs', title: 'Cyberlegs', text: 'Legs and feet, and their options.', groups: ['leg-foundation', 'cyberleg', 'cyberlimb'] },
+	{ slug: 'cyberwings', title: 'Cyberwings', text: 'Wings to fly or glide with, and their options.', groups: ['wing-foundation', 'cyberwing', 'cyberlimb'] },
+	{ slug: 'linear-frames', title: 'Linear frames', text: 'Frames that make you stronger, worn over your body or built into it.', groups: ['linear-frame'] },
 ];
 
 /** The average of some d6s, rounded down, as the book gives it: 1d6 is 3, 2d6 is 7, 4d6 is 14. Half of 1d6 is 2. */

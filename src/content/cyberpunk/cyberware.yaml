@@ -5,8 +5,11 @@
 #             show on the neuralware page), optics-foundation or cyberoptics (both on the cyberoptics page),
 #             audio-foundation or cyberaudio (both on the cyberaudio page), internal, external,
 #             arm-foundation, cyberarm or cyberfinger (all three on the cyberarms page),
-#             leg-foundation or cyberleg (both on the cyberlegs page), or cyberlimb (shows on both the cyberarms
-#             and the cyberlegs pages)
+#             leg-foundation or cyberleg (both on the cyberlegs page), cyberlimb (shows on the cyberarms,
+#             cyberlegs and cyberwings pages), wing-foundation or cyberwing (both on the cyberwings page), or
+#             linear-frame (on the linear frames page)
+#   frame:    external, internal or both, only for a linear-frame. For both, install: and hl: are the internal one's,
+#             and the external one has neither
 #   also:     a second type, for a piece that shows in two places, like the MicroWaldo (optional)
 #   borgware: true if it counts as Borgware, which tags it and shows the enhancements that fit any Borgware (optional)
 #   cost:     eurobucks, or two prices in brackets, like [500, 1000]
@@ -1544,6 +1547,7 @@
 
 - name: Fall Arrest System
   type: internal
+  also: wing-foundation
   borgware: true
   install: Clinic
   cost: 1000
@@ -1551,7 +1555,7 @@
   hl: 4d6
   summary: Wings in your back that glide you down from a fall.
   text: |-
-    **Borgware. Doesn’t take an Internal Body Option Slot.** Self-deploying aerobatic “wings” that are implanted into your back. Capable of [gliding](/cyberpunk/cyberware/flying/). Wings can be unfurled as an instant reaction to falling or exiting a moving vehicle. They fold into your back upon landing. They do not enable full flight, and cannot accept Cyberwing options.
+    **Borgware. Doesn’t take an Internal Body Option Slot.** Self-deploying aerobatic “wings” that are implanted into your back. Capable of [gliding](/cyberpunk/cyberware/flying/). Wings can be unfurled as an instant reaction to falling or exiting a moving vehicle. They fold into your back upon landing. They do not enable full flight, and cannot accept [Cyberwing options](/cyberpunk/cyberware/cyberwings/).
 
 - name: Firebreather
   type: internal
@@ -1565,6 +1569,8 @@
 
 - name: Fully Concealed Internal Frame Sigma
   type: internal
+  also: linear-frame
+  frame: internal
   borgware: true
   install: Hospital
   cost: 5000
@@ -1574,7 +1580,7 @@
   text: |-
     A typical Internal Sigma Frame constructed with muscle groups meant to replace your original grafts, instead supporting them. It doesn’t make you bigger or bulkier, but still makes you stronger.
 
-    **Borgware.** An enhanced skeleton and support structure with purely myomar muscle replacements. User increases their BODY to 12. This increase in BODY changes a Character’s HP and Death Save. This cannot increase the user’s BODY to 13 or higher. **Installation requires BODY 6 and [Grafted Muscle and Bone Lace](#grafted-muscle-and-bone-lace).**
+    **Borgware.** An enhanced skeleton and support structure with purely myomar muscle replacements. User increases their BODY to 12. This increase in BODY changes a Character’s HP and Death Save. This cannot increase the user’s BODY to 13 or higher. **Installation requires BODY 6 and [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace).**
 
     Even when wearing tight clothing, or showing some skin, it’s impossible to see the lines marking expansion points, or patterns representing mechanicals below skin. It’s completely concealed, and the user doesn’t look augmented, nor are they bigger than they were before installation. This means that this Internal Frame can be used within an [ACPA](/cyberpunk/acpa/building/#what-the-pilot-needs) without any problems.
 
@@ -2039,7 +2045,7 @@
   hl: 1d6
   summary: +1 to Brawling and Martial Arts. Requires a Linear Frame.
   text: |-
-    **External Body Cyberware.** +1 to Brawling and Martial Arts. **Requires Linear Frame.**
+    **External Body Cyberware.** +1 to Brawling and Martial Arts. **Requires [Linear Frame](/cyberpunk/cyberware/linear-frames/).**
 
 - name: Kiroshi OptiShield
   type: external
@@ -2776,7 +2782,7 @@
   hl: 1d6
   summary: EMP and Non-Black ICE can’t shut the limb down.
   text: |-
-    **Cyberlimb Option.** Cyberlimb and installed options cannot be rendered inoperable by EMP effects, like Microwaver pulses, or Non-Black ICE Program effects. **Requires Cyberarm or Cyberleg.**
+    **Cyberlimb Option.** Cyberlimb and installed options cannot be rendered inoperable by EMP effects, like Microwaver pulses, or Non-Black ICE Program effects. **Requires Cyberarm, Cyberleg or Cyberwing.**
 
 - name: Heart of the Swarm
   type: cyberlimb
@@ -2798,7 +2804,7 @@
   hl: 2d6
   summary: Punch or kick for 4d6 with this limb. Takes 2 slots.
   text: |-
-    **Cyberlimb Option.** The user increases their Brawling and Martial Arts damage to 4d6 when using this limb. If the damage would already be 4d6 then there is no effect. **Requires a Cyberarm or Cyberleg and takes 2 Option Slots.**
+    **Cyberlimb Option.** The user increases their Brawling and Martial Arts damage to 4d6 when using this limb. If the damage would already be 4d6 then there is no effect. **Requires a Cyberarm, Cyberleg or Cyberwing and takes 2 Option Slots.**
 
 - name: Plastic Covering
   type: cyberlimb
@@ -2808,7 +2814,7 @@
   hl: 0
   summary: A plastic coat in any color. Takes no slot.
   text: |-
-    **Cyberlimb Option.** Plastic coating for Cyberlimb. Available in wide variety of colors and patterns. **Requires a Cyberarm or Cyberleg but does not take an Option Slot.**
+    **Cyberlimb Option.** Plastic coating for Cyberlimb. Available in wide variety of colors and patterns. **Requires a Cyberarm, Cyberleg or Cyberwing but does not take an Option Slot.**
 
 - name: Realskinn™ Covering
   type: cyberlimb
@@ -2818,7 +2824,7 @@
   hl: 0
   summary: Makes the limb look like skin. Takes no slot.
   text: |-
-    **Cyberlimb Option.** Artificial skin coating for Cyberlimb. **Requires a Cyberarm or Cyberleg but does not take an Option Slot.**
+    **Cyberlimb Option.** Artificial skin coating for Cyberlimb. **Requires a Cyberarm, Cyberleg or Cyberwing but does not take an Option Slot.**
 
 - name: Red Fog
   type: cyberlimb
@@ -2874,7 +2880,7 @@
 
     **Cyberlimb Option.** Covers the cyberlimb in an illuminated advertisement. Assuming the user remains in good standing with their sponsor, which can include refraining from questionable behavior, participating in activities required by the sponsor, and displaying the limb uncovered (yes, they have sensors) for a set percentage of every day, they receive 20eb on the first of every month.
 
-    Typically, a user is forced to pay for their own Sponsored Covering upfront as part of their contract, but not all contracts include this clause. Sponsors have been known to attempt to repossess the entire arm if the wearer breaks the terms of their agreement. **Requires a Cyberarm or Cyberleg but does not take an Option Slot.**
+    Typically, a user is forced to pay for their own Sponsored Covering upfront as part of their contract, but not all contracts include this clause. Sponsors have been known to attempt to repossess the entire arm if the wearer breaks the terms of their agreement. **Requires a Cyberarm, Cyberleg or Cyberwing but does not take an Option Slot.**
 
 - name: Superchrome® Covering
   type: cyberlimb
@@ -2884,7 +2890,23 @@
   hl: 0
   summary: +2 to Wardrobe and Style. Takes no slot.
   text: |-
-    **Cyberlimb Option.** Shiny metallic coating for Cyberlimb. +2 to Wardrobe and Style. This bonus only applies once. **Requires a Cyberarm or Cyberleg but does not take an Option Slot.**
+    **Cyberlimb Option.** Shiny metallic coating for Cyberlimb. +2 to Wardrobe and Style. This bonus only applies once. **Requires a Cyberarm, Cyberleg or Cyberwing but does not take an Option Slot.**
+
+- name: Takeoff Assist Rocket
+  type: cyberlimb
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 1d6
+  summary: "Shoots you 5 m/yds up, once per refuel. Needs a pair."
+  text: |-
+    **Cyberlimb Option. Must be paired in the same type of limb** (2 Cyberarms, 2 Cyberlegs, or 2 Cyberwings), but multiple pairs can be installed.
+
+    As an Action, one or more rockets can be ignited to immediately gain altitude at a rate of 5 m/yds per rocket fired. Firing an odd number of rockets requires a DV15 Athletics Check to keep in control of your flight. If you fail, you gain no altitude and the rockets are spent.
+
+    A rocket can also be fired for +2 to any Athletics Check that benefits from a sudden burst of acceleration. This effect cannot stack with multiple rockets.
+
+    Takeoff Assist Rockets are single-fire. Used rockets can be refueled for 50eb. Rockets mounted in Cyberarms will incinerate held items. They are otherwise ineffective as weapons.
 
 - name: Airhypo Cyberfinger
   type: cyberfinger
@@ -3387,3 +3409,234 @@
   summary: Swim without the movement penalty. Needs a pair.
   text: |-
     **Cyberleg Option.** Thin webbing between toes. Negates movement penalty when swimming. **Requires two Cyberlegs and must be paired.**
+
+- name: Avian Adaptation Frame
+  type: linear-frame
+  also: wing-foundation
+  frame: internal
+  borgware: true
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: "Wings that really fly. Doesn’t go with an Internal Linear Frame."
+  text: |-
+    A series of internal modifications and bio-engineered grafts to enable a human-shaped person to take flight. This Internal Frame is designed to be lightweight and aerodynamic through the use of organics in lieu of metal. The design is incompatible with Internal Linear Frames as a result.
+
+    **Borgware. Installation requires [Exotic Bodysculpting](/cyberpunk/cyberware/bioexotics/#exotic-bodysculpting).** Gives you wings you can [fly](/cyberpunk/cyberware/flying/) with. They can be unfurled as an instant reaction to falling or exiting a moving vehicle, or as part of a Move Action.
+
+    Flying requires a minimum of Good Prepak Lifestyle to provide sufficient nutrition. You become only able to glide after a week on Generic Prepak Lifestyle, and begin starving after a week on Kibble Lifestyle (see CP:R page 377). If you’re living on inventory items, a day of food is 2 items instead of 1.
+
+- name: EL-F4-NT Linear Frame
+  type: linear-frame
+  frame: external
+  install: N/A
+  cost: 5000
+  rarity: Luxury
+  hl: 0
+  summary: "BODY 12 and a pair of Techtools, with no Interface Plugs needed."
+  text: |-
+    Zhirafa’s EL-F4-NT is a linear frame designed for use by anyone and not just those already wired up. Instead of using Interface Plugs for operation, manual controls line the forearm and thigh sections of the suit, giving the frame a unique construction equipment silhouette. It is not much larger than a typical human, with hydraulic arms and leg supports, but it is capable of lifting cargo crates and moving them around as if the user were a walking forklift.
+
+    As a hardworking and reliable machine that’s easy to use, it has become an everyday tool of dock workers, sailors, smugglers, and sea Nomads alike.
+
+    **This EL-F4-NT can only be purchased as an External Frame.** While connected properly to the frame, the user increases their BODY to 12 and has easy access to a pair of Techtools. This frame cannot increase the user’s BODY to 13 or higher. This increase in BODY does not increase the user’s HP or change their Death Save.
+
+    Connecting properly to the frame does not require Interface Plugs, and requires only a single Action to take on or off.
+
+- name: Fūma Kotarō Linear Frame
+  type: linear-frame
+  frame: both
+  borgware: true
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: "BODY 12, +2 Stealth and hidden blades in the arms."
+  text: |-
+    Of all the legitimate investments made by the Yakuza over the last century, the Fūma Kotarō is by far one of the most deadly. Designed for stealth operations, the micro-hydraulics of the frame are completely silent. The arm units contain custom-engineered sword-like weapons capable of slicing the head off the toughest Solo, and leg units that all but silence footsteps.
+
+    This linear frame can be purchased as either external or internal. In either form, while connected properly to the frame, the user increases their BODY to 12 and their Stealth Skill Checks by +2. The user can draw or sheath either the frame’s two Excellent Quality Exotic Heavy Melee Weapons or the frame’s one Excellent Quality Exotic Light Melee Weapon and one Excellent Quality Exotic Very Heavy Melee Weapon without an Action. All weapons can be successfully concealed within the frame without a Check when sheathed. When a blade is drawn, the user can’t hold anything in the same hand. This frame cannot increase the user’s BODY to 13 or higher.
+
+    **For an External Frame,** two installations of [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) are required for operation, and it can be taken on and off with an Action. Additionally, the increase in BODY does not increase the user’s HP or change their Death Save.
+
+    **For an Internal Frame,** hospital installation requires BODY 8 and two installations of [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace). The frame causes 14 (4d6) Humanity Loss and is considered Borgware.
+
+- name: LF-001 SWAT Linear Frame
+  type: linear-frame
+  frame: both
+  borgware: true
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: "BODY 12. Climb and swim without the movement penalty."
+  text: |-
+    The first major security product to hit the international market from Polska CyberTechnologies, a Polish cybertech and security company, was the LF-001 SWAT, a tactical linear frame designed for quick insertion and mobility under unusual circumstances. Originally part of a research and development contract with Militech, Polska CyberTechnologies was given full distribution rights after the end of the 4th Corporate War. The LF-001 SWAT is highly flexible, despite being made from dense polymers and titanium, and moves just as fast as the user, enabling them to conquer even the most challenging terrain. It currently holds the number seven spot for top-selling equipment of 2075 in Badges & Batons Magazine.
+
+    This linear frame can be purchased as either external or internal. In either form, while connected properly to the frame, the user increases their BODY to 12, and negates the normal movement penalty for climbing and swimming. This frame cannot increase the user’s BODY to 13 or higher.
+
+    **For an External Frame,** two installations of [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) are required for operation, and it can be taken on and off with an Action. Additionally, the increase in BODY does not increase the user’s HP or change their Death Save.
+
+    **For an Internal Frame,** hospital installation requires BODY 8 and two installations of [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace). The frame causes 14 (4d6) Humanity Loss and is considered Borgware.
+
+- name: Linear Frame ß (Beta)
+  type: linear-frame
+  frame: both
+  borgware: true
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: "BODY 14, the strongest of them."
+  text: |-
+    Powered exoskeleton, giving the user even more tremendous strength.
+
+    This linear frame can be purchased as either external or internal. In either form, while connected properly to the frame, the user increases their BODY to 14. This frame cannot increase the user’s BODY to 15 or higher.
+
+    **For an External Frame,** two installations of [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) are required for operation, and it can be taken on and off with an Action. Additionally, the increase in BODY does not increase the user’s HP or change their Death Save.
+
+    **For an Internal Frame,** hospital installation requires BODY 8 and two installations of [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace). The frame causes 14 (4d6) Humanity Loss and is considered Borgware.
+
+- name: Linear Frame Σ (Sigma)
+  type: linear-frame
+  frame: both
+  borgware: true
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 4d6
+  summary: "BODY 12, the cheapest one."
+  text: |-
+    Powered exoskeleton, giving the user tremendous strength.
+
+    This linear frame can be purchased as either external or internal. In either form, while connected properly to the frame, the user increases their BODY to 12. This frame cannot increase the user’s BODY to 13 or higher.
+
+    **For an External Frame,** one installation of [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) is required for operation, and it can be taken on and off with an Action. Additionally, the increase in BODY does not increase the user’s HP or change their Death Save.
+
+    **For an Internal Frame,** hospital installation requires BODY 6 and one installation of [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace). The frame causes 14 (4d6) Humanity Loss and is considered Borgware.
+
+- name: Militech Centaur
+  type: linear-frame
+  frame: external
+  install: N/A
+  cost: 10000
+  rarity: Super Luxury
+  hl: 0
+  summary: "BODY 12, a laser cannon and 3 slots for leg options. No dodging bullets."
+  text: |-
+    **The Centaur is a powered exoskeleton that can only be purchased as an External Frame.** Two installations of [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) are required for operation and it can be taken on and off with an Action. While connected properly to the frame, the user increases their BODY to 12. This frame cannot increase the user’s BODY to 13 or higher. This increase in BODY does not increase the user’s HP or change their Death Save.
+
+    The Centaur has 3 Option Slots for installing [Cyberleg](/cyberpunk/cyberware/cyberlegs/) or Cyberlimb options. All options count as if they were paired, and it costs the same as installing the option once. They don’t cause any Humanity Loss, because they go in the frame and not in you. While being piloted, the user gains the benefits of those options. Any options stored in a Cyberleg or meat leg become inaccessible while piloting a Centaur.
+
+    The Centaur cannot be rendered inoperable by EMP effects, like Microwaver pulses, or non-Black ICE Program Effects. While piloting a Centaur, the user cannot dodge Ranged Attacks or Explosions, even if they have REF 8 or higher. The user also has access to the exoskeleton’s integrated Heavy Laser Cannon.
+
+    **Militech Heavy Laser Cannon:** An Excellent Quality Exotic Shotgun that can only fire using the Shotgun Slug firing mode. The weapon is fired with the Heavy Weapons Skill instead of the Shoulder Arms Skill. Instead of using ammunition, whenever this weapon is fired it drains one of 16 charges from its easily rechargeable (1 hour) proprietary Militech DuraPower battery pack, included with every purchase. Additional DuraPower battery packs cost 500eb (Expensive). Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. This weapon is permanently mounted on the Militech Centaur and can only be fired while piloting it.
+
+    Whenever you deal damage to a target through their armor using this weapon, you ablate SP by 2 instead of 1. In addition, you ignite the target Mild On Fire. Multiple instances of this fire cannot stack.
+
+- name: Rocklin Augmentics Hercules Linear Frame
+  type: linear-frame
+  frame: both
+  borgware: true
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: "BODY 12, +2 Athletics and half the Armor Penalty."
+  text: |-
+    This linear frame can be purchased as either external or internal. In either form, while connected properly to the frame, the user increases their BODY to 12 and their Athletics Skill Checks by +2. This frame cannot increase the user’s BODY to 13 or higher. Additionally, the frame reduces any Armor Penalty to the user’s REF, DEX, and MOVE by half. Round up the remaining Armor Penalty. The benefits of this linear frame do not stack with Armor Penalty reduction from any other source.
+
+    **For an External Frame,** two installations of [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) are required for operation, and it can be taken on and off with an Action. Additionally, the increase in BODY does not increase the user’s HP or change their Death Save.
+
+    **For an Internal Frame,** hospital installation requires BODY 8 and two installations of [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace). The frame causes 14 (4d6) Humanity Loss and is considered Borgware.
+
+- name: Vermilion Linear Frame
+  type: linear-frame
+  frame: both
+  borgware: true
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: "BODY 12, built-in skates and no movement penalty for jumping."
+  text: |-
+    Wyzard Technologies’ only contribution to the linear frame market is their sleek Vermilion Linear Frame (VLF). To make the VLF unique, Wyzard Technologies’ engineers cleverly placed the internals, opting to locate the VLF’s primary motor and hydraulics alongside the user’s spine for added balance and support, optimizing the frame for mobility. This sturdy base allows the limb units to operate entirely on micro-hydraulics, making the VLF thinner than most frames on the market. The result is a linear frame much more powerful than its compact silhouette might suggest.
+
+    This linear frame can be purchased as either external or internal. In either form, while connected properly to the frame, the user increases their BODY to 12, the user negates the normal movement penalty for jumping, and they can operate as if they had paired [Skate Feet](/cyberpunk/cyberware/cyberlegs/#skate-foot) installed. This frame cannot increase the user’s BODY to 13 or higher.
+
+    **For an External Frame,** two installations of [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) are required for operation, and it can be taken on and off with an Action. Additionally, the increase in BODY does not increase the user’s HP or change their Death Save.
+
+    **For an Internal Frame,** hospital installation requires BODY 8 and two installations of [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace). The frame causes 14 (4d6) Humanity Loss and is considered Borgware.
+
+- name: Cyberwing
+  type: wing-foundation
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: "A replacement wing with 3 option slots. Needs the Avian Adaptation Frame."
+  text: |-
+    **Cyberwing.** Replacement wing. A Cyberwing has 3 Option Slots for Cyberwing or [Cyberlimb](#group-cyberlimb) options, and it does not have to be paired. **Requires [Avian Adaptation Frame](/cyberpunk/cyberware/linear-frames/#avian-adaptation-frame).**
+
+    Some Cyberwing options must be paired to work properly (purchased twice and installed in two different Cyberwings on a user). Humanity Loss is calculated separately for each purchase.
+
+    If the number of options installed in the wings is asymmetric (1 option in one wing and 2 in the other), reduce your MOVE by 1 while flying.
+
+- name: Feather Arrows
+  type: cyberwing
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: "A hidden bow with 6 arrows that grow back. Can go in a meat wing."
+  text: |-
+    Nanite minifabrication units are integrated into a wing, and produce metal/polymer composite arrows that appear on casual glance to be prominent flight feathers. The arrows are designed to fly true when the wing is flexed a certain way, the exact technique being similar to Archery.
+
+    **Cyberwing Option.** Acts as an ROF 1 Exotic Bow, with a magazine of 6 Basic Arrows. It cannot be reloaded. Instead, the nanites regrow spent arrows at a rate of 1 per day. **Can be installed as the only piece of Cyberware in a meat wing.**
+
+- name: Flight Thruster
+  type: cyberwing
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 1d6
+  summary: "Go up without the movement penalty and never tire of flying. Needs a pair and fuel."
+  text: |-
+    **Cyberwing Option.** A small turbine and fuel tank integrated into a Cyberwing. Increases combat movement by 6 m/yds when using Run Action, and negates the movement penalty for gaining altitude. Time flown using the thrusters does not count toward flight time for [getting tired](/cyberpunk/cyberware/flying/#getting-tired). **Must be paired.**
+
+    Fuel tanks are sufficient for one hour of flight. Filling the pair with flight fuel costs 100eb.
+
+- name: Pylon Hardpoint
+  type: cyberwing
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: "Mounts a 1-handed ranged weapon on your wing."
+  text: |-
+    **Cyberwing Option.** A mounting point installed on a wing that allows the attachment of a 1-handed ranged weapon. Weapons attached to a hardpoint cannot be concealed, and prevent [Ultra-Furling Wings](#ultra-furling-wings) from fully hiding.
+
+    It takes a minute to install or remove a weapon, and the weapon cannot be reloaded while installed on the hardpoint. Using Autofire or firing a weapon that uses the Heavy Weapons Skill while flying reduces your altitude by 2 m/yds due to recoil.
+
+- name: Ultra-Furling Wings
+  type: cyberwing
+  install: Hospital
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: "Hide your wings under a jacket. One purchase covers both."
+  text: |-
+    Wing joints are replaced with hyperextending joints and break points, allowing the wings to be folded up into a small enough package to conceal under a jacket without a Check.
+
+    **Bought once for both wings. Doesn’t take an Option Slot, and works on meat wings too.** Your wings cannot be fully furled while [Pylon Hardpoints](#pylon-hardpoint) on them are carrying weapons.
+
+- name: Wing Blade
+  type: cyberwing
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: "Hidden blades that hit much harder in the air. Can go in a meat wing."
+  text: |-
+    **Cyberwing Option.** Concealed blades hidden within a wing or replacing certain feathers. Counts as a Medium Melee Weapon on the ground, and a Very Heavy Melee Weapon while flying. **Can be installed as the only piece of Cyberware in a meat wing.**

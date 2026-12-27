@@ -3,15 +3,15 @@ title: Flying
 description: How flying and gliding with cyberware work in Cyberpunk RED, from taking off to diving on someone.
 ---
 
-With the right cyberware you can fly. These rules are only for people flying or gliding with cyberware. Air drones and an [ACPA](/cyberpunk/acpa/) in the air keep their own rules.
+With the right cyberware you can fly. The [Avian Adaptation Frame](/cyberpunk/cyberware/linear-frames/#avian-adaptation-frame) gives you the wings, and [Cyberwings](/cyberpunk/cyberware/cyberwings/) and their options make them better. These rules are only for people flying or gliding with cyberware. Air drones and an [ACPA](/cyberpunk/acpa/) in the air keep their own rules.
 
 ## Taking off
 
-You usually take off by jumping from a high ledge or a vehicle, or with cyberware that gets you off the ground. A running start of 10 m/yds in a straight line is also enough to gain some height, and a pair of [Jump Boosters](/cyberpunk/cyberware/cyberlegs/#jump-booster) (see CP:R page 366) halves that distance.
+You usually take off by jumping from a high ledge or a vehicle, or with cyberware that gets you off the ground, like [Takeoff Assist Rockets](/cyberpunk/cyberware/cyberwings/#takeoff-assist-rocket). A running start of 10 m/yds in a straight line is also enough to gain some height, and a pair of [Jump Boosters](/cyberpunk/cyberware/cyberlegs/#jump-booster) (see CP:R page 366) halves that distance. If you can only glide, a running start isn’t enough on its own.
 
 ## Staying in the air
 
-Going up costs the same movement as going forward.
+Going up costs double. Every m/yd you rise uses 2 m/yds of your movement. A pair of [Flight Thrusters](/cyberpunk/cyberware/cyberwings/#flight-thruster) takes that penalty away.
 
 You must move at least 6 m/yds each turn while flying or gliding. If you don’t, your wings stall, and you lose 1 m/yd of altitude for every m/yd you fell short.
 
