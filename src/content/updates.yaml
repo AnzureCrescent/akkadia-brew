@@ -6,6 +6,30 @@
 
 - date: 2026-12-27
   system: cyberpunk
+  title: Weapon attachments and Rebuilds
+  link: /cyberpunk/weapons/attachments/
+  note: "There are 44 attachments now, from a 50eb Bipod to a guitar with a shotgun inside. Seven of them are Rebuilds, which turn a plain gun into a Power, Smart, Tech, Laser, Magnetic, Plasma or Electrothermal one without taking any slots. Pick your weapon to see only what goes on it. The plain guns are up too."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Melee weapons
+  link: /cyberpunk/weapons/melee/
+  note: "Fifty-six new melee weapons are up, from a 50eb Pepper Spray to the EX-Caliber Longsword, and there's only one of those. Some are gloves, some you throw, and one insults you if you're not strong enough for it. There are also three attachments, and a search to find what you want."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Rent-A-Crew!
+  link: /cyberpunk/apps/rent-a-crew/
+  note: "The first app is up. Hire a gunman, a hacker or eight other kinds of help for one job, from 100eb. Pick the rank and the job to see what they bring, or rent one of the regulars, who have a name and a profile."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Biotechnica Tower
+  link: /cyberpunk/night-city/#biotechnica-tower
+  note: "The first corporation is on the map of Night City. Biotechnica's main building stands in Corpo Plaza, right beside the ring road."
+
+- date: 2026-12-27
+  system: cyberpunk
   title: Death From Above
   link: /cyberpunk/night-city/gangs/death-from-above/
   note: "The first gang is on the map of Night City. They have wings, they rob convoys on the highway east of Santo Domingo, and they're looking for people. There's also a clinic nearby, in an old fire station, and Biotechnica has news about the RaptorForm."

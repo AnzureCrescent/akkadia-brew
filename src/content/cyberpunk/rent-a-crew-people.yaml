@@ -1,0 +1,36 @@
+# The people with a profile on Rent-A-Crew! (/cyberpunk/apps/rent-a-crew/). Players read this, so nothing secret goes here.
+#   name:   how they call themselves on the app
+#   job:    one of the jobs in rent-a-crew.yaml
+#   rank:   green, quality or seasoned
+#   photo:  what it says where their photo should be
+#   text:   how they sell themselves, in their own words
+#   review: what a client wrote
+# Put a text in "quotes" if it has a colon.
+
+- name: Ave
+  job: Medic
+  rank: seasoned
+  photo: Photo removed by Ave
+  text: I shoot whoever shot you, and then I sew you up. In that order, so hold on. If you have nowhere to sleep after the gig, ask me.
+  review: Sewed me up behind a dumpster and asked if I had any family in the city. Weirdly nice about it.
+
+- name: Jay
+  job: Technician
+  rank: quality
+  photo: Photo of a wrench
+  text: Locks, cameras, chrome, anything with a motor. I hold the tools, so bring somebody to hold the gun. I don't take gigs in the Badlands.
+  review: Great with the door. Bad with the people behind the door.
+
+- name: Raven
+  job: Shinobi
+  rank: green
+  photo: Photo rejected, too dark
+  text: I'm quiet and I don't mind heights. I'm cheap because I'm new here. Please don't make me shoot.
+  review: We were on the 14th floor and Raven came in through the window. We never asked.
+
+- name: Pigeon
+  job: Smuggler
+  rank: green
+  photo: Photo failed to upload (3)
+  text: I find things for a living, so I know where nobody looks. My luck has been bad lately and that's why the price is good.
+  review: The bag was right where Pigeon said. So was Pigeon, stuck in the vent next to it.

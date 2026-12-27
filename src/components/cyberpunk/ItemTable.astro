@@ -1,14 +1,14 @@
 ---
 /**
- * A price list whose rows open to their rules: show="attachments" or "ammunition" (src/lib/cyberpunk/weapons.ts), or
- * "gear", in groups (src/lib/cyberpunk/gear.ts). A link to #<name> opens that row.
+ * A price list whose rows open to their rules: show="ammunition" (src/lib/cyberpunk/weapons.ts), or "gear", in groups
+ * (src/lib/cyberpunk/gear.ts). A link to #<name> opens that row.
  */
-import { getAmmunition, getAttachments } from '../../lib/cyberpunk/weapons';
+import { getAmmunition } from '../../lib/cyberpunk/weapons';
 import { getGear } from '../../lib/cyberpunk/gear';
 import { eb } from '../../lib/cyberpunk/hq';
 
 interface Props {
-	show: 'attachments' | 'ammunition' | 'gear';
+	show: 'ammunition' | 'gear';
 }
 interface Row {
 	name: string;
@@ -20,8 +20,8 @@ interface Row {
 	html: string;
 }
 const { show } = Astro.props;
-const { what, fact } = { attachments: { what: 'Attachment', fact: 'Fits' }, ammunition: { what: 'Ammunition', fact: 'Comes as' }, gear: { what: 'Item', fact: '' } }[show];
-const groups: { label?: string; rows: Row[] }[] = show === 'gear' ? await getGear() : [{ rows: show === 'attachments' ? await getAttachments() : await getAmmunition() }];
+const { what, fact } = { ammunition: { what: 'Ammunition', fact: 'Comes as' }, gear: { what: 'Item', fact: '' } }[show];
+const groups: { label?: string; rows: Row[] }[] = show === 'gear' ? await getGear() : [{ rows: await getAmmunition() }];
 ---
 
 <div class:list={['ab-inv-table ab-inv-table--pets ab-inv-table--attach', !fact && 'ab-inv-table--gear']} data-item-table>

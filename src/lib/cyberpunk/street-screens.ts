@@ -29,6 +29,7 @@ export interface Screen {
 	small?: string;
 	logo?: string;
 	to?: string;
+	chance?: number;
 	click: string;
 }
 
@@ -39,6 +40,7 @@ export async function getScreens(): Promise<Screen[]> {
 	const problems = findDuplicates(entries.map((e) => ({ name: e.id, where: `${where} (${e.id})` })), 'ad', 'Each ad needs its own id.');
 	for (const e of entries) {
 		if (e.to && !pages.has(e.to)) problems.push(`"${e.id}" links to ${e.to}, which isn't a page of the site.`);
+		if (e.chance && !e.to) problems.push(`"${e.id}" has a chance but no to:, so there's no page for it to open.`);
 		if (e.photo && !photo(e.photo)) problems.push(`"${e.id}" uses the photo ${e.photo}, which isn't in src/assets/street-screens/.`);
 		if (e.photo && !e.source) problems.push(`"${e.id}" has a photo with no source: write where it comes from and its license.`);
 		if (e.pair && e.headline.length !== e.line?.length) problems.push(`"${e.id}" is paired, so it needs as many lines as headlines.`);

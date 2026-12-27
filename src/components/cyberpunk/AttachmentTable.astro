@@ -1,0 +1,72 @@
+---
+/**
+ * One group of weapon attachments (group="rebuilds"), as rows of the weapon sheet (WeaponTable.astro). Opening one puts
+ * its block in the row's place, in cyan on black like the user's own: the name, its cost, slots and what it fits, the
+ * description in italics and the rules. The search, the filters, folding a group and opening one from a link are in
+ * WeaponTools.astro. The data is src/content/cyberpunk/attachments.yaml. CSS: .ab-attsheet, theme.css section 25.
+ */
+import { getAttachments } from '../../lib/cyberpunk/weapons';
+import type { AttachmentGroup } from '../../lib/cyberpunk/plain-weapons';
+import { eb } from '../../lib/cyberpunk/hq';
+
+interface Props {
+	group: AttachmentGroup;
+}
+const attachments = (await getAttachments(Astro.props.group)).map((a) => ({
+	...a,
+	price: typeof a.cost === 'number' ? eb(a.cost) : a.cost,
+	/** "0, or 1 on an Exotic weapon" is 0/1 on its row. */
+	short: String(a.slots).match(/\d+/g)?.join('/'),
+}));
+---
+
+<div class="ab-gun ab-gun--attach" data-weapon-table>
+	<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
+		<span>Attachment</span>
+		<span>Fits</span>
+		<span>Required Slots</span>
+		<span>Cost</span>
+	</div>
+	{
+		attachments.map((a) => (
+			<details class="ab-gun__item" id={a.anchor} data-goes={a.goes} data-cost={typeof a.cost === 'number' ? a.cost : undefined}>
+				<summary>
+					<span class="ab-gun__row">
+						<span class="ab-gun__name">{a.name}</span>
+						<span data-l="Fits">{a.fits}</span>
+						<span data-l="Slots">{a.short}</span>
+						<span data-l="Cost">
+							<span>{a.price}</span>
+							{typeof a.cost === 'number' && <span>({a.rarity})</span>}
+						</span>
+					</span>
+					<span class="ab-gun__bar">
+						<b>What it does:</b> {a.summary}
+					</span>
+					<span class="ab-gun__close">
+						<span class="sr-only">Close {a.name}</span>
+						<span aria-hidden="true">−</span>
+					</span>
+				</summary>
+				<div class="ab-attsheet">
+					<h3>{a.name}</h3>
+					<p>
+						<b>Cost:</b> {a.price} ({a.rarity.replace('V.', 'Very')}) <span class="ab-attsheet__dot">♦</span>{' '}
+						<span class="ab-attsheet__slots">
+							<b>Required Slots:</b> {a.slots}
+						</span>
+					</p>
+					<p>
+						<b>Fits:</b> {a.fits}
+					</p>
+					{a.lore?.split(/\n\s*\n/).map((p) => (
+						<p class="ab-attsheet__lore">{p}</p>
+					))}
+					<div class="ab-attsheet__rules">
+						<Fragment set:html={a.html} />
+					</div>
+				</div>
+			</details>
+		))
+	}
+</div>

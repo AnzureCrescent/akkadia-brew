@@ -3,11 +3,27 @@ title: Melee weapons
 description: The server's own melee weapons for Cyberpunk RED, by how heavy they are.
 ---
 
+import MeleeTypes from '~/components/cyberpunk/MeleeTypes.astro';
 import WeaponTable from '~/components/cyberpunk/WeaponTable.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
 
 {/* The weapons come from src/content/cyberpunk/weapons.yaml. */}
 
-Open a weapon to read its rules.
+These are the plain ones. Melee weapons halve the target’s SP. You can throw one up to 25 m/yds with an Athletics Check, on the Grenade Launcher range table, but then it doesn’t halve SP.
+
+<MeleeTypes />
+
+A weapon can hold three [attachments](/cyberpunk/weapons/attachments/). Open a weapon to read its rules.
+
+<WeaponTools />
+
+## Gloves
+
+<WeaponTable type="gloves-melee" />
+
+## Thrown
+
+<WeaponTable type="thrown-melee" />
 
 ## Light
 
@@ -24,3 +40,5 @@ Open a weapon to read its rules.
 ## Very heavy
 
 <WeaponTable type="very-heavy-melee" />
+
+<p class="ab-table-note">Some of these are adapted from the Cyberpunk RED core book, Black Chrome and other official Cyberpunk RED releases.</p>

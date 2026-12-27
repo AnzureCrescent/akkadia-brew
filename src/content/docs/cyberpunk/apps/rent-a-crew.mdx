@@ -1,0 +1,33 @@
+---
+title: Rent-A-Crew!
+description: The app for hiring freelance Hirelings one job at a time, with what each one costs and brings.
+tableOfContents: false
+---
+
+import RentACrew from '~/components/cyberpunk/RentACrew.astro';
+
+{/* The jobs are in src/content/cyberpunk/rent-a-crew.yaml, the regulars in rent-a-crew-people.yaml, and the ranks in src/lib/cyberpunk/rent-a-crew.ts. */}
+
+This app for your Agent allows you to find a freelance Hireling on a job by job basis. Hirelings are given a rank based on how good they are at their jobs, and how well they expect to get paid.
+
+<RentACrew />
+
+## On the job
+
+Hirelings are NPCs that can help with certain aspects of a mission for a cost. Lower cost Hirelings will not be as effective as higher cost ones, but saving a buck or 2 for yourself would make it worth it… IF you make it out, that is.
+
+Hirelings are controlled by the GM, but follow orders from their clients so long as the orders are not obviously going to inflict needless self harm. (No… you can’t order your Muscle to put his fist in a molten pot of metal.) Every Hireling has a Radio Communicator, an Agent, and their own job’s gear.
+
+Hirelings can’t dodge bullets, and use their Combat Number for the Skills listed with each job. Regulars, the ones with a name and a profile, use their own sheet instead.
+
+*Alternate ruleset:* you can allow your players to control the Hirelings as if they were another player character once the mission begins.
+
+## Favorites
+
+If you like a particular Hireling and wish to be able to contact them, you can save them as a “Favorite” on the app. They are then named, and can be gifted equipment or save up to gear themselves out. Favorite Hirelings are more likely to be willing to negotiate with their clients about trades instead of direct payment.
+
+## Paying another way
+
+At the GM’s discretion, you can come to a different arrangement, such as a trade or paying over time. If a payment is not made in time, your account is frozen until you can pay, or until the Hireling gets SOMETHING in return and closes the case.
+
+Extended periods of leaving jobs unpaid will lead to your account getting suspended or banned. Should your account be banned, your reputation will go down.

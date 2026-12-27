@@ -13,6 +13,7 @@
 #   extra:    a live bit or special HTML (see LIVE in src/lib/cyberpunk/street-screens-client.ts)
 #   small:    the small print.  logo: the brand written big.  click: what the ad answers when you click it
 #   to:       a page of the site, like /cyberpunk/roles/trooper/. Clicking the ad opens it; click: is then only for that page itself
+#   chance:   with to:, how often the ad opens that page, between 0 and 1 (0.5 is half the visits). The other visits it answers with click:
 
 - id: kiroshi
   photo: eye.jpg
@@ -201,6 +202,8 @@
     - "<span data-late=\"Nice shirt, by the way.\">Husbands, wives, couriers, ghosts.</span>"
     - "<span data-late=\"You read slower than your wife said.\">Photos in a week. Answers cost more.</span>"
   small: "Don’t call. Stand by a window and I’ll be in touch."
+  to: /cyberpunk/roles/private-detective/
+  chance: 0.5
   click: "Turn around."
 
 - id: quiet-acres

@@ -19,3 +19,9 @@
   at: [1136, 1198]
   in: Santo Domingo
   short: An old fire station that somebody turned into a clinic and a shop. The radio tower on the roof is still standing.
+
+- name: Biotechnica Tower
+  kind: Biotechnica's main building
+  at: [897, 1080]
+  in: Corpo Plaza
+  short: "The Night City offices of the people who make the Cyberpets and the Bioexotics. The surgery isn't done here: for that they send you to the Zoo."

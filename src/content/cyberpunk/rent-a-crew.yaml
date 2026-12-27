@@ -1,0 +1,93 @@
+# The jobs on Rent-A-Crew! (/cyberpunk/apps/rent-a-crew/). The price and numbers of each rank are RANKS in
+# src/lib/cyberpunk/rent-a-crew.ts.
+#   name:   the job
+#   kind:   combat or support
+#   skills: the Skills that use the Combat Number (optional)
+#   green, quality, seasoned: what that rank brings or can do
+#   text:   what the job is
+# Everything but name and kind can use *italics* and [links](/cyberpunk/...). Put a text in "quotes" if it has a colon.
+
+- name: Gunman
+  kind: combat
+  skills: Athletics, Shoulder Arms, Handgun, Evasion, Brawling
+  green: Poor Quality Assault Rifle, 50 Basic Rifle rounds, Armor-Piercing Grenade
+  quality: Assault Rifle, 50 Basic Rifle rounds, Armor-Piercing Grenade, Very Heavy Pistol, 40 Very Heavy Pistol rounds
+  seasoned: Assault Rifle, 50 Basic Rifle rounds, 3 Armor-Piercing Grenades, Very Heavy Pistol, 40 Very Heavy Pistol rounds
+  text: An extra gun could always be helpful!
+
+- name: Muscle
+  kind: combat
+  skills: Athletics, Evasion, Brawling, Melee Weapon, Handgun (Shoulder Arms for the Seasoned one’s Shotgun)
+  green: "A pair of [Big Knucks](/cyberpunk/cyberware/cyberarms/#big-knucks), Poor Quality Medium Pistol, 50 Basic Medium Pistol rounds"
+  quality: "A pair of [Wolvers](/cyberpunk/cyberware/cyberarms/#wolvers), Bulletproof Shield, SMG, 50 Basic Medium Pistol rounds"
+  seasoned: "A pair of [Gorilla Arms](/cyberpunk/cyberware/cyberarms/#gorilla-arm), Bulletproof Shield, Shotgun, 20 Shotgun Shells"
+  text: Brawlers who are good up close.
+
+- name: Technician
+  kind: combat
+  skills: Demolitions, Evasion, Basic Tech, Shoulder Arms, Electronics/Security Tech, Weaponstech
+  green: Poor Quality Shotgun, 20 Basic Slugs, Techtool
+  quality: Shotgun, 20 Basic Slugs, Tech Bag, 3 Door Crackers
+  seasoned: Shotgun, 20 Basic Slugs, Tech Bag, Tech Scanner, 6 Door Crackers
+  text: Demolition, field expertise, anything you need!
+
+- name: Medic
+  kind: combat
+  skills: Handgun, Surgery, Evasion, First Aid, Paramedic, Endurance, Athletics
+  green: Poor Quality Heavy Pistol, 40 Basic Heavy Pistol rounds, Medtech Bag
+  quality: Heavy Pistol, 40 Basic Heavy Pistol rounds, Medtech Bag, Smoke Grenade, 1 Stim, 1 Speedheal
+  seasoned: Heavy Pistol, 40 Basic Heavy Pistol rounds, Medtech Bag, Medscanner, 3 Smoke Grenades, 2 Stims, 2 Speedheals
+  text: Will drag you out of combat and keep you alive!
+
+- name: Shinobi
+  kind: combat
+  skills: Archery, Evasion, Stealth, Perception, Pick Lock, Pick Pocket
+  green: Poor Quality Bow, 40 Basic Arrows, Lock Picking Set
+  quality: Bow, 40 Basic Arrows, Lock Picking Set, Rope
+  seasoned: Bow, 40 Basic Arrows, Lock Picking Set, Rope, Grapple Gun
+  text: Stealthy expert at lockpicking and pickpocketing.
+
+- name: Driver
+  kind: support
+  skills: All Pilot Vehicle and Vehicle Tech Skills
+  green: Enough Jetskis or Roadbikes for the crew.
+  quality: Enough Compact Groundcars, Speedboats or Helicopters for the crew.
+  seasoned: Enough High Performance Groundcars, Speedboats or AV-4s for the crew. The vehicles can also be “prefabs”, such as the ones in Black Chrome. If you choose a weaponized vehicle, the Combat Number applies to its onboard weapons.
+  text: Whether you need infiltration, exfiltration, an emergency getaway, transport or an escort, they will have your back.
+
+- name: Overwatch
+  kind: support
+  skills: Shoulder Arms, Perception, Tactics, Stealth
+  green: Poor Quality Sniper Rifle, 40 Basic Rifle rounds, Binoculars
+  quality: Sniper Rifle, 40 Basic Rifle rounds, Binoculars, Rope
+  seasoned: Sniper Rifle with a Sniping Scope and Silencer, 40 Basic Rifle rounds, Binoculars, Rope, Targeting Scope
+  text: Will find whatever vantage point is available and give you real-time intel on whatever they can see from there. If you need it, they will provide sniper cover.
+
+- name: Smuggler
+  kind: support
+  skills: Stealth, Conceal/Reveal Object, Gamble, Wardrobe & Style, Personal Grooming
+  green: Can smuggle any non-weapon materials into a site, as long as it all fits into a single carryall, up to 1,000eb in value. May leave an obvious tell. A passerby spots the marker with a DV13 Conceal/Reveal Object Check.
+  quality: Can smuggle concealable weapons and gear into a site, up to 2,500eb in value, and leaves a marker that is not easy to understand. A passerby spots it with a DV17 Conceal/Reveal Object Check.
+  seasoned: Can smuggle non-concealable weapons and gear into a site, up to 5,000eb in value, and leaves an almost invisible marker. A passerby spots it with a DV21 Conceal/Reveal Object Check.
+  text: |-
+    Will disguise themselves, sneak into the location ahead of time and set up extra items and amenities. They won’t bring in and hide things that stand out too much: they won’t try to smuggle a rocket launcher into a bank, but would have no issues hiding you one in a weaponized outpost.
+
+    They leave markers so the crew can see where the cache is. If a passerby spots the marker, they might feel a desire to search around.
+
+- name: Intel
+  kind: support
+  green: Can gather common rumors, publicly accessible documents, and any other easily accessible information about the target or the location.
+  quality: Can gather more interesting rumors, all public and low clearance documentation, and any other information about the target or the location that takes a moderate effort.
+  seasoned: Can gather very obscure rumors, all low clearance and some higher clearance documentation, and other information about the target or the location that takes a high effort.
+  text: |-
+    Gaining information ahead of time is the key to success for a lot of jobs!
+
+    This job doesn’t use any STATs or Skills. It relies heavily on the GM and the group’s roleplay, and it’s recommended to keep some details unknown even to top tier Intel Hirelings.
+
+- name: Hacker
+  kind: support
+  skills: Handgun, Evasion, Electronics/Security Tech
+  green: "Interface Rank 4, Poor Quality Cyberdeck (Sword, Armor, Worm, Vrizzbolt, See Ya), [Virtuality](/cyberpunk/cyberware/cyberoptics/#virtuality), Poor Quality Heavy Pistol, 50 Basic Heavy Pistol rounds"
+  quality: "Interface Rank 6, Cyberdeck (Sword, Armor, Worm, Hellbolt, See Ya, Insulated Wiring, Banhammer), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), Heavy Pistol, 50 Basic Heavy Pistol rounds"
+  seasoned: "Interface Rank 8, Excellent Quality Cyberdeck (Sword, Armor, Worm, Hellbolt, See Ya, Insulated Wiring, Eraser, Killer), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), Heavy Pistol, 50 Basic Heavy Pistol rounds"
+  text: Need to get through a password-protected door? Shut down cameras? Steal pictures of someone’s pet roboferret?

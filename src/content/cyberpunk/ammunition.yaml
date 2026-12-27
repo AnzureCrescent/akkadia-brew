@@ -24,6 +24,16 @@
   text: |-
     When using this ammunition, whenever you deal damage to a target through their armor, you mark the target. Marked targets can be traced by a Homing Tracer Item (see CP:R page 354) or [Cyberware](/cyberpunk/cyberware/cyberaudio/#homing-tracer). Tracers are gone once the target’s wounds receive any treatment.
 
+- name: Improved Smart Ammunition
+  cost: 50
+  rarity: Costly
+  fits: "Arrows, Bullets, Shotgun Shells, Slugs"
+  summary: "Ignores darkness and smoke, and gets a second chance to hit. Only for Smart Weapons."
+  text: |-
+    It only works in a Smart Weapon, such as one with a [Smart Rebuild](/cyberpunk/weapons/attachments/#smart-rebuild). A Smartgun Link isn’t enough. When you use it, you ignore all penalties due to darkness, smoke, fog, or anything else that obscures your target.
+
+    Whenever you miss a Ranged Attack DV by 5 or less with it, you can immediately try to hit that target again. The second attempt goes against the DV of the original attack, and you add 14 to your roll instead of your STAT, your Skill and any bonuses. You can still add LUCK. All penalties from the first shot carry over to the second one.
+
 - name: Thermite Incendiary Ammunition
   cost: 500
   rarity: Expensive

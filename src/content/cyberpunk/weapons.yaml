@@ -1,595 +1,1655 @@
-# The weapons, on /cyberpunk/weapons/melee/ and /cyberpunk/weapons/ranged/. See src/lib/cyberpunk/weapons.ts.
-#   name:      the weapon
-#   type:      the group it shows in (WEAPON_TYPES in src/lib/cyberpunk/weapons.ts)
-#   cost:      eurobucks
-#   rarity:    how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
-#              Luxury). It is separate from the cost.
-#   skill:     the Weapon Skill it uses
-#   damage:    its single shot damage, like 1d6, 4d6/5d6, Varies or None
-#   magazine:  its standard magazine, or — if it has none
-#   rof:       its Rate of Fire
-#   hands:     the hands it requires
-#   conceal:   true or false
-#   features:  the black bar under it (Alt. Fire Modes & Special Features), with * between two features
-#   text:      the rules
+# The weapons, on /cyberpunk/weapons/melee/ and /cyberpunk/weapons/ranged/. Each one is a row of the
+# table that opens to its stat block, and these are its labels, in the order the block shows them. See src/lib/cyberpunk/weapons.ts.
+#   name:        the weapon
+#   type:        the group it shows in (WEAPON_TYPES in src/lib/cyberpunk/weapons.ts)
+#   picture:     a .webp in src/assets/weapons/, with what it shows in alt: (optional: without one the text takes its place)
+#   credit:      where the picture is from, like Art from Cyberpunk 2077 (optional)
+#   lore:        its description, in italics under the name (a blank line starts a paragraph; optional)
+#   cost:        eurobucks
+#   rarity:      how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
+#                Luxury). It is separate from the cost.
+#   class:       its quality and what it counts as, like Excellent Quality Exotic Shotgun
+#   skill:       the Weapon Skill it uses
+#   range:       the range table it uses, like Assault Rifle (a melee weapon with none here says Melee)
+#   damage:      its single shot damage, like 1d6
+#   capacity:    what its magazine holds (N/A if left out)
+#   rof:         its Rate of Fire
+#   hands:       the hands it requires
+#                A weapon with two ways to use it has both of them in its skill, damage, rof or hands, like
+#                4d6, or 5d6 charged. Its row shows them short: 4d6/5d6.
+#   body:        the BODY it asks for, if any. A ranged weapon doesn't ask for it while it's mounted.
+#   reload:      how long it takes, when it isn't one Action
+#   modes:       Alt. Firing Modes, like Autofire (4) (None if left out)
+#   conceal:     true or false
+#   slots:       its Attachment Slots (if left out, 3 on a melee weapon and 0 on a ranged one)
+#   attachments: what it comes with (None if left out)
+#   mods:        what was done to it (None if left out)
+#   features:    the black bar on its row (Alt. Fire Modes & Special Features), with * between two features
+#   text:        its Special Features, in full (None if left out). Only what the labels above don't say.
 # Text can use *italics*, **bold** and links. Weapons show in the order they are in here, inside their group.
 
-- name: Shaped Charge Knife
+- name: Battleglove
+  type: gloves-melee
+  lore: |-
+    A heavy gauntlet that covers your hand and your forearm.
+  cost: 1000
+  rarity: V. Expensive
+  class: Glove
+  skill: "—"
+  range: "—"
+  damage: "None"
+  rof: "—"
+  hands: 1
+  conceal: false
+  features: Three Option Slots for Cyberarm and Cyberlimb options
+  text: |-
+    It has three Option Slots for Cyberarm or Cyberlimb options, and you can use them while you’re wearing it. Buying and installing an option in it costs the same as in a Cyberarm. Putting it on or taking it off is an Action.
+
+    While you wear it, you can’t use anything stored in the arm under it, Cyberarm or meat.
+
+- name: Pursuit Security Bouncer
+  type: gloves-melee
+  lore: |-
+    A stun baton and a microwaver built into one fingerless glove, popular with club security and hotel doormen. To zap someone you smack them with the baton, and to microwave them you point your forearm and tense your hand.
+  cost: 500
+  rarity: Expensive
+  class: Stun Baton and Microwaver
+  skill: Melee Weapon, or Handgun for the microwaver
+  range: Melee, or Pistol for the microwaver
+  damage: "2d6, or EMP"
+  capacity: 8
+  rof: "2, or 1 for the microwaver"
+  hands: 1
+  conceal: false
+  features: Knocks people out * Shuts down cyberware * Rechargeable battery
+  text: |-
+    The baton works like a [Stun Baton](/cyberpunk/weapons/melee/#stun-baton), and the microwaver like the one on CP:R page 348. Every swing and every pulse spends one of the 8 charges in its battery pack, and with none left you can’t attack with either. The pack recharges in 1 hour, and another one is 50eb (Costly).
+
+    Putting it on or taking it off is an Action, and it can’t go in popup cyberware. While you wear it, you can’t use the options stored in the hand under it, except Cyberfingers, Scratchers and Rippers.
+
+- name: Kendachi Mono-Star
+  type: thrown-melee
+  lore: |-
+    A shuriken with a mono edge. A tiny power cell in its center hums while it spins up between your fingers, and in a second it’s live. Some people cut arteries with it up close, and others prefer to throw it.
+  cost: 500
+  rarity: Expensive
+  class: Medium Melee Weapon
+  skill: Melee Weapon, or Athletics thrown
+  range: Melee or thrown
+  damage: "2d6"
+  rof: 2
+  hands: 1
+  conceal: true
+  features: Halves SP when thrown * Two Critical Injuries instead of one
+  text: |-
+    It still halves SP when you throw it, and throwing it is half of a ROF 2 attack. When you cause the Foreign Object Critical Injury by throwing it, the target rolls again until they get one that isn’t Foreign Object, and suffers both.
+
+- name: Kendachi “Urban Tribal” Tomahawk
+  type: thrown-melee
+  lore: |-
+    A bigger and heavier tomahawk.
+  cost: 100
+  rarity: Expensive
+  class: Medium Melee Weapon
+  skill: Melee Weapon, or Athletics thrown
+  range: Melee or thrown
+  damage: "2d6"
+  rof: "2, or 1 thrown"
+  hands: 1
+  conceal: false
+  features: Halves SP when thrown
+  text: |-
+    Successful thrown attacks with the weapon ignore half the current SP of the target’s armor, as if taking damage in melee.
+
+- name: Ranger Combat Boomerang
+  type: thrown-melee
+  lore: |-
+    A razor-sharp boomerang with its own guidance system, made for mountain troops and recon. You lock onto someone, throw it more or less at them, and it finds its way there and back. The blades fold away just before it lands in your hand.
+  cost: 1000
+  rarity: V. Expensive
+  class: Heavy Melee Weapon
+  skill: Athletics
+  range: Thrown
+  damage: "3d6"
+  rof: 2
+  hands: 1
+  conceal: false
+  features: Only thrown * Halves SP when thrown * Comes back with a Targeting Scope
+  text: |-
+    It can’t be used for melee attacks. It still halves SP when you throw it, and throwing it is half of a ROF 2 attack.
+
+    If you have a [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope), it comes back to you at the start of your next Turn, wherever you are on the battlefield. You can catch it without an Action if you have a free hand. Otherwise it lands somewhere nearby, wherever the GM says.
+
+- name: Utility Tomahawk
+  type: thrown-melee
+  lore: |-
+    An ice tool, a crowbar, a throwing axe and a machete in one, made by Everest VentureWare out of a mix of graphene and stainless steel. Survivalists and special forces swear by it, and emergency crews mostly open doors with it.
+  cost: 500
+  rarity: Premium
+  class: Heavy Melee Weapon
+  skill: Melee Weapon, or Athletics thrown
+  range: Melee or thrown
+  damage: "3d6"
+  rof: "2, or 1 thrown"
+  hands: 1
+  conceal: false
+  features: Halves SP when thrown
+  text: |-
+    It still halves SP when you throw it.
+
+- name: Captain Cuddlefish Ultra Snag-Em
   type: light-melee
+  lore: |-
+    A plush copy of the hero of a very loved children’s anime. Squeeze him and he shoots a sticky steel chain out of his bottom to tag the bad guys, just like in the show. Sanroo sells dozens of outfits for him.
+  cost: 200
+  rarity: Premium
+  class: Light Melee Weapon
+  skill: Melee Weapon
+  range: Melee, up to 10 m/yds
+  damage: "1d6"
+  rof: 2
+  hands: 1
+  conceal: true
+  features: "10 m/yds range * Takes things out of people’s hands"
+  text: |-
+    When you use it to make a Held Item Aimed Shot (see CP:R page 170), you roll at -6 instead of -8, it doesn’t need to deal damage to work, and if you hit, the item ends up in your hands. It can’t be installed in Cyberware.
+
+    More outfits cost 20eb (Everyday) or 50eb (Costly) each, depending on how much collectors want them.
+
+- name: Pepper Spray
+  type: light-melee
+  cost: 50
+  rarity: Costly
+  class: Light Melee Weapon
+  skill: Melee Weapon
+  damage: "None"
+  capacity: 8
+  rof: 2
+  hands: 1
+  conceal: true
+  features: Blinds meat eyes * 8 uses
+  text: |-
+    It deals no damage. A target with meat eyes that you hit has to beat a DV13 Resist Torture/Drugs Check, or they suffer the Damaged Eye Critical Injury (see CP:R page 188) for the next minute, without its Bonus Damage.
+
+    After 8 attacks it’s empty and doesn’t work as a weapon anymore.
+
+- name: Scav Torch
+  type: light-melee
+  lore: |-
+    Scavengers and salvagers cut wrecks open with it, but it’s just as good at melting stubborn metal gear and the kind of subdermal armor that shrugs off bullets.
+  cost: 50
+  rarity: Costly
+  class: Light Melee Weapon
+  skill: Melee Weapon
+  damage: "1d6"
+  rof: 1
+  hands: 1
+  conceal: true
+  features: Burns armor away * Sets people without armor Mildly On Fire * Runs on Incendiary Grenades
+  text: |-
+    Every hit on a target with armor ablates it by 1 instead of dealing damage. A hit on a target without armor also sets them Mildly On Fire. It can’t cause Critical Injuries.
+
+    Using it for 5 minutes, which is usually five fights or scenes, spends a fuel tank, and a fuel tank is one Incendiary Grenade.
+
+    People who see it may not be alarmed, since it’s a tool and not really a weapon.
+
+- name: Centurion Essentials Thermal Dagger
+  type: medium-melee
+  lore: |-
+    A hot knife cuts through plastic, and Centurion Essentials noticed it also cuts through people. For another 10eb they engrave your name on the blade, so it stays on whoever you stab.
+  cost: 1000
+  rarity: V. Expensive
+  class: Excellent Quality Medium Melee Weapon
+  skill: Melee Weapon
+  damage: "2d6"
+  rof: 2
+  hands: 1
+  conceal: true
+  features: Sets the target Strongly On Fire
+  text: |-
+    Anyone or anything you hit with it is Strongly On Fire (see CP:R page 180).
+
+- name: Faisal’s Magna Knuckles
+  type: medium-melee
+  lore: |-
+    Knuckle dusters with an electromagnetic pulse that goes off when they keep hitting. The Tech Faisal Farah made them for pit fighting, and the crowd loves watching someone take down a fighter who’s mostly chrome.
+  cost: 1000
+  rarity: V. Expensive
+  class: Medium Melee Weapon
+  skill: Melee Weapon
+  damage: "2d6"
+  capacity: 8
+  rof: 2
+  hands: 1
+  conceal: false
+  features: Two hits in a Turn shut down cyberware * Rechargeable battery
+  text: |-
+    Anyone you hit twice with it in the same Turn has to beat a DV15 Cybertech Check. If they fail, the GM chooses two pieces of their cyberware to stop working for a minute. A Cyberlimb that stops working is like a dismembered meat limb, but it still hangs loosely.
+
+    Each of those Checks spends one of the 8 charges in its battery pack, which recharges in 1 hour, and another one is 50eb (Costly). With no charges it still works as a Medium Melee Weapon.
+
+- name: Hello Cutie Thundercat Bat
+  type: medium-melee
+  lore: |-
+    A Hello Cutie stun baton in the shape of a baseball bat. The speaker on its end is as loud as the home run that won Mashi “Thundercat” Suzuki the All-Japan Championship of 2043.
+  cost: 750
+  rarity: Expensive
+  class: Excellent Quality Stun Baton
+  skill: Melee Weapon
+  damage: "2d6"
+  rof: 2
+  hands: 2
+  conceal: false
+  features: Knocks people out * Damages the ears, yours too
+  text: |-
+    It works like a [Stun Baton](/cyberpunk/weapons/melee/#stun-baton). Anyone you hit with it has to beat a DV15 Resist Torture/Drugs Check, or they suffer the Damaged Ear Critical Injury without its Bonus Damage. You make that Check too, every time you hit someone, unless you have ear protection.
+
+- name: Hydrosubsidium Carcharodon Knife
+  type: medium-melee
+  lore: |-
+    Due to the prevalence of leftover genetically-modified sea creatures from the early stages of the 4th Corporate War — and the experimental creatures Biotechnica swears aren’t theirs — Hydrosubsidium needed to outfit their deep-sea divers with something that packed a bit of extra lethality but didn’t require them to learn a new weapon. Their solution was shockingly simple: an explosive inside a blade. Once embedded into a target, the automatic trigger activates, beginning a short countdown so the wounded sea-beast can swim to a safe distance before the small amount of internal C-6 detonates, almost always immediately removing the threat. What Hydrosubsidium hadn’t planned on was for certain street mercs to also put in orders for these blades, though they felt it was best not to question why a solo would want a knife designed to be nearly impossible to remove from tough flesh that then explodes. After all, they’re probably just diving enthusiasts.
+  cost: 500
+  rarity: Expensive
+  class: Medium Melee Weapon
+  skill: Melee Weapon, or Athletics thrown
+  range: Melee or thrown
+  damage: "2d6, or 3d6 embedded"
+  rof: "2, or 1 embedded"
+  hands: 1
+  conceal: true
+  features: Sticks to the target * Blows up like an Armor-Piercing Grenade * Halves SP when thrown
+  text: |-
+    When attacking with this weapon, the user can choose to make a ROF 1 attack that deals an additional 1d6 damage (3d6) and, if successful and deals damage past the target’s armor, results in this weapon being embedded into the target, causing the effect of the Foreign Object Critical Injury, but not its Bonus Damage. The weapon can be removed — undoing the Foreign Object effect — with an Action from the victim or anyone adjacent to them if they have BODY 8+, which causes the weapon’s barbs to deal 5 Bonus Damage to the target when removed. The weapon can be removed without causing any Bonus Damage with a DV15 First Aid or Paramedic check by the victim or anyone adjacent to them.
+
+    If the weapon is not removed within 3 seconds (1 Round), then at the end of that Round, this weapon detonates, dealing damage like an Armor-Piercing Grenade, which cannot be dodged and, like a melee weapon, ignores half of the target’s SP (Round Up). If the weapon is embedded in the target’s head via an Aimed Shot when it detonates, it also incurs the Cracked Skull Critical Injury, including its Bonus Damage. This detonation does not cause any actual explosion in an area, and only damages the victim of the embedded blade. This detonation also destroys the weapon beyond repair. If this weapon is thrown into a target via an Aimed Shot, then the effect of the embedded blade also applies. Finally, unlike a typical melee weapon not designed for throwing, this weapon continues to halve SP when thrown.
+
+- name: IMI Chainknife
+  type: medium-melee
+  cost: 500
+  rarity: Expensive
+  class: Medium Melee Weapon
+  skill: Melee Weapon
+  damage: "2d6, or 4d6 revved"
+  rof: 1
+  hands: 1
+  conceal: false
+  features: Can be revved
+  text: |-
+    As an Action you can rev it up. It stays revved until you drop it, stow it or spend an Action to stop it, and while it’s revved it’s an Excellent Quality Very Heavy Melee Weapon.
+
+- name: Kendachi Mono-Tanto
+  type: medium-melee
+  cost: 500
+  rarity: Expensive
+  class: Medium Melee Weapon
+  skill: Melee Weapon
+  damage: "2d6"
+  rof: 2
+  hands: 1
+  conceal: true
+  features: Ignores armor lower than SP7 * Biometric key
+  text: |-
+    With the correct biometric key, its damage ignores the target’s armor entirely if it’s lower than SP7. Armor of SP7 or higher works as normal. Without the key the blade doesn’t vibrate, and it’s only a Medium Melee Weapon.
+
+- name: Kusarigama
+  type: medium-melee
+  lore: |-
+    This old farmer’s tool is more than a simple way of harvesting crops; it can also be used in the hands of a trained ninja. A sickle attached to a weight by either a chain or a rope.
+  cost: 100
+  rarity: Premium
+  class: Medium Melee Weapon
+  skill: Melee Weapon, or Martial Arts
+  range: Melee, up to 4 m/yds
+  damage: "2d6"
+  rof: 2
+  hands: 2
+  conceal: false
+  features: "4 m/yds range * Works with Kusarigamajutsu"
+  text: |-
+    Instead of using the Melee Weapon skill, you can make Attacks using Martial Arts ([Kusarigamajutsu](/cyberpunk/martial-arts/styles/#kusarigamajutsu)) if you have points in it. It can’t be used in extremely confined spaces: to use it at range, it requires a 3x3 square space, centered on you.
+
+- name: Long Meteor Hammer
+  type: medium-melee
+  cost: 500
+  rarity: Expensive
+  class: Medium Melee Weapon
+  skill: Melee Weapon
+  range: Melee, up to 10 m/yds
+  damage: "2d6"
+  rof: 2
+  hands: 2
+  conceal: false
+  features: "10 m/yds range * -1 up close"
+  text: |-
+    It has a -1 penalty to attacks made within 2 m/yds (1 square).
+
+- name: Meteor Hammer
+  type: medium-melee
+  cost: 100
+  rarity: Premium
+  class: Medium Melee Weapon
+  skill: Melee Weapon
+  range: Melee, up to 6 m/yds
+  damage: "2d6"
+  rof: 2
+  hands: 2
+  conceal: false
+  features: "6 m/yds range * -1 up close"
+  text: |-
+    It has a -1 penalty to attacks made within 2 m/yds (1 square).
+
+- name: SlamDance FangFist
+  type: medium-melee
+  lore: |-
+    A tactical glove with a two-inch blade on a spring in the back of the hand. It comes out hard enough to break glass, and to put it back you release a lock in the palm and push it against something solid. SovOil ordered them and then refused to take them, so Night Markets everywhere are full of them, in black, camouflage, indigo and urban camouflage.
+  cost: 1000
+  rarity: V. Expensive
+  class: Excellent Quality Medium Melee Weapon
+  skill: Melee Weapon
+  damage: "2d6, or 4d6 drawn"
+  rof: "2, or 1 drawn"
+  hands: 1
+  conceal: true
+  features: Very Heavy on the Turn you draw it * Worn as a glove
+  text: |-
+    On the Turn you draw it, and only on that Turn, it’s an Excellent Quality Very Heavy Melee Weapon with ROF 1. While the blade is out, you can’t use that hand for anything else. Retracting it is an Action, and so is putting the glove on or taking it off. While you wear it, you can’t use the cyberware stored in the hand under it.
+
+    It can only be concealed with the blade retracted, using the Conceal/Reveal Object Skill, under clothing like a jacket with long sleeves. Worn openly, anyone can tell what it is.
+
+- name: Stun Baton
+  type: medium-melee
+  cost: 100
+  rarity: Premium
+  class: Medium Melee Weapon
+  skill: Melee Weapon
+  damage: "2d6"
+  rof: 2
+  hands: 1
+  conceal: false
+  features: Knocks people out * No Critical Injuries * Doesn’t ablate armor
+  text: |-
+    If its damage would take the target under 1 HP, they’re left Unconscious at 1 HP instead. Its damage can’t cause a Critical Injury and doesn’t ablate armor.
+
+- name: White Hornet Tanto
+  type: medium-melee
+  lore: |-
+    A tanto from Centurion Essentials that stabs you and shocks you at the same time. The solar cell in the handle never needs charging, unless you plan to stab a hundred people on a cloudy day. Execs and Fixers like it, and they made so many of them that dozens still go around the Night Markets.
+  cost: 500
+  rarity: Expensive
+  class: Medium Melee Weapon
+  skill: Melee Weapon
+  damage: "2d6"
+  rof: 2
+  hands: 1
+  conceal: true
+  features: Can knock people out
+  text: |-
+    If its damage would take the target under 1 HP, you can choose to leave them Unconscious at 1 HP instead.
+
+- name: Budget Arms Cut-O-Matic
+  type: heavy-melee
+  lore: |-
+    Half machete and half chainsaw, and brutal at being both.
+  cost: 500
+  rarity: Expensive
+  class: Poor Quality Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "3d6, or 4d6 revved"
+  rof: "2, or 1 revved"
+  hands: 1
+  conceal: false
+  features: Can be revved * Ablates 2 SP while revved
+  text: |-
+    As an Action you can rev it up. It stays revved until you stow it or spend an Action to stop it. While it’s revved it’s a Poor Quality Very Heavy Melee Weapon, and every hit that does damage through armor ablates 2 SP.
+
+- name: Comet Hammer
+  type: heavy-melee
+  lore: |-
+    Comet Hammers trail light with built-in LEDs.
+  cost: 500
+  rarity: Expensive
+  class: Heavy Melee Weapon
+  skill: Melee Weapon
+  range: Melee, up to 6 m/yds
+  damage: "3d6"
+  rof: 2
+  hands: 2
+  conceal: false
+  features: "6 m/yds range * -1 up close"
+  text: |-
+    It has a -1 penalty to attacks made within 2 m/yds (1 square).
+
+- name: Electric Heavy Baton
+  type: heavy-melee
+  cost: 500
+  rarity: Expensive
+  class: Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "3d6"
+  rof: 2
+  hands: 1
+  conceal: false
+  features: Knocks people out * No Critical Injuries * Doesn’t ablate armor
+  text: |-
+    If its damage would take the target under 1 HP, they’re left Unconscious at 1 HP instead. Its damage can’t cause a Critical Injury and doesn’t ablate armor.
+
+- name: Kendachi Mono-Guard
+  type: heavy-melee
+  lore: |-
+    A monowhip that lives in a disk the size of a coin. Press the button and the wire comes out, cuts and goes back in before anyone hears it. Kendachi sells it for bodyguards, assassins are the ones who buy it, and Execs carry it because it fits in a suit pocket.
+  cost: 1000
+  rarity: V. Expensive
+  class: Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "3d6"
+  rof: 2
+  hands: 1
+  conceal: true
+  features: Swaps Foreign Object for something worse
+  text: |-
+    When you cause the Foreign Object Critical Injury with it, the target rolls again until they get one that isn’t Foreign Object, and suffers that one instead.
+
+- name: Kendachi Mono-Wakizashi
+  type: heavy-melee
+  lore: |-
+    The short one of the family, easy to carry indoors, in a car or in a crowd. It’s about three times quieter than a Mono-Katana and twenty times quieter than a Mono-Three, and people say its hiss sounds like a praying mantis.
+  cost: 1000
+  rarity: V. Expensive
+  class: Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "3d6"
+  rof: 2
+  hands: 1
+  conceal: false
+  features: Ignores armor lower than SP7 * Biometric key
+  text: |-
+    With the correct biometric key, its damage ignores the target’s armor entirely if it’s lower than SP7. Armor of SP7 or higher works as normal. Without the key the blade doesn’t vibrate, and it’s only a Heavy Melee Weapon.
+
+- name: Militech Tactical Umbrella
+  type: heavy-melee
+  lore: |-
+    It covers you from Acid Rain and Blood Rain like any umbrella, and it’s also two weapons.
+  cost: 1000
+  rarity: V. Expensive
+  class: Excellent Quality Heavy Melee Weapon and Poor Quality Heavy Pistol
+  skill: Melee Weapon, or Handgun for the pistol
+  range: Melee, or Pistol for the pistol
+  damage: "3d6"
+  capacity: 2
+  rof: 2
+  hands: 1
+  conceal: false
+  features: Also a Heavy Pistol * Keeps you dry
+  text: |-
+    The pistol holds two bullets, can load Basic and Non-Basic Ammunition, and is reloaded like any Heavy Pistol.
+
+- name: Nomad Smartwhip
+  type: heavy-melee
+  cost: 1000
+  rarity: V. Expensive
+  class: Excellent Quality Heavy Melee Weapon
+  skill: Melee Weapon
+  range: Melee, up to 6 m/yds
+  damage: "3d6"
+  rof: 2
+  hands: 1
+  conceal: false
+  attachments: Smartgun Link, permanently installed
+  features: "6 m/yds range * +2 to hit * Needs a connection"
+  text: |-
+    Its Smartgun Link is adapted for this melee weapon, and must be connected (via [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip)) for the weapon to operate. Attacks with this weapon are made with a bonus of +2.
+
+- name: Shishkebab
+  type: heavy-melee
+  lore: |-
+    A bladed melee weapon with an attached flamethrower that burns and cuts at the same time.
+  cost: 1000
+  rarity: V. Expensive
+  class: Heavy or Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "3d6 Heavy, 4d6 Very Heavy"
+  capacity: 8
+  rof: "2 Heavy, 1 Very Heavy"
+  hands: 2
+  reload: "1 Action"
+  conceal: false
+  features: Sets the target On Fire * Runs on Incendiary Bullets
+  text: |-
+    It can hold 8 Medium Pistol Incendiary Bullets (see CP:R page 346). When you declare your attack with the weapon, you can choose to expend 1 ammunition to make a fiery attack. If you hit, your target is ignited. Until they spend an Action to put themselves out, an ignited target takes 2 damage to their HP at the end of their turns. Each consecutive fiery attack on an ignited target increases the Fire damage to 4 and then to 6. Without the ammo, the weapon just deals the standard damage. The Heavy version can be implanted as a [Popup Melee Weapon](/cyberpunk/cyberware/cyberarms/#popup-melee-weapon), in which case it becomes One-handed.
+
+- name: SlamDance “Fleshripper” Chainsword
+  type: heavy-melee
+  lore: |-
+    A menacing amalgamation of chainsaw and sword, popular among grimdark cyber marine cosplayers.
+  cost: 1000
+  rarity: V. Expensive
+  class: Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "3d6, or 4d6 revved"
+  rof: 1
+  hands: 1
+  conceal: false
+  features: Can be revved * Worse Critical Injuries while revved
+  text: |-
+    It cannot be installed as a [Popup Melee Weapon](/cyberpunk/cyberware/cyberarms/#popup-melee-weapon). As an Action, it can be revved up. Once revved, it will remain so until stowed or revved down as an Action. While revved, the Fleshripper counts as an Excellent Quality One-Handed Very Heavy Melee Weapon. Critical Injuries inflicted by a revved Chainsword deal 10 bonus damage instead of 5. Additionally, the user rolls twice on the Critical Injuries table (see CP:R page 187) and chooses their favorite option for the victim to suffer.
+
+- name: SlamDance Power Fist
+  type: heavy-melee
+  lore: |-
+    A bulky, hydraulic-powered gauntlet, covering the hand and forearm.
+  cost: 1000
+  rarity: V. Expensive
+  class: Heavy Melee Weapon
+  skill: Brawling
+  damage: "3d6"
+  rof: 2
+  hands: 1
+  conceal: false
+  features: Uses Brawling * Worn as a gauntlet
+  text: |-
+    It can’t be installed as a [Popup Melee Weapon](/cyberpunk/cyberware/cyberarms/#popup-melee-weapon). Putting on a Power Fist or taking one off is an Action. Any options stored in a Cyberarm or a meat arm while wearing the Power Fist are inaccessible.
+
+- name: Rostović Sashka
+  type: heavy-melee
+  lore: |-
+    After the limited run of the monolithic Kleaver vibrating blade, SovOil put those same engineers to work refining the technology. More specifically, SovOil saw an opportunity to challenge the famous Kendachi in the market of armor-penetrating bladed weaponry without needing some fancy-pantsy crystalline-edged monoblades to do it. The result of this endeavor was the Sashka, a compressed, easier to wield — though slightly weaker — upgrade to the Kleaver. In the same month, Kendachi announced a brand new line of thermal mono-katanas, and so the Sashka barely made the footnote of weapons magazines. Yet, for those desiring a bit more brimstone with their high-frequency power sword at a more reasonable price, the Sashka can certainly deliver.
+  cost: 3500
+  rarity: Luxury
+  class: Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "3d6"
+  rof: 2
+  hands: 2
+  body: 8
+  conceal: false
+  features: Has to be charged * Then it ignores armor lower than SP7 and sets the target Mildly On Fire
+  text: |-
+    Charging the weapon begins with an Action, which starts a 6-second (2 Rounds) long heating process, during which the blade must be wielded, or it will melt itself into any surface it’s left touching, destroying the weapon. While charged, this weapon’s damage ignores the target’s armor entirely if it is lower than SP7. Armor SP7 and higher is still interacted with as normal. Additionally, anyone or anything hit with this weapon while it is charged is now Mildly on Fire.
+
+    Starting the heating process also requires the blade to be loaded with a fresh 25eb (Costly) battery, which gets as hot as the length of the blade during the heating process, destroying it beyond repair. As a safety feature, you can only reload this battery while the blade is uncharged, which takes an Action. After the heating process is complete, the blade begins to vibrate automatically. Once charged, this weapon will remain charged until the user lets go of the heating mechanism, which takes 1 turn to cool off.
+
+- name: Sword of Arvish
+  type: heavy-melee
+  lore: |-
+    A real metal copy of the sword The Hero carries in Elflines Online. It’s big, it’s heavy, and every elf wants one over the fireplace.
+  cost: 50
+  rarity: Costly
+  class: Poor Quality Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "3d6"
+  rof: 2
+  hands: 1
+  conceal: false
+  features: A Critical Failure crushes your fingers
+  text: |-
+    When you roll a Critical Failure (a 1) with it, it doesn’t malfunction. You suffer the Crushed Fingers Critical Injury on the hand that was holding it instead, after you resolve the attack and its damage.
+
+- name: Vista Sonicblade
+  type: heavy-melee
+  lore: |-
+    Developed by Kendachi for their in-house cyberninjas, the Vista SonicBlade is a rather impressive feat of compact engineering. It’s a fusion between a rapid-fire riot control weapon and a top quality mono-katana, enabling a skilled user to disable and cut down a fleeing target in the blink of an eye. However, proper usage does require some finagling with hand placement, as neither mode can function while the other is active. Thus necessitating constant vigilance over keeping the two halves of this deadly combo in close proximity, lest you be left defenseless.
+  cost: 5000
+  rarity: Luxury
+  class: Shrieker, or Excellent Quality Heavy Melee Weapon
+  skill: Handgun, or Melee Weapon as a blade
+  range: Pistol, or Melee as a blade
+  damage: None, or 3d6
+  capacity: 3
+  rof: 2
+  hands: "1, or 2 as a blade"
+  conceal: false
+  features: Shrieker and blade in one * The blade ignores armor lower than SP7 * Biometric key
+  text: |-
+    As a gun it’s a Shrieker (see CP:R page 349) with ROF 2. Its easily rechargeable (1 hour) battery pack (50eb (Costly) per extra) needs to be replaced after 3 shots instead of 8. This weapon can be transformed into an Excellent Quality Two-Handed Heavy Melee Weapon as half of its ROF 2, as long as the user is holding its magnetically locking blade in at least one other hand.
+
+    While functioning as an Excellent Quality Two-Handed Heavy Melee Weapon and wielded by a user with the correct biometric key, this weapon ignores a target’s armor entirely if it is lower than SP7. It can be transformed back into a Shrieker as half of this weapon’s ROF 2, which requires having at least one open hand or taking one hand off this weapon to uninstall its magnetically locking blade.
+
+- name: Albion Arms “Vanguard” Collapsible Halberd
+  type: very-heavy-melee
+  cost: 1000
+  rarity: V. Expensive
+  class: Excellent Quality Very Heavy Melee Weapon
+  skill: Melee Weapon
+  range: Melee, up to 4 m/yds
+  damage: "4d6, or 3d6 collapsed"
+  rof: "1, or 2 collapsed"
+  hands: "2, or 1 collapsed"
+  conceal: false
+  features: "4 m/yds range * Collapses into a battle axe"
+  text: |-
+    As an Action, the 6-foot-long halberd can collapse into a 2-foot-long battle axe. While collapsed, the axe counts as an Excellent Quality One-Handed Heavy Melee Weapon. Re-extending the axe requires another Action. While extended, the halberd can make melee attacks from up to 4 m/yds (2 squares) away. The Vanguard cannot be installed as a [Popup Melee Weapon](/cyberpunk/cyberware/cyberarms/#popup-melee-weapon).
+
+- name: Arasaka Daimyo
+  type: very-heavy-melee
+  lore: |-
+    This mastercrafted nodachi is as rare as it’s expensive.
+  cost: 10000
+  rarity: Super Luxury
+  class: Excellent Quality Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "5d6"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: "5d6 damage"
+
+- name: Arasaka Weeping Reaver Katana
+  type: very-heavy-melee
+  lore: |-
+    A diamond steel katana that coats its own blade with what it keeps in the grip. You choose among three chambers by pressing points on the handle, and refill them through the pommel. Arasaka sells the fluids too, in cylinders with its brand on them, and says there are more on the way.
+  cost: 5000
+  rarity: Super Luxury
+  class: Excellent Quality Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6"
+  capacity: 3
+  rof: 1
+  hands: 2
+  reload: "1 Action, any of its three chambers"
+  conceal: false
+  features: Coats itself with fire, acid or wound salt
+  text: |-
+    Each chamber holds a canister with one application of a fluid, and a canister costs 100eb (Premium). Only fluids made for the Weeping Reaver do anything. Once per minute (20 Rounds), as an Action, you can have it coat itself with one or more of the fluids it has loaded. Each one lasts 1 minute. You can have up to three different ones at once, but using the same one twice does nothing more.
+
+    With Arasaka Fire, dealing damage to a target through their armor sets them on fire, and they take 2 damage to their HP at the end of each of their Turns until they spend an Action to put themselves out. It doesn’t stack.
+
+    With Arasaka Acid, it ablates armor by 2 instead of 1.
+
+    With Arasaka Wound Salt, when it causes the Foreign Object Critical Injury, the target rolls again until they get one that isn’t Foreign Object, and suffers that one too, without its Bonus Damage.
+
+- name: Arc Sword
+  type: very-heavy-melee
+  lore: |-
+    An epic sword of proportions seen only in most anime brain dances, the Arc Sword is integrated with a spectacular coil channeling stored energy into devastating electrified strikes. No subtlety, no pardon.
+  cost: 1000
+  rarity: V. Expensive
+  class: Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6, or 5d6 charged"
+  capacity: 10
+  rof: 1
+  hands: 2
+  body: 11
+  conceal: false
+  features: Halves SP * Replaceable Battery * Additional damage when charged
+  text: |-
+    Halves SP. When charged with a 50eb (Costly) battery pack it deals 5d6 damage instead of 4d6. A single battery pack lasts for 10 swings, regardless of whether they hit or miss. Replacing the battery pack is an Action.
+
+- name: Chain Sword
+  type: very-heavy-melee
+  lore: |-
+    An amalgamation of chainsaw and sword, popular among savage booster gangers and grimdark cyber marine cosplayers.
+  cost: 1000
+  rarity: V. Expensive
+  class: Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Can be revved * Ablates 3 SP while revved
+  text: |-
+    As an Action, it can be revved up. Once revved, it will remain so until stowed or revved down as an Action. While revved, the Chain Sword ablates 3 points of SP per hit, if it does damage.
+
+- name: EX-Caliber Longsword
+  type: very-heavy-melee
+  lore: |-
+    This is a mystery wrapped in a myth and bathed in rumor. As the tale goes, this engineering masterpiece was custom-made for a world-class merc called “The King." How they afforded such an item is not known, but they spared no expense. A cutting edge thermally-enhanced monoblade, a smart-adjusting gyroscopic handle, and defensive light projectors. Those who have tried to replicate its internals have failed, and so it has remained a singular entity of legend. Yet, those who know the other half of the legend refuse to wield the sword, as it's said to exact a heavy toll.
+
+    Rumoredly, it slowly sent The King teetering on the edge of sanity. So, they threw it into a lake, or sold it to some unsuspecting corpo, or did any number of other stories, before seemingly vanishing off the face of the earth. Where they went or whether they’re still alive is entirely unknown. The only certainty is that those who bond with this weapon will wield a power unlike any other. Just be hopeful its true owner doesn’t come looking for it, choomba. Or you might get challenged for the throne.
+  cost: 10000
+  rarity: Super Luxury
+  class: "Poor Quality Heavy Melee Weapon (bonded: Excellent Quality Heavy and Very Heavy)"
+  skill: Melee Weapon
+  damage: "3d6, or 4d6 bonded"
+  rof: "1, or 2 bonded as Heavy"
+  hands: 1
+  conceal: false
+  attachments: Smartgun Link and Targeting Scope, when bonded
+  features: Bonds to one person * Ablates 3 SP * Sets the target Mildly on Fire * Costs Humanity
+  text: |-
+    While not connected to a bonded user (explained below), this weapon functions as a Poor Quality ROF 1 Heavy Melee Weapon.
+
+    Whenever an eligible non-bonded user first picks up this weapon by its handle, an electrical signal pulses through their hand and locks their grasp on this weapon for the next hour. During this period, the weapon cannot be dropped or used to make attacks, and uses small barbs to inject a nanotech solution into the user. This scans the user’s biometric data and forces at least one of the user’s installed Interface Plugs to independently connect to this weapon. If the user does not have an available Interface Plug, the nanotech solution installs one by performing an additional hour long surgical process within the user’s arm which is rather painful. This does not cause any Humanity Loss, nor requires any available Neuralware Option Slots. Once this process finishes, this weapon will remain bonded to that user until they either die while connected to the weapon, or a full month passes without connecting to the weapon. There is no way to circumvent this bonding lock with any Check, Tech Modification, or any other method.
+
+    Why go through all of that? Because, while wielded by and connected to a bonded user via an Interface Plug, this weapon instead functions as the following:
+
+    One-Handed Excellent Quality Combination Heavy Melee Weapon and Very Heavy Melee Weapon with an integrated Smartgun Link and TUp (Stacks with Targeting Scope) Targeting Scope Cyberware. Changing modes does not require an Action, and can be done any time the user makes an Attack. While wielded in two hands, this weapon deals 1d6 additional damage (4d6 Heavy / 5d6 Very Heavy). Whenever this weapon would ablate armor, it ablates an additional 2 points of SP (3 SP Total) and sets the target Mildly on Fire (2 HP damage a turn). Whenever this weapon inflicts a Critical Injury, it additionally inflicts the Damaged Eye Critical Injury for the next 15 seconds (5 Rounds). This is in addition to the effects and Bonus Damage of any other rolled Critical Injury.
+
+    Notably, this weapon will gradually affect the bonded user over time, causing 1d6 Humanity Loss for every week of regular use. Finally, there is only one of this weapon, ever, and its design cannot be replicated or fabricated. Additionally, its scabbard repairs any major damage automatically, meaning this weapon can never be Destroyed Beyond Repair. It’s a one of a kind.
+
+- name: Faisal’s Flametongue
+  type: very-heavy-melee
+  lore: |-
+    A modified greatsword, designed by the renowned Tech Faisal Farah.
+  cost: 1000
+  rarity: V. Expensive
+  class: Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6"
+  rof: 1
+  hands: 2
+  reload: "1 Action"
+  conceal: false
+  features: Sets the target Strongly On Fire * Runs on Ultra9
+  text: |-
+    It has a small fuel tank near the handle that can hold a full canister of Petrochem Nitro Ultra9 (see Black Chrome page 49) or similar fuel. As an Action, you can use up all the Ultra9 in the tank to light the weapon on fire for 1 minute. While it's on fire, if you damage a target through their armor using this weapon, you ignite the target Strongly On Fire. While ignited, targets take 4 damage to their HP at the end of their turns, until they spend an Action to put themselves out. If they were already on fire, this effect replaces one that would deal less damage.
+
+- name: GunMart Rip’n Tear Chainsword
+  type: very-heavy-melee
+  lore: |-
+    According to legend, the creation of this monstrosity went something along the lines of:
+
+    “Tim. What the hell did you make, man?”
+
+    “It’s a chainsaw… on a stick! We’re gonna be rich when the corps get a hold of this, Joe.”
+
+    “Can you even swing that thing?”
+
+    “Psh, sure I can! Watch me.”
+
+    Tim and Joe were both later found, decapitated, in a small workshop somewhere in Night City. GunMart then took the design, copied it, and dispersed it among the public without any hesitation, safety checking, or qualms about what might happen. As Tim said, it’s a chainsaw on a stick. Does what you’d expect it to. Do be careful, though, as that downswing can be rather unwieldy.
+  cost: 1000
+  rarity: V. Expensive
+  class: Poor Quality Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6, or 5d6 revved"
+  rof: 1
+  hands: 2
+  body: 11
+  conceal: false
+  features: Can be revved * Ablates 2 SP while revved * Two Critical Injuries instead of one * A 1 hits someone else
+  text: |-
+    As an Action it can be revved up and, once revved, it will remain so until it is dropped, stowed, or until revved down as an Action. While revved, this weapon deals an additional 1d6 damage (5d6), whenever it would ablate armor, it ablates an additional 1 point of SP (2 SP Total), and whenever it causes the Foreign Object Critical Injury, the victim rolls again on the Critical Injury table until they roll a Critical Injury that isn’t Foreign Object. The victim then suffers that Critical Injury as well. This second injury deals no Bonus Damage.
+
+    Crucially, whenever this weapon rolls a 1, it does not un-revv nor jam, but instead its unbalanced nature causes it to swing wildly, striking an adjacent unintended target of the GM’s choice or, if no other target is available, the user themselves. This accidental strike can be dodged by characters with REF 8 and a DV13 Evasion check, and deals damage as it would normally to any other target, however if it is striking the user themselves, it cannot be dodged. This weapon cannot be wielded in a single hand by any means.
+
+- name: Hello Cutie Hypurr-Hammer
+  type: very-heavy-melee
+  lore: |-
+    A giant hammer with an ultra-dense core that slides inside it, so every hit lands harder. It doesn’t really purr, but it comes in four breeds to collect: Bengal, Egyptian Mau, Sphinx and Ussuri.
+  cost: 1000
+  rarity: V. Expensive
+  class: Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6, or 5d6 with BODY 9"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Doesn’t halve SP * Better with BODY 9 * Insults you without it
+  text: |-
+    It doesn’t halve SP like other melee weapons. With BODY 9 or higher it deals 1d6 more damage, and when it causes a Critical Injury you roll twice on the table and choose which one the target suffers. With BODY 8 or lower, a hidden speaker insults you in a high, nasal voice after every attack.
+
+- name: IEC Dreadnought Sword
+  type: very-heavy-melee
+  lore: |-
+    Originally built for the EDF’s ACPA units, the Dreadnought was intended to be a thermally-enhanced and upscaled monosword for up-close destruction of light armored vehicles. However, resource shortages following the 4th Corporate War have heavily limited its usage. So, the now Europe-locked IEC decided to downscale the blade for the civilian market to get a better return. Boasting a high-density tungsten core with a superheating thermal edge, the Dreadnought is incredibly potent in the right hands, even if those hands need to be surrounded by an armored exoskeleton to pick it up.
+  cost: 2500
+  rarity: Luxury
+  class: Excellent Quality Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6"
+  rof: 1
+  hands: 2
+  body: 11
+  conceal: false
+  features: Ablates 2 SP * Sets the target Strongly on Fire * One hand with BODY 15
+  text: |-
+    Whenever this weapon would ablate armor, it ablates an additional 1 point of SP (2 SP Total). Additionally, anyone or anything damaged by this weapon is set Strongly on Fire (4 HP damage a turn). Unlike other Melee Weapons, it requires BODY 15+ to be wielded in one hand.
+
+- name: Kendachi Mono-Katana
+  type: very-heavy-melee
+  lore: |-
+    The first monoblade Kendachi ever made. The edge is an orbital crystal so thin you can barely see it, and it vibrates two thousand times a minute. Edgerunners have told stories about it for decades, mostly because the people who hear one hum don’t get to tell their own.
+  cost: 1000
+  rarity: V. Expensive
+  class: Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Ignores armor lower than SP7 * Biometric key
+  text: |-
+    With the correct biometric key, its damage ignores the target’s armor entirely if it’s lower than SP7. Armor of SP7 or higher works as normal. Without the key the blade doesn’t vibrate, and it’s only a Very Heavy Melee Weapon.
+
+- name: Kendachi Mono-Three
+  type: very-heavy-melee
+  lore: |-
+    A katana with a blade of nearly transparent crystal. Its edge vibrates four thousand times a minute, but only for whoever has its key. You can have a laser of any color put in the hilt for free, and the whole blade glows with it. Most people pick red.
+  cost: 5000
+  rarity: Luxury
+  class: Excellent Quality Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Ignores armor lower than SP11 * Biometric key
+  text: |-
+    With the correct biometric key, its damage ignores the target’s armor entirely if it’s lower than SP11. Armor of SP11 or higher works as normal. Without the key the blade doesn’t vibrate, and it’s only an Excellent Quality Very Heavy Melee Weapon.
+
+- name: Malorian Arms Balance-Blade
+  type: very-heavy-melee
+  lore: |-
+    While normally known for their high-quality firearms, years ago Malorian Arms reportedly allowed one of their apprentice designers to create a concept bladed weapon based on unused, though patented, mini-gyroscopic technology created by Eran Malour himself. This allowed the design to counteract its own excess kinetic energy after every swing, or add more striking force on command, and slightly correct errors in the user's swing. The resulting weapon was a heavy, highly precise longsword of enormous proportions that's as sharp as some Kendachi products and can be moved twice as fast — assuming you're cybered up enough to wield it. Along with its advanced magnetic handguard providing greater defensive capabilities, it is truly a force to be reckoned with up close. The prototype was shown off at the Night City Blade Expo in 2027, though due to restrictions with cyberware permitted at the event, none of the attendees could pick up the weapon themselves, and thus it was deemed a mostly failed product. A cult following does exist around them, however, resulting in the product still being offered on custom order in a wide variety of styles and colors. If you're willing to take on the burden of picking up one of these blades, you'll quickly find yourself falling in love with it.
+  cost: 5000
+  rarity: Luxury
+  class: Excellent Quality Heavy and Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "3d6 Heavy, 4d6 Very Heavy"
+  rof: "2 Heavy, 1 Very Heavy"
+  hands: 2
+  body: 12
+  conceal: false
+  attachments: SmartBlade Link, permanently installed
+  features: Heavy or Very Heavy, you choose * +1 to hit when connected * Ablates 2 SP * Helps you grab
+  text: |-
+    Its custom SmartBlade Link provides a +1 bonus to all Melee Weapon Attack Checks while the user is plugged into it like a Smartgun Link via [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip). In addition, while plugged into this weapon, the user can swap its mode from its standard Excellent Quality Very Heavy Melee Weapon to an Excellent Quality Heavy Melee Weapon, with the user choosing which to use on any Attack. While in its Very Heavy Melee Weapon mode, this weapon cannot be wielded in one hand by any means. While this weapon is being wielded and the user initiates a Grapple with a target wielding a metallic weapon or possessing an installed Cyberarm, this weapon's magnetic handguard provides a +1 to the Grab check. Whenever this weapon would ablate armor, it ablates 1 additional point of SP.
+
+- name: Ortillery Hammer
+  type: very-heavy-melee
+  lore: |-
+    Ortillery Hammers trail holographic stardust (or other customizable effects) with built-in hologram projectors.
+  cost: 1000
+  rarity: V. Expensive
+  class: Very Heavy Melee Weapon
+  skill: Melee Weapon
+  range: Melee, up to 6 m/yds
+  damage: "4d6"
+  rof: 1
+  hands: 2
+  body: 8
+  conceal: false
+  features: "6 m/yds range * -1 up close"
+  text: |-
+    It has a -1 penalty to attacks made within 2 m/yds (1 square).
+
+- name: Pursuit Security Shock Staff
+  type: very-heavy-melee
+  cost: 1000
+  rarity: V. Expensive
+  class: Very Heavy Melee Weapon
+  skill: Melee Weapon
+  range: Melee, up to 4 m/yds
+  damage: "4d6, or 3d6 collapsed"
+  rof: "1, or 2 collapsed"
+  hands: "2, or 1 collapsed"
+  conceal: false
+  features: "4 m/yds range * Knocks people out * Collapses into a baton"
+  text: |-
+    As an Action, the 6-feet-long staff can be collapsed down to a 2-feet-long baton. While collapsed, the baton counts as a One-Handed Heavy Melee Weapon. Re-extending the baton requires another Action. Only the extended staff reaches 4 m/yds.
+
+    Damage dealt by this weapon, in either form, cannot cause Critical Injuries and doesn’t ablate armor. If an attack with this weapon would have caused a Critical Injury, the target takes 5 damage directly to its HP instead. If damage dealt by it would reduce a target to under 1 HP, they are instead Unconscious at 1 HP. The Shock Staff cannot be installed as a [Popup Melee Weapon](/cyberpunk/cyberware/cyberarms/#popup-melee-weapon).
+
+- name: Rostović Kleaver
+  type: very-heavy-melee
+  lore: |-
+    Four feet of white-hot vibrating blade, six inches wide. It started as a joke in Rostović’s lab, until the Execs at SovOil saw it, didn’t get the joke and ordered a limited run. It’s the least efficient sword anyone has ever built.
+  cost: 1000
+  rarity: V. Expensive
+  class: Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6, or 5d6 charged"
+  rof: 1
+  hands: 2
+  body: 11
+  conceal: false
+  features: Has to be charged * Then it ignores armor lower than SP11 and sets the target Mildly On Fire
+  text: |-
+    To charge it you load three new battery packs of 50eb (Costly) each, which takes an Action and can only be done while it isn’t charged. Another Action starts the heat, and the blade takes 1 minute (20 Rounds) to get hot. You have to keep holding it all that time, because if you let go it melts into whatever it’s touching and it’s destroyed. The heat also destroys the packs for good.
+
+    Once it’s hot it stays charged for exactly 5 minutes, and the battery compartment starts to smoke 30 seconds before the end. While it’s charged it deals 5d6 damage, ignores the target’s armor entirely if it’s lower than SP11, and sets anyone or anything it hits Mildly On Fire (see CP:R page 180). Armor of SP11 or higher works as normal. Putting it away while it’s charged destroys it, the same as letting go.
+
+    It’s too big to use in one hand.
+
+- name: SlamDance Ballistic Harpoon
+  type: very-heavy-melee
+  lore: |-
+    Sea Nomads buy most of these, for hunting and for keeping boats away. Nobody says you have to fire it, but almost everyone ends up doing it.
+  cost: 1000
+  rarity: V. Expensive
+  class: Very Heavy Melee Weapon
+  skill: Melee Weapon, or Heavy Weapons fired
+  range: Melee, or Bows & Crossbows fired
+  damage: "4d6"
+  rof: 1
+  hands: 2
+  reload: "1 Action, if you get it back"
+  conceal: false
+  features: Can be fired * Halves SP when fired
+  text: |-
+    You can fire it from its housing, and it still halves SP. After that, anyone can pick it up and use it as a Very Heavy Melee Weapon.
+
+- name: SlamDance Hyper Hammer
+  type: very-heavy-melee
+  cost: 1000
+  rarity: V. Expensive
+  class: Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6, or 5d6 with the rocket"
+  rof: 1
+  hands: 2
+  body: 11
+  conceal: false
+  features: Rocket thruster for 5d6 * You choose the Critical Injury
+  text: |-
+    It has a rocket thruster that you can fire as part of an attack, and that attack deals 5d6 damage. When it causes a Critical Injury, you roll twice on the table and choose which one the target suffers. It’s too heavy to use in one hand.
+
+- name: SlamDance Tasmanskiy Klô
+  type: very-heavy-melee
+  lore: |-
+    Three blades in a modified Battleglove that come out when you make a fist. SlamDance made it only for SovOil, who wanted something to scare rebels with. It’s light, easy to use and named after the Tasmanian devil, and the hooks on the back of the blades are there so people imagine what they do.
+  cost: 5000
+  rarity: Luxury
+  class: Excellent Quality Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6"
+  rof: 1
+  hands: 1
+  conceal: false
+  features: Installed in a Battleglove * +2 to Interrogation
+  text: |-
+    It’s permanently installed in a [Battleglove](/cyberpunk/weapons/melee/#battleglove), and you can draw it and stow it without an Action. While the blades are out, you can’t use that hand for anything else. When you threaten someone with it, you get +2 to your Interrogation Skill Check.
+
+    This Battleglove has a single Option Slot for a Cyberlimb or Cyberarm option, which costs the same as in a Cyberarm. Putting it on or taking it off is an Action, and while you wear it you can’t use the options stored in the arm under it.
+
+- name: Solo Wolf and Bot Mono-Katana
+  type: very-heavy-melee
+  lore: |-
+    Kendachi sponsored the anime Solo Wolf and Bot and made hundreds of thousands of copies of the hero’s green katana, just in time for the 4th Corporate War to leave them all in warehouses and cargo ships.
+  cost: 100
+  rarity: Premium
+  class: Poor Quality Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Looks like a real Mono-Katana
+  text: |-
+    It looks like a real green Kendachi Mono-Katana to anyone who doesn’t beat a DV13 Perception or Weaponstech Check. It has no biometric key, and it doesn’t ignore armor like the real one.
+
+- name: Ultra Hammer
+  type: very-heavy-melee
+  lore: |-
+    The iconic weapon of Sasquatch, leader of the Animals gang. It’s a solid-tungsten sledgehammer.
+  cost: 1000
+  rarity: Luxury
+  class: Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "5d6"
+  rof: 1
+  hands: 2
+  body: 11
+  conceal: false
+  features: "5d6 damage * Knocks people Prone"
+  text: |-
+    When you attack with this weapon and score a Critical Success or inflict a Critical Injury, it also knocks the target Prone. Because of its weight, this weapon cannot be used One-Handed.
+
+- name: VS30 Blast Hammer
+  type: very-heavy-melee
+  lore: |-
+    Originally made for SovOil demolition workers, the VS30 is loosely based upon SlamDance’s classic Hyper Hammer, albeit with some modifications. The fold-down feature has been removed in favor of a smaller, single piece construction, and the jet fuel reservoir has been exchanged for a revolver-like cylinder and barrel. The silicon grip has embedded pressure controls linked to the firing mechanism, allowing a user to add explosive force to every swing. While it appears to have what resembles a scope, this is just a display for workers to overlay project blueprints before striking to ensure efficient demolition. Nevertheless, the Blast Hammer is a worthy, although strange, instrument of destruction.
+  cost: 2500
+  rarity: Luxury
+  class: Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6"
+  capacity: 6
+  rof: 1
+  hands: 2
+  body: "10, or paired Cyberarms"
+  conceal: false
+  features: Fires bullets into what it hits * Breaks Cover
+  text: |-
+    Its 6-round drum magazine can load Basic, Armor-Piercing, Expansive, or Incendiary Heavy Pistol Ammunition. On any Attack with this weapon, the user may expend 1 round from the magazine.
+
+    When expending a round while dealing damage to Cover (and only Cover), this weapon deals 2d6 additional damage (6d6), and the Attack is treated like an Explosive for the purposes of damaging targets behind any destroyed Cover.
+
+    When expending a round and rolling for damage on a non-Cover target, 5s count as 6s for the purposes of incurring Critical Injuries, and any effects of the fired Ammunition Type apply to the Melee Attack (e.g., Armor-Piercing ablates by 2).
+
+- name: Zhirafa Rhinocefist
+  type: very-heavy-melee
+  lore: |-
+    An exoskeleton for one arm that Zhirafa put together out of construction machinery, for workers who need the strength of cyberware and can’t get any. It’s cheap to make and cheap to keep. It covers you from the hand to the shoulder and straps across the chest and back, and it turns into a hydraulic ram when you lock the horn in place.
+  cost: 1000
+  rarity: V. Expensive
+  class: Excellent Quality Very Heavy Melee Weapon
+  skill: Melee Weapon, or Brawling
+  damage: "4d6"
+  rof: 1
+  hands: 1
+  conceal: false
+  features: "4d6 Brawling whatever your BODY * Worn on the whole arm"
+  text: |-
+    While you wear it connected through [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs), your Brawling attacks with it always deal 4d6 damage, whatever your BODY is. As an Action you can turn it into an Excellent Quality Very Heavy Melee Weapon or back, and while it’s a weapon you can’t hold anything in that hand.
+
+    Putting it on or taking it off is an Action, and connecting or disconnecting the plugs can be part of it. While you wear it, you can’t use the options stored in the arm under it.
+
+    If it’s destroyed, it can be repaired in only 6 hours with a DV13 Weaponstech or Land Vehicle Tech Check. If you fail, you find out halfway through that you have to start again.
+
+- name: Shaped Charge Knife
+  type: thrown-melee
+  lore: |-
+    A specialized knife fitted with a shaped charge in the hilt.
   cost: 250
   rarity: Expensive
-  skill: Melee Weapon
-  damage: 1d6
-  magazine: —
+  class: Light Melee Weapon
+  skill: Athletics
+  range: Thrown
+  damage: "1d6"
   rof: 2
   hands: 1
   conceal: true
   features: Sticks to the target * Blows up unless it’s pulled out
   text: |-
-    **Light Melee Weapon.** A specialized knife fitted with a shaped charge in the hilt. You throw it, and when it hits, it sticks to the target and arms the charge, whether or not its damage gets through their SP.
+    You throw it, and when it hits, it sticks to the target and arms the charge, whether or not its damage gets through their SP.
 
     On their next turn, the target can use an Action to try to pull it out with a DV13 First Aid Check. If they succeed, they take 2d6 damage. If they fail, or don't try, the charge detonates at the end of that turn: they take 4d6 damage and their armor loses 2 SP instead of the usual 1. Halve the target's SP against either one.
 
-- name: Arc Sword
-  type: very-heavy-melee
-  cost: 1000
-  rarity: V. Expensive
-  skill: Melee Weapon
-  damage: "4d6/5d6"
-  magazine: "10"
-  rof: 1
-  hands: 2
-  conceal: false
-  features: "Replaceable Battery * Additional damage when charged"
-  text: |-
-    An epic sword of proportions seen only in most anime brain dances, the Arc Sword is integrated with spectacular coil channelling stored energy into devastating electrified strikes. No subtlety, no pardon.
-
-    **Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 11 or higher to wield. When charged with a 50eb (Costly) battery pack it deals 5d6 damage instead of 4d6. A single battery pack lasts for 10 swings, regardless of whether they hit or miss. Replacing the battery pack is an Action.
-
 - name: Tri Barrel Rotary Shotgun
   type: shoulder-arms
+  lore: |-
+    Powerful close-range assault weapon equipped with three rotating barrels, firing either three round bursts, or full auto barrage. Features a box mag for sustained fire, that only adds on to its weight.
   cost: 5000
   rarity: Luxury
+  class: Excellent Quality Exotic Shotgun
   skill: Shoulder Arms
-  damage: Varies
-  magazine: "40"
+  range: Shotgun
+  damage: "5d6 slugs, 3d6 shells"
+  capacity: 40
   rof: 1
   hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
+  modes: Three Round Burst, Autofire (4)
   conceal: false
   features: "3 round bursts with more damage * Pretty unique Autofire"
   text: |-
-    Powerful close-range assault weapon equipped with three rotating barrels, firing either three round bursts, or full auto barrage. Features a box mag for sustained fire, that only adds on to its weight.
+    It is incapable of Aimed Shots. Using burst consumes 3 slugs or shells, dealing 6d6 damage instead of 5d6 when using slugs, or 4d6 damage instead of 3d6 when using shells.
 
-    **An Excellent Quality Exotic Shotgun** incapable of Aimed Shots. The weapon holds 40 slugs or shells. Using burst consumes 3 slugs or shells, dealing 6d6 damage instead of 5d6 when using slugs, or 4d6 damage instead of 3d6 when using shells. Alternatively, using full auto barrage consumes 10 slugs or shells, making an Autofire (4) attack using the Assault Rifle range DV for slugs, or the SMG range DV for shells.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted.
+    Alternatively, using full auto barrage consumes 10 slugs or shells, making an Autofire (4) attack using the Assault Rifle range DV for slugs, or the SMG range DV for shells.
 
 - name: Super Smart Rifle
   type: shoulder-arms
+  lore: |-
+    Truly a sight of what’s to come, a sniper rifle so extensively rebuild, it no longer fully resembles a firearm per se. You aren’t going to find a better smart weapon. No, sir you will not.
   cost: 5000
   rarity: Luxury
+  class: Excellent Quality Exotic Sniper Rifle
   skill: Shoulder Arms
+  range: Sniper Rifle
   damage: "5d6"
-  magazine: "4"
+  capacity: 4
   rof: 1
   hands: 2
   conceal: false
+  attachments: Tech Upgraded Smartgun Link (+2 to hit) and Tech Upgraded Smart Scope with 3 slots (see Golden Chrome), permanently installed
   features: Combines all shenanigans related to Smart Ammunition
   text: |-
-    Truly a sight of what’s to come, a sniper rifle so extensively rebuild, it no longer fully resembles a firearm per se. You aren’t going to find a better smart weapon. No, sir you will not.
-
-    **An Excellent Quality Exotic Sniper Rifle.** It comes permanently installed with the Tech Upgraded Smartgun Link (+2 to hit) and Tech Upgraded Smart Scope with 3 slots (see Golden Chrome) Weapon Attachments. The weapon must be connected (via [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip)) in order to operate.
+    The weapon must be connected (via [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip)) in order to operate.
 
     This weapon can only use Smart Ammunition, and cannot be upgraded to use any other ammunition. Whenever this weapon misses, it always triggers a second chance regardless of how much the shot was missed by, and proceeds to reroll with a base of 14, ignoring all modifiers except for LUCK.
 
 - name: Arachno-foam Launcher
   type: heavy-weapons
+  lore: |-
+    This device electrifies and vaporises the Arachnid Grenades fluid to change its properties, then ejects the resulting foam in one spot. In this state, the adhesive hardens in a fraction of a second.
   cost: 500
   rarity: Expensive
+  class: Exotic Grenade Launcher
   skill: Heavy Weapons
-  damage: None
-  magazine: "6"
+  range: Grenade Launcher
+  damage: "None"
+  capacity: 6
   rof: 1
   hands: 2
   conceal: false
-  features: "Creates Thick Foam on hit * Can only load Arachnid Grenades"
+  features: Creates Thick Foam on hit * Can only load Arachnid Grenades
   text: |-
-    This device electrifies and vaporises the Arachnid Grenades fluid to change its properties, then ejects the resulting foam in one spot. In this state, the adhesive hardens in a fraction of a second.
-
-    **An Exotic Grenade Launcher.** The magazine holds 6 shots, and it can only fire Arachnid Grenades (see Black Chrome page 86). When launched in this fashion, the Arachnid Grenade’s explosion covers a 2 m by 2 m square with Thick Foam Cover (15 HP). Anyone hit by the foam is grappled by it, and cannot use their Move Action or two-handed weapons, taking -2 to all Actions.
+    It can only fire Arachnid Grenades (see Black Chrome page 86). When launched in this fashion, the Arachnid Grenade’s explosion covers a 2 m by 2 m square with Thick Foam Cover (15 HP). Anyone hit by the foam is grappled by it, and cannot use their Move Action or two-handed weapons, taking -2 to all Actions.
 
     The grapple ends when the foam is destroyed or one minute passes, after which the Cover crumbles to dust. Escaping the foam requires a DV15 Brawling Check that can be attempted by the target or anyone in melee range as an Action.
 
 - name: Electro-Smoke Launcher
   type: heavy-weapons
+  lore: |-
+    A weapon that uses one of a kind unique ammunition with unusual properties normally unseen in EMP weaponry. Due to its prototype nature, it’s highly susceptible to malfunctions.
   cost: 1000
   rarity: V. Expensive
+  class: Poor Quality Exotic Grenade Launcher
   skill: Heavy Weapons
+  range: Grenade Launcher
   damage: EMP
-  magazine: "5"
+  capacity: 5
   rof: 1
   hands: 2
   conceal: false
   features: Creates smoke that forces prolonged area of effect EMP
   text: |-
-    A weapon that uses one of a kind unique ammunition with unusual properties normally unseen in EMP weaponry. Due to its prototype nature, it’s highly susceptible to malfunctions.
-
-    **Exotic Poor Quality Grenade Launcher.** It holds 5 shots, and it is only capable of firing its own unique EMP Ammunition, which obscures a 10 m/yd by 10 m/yd area with smoke sparking with electricity for a minute on impact. The typical penalty for trying to perform a task obscured by smoke is -4.
+    It is only capable of firing its own unique EMP Ammunition, which obscures a 10 m/yd by 10 m/yd area with smoke sparking with electricity for a minute on impact. The typical penalty for trying to perform a task obscured by smoke is -4.
 
     Anyone within the electrified smoke must attempt to beat a DV13 Cybertech Check each Round as if hit by an EMP (see CP:R page 345). This ammunition costs the same as typical EMP Ammunition does, and can only be fired by the Electro-Smoke Launcher.
 
 - name: Target Lock Rocket Launcher
   type: heavy-weapons
+  lore: |-
+    An alternative take on smart weapons systems, born out of eternal corporate arms race. Instead of trying to hit a target on their own, weapon tries to aim exactly where the user thinks of hitting.
   cost: 5000
   rarity: Luxury
+  class: Excellent Quality Exotic Rocket Launcher
   skill: Heavy Weapons
+  range: Rocket Launcher
   damage: "8d6"
-  magazine: "1"
+  capacity: 1
   rof: 1
   hands: 2
   conceal: false
-  features: "Roll double d10, choose higher result * No second chance"
+  attachments: Smartgun Link, permanently installed
+  features: Roll double d10, choose higher result * No second chance
   text: |-
-    An alternative take on smart weapons systems, born out of eternal corporate arms race. Instead of trying to hit a target on their own, weapon tries to aim exactly where the user thinks of hitting.
-
-    **An Excellent Quality Exotic Rocket Launcher.** It can only fire Smart Rockets, and it comes permanently installed with a Smartgun Link. The weapon will not function unless its user has [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) Cyberware and is connected (via [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip)).
+    It can only fire Smart Rockets. The weapon will not function unless its user has [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) Cyberware and is connected (via [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip)).
 
     Whenever attacking with this weapon, you roll two d10s and choose the higher result to hit before applying LUCK. Despite using Smart Ammunition, it cannot trigger a second chance feature.
 
 - name: Cyborg Rifle
   type: shoulder-arms
+  lore: |-
+    Designed to drop metal-heads using .300 Winchester Magnum instead of whatever your friendly neighbourhood Assault Rifle uses. It quickly earned the nickname of a “Cyborg Rifle” because it was too massive for non-augmented troops. Manufactured, marketed, shipped and used by Militech.
   cost: 5000
   rarity: Luxury
+  class: Exotic Assault Rifle
   skill: Shoulder Arms
+  range: Assault Rifle
   damage: "6d6"
-  magazine: "30"
+  capacity: 30
   rof: 1
   hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
+  modes: Autofire (4), Suppressive Fire
   conceal: false
-  features: "BODY 11 or higher * Reloaded in 2 Turns * +5 damage with Autofire"
+  features: BODY 11 or higher * Reloaded in 2 Turns * +5 damage with Autofire * Suppressive Fire
   text: |-
-    Designed to drop metal-heads using .300 Winchester Magnum instead of whatever your friendly neighbourhood Assault Rifle uses. It quickly earned the nickname of a “Cyborg Rifle” because it was too massive for non-augmented troops. Manufactured, marketed, shipped and used by Militech.
-
-    **An Exotic Assault Rifle.** It deals 6d6 single shot damage, and adds +5 damage to whatever Autofire (4) damage you would roll. It holds 30 shots.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted.
+    It adds +5 damage to whatever Autofire (4) damage you would roll.
 
 - name: Anti-Material Rifle
   type: shoulder-arms
+  lore: |-
+    After a tragic incident in which a hulking cyberpsycho survived a perfect headshot, and rampaged through entire police squad the NCPD ordered a shipment of Anti-Material Rifles designed to take down Infantry Fighting Vehicles. Such is life, they were quickly found in arms dealers on the Street.
   cost: 5000
   rarity: Luxury
+  class: Exotic Sniper Rifle
   skill: Shoulder Arms
+  range: Sniper Rifle
   damage: "7d6"
-  magazine: "4"
+  capacity: 4
   rof: 1
   hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 11 or higher * Reloaded in 2 Turns"
-  text: |-
-    After a tragic incident in which a hulking cyberpsycho survived a perfect headshot, and rampaged through entire police squad the NCPD ordered a shipment of Anti-Material Rifles designed to take down Infantry Fighting Vehicles. Such is life, they were quickly found in arms dealers on the Street.
-
-    **An Exotic Sniper Rifle.** It deals 7d6 damage and holds 4 shots.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted.
+  features: BODY 11 or higher * Reloaded in 2 Turns
 
 - name: Belt-fed Anti-Material Rifle
   type: shoulder-arms
+  lore: |-
+    Anti-Material Rifle rebuild to feature stock mounted box mag, which belt-feeds exactly a dozen of 21mm projectiles, that are bullets only in their name. Principle of excessive firepower stays the same, but bigger ammo count makes it a reliable companion for any fire support ACPA units.
   cost: 10000
   rarity: Super Luxury
+  class: Exotic Sniper Rifle
   skill: Shoulder Arms
+  range: Sniper Rifle
   damage: "7d6"
-  magazine: "12"
+  capacity: 12
   rof: 1
   hands: 2
+  body: 15
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 15 or higher * Reloaded in 2 Turns"
-  text: |-
-    Anti-Material Rifle rebuild to feature stock mounted box mag, which belt-feeds exactly a dozen of 21mm projectiles, that are bullets only in their name. Principle of excessive firepower stays the same, but bigger ammo count makes it a reliable companion for any fire support ACPA units.
-
-    **An Exotic Sniper Rifle.** It deals 7d6 damage. Weapon holds 12 shots.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 15 or higher unless it is mounted.
+  features: BODY 15 or higher * Reloaded in 2 Turns
 
 - name: Semi-auto Anti-Tank Rifle
   type: shoulder-arms
+  lore: |-
+    Subsequent development of heaviest ACPA called for existence of even more monstrous “sniper rifle”. Rumours say, it was designed on howitzer schematics. Nonetheless the weapon is capable of dropping a Boris in a single shot with it’s 37mm depleted uranium slugs and a box mag to keep them coming.
   cost: 20000
   rarity: Super Luxury
+  class: Exotic Sniper Rifle
   skill: Shoulder Arms
+  range: Sniper Rifle
   damage: "9d6"
-  magazine: "12"
+  capacity: 12
   rof: 1
   hands: 2
+  body: 19
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 19 or higher * Reloaded in 2 Turns * Unique ammunition"
+  features: BODY 19 or higher * Reloaded in 2 Turns * Unique ammunition
   text: |-
-    Subsequent development of heaviest ACPA called for existence of even more monstrous “sniper rifle”. Rumours say, it was designed on howitzer schematics. Nonetheless the weapon is capable of dropping a Boris in a single shot with it’s 37mm depleted uranium slugs and a box mag to keep them coming.
-
-    **An Exotic Sniper Rifle.** It deals 9d6 damage. Weapon holds 12 shots. It uses unique ammo bought for 1,000eb for a box of 12 projectiles.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 19 or higher unless it is mounted.
+    It uses unique ammo bought for 1,000eb for a box of 12 projectiles.
 
 - name: High Calibre Chain-gun
   type: heavy-machine-guns
+  lore: |-
+    How high calibre exactly? Well, it’s a belt fed with .50 BMG rounds. Ammo capacity leaves much to one’s desire, but once you manage the excessive recoil, you have a final say in a world of automatic infantry weapons. It’s a common practice for Pilots to extend its magazine right after buying one.
   cost: 10000
   rarity: Super Luxury
+  class: Exotic Assault Rifle
   skill: Autofire
+  range: Assault Rifle
   damage: "3d6 (4)"
-  magazine: "20"
+  capacity: 20
   rof: 1
   hands: 2
+  body: 15
+  reload: 2 Actions, over 2 Turns
+  modes: Autofire (4)
   conceal: false
-  features: "BODY 15 or higher * Reloaded in 2 Turns * Autofire only"
+  features: BODY 15 or higher * Reloaded in 2 Turns * Autofire only
   text: |-
-    How high calibre exactly? Well, it’s a belt fed with .50 BMG rounds. Ammo capacity leaves much to one’s desire, but once you manage the excessive recoil, you have a final say in a world of automatic infantry weapons. It’s a common practice for Pilots to extend its magazine right after buying one.
-
-    **An Exotic Assault Rifle, fired entirely with the Autofire Skill.** It can only be fired using Autofire and it cannot make Aimed Shots or fire in single shot. It holds 20 bullets. If you hit, you roll 3d6 for damage, and multiply it by the amount you beat the DV to hit your target, up to a maximum of 4.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 15 or higher unless it is mounted.
+    It can only be fired using Autofire and it cannot make Aimed Shots or fire in single shot. If you hit, you roll 3d6 for damage, and multiply it by the amount you beat the DV to hit your target, up to a maximum of 4.
 
 - name: Autocannon
   type: heavy-machine-guns
+  lore: |-
+    When your target is really heavily armoured, you need really heavy bullets to destroy it. Do your .50 BMG rounds aren’t cutting it anymore? Good thing is you can go bigger, and hit them with extreme firepower. Once you go ACPA you never go small. Think big, and get yourself a 20mm autocannon.
   cost: 20000
   rarity: Super Luxury
+  class: Exotic Assault Rifle
   skill: Autofire
+  range: Assault Rifle
   damage: "3d6 (4) +10"
-  magazine: "20"
+  capacity: 20
   rof: 1
   hands: 2
+  body: 19
+  reload: 2 Actions, over 2 Turns
+  modes: Autofire (4)
   conceal: false
-  features: "BODY 19 or higher * Reloaded in 2 Turns * Autofire only"
+  features: BODY 19 or higher * Reloaded in 2 Turns * Autofire only
   text: |-
-    When your target is really heavily armoured, you need really heavy bullets to destroy it. Do your .50 BMG rounds aren’t cutting it anymore? Good thing is you can go bigger, and hit them with extreme firepower. Once you go ACPA you never go small. Think big, and get yourself a 20mm autocannon.
-
-    **An Exotic Assault Rifle, fired entirely with the Autofire Skill.** It can only be fired using Autofire and it cannot make Aimed Shots or fire in single shot. It holds 20 bullets. If you hit, you roll 3d6 for damage, and multiply it by the amount you beat the DV to hit your target, up to a maximum of 4. Then you add a flat +10 damage.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 19 or higher unless it is mounted.
+    It can only be fired using Autofire and it cannot make Aimed Shots or fire in single shot. If you hit, you roll 3d6 for damage, and multiply it by the amount you beat the DV to hit your target, up to a maximum of 4. Then you add a flat +10 damage.
 
 - name: Napalm Caster
   type: heavy-weapons
+  lore: |-
+    You thought whatever UrbanTech was cooking was big enough? Well, there’s always a bigger fish, or a flamethrower for that matter. This massive incendiary device spew a literal jet of fire, bursting Napalm that instantly adheres to all unlucky targets in far greater range than usual. Possession is a crime.
   cost: 5000
   rarity: Luxury
+  class: Exotic Grenade Launcher
   skill: Heavy Weapons
+  range: Grenade Launcher
   damage: "4d6"
-  magazine: "4"
+  capacity: 4
   rof: 1
   hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 11 or higher * Reloaded in 2 Turns * Always ignites Deadly On Fire"
+  features: BODY 11 or higher * Reloaded in 2 Turns * Always ignites Deadly On Fire
   text: |-
-    You thought whatever UrbanTech was cooking was big enough? Well, there’s always a bigger fish, or a flamethrower for that matter. This massive incendiary device spew a literal jet of fire, bursting Napalm that instantly adheres to all unlucky targets in far greater range than usual. Possession is a crime.
-
-    **An Exotic Grenade Launcher** with a 4 shot capacity. Mechanically, it’s a Grenade Launcher that can only fire Incendiary Grenades (ammunition cost is the same). On a hit, targets suffer 4d6 damage instead of 6d6 and are ignited Deadly On Fire (6 damage at the end of the turn) even if no damage was dealt. Multiple instances of this effect cannot stack. Damage dealt by this weapon cannot cause a Critical Injury.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted.
+    Mechanically, it’s a Grenade Launcher that can only fire Incendiary Grenades (ammunition cost is the same). On a hit, targets suffer 4d6 damage instead of 6d6 and are ignited Deadly On Fire (6 damage at the end of the turn) even if no damage was dealt. Multiple instances of this effect cannot stack. Damage dealt by this weapon cannot cause a Critical Injury.
 
 - name: Anti-Tank Rocket System
   type: heavy-weapons
+  lore: |-
+    Infantry carried missile launcher designed to destroy highly armoured targets with sheer devastating firepower. Surprisingly small, for its punch. Ammunition for this thing isn’t exactly easy to come by, but since you already have five thousands to spare why not double down and stock up for future?
   cost: 5000
   rarity: Luxury
+  class: Exotic Rocket Launcher
   skill: Heavy Weapons
+  range: Rocket Launcher
   damage: "10d6"
-  magazine: "1"
+  capacity: 1
   rof: 1
   hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 11 or higher * Reloaded in 2 Turns * Unique ammunition"
+  features: BODY 11 or higher * Reloaded in 2 Turns * Unique ammunition
   text: |-
-    Infantry carried missile launcher designed to destroy highly armoured targets with sheer devastating firepower. Surprisingly small, for its punch. Ammunition for this thing isn’t exactly easy to come by, but since you already have five thousands to spare why not double down and stock up for future?
-
-    **An Exotic Rocket Launcher.** It deals 10d6 damage and holds 1 shot. It uses unique proprietary rockets worth 500eb.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted.
+    It uses unique proprietary rockets worth 500eb.
 
 - name: Drummed U-56 Cowboy
   type: heavy-weapons
+  lore: |-
+    The U-56 Cowboy Grenade Launcher beloved by heavy hitters has a single design flaw, that is you have to reload it sooner than later, and almost certainly at the wrong time. This rebuild increases the weight extensively, but provides ludicrous ammo capacity.
   cost: 10000
   rarity: Super Luxury
+  class: Exotic Grenade Launcher
   skill: Heavy Weapons
+  range: Grenade Launcher
   damage: "6d6"
-  magazine: "12"
+  capacity: 12
   rof: 2
   hands: 2
+  body: 15
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 15 or higher * Reloaded in 2 Turns * Can fire all Grenade Ammunition"
+  features: BODY 15 or higher * Reloaded in 2 Turns * Can fire all Grenade Ammunition
   text: |-
-    The U-56 Cowboy Grenade Launcher beloved by heavy hitters has a single design flaw, that is you have to reload it sooner than later, and almost certainly at the wrong time. This rebuild increases the weight extensively, but provides ludicrous ammo capacity.
-
-    **An Exotic 2 ROF Grenade Launcher.** Its magazine holds 12 grenades. Despite being an Exotic Weapon, it is capable of firing all forms of Grenade Ammunition.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 15 or higher unless it is mounted.
+    Despite being an Exotic Weapon, it is capable of firing all forms of Grenade Ammunition.
 
 - name: Dual Anti-Tank Rocket System
   type: heavy-weapons
+  lore: |-
+    Advanced, or rather doubled version of a rocket launcher designed to kill tanks. Using revolutionary revolver magazine, it can shoot twice before reloading. What’s better than a big ass rocket that can blow up armoured vehicles? Two big ass rocket that can blow up armoured vehicles!
   cost: 10000
   rarity: Super Luxury
+  class: Exotic Rocket Launcher
   skill: Heavy Weapons
+  range: Rocket Launcher
   damage: "10d6"
-  magazine: "2"
+  capacity: 2
   rof: 1
   hands: 2
+  body: 15
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 15 or higher * Reloaded in 2 Turns * Unique ammunition"
+  features: BODY 15 or higher * Reloaded in 2 Turns * Unique ammunition
   text: |-
-    Advanced, or rather doubled version of a rocket launcher designed to kill tanks. Using revolutionary revolver magazine, it can shoot twice before reloading. What’s better than a big ass rocket that can blow up armoured vehicles? Two big ass rocket that can blow up armoured vehicles!
-
-    **An Exotic Rocket Launcher.** Weapon holds 2 shots. It deals 10d6 damage. It uses unique proprietary rockets worth 500eb.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 15 or higher unless it is mounted.
+    It uses unique proprietary rockets worth 500eb.
 
 - name: Overclocked U-56 Cowboy
   type: heavy-weapons
+  lore: |-
+    It’s uh, yeah, it’s a U-56 alright. At least that’s what its serial number states. Listen, at this point the weapon has been modified so much, it has lost nearly all its original parts. Both the hardware and software were jailbroken and rebuilt for even more raw firepower. Overkill much?
   cost: 20000
   rarity: Super Luxury
+  class: Exotic Grenade Launcher
   skill: Heavy Weapons
+  range: Grenade Launcher
   damage: "6d6"
-  magazine: "12"
+  capacity: 12
   rof: 3
   hands: 2
+  body: 19
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 19 or higher * Reloaded in 2 Turns * Can fire all Grenade Ammunition"
+  features: BODY 19 or higher * Reloaded in 2 Turns * Can fire all Grenade Ammunition
   text: |-
-    It’s uh, yeah, it’s a U-56 alright. At least that’s what its serial number states. Listen, at this point the weapon has been modified so much, it has lost nearly all its original parts. Both the hardware and software were jailbroken and rebuilt for even more raw firepower. Overkill much?
-
-    **An Exotic 3 ROF Grenade Launcher.** Its magazine holds 12 grenades. Despite being an Exotic Weapon, it is capable of firing all forms of Grenade Ammunition.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 19 or higher unless it is mounted.
+    Despite being an Exotic Weapon, it is capable of firing all forms of Grenade Ammunition.
 
 - name: Anti-Tank Rocket Salvo
   type: heavy-weapons
+  lore: |-
+    More of an encampment gun at this point, but that never stopped the heaviest powered troops, didn’t it? The weapon was fitted with rapid succession fire system that ensures equally rapid target acquisition with virtually no recoil. What there’s more to ask for? A tank?
   cost: 20000
   rarity: Super Luxury
+  class: Exotic Rocket Launcher
   skill: Heavy Weapons
+  range: Rocket Launcher
   damage: "10d6"
-  magazine: "2"
+  capacity: 2
   rof: 2
   hands: 2
+  body: 19
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 19 or higher * Reloaded in 2 Turns * Unique ammunition"
+  features: BODY 19 or higher * Reloaded in 2 Turns * Unique ammunition
   text: |-
-    More of an encampment gun at this point, but that never stopped the heaviest powered troops, didn’t it? The weapon was fitted with rapid succession fire system that ensures equally rapid target acquisition with virtually no recoil. What there’s more to ask for? A tank?
-
-    **An Exotic 2 ROF Rocket Launcher.** Weapon holds 2 shots. It deals 10d6 damage. It uses unique proprietary rockets worth 500eb for a single rocket.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 19 or higher unless it is mounted.
+    It uses unique proprietary rockets worth 500eb for a single rocket.
 
 - name: Anti-Material Railgun
   type: railguns
+  lore: |-
+    Electromagnetic propelled version of a classic Anti-Material Rifle. Similar in a way, that it was designed to dispose of enemy materiel – that is Vehicles, Borgs, and ACPAs. Some say, using it against people is a overkill, we say these people were more machine anyways.
   cost: 5000
   rarity: Luxury
+  class: Exotic Sniper Rifle
   skill: Heavy Weapons
+  range: Sniper Rifle
   damage: "6d6"
-  magazine: "1"
+  capacity: 1
   rof: 1
   hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 11 or higher * Reloaded in 2 Turns * Ignores armour lower than SP13"
+  features: BODY 11 or higher * Reloaded in 2 Turns * Ignores armour lower than SP13
   text: |-
-    Electromagnetic propelled version of a classic Anti-Material Rifle. Similar in a way, that it was designed to dispose of enemy materiel – that is Vehicles, Borgs, and ACPAs. Some say, using it against people is a overkill, we say these people were more machine anyways.
-
-    **An Exotic Sniper Rifle incapable of Aimed Shots.** It is fired with the Heavy Weapons Skill. Weapon holds a single shot that deals 6d6 damage. Damage dealt by this weapon ignores the target’s armour entirely if it is lower than SP13. Armour with a higher SP is still interacted with as normal.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted.
+    It is incapable of Aimed Shots. Damage dealt by this weapon ignores the target’s armour entirely if it is lower than SP13. Armour with a higher SP is still interacted with as normal.
 
 - name: Metal Storm Railgun
   type: railguns
+  lore: |-
+    Interesting concept of a shotgun using chemical propellant enhanced with electromagnetic coils to deliver more speed. To match with increased performance, regular shells were replaced with Flechette ammunition, which penetrates lightly armoured targets unlike any other shotgun.
   cost: 5000
   rarity: Luxury
+  class: Exotic Shotgun
   skill: Heavy Weapons
+  range: Shotgun
   damage: "4d6 twice"
-  magazine: "1"
+  capacity: 1
   rof: 1
   hands: 2
+  body: 11
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 11 or higher * Reloaded in 2 Turns * Ignores armour lower than SP7"
+  features: BODY 11 or higher * Reloaded in 2 Turns * Ignores armour lower than SP7
   text: |-
-    Interesting concept of a shotgun using chemical propellant enhanced with electromagnetic coils to deliver more speed. To match with increased performance, regular shells were replaced with Flechette ammunition, which penetrates lightly armoured targets unlike any other shotgun.
-
-    **An Exotic Shotgun.** It is fired with the Heavy Weapons Skill. Weapon holds a single shot that deals 4d6 damage twice. Damage dealt by this weapon ignores the target’s armour entirely if it is lower than SP7. Armour with a higher SP is still interacted with as normal. This weapon uses unique ammunition which costs the same as Armour Piercing Ammunition.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 11 or higher unless it is mounted.
+    Damage dealt by this weapon ignores the target’s armour entirely if it is lower than SP7. Armour with a higher SP is still interacted with as normal. This weapon uses unique ammunition which costs the same as Armour Piercing Ammunition.
 
 - name: Low Calibre Railgun
   type: railguns
+  lore: |-
+    A different take on infantry carried railgun formula. Bullet mass has been reduced, resulting in less raw damage, but higher velocity and thus, more potent armour piercing abilities. Much like the original EMG-86, it fires multiple shots between each reload.
   cost: 10000
   rarity: Super Luxury
+  class: Exotic Assault Rifle
   skill: Heavy Weapons
+  range: Assault Rifle
   damage: "4d6"
-  magazine: "4"
+  capacity: 4
   rof: 1
   hands: 2
+  body: 15
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 15 or higher * Reloaded in 2 Turns * Ignores the first 10 SP"
+  features: BODY 15 or higher * Reloaded in 2 Turns * Ignores the first 10 SP
   text: |-
-    A different take on infantry carried railgun formula. Bullet mass has been reduced, resulting in less raw damage, but higher velocity and thus, more potent armour piercing abilities. Much like the original EMG-86, it fires multiple shots between each reload.
-
-    **An Exotic Assault Rifle incapable of Autofire and Aimed Shots.** It’s fired with the Heavy Weapons Skill instead of the Shoulder Arms Skill. The weapon holds four shots. It deals 4d6 damage, ignoring the target’s first 10 SP. It uses unique ammo bought for 500eb (Expensive) for 8 projectiles.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 15 or higher unless it is mounted.
+    It is incapable of Autofire and Aimed Shots. It ignores the target’s first 10 SP. It uses unique ammo bought for 500eb (Expensive) for 8 projectiles.
 
 - name: Anti-Tank Railgun
   type: railguns
+  lore: |-
+    Heavier variant of the Anti-Material Railgun that has far more power, but still only a single projectile between its reloads. Weapon far exceeds the anti-armour capabilities of any regular firearm. To be honest, It even exceeds other railguns in this regard.
   cost: 10000
   rarity: Super Luxury
+  class: Exotic Assault Rifle
   skill: Heavy Weapons
+  range: Assault Rifle
   damage: "6d6"
-  magazine: "1"
+  capacity: 1
   rof: 1
   hands: 2
+  body: 15
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 15 or higher * Reloaded in 2 Turns * Ignores the first 10 SP"
+  features: BODY 15 or higher * Reloaded in 2 Turns * Ignores the first 10 SP
   text: |-
-    Heavier variant of the Anti-Material Railgun that has far more power, but still only a single projectile between its reloads. Weapon far exceeds the anti-armour capabilities of any regular firearm. To be honest, It even exceeds other railguns in this regard.
-
-    **An Exotic Assault Rifle incapable of Aimed Shots.** It’s fired with the Heavy Weapons Skill instead of the Shoulder Arms Skill. The weapon holds a single shot. It deals 6d6 damage, ignoring the target’s first 10 SP. It uses unique ammo bought for 500eb (Expensive) for 5 projectiles.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 15 or higher unless it is mounted.
+    It is incapable of Aimed Shots. It ignores the target’s first 10 SP. It uses unique ammo bought for 500eb (Expensive) for 5 projectiles.
 
 - name: Tank Railgun
   type: railguns
+  lore: |-
+    Slightly retrofitted 3cm railgun typically used in advanced main battle tanks of the 2020s. It needs immense power input and specialised projectiles to fully utilise its capabilities. Its single attack is often more than enough to off anyone, but the heaviest vehicles.
   cost: 20000
   rarity: Super Luxury
+  class: Exotic Assault Rifle
   skill: Heavy Weapons
+  range: Assault Rifle
   damage: "8d6"
-  magazine: "1"
+  capacity: 1
   rof: 1
   hands: 2
+  body: 19
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 19 or higher * Reloaded in 2 Turns * Ignores the first 10 SP"
+  features: BODY 19 or higher * Reloaded in 2 Turns * Ignores the first 10 SP
   text: |-
-    Slightly retrofitted 3cm railgun typically used in advanced main battle tanks of the 2020s. It needs immense power input and specialised projectiles to fully utilise its capabilities. Its single attack is often more than enough to off anyone, but the heaviest vehicles.
-
-    **An Exotic Assault Rifle incapable of Aimed Shots.** It’s fired with the Heavy Weapons Skill instead of the Shoulder Arms Skill. The weapon holds a single shot. It deals 8d6 damage, ignoring the target’s first 10 SP. It uses unique ammo bought for 500eb for a single projectile.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 19 or higher unless it is mounted.
+    It is incapable of Aimed Shots. It ignores the target’s first 10 SP. It uses unique ammo bought for 500eb for a single projectile.
 
 - name: Pulse Railgun
   type: railguns
+  lore: |-
+    A piece of totally enigmatic engineering, this railgun uses special projectiles that store the excessive magnetic force to release it on impact. This way, the rods it fires are supercharged enough to cause a local EMP blast upon their impact. And it still rails through armour, like the usual.
   cost: 20000
   rarity: Super Luxury
+  class: Exotic Assault Rifle
   skill: Heavy Weapons
+  range: Assault Rifle
   damage: "4d6"
-  magazine: "4"
+  capacity: 4
   rof: 1
   hands: 2
+  body: 19
+  reload: 2 Actions, over 2 Turns
   conceal: false
-  features: "BODY 19 or higher * Reloaded in 2 Turns * Ignores the first 10 SP * DV15 EMP"
+  features: BODY 19 or higher * Reloaded in 2 Turns * Ignores the first 10 SP * DV15 EMP
   text: |-
-    A piece of totally enigmatic engineering, this railgun uses special projectiles that store the excessive magnetic force to release it on impact. This way, the rods it fires are supercharged enough to cause a local EMP blast upon their impact. And it still rails through armour, like the usual.
-
-    **An Exotic Assault Rifle incapable of Autofire and Aimed Shots.** It’s fired with the Heavy Weapons Skill instead of the Shoulder Arms Skill. The weapon holds four shots. On a hit it deals 4d6 damage, ignoring the target’s first 10 SP, and forces the target to try to beat a DV15 Cybertech Check as if hit by a Microwaver (see CP:R page 348). It uses unique ammo bought for 1,000eb (Expensive) for 4 projectiles.
-
-    Reloading this weapon requires using two Actions, and thus can only be done over the course of two Turns. Firing this weapon requires BODY 19 or higher unless it is mounted.
+    It is incapable of Autofire and Aimed Shots. On a hit it ignores the target’s first 10 SP, and forces the target to try to beat a DV15 Cybertech Check as if hit by a Microwaver (see CP:R page 348). It uses unique ammo bought for 1,000eb (Expensive) for 4 projectiles.
 
 - name: ACPA Heavy Sword
   type: very-heavy-melee
+  lore: |-
+    Forget the bumper swords made for poor street rats to fight with for junk, this piece is made from exactly 300 pounds of solid steel. With this much weight you can cut down trees, if there were any in the neighbourhood. I recommend you not wear anything when you swing it. Well, it’s heavy.
   cost: 5000
   rarity: Luxury
+  class: Very Heavy Melee Weapon
   skill: Melee Weapon
   damage: "5d6"
-  magazine: "—"
   rof: 1
   hands: 2
+  body: 11
   conceal: false
-  features: "BODY 11 or higher * Halves SP"
+  features: BODY 11 or higher * Halves SP
   text: |-
-    Forget the bumper swords made for poor street rats to fight with for junk, this piece is made from exactly 300 pounds of solid steel. With this much weight you can cut down trees, if there were any in the neighbourhood. I recommend you not wear anything when you swing it. Well, it’s heavy.
-
-    **A Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 11 or higher to wield. It deals 5d6 damage.
+    Halves SP.
 
 - name: ACPA Halberd
   type: very-heavy-melee
+  lore: |-
+    Now, here’s something classy. A reinforced halberd that will surely endure the force by which the ACPA uses it to sweep through their enemies. This is a melee ranged weapon, which means you don’t need to get up close and personal with them, the idea is to stab them outside of their stabbing range.
   cost: 5000
   rarity: Luxury
+  class: Very Heavy Melee Weapon
   skill: Melee Weapon
+  range: Melee, up to 6 m/yds
   damage: "4d6"
-  magazine: "—"
   rof: 1
   hands: 2
+  body: 11
   conceal: false
-  features: "BODY 11 or higher * Halves SP * 6 m range"
+  features: BODY 11 or higher * Halves SP * 6 m range
   text: |-
-    Now, here’s something classy. A reinforced halberd that will surely endure the force by which the ACPA uses it to sweep through their enemies. This is a melee ranged weapon, which means you don’t need to get up close and personal with them, the idea is to stab them outside of their stabbing range.
-
-    **A Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 11 or higher to wield. It deals 4d6 damage. While using this weapon you can attack targets up to 6 meters away.
-
-    Alternatively, you may choose to sweep an enemy prone instead of dealing damage to them.
+    Halves SP. While using this weapon you can attack targets up to 6 meters away. Alternatively, you may choose to sweep an enemy prone instead of dealing damage to them.
 
 - name: ACPA Saw
   type: very-heavy-melee
+  lore: |-
+    Heavy industrial saw retrofitted as a brutal close quarters weapon. It cuts through the armour like no other weapon, but rather quickly loses its sharpness, as the circular saw isn’t really durable, and need constant replacements. Good thing is you can easily do so even in the heat of battle.
   cost: 5000
   rarity: Luxury
+  class: Very Heavy Melee Weapon
   skill: Melee Weapon
   damage: "4d6"
-  magazine: "—"
   rof: 1
   hands: 1
+  body: 11
   conceal: false
-  features: "BODY 11 or higher * Halves SP * Ablates 4 SP"
+  features: BODY 11 or higher * Halves SP * Ablates 4 SP
   text: |-
-    Heavy industrial saw retrofitted as a brutal close quarters weapon. It cuts through the armour like no other weapon, but rather quickly loses its sharpness, as the circular saw isn’t really durable, and need constant replacements. Good thing is you can easily do so even in the heat of battle.
-
-    **A One-Handed Exotic Very Heavy Melee Weapon** that requires BODY 11 or higher to wield. It deals 4d6 damage. It ablates armour by 4 instead of 1 whenever it would ablate armour, after which the blade loses its sharpness and ablates armour by 1 less each hit (minimum of 1). Spare blades cost 500eb (Expensive) each, and can be replaced with an Action.
+    Halves SP. It ablates armour by 4 instead of 1 whenever it would ablate armour, after which the blade loses its sharpness and ablates armour by 1 less each hit (minimum of 1). Spare blades cost 500eb (Expensive) each, and can be replaced with an Action.
 
 - name: ACPA Mono-4
   type: very-heavy-melee
+  lore: |-
+    No surprises there, it’s just a bigger and version of popular Mono-X series made by Kendachi. Made from the same Orbital Crystal and with the same microscopically serrated edge, the Vibrosword cuts through even more heavily armoured targets than its lighter counterpart.
   cost: 10000
   rarity: Super Luxury
+  class: Excellent Quality Very Heavy Melee Weapon
   skill: Melee Weapon
   damage: "5d6"
-  magazine: "—"
   rof: 1
   hands: 2
+  body: 15
   conceal: false
-  features: "BODY 15 or higher * Ignores armour lower than SP13"
+  features: BODY 15 or higher * Ignores armour lower than SP13
   text: |-
-    No surprises there, it’s just a bigger and version of popular Mono-X series made by Kendachi. Made from the same Orbital Crystal and with the same microscopically serrated edge, the Vibrosword cuts through even more heavily armoured targets than its lighter counterpart.
-
-    **An Excellent Quality Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 15 or higher to wield. It deals 5d6 damage. Damage dealt by this weapon ignores the target’s armour entirely if it is lower than SP13. Armour with a higher SP is still interacted with as normal.
+    Damage dealt by this weapon ignores the target’s armour entirely if it is lower than SP13. Armour with a higher SP is still interacted with as normal.
 
 - name: ACPA Very Heavy Sword
   type: very-heavy-melee
+  lore: |-
+    Don’t be surprised by its price. To make a melee weapon of this size that would endure immense strength needed to wield it in the first place, one must use some really strong alloys, and those aren’t exactly easy to obtain. Anyway, hope you’ve got yourself some muscles. You’re going to need them.
   cost: 10000
   rarity: Super Luxury
+  class: Very Heavy Melee Weapon
   skill: Melee Weapon
   damage: "6d6"
-  magazine: "—"
   rof: 1
   hands: 2
+  body: 15
   conceal: false
-  features: "BODY 15 or higher * Halves SP"
+  features: BODY 15 or higher * Halves SP
   text: |-
-    Don’t be surprised by its price. To make a melee weapon of this size that would endure immense strength needed to wield it in the first place, one must use some really strong alloys, and those aren’t exactly easy to obtain. Anyway, hope you’ve got yourself some muscles. You’re going to need them.
-
-    **A Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 15 or higher to wield. It deals 6d6 damage.
+    Halves SP.
 
 - name: ACPA Mono-5
   type: very-heavy-melee
+  lore: |-
+    Definitely the biggest one there is. Don’t ask me how the hell they pulled that off, I’ve got no clue. Final say in the world of Orbital Crystal weapons. Massive size and weight allow for users with tremendous strength to deal insane amounts of damage bypassing regular plating.
   cost: 20000
   rarity: Super Luxury
+  class: Excellent Quality Very Heavy Melee Weapon
   skill: Melee Weapon
   damage: "6d6"
-  magazine: "—"
   rof: 1
   hands: 2
+  body: 19
   conceal: false
-  features: "BODY 19 or higher * Ignores armour lower than SP17 * Always ablates 2 SP"
+  features: BODY 19 or higher * Ignores armour lower than SP17 * Always ablates 2 SP
   text: |-
-    Definitely the biggest one there is. Don’t ask me how the hell they pulled that off, I’ve got no clue. Final say in the world of Orbital Crystal weapons. Massive size and weight allow for users with tremendous strength to deal insane amounts of damage bypassing regular plating.
-
-    **An Excellent Quality Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 19 or higher to wield. It deals 6d6 damage. Damage dealt by this weapon ignores the target’s armour entirely if it is lower than SP17. Armour with a higher SP is still interacted with as normal. Due to its massive size and weight this weapon always ablates 2 points of SP.
+    Damage dealt by this weapon ignores the target’s armour entirely if it is lower than SP17. Armour with a higher SP is still interacted with as normal. Due to its massive size and weight this weapon always ablates 2 points of SP.
 
 - name: ACPA SUPERHEAVY Sword
   type: very-heavy-melee
+  lore: |-
+    This is the heaviest weapon in the ACPA arsenal, literally. Forged from ultra-durable alloys to withstand the extreme force required for combat. Only the strongest Frames can wield it, as it demands immense strength to control. When swung, it delivers devastating blows like no other.
   cost: 20000
   rarity: Super Luxury
+  class: Very Heavy Melee Weapon
   skill: Melee Weapon
   damage: "7d6"
-  magazine: "—"
   rof: 1
   hands: 2
+  body: 19
   conceal: false
-  features: "BODY 19 or higher * Halves SP * Always ablates 2 SP"
+  features: BODY 19 or higher * Halves SP * Always ablates 2 SP
   text: |-
-    This is the heaviest weapon in the ACPA arsenal, literally. Forged from ultra-durable alloys to withstand the extreme force required for combat. Only the strongest Frames can wield it, as it demands immense strength to control. When swung, it delivers devastating blows like no other.
-
-    **A Two-Handed Exotic Very Heavy Melee Weapon** that requires BODY 19 or higher to wield. It deals 7d6 damage. Due to its massive size and weight this weapon always ablates 2 points of SP.
+    Halves SP. Due to its massive size and weight this weapon always ablates 2 points of SP.
 
 - name: Magnum Opus Hellbringer
   type: handguns
-  cost: 1000
-  rarity: V. Expensive
-  skill: Handgun
-  damage: "5d6"
-  magazine: "3"
-  rof: 1
-  hands: 1
-  conceal: false
-  features: "Jams after each shot without BODY 10"
-  text: |-
+  lore: |-
     A massive double-action revolver, this huge weapon holds only three rounds in its solid titanium-steel cylinder, but each one is a man-killer. It’s a break-action design, engaged by a left-side thumb button.
 
     The entire handgun is composed of steel and ultra strong hybrid alloys, and the ported barrel has a heavy, full-length underlug for balance.
 
     Just like in 2020, the Hellbringer comes with no fancy electronics, and with only three shots, you still have to make each one count!
-
-    **An Exotic Very Heavy Pistol** with a 3 shot capacity. It deals 5d6 damage with a single shot, but if fired by a user without BODY 10 or higher, the weapon jams after each shot. Unjamming the Hellbringer requires an Action to reverse the malfunction before it can be used again.
+  cost: 1000
+  rarity: V. Expensive
+  class: Exotic Very Heavy Pistol
+  skill: Handgun
+  range: Pistol
+  damage: "5d6"
+  capacity: 3
+  rof: 1
+  hands: 1
+  conceal: false
+  features: Jams after each shot without BODY 10
+  text: |-
+    If fired by a user without BODY 10 or higher, the weapon jams after each shot. Unjamming the Hellbringer requires an Action to reverse the malfunction before it can be used again.

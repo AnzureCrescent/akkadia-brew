@@ -1,0 +1,119 @@
+/* Rent-A-Crew! (RentACrew.astro): a Night City website inside the page. The rank you browse paints it, and Seasoned turns
+   all of it black. Only the paint changes: it fades, and the logo, the tabs and the jobs stay where they are. The letters
+   change halfway through, so they can be read the whole time. (The width goes in font-variation-settings because the
+   build folds font-stretch into font and breaks it.)
+   --l the header's paint, --o what goes on it, --p the page, --i its text, --n its lines, --b the buttons, --t their text. */
+@import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-600.css';
+@property --l{syntax:'<color>';inherits:true;initial-value:#35d461}
+@property --o{syntax:'<color>';inherits:true;initial-value:#000}
+@property --p{syntax:'<color>';inherits:true;initial-value:#e6e9e7}
+@property --i{syntax:'<color>';inherits:true;initial-value:#000}
+@property --n{syntax:'<color>';inherits:true;initial-value:#9da5a1}
+@property --b{syntax:'<color>';inherits:true;initial-value:#35d461}
+@property --t{syntax:'<color>';inherits:true;initial-value:#000}
+.rac{--l:#35d461;--o:#000;--p:#e6e9e7;--i:#000;--n:#9da5a1;--b:#35d461;--t:#000;position:relative;overflow:clip;margin:1.25rem 0 2.5rem;border:1px solid var(--n);background:var(--p);color:var(--i);font:400 1.0625rem/1.4 Barlow,sans-serif;container-type:inline-size;transition:--l .5s ease,--p .5s ease,--n .5s ease,--b .5s ease,--o .14s .16s,--i .14s .16s,--t .14s .16s}
+.rac[data-rac='quality']{--l:#1f35ff;--o:#fff;--b:#1f35ff;--t:#fff}
+.rac[data-rac='seasoned']{--l:#000;--o:#e3b341;--p:#000;--i:#f1e8d3;--n:#5a4a26;--b:#e3b341;--t:#000}
+.rac *{box-sizing:border-box;margin:0}
+.rac [hidden]{display:none}
+
+/* What belongs to one rank. In a .rac-swap the three share one spot, so nothing around them moves; anywhere else only the
+   one you browse is there. */
+.rac:not([data-rac='green']) [data-for='green'],.rac:not([data-rac='quality']) [data-for='quality'],.rac:not([data-rac='seasoned']) [data-for='seasoned']{display:none}
+.rac .rac-swap{display:grid}
+.rac .rac-swap>[data-for]{display:block;grid-area:1/1;transition:opacity .3s ease}
+.rac:not([data-rac='green']) .rac-swap>[data-for='green'],.rac:not([data-rac='quality']) .rac-swap>[data-for='quality'],.rac:not([data-rac='seasoned']) .rac-swap>[data-for='seasoned']{visibility:hidden;opacity:0}
+@media(prefers-reduced-motion:no-preference){.rac-gear,.rac-regulars,.rac-up,.rac-job{animation:racin .3s ease}@keyframes racin{from{opacity:0}}}
+
+.rac button{border:0;border-radius:0;font:600 1rem/1.2 Barlow,sans-serif;cursor:pointer}
+.rac :is(button,a):focus-visible{outline:3px solid #ff2f92;outline-offset:-3px}
+.rac-job:focus{outline:none}
+.rac a{color:inherit;text-decoration:underline}
+
+.rac-bar{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 1rem;background:#000;color:#fff;font-size:.9375rem}
+.rac-bar .rac-swap{text-align:right}
+.rac-top{padding:.9rem 1rem .7rem;background:var(--l);color:var(--o)}
+.rac .rac-logo{font:900 9.1cqi/1 'Anybody Variable',sans-serif;font-variation-settings:'wdth' 125;letter-spacing:-.02em;white-space:nowrap}
+.rac .rac-tag{margin-top:.6rem;font-weight:600;font-size:1.25rem;line-height:1.2}
+.rac-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #555;background:#000}
+.rac-tabs button{padding:.65rem 1rem;border-right:1px solid #555;background:#000;color:#fff;text-align:left;font-weight:400;transition:background-color .3s ease,color .3s ease}
+.rac-tabs button:last-child{border-right:0}
+.rac-tabs b{display:block;font-size:1.25rem}
+.rac-tabs button:hover{background:#333}
+.rac-tabs button[aria-pressed='true']{background:var(--p);color:var(--i)}
+.rac[data-rac='seasoned'] .rac-tabs button[aria-pressed='true']{background:var(--b);color:var(--t)}
+.rac-rank{padding:.9rem 1rem;align-items:center}
+
+/* The jobs on one side, the page of the one you picked on the other */
+.rac-body{display:grid;grid-template-columns:13rem minmax(0,1fr);border-block:1px solid var(--n)}
+/* With many regulars the page gets long, and the jobs come along. */
+.rac-jobs{position:sticky;top:calc(var(--sl-nav-height,0rem) + .5rem);align-self:start}
+.rac-jobs p{padding:.9rem 1rem .3rem;font-size:.9375rem}
+.rac-jobs button{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;width:100%;min-height:2.6rem;padding:.6rem 1rem;background:none;color:inherit;text-align:left;font-size:1.0625rem}
+.rac-jobs button:hover{box-shadow:inset 4px 0 0 var(--b)}
+.rac-jobs button[aria-pressed='true']{background:var(--b);color:var(--t)}
+.rac-jobs .rac-swap{text-align:right}
+.rac-jobs small{font-size:.9375rem;font-weight:400;white-space:nowrap}
+.rac-job{border-left:1px solid var(--n);display:flex;flex-direction:column;scroll-margin-block:5rem 6rem}
+.sl-markdown-content .rac h3{padding:.9rem 1rem 0;color:inherit;font:800 2rem/1.1 'Anybody Variable',sans-serif;font-variation-settings:'wdth' 125;text-transform:none!important;letter-spacing:0}
+.sl-markdown-content .rac h4{color:inherit;font:800 1.25rem/1.2 'Anybody Variable',sans-serif;text-transform:none!important;letter-spacing:0}
+.rac-about{padding:.4rem 1rem .9rem}
+.rac-about>*+*{margin-top:.5rem}
+/* Somebody you can rent: anybody, or a regular */
+.rac-who{display:grid;grid-template-columns:6rem minmax(0,1fr) auto;gap:.5rem 1rem;align-items:center;padding:.9rem 1rem;border-top:1px solid var(--n);scroll-margin-block:5rem 7rem}
+.rac-photo{grid-row:1/3;align-self:start;display:flex;align-items:flex-end;height:7rem;padding:.4rem;background:#9aa0a0;color:#000;font-size:.9375rem;line-height:1.15}
+.rac-info{grid-column:2/-1;align-self:start}
+.rac-info>*+*{margin-top:.4rem}
+.rac-info dl{display:flex!important;gap:1.3rem}
+.rac-info dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.rac-info dt{max-width:5rem;font-size:.9375rem;line-height:1.15}
+.rac-info dd{font-weight:600;font-size:1.6rem;line-height:1.1}
+/* A list of gear stands out; what a Smuggler or a Driver can do is a text to read. */
+.rac-gear--list{font-weight:600}
+.rac-review{font-style:italic}
+.rac-sub{padding:.6rem 1rem;border-top:1px solid var(--n)}
+.rac-sub b{margin-right:.5rem;font:800 1.0625rem/1 'Anybody Variable',sans-serif}
+.rac [data-rent]{min-width:5.6rem;min-height:2.6rem;padding:0 .9rem;background:var(--b);color:var(--t)}
+.rac [data-rent]:hover:not(:disabled){box-shadow:inset 0 0 0 3px var(--t)}
+.rac [data-rent]:disabled{background:none;color:inherit;box-shadow:inset 0 0 0 1px var(--n);cursor:default}
+/* The way up: painted like the rank it takes you to, always at the foot of the page */
+.rac-up{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.1rem 1rem;margin-top:auto!important;padding:.8rem 1rem;text-align:left}
+.rac-up b{font:800 1.25rem/1.2 'Anybody Variable',sans-serif}
+.rac .rac-up--quality{background:#1f35ff;color:#fff}
+.rac .rac-up--seasoned{background:#000;color:#e3b341}
+.rac-up:hover b{text-decoration:underline}
+
+.sl-markdown-content .rac .rac-accounts h3{font-size:1.25rem;font-variation-settings:'wdth' 100}
+.rac-accounts>:not(h3){margin:.6rem 1rem 0}
+.sl-markdown-content .rac-accounts table{display:table;margin:.6rem 1rem 0;border:0;border-radius:0;background:none;width:calc(100% - 2rem);border-collapse:collapse}
+.sl-markdown-content .rac-accounts :is(th,td){padding:.4rem .6rem .4rem 0!important;border:0;border-bottom:1px solid var(--n)!important;background:none!important;color:inherit!important;text-align:left;font-size:1.0625rem;vertical-align:top}
+.sl-markdown-content .rac-accounts :is(tr,thead){background:none!important}
+.rac-accounts td:first-child{font-weight:600}
+.rac .rac-legal{margin:1.4rem 1rem 1rem;font-size:.9375rem}
+
+.rac-cart{position:sticky;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1.2rem;align-items:center;padding:.6rem 1rem;background:#000;color:#fff;border-top:4px solid var(--b)}
+.rac-cart ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;padding:0;list-style:none}
+.rac-cart li{display:flex;align-items:center;min-height:2.9rem;padding-left:.6rem;border:1px dashed #777;color:#bbb;line-height:1.15}
+.rac-cart li.is-in{padding:0;border:0;background:#fff;color:#000}
+.rac-cart li button{align-self:stretch;min-width:2.4rem;background:none;color:#000;font-size:1.3rem}
+.rac-cart li [data-see]{flex:1;padding:.3rem 0 .3rem .6rem;font-weight:400;font-size:1rem;line-height:1.15;text-align:left}
+.rac-cart li b{display:block}
+.rac-cart li [data-see]:hover b{text-decoration:underline}
+.rac-cart li [data-drop]:hover{background:#000;color:#fff}
+.rac-cart p{width:9.5rem;min-height:3.9rem;font-size:.9375rem;line-height:1.15}
+.rac-cart p b{display:block;font-size:1.5rem}
+
+@container (max-width:38rem){
+.rac-tabs button{padding:.5rem .6rem;font-size:.9375rem}.rac-tabs b{font-size:1.0625rem}
+.rac-body{grid-template-columns:minmax(0,1fr)}
+.rac-jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:static;border-bottom:1px solid var(--n)}.rac-job{border-left:0}
+.rac-jobs div+div{border-left:1px solid var(--n)}
+.rac-jobs p{padding:.6rem .6rem .2rem}.rac-jobs button{padding:.5rem .6rem}
+.rac-who{grid-template-columns:4.6rem minmax(0,1fr) auto;gap:.5rem .7rem}.rac-photo{grid-row:1;height:5.6rem;padding:.3rem}
+.rac-info{grid-column:1/-1}
+.rac-cart{grid-template-columns:minmax(0,1fr);padding:.5rem .6rem}.rac-cart ul{gap:.3rem}.rac-cart li{padding-left:.4rem;font-size:.9375rem}.rac-cart li [data-see]{padding-left:.4rem;font-size:.9375rem}.rac-cart li [data-drop]{min-width:1.7rem}
+.rac-cart p{display:flex;align-items:baseline;gap:.5rem;width:auto;min-height:0}.rac-cart p b{font-size:1.2rem}
+}
+@media(prefers-reduced-motion:reduce){.rac,.rac *{transition:none!important}}

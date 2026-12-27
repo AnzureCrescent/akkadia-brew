@@ -67,12 +67,12 @@ function next(all: Screen[], showing: string[]): Screen {
 }
 
 function draw(s: Screen, shape: string): HTMLElement {
-	// An ad with to: is a link to that page. On that page itself it answers like the others.
-	const link = s.to && s.to !== location.pathname ? s.to : undefined;
+	// An ad with to: is a link to that page, or only on some visits if it has a chance. On that page itself it answers like the others.
+	const link = s.to && s.to !== location.pathname && Math.random() < (s.chance ?? 1) ? s.to : undefined;
 	const el = document.createElement(link ? 'a' : 'button');
 	if (link) el.setAttribute('href', link);
 	else el.setAttribute('type', 'button');
-	el.className = `scr scr-${s.id} ${shape} l-${s.layout ?? 'full'} in`;
+	el.className = `scr scr-${s.id} ${shape} l-${s.layout ?? 'full'}`;
 	const headline = pick(s.id + '-h', s.headline);
 	const line = s.pair ? s.line[s.headline.indexOf(headline)] : pick(s.id + '-s', s.line);
 	const part = (name: string, html?: string) => (html ? `<span class="${name}">${html}</span>` : '');
@@ -88,7 +88,6 @@ function draw(s: Screen, shape: string): HTMLElement {
 		clearTimeout(hide);
 		hide = window.setTimeout(() => el.classList.remove('hit'), 2600);
 	});
-	setTimeout(() => el.classList.remove('in'), 450);
 
 	const live = Object.keys(LIVE).flatMap((name) => [...el.querySelectorAll<HTMLElement>(`[${name}]`)].map((node) => ({ node, says: LIVE[name] })));
 	let n = 0;

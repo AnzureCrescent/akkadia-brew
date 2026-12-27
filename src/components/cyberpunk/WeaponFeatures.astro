@@ -1,0 +1,15 @@
+---
+/** The Special Features of a weapon's stat block (WeaponTable.astro), whose first paragraph follows the label. */
+interface Props {
+	html: string;
+}
+const { html } = Astro.props;
+---
+
+<div class="ab-gunsheet__special">
+	<p>
+		<b>Special Features:</b>{' '}
+		{!html && 'None'}
+	</p>
+	<Fragment set:html={html} />
+</div>

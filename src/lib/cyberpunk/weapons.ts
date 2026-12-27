@@ -1,11 +1,12 @@
 import { getCollection } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
+import { GOES_CHOICES, GOES_ON, type AttachmentGroup } from './plain-weapons';
 
 /** The weapons, weapon attachments and ammunition on /cyberpunk/weapons/ (src/content/cyberpunk/weapons.yaml, attachments.yaml, ammunition.yaml). */
 
-/** The weapon groups. Each is a table on its page (melee.mdx or ranged.mdx); an empty one says "None for now". */
-export const WEAPON_TYPES = ['light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'handguns', 'shoulder-arms', 'archery', 'heavy-weapons', 'heavy-machine-guns', 'light-machine-guns', 'railguns'] as const;
+/** The weapon groups. Each is a heading on its page (melee.mdx or ranged.mdx); an empty one says "None for now". */
+export const WEAPON_TYPES = ['gloves-melee', 'thrown-melee', 'light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'handguns', 'shoulder-arms', 'archery', 'heavy-weapons', 'heavy-machine-guns', 'light-machine-guns', 'railguns'] as const;
 export type WeaponType = (typeof WEAPON_TYPES)[number];
 
 type Kind = 'cpWeapons' | 'cpAttachments' | 'cpAmmunition';
@@ -25,6 +26,35 @@ async function list<K extends Kind>(kind: K, file: string, what: string) {
 	return entries.map((e) => ({ ...e.data, anchor: slugify(e.data.name), html: e.rendered?.html ?? '' }));
 }
 
-export const getWeapons = async (type: WeaponType) => (await list('cpWeapons', 'weapons.yaml', 'weapon')).filter((w) => w.type === type);
-export const getAttachments = () => list('cpAttachments', 'attachments.yaml', 'weapon attachment');
+const pictures = import.meta.glob<{ default: ImageMetadata }>('../../assets/weapons/*.webp', { eager: true });
+
+/** One group of weapons, each with what its stat block says when its data leaves it out. */
+export async function getWeapons(type: WeaponType) {
+	const weapons = await list('cpWeapons', 'weapons.yaml', 'weapon');
+	const picture = (file?: string) => (file ? pictures[`../../assets/weapons/${file}`]?.default : undefined);
+	failOnProblems('src/content/cyberpunk/weapons.yaml', [
+		...weapons.filter((w) => w.picture && !picture(w.picture)).map((w) => `${w.name}: there is no picture ${w.picture} in src/assets/weapons/.`),
+		...weapons.filter((w) => w.picture && !w.alt).map((w) => `${w.name}: its picture has no alt: text.`),
+		...weapons.filter((w) => !w.range && !w.type.endsWith('melee')).map((w) => `${w.name}: a ranged weapon needs its range:.`),
+	]);
+	return weapons
+		.filter((w) => w.type === type)
+		.map((w) => {
+			const melee = w.type.endsWith('melee');
+			return { ...w, melee, image: picture(w.picture), range: w.range ?? 'Melee', slots: w.slots ?? (melee ? 3 : 0) };
+		});
+}
+
+/** What the "For any weapon" filter offers, and the value each one has in data-goes. */
+export const GOES = GOES_CHOICES.map((name) => ({ name, value: slugify(name) }));
+
+/** One group of weapon attachments, each with the filter values of what it goes on. */
+export async function getAttachments(group: AttachmentGroup) {
+	const attachments = await list('cpAttachments', 'attachments.yaml', 'weapon attachment');
+	failOnProblems(
+		'src/content/cyberpunk/attachments.yaml',
+		attachments.flatMap((a) => a.goes.filter((g) => !GOES_ON[g]).map((g) => `${a.name}: goes: ${g} isn't one of ${Object.keys(GOES_ON).join(', ')}.`)),
+	);
+	return attachments.filter((a) => a.group === group).map((a) => ({ ...a, goes: [...new Set(a.goes.flatMap((g) => GOES_ON[g]))].map(slugify).join(' ') }));
+}
 export const getAmmunition = () => list('cpAmmunition', 'ammunition.yaml', 'ammunition');

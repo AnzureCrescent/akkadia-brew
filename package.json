@@ -17,6 +17,7 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/starlight": "^0.43.2",
+    "@fontsource-variable/anybody": "^6.0.1",
     "@fontsource-variable/cinzel": "^5.3.1",
     "@fontsource-variable/crimson-pro": "^5.3.1",
     "@fontsource-variable/exo": "^5.3.1",
@@ -26,6 +27,7 @@
     "@fontsource/alfa-slab-one": "^6.0.0",
     "@fontsource/archivo-black": "^5.3.1",
     "@fontsource/baloo-2": "^6.0.0",
+    "@fontsource/barlow": "^6.0.1",
     "@fontsource/barlow-condensed": "^6.0.0",
     "@fontsource/bowlby-one": "^6.0.0",
     "@fontsource/bungee": "^6.0.0",

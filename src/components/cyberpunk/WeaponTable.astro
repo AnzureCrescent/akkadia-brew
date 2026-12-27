@@ -1,17 +1,51 @@
 ---
 /**
  * One group of weapons (type="light-melee"), in the red, white and black look of the user's weapon sheet: a red header,
- * a white row of numbers and a black bar with its features. A weapon opens to its rules, and a link to #<weapon> opens
- * it. A group with nothing in it says "None for now". The data is src/content/cyberpunk/weapons.yaml (see
- * src/lib/cyberpunk/weapons.ts). CSS: .ab-gun, theme.css section 25.
+ * a white row of numbers and a black bar with its features. Opening a weapon puts its stat block in the row's place:
+ * the picture, if there is one, beside the name and the description, and under them the numbers and rules, each with
+ * its label, in two columns. The search, the filters, folding a group and opening a weapon from a link are in
+ * WeaponTools.astro, and the names are on "On this page" (src/route-middleware.ts). A group with nothing in it says
+ * "None for now". The data is src/content/cyberpunk/weapons.yaml (see src/lib/cyberpunk/weapons.ts). CSS: .ab-gun,
+ * theme.css section 25.
  */
+import { Image } from 'astro:assets';
 import { getWeapons, type WeaponType } from '../../lib/cyberpunk/weapons';
 import { eb } from '../../lib/cyberpunk/hq';
+import Special from './WeaponFeatures.astro';
 
 interface Props {
 	type: WeaponType;
 }
-const weapons = await getWeapons(Astro.props.type);
+/** Both of a weapon with two ways to use it, short for its row: "4d6, or 5d6 charged" is 4d6/5d6. */
+const short = (value: string | number, sign = '/') => {
+	const both = String(value).split(/, (?:or )?/);
+	return both.length === 1 ? value : both.map((v) => v.match(/^\d+(d\d+)?/)?.[0] ?? v.replace(/ [a-z].*$/, '')).join(sign);
+};
+
+type Field = [label: string, value: string | number];
+/** The left column ends before Concealable or, when the features are long, before them, so both come out about as tall.
+ * The longest features go under the two columns, at full width. */
+const LONG = 250;
+const LONGEST = 900;
+
+const weapons = (await getWeapons(Astro.props.type)).map((w) => {
+	// One array per line of the block. The fields a weapon doesn't have are left out.
+	const numbers: Field[][] = [
+		[['Cost', `${eb(w.cost)} (${w.rarity.replace('V.', 'Very')})`]],
+		[['Class', w.class], ['Skill', w.skill], ['Range', w.range]],
+		[['Damage', w.damage], ['Capacity', w.capacity], ['ROF', w.rof], ['Hands', w.hands]],
+		[...(w.body ? [['Minimum BODY', w.melee ? w.body : `${w.body}, unless mounted`] as Field] : []), ...(w.reload ? [['Reload', w.reload] as Field] : [])],
+		[['Alt. Firing Modes', w.modes]],
+	];
+	const extras: Field[][] = [
+		[['Concealable', w.conceal ? 'Yes' : 'No']],
+		[['Slots', w.slots], ['Attachments', w.attachments], ['Mods', w.mods]],
+	];
+	const length = w.html.replace(/<[^>]+>/g, '').length;
+	const under = length > LONGEST;
+	const long = !under && length > LONG + (w.body ? 80 : 0);
+	return { ...w, under, left: (long ? [...numbers, ...extras] : numbers).filter((line) => line.length > 0), right: long ? [] : extras };
+});
 ---
 
 {
@@ -30,15 +64,15 @@ const weapons = await getWeapons(Astro.props.type);
 				<span>Cost</span>
 			</div>
 			{weapons.map((w) => (
-				<details class="ab-gun__item" id={w.anchor}>
+				<details class="ab-gun__item" id={w.anchor} data-hands={`${w.hands}`.match(/\d/g)?.join(' ')} data-cost={w.cost} data-conceal={w.conceal ? '' : undefined}>
 					<summary>
 						<span class="ab-gun__row">
 							<span class="ab-gun__name">{w.name}</span>
-							<span data-l="Skill">{w.skill}</span>
-							<span data-l="Damage">{w.damage}</span>
-							<span data-l="Magazine">{w.magazine}</span>
-							<span data-l="Rate of Fire">{w.rof}</span>
-							<span data-l="Hands">{w.hands}</span>
+							<span data-l="Skill">{short(w.skill, ' / ')}</span>
+							<span data-l="Damage">{short(w.damage)}</span>
+							<span data-l="Magazine">{w.capacity === 'N/A' ? '—' : w.capacity}</span>
+							<span data-l="Rate of Fire">{short(w.rof)}</span>
+							<span data-l="Hands">{short(w.hands)}</span>
 							<span data-l="Concealed">{w.conceal ? 'Yes' : 'No'}</span>
 							<span data-l="Cost">
 								<span>{eb(w.cost)}</span>
@@ -48,24 +82,46 @@ const weapons = await getWeapons(Astro.props.type);
 						<span class="ab-gun__bar">
 							<b>Alt. Fire Modes &amp; Special Features:</b> {w.features}
 						</span>
+						<span class="ab-gun__close">
+							<span class="sr-only">Close {w.name}</span>
+							<span aria-hidden="true">−</span>
+						</span>
 					</summary>
-					<div class="ab-gun__body">
-						<Fragment set:html={w.html} />
+					<div class="ab-gunsheet">
+						<div class="ab-gunsheet__head">
+							{w.image && <Image src={w.image} alt={w.alt ?? ''} width={700} />}
+							<div>
+								<h3>{w.name}</h3>
+								{w.credit && <p class="ab-gunsheet__credit">({w.credit})</p>}
+								{w.lore?.split(/\n\s*\n/).map((p) => (
+									<p class="ab-gunsheet__lore">{p}</p>
+								))}
+							</div>
+						</div>
+						<div class="ab-gunsheet__stats">
+							{[w.left, w.right].map((lines, column) => (
+								<div>
+									{lines.map((line) => (
+										<p>
+											{line.map(([label, value], i) => (
+												<Fragment>
+													{/* A short one stays on one line, so a label is never left without its number. */}
+													<span class:list={[String(value).length < 26 && 'ab-gunsheet__short']}>
+														<b>{label}:</b> {value}
+														{i < line.length - 1 && <span class="ab-gunsheet__dot">&nbsp;•</span>}
+													</span>{' '}
+												</Fragment>
+											))}
+										</p>
+									))}
+									{column === 1 && !w.under && <Special html={w.html} />}
+								</div>
+							))}
+							{w.under && <Special html={w.html} />}
+						</div>
 					</div>
 				</details>
 			))}
 		</div>
 	)
 }
-
-<script>
-	const openFromHash = () => {
-		const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-		if (target instanceof HTMLDetailsElement && target.closest('[data-weapon-table]')) {
-			target.open = true;
-			target.scrollIntoView({ block: 'start' });
-		}
-	};
-	window.addEventListener('hashchange', openFromHash);
-	openFromHash();
-</script>

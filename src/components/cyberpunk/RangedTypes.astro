@@ -1,0 +1,69 @@
+---
+/**
+ * The plain ranged weapons (src/lib/cyberpunk/plain-weapons.ts), in the look of the weapon sheet (WeaponTable.astro)
+ * and with nothing to open. show="clips" is their Clip Chart. CSS: .ab-gun--plain and .ab-gun--clips, theme.css section 25.
+ */
+import { RANGED_TYPES } from '../../lib/cyberpunk/plain-weapons';
+import { eb } from '../../lib/cyberpunk/hq';
+
+interface Props {
+	show?: 'weapons' | 'clips';
+}
+const { show = 'weapons' } = Astro.props;
+---
+
+{
+	show === 'clips' ? (
+		<div class="ab-gun ab-gun--clips">
+			<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
+				<span>Type</span>
+				<span>Standard</span>
+				<span>Extended</span>
+				<span>Drum</span>
+			</div>
+			{RANGED_TYPES.filter((t) => t.shots !== null).map((t) => (
+				<div class="ab-gun__row">
+					<span class="ab-gun__name">{t.name}</span>
+					<span data-l="Standard">{t.shots}</span>
+					<span data-l="Extended">{t.extended}</span>
+					<span data-l="Drum">{t.drum}</span>
+				</div>
+			))}
+		</div>
+	) : (
+		<div class="ab-gun ab-gun--plain">
+			<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
+				<span>Weapon Type</span>
+				<span>Weapon Skill</span>
+				<span>Single Shot Damage</span>
+				<span>Standard Magazine</span>
+				<span>Rate of Fire</span>
+				<span>Hands Required</span>
+				<span>Can it be Concealed</span>
+				<span>Cost</span>
+			</div>
+			{RANGED_TYPES.map((t) => (
+				<div class="ab-gun__item">
+					<div class="ab-gun__row">
+						<span class="ab-gun__name">{t.name}</span>
+						<span data-l="Skill">{t.skill}</span>
+						<span data-l="Damage">{t.damage}</span>
+						<span data-l="Magazine">
+							{t.shots ?? 'N/A'} ({t.ammo})
+						</span>
+						<span data-l="Rate of Fire">{t.rof}</span>
+						<span data-l="Hands">{t.hands}</span>
+						<span data-l="Concealed">{t.conceal ? 'Yes' : 'No'}</span>
+						<span data-l="Cost">
+							<span>{eb(t.cost)}</span>
+							<span>({t.rarity})</span>
+						</span>
+					</div>
+					<div class="ab-gun__bar">
+						<b>Alt. Fire Modes &amp; Special Features:</b> {t.features}
+					</div>
+				</div>
+			))}
+		</div>
+	)
+}

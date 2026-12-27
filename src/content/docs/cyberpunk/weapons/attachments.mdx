@@ -1,13 +1,58 @@
 ---
 title: Weapon attachments
-description: The server's own weapon attachments for Cyberpunk RED, with their costs.
-tableOfContents: false
+description: The server's own weapon attachments and Rebuilds for Cyberpunk RED, with their costs and slots.
 ---
 
-import ItemTable from '~/components/cyberpunk/ItemTable.astro';
+import AttachmentTable from '~/components/cyberpunk/AttachmentTable.astro';
+import RangedTypes from '~/components/cyberpunk/RangedTypes.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
 
-{/* The rows come from src/content/cyberpunk/attachments.yaml. */}
+{/* The attachments come from src/content/cyberpunk/attachments.yaml, and the Clip Chart from src/lib/cyberpunk/plain-weapons.ts. */}
 
-Open a row to read its rules.
+Every non-Exotic weapon has three Attachment Slots. You can combine attachments that go in the same place, but you pay the slots of both. The same attachment twice does nothing. They’re made for specific types of weapons, and can’t be easily moved to another type.
 
-<ItemTable show="attachments" />
+Open an attachment to read its rules.
+
+<WeaponTools show="attachments" />
+
+## Rebuilds
+
+A Rebuild turns a gun into another kind of gun, like a Power, Smart or Tech Weapon. It doesn’t take any Attachment Slots, not even on an Exotic weapon. Installing or uninstalling one takes 1 hour, and a weapon can only have one.
+
+<AttachmentTable group="rebuilds" />
+
+## Sights and scopes
+
+The bonuses of different sights add up.
+
+<AttachmentTable group="sights-and-scopes" />
+
+## Links and targeting
+
+<AttachmentTable group="links-and-targeting" />
+
+## Muzzle
+
+<AttachmentTable group="muzzle" />
+
+## Magazines
+
+<AttachmentTable group="magazines" />
+
+## Underbarrel and bayonets
+
+<AttachmentTable group="underbarrel-and-bayonets" />
+
+## Handling and carrying
+
+<AttachmentTable group="handling-and-carrying" />
+
+## Melee weapons
+
+<AttachmentTable group="melee-weapons" />
+
+## Clip Chart
+
+<RangedTypes show="clips" />
+
+<p class="ab-table-note">Some of these are adapted from the Cyberpunk RED core book, Black Chrome, the Edgerunners Mission Kit and other official Cyberpunk RED releases.</p>

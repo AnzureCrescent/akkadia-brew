@@ -1,0 +1,233 @@
+---
+/**
+ * Rent-A-Crew!, as the website somebody in Night City would open. It asks three things in order, and each one has a
+ * single place: how good (the rank tabs, with the price), what for (the jobs on the side), and who (the page of that job:
+ * anybody with the rank's numbers and gear, or one of the regulars). The bar at the bottom keeps who you rented.
+ * Nothing is written in two places: a regular has no numbers here, because they use their own sheet.
+ *
+ * Jobs: src/content/cyberpunk/rent-a-crew.yaml. Regulars: rent-a-crew-people.yaml. Ranks and where "Upgrade" goes:
+ * src/lib/cyberpunk/rent-a-crew.ts. Look: src/styles/rent-a-crew.css.
+ * The rank, the job and the crew are kept on this device. #hacker opens the Hacker, and #jay opens Jay.
+ */
+import '~/styles/rent-a-crew.css';
+import { getHirelings, getPeople, KINDS, PER_JOB, RANKS, upgradeFrom } from '~/lib/cyberpunk/rent-a-crew';
+const [jobs, people] = await Promise.all([getHirelings(), getPeople()]);
+const eb = (n: number) => `${n.toLocaleString('en-US')}eb`;
+const count = (job: string, rank: string) => people.filter((p) => p.job === job && p.rank === rank).length;
+---
+
+<div class="rac not-content" data-rac="green" data-per={PER_JOB}>
+	<div class="rac-bar">
+		<span>rentacrew.nc</span>
+		<span class="rac-swap">{RANKS.map((r) => <span data-for={r.key}>{r.page}</span>)}</span>
+	</div>
+	<div class="rac-top">
+		<p class="rac-logo">Rent-A-Crew!</p>
+		<p class="rac-tag" lang="es">Se renta gente.</p>
+	</div>
+	<div class="rac-tabs" role="group" aria-label="Rank">
+		{RANKS.map((r, i) => <button type="button" data-rank={r.key} data-name={r.name} data-cost={r.cost} data-account={r.account} aria-pressed={String(i === 0)}><b>{r.name}</b> {eb(r.cost)} per job</button>)}
+	</div>
+	<div class="rac-swap rac-rank">{RANKS.map((r) => <p data-for={r.key}>{r.text}</p>)}</div>
+
+	<div class="rac-body">
+		<nav class="rac-jobs" aria-label="Jobs">
+			{
+				KINDS.map((k) => (
+					<div>
+						<p>{k.name}</p>
+						{jobs.filter((j) => j.kind === k.key).map((j) => (
+							<button type="button" data-job={j.anchor} aria-pressed={String(j === jobs[0])}>
+								{j.name}
+								<span class="rac-swap">{RANKS.map((r) => count(j.name, r.key) > 0 && <small data-for={r.key}>{count(j.name, r.key)} {count(j.name, r.key) > 1 ? 'regulars' : 'regular'}</small>)}</span>
+							</button>
+						))}
+					</div>
+				))
+			}
+		</nav>
+
+		{
+			jobs.map((j) => {
+				const regulars = people.filter((p) => p.job === j.name);
+				return (
+					<section class="rac-job" id={j.anchor} data-page={j.anchor} data-title={j.name} tabindex="-1" hidden={j !== jobs[0]}>
+						<h3>{j.name}</h3>
+						<div class="rac-about" set:html={j.body} />
+						<div class="rac-who">
+							<div class="rac-photo">Photo of whoever is free</div>
+							<h4 class="rac-swap">{RANKS.map((r) => <span data-for={r.key}>Any {r.name} {j.name}</span>)}</h4>
+							<button type="button" data-rent={j.name}>Rent</button>
+							<div class="rac-info">
+								<div class="rac-swap">
+									{RANKS.map((r) => (
+										<dl data-for={r.key}>
+											<div><dt>Combat Number</dt><dd>{r.combat}</dd></div>
+											<div><dt>HP</dt><dd>{r.hp}</dd></div>
+											<div><dt>SP</dt><dd>{r.sp}</dd></div>
+											<div><dt>MOVE and BODY</dt><dd>{r.move}</dd></div>
+										</dl>
+									))}
+								</div>
+								{j.skills && <p>Skills: {j.skills}</p>}
+								{RANKS.map((r) => <div class:list={['rac-gear', !j[r.key].trim().endsWith('.') && 'rac-gear--list']} data-for={r.key} set:html={j.html?.[r.key] ?? j[r.key]} />)}
+							</div>
+						</div>
+						{RANKS.map((r) => {
+							const here = regulars.filter((p) => p.rank === r.key);
+							return (
+								<div class="rac-regulars" data-for={r.key}>
+									<p class="rac-sub"><b>Regulars</b> {here.length ? 'They come with their own gear and their own numbers.' : `No ${r.name} ${j.name} has a profile yet.`}</p>
+									{here.map((p) => (
+										<div class="rac-who" id={p.anchor} data-person={p.name}>
+											<div class="rac-photo">{p.photo}</div>
+											<h4>{p.name}</h4>
+											<button type="button" data-rent={j.name} data-who={p.name} data-at={p.rank}>Rent {p.name}</button>
+											<div class="rac-info">
+												<p>{p.text}</p>
+												<p class="rac-review">“{p.review}”</p>
+											</div>
+										</div>
+									))}
+								</div>
+							);
+						})}
+						{RANKS.map((r) => {
+							const up = upgradeFrom(r.key, regulars);
+							return up && (
+								<button type="button" class={`rac-up rac-up--${up.to.key}`} data-for={r.key} data-upgrade={up.to.key}>
+									<b>Upgrade to {up.to.name}</b>
+									<span>{up.list ?? `Any ${up.to.name} ${j.name}`}, {eb(up.to.cost)} per job</span>
+								</button>
+							);
+						})}
+					</section>
+				);
+			})
+		}
+	</div>
+
+	<section class="rac-accounts">
+		<h3>Accounts</h3>
+		<p>The app is free, with premium account options. The cost of the account is not deducted from services, as the transaction is between the user and the Hireling.</p>
+		<table>
+			<thead><tr><th>Account</th><th>A month</th><th>Who you can hire each month</th></tr></thead>
+			<tbody>
+				<tr><td>Free</td><td>0eb</td><td>Any number of Green Hirelings, and up to 3 Quality</td></tr>
+				<tr><td>Premium</td><td>100eb</td><td>Any number of Quality Hirelings, and up to 3 Seasoned</td></tr>
+				<tr><td>Ultimate</td><td>200eb</td><td>Any number of Seasoned Hirelings</td></tr>
+			</tbody>
+		</table>
+		<p>With an Ultimate account you can also add up to 5 crew members, who can then use it from their own Agents. This is the best option for players, so the number of characters doesn’t skyrocket.</p>
+		<p>Your crew can hire up to 3 Hirelings for the same job.</p>
+	</section>
+	<p class="rac-legal">Caution: Rent-A-Crew is not liable for any bodily harm a Hireling commits upon their client for payment left unrendered.</p>
+	<div class="rac-cart" aria-live="polite">
+		<ul data-cart></ul>
+		<p data-total></p>
+	</div>
+</div>
+
+<script>
+	const box = document.querySelector<HTMLElement>('[data-rac]');
+	if (box) {
+		/** job is the job's name; who is a regular's. */
+		interface Hire { job: string; rank: string; who?: string }
+		const all = (s: string) => [...box.querySelectorAll<HTMLElement>(s)];
+		const KEY = 'akkadia-rent-a-crew';
+		const per = Number(box.dataset.per);
+		const ranks = new Map(all('[data-rank]').map((b) => [b.dataset.rank!, { name: b.dataset.name!, cost: Number(b.dataset.cost), account: b.dataset.account! }]));
+		const pages = new Map(all('[data-page]').map((s) => [s.dataset.page!, s]));
+		const pageOf = (name: string) => all('[data-page]').find((s) => s.dataset.title === name)?.dataset.page;
+		/** Each regular's rank and job come from the page, so a saved crew follows them if they move up. */
+		const people = new Map(all('[data-who]').map((b) => [b.dataset.who!, { job: b.dataset.rent!, rank: b.dataset.at! }]));
+		const eb = (n: number) => `${n.toLocaleString('en-US')}eb`;
+		let rank = [...ranks.keys()][0];
+		let job = [...pages.keys()][0];
+		let crew: Hire[] = [];
+		try {
+			const v = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+			if (ranks.has(v?.rank)) rank = v.rank;
+			if (pages.has(v?.job)) job = v.job;
+			crew = (v?.crew ?? [])
+				.map((h: Hire) => (h.who ? { who: h.who, ...people.get(h.who) } : h))
+				.filter((h: Hire) => pageOf(h.job) && ranks.has(h.rank))
+				.slice(0, per);
+		} catch {}
+
+		const draw = () => {
+			box.dataset.rac = rank;
+			for (const b of all('[data-rank]')) b.setAttribute('aria-pressed', String(b.dataset.rank === rank));
+			for (const b of all('[data-job]')) b.setAttribute('aria-pressed', String(b.dataset.job === job));
+			for (const [id, s] of pages) s.hidden = id !== job;
+			const full = crew.length >= per;
+			for (const b of all('[data-rent]') as HTMLButtonElement[]) {
+				const mine = !!b.dataset.who && crew.some((h) => h.who === b.dataset.who);
+				b.disabled = full || mine;
+				b.textContent = mine ? 'Rented' : full ? 'Crew full' : b.dataset.who ? `Rent ${b.dataset.who}` : 'Rent';
+			}
+			box.querySelector('[data-cart]')!.innerHTML = Array.from({ length: per }, (_, i) => {
+				const h = crew[i];
+				if (!h) return '<li>Nobody</li>';
+				const name = h.who ?? h.job;
+				return `<li class="is-in"><button type="button" data-see="${i}" aria-label="See ${name}"><b>${name}</b> ${ranks.get(h.rank)!.name}${h.who ? ` ${h.job}` : ''}</button><button type="button" data-drop="${i}" aria-label="Send back ${name}">×</button></li>`;
+			}).join('');
+			const premium = crew.some((h) => ranks.get(h.rank)!.account === 'Premium');
+			box.querySelector('[data-total]')!.innerHTML = `<b>${eb(crew.reduce((n, h) => n + ranks.get(h.rank)!.cost, 0))}</b> ${premium ? 'Needs a Premium or Ultimate account' : 'for this job'}`;
+			try {
+				localStorage.setItem(KEY, JSON.stringify({ rank, job, crew }));
+			} catch {}
+		};
+		const soft: ScrollBehavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+		/** Brings the job's page, or one of its regulars, into view if it isn't there already. */
+		const show = (who?: string) => {
+			const page = pages.get(job)!;
+			page.focus({ preventScroll: true });
+			const person = who && all('[data-person]').find((p) => p.dataset.person === who);
+			if (person) person.scrollIntoView({ block: 'nearest', behavior: soft });
+			else if (page.getBoundingClientRect().top > innerHeight * 0.55) page.scrollIntoView({ block: 'center', behavior: soft });
+		};
+
+		box.addEventListener('click', (e) => {
+			const b = (e.target as HTMLElement).closest('button');
+			if (!b) return;
+			const d = b.dataset;
+			let after: (() => void) | undefined;
+			if (d.rank) rank = d.rank;
+			else if (d.job) {
+				job = d.job;
+				after = () => show();
+			} else if (d.upgrade) {
+				rank = d.upgrade;
+				after = () => show(pages.get(job)!.querySelector<HTMLElement>(`[data-for="${rank}"] [data-person]`)?.dataset.person);
+			} else if (d.see) {
+				const h = crew[Number(d.see)];
+				rank = h.rank;
+				job = pageOf(h.job)!;
+				after = () => show(h.who);
+			} else if (d.drop) crew.splice(Number(d.drop), 1);
+			else if (d.rent && crew.length < per) crew.push(d.who ? { job: d.rent, rank: d.at!, who: d.who } : { job: d.rent, rank });
+			draw();
+			after?.();
+		});
+
+		const go = () => {
+			const id = location.hash.slice(1);
+			const person = id && all('[data-person]').find((p) => p.id === id);
+			if (person) {
+				const who = person.dataset.person!;
+				rank = people.get(who)!.rank;
+				job = pageOf(people.get(who)!.job)!;
+				draw();
+				person.scrollIntoView({ block: 'center' });
+			} else if (pages.has(id)) {
+				job = id;
+				draw();
+				pages.get(id)!.scrollIntoView({ block: 'center' });
+			}
+		};
+		addEventListener('hashchange', go);
+		draw();
+		go();
+	}
+</script>

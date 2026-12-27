@@ -6490,7 +6490,7 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-inv-table--drone .ab-inv-row {
 	grid-template-columns: minmax(9rem, 1.1fr) 6rem 3.25rem 5rem minmax(0, 1.6fr);
 }
-/* So are the weapon attachments, ammunition and gear (ItemTable.astro), with room for what an attachment fits. */
+/* So are the ammunition and gear (ItemTable.astro), with room for the ammo types it comes in. */
 .sl-markdown-content .ab-inv-table--attach .ab-inv-row {
 	grid-template-columns: minmax(10rem, 1.1fr) 6rem minmax(8rem, 1fr) minmax(0, 1.7fr);
 }
@@ -6861,8 +6861,12 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	display: none;
 }
 
-/* 25. Cyberpunk weapons (WeaponTable.astro): the user's weapon sheet, with a red header and lines, white cells and a
-   black bar with each weapon's features. The colours are the sheet's, not the site's. */
+/* 25. Cyberpunk weapons (WeaponTable.astro). Closed, a weapon is a row of the user's weapon sheet, with a red header and
+   lines, white cells and a black bar with its features: those colours are the sheet's, not the site's. Open, its stat
+   block (.ab-gunsheet) takes the row's place: the name and the description beside the picture, and the labelled numbers
+   and rules in two columns under them. The attachments (AttachmentTable.astro) are the same rows, and open to a block
+   (.ab-attsheet) in the cyan, black and red of the user's own. The plain guns and the Clip Chart (RangedTypes.astro) are
+   rows with nothing to open. */
 .sl-markdown-content .ab-gun {
 	--red: #c00a10;
 	background: var(--red);
@@ -6952,28 +6956,274 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	outline: 2px solid var(--ab-link);
 	outline-offset: 2px;
 }
-.sl-markdown-content .ab-gun div.ab-gun__body {
+/* The names too wide for their cell. */
+.sl-markdown-content :is(#acpa-superheavy-sword, #hydrosubsidium-carcharodon-knife) .ab-gun__name {
+	font-size: 0.8125rem;
+}
+.sl-markdown-content .ab-gun--types .ab-gun__row {
+	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.9fr) minmax(0, 0.8fr) minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.1fr);
+}
+.sl-markdown-content .ab-gun--types > .ab-gun__row + .ab-gun__row {
 	margin: 0;
-	padding: 0.9rem 1.1rem 1rem;
+	border-top: 3px solid var(--red);
+}
+.sl-markdown-content .ab-gun details.ab-gun__item {
+	position: relative;
+}
+.sl-markdown-content .ab-gun__item[open] > summary > :not(.ab-gun__close),
+.sl-markdown-content .ab-gun__item:not([open]) > summary > .ab-gun__close {
+	display: none;
+}
+/* Open, the summary is a strip over the name, with the sign that closes it. */
+.sl-markdown-content .ab-gun details.ab-gun__item[open] > summary {
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: 1;
+	height: 3.25rem;
+}
+.sl-markdown-content .ab-gun__close {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	height: 100%;
+	padding-inline-end: 0.75rem;
+	color: var(--ab-ink);
+	font-size: 1.375rem;
+}
+.sl-markdown-content .ab-gun__item[open] > summary:hover > .ab-gun__close {
+	color: var(--ab-acc);
+}
+.sl-markdown-content .ab-gun div.ab-gunsheet {
+	container-type: inline-size;
+	margin: 0;
+	padding: 0.9rem 1rem 1.1rem;
 	background: var(--ab-bg);
 	font-size: 1rem;
-	line-height: 1.6;
+	line-height: 1.5;
 }
-.sl-markdown-content .ab-gun__body > * {
+.sl-markdown-content .ab-gunsheet :is(h3, p, div, b, img) {
 	margin: 0;
 }
-.sl-markdown-content .ab-gun__body > * + * {
-	margin-top: 0.75rem;
+.sl-markdown-content .ab-gunsheet h3 {
+	padding-inline-end: 1.75rem;
+	font-size: 1.375rem;
+	font-weight: 600;
+	line-height: 1.25;
+	text-transform: uppercase;
+	overflow-wrap: break-word;
+}
+.sl-markdown-content .ab-gunsheet p.ab-gunsheet__credit {
+	color: var(--ab-muted);
+	font-size: 0.9375rem;
+	font-style: italic;
+}
+.sl-markdown-content .ab-gunsheet p.ab-gunsheet__lore {
+	margin-top: 0.35rem;
+	font-style: italic;
+}
+/* On a phone it's on top, and leaves room for the sign that closes it. */
+.sl-markdown-content .ab-gunsheet img {
+	display: block;
+	width: calc(100% - 1.75rem);
+	height: auto;
+	max-height: 18rem;
+	margin-bottom: 0.7rem;
+	object-fit: cover;
+	border: 2px solid var(--red);
+}
+.sl-markdown-content .ab-gunsheet div.ab-gunsheet__stats {
+	display: grid;
+	gap: 0.45rem 1.25rem;
+	margin-top: 0.9rem;
+	font-size: 0.9375rem;
+}
+.sl-markdown-content .ab-gunsheet__stats > div > * + * {
+	margin-top: 0.45rem;
+}
+.sl-markdown-content .ab-gunsheet b {
+	color: var(--ab-ink);
+	font-weight: 700;
+}
+.sl-markdown-content .ab-gunsheet__short {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-gunsheet__dot {
+	font-family: system-ui, sans-serif;
+}
+.sl-markdown-content .ab-gunsheet__special > p:first-child,
+.sl-markdown-content .ab-gunsheet__special > p:nth-child(2) {
+	display: inline;
+}
+.sl-markdown-content .ab-gunsheet__special > p:nth-child(n + 3) {
+	margin-top: 0.6rem;
+}
+@container (min-width: 34rem) {
+	.sl-markdown-content .ab-gunsheet__head:has(> img) {
+		display: grid;
+		grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+		gap: 1.1rem;
+		align-items: start;
+	}
+	.sl-markdown-content .ab-gunsheet__head > img {
+		width: 100%;
+		margin: 0;
+	}
+	.sl-markdown-content .ab-gunsheet div.ab-gunsheet__stats {
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+	}
+	.sl-markdown-content .ab-gunsheet__stats > .ab-gunsheet__special {
+		grid-column: 1 / -1;
+	}
+}
+.sl-markdown-content .ab-gun--attach .ab-gun__row {
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 2.5fr) minmax(0, 0.8fr) minmax(0, 1.15fr);
+	text-wrap: balance;
+}
+.sl-markdown-content .ab-gun--attach > .ab-gun__item > .ab-attsheet {
+	margin: 0;
+}
+.sl-markdown-content .ab-gun--attach .ab-gun__item[open] .ab-gun__close {
+	color: #0ff;
+}
+.sl-markdown-content div.ab-attsheet {
+	padding: 0.8rem 1rem 1.1rem;
+	background: #000;
+	color: #0ff;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+.sl-markdown-content .ab-attsheet :is(h3, p, div, b, span) {
+	margin: 0;
+}
+.sl-markdown-content .ab-attsheet h3 {
+	padding-inline-end: 1.75rem;
+	color: #0ff;
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1.3;
+	overflow-wrap: break-word;
+}
+.sl-markdown-content .ab-attsheet :is(b, strong, th) {
+	color: #0ff;
+	font-weight: 700;
+}
+.sl-markdown-content .ab-attsheet__dot {
+	color: #ff3b45;
+}
+.sl-markdown-content .ab-attsheet__slots {
+	white-space: nowrap;
+}
+.sl-markdown-content .ab-attsheet p.ab-attsheet__lore {
+	margin-top: 0.5rem;
+	font-style: italic;
+}
+.sl-markdown-content .ab-attsheet div.ab-attsheet__rules {
+	margin-top: 0.7rem;
+	padding-bottom: 0.9rem;
+	border-bottom: 1px solid #ff3b45;
+}
+.sl-markdown-content .ab-attsheet div.ab-attsheet__rules > * + * {
+	margin-top: 0.7rem;
+}
+.sl-markdown-content .ab-attsheet__rules a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+.sl-markdown-content .ab-attsheet__rules a:hover {
+	color: #fff;
+}
+/* The range table of the Electrothermal Rebuild. */
+.sl-markdown-content .ab-attsheet__rules table {
+	display: table;
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9375rem;
+	font-variant-numeric: tabular-nums;
+}
+.sl-markdown-content .ab-attsheet__rules :is(th, td) {
+	padding: 0.25rem 0.35rem;
+	border: 1px solid #0a5f5f;
+	background: none;
+	text-align: center;
+	vertical-align: middle;
+}
+.sl-markdown-content .ab-gun--clips .ab-gun__row {
+	grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+}
+.sl-markdown-content .ab-gun--clips > .ab-gun__row + .ab-gun__row,
+.sl-markdown-content .ab-gun--plain > .ab-gun__item {
+	margin: 0;
+	border-top: 3px solid var(--red);
+}
+.sl-markdown-content .ab-gun--plain .ab-gun__item > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-gun--plain .ab-gun__bar::after {
+	content: none;
 }
 .sl-markdown-content .ab-gun__none {
 	color: var(--ab-muted);
+}
+.sl-markdown-content :is(.ab-gun, .ab-gun__none, .ab-gun__item)[hidden],
+.sl-markdown-content .sl-heading-wrapper[hidden] {
+	display: none;
+}
+/* The heading of a group folds it (WeaponTools.astro). */
+.sl-markdown-content .sl-heading-wrapper.level-h2:not([hidden]):has(.ab-gunfold) {
+	display: block;
+}
+.sl-markdown-content .sl-heading-wrapper h2:has(.ab-gunfold) {
+	display: block;
+	padding: 0;
+}
+.sl-markdown-content .sl-heading-wrapper.level-h2:has(.ab-gunfold[aria-expanded='false']) {
+	margin-top: 1.5rem;
+	padding-bottom: 0.6rem;
+	border-bottom: 3px solid #c00a10;
+}
+.sl-markdown-content .sl-heading-wrapper:has(.ab-gunfold) + :is(.ab-gun, .ab-gun__none, p),
+.sl-markdown-content .sl-heading-wrapper:has(.ab-gunfold) + p + .ab-gun {
+	margin-top: 0.75rem;
+}
+.ab-gunfold {
+	display: flex;
+	align-items: baseline;
+	gap: 0.75rem;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-align: start;
+	text-transform: inherit;
+	cursor: pointer;
+}
+.ab-gunfold::after {
+	content: '−';
+	margin-inline-start: auto;
+}
+.ab-gunfold[aria-expanded='false']::after {
+	content: '+';
+}
+.ab-gunfold:hover::after {
+	color: var(--ab-acc);
+}
+.ab-gunfold__count {
+	color: var(--ab-muted);
+	font-size: 1rem;
+}
+.sl-markdown-content .sl-heading-wrapper:has(.ab-gunfold) .sl-anchor-link {
+	display: none;
 }
 @media (max-width: 40rem) {
 	.sl-markdown-content .ab-gun__row--head {
 		display: none;
 	}
-	.sl-markdown-content .ab-gun__row {
-		grid-template-columns: 1fr 1fr;
+	.sl-markdown-content .ab-gun .ab-gun__row {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 	.sl-markdown-content .ab-gun__row > .ab-gun__name {
 		grid-column: 1 / -1;
@@ -6987,8 +7237,39 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	.sl-markdown-content .ab-gun__row > span[data-l] {
 		flex-direction: column;
 	}
-	.sl-markdown-content .ab-gun__row > span[data-l]:last-child {
+	.sl-markdown-content .ab-gun__row > span[data-l]:last-child,
+	.sl-markdown-content .ab-gun__row > span[data-l='Examples'] {
 		grid-column: 1 / -1;
+	}
+	.sl-markdown-content .ab-gun .ab-gun__row > span[data-l='Cost'] {
+		flex-flow: row wrap;
+		column-gap: 0.35rem;
+	}
+	.sl-markdown-content .ab-gun--types .ab-gun__row > span[data-l]:last-child,
+	.sl-markdown-content .ab-gun--attach .ab-gun__row > span[data-l]:last-child {
+		grid-column: span 2;
+	}
+	.sl-markdown-content .ab-gun--attach .ab-gun__row > span[data-l='Fits'] {
+		grid-column: 1 / -1;
+	}
+	.sl-markdown-content .ab-gun--clips .ab-gun__row > span[data-l]:last-child {
+		grid-column: auto;
+	}
+	.sl-markdown-content .ab-attsheet__rules table {
+		table-layout: fixed;
+		font-size: 0.75rem;
+	}
+	.sl-markdown-content .ab-attsheet__rules :is(th, td):is(th, td) {
+		min-width: 0;
+		padding: 0.25rem 0.1rem;
+		overflow-wrap: break-word;
+	}
+	.sl-markdown-content .ab-attsheet__rules th:is(th) {
+		font-size: 0.6875rem;
+		letter-spacing: 0;
+	}
+	.sl-markdown-content .ab-attsheet__rules :is(th, td):first-child {
+		width: 21%;
 	}
 	.sl-markdown-content .ab-gun__row > span[data-l]::before {
 		content: attr(data-l);
@@ -7196,10 +7477,6 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 		padding: 0.3rem 0.2rem;
 		font-size: 0.8125rem;
 	}
-}
-/* The one name too wide for its cell (WeaponTable.astro, section 25). */
-.sl-markdown-content #acpa-superheavy-sword .ab-gun__name {
-	font-size: 0.8125rem;
 }
 
 /* 27. Cyberpunk ACPA sheet and catalogue (acpa-sheet.ts, AcpaCatalogue.astro, and the planner's sheet), on the drone

@@ -7,6 +7,7 @@ import { parse } from 'yaml';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import type { Loader } from 'astro/loaders';
+import { ATTACHMENT_GROUPS } from './lib/cyberpunk/plain-weapons';
 import { SECTIONS, TOOL_SECTIONS } from './lib/dnd/gear-sections';
 
 const text = z.string().trim().min(1);
@@ -1214,6 +1215,25 @@ export const collections = {
 		loader: cityList('people'),
 		schema: z.object({ ...cityPin, at: spot.optional(), place: text.optional() }).refine((p) => p.at || p.place, 'Give a person a place or an at.'),
 	}),
+	/** src/content/cyberpunk/rent-a-crew.yaml (see its header): the Hirelings, in src/lib/cyberpunk/rent-a-crew.ts. */
+	cpHirelings: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/rent-a-crew.yaml', ['green', 'quality', 'seasoned']),
+		schema: z.strictObject({
+			name: text,
+			kind: z.enum(['combat', 'support']),
+			skills: text.optional(),
+			green: text,
+			quality: text,
+			seasoned: text,
+			text,
+			html: z.record(z.string(), z.string()).optional(),
+		}),
+	}),
+	/** src/content/cyberpunk/rent-a-crew-people.yaml (see its header): the people with a profile on it. */
+	cpHirelingPeople: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/rent-a-crew-people.yaml'),
+		schema: z.strictObject({ name: text, job: text, rank: z.enum(['green', 'quality', 'seasoned']), photo: text, text, review: text }),
+	}),
 	/** src/content/cyberpunk/gang-upgrades.yaml (see its header): the Gang Upgrades, in src/lib/cyberpunk/hq.ts. */
 	cpGangUpgrades: defineCollection({
 		loader: markdownListLoader('./src/content/cyberpunk/gang-upgrades.yaml'),
@@ -1352,20 +1372,40 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			/** Its group (WEAPON_TYPES in src/lib/cyberpunk/weapons.ts). */
-			type: z.enum(['light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'handguns', 'shoulder-arms', 'archery', 'heavy-weapons', 'heavy-machine-guns', 'light-machine-guns', 'railguns']),
+			type: z.enum(['gloves-melee', 'thrown-melee', 'light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'handguns', 'shoulder-arms', 'archery', 'heavy-weapons', 'heavy-machine-guns', 'light-machine-guns', 'railguns']),
+			/** A file in src/assets/weapons/. */
+			picture: text.optional(),
+			alt: text.optional(),
+			credit: text.optional(),
+			/** Its description, in italics under the name. */
+			lore: text.optional(),
 			cost: z.number().int().positive(),
 			rarity: z.enum(RARITIES),
+			/** Its quality and what it counts as: Excellent Quality Exotic Shotgun. */
+			class: text,
 			/** The Weapon Skill it uses. */
 			skill: text,
-			/** Its single shot damage: dice, or a word such as Varies. */
+			range: text.optional(),
+			/** Its single shot damage: dice, or a word such as EMP. */
 			damage: text,
-			magazine: z.coerce.string(),
-			rof: z.number().int().positive(),
-			hands: z.number().int().min(1).max(2),
+			capacity: z.coerce.string().default('N/A'),
+			/** A number, or both of a weapon with two ways to use it, like 2, or 1 revved. */
+			rof: z.union([z.number().int().positive(), text]),
+			hands: z.union([z.number().int().min(1).max(2), text]),
+			/** The BODY it asks for. */
+			body: z.union([z.number().int().positive(), text]).optional(),
+			/** When it isn't one Action. */
+			reload: text.optional(),
+			/** Alt. Firing Modes. */
+			modes: text.default('None'),
 			conceal: z.boolean(),
-			/** The black bar under it: Alt. Fire Modes & Special Features. */
+			slots: z.number().int().min(0).optional(),
+			attachments: text.default('None'),
+			mods: text.default('None'),
+			/** The black bar on its row: Alt. Fire Modes & Special Features. */
 			features: text,
-			text,
+			/** Its Special Features, in full. */
+			text: text.optional(),
 		}),
 	}),
 
@@ -1374,14 +1414,20 @@ export const collections = {
 		loader: markdownListLoader('./src/content/cyberpunk/attachments.yaml'),
 		schema: z.strictObject({
 			name: text,
-			cost: z.number().int().positive(),
-			rarity: z.enum(RARITIES),
-			/** The weapons it can go on, short, for the table. */
+			group: z.enum(ATTACHMENT_GROUPS),
+			/** What it goes on, for the filter: names from GOES_ON in src/lib/cyberpunk/plain-weapons.ts. */
+			goes: z.array(text).min(1),
+			/** Eurobucks, or in words when it depends on the weapon, and then its rarity is in words too. */
+			cost: z.union([z.number().int().positive(), text]),
+			rarity: text,
+			slots: z.union([z.number().int().nonnegative(), z.string().regex(/^\d/)]).default(1),
+			/** The weapons it can go on. */
 			fits: text,
-			/** One line for the table. */
+			/** The black bar on its row. */
 			summary: text,
+			lore: text.optional(),
 			text,
-		}),
+		}).refine((a) => typeof a.cost === 'string' || RARITIES.some((r) => r === a.rarity), { message: `rarity: must be one of ${RARITIES.join(', ')}` }),
 	}),
 	/** src/content/cyberpunk/ammunition.yaml (see its header): the special ammunition, in src/lib/cyberpunk/weapons.ts. */
 	cpAmmunition: defineCollection({
@@ -1598,6 +1644,7 @@ export const collections = {
 			small: text.optional(),
 			logo: text.optional(),
 			to: z.string().regex(/^\/.+\/$/).optional(),
+			chance: z.number().gt(0).lt(1).optional(),
 			click: text,
 		}),
 	}),

@@ -1,43 +1,601 @@
-# The weapon attachments, on /cyberpunk/weapons/attachments/. Each row opens to its rules. See src/lib/cyberpunk/weapons.ts.
+# The weapon attachments, on /cyberpunk/weapons/attachments/. Each one is a row that opens to its block. See src/lib/cyberpunk/weapons.ts.
 #   name:     the attachment
-#   cost:     eurobucks
+#   group:    the group it shows in (ATTACHMENT_GROUPS in src/lib/cyberpunk/plain-weapons.ts)
+#   goes:     what it goes on, for the "For any weapon" filter: names of plain guns, or groups of them (GOES_ON in src/lib/cyberpunk/plain-weapons.ts)
+#   cost:     eurobucks, or in words when it depends on the weapon
 #   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
-#             Luxury). It is separate from the cost.
-#   fits:     the weapons it can go on, short, for the table
-#   summary:  one line for the table
-#   text:     the rules, starting with the weapons it can go on
-# Text can use *italics*, **bold** and links. Attachments show in the order they are in here.
+#             Luxury), which is separate from the cost. In words too when the cost is.
+#   slots:    the Attachment Slots it takes (1 if left out). With words after the number, like 0, or 1 on an Exotic
+#             weapon, its row shows only the numbers: 0/1.
+#   fits:     the weapons it can go on
+#   summary:  the black bar on its row (What it does)
+#   lore:     its description, in italics (a blank line starts a paragraph; optional)
+#   text:     the rules. Only what the labels above don't say.
+# Text can use *italics*, **bold** and links. Attachments show in the order they are in here, inside their group.
 
-- name: Muzzle Adapter
-  cost: 50
-  rarity: Costly
-  fits: Exotic ranged weapons
-  summary: Gives an Exotic weapon a slot for one muzzle attachment.
+# Rebuilds
+
+- name: Power Rebuild
+  group: rebuilds
+  goes: [Ranged Weapons, Exotic Ranged Weapons]
+  cost: 1000
+  rarity: V. Expensive
+  slots: 0
+  fits: All Ranged Weapons, Exotic ones too
+  summary: Critical Injuries hurt more, and your shots can ricochet
+  lore: |-
+    The whole gun is reinforced to take more strain than it was built for. All of that force goes into the bullet, and a good shot can bounce it off a wall and still hit.
   text: |-
-    **All Exotic Ranged Weapons.** Installing it takes a DV17 Weaponstech Check, and it doesn't need an Attachment Slot. The weapon gains an Attachment Slot that can only be used for muzzle attachments, including ones that normally only go on non-Exotic weapons. A weapon can only have one Muzzle Adapter at a time.
+    The weapon becomes a **Power Weapon**. Whenever it causes a Critical Injury, that injury’s Bonus Damage goes up by 5.
 
-- name: Muzzle Brake
+    You can also ricochet your shots off pieces of cover, to hit a target you’re aware of but couldn’t attack normally because it’s behind cover or out of your line of sight. A ricochet shot takes a -4 penalty to the Attack Check. On an Aimed Shot you ignore that -4, and only take the Aimed Shot penalty. There must be a clear path from the point where it ricochets to the target, and the range is still the distance between you and the target.
+
+    To ricochet a Shotgun Shell, choose a surface within 6 m/yds (3 squares) of you. The spread starts there, in the direction you choose, and attacks every target in a 6 m/yds (3 squares) area. Use common sense: it can’t ricochet behind the surface it bounces off.
+
+- name: Smart Rebuild
+  group: rebuilds
+  goes: [Ranged Weapons, Exotic Ranged Weapons]
+  cost: 1000
+  rarity: V. Expensive
+  slots: 0
+  fits: All Ranged Weapons, Exotic ones too
+  summary: +1 to Ranged Attack Checks, and it can load Improved Smart Ammunition
+  lore: |-
+    Everything inside is taken out and replaced with smart targeting tech, which is what it takes to fire improved gyrojet bullets. It plugs into your brain, and that’s what makes it so accurate.
+  text: |-
+    The weapon becomes a **Smart Weapon**. It can’t go on a weapon that has a [Smartgun Link](#smartgun-link).
+
+    The weapon only works while you’re connected to it with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip). You add +1 to Ranged Attack Checks made with it, whatever it’s loaded with.
+
+    It can also load [Improved Smart Ammunition](/cyberpunk/weapons/ammunition/#improved-smart-ammunition) of every kind it’s able to shoot. With any other ammunition you still have the +1, but none of what the smart bullets do.
+
+- name: Tech Rebuild
+  group: rebuilds
+  goes: [Handguns, Shoulder Arms, Bows & Crossbows, Exotic Ranged Weapons]
+  cost: 1000
+  rarity: V. Expensive
+  slots: 0
+  fits: All Ranged Weapons except Grenade Launchers and Rocket Launchers, Exotic ones too
+  summary: Charge it to shoot through Thin Cover and ignore half of the target’s SP
+  lore: |-
+    The gun is reworked from scratch to hold electromagnetic launch modules. It’s the same technology as a railgun, and it goes through cover.
+  text: |-
+    The weapon becomes a **Tech Weapon**. It has a scope that shows you simple outlines of the targets behind Thin Cover.
+
+    You can give up your Move Action to charge the weapon. It stays charged until it’s fired, or until 60 seconds (20 Rounds) pass.
+
+    While it’s charged, its next non-explosive attack is ROF1, can go through Thin Cover, and ignores half of the target’s SP (round up) on a hit. Cover you shoot through doesn’t lose HP, because the holes are too small to damage it.
+
+- name: Laser Rebuild
+  group: rebuilds
+  goes: [Handguns, Shoulder Arms, Exotic Ranged Weapons]
+  cost: 1000
+  rarity: Luxury
+  slots: 0
+  fits: All Ranged Weapons that fire bullets or slugs, Exotic ones too
+  summary: Silent, invisible, runs on batteries, and overcharges for +1 to hit
+  lore: |-
+    A kit of essential components critical for turning standard ballistic weaponry into laser weaponry. While planetside use is uncommon due to the high cost for a relatively small benefit, there are benefits which in some cases make laser weapons worth the price. Laser weapons are completely silent, leave no trace of being fired and their batteries are compatible with one another - being an excellent choice for assassinations.
+  text: |-
+    Attaching it requires a DV17 Weaponstech Check and additional materials with a cost equal to the Price Category of the weapon it’s being installed in.
+
+    The weapon now uses battery packs as ammunition. They cost 50eb (Costly) each and recharge in 1 hour. The number of batteries is equal to the weapon’s capacity divided by the base capacity of weapons of that type (minimum 1 battery). For example, a Very Heavy Pistol with a Drum Magazine requires 4 batteries: its capacity of 28 divided by 8 is 3.5, which rounds up to 4.
+
+    You may overcharge the weapon until the end of your Turn. All attacks made with it then consume twice as many charges from the magazine, and have a +1 bonus to the Attack Check. If the weapon suffers a Critical Failure while overcharged, it becomes Damaged. If it was already Damaged, it Malfunctions instead.
+
+    Attacks made with the weapon are silent, and completely invisible to anyone without Low Light / Infrared / UV cyberware (or similar gear). The weapon has +1 on all rolls in the vacuum of space, and is considered Poor Quality when used underwater.
+
+- name: Magnetic Rebuild
+  group: rebuilds
+  goes: [Handguns, Shoulder Arms, Exotic Ranged Weapons]
+  cost: 1000
+  rarity: Luxury
+  slots: 0
+  fits: All Ranged Weapons that fire bullets, slugs or shells, Exotic ones too
+  summary: Reroll damage dice that come up 1, and Critical Injuries ablate more armor
+  lore: |-
+    A standard modification set for turning conventional ballistics into magnetic ballistics - also known as mag-ballistics or “magball” on The Street. Bullets fired from magnetic weapons have chaotic trajectories on impact, often rending their target with exceptional brutality. Each bullet fired is accompanied by a loud, distinctive noise - whenever you use your magnetic street sweeper, the neighbourhood knows it.
+  text: |-
+    Attaching it requires a DV17 Weaponstech Check and additional materials with a cost equal to the Price Category of the weapon it’s being installed in.
+
+    When you roll damage with this weapon, you may reroll all the damage dice that rolled a 1, and must keep the new rolls. For each Critical Injury an attack with this weapon causes, the attack ablates an additional point of the target’s armor.
+
+- name: Plasma Rebuild
+  group: rebuilds
+  goes: [Handguns, Shoulder Arms, Exotic Ranged Weapons]
+  cost: 1000
+  rarity: Luxury
+  slots: 0
+  fits: All Ranged Weapons that fire bullets, slugs or shells, Exotic ones too
+  summary: Runs on batteries, and spends twice as many charges for +1d6 damage
+  lore: |-
+    A combination between Magnetic and Laser weaponry that shoots streams of ionised gas through a focused magnetic field. “Beamers”, as they are colloquially known, are all-rounders - while they don’t excel in any one domain, they are a solid choice against a multitude of targets. The searing blasts leave retina flashes even through closed eyelids and extensive usage produces a lingering smell of burnt ozone.
+  text: |-
+    Attaching it requires a DV17 Weaponstech Check and additional materials with a cost equal to the Price Category of the weapon it’s being installed in.
+
+    The weapon now uses battery packs as ammunition. They cost 50eb (Costly) each and recharge in 1 hour. The number of batteries is equal to the weapon’s capacity divided by the base capacity of weapons of that type (minimum 1 battery). For example, a Very Heavy Pistol with a Drum Magazine requires 4 batteries: its capacity of 28 divided by 8 is 3.5, which rounds up to 4.
+
+    Whenever you make an attack with this weapon, you may have it deal an additional 1d6 damage by consuming twice as many charges. On Autofire, you roll that die with the others, before multiplying.
+
+- name: Electrothermal Enhancement (ETE) Rebuild
+  group: rebuilds
+  goes: [Handguns, Shoulder Arms, Exotic Ranged Weapons]
+  cost: Twice the weapon’s cost
+  rarity: one Price Category over the weapon’s, and at least V. Expensive
+  slots: 0
+  fits: All non-explosive Ranged Weapons except Bows and Crossbows
+  summary: Roll damage twice and keep the best, with twice the range, but no Autofire
+  lore: |-
+    A physics-overcoming classic, and a staple of the 4th Corporate War. Electrothermal technology uses modified munitions which are identically sized to their gunpowder counterparts, but employ an electrical charge and liquid propellants. This fluid can be a variety of things, such as methanol or water, but the real kicker is when it gets flash-fired with around 100,000 amps. This causes incredible and instantaneous combustion, momentarily generating plasma inside the barrel, accelerating bullets to somewhat absurd velocities.
+
+    However, this requires a full reconstruction of the firearm, as the expanding gases, sheer heat, and electrical surge need to be contained and insulated. Yet, ET enhancement can provide a sizable increase to range and damage, around 50% or higher, and — depending on the intricacy of the original weapon — can cost only a few hundred eurobucks. Presuming you can find any night market selling it openly without risking corporate intervention, and can afford the extra ammunition expenditures.
+  text: |-
+    For an Excellent Quality Assault Rifle, which costs 1,000eb, this attachment would be 2,000eb (Luxury).
+
+    When installed, the weapon becomes incapable of Autofire or any form of Burst Fire, if it wasn’t already, and any BODY requirement it has is increased by one (BODY 10 becomes BODY 11).
+
+    All ETE weapons have a battery pack that needs to be replaced after 20 shots and recharges in 1 hour. Each one costs 100eb (Premium). Ammunition for an ETE weapon costs twice as much, and its Price Category goes up by one: Basic is 20eb (Everyday), Armor-Piercing is 200eb (Expensive), and so on.
+
+    When you deal damage with an ETE weapon, you roll all of the damage twice and use the higher total. An Assault Rifle, for example, rolls 5d6 two times and keeps the best one.
+
+    ETE weapons also use their own Single Shot DV range table. It’s the normal one with every distance doubled, and the same DVs.
+
+    <table>
+    <thead><tr><th>Distance (m/yds)</th><th>Pistol</th><th>SMG</th><th>Shotgun (Slug)</th><th>Assault Rifle</th><th>Sniper Rifle</th></tr></thead>
+    <tbody>
+    <tr><td>0–12</td><td>13</td><td>15</td><td>13</td><td>17</td><td>30</td></tr>
+    <tr><td>13–25</td><td>15</td><td>13</td><td>15</td><td>16</td><td>25</td></tr>
+    <tr><td>26–50</td><td>20</td><td>15</td><td>20</td><td>15</td><td>25</td></tr>
+    <tr><td>51–100</td><td>25</td><td>20</td><td>25</td><td>13</td><td>20</td></tr>
+    <tr><td>101–200</td><td>30</td><td>25</td><td>30</td><td>15</td><td>15</td></tr>
+    <tr><td>201–400</td><td>30</td><td>25</td><td>35</td><td>20</td><td>16</td></tr>
+    <tr><td>401–800</td><td>N/A</td><td>30</td><td>N/A</td><td>25</td><td>17</td></tr>
+    <tr><td>801–1,600</td><td>N/A</td><td>N/A</td><td>N/A</td><td>30</td><td>20</td></tr>
+    </tbody>
+    </table>
+
+# Sights and scopes
+
+- name: Laser Sight
+  group: sights-and-scopes
+  goes: [Ranged Weapons]
   cost: 500
   rarity: Expensive
-  fits: Weapons with Autofire or Suppressive Fire
-  summary: +1 to Autofire and Suppressive Fire Checks.
+  fits: All non-Exotic Ranged Weapons
+  summary: +1 to Single Shots and Aimed Shots up to 12 m/yds
+  lore: |-
+    A precise laser dot that helps you up close and fades over longer distances.
   text: |-
-    **All non-Exotic Ranged Weapons that can use Autofire or Suppressive Fire.** You add +1 to Autofire and Suppressive Fire Checks made with the weapon. It can't be combined with other muzzle attachments, such as a Silencer, and its bonus doesn't stack with a Gas Vent or a Vertical Grip.
+    You add +1 to your Check when you attack a target up to 12 m/yds away with a Single Shot or an Aimed Shot.
+
+- name: Short Scope
+  group: sights-and-scopes
+  goes: [Ranged Weapons, Exotic Ranged Weapons]
+  cost: 500
+  rarity: Expensive
+  fits: Any Ranged Weapon
+  summary: +1 to Single Shots and Aimed Shots up to 12 m/yds, in two hands
+  lore: |-
+    Adds a small holographic scope to the weapon, improving its close-range accuracy.
+  text: |-
+    You add +1 to your Check when you attack a target up to 12 m/yds away with a Single Shot or an Aimed Shot, as long as you’re wielding the weapon in two hands. A One-Handed weapon can still be used in one hand, just without the bonus.
+
+- name: Red Dot Sight
+  group: sights-and-scopes
+  goes: [Ranged Weapons]
+  cost: 500
+  rarity: Expensive
+  fits: All non-Exotic Ranged Weapons
+  summary: +1 to Single Shots and Aimed Shots at 13 to 50 m/yds
+  lore: |-
+    A red dot reflected by an LED. Perfect for mid-range combat, but not much help up close or far away.
+  text: |-
+    You add +1 to your Check when you attack a target between 13 and 50 m/yds away with a Single Shot or an Aimed Shot.
+
+- name: Holographic Sight
+  group: sights-and-scopes
+  goes: [Ranged Weapons]
+  cost: 500
+  rarity: Expensive
+  fits: All non-Exotic Ranged Weapons
+  summary: +1 to Single Shots, Aimed Shots and Burst Fire at 13 to 50 m/yds
+  lore: |-
+    A sight with a holographic reticle that magnifies 1.5 times. Perfect for mid-range combat, but not much help up close or far away.
+  text: |-
+    You add +1 to your Check when you attack a target between 13 and 50 m/yds away with a Single Shot, an Aimed Shot or Burst Fire.
+
+- name: Long Scope
+  group: sights-and-scopes
+  goes: [Ranged Weapons, Exotic Ranged Weapons]
+  cost: 500
+  rarity: Expensive
+  fits: Any Ranged Weapon
+  summary: +1 to Single Shots and Aimed Shots at 13 to 50 m/yds, in two hands
+  lore: |-
+    A tried and true item, long scopes are optics designed to assist at mid-range without compromising usability.
+  text: |-
+    You add +1 to your Check when you attack a target between 13 and 50 m/yds away with a Single Shot or an Aimed Shot, as long as you’re wielding the weapon in two hands. A One-Handed weapon can still be used in one hand, just without the bonus.
+
+    While this is attached to a weapon, it can’t be concealed under clothing.
+
+- name: Sniping Scope
+  group: sights-and-scopes
+  goes: [Ranged Weapons]
+  cost: 100
+  rarity: Premium
+  fits: All non-Exotic Ranged Weapons
+  summary: +1 to Single Shots and Aimed Shots from 51 m/yds on
+  text: |-
+    Through this scope you can see detail up to 800 m/yds away. You add +1 to your Check when you attack a target 51 m/yds away or further with a Single Shot or an Aimed Shot. It doesn’t stack with [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics).
+
+- name: Infrared Nightvision Scope
+  group: sights-and-scopes
+  goes: [Ranged Weapons]
+  cost: 500
+  rarity: Expensive
+  fits: All non-Exotic Ranged Weapons
+  summary: No penalties for darkness, smoke or fog
+  text: |-
+    When a target is obscured by darkness, smoke, fog and the like, the penalties for firing at it drop to 0.
+
+    The scope lets you tell hot meat from cold metal, and nothing more precise than that. You can’t read the brand of someone’s Cyberarm from far away, for example, or see what’s hidden inside it.
+
+- name: Smart Scope
+  group: sights-and-scopes
+  goes: [Ranged Weapons]
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  fits: All non-Exotic Ranged Weapons
+  summary: Two Option Slots for Cybereye options
+  text: |-
+    It has two Option Slots for [Cybereye options](/cyberpunk/cyberware/cyberoptics/), and you get their benefits through the weapon. Every option counts as if it were paired, and costs the same as installing it once in a Cybereye.
 
 - name: Smartlink Scope
+  group: sights-and-scopes
+  goes: [Ranged Weapons, Exotic Ranged Weapons]
   cost: 3000
   rarity: V. Expensive
-  fits: Any ranged weapon with a slot for it
-  summary: +1 to Ranged Attack Checks, with no cyberware needed.
+  fits: All non-Exotic Ranged Weapons, and Exotic ones with a compatible slot
+  summary: +1 to Ranged Attack Checks, with no cyberware needed
+  lore: |-
+    An advanced electronic targeting scope that provides computerized targeting assistance without requiring a direct neural connection. Originally developed for personnel unable or unwilling to undergo cybernetic augmentation, it provides much of the functionality of a conventional Smartgun Link in a self-contained package.
   text: |-
-    **All non-Exotic Ranged Weapons, and Exotic Ranged Weapons with a compatible Attachment Slot.** An advanced electronic targeting scope that provides computerized targeting assistance without requiring a direct neural connection. Originally developed for personnel unable or unwilling to undergo cybernetic augmentation, it provides much of the functionality of a conventional Smartgun Link in a self-contained package.
+    You add +1 to Ranged Attack Checks made with the weapon. This doesn’t stack with the bonus from a [Smartgun Link](#smartgun-link). Unlike a Smartgun Link, the scope doesn’t need any cyberware to work, and it doesn’t make the weapon a Smartgun.
 
-    You add +1 to Ranged Attack Checks made with the weapon. This doesn't stack with the bonus from a Smartgun Link. Unlike a Smartgun Link, the scope doesn't need any cyberware to work, and it doesn't make the weapon a Smartgun.
+# Links and targeting
+
+- name: Smartgun Link
+  group: links-and-targeting
+  goes: [Ranged Weapons]
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  fits: All non-Exotic Ranged Weapons
+  summary: +1 to Ranged Attack Checks while you’re connected to it
+  text: |-
+    A weapon with one of these is a Smartgun. Installing or uninstalling it takes an hour.
+
+    You add +1 to Ranged Attack Checks made with a Smartgun while you’re connected to it, with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip). Both of them need a [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link).
+
+    A Subdermal Grip connects by itself to the Smartgun you’re holding. Interface Plugs can be plugged in while you draw the Smartgun into a free hand, as long as they aren’t already plugged into something else. If you’re disarmed, the cables come loose without breaking, and with the Smartgun back in your hand, plugging them in again isn’t an Action.
+
+- name: Ammo Skip System
+  group: links-and-targeting
+  goes: [Pistols, Shoulder Arms]
+  cost: 100
+  rarity: Premium
+  fits: All non-Exotic Pistols, Shotguns and Rifles
+  summary: Holds three magazines, and swaps to another ammo type once per Turn
+  text: |-
+    This system allows you to switch your currently loaded ammo type at a moment’s notice, and requires a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip), or linked [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs), to use.
+
+    It can hold three magazines at a time, each with a different ammo type. You can’t load two or more magazines of the same type into it. Once per Turn you can command your linked Agent to swap the currently loaded magazine with another one of them.
+
+    You can’t use an Extended or Drum Magazine while the Ammo Skip System is attached.
+
+- name: Desperado Link (SMG)
+  group: links-and-targeting
+  goes: [SMGs]
+  cost: 500
+  rarity: Expensive
+  fits: SMGs and Heavy SMGs with an Autofire rating of 3
+  summary: Fires two SMGs at once, with +1 to their Autofire rating
+  text: |-
+    This weapon attachment is bought in pairs, and must be connected to two different SMGs. It must be connected to you with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) or [Subdermal Grips](/cyberpunk/cyberware/neuralware/#subdermal-grip), which can also connect the weapons to a Smartgun Link. Both of them need a [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link).
+
+    While you’re wielding both linked SMGs, you can spend an Action to make an Autofire attack that increases the Autofire rating of the weapons by 1 (maximum 4). Both weapons expend 10 bullets. Both weapons must be Excellent Quality and/or Smartgun Linked to receive the bonus to this Attack Check.
+
+    If either gun is loaded with ammunition that would lower its Autofire rating, the rating is lowered by 1 step. If the guns have different ammunition, apply the effects of both.
+
+- name: Advanced Desperado Link (SMG)
+  group: links-and-targeting
+  goes: [SMGs]
+  cost: 3000
+  rarity: Luxury
+  fits: SMGs and Heavy SMGs
+  summary: Fires two SMGs at once, with +2 to their Autofire rating
+  text: |-
+    It works like the [Desperado Link](#desperado-link-smg), but increases the Autofire rating of the guns by 2 (maximum 5).
 
 - name: Dorado Industries Targeting System
+  group: links-and-targeting
+  goes: [Handguns]
   cost: 1000
   rarity: Expensive
-  fits: Handguns
-  summary: +1d6 damage on easy shots and against anyone who dodges, -1d6 on hard ones.
+  fits: All non-Exotic Ranged Weapons fired with the Handgun Skill
+  summary: +1d6 damage on easy shots and against anyone who dodges, -1d6 on hard ones
   text: |-
-    **All non-Exotic Ranged Weapons fired with the Handgun Skill.** The weapon deals an extra 1d6 damage when the DV to hit your target is 13 or lower, before any Aimed Shot penalty, or when the target tries to evade the attack. When the DV is 16 or higher and the target doesn't try to evade, it deals 1d6 less damage instead.
+    The weapon deals an extra 1d6 damage when the DV to hit your target is 13 or lower, before any Aimed Shot penalty, or when the target tries to evade the attack. When the DV is 16 or higher and the target doesn’t try to evade, it deals 1d6 less damage instead.
+
+# Muzzle
+
+- name: Muzzle Adapter
+  group: muzzle
+  goes: [Exotic Ranged Weapons]
+  cost: 50
+  rarity: Costly
+  slots: 0
+  fits: All Exotic Ranged Weapons
+  summary: Gives an Exotic weapon a slot for one muzzle attachment
+  text: |-
+    Installing it takes a DV17 Weaponstech Check. The weapon gains an Attachment Slot that can only be used for muzzle attachments, including ones that normally only go on non-Exotic weapons. A weapon can only have one Muzzle Adapter at a time.
+
+- name: Muzzle Brake
+  group: muzzle
+  goes: [Autofire Weapons]
+  cost: 500
+  rarity: Expensive
+  fits: All non-Exotic Ranged Weapons that can use Autofire or Suppressive Fire
+  summary: +1 to Autofire and Suppressive Fire Checks
+  text: |-
+    You add +1 to Autofire and Suppressive Fire Checks made with the weapon. It can’t be combined with other muzzle attachments, such as a Silencer, and its bonus doesn’t stack with a Gas Vent or a Vertical Grip.
+
+- name: Silencer
+  group: muzzle
+  goes: [Handguns, Shoulder Arms]
+  cost: 100
+  rarity: Expensive
+  fits: All non-Exotic, non-explosive Ranged Weapons except Bows and Crossbows
+  summary: Your shots can only be heard with a Perception Check
+  lore: |-
+    This is a lot more than a suppressor. It mixes baffles with noise cancelling, so the gun barely whispers and hits as hard as before. Get one if you don’t want your target to find out they’re being attacked until it’s too late.
+  text: |-
+    To hear a shot from this weapon, someone has to beat a DV set by the GM with a Perception Check. The GM takes into account the size of the weapon, how far the listener is from the shooter, and how noisy the place is. It only hides the shot: anyone can still notice the damage the bullet does where it hits.
+
+- name: Choke
+  group: muzzle
+  goes: [Shotgun]
+  cost: 500
+  rarity: Expensive
+  fits: Non-Exotic Shotguns
+  summary: Shotgun Shells reach further, but are harder to hit with
+  text: |-
+    Optimizes the spread of pellets and cones of fire. Shotgun Shells (see CP:R page 174) reach an area 8 m/yds long and 6 m/yds wide (4x3 squares), but the DV of the attack goes up to 15. The shotgun can’t fire slugs while the Choke is attached.
+
+# Magazines
+
+- name: Extended Magazine
+  group: magazines
+  goes: [Handguns, Shoulder Arms, Launchers]
+  cost: 100
+  rarity: Premium
+  fits: All non-Exotic Ranged Weapons except Bows and Crossbows
+  summary: More shots, on the Extended column of the Clip Chart
+  text: |-
+    The weapon holds as many shots as its Extended entry on the [Clip Chart](#clip-chart). A weapon can only have one clip attached at a time. While this is attached to a weapon, it can’t be concealed under clothing.
+
+- name: Drum Magazine
+  group: magazines
+  goes: [Handguns, Shoulder Arms, Launchers]
+  cost: 500
+  rarity: Expensive
+  fits: All non-Exotic Ranged Weapons except Bows and Crossbows
+  summary: Even more shots, on the Drum column of the Clip Chart
+  text: |-
+    The weapon holds as many shots as its Drum entry on the [Clip Chart](#clip-chart). A weapon can only have one clip attached at a time. While this is attached to a weapon, it can’t be concealed under clothing.
+
+- name: Flared Magwell
+  group: magazines
+  goes: [Ranged Weapons, Exotic Ranged Weapons]
+  cost: 100
+  rarity: Premium
+  slots: 0, or 1 on an Exotic weapon
+  fits: All Ranged Weapons
+  summary: Adds a slot that only a magazine can use
+  lore: |-
+    By resizing, restructuring, and reshaping a weapon’s ammo-hungry maw, larger feeding methods can be supplied without needing extensive customization.
+  text: |-
+    Adds 1 Attachment Slot exclusively for magazine attachments. It can’t be Tech Upgraded to provide further slots, and doesn’t affect Underbarrel Weapons.
+
+# Underbarrel and bayonets
+
+- name: Grenade Launcher Underbarrel
+  group: underbarrel-and-bayonets
+  goes: [Shoulder Arms]
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  fits: All non-Exotic Ranged Weapons fired with the Shoulder Arms Skill
+  summary: A Grenade Launcher with 1 grenade, under your gun
+  text: |-
+    While you’re wielding the weapon in two hands, you can also use it as a Grenade Launcher with only 1 grenade in its magazine. While this is attached to a weapon, it can’t be concealed under clothing.
+
+- name: Shotgun Underbarrel
+  group: underbarrel-and-bayonets
+  goes: [Shoulder Arms]
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  fits: All non-Exotic Ranged Weapons fired with the Shoulder Arms Skill
+  summary: A Shotgun with 2 shots, under your gun
+  text: |-
+    While you’re wielding the weapon in two hands, you can also use it as a Shotgun with only 2 shots in its magazine. While this is attached to a weapon, it can’t be concealed under clothing.
+
+- name: Grapple Gun Underbarrel
+  group: underbarrel-and-bayonets
+  goes: [Shoulder Arms, Bows & Crossbows]
+  cost: 100
+  rarity: Premium
+  fits: Non-Exotic Crossbows, and all non-Exotic Ranged Weapons fired with the Shoulder Arms Skill
+  summary: A Grapple Gun under your gun
+  lore: |-
+    Somebody pushes you off a roof, and there’s no time to put the rifle away and look for the grapple gun. With this one they’re the same thing.
+  text: |-
+    You can use the weapon as a Grapple Gun (see CP:R page 353). It can’t make Attack Checks while you’re using it as one.
+
+- name: Bayonet
+  group: underbarrel-and-bayonets
+  goes: [Shoulder Arms]
+  cost: 100
+  rarity: Premium
+  fits: All non-Exotic Ranged Weapons fired with the Shoulder Arms Skill
+  summary: Your gun is also a Light Melee Weapon
+  text: |-
+    While you’re wielding the weapon, you can also use it as a [Light Melee Weapon](/cyberpunk/weapons/melee/). While this is attached to a weapon, it can’t be concealed under clothing.
+
+- name: Stun Bayonet
+  group: underbarrel-and-bayonets
+  goes: [Shoulder Arms]
+  cost: 100
+  rarity: Premium
+  fits: All non-Exotic Ranged Weapons fired with the Shoulder Arms Skill
+  summary: Your gun is also a Stun Baton
+  text: |-
+    While you’re wielding the weapon, you can also use it as a [Stun Baton](/cyberpunk/weapons/melee/#stun-baton).
+
+- name: Airhypo Bayonet
+  group: underbarrel-and-bayonets
+  goes: [Shoulder Arms]
+  cost: 100
+  rarity: Premium
+  fits: All non-Exotic Ranged Weapons fired with the Shoulder Arms Skill
+  summary: Injects a drug instead of doing damage
+  lore: |-
+    A bayonet with drugs in it instead of a blade. It won’t cut anyone, but whatever you put in its reservoir ends up inside them.
+  text: |-
+    It goes on the end of the gun and attacks like a melee weapon. On a hit it does no damage. A burst of compressed air pushes the liquid through the target’s skin instead, and they get a dose of whatever is loaded. If the Attack Check fails, the dose isn’t lost.
+
+    The reservoir holds one dose of a single substance, and reloading it takes an Action.
+
+# Handling and carrying
+
+- name: Gas Vent
+  group: handling-and-carrying
+  goes: [Autofire Weapons]
+  cost: 500
+  rarity: Expensive
+  fits: Non-Exotic Ranged Weapons that can use Autofire
+  summary: +1 to Autofire and Suppressive Fire Checks
+  lore: |-
+    A system that vents the gas of each shot, for less recoil and better accuracy on automatic fire.
+  text: |-
+    You add +1 to Autofire and Suppressive Fire Checks made with the weapon. Its bonus doesn’t stack with a Vertical Grip or a Muzzle Brake.
+
+- name: Vertical Grip
+  group: handling-and-carrying
+  goes: [SMGs, Assault Rifle]
+  cost: 100
+  rarity: Premium
+  slots: 2
+  fits: All non-Exotic Assault Rifles and SMGs
+  summary: +1 to Autofire Checks, but the weapon needs two hands
+  lore: |-
+    A vertical grip to keep the weapon steady while it recoils on automatic.
+  text: |-
+    You add +1 to Autofire Checks made with the weapon. A One-Handed weapon now needs two hands, and can’t be used as a [Popup Weapon](/cyberpunk/cyberware/cyberarms/#popup-ranged-weapon). Its bonus doesn’t stack with a Muzzle Brake or a Gas Vent.
+
+- name: Bipod
+  group: handling-and-carrying
+  goes: [Two-Handed Ranged Weapons]
+  cost: 50
+  rarity: Costly
+  fits: All non-Exotic Two-Handed Ranged Weapons
+  summary: The weapon counts as mounted while it rests on something
+  lore: |-
+    A folding stand with two legs that takes the weight of the weapon off your arms.
+  text: |-
+    As an Action, you can unfold the Bipod and rest it on a horizontal surface. The weapon counts as mounted until it’s moved, and moving it folds the Bipod by itself.
+
+- name: Folding Action
+  group: handling-and-carrying
+  goes: [Very Heavy Pistol, Heavy SMG]
+  cost: 100
+  rarity: Premium
+  fits: Non-Exotic Very Heavy Pistols and Heavy SMGs
+  summary: Fold the weapon to conceal it
+  text: |-
+    You can fold the weapon with an Action, and unfold it with another. While it’s folded you can’t shoot with it, but it can be concealed.
+
+- name: Tactical Light
+  group: handling-and-carrying
+  goes: [Ranged Weapons, Exotic Ranged Weapons]
+  cost: 100
+  rarity: Premium
+  slots: 0
+  fits: Any Ranged Weapon
+  summary: No penalty for firing in the dark
+  lore: |-
+    “Choom, how do you think it works? You take a flashlight, you know that metal stick that ain’t a sex aid you light up a room with, put some screws in it, take some batteries out to make it smaller, and stick it on the gun. This isn’t that complicated, I promise. Now are you gonna buy it or stare at me like a gonk at a scop-shop stuck on the menu?” - Anonymous Weapons Dealer, Night City
+  text: |-
+    Installs a side-mounted or underbarrel light projector, which can be used without a hand while the weapon is wielded. It negates the penalty for firing in darkness, night, or low light conditions, but not the penalty for firing at a target obscured by smoke.
+
+    It runs off battery packs that recharge in 1 hour and last up to 2 hours of continual use. Extra battery packs cost 20eb (Everyday). As a cost-saving feature, the light automatically turns off when the weapon isn’t being wielded.
+
+- name: Tactical Sling
+  group: handling-and-carrying
+  goes: [Two-Handed Ranged Weapons, Exotic Ranged Weapons]
+  cost: 100
+  rarity: Premium
+  slots: 0
+  fits: All Two-Handed Ranged Weapons
+  summary: The weapon never falls to the ground, and is harder to take from you
+  text: |-
+    A weapon with a Tactical Sling doesn’t fall on the ground when it’s dropped. It’s automatically holstered instead. While you wear it, you also have +1 to Brawling Checks made to resist having the weapon grabbed away.
+
+- name: Killstrument
+  group: handling-and-carrying
+  goes: [Pistols, SMGs, Assault Rifle, Shotgun, Melee Weapons]
+  cost: 500
+  rarity: Expensive
+  slots: 2, or 1 on a Melee Weapon
+  fits: All non-Exotic Pistols, SMGs, Assault Rifles and Shotguns, and all Melee Weapons
+  summary: Hides the weapon inside a guitar
+  lore: |-
+    Rockerboys love it. The guitar works, but with all those extra parts inside, don’t expect it to sound like a DeLuze Orphean.
+  text: |-
+    The weapon can be concealed as a standard quality guitar or a similar musical instrument, even if it normally can’t be concealed. It can’t be larger than the instrument it’s in.
+
+    Anyone trying to see through it has to beat your Conceal/Reveal Object Check, or DV17 if you prefer, with their own.
+
+# Melee weapons
+
+- name: Bleeding Edge
+  group: melee-weapons
+  goes: [Melee Weapons]
+  cost: 500
+  rarity: Expensive
+  fits: All Melee Weapons
+  summary: The target bleeds, and loses 3 HP per turn
+  text: |-
+    If you hit a target with this weapon and deal damage to their HP, they suffer Medium Bleeding, and lose 3 HP per turn until it’s stopped.
+
+- name: Thermal Weapon
+  group: melee-weapons
+  goes: [Melee Weapons]
+  cost: 500
+  rarity: Expensive
+  fits: All Melee Weapons
+  summary: Sets the target on fire for 2 damage at the end of their turns
+  text: |-
+    If you hit a target with this weapon and deal damage to their HP, they take damage as normal and are set on fire, for 2 damage at the end of each of their turns. The fire can be put out with an Action.
+
+- name: MicroVibrating Edge
+  group: melee-weapons
+  goes: [Melee Weapons]
+  cost: 500
+  rarity: Expensive
+  fits: All Melee Weapons
+  summary: Ignores armor lower than SP7
+  text: |-
+    Damage dealt by the user’s melee attacks with this weapon ignores the target’s armor entirely if it is lower than SP7.

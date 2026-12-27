@@ -1,0 +1,40 @@
+---
+/**
+ * The four plain types of melee weapon, in the look of the weapon sheet (WeaponTable.astro) and with nothing to open.
+ * CSS: .ab-gun--types, theme.css section 25.
+ */
+const types = [
+	{ name: 'Light Melee Weapon', examples: 'Combat Knife, Tomahawk', damage: '1d6', rof: 2, conceal: 'Yes', cost: '50eb', rarity: 'Costly' },
+	{ name: 'Medium Melee Weapon', examples: 'Baseball Bat, Crowbar, Machete', damage: '2d6', rof: 2, conceal: 'No', cost: '50eb', rarity: 'Costly' },
+	{ name: 'Heavy Melee Weapon', examples: 'Lead Pipe, Sword, Spiked Bat', damage: '3d6', rof: 2, conceal: 'No', cost: '100eb', rarity: 'Premium' },
+	{ name: 'Very Heavy Melee Weapon', examples: 'Chainsaw, Sledgehammer, Helicopter Blades, Naginata', damage: '4d6', rof: 1, conceal: 'No', cost: '500eb', rarity: 'Expensive' },
+];
+---
+
+<div class="ab-gun ab-gun--types">
+	<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
+		<span>Melee Weapon Type</span>
+		<span>Examples</span>
+		<span>Damage</span>
+		<span>Rate of Fire</span>
+		<span>Hands Required</span>
+		<span>Can it be Concealed</span>
+		<span>Cost</span>
+	</div>
+	{
+		types.map((t) => (
+			<div class="ab-gun__row">
+				<span class="ab-gun__name">{t.name}</span>
+				<span data-l="Examples">{t.examples}</span>
+				<span data-l="Damage">{t.damage}</span>
+				<span data-l="Rate of Fire">{t.rof}</span>
+				<span data-l="Hands">Varies by type</span>
+				<span data-l="Concealed">{t.conceal}</span>
+				<span data-l="Cost">
+					<span>{t.cost}</span>
+					<span>({t.rarity})</span>
+				</span>
+			</div>
+		))
+	}
+</div>

@@ -570,6 +570,7 @@ export default defineConfig({
 								{ label: 'ACPA planner', slug: 'cyberpunk/acpa/planner' },
 							],
 						},
+						{ label: 'Apps', items: [{ label: 'Rent-A-Crew!', slug: 'cyberpunk/apps/rent-a-crew' }] },
 						{
 							label: 'Downtime',
 							items: [
