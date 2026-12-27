@@ -1374,15 +1374,18 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			/** Its group (WEAPON_TYPES in src/lib/cyberpunk/weapons.ts). */
-			type: z.enum(['gloves-melee', 'thrown-melee', 'light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'handguns', 'shoulder-arms', 'archery', 'heavy-weapons', 'heavy-machine-guns', 'light-machine-guns', 'railguns']),
+			type: z.enum(['gloves-melee', 'thrown-melee', 'light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'plasmatic-revolvers', 'long-barreled-pistols', 'medium-pistols', 'heavy-pistols', 'very-heavy-pistols', 'smgs', 'heavy-smgs', 'shotguns', 'assault-rifles', 'sniper-rifles', 'archery', 'heavy-weapons', 'heavy-machine-guns', 'light-machine-guns', 'railguns']),
+			/** Its manufacturer, when its name doesn't say it. */
+			maker: text.optional(),
 			/** A file in src/assets/weapons/. */
 			picture: text.optional(),
 			alt: text.optional(),
 			credit: text.optional(),
 			/** Its description, in italics under the name. */
 			lore: text.optional(),
-			cost: z.number().int().positive(),
-			rarity: z.enum(RARITIES),
+			/** With two prices, cost and rarity are lists of two. */
+			cost: z.union([z.number().int().positive(), z.array(z.number().int().positive()).length(2)]),
+			rarity: z.union([z.enum(RARITIES), z.array(z.enum(RARITIES)).length(2)]),
 			/** Its quality and what it counts as: Excellent Quality Exotic Shotgun. */
 			class: text,
 			/** The Weapon Skill it uses. */

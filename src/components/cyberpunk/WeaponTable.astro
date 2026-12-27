@@ -16,11 +16,15 @@ import Special from './WeaponFeatures.astro';
 interface Props {
 	type: WeaponType;
 }
-/** Both of a weapon with two ways to use it, short for its row: "4d6, or 5d6 charged" is 4d6/5d6. */
+/** Both of a weapon with two ways to use it, short for its row: "4d6, or 5d6 charged" is 4d6/5d6. Three of them can break after a slash. */
 const short = (value: string | number, sign = '/') => {
 	const both = String(value).split(/, (?:or )?/);
-	return both.length === 1 ? value : both.map((v) => v.match(/^\d+(d\d+)?/)?.[0] ?? v.replace(/ [a-z].*$/, '')).join(sign);
+	return both.length === 1 ? value : both.map((v) => v.match(/^\d+(d\d+)?/)?.[0] ?? v.replace(/ [a-z].*$/, '')).join(both.length > 2 ? `${sign}\u200b` : sign);
 };
+
+function many<T>(v: T | T[]): T[] {
+	return Array.isArray(v) ? v : [v];
+}
 
 type Field = [label: string, value: string | number];
 /** The left column ends before Concealable or, when the features are long, before them, so both come out about as tall.
@@ -29,12 +33,14 @@ const LONG = 250;
 const LONGEST = 900;
 
 const weapons = (await getWeapons(Astro.props.type)).map((w) => {
+	// One price, or both of a weapon that comes at two.
+	const prices = many(w.cost).map((cost, i) => ({ cost, rarity: many(w.rarity)[i] }));
 	// One array per line of the block. The fields a weapon doesn't have are left out.
 	const numbers: Field[][] = [
-		[['Cost', `${eb(w.cost)} (${w.rarity.replace('V.', 'Very')})`]],
+		[['Cost', prices.map((p) => `${eb(p.cost)} (${p.rarity.replace('V.', 'Very')})`).join(', or ')], ...(w.maker ? [['Manufacturer', w.maker] as Field] : [])],
 		[['Class', w.class], ['Skill', w.skill], ['Range', w.range]],
 		[['Damage', w.damage], ['Capacity', w.capacity], ['ROF', w.rof], ['Hands', w.hands]],
-		[...(w.body ? [['Minimum BODY', w.melee ? w.body : `${w.body}, unless mounted`] as Field] : []), ...(w.reload ? [['Reload', w.reload] as Field] : [])],
+		[...(w.body ? [['Minimum BODY', w.melee || `${w.body}`.includes('mounted') ? w.body : `${w.body}, unless mounted`] as Field] : []), ...(w.reload ? [['Reload', w.reload] as Field] : [])],
 		[['Alt. Firing Modes', w.modes]],
 	];
 	const extras: Field[][] = [
@@ -44,7 +50,7 @@ const weapons = (await getWeapons(Astro.props.type)).map((w) => {
 	const length = w.html.replace(/<[^>]+>/g, '').length;
 	const under = length > LONGEST;
 	const long = !under && length > LONG + (w.body ? 80 : 0);
-	return { ...w, under, left: (long ? [...numbers, ...extras] : numbers).filter((line) => line.length > 0), right: long ? [] : extras };
+	return { ...w, prices, under, left: (long ? [...numbers, ...extras] : numbers).filter((line) => line.length > 0), right: long ? [] : extras };
 });
 ---
 
@@ -64,19 +70,23 @@ const weapons = (await getWeapons(Astro.props.type)).map((w) => {
 				<span>Cost</span>
 			</div>
 			{weapons.map((w) => (
-				<details class="ab-gun__item" id={w.anchor} data-hands={`${w.hands}`.match(/\d/g)?.join(' ')} data-cost={w.cost} data-conceal={w.conceal ? '' : undefined}>
+				<details class="ab-gun__item" id={w.anchor} data-hands={`${w.hands}`.match(/\d/g)?.join(' ')} data-cost={Math.min(...w.prices.map((p) => p.cost))} data-conceal={w.conceal ? '' : undefined}>
 					<summary>
 						<span class="ab-gun__row">
 							<span class="ab-gun__name">{w.name}</span>
 							<span data-l="Skill">{short(w.skill, ' / ')}</span>
 							<span data-l="Damage">{short(w.damage)}</span>
-							<span data-l="Magazine">{w.capacity === 'N/A' ? '—' : w.capacity}</span>
+							<span data-l="Magazine">{w.capacity === 'N/A' ? '—' : short(w.capacity)}</span>
 							<span data-l="Rate of Fire">{short(w.rof)}</span>
 							<span data-l="Hands">{short(w.hands)}</span>
 							<span data-l="Concealed">{w.conceal ? 'Yes' : 'No'}</span>
 							<span data-l="Cost">
-								<span>{eb(w.cost)}</span>
-								<span>({w.rarity})</span>
+								{w.prices.map((p) => (
+									<>
+										<span>{eb(p.cost)}</span>
+										<span>({p.rarity})</span>
+									</>
+								))}
 							</span>
 						</span>
 						<span class="ab-gun__bar">

@@ -1,0 +1,48 @@
+---
+title: Handguns
+description: The server's own pistols, revolvers and SMGs for Cyberpunk RED, by type.
+---
+
+import RangedTypes from '~/components/cyberpunk/RangedTypes.astro';
+import WeaponTable from '~/components/cyberpunk/WeaponTable.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
+
+{/* The weapons come from src/content/cyberpunk/weapons.yaml, and the plain ones from src/lib/cyberpunk/plain-weapons.ts. */}
+
+These are the plain ones. Each holds three [attachments](/cyberpunk/weapons/attachments/), and with a [Rebuild](/cyberpunk/weapons/attachments/#rebuilds) it can become a Power, Smart or Tech Weapon.
+
+<RangedTypes of="handguns" />
+
+Open a weapon to read its rules.
+
+<WeaponTools />
+
+## Plasmatic revolvers
+
+<WeaponTable type="plasmatic-revolvers" />
+
+## Long-barreled pistols
+
+<WeaponTable type="long-barreled-pistols" />
+
+## Medium pistols
+
+<WeaponTable type="medium-pistols" />
+
+## Heavy pistols
+
+<WeaponTable type="heavy-pistols" />
+
+## Very heavy pistols
+
+<WeaponTable type="very-heavy-pistols" />
+
+## SMGs
+
+<WeaponTable type="smgs" />
+
+## Heavy SMGs
+
+<WeaponTable type="heavy-smgs" />
+
+<p class="ab-table-note">Some of these are adapted from the Cyberpunk RED core book, Black Chrome and other official Cyberpunk RED releases.</p>

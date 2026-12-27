@@ -6,6 +6,36 @@
 
 - date: 2026-12-27
   system: cyberpunk
+  title: The Asset
+  link: /cyberpunk/roles/asset/
+  note: "There's a new Role. An Asset makes a new plan for every job with someone else's money: borrowed gear and a car, the right clothes to pass for almost anyone, or maneuvers to lead the crew in a fight. They always keep a Plan D too, so when everything goes wrong, they already had something ready."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Sniper rifles
+  link: /cyberpunk/weapons/ranged/#sniper-rifles
+  note: "There are 23 sniper rifles now. One hides in a briefcase, one fires arrows, and another one has a jealous AI girlfriend who helps you aim once she gets to know you."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Assault rifles
+  link: /cyberpunk/weapons/ranged/#assault-rifles
+  note: "There are 37 assault rifles now, and two more railguns. One rifle fires arrows, two are also sniper rifles, and another one is an anime character with room inside for a second gun."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Shotguns
+  link: /cyberpunk/weapons/ranged/#shotguns
+  note: "There are 48 shotguns now, from a 20eb one made of plumbing supplies to a net launcher and five flamethrowers. One fires whatever scrap metal you put in it, and another one is covered in fur and you have to pet it to reload it."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Handguns
+  link: /cyberpunk/weapons/handguns/
+  note: "148 handguns are up: every pistol, SMG and Heavy SMG. They go from a 5eb Junkyard Stapler that may blow up in your hand to the 10,000eb Malorian Arms 3516, one fires your trading cards, and another one keeps shooting after you drop it. Open one to see its whole stat block."
+
+- date: 2026-12-27
+  system: cyberpunk
   title: The Doll
   link: /cyberpunk/roles/doll/
   note: "There's a new Role. A Doll has a chip that swaps their mind for someone else's: a Rifleman, an EMT, a Con Artist or one made to order, each with its own Skills and even its own Roles. You don't remember what they do, and the more fun they have, the harder they are to turn off."

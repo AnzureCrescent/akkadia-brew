@@ -6971,7 +6971,7 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	outline-offset: 2px;
 }
 /* The names too wide for their cell. */
-.sl-markdown-content :is(#acpa-superheavy-sword, #hydrosubsidium-carcharodon-knife) .ab-gun__name {
+.sl-markdown-content :is(#acpa-superheavy-sword, #hydrosubsidium-carcharodon-knife, #tommyknocker, #superchrome-sidearm, #superchrome-six-shooter, #dmc-thunderstrike, #iw-13-thunderstorm, #everest-ventureware-survivalmaster, #superchrome-glam-rifle, #superchrome-javelin) .ab-gun__name {
 	font-size: 0.8125rem;
 }
 .sl-markdown-content .ab-gun--types .ab-gun__row {

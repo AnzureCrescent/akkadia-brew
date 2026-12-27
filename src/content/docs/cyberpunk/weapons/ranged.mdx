@@ -9,21 +9,27 @@ import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
 
 {/* The weapons come from src/content/cyberpunk/weapons.yaml, and the plain ones from src/lib/cyberpunk/plain-weapons.ts. */}
 
+Pistols, revolvers and SMGs are in [Handguns](/cyberpunk/weapons/handguns/).
+
 These are the plain ones. Each holds three [attachments](/cyberpunk/weapons/attachments/), and with a [Rebuild](/cyberpunk/weapons/attachments/#rebuilds) it can become a Power, Smart or Tech Weapon.
 
-<RangedTypes />
+<RangedTypes of="rest" />
 
 Open a weapon to read its rules.
 
 <WeaponTools />
 
-## Handguns
+## Shotguns
 
-<WeaponTable type="handguns" />
+<WeaponTable type="shotguns" />
 
-## Shoulder arms
+## Assault rifles
 
-<WeaponTable type="shoulder-arms" />
+<WeaponTable type="assault-rifles" />
+
+## Sniper rifles
+
+<WeaponTable type="sniper-rifles" />
 
 ## Archery
 
@@ -44,3 +50,5 @@ Open a weapon to read its rules.
 ## Railguns
 
 <WeaponTable type="railguns" />
+
+<p class="ab-table-note">Some of these are adapted from the Cyberpunk RED core book, Black Chrome and other official Cyberpunk RED releases.</p>

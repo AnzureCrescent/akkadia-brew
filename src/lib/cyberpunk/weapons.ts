@@ -5,8 +5,8 @@ import { GOES_CHOICES, GOES_ON, type AmmoGroup, type AttachmentGroup } from './p
 
 /** The weapons, weapon attachments and ammunition on /cyberpunk/weapons/ (src/content/cyberpunk/weapons.yaml, attachments.yaml, ammunition.yaml). */
 
-/** The weapon groups. Each is a heading on its page (melee.mdx or ranged.mdx); an empty one says "None for now". */
-export const WEAPON_TYPES = ['gloves-melee', 'thrown-melee', 'light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'handguns', 'shoulder-arms', 'archery', 'heavy-weapons', 'heavy-machine-guns', 'light-machine-guns', 'railguns'] as const;
+/** The weapon groups. Each is a heading on its page (melee.mdx, handguns.mdx or ranged.mdx); an empty one says "None for now". */
+export const WEAPON_TYPES = ['gloves-melee', 'thrown-melee', 'light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'plasmatic-revolvers', 'long-barreled-pistols', 'medium-pistols', 'heavy-pistols', 'very-heavy-pistols', 'smgs', 'heavy-smgs', 'shotguns', 'assault-rifles', 'sniper-rifles', 'archery', 'heavy-weapons', 'heavy-machine-guns', 'light-machine-guns', 'railguns'] as const;
 export type WeaponType = (typeof WEAPON_TYPES)[number];
 
 type Kind = 'cpWeapons' | 'cpAttachments' | 'cpAmmunition';

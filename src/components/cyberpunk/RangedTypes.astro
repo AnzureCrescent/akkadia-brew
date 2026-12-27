@@ -1,15 +1,17 @@
 ---
 /**
  * The plain ranged weapons (src/lib/cyberpunk/plain-weapons.ts), in the look of the weapon sheet (WeaponTable.astro)
- * and with nothing to open. show="clips" is their Clip Chart. CSS: .ab-gun--plain and .ab-gun--clips, theme.css section 25.
+ * and with nothing to open. of="handguns" shows only the handguns and of="rest" the others. show="clips" is their Clip Chart. CSS: .ab-gun--plain and .ab-gun--clips, theme.css section 25.
  */
 import { RANGED_TYPES } from '../../lib/cyberpunk/plain-weapons';
 import { eb } from '../../lib/cyberpunk/hq';
 
 interface Props {
 	show?: 'weapons' | 'clips';
+	of?: 'handguns' | 'rest';
 }
-const { show = 'weapons' } = Astro.props;
+const { show = 'weapons', of } = Astro.props;
+const types = RANGED_TYPES.filter((t) => !of || (t.skill === 'Handgun') === (of === 'handguns'));
 ---
 
 {
@@ -21,7 +23,7 @@ const { show = 'weapons' } = Astro.props;
 				<span>Extended</span>
 				<span>Drum</span>
 			</div>
-			{RANGED_TYPES.filter((t) => t.shots !== null).map((t) => (
+			{types.filter((t) => t.shots !== null).map((t) => (
 				<div class="ab-gun__row">
 					<span class="ab-gun__name">{t.name}</span>
 					<span data-l="Standard">{t.shots}</span>
@@ -42,7 +44,7 @@ const { show = 'weapons' } = Astro.props;
 				<span>Can it be Concealed</span>
 				<span>Cost</span>
 			</div>
-			{RANGED_TYPES.map((t) => (
+			{types.map((t) => (
 				<div class="ab-gun__item">
 					<div class="ab-gun__row">
 						<span class="ab-gun__name">{t.name}</span>
