@@ -1,5 +1,5 @@
 # The homebrew martial arts styles, on /cyberpunk/martial-arts/styles/. Styles from the Cyberpunk RED
-# books (Aikido, Arasaka-te, Boxing, Gun Fu, Krav Maga...) stay in the books and aren't here.
+# books (Arasaka-te, Boxing, Gun Fu, Krav Maga...) stay in the books and aren't here, except the ones we changed (Aikido, Judo).
 #   name:         the style
 #   art:          the group it belongs to: hand, kick, combat, control, weapon, borg or gun
 #   fights_with:  for the filter: strikes, grappling, melee, guns, shields, movement, cyberware, vehicles, netrunning
@@ -7,6 +7,21 @@
 #   text:         what the style is
 #   moves:        its special moves: name, line (its flavor, optional), requirement (optional) and text (the rules)
 # Text can use *italics*, **bold**, "- " lists and tables.
+
+- name: Aikido
+  art: control
+  fights_with:
+  - grappling
+  - strikes
+  summary: Take what they’re holding, and keep a grip that’s very hard to escape.
+  text: This soft form practices sweeping hand and body techniques to lock and disarm opponents, turning their power against themselves (Iron Grip has been improved to not require an Action).
+  moves:
+  - name: Disarming Combination
+    requirement: You hit the same target with a Brawling Attack and a Martial Arts Attack this Turn.
+    text: Once per Turn when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, any one object held by the target you hit twice this Turn is either held by you or is on the floor.
+  - name: Iron Grip
+    requirement: You have a target successfully Grabbed that isn't already affected by Iron Grip.
+    text: Once per Turn when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, the target you are grappling makes all future attempts to escape this Grapple at an additional -2. This penalty also applies to Checks (such as Martial Arts Special Move Resolutions) that would end this Grapple or change its Attacker. Additionally, until the Grapple is broken, your target cannot make any Ranged Attacks.
 
 - name: Akimbo
   art: gun
@@ -739,6 +754,30 @@
     requirement: You must be equipped with a sword in hand and be targeted by a Melee Weapon attack.
     text: Once per Turn, when you fulfill this requirement, you may use the Martial Arts Special Move Resolution to attempt to beat a DV17. On a success, you negate the melee attack and immediately make a Melee Weapon Attack in response. The target can evade it as usual. You cannot use this move if you have already used a Special Move with a similar effect this round.
 
+- name: Iga-ryū
+  art: combat
+  fights_with:
+  - strikes
+  - melee
+  - movement
+  summary: Get past armor with small or thrown blades, and hit harder in an Ambush.
+  text: Ninjutsu encompasses a wide and esoteric range of techniques, from camouflage to meteorology, though combat-focused areas include unarmed combat, melee and thrown weapons and the extensive use of opportunism, stealth, misdirection and distraction.
+  moves:
+  - name: Martial Misdirection
+    requirement: REF 6 or higher. MOVE 6 or higher. You hit a target with a Ranged Attack from a Thrown Weapon, or a Melee Attack from a Martial Arts (Iga-ryū) Attack or Light or Medium Melee Weapon.
+    text: |-
+      Once per Turn, when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, until end of Turn, any non-explosive Thrown Weapon fulfilling this Special Move’s requirements ignores half of the target’s SP, any Melee Weapon fulfilling this Special Move’s requirements ignores the SP of any worn armor, and you can choose one of the following benefits:
+
+      - **Kabāringu Kōgeki:** If you can use your MOVE action, you can immediately move a distance of up to half your MOVE without expending any movement.
+      - **Feint:** You can reroll your next Melee Attack Check against the same target until the end of your next Turn once, and take the Attack Check result of your choice.
+  - name: Sudden Death
+    requirement: REF 6 or higher. DEX 6 or higher. Grabbed or hit a Character with a Melee Attack or a Ranged Attack from a non-explosive Thrown Weapon in the same Turn you Ambushed it.
+    text: |-
+      Once per Turn, when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, choose one of the following benefits:
+
+      - **Sensei Kōgeki:** When you enter Initiative, if you would be lower than your target on the Initiative Queue, you are instead just above them.
+      - **Jikkō Suru:** If you hit the target, double the damage dice rolled by the triggering Attack. After rolling damage, drop half of its damage dice. You choose which dice are dropped.
+
 - name: Immovable Object
   art: borg
   fights_with:
@@ -860,6 +899,21 @@
       Whenever you fulfill this requirement, you can use the Martial Arts Special Move resolution to attempt to beat a DV15, or DV17 if you attempt to Ram. If you succeed, the target takes 2d6 additional damage (up to 6d6) and falls prone. Your Vehicle or Mount can move through the target space, but not stop in it.
 
       If the attack is a Ram, you and your Vehicle or Mount ignore all damage and the Wiplash critical injury.
+
+- name: Judo
+  art: control
+  fights_with:
+  - grappling
+  - strikes
+  summary: Throw whoever missed you, and break an arm to get out of a grapple.
+  text: This soft form practices grabs, throws, and escapes (both Counter Throw and Grab Escape have been improved).
+  moves:
+  - name: Counter Throw
+    requirement: A Turn is about to end and you dodged all Melee Attacks made against you by an Attacker during that Turn.
+    text: Once per Turn when you fulfill this requirement, you may use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed against the DV, you can immediately use the Throw Action on a target fulfilling this Special Move’s Requirement. If they’re out of Melee Range at this time, instead you can Throw them once in this way during your next Turn. A Throw made in this way cannot be avoided, moves the target to a space you choose within Melee Range of you and doesn’t require an Action, or for you to be grappling the target.
+  - name: Grab Escape
+    requirement: You hit a target that is grappling you with a Martial Arts (Judo) Attack.
+    text: Once per Turn when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. If you succeed, you are no longer grappled by the target you hit and they suffer the Broken Arm Critical Injury to an arm of your choice.
 
 - name: Jūjutsu
   art: gun
@@ -1697,6 +1751,21 @@
       Instead of making 2 Attacks with your Martial Arts Attack Action, you can choose to make a Living Anatomy. Use your Action to use the Martial Arts Special Move Resolution against a single target in Melee range. If you hit, your target suffers a Critical Injury of your choice without any Martial Arts Attack damage, until the end of their Turn.
 
       To choose a Critical Injury to the Head, you have to target their head just like making an Aimed Shot, taking a -8 to your Check.
+
+- name: Shinkage-ryū
+  art: weapon
+  fights_with:
+  - melee
+  - movement
+  summary: Parry with your sword instead of dodging, and cut everyone you run past.
+  text: Kenjutsu, which originated with the samurai class of feudal Japan, means "methods, techniques, and the art of the Japanese sword". Some modern styles of kendo and iaido that were established in the 20th century also included modern forms of this martial art in their curriculum.
+  moves:
+  - name: Cross Parry
+    requirement: REF 6 or higher. Melee Weapon skill of 4 or higher. You are targeted by a Melee Attack from an attacker you are aware of while you are wielding a Melee Weapon that's a sword.
+    text: Whenever you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV13. On a failure, the Attack fulfilling this Special Move’s Requirement hits you. On a success, make a Melee Weapon Attack Check with a sword you are wielding in place of an Evasion Skill Check to avoid that Attack with a +1 Complementary Skill bonus. If you evade it in this way, the attacker takes -2 to its next Evasion Check against a Melee Attack or Martial Arts Special Move Resolution you make against it before the end of your next Turn. This penalty stacks with itself.
+  - name: Flash of Steel
+    requirement: DEX 8 or higher. MOVE 6 or higher. Shinkage-ryū Skill of 4 or higher. Melee Weapon skill of 4 or higher. You can use your Move Action. You are wielding a Melee Weapon that's a sword.
+    text: Once per Turn when you fulfill this requirement, you can use the Martial Arts Special Move Resolution as an Action to attempt to beat a DV17. If you succeed, you can immediately travel up to half your MOVE in a straight line. During this movement, you may pass through spaces occupied by hostile Characters. Make a Melee Weapon Attack Check with a sword you are wielding. Choose a number of targets up to your DEX that were within 2 m/yds of you during that movement. These targets must succeed on an Evasion Check against a DV equal to this Check result or be hit by a Melee Weapon Attack from the chosen sword. Roll damage once for all targets.
 
 - name: Shinobijutsu
   art: weapon

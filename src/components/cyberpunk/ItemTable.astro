@@ -1,22 +1,23 @@
 ---
 /**
- * One group of gear (group="survival") or of Invented Tech Upgrades (upgrades="weapons"), as the rows and blocks of the weapons (WeaponTable.astro): the name and the cost,
+ * One group of gear (group="survival") or of Invented Tech Upgrades (upgrades="weapons", or by="Tweak" for the ones she invented), as the rows and blocks of the weapons (WeaponTable.astro): the name and the cost,
  * and open, the name, the description in italics, the cost and the rules. The Explosives also have what sets them off and
  * their damage, and the upgrades what they go on, on the row and in the block. The search, the price filter, folding a group and opening one from a link are
  * in WeaponTools.astro. The data is src/content/cyberpunk/gear.yaml and tech-upgrades.yaml. CSS: .ab-gun--gear, .ab-gun--blast and .ab-gunsheet,
  * theme.css section 25.
  */
-import { getGear, getTechUpgrades } from '../../lib/cyberpunk/gear';
+import { getGear, getTechUpgrades, getUpgradesBy } from '../../lib/cyberpunk/gear';
 import type { GearGroup } from '../../lib/cyberpunk/gear-groups';
-import type { TechUpgradeGroup } from '../../lib/cyberpunk/tech-upgrade-groups';
+import { INSTALL_TIMES, type TechUpgradeGroup } from '../../lib/cyberpunk/tech-upgrade-groups';
+import { withBase } from '../../lib/url';
 import { eb } from '../../lib/cyberpunk/hq';
 import Features from './WeaponFeatures.astro';
 
-type Props = { group: GearGroup } | { upgrades: TechUpgradeGroup };
-type Item = Omit<Awaited<ReturnType<typeof getGear>>[number], 'group'>;
+type Props = { group: GearGroup } | { upgrades: TechUpgradeGroup } | { by: string };
+type Item = Omit<Awaited<ReturnType<typeof getGear>>[number], 'group'> & Partial<Pick<Awaited<ReturnType<typeof getUpgradesBy>>[number], 'by' | 'maker' | 'on' | 'dv'>>;
 const { props } = Astro;
-const upgrades = 'upgrades' in props;
-const items: Item[] = 'upgrades' in props ? await getTechUpgrades(props.upgrades) : await getGear(props.group);
+const upgrades = 'upgrades' in props || 'by' in props;
+const items: Item[] = 'upgrades' in props ? await getTechUpgrades(props.upgrades) : 'by' in props ? await getUpgradesBy(props.by) : await getGear(props.group);
 const gear = items.map((g) => ({ ...g, price: typeof g.cost === 'number' ? eb(g.cost) : g.cost }));
 /** The columns only some groups have: the Explosives' two, and what an upgrade goes on. */
 const blast = gear.some((g) => g.trigger);
@@ -65,10 +66,21 @@ const fits = gear.some((g) => g.fits);
 							<p>
 								<b>Cost:</b> {g.price}
 								{g.rarity && ` (${g.rarity.replace('V.', 'Very')})`}
+								{upgrades && `, on top of ${g.on ?? 'the item’s price'}`}
 							</p>
 							{g.fits && (
 								<p>
 									<b>Fits:</b> {g.fits}
+								</p>
+							)}
+							{g.dv && (
+								<p>
+									<b>Installing it:</b> DV{g.dv}, {INSTALL_TIMES[g.dv]}
+								</p>
+							)}
+							{g.by && (
+								<p>
+									<b>Invented by:</b> {g.maker ? <a href={withBase(`cyberpunk/night-city/people/${g.maker}/`)}>{g.by}</a> : g.by}
 								</p>
 							)}
 							{g.trigger && (

@@ -2,7 +2,7 @@
 #   name:  the person
 #   kind:  what they are ("Fixer", "Ripperdoc")
 #   place: where to find them, as written in places.yaml, or instead
-#   at:    [x, y]
+#   at:    [x, y]; without either, they're only found by searching, until they get a place
 #   in, gang, short: as in places.yaml
 # Their page, if they have one: src/content/docs/cyberpunk/night-city/people/<name>.md
 #
@@ -15,3 +15,30 @@
   kind: RaptorForm® owner
   place: Biotechnica Tower
   short: He would recommend it to a friend.
+
+- name: Android Ace
+  kind: Chrome specialist
+  place: Cyborg Station
+  short: "Owner of Cyborg Station. Specializes in upgrading whatever chrome you install."
+
+- name: Jack Sawyer
+  kind: Weaponsmith
+  short: "An up-and-coming weaponsmith currently assisting Faisal. She’s also a top pool player at Greta’s."
+
+- name: Lotos
+  kind: Netrunner and designer
+  short: "Still mysterious, despite decades in the field. Creates gorgeous works of hacking-focused art."
+
+- name: Never Naughty Nedd
+  kind: Weaponstech
+  place: GunMart Museum of Movie Weapons
+  short: "Loves two things: pushing the boundaries of weapontech and movies."
+
+- name: Troy Gordon
+  kind: Vehicle Tech
+  short: "Turns vehicles into proper tanks."
+
+- name: Tweak
+  kind: Tech
+  place: Byte & Switch
+  short: "A sarcastic Tech with more tools than tact."

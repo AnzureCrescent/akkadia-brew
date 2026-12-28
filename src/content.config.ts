@@ -10,7 +10,7 @@ import type { Loader } from 'astro/loaders';
 import { AMMO_GROUPS, AMMO_TYPES, ATTACHMENT_GROUPS } from './lib/cyberpunk/plain-weapons';
 import { APP_FONTS, APP_GROUPS, type AppFont } from './lib/cyberpunk/app-groups';
 import { GEAR_GROUPS } from './lib/cyberpunk/gear-groups';
-import { TECH_UPGRADE_GROUPS } from './lib/cyberpunk/tech-upgrade-groups';
+import { INSTALL_TIMES, TECH_UPGRADE_GROUPS } from './lib/cyberpunk/tech-upgrade-groups';
 import { ARMOR_GROUPS, ARMOR_PLACES } from './lib/cyberpunk/armor-groups';
 import { FASHION_ITEMS } from './lib/cyberpunk/fashion-items';
 import { UPGRADE_FITS, UPGRADE_GROUPS, VEHICLE_KINDS } from './lib/cyberpunk/vehicle-groups';
@@ -1218,7 +1218,7 @@ export const collections = {
 	cityPlaces: defineCollection({ loader: cityList('places'), schema: z.object({ ...cityPin, at: spot }) }),
 	cityPeople: defineCollection({
 		loader: cityList('people'),
-		schema: z.object({ ...cityPin, at: spot.optional(), place: text.optional() }).refine((p) => p.at || p.place, 'Give a person a place or an at.'),
+		schema: z.object({ ...cityPin, at: spot.optional(), place: text.optional() }),
 	}),
 	/** src/content/cyberpunk/rent-a-crew.yaml (see its header): the Hirelings, in src/lib/cyberpunk/rent-a-crew.ts. */
 	cpHirelings: defineCollection({
@@ -1509,6 +1509,12 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			group: z.enum(TECH_UPGRADE_GROUPS),
+			/** The Tech who invented it, as in night-city/people.yaml. */
+			by: text.optional(),
+			/** What the cost goes on top of, when it isn't just the item's price. */
+			on: text.optional(),
+			/** The DV to install it. */
+			dv: z.number().int().refine((n) => n in INSTALL_TIMES, { message: 'dv: has to be 13, 17, 21, 24 or 29' }).optional(),
 			/** What it goes on. */
 			fits: text,
 			/** Eurobucks on top of the item's own cost, or in words when it depends on something. */

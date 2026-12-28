@@ -121,6 +121,27 @@
 
     If you have a [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope), it comes back to you at the start of your next Turn, wherever you are on the battlefield. You can catch it without an Action if you have a free hand. Otherwise it lands somewhere nearby, wherever the GM says.
 
+- name: TrickDeck
+  type: thrown-melee
+  lore: |-
+    “What do you MEAN these cards are made of metal?! Why do they have a Razor edge? What do you think you are doing, choo- FUUUUHHHH!” - Jeremy “Fold” Houser, after getting caught trying to cheat at a game of poker.
+  cost: 260
+  rarity: Premium
+  class: Heavy Melee Weapon
+  skill: Athletics
+  range: Thrown
+  damage: "3d6"
+  capacity: 52 cards, 4 per attack
+  rof: 1
+  hands: 1
+  conceal: true
+  slots: 0
+  features: Only thrown * Halves SP when thrown * 13 attacks per pack
+  text: |-
+    It can’t be used for melee attacks. Each attack throws 4 cards at the same target, so a pack of 52 is 13 attacks. It still halves SP when you throw it.
+
+    Once you throw the cards, you can’t recover them. Another pack costs 260eb (Premium).
+
 - name: Utility Tomahawk
   type: thrown-melee
   lore: |-
@@ -433,6 +454,26 @@
   features: Knocks people out * No Critical Injuries * Doesn’t ablate armor
   text: |-
     If its damage would take the target under 1 HP, they’re left Unconscious at 1 HP instead. Its damage can’t cause a Critical Injury and doesn’t ablate armor.
+
+- name: Jack of Clubs
+  type: heavy-melee
+  lore: |-
+    “Yeah, this little guy has served me through many a brawl. It lets me control the fight even more than one might believe!” exclaimed Jack, twirling his cane in front of the man he had tied up. “Now… I would rather not have to clean this beautiful carpet from your brain matter… so what was that safe code again?”
+  cost: 500
+  rarity: Premium
+  class: Excellent Quality Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "3d6"
+  rof: 2
+  hands: 1
+  conceal: true
+  features: Looks like a walking cane * Knocks people out * Better Aimed Shots
+  text: |-
+    It looks like a walking cane, so nobody ever sees it as a weapon.
+
+    If its damage would take the target under 1 HP, they’re left Unconscious at 1 HP instead.
+
+    Its crook makes your Aimed Shots better. If you aim for something the target is holding and your damage gets through their armor, what they drop lands 6 m/yds away from them. If you aim for a leg and your damage gets through, they suffer the Torn Muscle Critical Injury as well as the Broken Leg, without the Bonus Damage. If you aim for the head, any hit lets you roll 1d4, even if no damage gets through, and on a 4 their head armor comes off, if it can be removed.
 
 - name: Kendachi Mono-Guard
   type: heavy-melee
@@ -829,6 +870,22 @@
   features: Ignores armor lower than SP11 * Biometric key
   text: |-
     With the correct biometric key, its damage ignores the target’s armor entirely if it’s lower than SP11. Armor of SP11 or higher works as normal. Without the key the blade doesn’t vibrate, and it’s only an Excellent Quality Very Heavy Melee Weapon.
+
+- name: King of Diamonds
+  type: very-heavy-melee
+  lore: |-
+    King rushed down the vault corridor as alarms echoed around him, his coat whipping behind him. With swift, practiced moves, he used his sword to block shots and take down the guards in his way. Though they were heavily armed, he fought through them with sharp strikes and quick reflexes.
+  cost: 1000
+  rarity: V. Expensive
+  class: Excellent Quality Very Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: "4d6"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Lethal Bleeding on a 10 or a Critical Injury
+  text: |-
+    It’s a sword with an Ebony and Ivory aesthetic. When you hit with a Critical Success (a 10) on your Attack Check, or cause a Critical Injury, the micro lacerations along the blade widen the wound and cause [Lethal Bleeding](/cyberpunk/gear/#medgear). The target loses 6 HP at the end of each of their Turns, until they spend an Action to stop it.
 
 - name: Malorian Arms Balance-Blade
   type: very-heavy-melee
@@ -2727,6 +2784,29 @@
     Without BODY 8 or higher or a Cyberarm, you have a -1 penalty to your DEX, except while the weapon is stowed away safely.
 
     It can only load modified [Armor-Piercing Ammunition](/cyberpunk/weapons/ammunition/#armor-piercing-ammunition), which costs 500eb (Expensive) for 10 rounds. Its capacity can’t be expanded by any means.
+
+- name: Ace of Spades
+  type: very-heavy-pistols
+  lore: |-
+    Ace glared down at the manager of the casino beneath him, pressing the barrel of his beautiful piece directly into the man’s forehead. “1 in 7, test your luck?”
+  cost: 2500
+  rarity: V. Expensive
+  class: Excellent Quality Exotic Very Heavy Pistol
+  skill: Handgun
+  range: Pistol
+  damage: "4d6"
+  capacity: 7
+  rof: 1
+  hands: 1
+  reload: 1 Action, or 2 if it isn’t empty
+  conceal: false
+  features: One lucky Aimed Shot per reload, with no penalty * Loads Non-Basic Ammunition
+  text: |-
+    When you load its roulette shaped cylinder, one of the rounds at random becomes incredibly lucky. Every time you’re about to attack with it, roll 1d10 + the LUCK you have left against DV15. If you succeed, that shot counts as an Aimed Shot to the location you choose, without the penalty for aiming.
+
+    This only happens once per reload, so after the lucky shot you don’t roll again until you reload. If it hasn’t happened by the last round of the magazine, that one is always the lucky one.
+
+    Despite being Exotic, it can load Non-Basic Ammunition.
 
 - name: Ameritech Magnum (2045)
   type: very-heavy-pistols
@@ -6828,6 +6908,27 @@
   features: Arrows * Its own Heartseeker Arrows ablate 2 SP
   text: |-
     As well as normal Arrows, it can fire its own Heartseeker Arrows, which ablate armor by 2 instead of 1. It comes with a quiver of 12, and another one costs 100eb (Premium).
+
+- name: Queen of Hearts
+  type: bows
+  lore: |-
+    Queen peeked out from behind her cover, loosing an arrow that found its way into the fabric of a guard’s chestplate, setting him on fire and writhing in agony as the crew made their way to the escape van.
+  cost: 500
+  rarity: Expensive
+  class: Excellent Quality Exotic Bow
+  skill: Archery
+  range: Bows & Crossbows
+  damage: "4d6"
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Arrows * Sets the target on fire on a 10 * +2 to Wardrobe & Style when worn * Loads Non-Basic Ammunition
+  text: |-
+    When you hit with a Critical Success (a 10) on your Attack Check, the bow ignites the arrow and sets the target Mildly On Fire. If it was an [Incendiary](/cyberpunk/weapons/ammunition/#incendiary-ammunition) Arrow, it sets them Strongly On Fire instead.
+
+    It has a very regal appearance, and while you wear it you add +2 to your Wardrobe & Style Checks. This doesn’t stack with other weapons that give a bonus to Wardrobe & Style, but it does with the [Card Shark](/cyberpunk/armor/#card-shark).
+
+    Despite being Exotic, it can load Non-Basic Ammunition.
 
 - name: Scarlet Blackbow (As seen in Elflines Online)
   type: bows

@@ -498,7 +498,7 @@ export default defineConfig({
 							items: [
 								{ label: 'Roles overview', slug: 'cyberpunk/roles' },
 								{ label: 'Changes to the core roles', slug: 'cyberpunk/roles/core-roles' },
-								...['Arasaka Assassin', 'Asset', 'Champion', 'Cleaner', 'Courier', 'Doll', 'Grifter', 'Militech Mercenary', 'Private Detective', 'Roboticist', 'Shaman', 'Streetpunk', 'Trooper'].map(
+								...['Arasaka Assassin', 'Asset', 'Champion', 'Civvie', 'Cleaner', 'Courier', 'Doll', 'Grifter', 'Militech Mercenary', 'Private Detective', 'Roboticist', 'Shaman', 'Streetpunk', 'Trooper'].map(
 									(label) => ({ label, slug: `cyberpunk/roles/${label.toLowerCase().replace(' ', '-')}` }),
 								),
 							],
@@ -548,7 +548,7 @@ export default defineConfig({
 						{ label: 'Armor', slug: 'cyberpunk/armor' },
 						{ label: 'Fashion', slug: 'cyberpunk/fashion' },
 						{ label: 'Gear', slug: 'cyberpunk/gear' },
-						{ label: 'Invented Tech Upgrades', slug: 'cyberpunk/tech-upgrades' },
+						{ label: 'Tech Upgrades', slug: 'cyberpunk/tech-upgrades' },
 						{ label: 'Drugs', slug: 'cyberpunk/drugs' },
 						{
 							label: 'Vehicles',

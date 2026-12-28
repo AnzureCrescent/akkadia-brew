@@ -1,6 +1,6 @@
 ---
-title: Invented Tech Upgrades
-description: Invented Tech Upgrades for Cyberpunk RED on this server, with what they go on and their costs.
+title: Tech Upgrades
+description: How Tech Upgrades work for Cyberpunk RED on this server, and the invented ones you can buy, with what they go on, their costs and who sells them.
 ---
 
 import ItemTable from '~/components/cyberpunk/ItemTable.astro';
@@ -8,10 +8,58 @@ import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
 
 {/* The upgrades come from src/content/cyberpunk/tech-upgrades.yaml. The groups show in the order they are in here. */}
 
-The cost of an upgrade is on top of what the item costs. Open one to read its rules.
+A Tech with Upgrade Expertise can improve almost anything you own, and the core book has the list of what they can do to it (see CP:R page 148). The last thing on that list is to install an upgrade that some Tech invented, and those are the ones on this page.
+
+An item can only have one Tech Upgrade, a normal one or an invented one. A gun and each of its attachments are separate items, so each one can have its own.
+
+## What it costs
+
+A normal Tech Upgrade takes materials worth as much as the item. An invented one takes that and also its own cost, the one you see in its row. Putting a 500eb upgrade on a 500eb rifle takes 1,000eb in materials.
+
+## Getting an invented one
+
+Your crew’s Tech can invent one with Invention Expertise, and the GM decides what it costs. If somebody in Night City already invented it, you can buy it from them, in one of two ways.
+
+You can leave them the item and pay them to do it. You get it back once the installing time is over, and they don’t need to make a Check. They charge half of all the materials for their work, so the rifle from before would be 1,500eb. If you got the materials cheaper, from a Fixer or from salvage, their work still costs the same. Some of them have a minimum.
+
+Or you can buy the kit, which is the upgrade’s own cost, and take it home. Your Tech installs it, and puts in the materials worth as much as the item. If they manage to install it, they understand how it works, and from then on they can put it in other items without going back to whoever invented it. The materials cost the same every time.
+
+## Invented Tech Upgrades
+
+Open one to read its rules and see who invented it.
 
 <WeaponTools show="upgrades" />
 
 ## Weapons
 
 <ItemTable upgrades="weapons" />
+
+## Attachments
+
+<ItemTable upgrades="attachments" />
+
+## Ammunition
+
+<ItemTable upgrades="ammunition" />
+
+## Armor
+
+<ItemTable upgrades="armor" />
+
+## Cyberware
+
+<ItemTable upgrades="cyberware" />
+
+## Cyberdecks
+
+<ItemTable upgrades="cyberdecks" />
+
+## Gear
+
+<ItemTable upgrades="gear" />
+
+## Vehicles
+
+<ItemTable upgrades="vehicles" />
+
+<p class="ab-table-note">Some of these are adapted from official Cyberpunk RED releases.</p>

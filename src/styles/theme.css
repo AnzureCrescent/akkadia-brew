@@ -152,6 +152,25 @@
 	}
 }
 
+/* Letters like ū and ō come from Jost's second file. Asked for first, or the browser draws a u with a
+   loose line beside it. */
+@font-face {
+	font-family: 'Jost Marks';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../../node_modules/@fontsource-variable/jost/files/jost-latin-ext-wght-normal.woff2') format('woff2-variations');
+	unicode-range: U+100-130, U+132-151, U+154-17F;
+}
+@font-face {
+	font-family: 'Jost Marks';
+	font-style: italic;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../../node_modules/@fontsource-variable/jost/files/jost-latin-ext-wght-italic.woff2') format('woff2-variations');
+	unicode-range: U+100-130, U+132-151, U+154-17F;
+}
+
 /* Cyberpunk fonts. The ones we want are paid: Futura PT (text), Industry Inc
    (headings inside a page) and Darumo's Bisect (page titles, the site name on Cyberpunk
    pages, and the Cyberpunk tile on the landing page). Until they're licensed, free
@@ -159,7 +178,7 @@
    To switch to a real font, change its line here (and its @fontsource line in astro.config.mjs).
    These sit on every page because the landing page tile uses --ab-cp-title too. */
 :root {
-	--ab-cp-text: 'Jost Variable', system-ui, sans-serif;
+	--ab-cp-text: 'Jost Marks', 'Jost Variable', system-ui, sans-serif;
 	--ab-cp-heading: 'Exo Variable', sans-serif;
 	--ab-cp-title: 'Rubik Glitch', sans-serif;
 }

@@ -1481,6 +1481,22 @@
   text: |-
     A Laser Light Electric Guitar gives its user +1 to their Play Instrument (Guitar) Skill Checks. This bonus only applies once and won’t combine with other instruments that grant bonuses to the Play Instrument Skill. Additionally, this guitar counts as 1 installation of [Light Tattoo](/cyberpunk/cyberware/fashionware/#light-tattoo) Fashionware when worn openly, making it helpful for reaching the +2 Wardrobe & Style bonus for having 3 installations of Light Tattoo.
 
+- name: KillStrom Power Chord
+  group: entertainment
+  cost: 2500
+  rarity: Luxury
+  summary: "+2 to Play Instrument (Guitar) if your own base is 16 or higher, and very hard to break"
+  lore: |-
+    Sound. At the cost of all else. You can handle any discomfort that stands between you and your vision. Music requires commitment. We made this axe to agree. We send this one up to the real rock stars, the ones who fall asleep in the studio and wake up in the bathtub. Shred or be shredded - there is no alternative to rock.
+  text: |-
+    An electric guitar that grants its user +2 to their Play Instrument (Guitar) Skill Checks, but only if the user’s Play Instrument Skill Base is 16 or higher exclusively from the user’s STAT + Play Instrument (Guitar) Skill. Skill granted from a [Skill Chip](/cyberpunk/cyberware/neuralware/#skill-chip) and all other bonuses do not apply toward reaching this threshold. This bonus only applies once and won’t combine with other instruments that grant bonuses to the Play Instrument Skill. This effect cannot be changed or augmented using the Maker Role Ability.
+
+    The KillStrom Power Chord cannot be destroyed or non-aesthetically damaged by fire or any source of damage that inflicts less than 6 dice of damage in a single attack.
+
+    A non-Rockerboy who does not qualify for the Power Chord’s Skill bonus suffers the Crushed Fingers Critical Injury (no bonus damage) if they play it for 10 minutes or more.
+
+    Many owners have [Tech Upgraded](/cyberpunk/tech-upgrades/#shredding-ax) their Power Chord to serve as a [Very Heavy Melee Weapon](/cyberpunk/weapons/melee/) or [Flamethrower](/cyberpunk/weapons/shoulder-arms/#flamethrower).
+
 - name: Synthlink
   group: entertainment
   cost: 500

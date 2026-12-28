@@ -34,3 +34,31 @@
   photo: Photo failed to upload (3)
   text: I find things for a living, so I know where nobody looks. My luck has been bad lately and that's why the price is good.
   review: The bag was right where Pigeon said. So was Pigeon, stuck in the vent next to it.
+
+- name: Jack Sawyer
+  job: Gunman
+  rank: quality
+  photo: Photo of a pool table
+  text: I build guns all week, so I know what yours can do and what mine will do to it. Not on tournament nights.
+  review: She fixed my rifle in the van on the way there. Then she used it better than me.
+
+- name: Lotos
+  job: Hacker
+  rank: seasoned
+  photo: Photo withdrawn by the artist
+  text: I’ll open the building for you, darling. Please dress as if somebody might be watching the cameras, because I will be.
+  review: Never saw a face. Got a note afterwards about my shoes.
+
+- name: Troy Gordon
+  job: Driver
+  rank: seasoned
+  photo: Photo of a car, no plates
+  text: Chill driver, heavy car. I bring my own. If they start shooting, stay in your seat and let the car work.
+  review: They hit us with everything. Troy asked if we wanted to change the music.
+
+- name: Tweak
+  job: Technician
+  rank: quality
+  photo: Photo of a middle finger
+  text: Say what's broken and I'll fix it. Don't tell me why it's on fire. I don't care and I don't want to know.
+  review: Insulted my gear, my car and my haircut. Everything works now. Not the haircut.

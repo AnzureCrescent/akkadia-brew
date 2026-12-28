@@ -22,5 +22,17 @@ async function list<K extends 'cpGear' | 'cpTechUpgrades'>(kind: K, file: string
 /** One group of the gear on /cyberpunk/gear/ (src/content/cyberpunk/gear.yaml). */
 export const getGear = async (group: GearGroup) => (await list('cpGear', 'gear.yaml', 'item')).filter((g) => g.group === group);
 
-/** One group of the Invented Tech Upgrades on /cyberpunk/tech-upgrades/ (src/content/cyberpunk/tech-upgrades.yaml). */
-export const getTechUpgrades = async (group: TechUpgradeGroup) => (await list('cpTechUpgrades', 'tech-upgrades.yaml', 'upgrade')).filter((u) => u.group === group);
+/** The Invented Tech Upgrades (src/content/cyberpunk/tech-upgrades.yaml), each with the anchor of the Tech who sells it. */
+async function techUpgrades() {
+	const upgrades = await list('cpTechUpgrades', 'tech-upgrades.yaml', 'upgrade');
+	const people = (await getCollection('cityPeople')).map((p) => p.data.name);
+	failOnProblems(
+		'src/content/cyberpunk/tech-upgrades.yaml',
+		upgrades.filter((u) => u.by && u.by !== '???' && !people.includes(u.by)).map((u) => `${u.name} is by "${u.by}", who isn't in night-city/people.yaml.`),
+	);
+	return upgrades.map((u) => ({ ...u, maker: u.by && u.by !== '???' ? slugify(u.by) : undefined }));
+}
+/** One group of them, on /cyberpunk/tech-upgrades/. */
+export const getTechUpgrades = async (group: TechUpgradeGroup) => (await techUpgrades()).filter((u) => u.group === group);
+/** The ones one Tech invented, for their page. */
+export const getUpgradesBy = async (name: string) => (await techUpgrades()).filter((u) => u.by === name);

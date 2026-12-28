@@ -25,3 +25,27 @@
   at: [897, 1080]
   in: Corpo Plaza
   short: "The Night City offices of the people who make the Cyberpets and the Bioexotics. The surgery isn't done here: for that they send you to the Zoo."
+
+- name: Cyborg Station
+  kind: Chrome workshop
+  at: [917, 890]
+  in: Kabuki
+  short: Bring the chrome you already have and it leaves so far beyond the baseline specs that you might as well be sporting a new model.
+
+- name: Greta’s
+  kind: Pool hall
+  at: [969, 1162]
+  in: Arroyo
+  short: Don’t play Jack Sawyer for money.
+
+- name: GunMart Museum of Movie Weapons
+  kind: Museum
+  at: [754, 1320]
+  in: Pacifica
+  short: In Playland by the Sea. The guns and swords from the movies. The man who runs it can make some of them work.
+
+- name: Byte & Switch
+  kind: Repair shop
+  at: [785, 1150]
+  in: Wellsprings
+  short: No questions asked repair and upgrade jobs.

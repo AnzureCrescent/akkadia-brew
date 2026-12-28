@@ -213,6 +213,19 @@
   text: |-
     The SkidRow Trench is Flak Body Armor with an SP of 13 instead of 15. It can take the [Lightened Armorjack](#lightened-armorjack) upgrade.
 
+- name: Card Shark
+  group: armored-clothes
+  where: Body
+  sp: 7
+  cost: 777
+  rarity: Expensive
+  style: High Roller Chic
+  features: Looks like High Roller Chic * +2 to Gamble and Wardrobe & Style * Hides two small items * Always concealed
+  text: |-
+    This Kevlar® vest with an appearance of [High Roller Chic](/cyberpunk/fashion/#high-roller-chic) fashion showcases and exaggerates your personal flair. While worn, this armor gives you a +2 to Gamble Checks and Wardrobe & Style Checks. The Wardrobe & Style bonus adds up with the [Queen of Hearts](/cyberpunk/weapons/archery/#queen-of-hearts).
+
+    Furthermore, it comes with a number of small pockets on the inner side of the vest, allowing for concealment of up to 2 small items such as a handgun magazine, loaded dice, etc. This armor itself is always considered concealed and will not raise suspicion.
+
 - name: Masetto Holo-Wear
   group: armored-clothes
   where: Body
@@ -518,6 +531,20 @@
     The heat of some battlefields rival the fires of hell. Our maximum hardplate model provides maximum clamshell protection to survive the most intense firefights.
   text: |-
     Heavy Metalgear® is Metalgear® with an SP of 19 and an Armor Penalty of -4 to REF, -5 to DEX, and -5 to MOVE.
+
+- name: “Jackpot” Armor System
+  group: metalgear-and-power-armor
+  where: Body
+  sp: 18
+  penalty: -2 REF, DEX and MOVE
+  cost: 7777
+  rarity: Luxury
+  style: High Roller Chic
+  features: Linear Frame Σ (Sigma) * “Kaching!” Popup Shotgun that uses Gamble * Repairs itself while you don’t wear it
+  text: |-
+    This Metalgear® Body Armor with the appearance of [High Roller Chic](/cyberpunk/fashion/#high-roller-chic) Fashion comes pre-equipped with a special External-exclusive [Linear Frame Σ (Sigma)](/cyberpunk/cyberware/linear-frames/#linear-frame-sigma), which only requires a single [Interface Plug](/cyberpunk/cyberware/neuralware/#interface-plugs) to operate and makes the Heavy Armor penalty a -2 instead of a -4. It can’t take the [Lightened Plating](#lightened-plating) upgrade. For every day the Jackpot is not worn, it recovers 1 SP when out of combat. Installed in the left arm is a Popup “Kaching!” Shotgun.
+
+    The “Kaching!” is proprietary to this frame and only works inside of it. It operates as an Exotic Shotgun that uses the Gamble Skill, cannot accept upgrades and has a capacity of 1. It fires only proprietary “Tokenroll” ammunition that operates like a Shotgun Shell that deals 4d6 damage. Each shot costs 100eb (Premium), and is in fact a roll of coins that you can only get at a bank.
 
 - name: Militech T-45 Power Armor
   group: metalgear-and-power-armor

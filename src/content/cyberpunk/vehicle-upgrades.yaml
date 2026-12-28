@@ -2,7 +2,8 @@
 #   name:     the upgrade. The vehicles that name it in vehicles.yaml link here by themselves.
 #   group:    its heading on the page (src/lib/cyberpunk/vehicle-groups.ts)
 #   rank:     the Nomad Rank it needs. Leave it out for bicycles, which Nomads can't upgrade
-#   cost:     eurobucks (Rank 1 upgrades are 1,000eb, Rank 2 to 10 are 5,000eb, and the AV-4 Engine is 20,000eb)
+#   cost:     eurobucks (Rank 1 upgrades are 1,000eb, Rank 2 to 10 are 5,000eb, the Smart Vehicle System
+#             is 2,000eb, and the AV-4 Engine is 20,000eb)
 #   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
 #             Luxury). It is separate from the cost.
 #   fits:     the vehicles it can go on (UPGRADE_FITS in vehicle-groups.ts, which the "For any vehicle" filter reads)
@@ -403,7 +404,7 @@
 - name: Smart Vehicle System
   group: security-and-electronics
   rank: 3
-  cost: 5000
+  cost: 2000
   rarity: Luxury
   fits: All vehicles
   summary: The vehicle drives itself

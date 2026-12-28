@@ -1,10 +1,14 @@
 # The Invented Tech Upgrades, on /cyberpunk/tech-upgrades/. Each one is a row that opens to its block. See src/lib/cyberpunk/gear.ts.
 #   name:     the upgrade
 #   group:    the group it shows in (TECH_UPGRADE_GROUPS in src/lib/cyberpunk/tech-upgrade-groups.ts)
+#   by:       the Tech who invented it, as written in night-city/people.yaml, or "???" when nobody knows.
+#             It also shows on their page
 #   fits:     what it goes on
 #   cost:     eurobucks, on top of what the item costs, or in words when it depends on something
+#   on:       what the cost goes on top of, when it isn't just "the item's price" (optional)
 #   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
 #             Luxury), which is separate from the cost
+#   dv:       the DV to install it (13, 17, 21, 24 or 29); the time it takes comes from it (optional)
 #   summary:  the black bar on its row (What it does)
 #   lore:     its description, in italics (a blank line starts a paragraph; optional)
 #   text:     the rules. Only what the labels above don't say.
@@ -12,13 +16,283 @@
 
 # Weapons
 
+- name: Counterweight System
+  group: weapons
+  by: Jack Sawyer
+  fits: Weapons with a minimum BODY
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: You need 3 less BODY to use the weapon
+  lore: |-
+    I’m in good shape, but my dates usually prefer sleek and svelte over tall and hulking, so I won’t be installing a Linear Frame anytime soon. When I want to shoot guns that outclass my capacity to hold them steady, I install a counterweight system.
+  text: |-
+    Any BODY requirement to wield the weapon, or to use one of its functions, is 3 lower.
+
+- name: Stun Bunny
+  group: weapons
+  by: Never Naughty Nedd
+  fits: Firearms
+  cost: 1000
+  rarity: V. Expensive
+  dv: 21
+  summary: Your gun is also a Microwaver and a Stun Gun
+  lore: |-
+    Got this idea from an old anime. Gun Bunny’s signature weapon did it all. Perforated bads. Shocked bads. Knocked out electrical systems. Whatever she needed to defeat the enemy. I personally think it should be installed in a Hello Cutie, but I’ll put it in whatever gun you want.
+  text: |-
+    On top of what it normally does, you can use the gun as a [Microwaver](/cyberpunk/weapons/handguns/#microwaver) or a [Stun Gun](/cyberpunk/weapons/handguns/#stun-gun). You make the Attack Checks with the gun’s own Skill, but on the Pistol range table.
+
+    Both modes share a battery pack with 8 shots, which recharges in 1 hour. Another one costs 50eb (Costly).
+
+- name: Vorpal Coating
+  group: weapons
+  by: Never Naughty Nedd
+  fits: Bladed Melee Weapons
+  cost: 1000
+  rarity: V. Expensive
+  dv: 24
+  summary: Roll Critical Injuries twice and keep the one you like
+  lore: |-
+    Got a chance to backwards engineer an Arasaka Weeping Reaver, not long ago. Gave me some ideas on how to integrate the technology into other weapons. I install this on your blade and it’ll ruin someone’s day for sure.
+  text: |-
+    When the weapon causes a random Critical Injury, you roll twice on the table and choose which one the target suffers.
+
 - name: Volatile Fuel Mixture
   group: weapons
+  by: "???"
   fits: Flamethrowers
   cost: 1000
   rarity: V. Expensive
+  dv: 24
   summary: The Flamethrower halves SP, like a melee weapon
   lore: |-
     You know, this won’t help you kill that councilman. Unless- Man, don’t go so fucking loud. This is exclusive stuff too, you’ll trace this back to me!
   text: |-
     When fired in the Shotgun Shell Alternate Firing Mode, the Flamethrower now halves SP like a melee weapon. Incompatible with the [Shotgun Rechamber](/cyberpunk/weapons/attachments/#shotgun-rechamber).
+
+# Attachments
+
+- name: Combined Underbarrel
+  group: attachments
+  by: Jack Sawyer
+  fits: Two Underbarrel Attachments
+  cost: 500
+  on: the price of the more expensive attachment
+  rarity: Expensive
+  dv: 21
+  summary: Two Underbarrel Attachments in the space of one
+  lore: |-
+    Sure, the idea isn’t new, but I’ve perfected the process. Two underbarrel attachments optimized and miniaturized to occupy the same space beneath your favorite longarm.
+  text: |-
+    It turns two [Underbarrel Attachments](/cyberpunk/weapons/attachments/#underbarrel-and-bayonets) into a single one, which takes as many Attachment Slots as the bigger of the two. You buy both of them first.
+
+    Every time you use it, you choose which of the two you’re using. If they take ammunition, you buy and load it for each one separately. It only goes on a weapon that could take both attachments.
+
+# Ammunition
+
+- name: Experimental Load
+  group: ammunition
+  by: Never Naughty Nedd
+  fits: Two types of ammunition
+  cost: 500
+  on: the price of the more expensive ammunition
+  rarity: Expensive
+  dv: 21
+  summary: Two types of ammunition in one, at -4 to hit
+  lore: |-
+    You’ll love this. Just like Boss-bo used in Never Die Never 3. Take a little bit of white phosphorus, shape it just so. Stuff it in the right casing and boom! Armor chewing, burning ammo. Wicked, huh?
+  text: |-
+    It turns two types of [ammunition](/cyberpunk/weapons/ammunition/) into a single one. Whoever you hit suffers the effects of both. The rounds are overloaded, so you have -4 to Attack Checks with them.
+
+    Neither type can be Smart or explosive, and it can’t be done with Grenades or Rockets. The weapon has to be able to fire both types. The cost is for each set of 10.
+
+# Armor
+
+- name: Netsuit Insulation
+  group: armor
+  by: Lotos
+  fits: Bodyweight Suits and similar armor
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: Insulated Wiring in your suit, with no Hardware slot
+  lore: |-
+    Hellhounds! I loathe the little bastards, but I detest the inelegant thickness of insulated wiring in my deck. Better to update my netsuit to avoid the hazard of catching on fire, don’t you think?
+  text: |-
+    While you wear the suit, you have the benefits of Insulated Wiring (see CP:R page 208). It doesn’t take up the suit’s Hardware Option Slot.
+
+# Cyberware
+
+- name: Double Chip
+  group: cyberware
+  by: Android Ace
+  fits: Two Skill Chips
+  cost: 1000
+  on: the price of the more expensive chip
+  rarity: V. Expensive
+  dv: 24
+  summary: Two Skill Chips in one, or a single Skill at +4
+  lore: |-
+    Lot of wasted space on Skill Chips. If you know what you’re doing, you can take the components of two and install them into a new chip, capable of giving you the benefit of both.
+  text: |-
+    It turns two [Skill Chips](/cyberpunk/cyberware/neuralware/#skill-chip) into a single one, with a Humanity Loss of 7 (2d6). While it’s in a [Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket), you have the benefit of both. If both chips were for the same Skill, you have that Skill at +4 instead of +3.
+
+    You buy the two Skill Chips first.
+
+- name: Foundational Tuning
+  group: cyberware
+  by: Android Ace
+  fits: Cyberware with Option Slots or Cyberfingers
+  cost: 1000
+  rarity: V. Expensive
+  dv: 24
+  summary: Its options take 1 less off your maximum Humanity
+  lore: |-
+    When you buy a piece of cyberware off the shelf, the Ripperdoc doesn’t bother to properly tune it to your body. With a few adjustments, it’ll slide in like a hot knife through butter. Probably a bad metaphor. The point is, your body suffers less shock when the chrome is installed.
+  text: |-
+    It goes in any cyberware that has Option Slots or takes Cyberfingers, but not in Borgware. Every option installed in that piece lowers your maximum Humanity by 1 less.
+
+- name: Optimized Popup
+  group: cyberware
+  by: Jack Sawyer
+  fits: Cyberarms
+  cost: 1000
+  rarity: V. Expensive
+  dv: 24
+  summary: A Popup Ranged Weapon that takes no Option Slots
+  lore: |-
+    Must have taken apart a hundred cyberarms before I perfected this trick. It uses the same optimization strategy as my Combined Underbarrel, but applies it to cyberlimbs and pop-ups.
+  text: |-
+    The [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) can hold one ranged popup weapon that takes none of its Option Slots. You buy the popup weapon separately, and its Humanity Loss doesn’t change.
+
+    That weapon can’t have any attachment that takes Attachment Slots, except a [Smartgun Link](/cyberpunk/weapons/attachments/#smartgun-link). This upgrade can’t go in gear that works like cyberware, such as a Battleglove.
+
+- name: Rocket Runner
+  group: cyberware
+  by: Android Ace
+  fits: Skate Feet, one for each
+  cost: 500
+  rarity: Expensive
+  dv: 24
+  summary: +1 MOVE on your Move Actions. Needs a pair
+  lore: |-
+    Skate Feet increase your speed, but only for longer distances. Unless, that is, you install Rocket Runners. They use burst jets to propel you forward in short blasts. Good for crossing a field of battle quick.
+  text: |-
+    With one in each of your two [Skate Feet](/cyberpunk/cyberware/cyberlegs/#skate-foot), you have +1 MOVE for your Move Actions. It doesn’t add up with anything else that raises your MOVE.
+
+    You buy and install each one separately. They can’t go in gear that works like cyberware, such as a Cyberchair.
+
+# Cyberdecks
+
+- name: Function Driver
+  group: cyberdecks
+  by: Lotos
+  fits: Cyberdecks
+  cost: 500
+  rarity: Expensive
+  dv: 17
+  summary: One program takes no slot and can’t be destroyed
+  lore: |-
+    This was one of my first upgrades, darling. A little tinkering project to improve the efficiency of my deck.
+  text: |-
+    You can install one program in the Cyberdeck without it taking a slot. It has to be a 1 slot program that isn’t Black ICE, and you buy it separately. While it’s installed there, it can be derezzed, but the effect of another program can’t destroy it.
+
+- name: Super Slide
+  group: cyberdecks
+  by: Lotos
+  fits: Speedy Gonzalvez and Worm programs
+  cost: 1000
+  rarity: V. Expensive
+  dv: 24
+  summary: Slide twice in a Turn
+  lore: |-
+    True Netrunners refuse to be limited by … well … limits. Upgrade your deck. Upgrade your gear. Upgrade your hardware. Upgrade your programs. Upgrade it all!
+  text: |-
+    While the upgraded program is activated, you can Slide twice per Turn.
+
+# Gear
+
+- name: Calibrated Medscanner
+  group: gear
+  by: Tweak
+  fits: Medscanners
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: Speedheal heals as if the patient had 3 more BODY
+  lore: |-
+    Yeah, I’ve heard of Bodyweight. Fuck ‘em. Their machines are way bigger than they need to be. Hand over your Medscanner. I can pump it up to pinpoint the ouchies as good as any of their shit. Better, even!
+  text: |-
+    When you use the Medscanner to guide an injection of Speedheal, the patient recovers HP as if their BODY was 3 higher.
+
+- name: Shredding Ax
+  group: gear
+  by: Tweak
+  fits: Electric guitars, keytars and similar instruments
+  cost: 100
+  rarity: Premium
+  dv: 17
+  summary: Your guitar is also a Heavy Melee Weapon
+  lore: |-
+    You’re one of those, huh? Want to strut your stuff on The Street as well as the stage? I think you’ll look like an idiot, but if you want to chop up people with your guitar, that’s your business. Give it here.
+  text: |-
+    The instrument is reinforced and gets a sharp edge. It’s still an instrument, and now it’s also a [Heavy Melee Weapon](/cyberpunk/weapons/melee/). A [KillStrom Power Chord](/cyberpunk/gear/#killstrom-power-chord) becomes a Very Heavy Melee Weapon instead.
+
+- name: Superscanner
+  group: gear
+  by: Tweak
+  fits: Techscanners
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: You choose what a Microwaver shuts down, at -4 to hit
+  lore: |-
+    Okay, this? This I can get behind. Never trust a Techscanner out of the box. Hell, if you call yourself a Tech and you haven’t upgraded your scanner? You ain’t worthy of the name.
+  text: |-
+    When you attack a single target with a [Microwaver](/cyberpunk/weapons/handguns/#microwaver) or a similar weapon, you can guide it with the Superscanner. You have -4 to that Attack Check, and if you hit, you choose which cyberware stops working, not the GM. It can’t be foundational cyberware.
+
+# Vehicles
+
+- name: Flashbulb Beacon
+  group: vehicles
+  by: Troy Gordon
+  fits: Vehicles with a Heavy Chassis
+  cost: 500
+  on: the price of the Heavy Chassis
+  rarity: Expensive
+  dv: 21
+  summary: Blinds someone within 50 m/yds for 1 minute
+  lore: |-
+    Making your ride bigger, badder, and nastier? Then you’ve got room for the high capacity battery you need to run a flashbulb beacon. You’ll love this baby. We mount it on top of your car and you can aim it, flash it, and blind someone.
+  text: |-
+    It goes on the vehicle’s [Heavy Chassis](/cyberpunk/vehicles/#heavy-chassis). The driver, or whoever is in the front passenger seat, can use it as an Action, with no Check, on a target within 50 m/yds who has working meat eyes or cyberoptics. The target has to beat a DV15 Resist Torture/Drugs Check, or they suffer the Damaged Eye Critical Injury for 1 minute.
+
+    Enough protection stops it, like [Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle).
+
+- name: Metalgear® Coating
+  group: vehicles
+  by: Troy Gordon
+  fits: Vehicles with an Armored Chassis
+  cost: 1000
+  on: the price of the Armored Chassis
+  rarity: V. Expensive
+  dv: 24
+  summary: +3 SP for the vehicle, but 5 less MOVE
+  lore: |-
+    Moving up in the world, huh? Bigger jobs, nastier enemies? You’ll need to update the armor on your ride, then. It’ll slow you down a bit, but layering on my secret recipe will keep you alive when the gangs decide to put down the plinkers and pull out the boomers.
+  text: |-
+    It goes on the vehicle’s [Armored Chassis](/cyberpunk/vehicles/#armored-chassis), which has 3 more SP. The vehicle’s MOVE is 5 lower.
+
+- name: Self-Driving Vehicle
+  group: vehicles
+  by: Troy Gordon
+  fits: Vehicles with a Communications Center
+  cost: 1000
+  on: the price of the Communications Center
+  rarity: V. Expensive
+  dv: 24
+  summary: The vehicle drives itself, with a base of 10
+  lore: |-
+    Look, you seem like a chill person, so I think I can trust you with this secret. Yeah, I’ve taken an SAAI out of an Agent and trained it to operate a vehicle. The thing’s pretty damn good at it, too. You want me to install it in your ride?
+  text: |-
+    It goes in the vehicle’s [Communications Center](/cyberpunk/vehicles/#communications-center). The SAAI of its Agent can drive the vehicle by itself, with a Skill Base of 10.
