@@ -1,0 +1,32 @@
+---
+/**
+ * The homes of one kind on the Night City map (group: Homes in src/content/cyberpunk/night-city/places.yaml), as a table to
+ * roll on. The dice follows how many there are.
+ */
+import { getCity, slug } from '../../lib/cyberpunk/city';
+import { withBase } from '../../lib/url';
+
+interface Props {
+	/** The kind of home, as in sub: ("Cube Hotel"). */
+	kind: string;
+}
+const { kind } = Astro.props;
+const homes = (await getCity()).places.filter((p) => p.group === 'Homes' && p.sub === kind);
+if (!homes.length) throw new Error(`HomesTable: there's no home of the kind "${kind}" in places.yaml.`);
+---
+
+<table class="ab-table ab-stack ab-homes">
+	<thead>
+		<tr><th>1d{homes.length}</th><th>{kind}</th><th>Where</th><th>What it’s like</th></tr>
+	</thead>
+	<tbody>
+		{homes.map((h, i) => (
+			<tr>
+				<td data-l={`1d${homes.length}`}>{i + 1}</td>
+				<td data-l={kind}><a href={withBase(`cyberpunk/night-city/#${slug(h.name)}`)}>{h.name}</a></td>
+				<td data-l="Where">{h.in}</td>
+				<td data-l="What it’s like">{h.short}</td>
+			</tr>
+		))}
+	</tbody>
+</table>

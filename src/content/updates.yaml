@@ -6,6 +6,18 @@
 
 - date: 2026-12-28
   system: cyberpunk
+  title: Cube Hotels and Cargo Containers
+  link: /cyberpunk/lifestyle/housing/#where-you-live
+  note: "Your character has an address now. There are ten Cube Hotels and ten Cargo Container communities on the map, with what happened to each one since the Time of the Red. Choose one or roll for it. Four old bars are on the map near them, and Dogtown is bigger."
+
+- date: 2026-12-28
+  system: cyberpunk
+  title: Three places to work
+  link: /cyberpunk/night-city/#the-complex
+  note: "No room for a workbench at home? There are three new places on the Night City map: the Crisis Medical Center in Japantown, Da Shop in Northside and The Complex in Arroyo. You can rent a bench at two of them by the month."
+
+- date: 2026-12-28
+  system: cyberpunk
   title: Workbenches and Theatres
   link: /cyberpunk/lifestyle/workbenches/
   note: "Techs and Medtechs have a place to work: twelve Workbenches and Theatres, their options, and what fits in each one. The HQ's Workshop, Medbay and Vehicle Work Bay come with one, and cyberpets have their own Pet Slots now."

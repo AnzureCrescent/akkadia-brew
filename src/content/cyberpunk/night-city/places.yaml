@@ -132,3 +132,216 @@
   kind: Exotic dancing
   place: Mister K’s Midnight Market
   short: "Where the guests go to relax and spend what they have left before the auction."
+
+- name: Crisis Medical Center
+  kind: Hospital
+  group: Clinics and pharmacies
+  at: [991, 912]
+  in: Japantown
+  short: "Five floors of doctors who don’t ask questions. If you can count more than three scars on a Solo’s chest, at least one was stitched up here."
+
+- name: Da Shop
+  kind: Maelstrom workshop and clinic
+  group: Shops and workshops
+  at: [941, 714]
+  in: Northside
+  short: "A dozen vehicle rigs, a machine shop and four operating rooms nobody cleans. You can rent a bench by the month. Don’t bring anything shiny."
+
+- name: The Complex
+  kind: Makerspace
+  group: Shops and workshops
+  at: [1023, 1213]
+  in: Arroyo
+  short: "The biggest workshop in the city that no corp owns. It’s under a dead factory, and anyone who pays the fee can use it and vote."
+
+
+- name: The Slammer
+  kind: Bar
+  group: Entertainment
+  at: [822, 1223]
+  in: The Glen
+  short: "A ganger bar on the southside docks, with an arena made of cinder blocks. Boosters come here to settle their disputes with guns and rippers, and everyone else comes to bet. The Sea Nomads used to drink here, until the wall took their docks."
+
+- name: MetalStorm
+  kind: Bar
+  group: Entertainment
+  at: [938, 1272]
+  in: Arroyo
+  short: "A bar under the highway where almost everything is solid metal, because the customers are too. Full body conversions come here to thrash and get drunk, and nobody has managed to break the place yet."
+
+- name: Jesse James’ Kosher Deli
+  kind: Saloon
+  group: Entertainment
+  at: [898, 1140]
+  in: Vista del Rey
+  short: "It says deli on the door, but it’s a saloon for Nomads and boosters, and somebody dies in it every night. The corned beef on rye is good, and it costs a small fortune."
+
+- name: The Forlorn Hope
+  kind: Solo bar
+  group: Entertainment
+  at: [824, 914]
+  in: Little China
+  short: "Small, and not for everyone. It was opened for the veterans of the SouthAm and 4th Corporate Wars. Most of them are gone, and their stools went to Solos who came back from newer wars."
+
+# Homes. sub: is the kind of home, written as in the Real Estate table. The Housing page lists them in the order they are
+# in here, as a table to roll on.
+
+- name: "Orbital Air Housing Block #3"
+  kind: Cube Hotel
+  group: Homes
+  sub: Cube Hotel
+  at: [612, 940]
+  in: Morro Rock
+  short: "Built for Orbital Air’s engineers, and anyone can rent here. The first two blocks were knocked down to make room for the spaceport. The restaurants there only serve people with a pass or a ticket, so breakfast comes out of a vending machine. Nobody asks you anything, and between launches it’s very quiet."
+
+- name: Scenic Cubes
+  kind: Cube Hotel
+  group: Homes
+  sub: Cube Hotel
+  at: [702, 1345]
+  in: West Wind Estate
+  short: "There isn’t a single window in the building, but the roof has the best view in Night City, now with the wall across the middle of it. The local boosters drink up there. They still have the lawn chairs and the hammock, and they’ll share if you bring something."
+
+- name: University Cubes
+  kind: Cube Hotel
+  group: Homes
+  sub: Cube Hotel
+  at: [737, 1092]
+  in: Wellsprings
+  short: "On the water, and all that’s left of the University District is the name on the door. Night City University still rents half of it for teachers it calls temporary, and some of them have been temporary for twenty years. They grade at night, and they can hear you."
+
+- name: Cube-A-Rama
+  kind: Cube Hotel
+  group: Homes
+  sub: Cube Hotel
+  at: [764, 1044]
+  in: Downtown
+  short: "It kept its old brick front when Little Europe was swallowed by Downtown, so it’s the one short brick building on a street of towers. Short Circuit is a short walk away. It’s charming until you remember you live in a cube."
+
+- name: Cubeland by the Sea
+  kind: Cube Hotel
+  group: Homes
+  sub: Cube Hotel
+  at: [786, 1307]
+  in: Coastview
+  short: "Put up for construction workers before the Time of the Red, and only meant to last until they finished. The walls are thin and the furniture that folds out of them is worse. Living here gets you into Playland by the Sea for half price, Monday to Thursday, during the day."
+
+- name: Dilapidated Cube Hotel
+  kind: Cube Hotel
+  group: Homes
+  sub: Cube Hotel
+  at: [919, 716]
+  in: Northside
+  short: "The first one stood at the edge of the Hot Zone and was knocked down with it. When Totentanz moved to Northside, another one just like it filled up nearby, and nobody gave that one a name either. You step over people to get to your cube. On a Saturday night it’s like living inside a blender."
+
+- name: Watson Central Cubelife
+  kind: Cube Hotel
+  group: Homes
+  sub: Cube Hotel
+  at: [935, 800]
+  in: Kabuki
+  short: "The most average Cube Hotel in the world. It used to be full of low level corpos waiting for a Corporate Conapt. Then the corps moved their offices out of Watson, and the ones who weren’t called are still here, waiting."
+
+- name: Seafoam
+  kind: Cube Hotel
+  group: Homes
+  sub: Cube Hotel
+  at: [829, 1155]
+  in: The Glen
+  short: "A burrow for club rats, right by the Atlantis. When the club closes, the party moves to the lounge downstairs, and so does everyone who didn’t get an invitation to Mister K’s. There has never been a bouncer."
+
+- name: McCartney Cubes
+  kind: Cube Hotel
+  group: Homes
+  sub: Cube Hotel
+  at: [826, 988]
+  in: Downtown
+  short: "It used to be across the street from McCartney Field Stadium. The stadium is towers now, but every floor is still painted in the colors of one of the city’s teams, and the fans still move in by floor. Game nights are on a screen, and just as loud. The worst are the Death Dealers’ floor and the Nuke’s."
+
+- name: Unnamed Cube Hotel
+  kind: Cube Hotel
+  group: Homes
+  sub: Cube Hotel
+  at: [968, 956]
+  in: Japantown
+  short: "One reinforced door, no staff and no cameras. Water jets in the ceiling clean the rooms, and they clean out whoever is late with the rent too. Japantown got expensive around it and nobody has found an owner to buy it from. Not every floor drains."
+
+- name: University Cargo Bay
+  kind: Cargo Container
+  group: Homes
+  sub: Cargo Container
+  at: [764, 1122]
+  in: Wellsprings
+  short: "Containers stacked seven high, and the cheapest place a student can get near Night City University. When this was South Night City it was a Combat Zone. It isn’t called that anymore, but there’s still gunfire, and there’s still a kegger every weekend."
+
+- name: Dock Cargo Community
+  kind: Cargo Container
+  group: Homes
+  sub: Cargo Container
+  at: [741, 1156]
+  in: Wellsprings
+  short: "It belongs to the Sea Nomads, who are hard to tell from pirates. When the wall took their docks, they loaded the containers on their boats and put them down again a few streets north. They keep the peace while they’re in port. When they’re out at sea, usually on weekends, nobody does."
+
+- name: South Cargo Village
+  kind: Cargo Container
+  group: Homes
+  sub: Cargo Container
+  at: [840, 1192]
+  in: The Glen
+  short: "You used to see The Glen’s new buildings on the other side of the road, and the police patrols reminded you that they weren’t for you. Now what’s on the other side of the road is the wall."
+
+- name: Eagle Rock Stadium
+  kind: Cargo Container
+  group: Homes
+  sub: Cargo Container
+  at: [1012, 1285]
+  in: Rancho Coronado
+  short: "An old football field full of containers. The field ran out of room years ago, so now they go up the stands too. There’s a police precinct down the road, and it has never helped. Lock your car, and lock up anything you’d miss."
+
+- name: The Precipice
+  kind: Cargo Container
+  group: Homes
+  sub: Cargo Container
+  at: [949, 965]
+  in: Japantown
+  short: "It hung over the edge of the Hot Zone, and the view was a crater. Now the view is the corporate towers they built on top of it, and their light comes in all night. The Crisis Medical Center is close by. Get checked for radiation once in a while, because nobody ever cleaned this side."
+
+- name: North Cargo Village
+  kind: Cargo Container
+  group: Homes
+  sub: Cargo Container
+  at: [1048, 750]
+  in: North Badlands
+  short: "It was in a parking lot in New Westbrook until the rich built North Oaks and didn’t like having it in the view. Now it’s just past the edge of Watson, stacked as tall as ever. Corp convoys drive by all day, so the boosters are the least of your problems."
+
+- name: NC Ionic Semiconductor Building
+  kind: Cargo Container
+  group: Homes
+  sub: Cargo Container
+  at: [901, 1159]
+  in: Vista del Rey
+  short: "Containers inside the shell of a collapsed factory, with barbed wire over the holes. The steel doors are locked at midnight and don’t open until 7 in the morning, whoever is knocking. The Old Combat Zone is gone from the maps, and the owner hasn’t seen a reason to change the hours."
+
+- name: Old Ironworks Building
+  kind: Cargo Container
+  group: Homes
+  sub: Cargo Container
+  at: [956, 1205]
+  in: Arroyo
+  short: "Containers on the roof of a dead factory, over the Zhirafa Office Park. Most of your neighbors are Techs who make parts for Zhirafa. The drones that go by during the day are Zhirafa’s. The ones at night are The Gears’."
+
+- name: Bridgetown
+  kind: Cargo Container
+  group: Homes
+  sub: Cargo Container
+  at: [808, 926]
+  in: Little China
+  short: "Containers on the waterfront, stacked until they touch the bottom of the overpass. The gunfights at night are quick. A body thrown in the water with a weight comes back up in about three days, so keep your door closed on Tuesday mornings."
+
+- name: East Cargo Village
+  kind: Cargo Container
+  group: Homes
+  sub: Cargo Container
+  at: [1204, 1185]
+  in: Eastern Badlands
+  short: "Nomads and reclaimers who lived next to the Aldecaldo camp in Heywood. When the Reclaimed Zones went, they put their containers on trucks and followed the Aldecaldos out here. The reclaimers have nothing left to reclaim, so they fix and sell whatever the desert gives them."

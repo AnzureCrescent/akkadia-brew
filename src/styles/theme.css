@@ -6410,6 +6410,27 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-gangtier td {
 	white-space: nowrap;
 }
+/* The homes to choose from or roll for, on Housing. */
+.sl-markdown-content .ab-homes {
+	display: table;
+	width: 100%;
+	font-size: 0.9375rem;
+}
+.sl-markdown-content .ab-homes td {
+	vertical-align: top;
+}
+@media (min-width: 40.01rem) {
+	.sl-markdown-content .ab-homes :is(th, td):first-child {
+		width: 3rem;
+		text-align: center;
+	}
+	.sl-markdown-content .ab-homes :is(th, td):nth-child(2) {
+		width: 11rem;
+	}
+	.sl-markdown-content .ab-homes :is(th, td):nth-child(3) {
+		width: 8.5rem;
+	}
+}
 .sl-markdown-content .ab-table.ab-gangtier th {
 	vertical-align: bottom;
 	white-space: normal;

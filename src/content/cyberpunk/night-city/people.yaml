@@ -23,6 +23,7 @@
 
 - name: Jack Sawyer
   kind: Weaponsmith
+  place: The Complex
   short: "An up-and-coming weaponsmith currently assisting Faisal. She’s also a top pool player at Greta’s."
 
 - name: Lotos
@@ -140,3 +141,18 @@
   kind: Solo
   place: Rex Royale’s Casino
   short: "His real name is Grant Jung. He leads Rex’s enforcers. Serious on the job, friendly off it, and he likes cards almost as much as his boss."
+
+- name: Mateo Isaac
+  kind: Runs the Crisis Medical Center
+  place: Crisis Medical Center
+  short: "He flew with Trauma Team and with REO Meatwagon until they let him go. The mural on the roof was his idea."
+
+- name: Da Boss
+  kind: Runs Da Shop
+  place: Da Shop
+  short: "He looks like a green space ork, with a combat jaw and a claw for an arm. He has a good sense of humor, and he looks after the people he likes."
+
+- name: Stephanie Myers
+  kind: Runs The Complex
+  place: The Complex
+  short: "She disappeared for five years, and nobody knows why. She came back a year ago and took over the place."
