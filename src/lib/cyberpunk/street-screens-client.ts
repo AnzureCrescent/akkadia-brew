@@ -32,6 +32,8 @@ const LIVE: Record<string, (n: number, el: HTMLElement) => string | undefined> =
 	// Turns into the text in its attribute after six seconds.
 	'data-late': (n, el) => (n === 6 ? el.dataset.late : undefined),
 	'data-clock': (n) => clock(n),
+	// The title of the page the reader has open. It asks the browser for nothing.
+	'data-here': (n) => (n === 0 ? document.querySelector('h1')?.textContent?.trim() || undefined : undefined),
 };
 
 /** One of the versions, never the one this reader got last time. */

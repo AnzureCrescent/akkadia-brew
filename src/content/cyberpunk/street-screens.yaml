@@ -44,6 +44,8 @@
   extra: "Deal ends in 0:<span data-down>09</span>"
   small: "No refunds. No receipts. No Ricky, if anybody asks."
   click: "RICKY SEES YOU. RICKY LIKES YOUR ELBOWS."
+  to: /cyberpunk/night-city/places/mollys-night-market/
+  chance: 0.5
 
 - id: mittens
   photo: cat.jpg
@@ -269,3 +271,26 @@
   small: "Equipment remains the exclusive property of Militech International Armaments. Employment benefits subject to continued eligibility."
   to: /cyberpunk/roles/trooper/
   click: "Militech International Armaments reserves the right to amend, extend or otherwise renegotiate the terms of active service in accordance with operational requirements."
+
+- id: arasaka-location
+  pages: [arasaka-assassin, netrunning, apps]
+  brand:
+    - "Agent OS / Privacy"
+  headline:
+    - "<b>Arasaka</b> would like to know your location"
+  extra: "<i>Allow</i><i>Allow reluctantly</i>"
+  small: "You can change this setting at any time with your employer’s permission."
+  click: "Permission granted.<br>We were just checking you were still there."
+
+- id: location
+  photo: arasaka-pin.png
+  source: "Arasaka pin given by the site's owner"
+  pages: [netrunning, arasaka-assassin]
+  brand: []
+  headline:
+    - "Arasaka would like to know your location"
+  line:
+    - "You are on: <b data-here>this page</b>"
+  extra: "<i>Allow</i><i>Allow, but nervously</i>"
+  small: "Asking is a courtesy. Thank you for noticing."
+  click: "Thank you. We’ve marked you as cooperative."

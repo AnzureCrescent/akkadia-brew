@@ -1,0 +1,51 @@
+---
+/**
+ * Biotechnica's legal notice on /cyberpunk/pets/dinosaurs/. Clause 5 counts the dinosaurs in dinosaurs.yaml and
+ * swears there was never one more, so it stays right when a new one is added. The styles are theme.css section 23.
+ */
+import { getDinosaurs } from '../../lib/cyberpunk/dinosaurs';
+
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const word = (n: number) => WORDS[n] ?? String(n);
+const count = (await getDinosaurs()).length;
+---
+
+<section class="ab-legal" aria-label="Biotechnica legal notice">
+	<p class="ab-legal__from">Biotechnica • Office of Legal Affairs</p>
+	<p class="ab-legal__title">Notice Regarding Hypothetical Animals</p>
+	<p>
+		The animals described on this page (hereinafter, the “Concepts”) are a creative exercise. They illustrate what a dinosaur might be like if a
+		company with the funding, the facilities and the genetic material were to produce one. Biotechnica (hereinafter, the “Company”) has the first
+		two and declines to discuss the third.
+	</p>
+	<ol>
+		<li>
+			<b>No dinosaurs.</b> The Company has not created a dinosaur. For the purposes of this Notice, “created” does not include cloned, sequenced,
+			grown, hatched, or raised by hand by personnel who have since been reassigned, and “dinosaur” means an animal that died no less than
+			sixty-six million years ago. No animal in the Company’s care meets that definition.
+		</li>
+		<li>
+			<b>Figures.</b> All weights, speeds and bite forces are theoretical estimates. They were estimated with a scale, a truck and a second truck.
+		</li>
+		<li>
+			<b>Intelligence.</b> The Company makes no claim as to the intelligence of the Concepts. Where internal documents use the words “learned”,
+			“waited” or “pretended”, those words are used in their technical sense.
+		</li>
+		<li>
+			<b>Containment.</b> No Concept has escaped, as that which does not exist cannot escape. Recent work on the perimeter fence was routine, and
+			its new height was chosen for the view.
+		</li>
+		<li>
+			<b>Number.</b> There are {word(count)} Concepts. For the avoidance of doubt, there were never {word(count + 1)}.
+		</li>
+		<li>
+			<b>Sightings.</b> The Company is not missing any animals. Any person who finds an animal they cannot identify is reminded that its genetic
+			material may be proprietary, and that keeping, photographing or sampling it may infringe the Company’s patents.
+		</li>
+		<li>
+			<b>Injuries.</b> The Company accepts no liability for injuries caused by a Concept, as a Concept cannot cause injuries. Claimants must
+			identify the animal responsible, and are advised that identifying it as a Concept will be treated as defamation.
+		</li>
+	</ol>
+	<p class="ab-legal__end">By reading this Notice, you agree that there was no Notice.</p>
+</section>

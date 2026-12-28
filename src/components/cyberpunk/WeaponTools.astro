@@ -2,7 +2,7 @@
 /**
  * The search and filters of a weapon page, for all its WeaponTable groups, of the attachments (show="attachments"), for
  * its AttachmentTable groups, of the ammunition (show="ammunition"), for its AmmunitionTable groups, of the armor
- * (show="armor"), for its CyberArmorTable groups, of the gear (show="gear"), what goes in a home (show="houseware") or the Invented Tech Upgrades
+ * (show="armor"), for its CyberArmorTable groups, of the gear (show="gear"), what goes in a home (show="houseware"), the Workbenches page (show="workbenches") or the Invented Tech Upgrades
  * (show="upgrades"), for their ItemTable groups, the Cyberdecks, Hardware and Programs (show="cyberdecks and programs"), for their NetGear groups, or of the
  * vehicles (show="vehicles"), for its VehicleTable groups, or their upgrades (show="vehicle upgrades"), for its
  * VehicleUpgrades groups, with the Rank a Nomad needs. Its script also makes each group's heading fold the group, and opens the row
@@ -14,7 +14,7 @@ import { VEHICLE_CHOICES } from '../../lib/cyberpunk/vehicle-groups';
 import { slugify } from '../../lib/slug';
 
 interface Props {
-	show?: 'weapons' | 'attachments' | 'ammunition' | 'armor' | 'gear' | 'houseware' | 'vehicles' | 'vehicle upgrades' | 'upgrades' | 'cyberdecks and programs';
+	show?: 'weapons' | 'attachments' | 'ammunition' | 'armor' | 'gear' | 'houseware' | 'workbenches' | 'vehicles' | 'vehicle upgrades' | 'upgrades' | 'cyberdecks and programs';
 }
 const { show = 'weapons' } = Astro.props;
 /** The filter by what it goes on. */
@@ -37,14 +37,15 @@ const chips = {
 	],
 	gear: [],
 	houseware: [],
+	workbenches: [],
 	vehicles: [],
 	'vehicle upgrades': [],
 	upgrades: [],
 	'cyberdecks and programs': [],
 }[show];
-const prices = { weapons: [100, 500, 1000, 5000, 10000], attachments: [100, 500, 1000], ammunition: [10, 50, 100, 500], armor: [50, 100, 500, 1000, 5000], gear: [20, 50, 100, 500, 1000, 5000], houseware: [50, 100, 500, 1000], vehicles: [20000, 40000, 50000, 60000], 'vehicle upgrades': [50, 100, 500, 1000, 5000], upgrades: [100, 500, 1000, 5000], 'cyberdecks and programs': [20, 50, 100, 500] }[show];
+const prices = { weapons: [100, 500, 1000, 5000, 10000], attachments: [100, 500, 1000], ammunition: [10, 50, 100, 500], armor: [50, 100, 500, 1000, 5000], gear: [20, 50, 100, 500, 1000, 5000], houseware: [50, 100, 500, 1000], workbenches: [100, 500, 1000, 2500, 5000, 10000], vehicles: [20000, 40000, 50000, 60000], 'vehicle upgrades': [50, 100, 500, 1000, 5000], upgrades: [100, 500, 1000, 5000], 'cyberdecks and programs': [20, 50, 100, 500] }[show];
 /** What the counter counts. */
-const noun = { weapons: 'weapons', attachments: 'attachments', ammunition: 'kinds of ammunition', armor: 'pieces', gear: 'items', houseware: 'items', vehicles: 'vehicles', 'vehicle upgrades': 'upgrades', upgrades: 'upgrades', 'cyberdecks and programs': 'items' }[show];
+const noun = { weapons: 'weapons', attachments: 'attachments', ammunition: 'kinds of ammunition', armor: 'pieces', gear: 'items', houseware: 'items', workbenches: 'items', vehicles: 'vehicles', 'vehicle upgrades': 'upgrades', upgrades: 'upgrades', 'cyberdecks and programs': 'items' }[show];
 ---
 
 <div class="ab-inv-tools ab-guntools" data-weapon-tools={noun} hidden data-pagefind-ignore>

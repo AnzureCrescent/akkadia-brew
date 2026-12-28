@@ -1,0 +1,52 @@
+---
+/**
+ * The dinosaurs on /cyberpunk/pets/dinosaurs/: one row each, opening to its sheet (PetSheet.astro). They are
+ * src/content/cyberpunk/dinosaurs.yaml. A link to #<dinosaur> opens that row.
+ */
+import PetSheet from './PetSheet.astro';
+import { getDinosaurs } from '../../lib/cyberpunk/dinosaurs';
+
+const dinosaurs = await getDinosaurs();
+---
+
+<div class="ab-inv-table ab-inv-table--pets ab-inv-table--dinos" data-dino-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Dinosaur</span>
+		<span>Level</span>
+		<span>HP</span>
+		<span>MOVE</span>
+		<span>What it’s like</span>
+	</div>
+	{
+		dinosaurs.map((d) => (
+			<details class="ab-inv" id={d.anchor}>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">{d.name}</span>
+					<span class="ab-pets__fact" data-l="Level">{d.level}</span>
+					<span class="ab-pets__fact" data-l="HP">{d.hp}</span>
+					<span class="ab-pets__fact" data-l="MOVE">{d.stats.MOVE}</span>
+					<span class="ab-inv__sum">{d.summary}</span>
+				</summary>
+				<div class="ab-inv__body">
+					{d.html && <div class="ab-pets__flavor" set:html={d.html} />}
+					<PetSheet pet={d} />
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	const table = document.querySelector<HTMLElement>('[data-dino-table]');
+	if (table) {
+		const openFromHash = () => {
+			const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			if (target instanceof HTMLDetailsElement && table.contains(target)) {
+				target.open = true;
+				target.scrollIntoView({ block: 'start' });
+			}
+		};
+		window.addEventListener('hashchange', openFromHash);
+		openFromHash();
+	}
+</script>

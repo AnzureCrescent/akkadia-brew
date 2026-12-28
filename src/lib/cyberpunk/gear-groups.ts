@@ -26,3 +26,7 @@ export type GearGroup = (typeof GEAR_GROUPS)[number];
 /** The groups of what goes in a home, as the anchors of their headings in src/content/docs/cyberpunk/lifestyle/houseware.mdx, which sets their order. */
 export const HOME_GROUPS = ['houseware', 'homeware', 'furniture-sets', 'home-accessories'] as const;
 export type HomeGroup = (typeof HOME_GROUPS)[number];
+
+/** The groups of the Workbenches page, as the anchors of their headings in src/content/docs/cyberpunk/lifestyle/workbenches.mdx, which sets their order. */
+export const BENCH_GROUPS = ['workbenches', 'theatres', 'options', 'machines'] as const;
+export type BenchGroup = (typeof BENCH_GROUPS)[number];

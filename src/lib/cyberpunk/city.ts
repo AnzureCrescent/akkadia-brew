@@ -35,6 +35,19 @@ const STADIUM = {
 	stands: [[889.4, 1316.3, 23.3, 25.6], [889, 1317, 17.3, 19.7]],
 };
 
+/**
+ * The groups of the map's Places menu, in its order, with the colour of their pins. Each place says its own with group:,
+ * and can have a smaller one with sub:, which needs nothing here. A group with no places yet shows greyed out.
+ */
+const PLACE_GROUPS = [
+	{ name: 'Night Markets', color: '#ff6fb5' },
+	{ name: 'Shops and workshops', color: '#3fe0d0' },
+	{ name: 'Clinics and pharmacies', color: '#86e57f' },
+	{ name: 'Entertainment', color: '#ff9f43' },
+	{ name: 'Corporations', color: '#9db4ff' },
+	{ name: 'Homes', color: '#e6d3b3' },
+];
+
 export async function getCity() {
 	const list = async (c: 'cityDistricts' | 'cityGangs' | 'cityPlaces' | 'cityPeople') => (await getCollection(c)).sort((a, b) => +a.id - +b.id).map((e) => e.data as any);
 	const [districts, gangs, places, people] = await Promise.all([list('cityDistricts'), list('cityGangs'), list('cityPlaces'), list('cityPeople')]);
@@ -58,8 +71,11 @@ export async function getCity() {
 		known(gangs, p.gang, p.name, 'the gang');
 		known(places, p.place, p.name, 'the place');
 	}
+	for (const p of places)
+		if (!p.place && !PLACE_GROUPS.some((g) => g.name === p.group)) throw new Error(`Night City map: ${p.name} has group: "${p.group}", which isn't one of ${PLACE_GROUPS.map((g) => g.name).join(', ')} (PLACE_GROUPS in src/lib/cyberpunk/city.ts).`);
 	return {
 		shapes,
+		placeGroups: PLACE_GROUPS,
 		wall: WALL,
 		innerWall: DOGTOWN_WALL,
 		stadium: STADIUM,

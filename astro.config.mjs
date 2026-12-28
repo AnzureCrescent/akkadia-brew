@@ -161,6 +161,7 @@ export default defineConfig({
 				Hero: './src/components/overrides/Hero.astro',
 				Footer: './src/components/overrides/Footer.astro',
 				PageSidebar: './src/components/overrides/PageSidebar.astro',
+				MarkdownContent: './src/components/overrides/MarkdownContent.astro',
 			},
 			routeMiddleware: './src/route-middleware.ts',
 			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
@@ -604,6 +605,7 @@ export default defineConfig({
 								{ label: 'Lifestyles', slug: 'cyberpunk/lifestyle' },
 								{ label: 'Housing', slug: 'cyberpunk/lifestyle/housing' },
 								{ label: 'Houseware and furniture', slug: 'cyberpunk/lifestyle/houseware' },
+								{ label: 'Workbenches and Theatres', slug: 'cyberpunk/lifestyle/workbenches' },
 								{ label: 'Art', slug: 'cyberpunk/lifestyle/art' },
 								{ label: 'Humanity', slug: 'cyberpunk/humanity' },
 							],
@@ -626,7 +628,15 @@ export default defineConfig({
 						},
 						{ label: 'Businesses', slug: 'cyberpunk/businesses' },
 						{ label: 'Gangs', slug: 'cyberpunk/gangs' },
-						{ label: 'Cyberpets', slug: 'cyberpunk/cyberpets' },
+						{
+							label: 'Pets',
+							items: [
+								{ label: 'Pets overview', slug: 'cyberpunk/pets' },
+								soon('Animals', '/cyberpunk/pets/'),
+								{ label: 'Cyberpets', slug: 'cyberpunk/cyberpets' },
+								{ label: 'Dinosaurs', slug: 'cyberpunk/pets/dinosaurs' },
+							],
+						},
 					],
 				},
 				{

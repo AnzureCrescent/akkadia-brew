@@ -555,16 +555,6 @@
   text: |-
     Deploying the Weapon Mount is an Action, during which it drills into the ground and stabilises itself for the user to mount their weapon as part of the same Action. While mounted, the weapon’s BODY requirement is lowered by 4. Retracting the weapon and stowing the Weapon Mount is an Action. A weapon you can’t fire without enough BODY “unless it is mounted” still needs the lowered BODY here: only mounts on vehicles and the like take the requirement away.
 
-- name: Ammo-Buddy 3000
-  group: weapons-and-fighting
-  cost: 5000
-  rarity: Luxury
-  summary: A workbench that lets anyone handy make Basic Ammunition
-  lore: |-
-    Fully automated stationary workbench for most basic bullet assembly. User only feeds it materials. More skilled personnel can still benefit from some automation in process of making other munition.
-  text: |-
-    Anyone with a Weaponstech Skill Base of 10 or more, in a Role other than Tech, can use the Ammo-Buddy 3000 to fabricate Basic Ammunition with a successful DV11 Weaponstech Check. For a Tech it halves the time needed to create any Ammunition with Fabrication Expertise. It can be Tech Upgraded to autofabricate one variety of Non-Basic Ammunition.
-
 # Explosives
 
 - name: C-8 Plastic Explosive
@@ -920,7 +910,7 @@
 
     The Porta-Printer is a workshop in miniature and can replace your need for a dedicated workspace.
   text: |-
-    A Porta-Printer allows a Tech to use their Upgrade and Fabrication Expertise anywhere so long as they have adequate tools for post-printing assembly work. It doesn’t count as a [Workshop](/cyberpunk/headquarters/improvements/#workshop), so there’s no second project with it.
+    The Porta-Printer counts as a Medium [Workbench](/cyberpunk/lifestyle/workbenches/), and what fits in it is up to the GM. It allows a Tech to use their Upgrade and Fabrication Expertise anywhere so long as they have adequate tools for post-printing assembly work. It doesn’t count as a [Workshop](/cyberpunk/headquarters/improvements/#workshop), so there’s no second project with it.
 
 - name: Fire Extinguisher
   group: tools-and-repairs
@@ -956,18 +946,6 @@
   text: |-
     Using the entire can takes a minute, after which it restores 20 temporary SDP. Temporary SDP vanish after one day. Only one can works at a time: a second one doesn’t add to the first.
 
-- name: Automated Armor Repair Station
-  group: tools-and-repairs
-  cost: 5000
-  rarity: Luxury
-  summary: Repairs a Body Armor and a Head Armor at the same time
-  lore: |-
-    The Automated Armor Repair Station is a human-sized container featuring robotic arms and nanite-powered repair protocols.
-  text: |-
-    It can repair one piece of Body Armor and one piece of Head Armor simultaneously. The Armor can be damaged or destroyed, but not destroyed beyond repair.
-
-    The amount of time it takes the station to repair an item to perfect condition (and full SP) is based on the Price Category of the item. Cheap/Everyday: 1 Hour. Costly: 6 Hours. Premium: 1 Day. Expensive: 1 Week. Very Expensive: 2 Weeks. Luxury/Super Luxury: 1 Month. The unit is too heavy to be easily moved, carried, or kept in a car.
-
 - name: Chop Shop
   group: tools-and-repairs
   cost: 20000
@@ -976,7 +954,7 @@
   lore: |-
     Entire workstation equipped with powered tools, spare parts, technical manuals, diagnose stations that fit nicely into one cargo container sized package with its own power source. Used by convoys of really epic proportions, it allows for any scale repairs without making detours to nearby cities.
   text: |-
-    Access to a Chop Shop halves the Repair time for a Vehicle. Setting up a Chop Shop takes an hour.
+    Access to a Chop Shop halves the Repair time for a Vehicle. Setting up a Chop Shop takes an hour. It counts as a Huge [Workbench](/cyberpunk/lifestyle/workbenches/) for vehicles.
 
 - name: Master Mechanic’s Tool Kit
   group: tools-and-repairs

@@ -1,0 +1,373 @@
+# The Workbenches, Theatres, their options and the big machines, on /cyberpunk/lifestyle/workbenches/. Each one is a row that
+# opens to its block, the same as the gear (src/lib/cyberpunk/gear.ts).
+#   name:     the item. Its link is made from the name.
+#   group:    workbenches, theatres, options or machines (BENCH_GROUPS in src/lib/cyberpunk/gear-groups.ts)
+#   cost:     eurobucks
+#   rarity:   how hard it is to get. It is separate from the cost.
+#   size:     Small, Medium, Large or Huge, for a Workbench or a Theatre
+#   holds:    the option slots it has free, on top of what comes installed
+#   fits:     for an option, what it goes in
+#   takes:    for an option, how many option slots it takes
+#   slots:    how many of the home's Slots it takes (not for options)
+#   parking:  how many parking spaces it takes instead
+#   summary:  the black bar on its row (What it does)
+#   lore:     its description, in italics (optional)
+#   text:     the rules
+
+# Workbenches
+
+- name: Fold-Up Workstation
+  group: workbenches
+  cost: 100
+  rarity: Premium
+  size: Small
+  holds: 2
+  slots: 0
+  summary: Folds into the wall or the floor
+  lore: |-
+    The most basic a workstation can get.
+  text: |-
+    The size of a cot, it can conveniently fold up into the wall or floor to make way for a bed.
+
+- name: Flat Top Bench
+  group: workbenches
+  cost: 500
+  rarity: Expensive
+  size: Medium
+  holds: 3
+  slots: 1
+  summary: A plain metal table with nothing installed
+  lore: |-
+    A standard, nondescript metal table and tool drawers.
+  text: |-
+    It comes with nothing preinstalled.
+
+- name: Zetatech Spider Station
+  group: workbenches
+  cost: 5000
+  rarity: Luxury
+  size: Medium
+  holds: 2
+  slots: 1
+  summary: For electronics and cyberware, with three options already in
+  text: |-
+    Comes preinstalled with a [Third Arm](#third-arm), an [Electronic Analyzer](#electronic-analyzer) and an [OpenSec Suite](#opensec-suite).
+
+- name: Machinist’s Bench
+  group: workbenches
+  cost: 2500
+  rarity: V. Expensive
+  size: Large
+  holds: 2
+  slots: 2
+  summary: For metalwork, with two options already in
+  text: |-
+    Comes preinstalled with a [Lathe+Automill Combo](#lathe-automill-combo) and [Vice Clamps](#vice-clamps).
+
+- name: Modular Fabrication Rig
+  group: workbenches
+  cost: 5000
+  rarity: Luxury
+  size: Large
+  holds: 4
+  slots: 2
+  summary: An Autofabricator, and room for whatever else you need
+  lore: |-
+    Rails and sockets on every side, and a printer in the middle. The rest is up to you.
+  text: |-
+    Comes preinstalled with an [Autofabricator](#autofabricator).
+
+- name: Mechanic’s Rig
+  group: workbenches
+  cost: 2500
+  rarity: V. Expensive
+  size: Huge
+  holds: 4
+  slots: 0
+  parking: 2
+  summary: For anything with an engine
+  lore: |-
+    A pit, a hoist and enough floor to park something on.
+  text: |-
+    It comes with nothing preinstalled.
+
+# Theatres
+
+- name: Chair and TV Tray
+  group: theatres
+  cost: 100
+  rarity: Premium
+  size: Small
+  holds: 1
+  slots: 0
+  summary: The least you can call a Theatre
+  lore: |-
+    It’s a chair and a TV tray. The tray gets wiped down between patients, usually.
+  text: |-
+    It comes with nothing preinstalled.
+
+- name: Mobile Clinic Suite
+  group: theatres
+  cost: 500
+  rarity: Expensive
+  size: Medium
+  holds: 1
+  slots: 1
+  summary: A clinic that folds into a closet
+  lore: |-
+    A cold, hard plastic chair.
+  text: |-
+    It can recline and collapse into a closet, which also houses all the basics of cyberware surgery.
+
+- name: Basic Operating Suite
+  group: theatres
+  cost: 1000
+  rarity: V. Expensive
+  size: Large
+  holds: 3
+  slots: 2
+  summary: The cheapest place for hospital work
+  lore: |-
+    A heavily condensed refactor of the field theatres seen in the 4th Corporate War.
+  text: |-
+    It comes with nothing preinstalled.
+
+- name: Community Operating Room
+  group: theatres
+  cost: 2500
+  rarity: Luxury
+  size: Large
+  holds: 3
+  slots: 2
+  summary: An OR Table, and just enough to save a life
+  lore: |-
+    A modest setup seen in almost every non-corporate hospital, full of scavenged and local-built equipment, this has just enough to save a life.
+  text: |-
+    Comes preinstalled with one [OR Table](#or-table).
+
+- name: Biotechnica Crisis System
+  group: theatres
+  cost: 5000
+  rarity: Luxury
+  size: Large
+  holds: 3
+  slots: 2
+  summary: For therapy and cyberpsychos, with three options already in
+  lore: |-
+    A mess of restraints and wires fit for the most terrifying techno-autocracy.
+  text: |-
+    Comes preinstalled with one [OR Table](#or-table), a [Biotechnica Therapy Interface](#biotechnica-therapy-interface), and [Cyberpsycho Restraints](#cyberpsycho-restraints).
+
+- name: Rocklin Operating Theatre
+  group: theatres
+  cost: 20000
+  rarity: Super Luxury
+  size: Huge
+  holds: 6
+  slots: 0
+  parking: 2
+  summary: Three surgeries at once, with the best tools there are
+  lore: |-
+    Sterile and shiny, with every implement a TV drama could dream of.
+  text: |-
+    Comes preinstalled with three [OR Tables](#or-table) and [Eir’s Surgery Kit](#eirs-surgery-kit).
+
+# Options
+
+- name: Vice Clamps
+  group: options
+  cost: 100
+  rarity: Premium
+  fits: Any Workbench
+  takes: 1
+  summary: "+2 to repair and maintain with Basic Tech or Weaponstech"
+  text: |-
+    Grants +2 to Repair and Maintenance when using Basic Tech or Weaponstech.
+
+- name: Third Arm
+  group: options
+  cost: 100
+  rarity: Premium
+  fits: Any Workbench
+  takes: 1
+  summary: "+2 to repair and maintain with Cybertech or Electronics/Security Tech"
+  text: |-
+    Grants +2 to Repair and Maintenance when using Cybertech or Electronics/Security Tech.
+
+- name: Lathe+Automill Combo
+  group: options
+  cost: 1000
+  rarity: V. Expensive
+  fits: Medium or larger Workbench
+  takes: 2
+  summary: "+2 to Basic Tech or Weaponstech with metal"
+  text: |-
+    Grants +2 to Basic Tech or Weaponstech Checks if they use metalworking.
+
+- name: Electronic Analyzer
+  group: options
+  cost: 2500
+  rarity: V. Expensive
+  fits: Any Workbench
+  takes: 2
+  summary: "+2 to repairs and Maker work on cyberware and electronics"
+  text: |-
+    Grants +2 to Repair, Maintenance and Maker Expertise Checks when using Cybertech or Electronics/Security Tech.
+
+- name: OpenSec Suite
+  group: options
+  cost: 1000
+  rarity: V. Expensive
+  fits: Any Workbench
+  takes: 1
+  summary: "+2 to break into electronic devices"
+  text: |-
+    Grants +2 to Electronics/Security Tech and Cryptography Checks made to breach or hack electronic devices.
+
+- name: Autofabricator
+  group: options
+  cost: 1000
+  rarity: V. Expensive
+  fits: Large or larger Workbench
+  takes: 2
+  summary: Makes something Costly or cheaper in 24 hours, by itself
+  text: |-
+    When linked to an Agent, the Autofabricator can produce a Costly or cheaper object in 24 hours, before needing to be manually reset and restocked. It consumes materials equal to one price category lower than the item being fabricated.
+
+- name: Vehicle Lift
+  group: options
+  cost: 2500
+  rarity: V. Expensive
+  fits: Huge Workbench
+  takes: 2
+  summary: "+2 to work on vehicles"
+  text: |-
+    Grants +2 to any vehicle Checks made.
+
+- name: Extra Shelving
+  group: options
+  cost: 100
+  rarity: Premium
+  fits: Medium or larger Workbench
+  takes: 1
+  summary: Room to store one more project
+  text: |-
+    Open storage for one additional project person-sized or smaller.
+
+- name: Secure Shelving
+  group: options
+  cost: 500
+  rarity: Expensive
+  fits: Medium or larger Workbench
+  takes: 1
+  summary: Room to store one more project, behind a DV15 lock
+  text: |-
+    Secure storage for one additional project person-sized or smaller. It can be bypassed by beating a DV15 Pick Lock Check.
+
+- name: OR Table
+  group: options
+  cost: 1000
+  rarity: V. Expensive
+  fits: Large or larger Theatre
+  takes: 2
+  summary: Up to three Medtechs help you operate, for +1 each
+  text: |-
+    Table extension and equipment supply for up to three Medtechs to assist a lead Medtech, granting a bonus to the lead Medtech equal to the number of assisting Medtechs.
+
+    Multiple instances can be installed. When multiple OR Tables are installed, simultaneous surgeries equal to the number of OR Tables may be made, each benefitting from all options available in that Theatre.
+
+- name: Eir’s Surgery Kit
+  group: options
+  cost: 10000
+  rarity: Super Luxury
+  fits: Medium or larger Theatre
+  takes: 2
+  summary: "+2 to every Treatment and Surgery"
+  text: |-
+    Grants +2 to all Treatments and Surgery attempts.
+
+- name: Biotechnica Therapy Interface
+  group: options
+  cost: 1000
+  rarity: V. Expensive
+  fits: Any Theatre
+  takes: 2
+  summary: "+2 to give therapy"
+  text: |-
+    Grants +2 to Medical Tech Checks made to administer therapy.
+
+- name: Pharmacy Fabricator
+  group: options
+  cost: 500
+  rarity: Expensive
+  fits: Any Theatre
+  takes: 1
+  summary: One more dose when you make pharmaceuticals
+  text: |-
+    When synthesizing pharmaceuticals, you may synthesize one additional dose.
+
+- name: Pharmaceutical Autoinjector
+  group: options
+  cost: 100
+  rarity: Premium
+  fits: Any Theatre
+  takes: 1
+  summary: Gives the patient up to three drugs without an Action
+  text: |-
+    Can be loaded with up to three pharmaceuticals, which may be administered individually or simultaneously without an Action to a patient seated within the Theatre. It requires a DV15 Evasion Check to avoid if administered unwillingly.
+
+- name: Chair Cuffs
+  group: options
+  cost: 500
+  rarity: Expensive
+  fits: Medium or larger Theatre
+  takes: 1
+  summary: Holds the patient down unless they have BODY 13
+  text: |-
+    Four heavy duty cuffs linked to the Theatre, capable of restraining and disabling cyberlimbs. Requires BODY 13 to break out of.
+
+- name: Cyberpsycho Restraints
+  group: options
+  cost: 1000
+  rarity: V. Expensive
+  fits: Medium or larger Theatre
+  takes: 1
+  summary: Holds the patient down unless they have BODY 15
+  text: |-
+    Four heavy duty cuffs linked to the Theatre, capable of restraining and disabling cyberlimbs. Requires BODY 15 to break out of.
+
+- name: Virtual Spacializer
+  group: options
+  cost: 1000
+  rarity: V. Expensive
+  fits: Any Workbench or Theatre
+  takes: 2
+  summary: "+1 to all Maker and Medicine work with a Virtuality headset or eyes"
+  text: |-
+    Grants +1 to all Maker or Medicine tasks performed at the Workbench or Theatre when linked to a Virtuality headset or eyes.
+
+# Machines (moved from the gear)
+
+- name: Ammo-Buddy 3000
+  group: machines
+  cost: 5000
+  rarity: Luxury
+  slots: 1
+  summary: A workbench that lets anyone handy make Basic Ammunition
+  lore: |-
+    Fully automated stationary workbench for most basic bullet assembly. User only feeds it materials. More skilled personnel can still benefit from some automation in process of making other munition.
+  text: |-
+    Anyone with a Weaponstech Skill Base of 10 or more, in a Role other than Tech, can use the Ammo-Buddy 3000 to fabricate Basic Ammunition with a successful DV11 Weaponstech Check. For a Tech it halves the time needed to create any Ammunition with Fabrication Expertise. It can be Tech Upgraded to autofabricate one variety of Non-Basic Ammunition.
+
+- name: Automated Armor Repair Station
+  group: machines
+  cost: 5000
+  rarity: Luxury
+  slots: 1
+  summary: Repairs a Body Armor and a Head Armor at the same time
+  lore: |-
+    The Automated Armor Repair Station is a human-sized container featuring robotic arms and nanite-powered repair protocols.
+  text: |-
+    It can repair one piece of Body Armor and one piece of Head Armor simultaneously. The Armor can be damaged or destroyed, but not destroyed beyond repair.
+
+    The amount of time it takes the station to repair an item to perfect condition (and full SP) is based on the Price Category of the item. Cheap/Everyday: 1 Hour. Costly: 6 Hours. Premium: 1 Day. Expensive: 1 Week. Very Expensive: 2 Weeks. Luxury/Super Luxury: 1 Month. The unit is too heavy to be easily moved, carried, or kept in a car.

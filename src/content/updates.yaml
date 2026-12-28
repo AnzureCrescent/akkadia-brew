@@ -6,6 +6,24 @@
 
 - date: 2026-12-28
   system: cyberpunk
+  title: Workbenches and Theatres
+  link: /cyberpunk/lifestyle/workbenches/
+  note: "Techs and Medtechs have a place to work: twelve Workbenches and Theatres, their options, and what fits in each one. The HQ's Workshop, Medbay and Vehicle Work Bay come with one, and cyberpets have their own Pet Slots now."
+
+- date: 2026-12-28
+  system: cyberpunk
+  title: Dinosaurs
+  link: /cyberpunk/pets/dinosaurs/
+  note: "There's a Pets section now, with the cyberpets and six dinosaurs, sheets included. Biotechnica says it never made any of them, and its lawyers wrote a notice so you'd stop asking."
+
+- date: 2026-12-28
+  system: cyberpunk
+  title: Night Markets
+  link: /cyberpunk/night-city/#mollys-night-market
+  note: "There are six Night Markets on the map, with who runs each one, how to get invited and everything they sell. Molly's and Rex's move around, so check the map before you go. The Places button now lets you choose what to see."
+
+- date: 2026-12-28
+  system: cyberpunk
   title: Quickhacks
   link: /cyberpunk/netrunning/quickhacks/
   note: "If they have a Neuroport, you can hack them. The thirteen Quickhacks are up, from slowing someone down to walking them around like a puppet, with how to get into a head and how to throw someone out of yours."

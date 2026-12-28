@@ -1,38 +1,45 @@
 ---
 /**
- * One group of gear (group="survival"), of what goes in a home (home="houseware", with the Slots each one takes) or of Invented Tech Upgrades (upgrades="weapons", or by="Tweak" for the ones she invented), as the rows and blocks of the weapons (WeaponTable.astro): the name and the cost,
+ * One group of gear (group="survival"), of the Workbenches page (bench="theatres"), of what goes in a home (home="houseware", with the Slots each one takes) or of Invented Tech Upgrades (upgrades="weapons", or by="Tweak" for the ones she invented), as the rows and blocks of the weapons (WeaponTable.astro): the name and the cost,
  * and open, the name, the description in italics, the cost and the rules. The Explosives also have what sets them off and
  * their damage, and the upgrades what they go on, on the row and in the block. The search, the price filter, folding a group and opening one from a link are
  * in WeaponTools.astro. The data is src/content/cyberpunk/gear.yaml, houseware.yaml and tech-upgrades.yaml. CSS: .ab-gun--gear, .ab-gun--home, .ab-gun--blast and .ab-gunsheet,
  * theme.css section 25.
  */
-import { getGear, getHouseware, getTechUpgrades, getUpgradesBy } from '../../lib/cyberpunk/gear';
-import type { GearGroup, HomeGroup } from '../../lib/cyberpunk/gear-groups';
+import { getBenches, getGear, getHouseware, getTechUpgrades, getUpgradesBy } from '../../lib/cyberpunk/gear';
+import type { BenchGroup, GearGroup, HomeGroup } from '../../lib/cyberpunk/gear-groups';
 import { INSTALL_TIMES, type TechUpgradeGroup } from '../../lib/cyberpunk/tech-upgrade-groups';
 import { withBase } from '../../lib/url';
 import { eb } from '../../lib/cyberpunk/hq';
 import Features from './WeaponFeatures.astro';
 
-type Props = { group: GearGroup } | { home: HomeGroup } | { upgrades: TechUpgradeGroup } | { by: string };
-type Item = Omit<Awaited<ReturnType<typeof getGear>>[number], 'group'> & Partial<Pick<Awaited<ReturnType<typeof getUpgradesBy>>[number], 'by' | 'maker' | 'on' | 'dv'>> & { slots?: number };
+type Props = { group: GearGroup } | { home: HomeGroup } | { bench: BenchGroup } | { upgrades: TechUpgradeGroup } | { by: string };
+type Item = Omit<Awaited<ReturnType<typeof getGear>>[number], 'group'> & Partial<Pick<Awaited<ReturnType<typeof getUpgradesBy>>[number], 'by' | 'maker' | 'on' | 'dv'>> & { slots?: number; size?: string; holds?: number; takes?: number; parking?: number };
 const { props } = Astro;
 const upgrades = 'upgrades' in props || 'by' in props;
 /** What goes in a home has a Slots column. */
-const home = 'home' in props;
-const items: Item[] = 'upgrades' in props ? await getTechUpgrades(props.upgrades) : 'by' in props ? await getUpgradesBy(props.by) : 'home' in props ? await getHouseware(props.home) : await getGear(props.group);
-const gear = items.map((g) => ({ ...g, price: typeof g.cost === 'number' ? eb(g.cost) : g.cost }));
+const bench = 'bench' in props ? props.bench : undefined;
+const home = 'home' in props || bench === 'machines';
+/** A Workbench or a Theatre, with its size, and an option, with what it takes. */
+const sized = bench === 'workbenches' || bench === 'theatres';
+const option = bench === 'options';
+const items: Item[] = 'upgrades' in props ? await getTechUpgrades(props.upgrades) : 'by' in props ? await getUpgradesBy(props.by) : 'home' in props ? await getHouseware(props.home) : 'bench' in props ? await getBenches(props.bench) : await getGear(props.group);
+const gear = items.map((g) => ({ ...g, price: typeof g.cost === 'number' ? eb(g.cost) : g.cost, room: g.parking ? `${g.parking} parking spaces` : g.slots }));
 /** The columns only some groups have: the Explosives' two, and what an upgrade goes on. */
 const blast = gear.some((g) => g.trigger);
 const fits = gear.some((g) => g.fits);
 ---
 
-<div class:list={['ab-gun ab-gun--attach', blast ? 'ab-gun--blast' : fits ? 'ab-gun--ammo' : home ? 'ab-gun--home' : 'ab-gun--gear']} data-weapon-table>
+<div class:list={['ab-gun ab-gun--attach', sized ? 'ab-gun--bench' : option ? 'ab-gun--benchopt' : blast ? 'ab-gun--blast' : fits ? 'ab-gun--ammo' : home ? 'ab-gun--home' : 'ab-gun--gear']} data-weapon-table>
 	<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
-		<span>{upgrades ? 'Upgrade' : 'Item'}</span>
+		<span>{upgrades ? 'Upgrade' : option ? 'Option' : 'Item'}</span>
 		{fits && <span>Fits</span>}
 		{blast && <span>Goes off</span>}
 		{blast && <span>Damage</span>}
 		{home && <span>Slots</span>}
+		{sized && <span>Size</span>}
+		{(sized || option) && <span>Option slots</span>}
+		{sized && <span>Slots</span>}
 		<span>Cost</span>
 	</div>
 	{
@@ -45,6 +52,9 @@ const fits = gear.some((g) => g.fits);
 						{blast && <span data-l="Goes off">{g.trigger ?? '—'}</span>}
 						{blast && <span data-l="Damage">{g.damage ?? '—'}</span>}
 						{home && <span data-l="Slots">{g.slots}</span>}
+						{sized && <span data-l="Size">{g.size}</span>}
+						{(sized || option) && <span data-l="Option slots">{g.holds ?? g.takes}</span>}
+						{sized && <span data-l="Slots">{g.room}</span>}
 						<span data-l="Cost">
 							<span>
 								{g.price}
@@ -75,6 +85,24 @@ const fits = gear.some((g) => g.fits);
 							{home && (
 								<p>
 									<b>Slots:</b> {g.slots}
+								</p>
+							)}
+							{sized && (
+								<>
+									<p>
+										<b>Size:</b> {g.size}
+									</p>
+									<p>
+										<b>Option slots:</b> {g.holds}
+									</p>
+									<p>
+										<b>Slots:</b> {g.parking ? `none, but ${g.room}` : g.room}
+									</p>
+								</>
+							)}
+							{g.takes && (
+								<p>
+									<b>Option slots:</b> {g.takes}
 								</p>
 							)}
 							{g.fits && (

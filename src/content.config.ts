@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import type { Loader } from 'astro/loaders';
 import { AMMO_GROUPS, AMMO_TYPES, ATTACHMENT_GROUPS } from './lib/cyberpunk/plain-weapons';
 import { APP_FONTS, APP_GROUPS, type AppFont } from './lib/cyberpunk/app-groups';
-import { GEAR_GROUPS, HOME_GROUPS } from './lib/cyberpunk/gear-groups';
+import { GEAR_GROUPS, HOME_GROUPS, BENCH_GROUPS } from './lib/cyberpunk/gear-groups';
 import { NET_GEAR_GROUPS } from './lib/cyberpunk/net-gear-groups';
 import { QUICKHACK_KIND_KEYS } from './lib/cyberpunk/quickhack-kinds';
 import { INSTALL_TIMES, TECH_UPGRADE_GROUPS } from './lib/cyberpunk/tech-upgrade-groups';
@@ -1217,7 +1217,13 @@ export const collections = {
 		loader: cityList('gangs'),
 		schema: z.object({ name: text, color: z.string().regex(/^#[0-9a-f]{6}$/i), turf: z.array(border).min(1), short: text.optional() }),
 	}),
-	cityPlaces: defineCollection({ loader: cityList('places'), schema: z.object({ ...cityPin, at: spot }) }),
+	cityPlaces: defineCollection({
+		loader: cityList('places'),
+		schema: z
+			.object({ ...cityPin, at: spot.optional(), place: text.optional(), group: text.optional(), sub: text.optional() })
+			.refine((p) => (p.place ? !p.at : p.at && p.group), 'A place needs its at: and its group:. One inside another place has place: instead of both.'),
+	}),
+	cityMarkets: defineCollection({ loader: cityList('markets'), schema: z.strictObject({ id: text.optional(), market: text, sells: z.array(text).min(1) }) }),
 	cityPeople: defineCollection({
 		loader: cityList('people'),
 		schema: z.object({ ...cityPin, at: spot.optional(), place: text.optional() }),
@@ -1309,6 +1315,29 @@ export const collections = {
 			cyberware: text.optional(),
 			abilities: z.array(z.strictObject({ name: text, only: text.optional(), text })).optional(),
 			notes: z.array(text).optional(),
+			/** One line for the table. */
+			summary: text,
+			/** The flavor, in Markdown. */
+			text: text.optional(),
+		}),
+	}),
+
+	/** src/content/cyberpunk/dinosaurs.yaml (see its header): the dinosaurs, in src/lib/cyberpunk/dinosaurs.ts. */
+	cpDinosaurs: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/dinosaurs.yaml'),
+		schema: z.strictObject({
+			name: text,
+			level: z.string().regex(/^(Hardened )?(Mook|Lieutenant|Mini-Boss|Boss)$/),
+			hp: z.number().int().positive(),
+			/** Left out if it can't be Seriously Wounded. */
+			wounded: z.number().int().positive().optional(),
+			death: z.number().int().positive(),
+			stats: z.strictObject({ INT: z.number().int(), REF: z.number().int(), DEX: z.number().int(), TECH: z.number().int(), COOL: z.number().int(), WILL: z.number().int(), MOVE: z.number().int(), BODY: z.number().int(), EMP: z.number().int() }),
+			attacks: z.array(z.strictObject({ name: text, base: z.number().int(), rof: z.number().int().positive(), dmg: text })).min(1),
+			head: z.strictObject({ armor: text, sp: z.number().int().positive() }),
+			body: z.strictObject({ armor: text, sp: z.number().int().positive() }),
+			skills: text,
+			abilities: z.array(z.strictObject({ name: text, text })).optional(),
 			/** One line for the table. */
 			summary: text,
 			/** The flavor, in Markdown. */
@@ -1520,6 +1549,30 @@ export const collections = {
 			lore: text.optional(),
 			text,
 		}),
+	}),
+
+	/** src/content/cyberpunk/workbenches.yaml (see its header): Workbenches, Theatres, options and machines, in src/lib/cyberpunk/gear.ts. */
+	cpWorkbenches: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/workbenches.yaml'),
+		schema: z.strictObject({
+			name: text,
+			group: z.enum(BENCH_GROUPS),
+			cost: z.number().int().positive(),
+			rarity: z.enum(RARITIES),
+			size: z.enum(['Small', 'Medium', 'Large', 'Huge']).optional(),
+			/** The option slots it has free. */
+			holds: z.number().int().min(0).optional(),
+			/** What an option goes in, and the option slots it takes. */
+			fits: text.optional(),
+			takes: z.number().int().positive().optional(),
+			/** The home's Slots it takes, or the parking spaces. */
+			slots: z.number().int().min(0).optional(),
+			parking: z.number().int().positive().optional(),
+			/** The black bar on its row. */
+			summary: text,
+			lore: text.optional(),
+			text,
+		}).refine((b) => (b.group === 'options' ? b.fits && b.takes : b.slots !== undefined), { message: 'an option needs fits: and takes:, and the rest need slots:' }),
 	}),
 
 	/** src/content/cyberpunk/tech-upgrades.yaml (see its header): the Invented Tech Upgrades, in src/lib/cyberpunk/gear.ts. */

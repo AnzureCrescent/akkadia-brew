@@ -71,9 +71,15 @@
   helps: [cyberpets, medtech]
   cost: 100
   upgrade_cost: 100
-  summary: A housing slot just for cyberpets; upgraded, cyberware can be installed in them here.
-  text: The Cyberpet Care Center adds a housing slot solely for use of cyberpets.
-  upgrade: The upgraded variant allows the HQ to count as a "specialized facility" for installing cyberware in a cyberpet (as seen in the Cyberpet DLC). The Cyberpet Care Center also treats the Medtech performing the installation meeting the required base in Science (Biology) when using this Upgrade to install cyberware. The Medtech performing the surgery does not need to be a resident of the HQ, however all pets that benefit from the Cyberpet Care Center must reside in the HQ.
+  upgrades: many
+  upgrade_slot: true
+  summary: A Pet Slot, and one more with each upgrade; with the Medtech’s Upgrade, cyberware can be installed in pets here.
+  text: The Cyberpet Care Center adds a [Pet Slot](/cyberpunk/cyberpets/#pet-slots), a housing slot solely for use of cyberpets.
+  upgrade: Each time the Cyberpet Care Center is upgraded, it adds another Pet Slot. Each one takes an HQ slot.
+  role_upgrades:
+  - name: Medtech
+    cost: 100
+    text: This Upgrade allows the HQ to count as a "specialized facility" for installing cyberware in a cyberpet (as seen in the Cyberpet DLC). The Cyberpet Care Center also treats the Medtech performing the installation meeting the required base in Science (Biology) when using this Upgrade to install cyberware. The Medtech performing the surgery does not need to be a resident of the HQ, however all pets that benefit from the Cyberpet Care Center must reside in the HQ.
 
 - name: Digital Media Room
   helps: [crew, media]
@@ -122,9 +128,9 @@
 
     **Add a Parking Space.** You secure one additional protected parking space for a vehicle.
 
-    **Add a Common Area.** You add a new communal room to the HQ, such as a living room, den, or workshop space. This does not grant the new room the functionality of other Home Improvements.
+    **Add a Common Area.** You add a new communal room to the HQ, such as a living room, den, or workshop space. It gives your home 1 more [Slot](/cyberpunk/lifestyle/housing/#real-estate) for houseware and workbenches. This does not grant the new room the functionality of other Home Improvements.
 
-    The crew cannot use this Improvement and its Upgrades to have more than double the number of original bedrooms, parking spaces, or common areas their housing type provides.
+    The crew cannot use this Improvement and its Upgrades to have more than double the number of original bedrooms, parking spaces, or Slots their housing type provides.
   upgrade: When upgraded, you may choose an additional benefit (identical or different) from the options listed. This can be bought multiple times.
 
 - name: Fight Club
@@ -192,9 +198,9 @@
   upgrades: beds
   upgrade_slot: true
   excludes: Rent Reduction
-  summary: Halve one big cyberpet’s lifestyle and let pets share the HQ’s perks; each upgrade adds a pet bed.
+  summary: Halve one big cyberpet’s lifestyle and let pets share the HQ’s perks; each upgrade adds a Pet Slot.
   text: The Kennel Improvement helps edgerunners care for their cyberpets. This Improvement is mutually exclusive with the Rent Reduction Improvement. You can halve the required lifestyle cost of one mini-boss or boss-level cyberpet you own and have proper space for. Additionally, any cyberpet with a Good Prepak or higher required lifestyle cost that you have proper space for can benefit from any Morale Boost (specifically the lifestyle cost reduction and upgrades 2,3,7, and potentially 10), Server Room, and Training Area improvements the HQ has.
-  upgrade: Each time the Kennel Improvement is upgraded, add another bed worth of space to the HQ only usable by cyberpets. The Kennel Improvement can be upgraded a number of times equal to the amount of beds in the HQ. Each Kennel Upgrade takes an HQ slot.
+  upgrade: Each time the Kennel Improvement is upgraded, add a [Pet Slot](/cyberpunk/cyberpets/#pet-slots) to the HQ. The Kennel Improvement can be upgraded a number of times equal to the amount of beds in the HQ. Each Kennel Upgrade takes an HQ slot.
 
 - name: Lockup
   helps: [crew, lawman]
@@ -219,9 +225,9 @@
   helps: [crew, medtech]
   cost: 100
   upgrade_cost: 100
-  summary: The crew heals as if BODY were 2 higher and Medtechs get +2; upgraded, they make street drugs.
-  text: With access to a Medbay, members of the crew naturally heal as if their BODY was 2 points higher. Medtech crew members using a Medbay gain a +2 bonus to First Aid, Paramedic, and Surgery Skills Checks.
-  upgrade: When a Medbay is upgraded, a Medtech crew member can use Science (Chemistry) to Upgrade, Fabricate, and Invent [Street Drugs](/cyberpunk/drugs/) as if they were a Tech using the Maker Role Ability (CP:R 148). Consider the Medtech’s Upgrade, Fabrication, or Invention Expertise to be equal to their Medical Tech Skill Level for this purpose.
+  summary: The crew heals as if BODY were 2 higher, and Medtechs get +2 and a Theatre; upgraded, it comes with a Cryotank.
+  text: With access to a Medbay, members of the crew naturally heal as if their BODY was 2 points higher. Medtech crew members using a Medbay gain a +2 bonus to First Aid, Paramedic, and Surgery Skills Checks. It comes with a [Basic Operating Suite](/cyberpunk/lifestyle/workbenches/#basic-operating-suite).
+  upgrade: When a Medbay is upgraded, it comes with a [Cryotank](/cyberpunk/gear/#cryotank).
 
 - name: Meditation Room
   helps: [crew]
@@ -284,9 +290,9 @@
   helps: [cyberpets]
   cost: 100
   upgrade_cost: 100
-  summary: Counts as a bed for a cyberpet and gives +3 Animal Handling; upgraded, two beds and cheaper pets.
-  text: A pet hotel is treated as 1 bed for the purpose of housing a cyberpet. In addition, it grants a +3 to Animal Handling checks. If you have a workstation and a cool boss, you can make a cyberpet into a teammate, although this requires spending 50eb to purchase a small necktie for them.
-  upgrade: When the Pet Hotel is upgraded, it is treated as two beds for the purpose of housing cyberpets. In addition, the lifestyle cost of pets is reduced by 1 step (minimum kibble). If a pet has a 2x lifestyle cost such as a cyberbear, only one of those lifestyle costs is reduced.
+  summary: A Pet Slot and +3 Animal Handling; upgraded, two Pet Slots and cheaper pets.
+  text: A Pet Hotel gives you 1 [Pet Slot](/cyberpunk/cyberpets/#pet-slots). In addition, it grants a +3 to Animal Handling checks. If you have a workstation and a cool boss, you can make a cyberpet into a teammate, although this requires spending 50eb to purchase a small necktie for them.
+  upgrade: When the Pet Hotel is upgraded, it gives you 2 Pet Slots. In addition, the lifestyle cost of pets is reduced by 1 step (minimum kibble). If a pet has a 2x lifestyle cost such as a cyberbear, only one of those lifestyle costs is reduced.
 
 - name: Police Scanner
   helps: [lawman]
@@ -349,9 +355,9 @@
   helps: [crew, netrunner]
   cost: 100
   upgrade_cost: 100
-  summary: 20,000eb of NET Architecture for the HQ; upgraded, Netrunners make cyberdecks.
+  summary: 20,000eb of NET Architecture for the HQ; upgraded, 20,000eb more.
   text: The Headquarters now has a NET Architecture. Using [Home Security 2045](/cyberpunk/netrunning/net-architectures/) (CP:R 217) and 20,000eb, create the perfect home defense for your crew. The only stipulation is that you won’t be able to resell or remove anything bought with this eb later and that you can’t keep any unspent funds.
-  upgrade: When a Server Room is upgraded, a Netrunner crew member can use Electronics/Security Tech to Upgrade, Fabricate, and Invent Cyberdecks, Cyberdeck Hardware, and Cyberdeck Programs as if they were a Tech using the Maker Role Ability (CP:R 148). Consider the Netrunner’s Upgrade, Fabrication, or Invention Expertise to be equal to their Interface Rank for this purpose.
+  upgrade: When a Server Room is upgraded, you get another 20,000eb for its NET Architecture, with the same conditions as the first.
 
 - name: Stable
   helps: [crew, nomad]
@@ -409,7 +415,7 @@
   helps: [crew]
   cost: 50
   upgrade_cost: 50
-  summary: Disguise a vehicle in 4 hours; upgraded, move upgrades between vehicles.
+  summary: Disguise a vehicle in 4 hours; upgraded, move upgrades between vehicles, and a Mechanic’s Rig.
   text: |-
     A garage is enhanced with industrial vinyl printers, quick-mix paint sprayers, hydraulic panel presses, and a comprehensive set of tools for rapid alteration. It’s a professional-grade setup for changing a vehicle’s identity on the fly.
 
@@ -419,7 +425,7 @@
   upgrade: |-
     The bay is retrofitted with advanced diagnostic tools, custom fabrication jigs, and machine-learning software that analyzes schematics from different vehicle types to find points of compatibility.
 
-    When upgraded, it allows a user to uninstall and install upgrades between vehicles of the same general type (Air, Land, or Sea).
+    When upgraded, it allows a user to uninstall and install upgrades between vehicles of the same general type (Air, Land, or Sea). It also comes with a [Mechanic’s Rig](/cyberpunk/lifestyle/workbenches/#mechanics-rig).
 
 - name: Wardrobe
   helps: [crew, courier]
@@ -437,8 +443,10 @@
   helps: [tech]
   cost: 100
   upgrade_cost: 100
-  summary: Techs bank time on a second Maker project for free; upgraded, a third.
+  summary: Techs get a Large Workbench and bank time on a second Maker project for free; upgraded, a third.
   text: |-
+    A Workshop comes with a Large [Workbench](/cyberpunk/lifestyle/workbenches/) with 3 option slots and nothing installed.
+
     Whenever a Tech crew member spends their time using Upgrade Expertise, Fabrication Expertise, or Invention Expertise Maker Specialties while in a Workshop, they may assign an equal amount of time to a second project without actually spending additional time on it.
 
     **Example:** Torch spends one week using Upgrade Expertise to equip a Flamethrower with an Attachment Slot. Since he is in his HQ’s Workshop, he can also bank one week of time towards finishing the Compact Ground Car (a Super Luxury item) he is Fabricating.

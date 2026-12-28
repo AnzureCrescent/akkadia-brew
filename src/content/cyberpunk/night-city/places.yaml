@@ -1,57 +1,134 @@
 # Places on the Night City map: bars, shops, clinics, towers.
 #   name:  the place
 #   kind:  what it is ("Bar", "Ripperdoc")
+#   group: which filter of the map's Places menu it's under, one of PLACE_GROUPS in src/lib/cyberpunk/city.ts
+#   sub:   a smaller filter inside that group ("Studio Apartment" inside Homes). Any name works, and it shows up in the
+#          menu by itself (optional)
 #   at:    [x, y]; right-click the map on Akkadia Secret Brew to get it
+#   place: for a shop inside another place, the name of that one, instead of at: and group:. It has no pin: it shows on
+#          the list of the place it's in
 #   in:    its neighborhood or district (optional; without it, the map works out the district)
 #   gang:  the gang that runs it, as written in gangs.yaml (optional)
 #   short: what the panel says (optional)
 # Its page, if it has one: src/content/docs/cyberpunk/night-city/places/<name>.md
 # Something only DMs should know goes in Akkadia Secret Brew, never here.
+# What a Night Market sells is in markets.yaml. To move one, change its at: and in: here. The places each one moves
+# between are on Akkadia Secret Brew: open the market on that map and click a spot, and it copies the two lines.
 #
 # - name: Example Bar
 #   kind: Bar
+#   group: Entertainment
 #   at: [914, 870]
 #   in: Kabuki
 #   short: One or two lines.
 
 - name: Ladder 14
   kind: Clinic and shop
+  group: Clinics and pharmacies
   at: [1136, 1198]
   in: Santo Domingo
   short: An old fire station that somebody turned into a clinic and a shop. The radio tower on the roof is still standing.
 
 - name: Biotechnica Tower
   kind: Biotechnica's main building
+  group: Corporations
   at: [897, 1080]
   in: Corpo Plaza
   short: "The Night City offices of the people who make the Cyberpets and the Bioexotics. The surgery isn't done here: for that they send you to the Zoo."
 
 - name: Cyborg Station
   kind: Chrome workshop
+  group: Shops and workshops
   at: [917, 890]
   in: Kabuki
   short: Bring the chrome you already have and it leaves so far beyond the baseline specs that you might as well be sporting a new model.
 
 - name: Greta’s
   kind: Pool hall
+  group: Entertainment
   at: [969, 1162]
   in: Arroyo
   short: Don’t play Jack Sawyer for money.
 
 - name: GunMart Museum of Movie Weapons
   kind: Museum
+  group: Entertainment
   at: [754, 1320]
   in: Pacifica
   short: In Playland by the Sea. The guns and swords from the movies. The man who runs it can make some of them work.
 
 - name: Byte & Switch
   kind: Repair shop
+  group: Shops and workshops
   at: [785, 1150]
   in: Wellsprings
   short: No questions asked repair and upgrade jobs.
 
 - name: Hornet’s Pharmacy
   kind: Pharmacy
+  group: Clinics and pharmacies
   at: [895, 1190]
   in: Vista del Rey
   short: "A cargo train covered in graffiti, parked in an abandoned station. Hornet sold drugs, poisons and chrome here. Right now it’s empty."
+
+- name: Molly’s Night Market
+  kind: Night Market
+  group: Night Markets
+  at: [964, 919]
+  in: Japantown
+  short: "An underground parking garage full of stalls, with a DJ booth at the back. You need an invitation, and you leave your weapons at the entrance."
+
+- name: 3-Piece’s Joint
+  kind: Night Market
+  group: Night Markets
+  at: [780, 1063]
+  in: Downtown
+  short: "On the top floor of Short Circuit, the bar for Techs and Netrunners. Secondhand tech, fixed until it’s better than new. 3-Piece has to trust you before he lets you up."
+
+- name: Woodchipper’s Block Party
+  kind: Night Market
+  group: Night Markets
+  at: [1020, 1266]
+  in: Santo Domingo
+  short: "The biggest market the Nomads run in the city. It closes a whole street for guns, bikes, live music and real street corn."
+
+- name: Mister K’s Midnight Market
+  kind: Midnight Market
+  group: Night Markets
+  at: [845, 1164]
+  in: The Glen
+  short: "Two floors of luxury above the Atlantis, and an auction to end the night. There are a hundred invitations, and a courier brings you yours."
+
+- name: Ms. Mynah’s Night Market
+  kind: Night Market
+  group: Night Markets
+  at: [1088, 1346]
+  in: Rancho Coronado
+  short: "Fashion in an abandoned mall. They take your measurements when you come in, and your outfit is ready before you leave."
+
+- name: Rex Royale’s Casino
+  kind: Night Market
+  group: Night Markets
+  at: [827, 889]
+  in: Little China
+  short: "A Vegas casino in the basement of an abandoned building, with guns and armor on the card tables. Your invitation is a playing card signed by Rex. Dress for it."
+
+- name: Angelo’s
+  kind: Restaurant
+  place: Mister K’s Midnight Market
+  short: "You sit down to eat between one shop and the next."
+
+- name: Kimiko’s
+  kind: Kimonos
+  place: Mister K’s Midnight Market
+  short: "Where you go if you want a kimono and you don’t ask for the price."
+
+- name: Plein Air Gallery
+  kind: Art gallery
+  place: Mister K’s Midnight Market
+  short: "Art for people with a lot of wall."
+
+- name: The Birdcage
+  kind: Exotic dancing
+  place: Mister K’s Midnight Market
+  short: "Where the guests go to relax and spend what they have left before the auction."

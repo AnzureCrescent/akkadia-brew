@@ -21,6 +21,7 @@
 @import '@fontsource/gloock/latin-400.css';
 @import '@fontsource/im-fell-english/latin-400.css';
 @import '@fontsource/archivo-black/latin-400.css';
+@import '@fontsource/shippori-mincho/latin-500.css';
 .scr-slot{container-type:inline-size;margin:0}
 .scr-slot[data-shape='wide']{margin:2.2rem 0 1rem;min-height:13rem}
 .scr-slot[data-shape='tall']{margin:.9rem var(--sl-sidebar-pad-x) 1rem;min-height:25rem;width:16rem;max-width:calc((100vw - var(--sl-sidebar-width) - 2*var(--sl-content-pad-x) - 2*var(--sl-sidebar-pad-x))*.25)}
@@ -160,3 +161,44 @@ a.scr-follower:is(:link,:visited,:hover){color:#fff;text-decoration:none}.scr-fo
 /* small laptops: the one beside the page gets narrow */
 @container (max-width:14.5rem){.scr-pink.tall .b{font-size:2.45rem}.scr-osei.tall .tx{top:34%;padding:.8rem}.scr-osei.tall .pic{bottom:58%}.scr-osei.tall .h{font-size:1.25rem}.scr-osei.tall .s{font-size:.98rem}
 .scr-ricky.tall .h{font-size:1.12rem}.scr-mittens.tall .pic{bottom:50%}.scr-mittens.tall .h{font-size:1.5rem}}
+
+/* Arasaka: two ways to say yes */
+.scr-arasaka-location{background:#faf4e7;color:#101116;text-align:center;font:600 1.1rem/1.15 'Barlow Condensed'}
+.scr-arasaka-location .tx{padding:2.5rem 1rem .8rem;align-items:center;justify-content:space-evenly;gap:.5rem}
+.scr-arasaka-location .k{position:absolute;inset:0 0 auto;background:#101116;color:#faf4e7;text-transform:uppercase;letter-spacing:.15em;font: .72rem/2rem 'IBM Plex Mono'}
+.scr-arasaka-location .tx::before{content:"";width:5.75rem;height:7rem;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 112'%3E%3Cpath fill='%23d01825' d='M45 112Q1 72 1 45a44 44 0 0 1 88 0q0 27-44 67'/%3E%3Cg fill='%23faf4e7'%3E%3Ccircle cx='45' cy='44' r='30' fill='none' stroke='%23faf4e7' stroke-width='3'/%3E%3Ccircle cx='45' cy='30' r='7'/%3E%3Ccircle cx='30' cy='42' r='7'/%3E%3Ccircle cx='60' cy='42' r='7'/%3E%3Cpath d='M43 74V56L28 44l3-4 12 10V30h4v20l12-10 3 4-15 12v18Z'/%3E%3C/g%3E%3C/svg%3E")}
+.scr-arasaka-location .h{font-size:1.32rem;text-wrap:balance}
+.scr-arasaka-location .h b{display:block;font:2rem/1.15 'Archivo Black';letter-spacing:-.055em}
+.scr-arasaka-location .x{display:grid;gap:.38rem;width:100%}
+.scr-arasaka-location i{font-style:normal;background:#101116;color:#ff6468;padding:.56rem}
+.scr-arasaka-location i:first-child,.scr-arasaka-location .r{background:#c81724;color:white}
+.scr-arasaka-location .f{font:400 .92rem/1.1 'Barlow Condensed';text-wrap:balance}
+.scr-arasaka-location.wide .tx{display:grid;grid-template-columns:22% 1fr 31%;grid-template-rows:1fr auto;padding:2.6rem 1rem .7rem}
+.scr-arasaka-location.wide .tx::before{justify-self:center;max-width:100%}
+.scr-arasaka-location.wide .f{grid-column:1/-1}
+@container(max-width:30rem){
+.scr-arasaka-location.wide .tx{grid-template-columns:27% 1fr;grid-template-rows:1fr auto auto;padding-inline:.7rem}
+.scr-arasaka-location.wide .tx::before{height:5.5rem}
+.scr-arasaka-location.wide .x{grid-column:1/-1;grid-template-columns:1fr 1.4fr}
+.scr-arasaka-location.wide .h{font-size:1.16rem}
+.scr-arasaka-location.wide .h b{font-size:1.7rem}}
+
+/* Arasaka asks where you are: the pin drops on the name of the page. In .tall the pin takes whatever height is left */
+.scr-location{background:#16070a;color:#fff;font-family:'Shippori Mincho'}
+.scr-location .pic{position:static;z-index:auto;min-width:0;min-height:0}.scr-location .pic img{object-fit:contain}
+.scr-location .h{font-size:1.2rem;line-height:1.3;text-wrap:balance}
+.scr-location .s{font-size:.95rem;line-height:1.25;color:#f3cfc9}
+.scr-location .s b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-weight:500;font-size:2rem;line-height:1.12;padding-bottom:.18em;color:#fff;overflow-wrap:break-word;text-wrap:balance}
+.scr-location .x{display:grid;gap:.4rem}.scr-location i{font:600 1.05rem/1.2 'Barlow Condensed';text-align:center;padding:.4rem .8rem;border:1px solid #cf1922;white-space:nowrap}
+.scr-location i:first-child{background:#cf1922}.scr-location:hover i:first-child{background:#fff;border-color:#fff;color:#16070a}
+.scr-location .f{font-size:.84rem;line-height:1.3;opacity:1;color:#f3cfc9}
+.scr-location .r{background:#cf1922;font-size:1.3rem;line-height:1.4}
+.scr-location.tall{display:flex;flex-direction:column;text-align:center;padding:1rem 1rem .8rem}.scr-location.tall .tx{display:contents}
+.scr-location.tall .h{order:1}.scr-location.tall .pic{order:2;flex:1 1 0;margin:.6rem 0 .35rem}.scr-location.tall .s{order:3}.scr-location.tall .x{order:4;margin-top:.45rem}.scr-location.tall .f{order:5;margin-top:.5rem}
+.scr-location.wide{display:grid;grid-template-columns:9.5rem 1fr;gap:1.4rem;padding:1rem 1.4rem}
+.scr-location.wide .tx{position:static;padding:0;min-width:0;justify-content:space-between}.scr-location.wide .pic{height:11rem}
+.scr-location.wide .s b{font-size:2.15rem;-webkit-line-clamp:1}.scr-location.wide .x{display:flex}
+@container (max-width:40rem){.scr-location.wide{grid-template-columns:8.4rem 1fr;gap:1rem;padding-inline:1rem}.scr-location.wide .s b{font-size:1.7rem;-webkit-line-clamp:2}.scr-location.wide .h{font-size:1rem;text-wrap:wrap}}
+@container (max-width:30rem){.scr-location.wide{grid-template-columns:6.4rem 1fr;gap:.9rem}.scr-location.wide .pic{height:auto}.scr-location.wide .h{font-size:1.1rem;text-wrap:balance}.scr-location.wide i{padding-inline:.55rem}.scr-location.wide .f{font-size:.82rem}}
+@container (max-width:16rem){.scr-location.tall .s b{font-size:1.75rem}}
+@container (max-width:14.5rem){.scr-location.tall{padding-inline:.8rem}.scr-location.tall .h{font-size:1.1rem}.scr-location.tall .s b{font-size:1.4rem}}

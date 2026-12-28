@@ -1,15 +1,20 @@
 ---
 /**
- * A cyberpet's sheet, inside its row on /cyberpunk/cyberpets/ (Cyberpets.astro). Everything on it comes from
- * src/content/cyberpunk/cyberpets.yaml. The styles are theme.css section 23.
+ * A cyberpet's sheet, inside its row on /cyberpunk/cyberpets/ (Cyberpets.astro), or a dinosaur's, on
+ * /cyberpunk/pets/dinosaurs/ (Dinosaurs.astro). Everything on it comes from cyberpets.yaml or dinosaurs.yaml in
+ * src/content/cyberpunk. A dinosaur has no cyberware, so its sheet leaves that part out. The styles are theme.css
+ * section 23.
  */
 import { meleeSP, shown, splitList, type Cyberpet } from '../../lib/cyberpunk/cyberpets';
+import type { Dinosaur } from '../../lib/cyberpunk/dinosaurs';
 import { withBase } from '../../lib/url';
 
 interface Props {
-	pet: Cyberpet;
+	pet: Cyberpet | Dinosaur;
 }
-const { pet } = Astro.props;
+/** A dinosaur is a cyberpet's sheet with less on it: what it doesn't have is undefined, and the sheet skips it. */
+const pet = Astro.props.pet as Cyberpet;
+const isCyberpet = 'slots' in Astro.props.pet;
 /** Escapes the text, then does **bold**, *italics*, \* and links to the site. */
 const inline = (s: string) =>
 	s
@@ -34,7 +39,7 @@ const armor = [
 			<p>{pet.level}{pet.role && ` • ${pet.role}`}</p>
 		</div>
 		<dl class="ab-sheet__saves">
-			<div><dt>Seriously Wounded</dt><dd>{shown(pet.wounded)}</dd></div>
+			<div><dt>Seriously Wounded</dt><dd>{pet.wounded == null ? '—' : shown(pet.wounded)}</dd></div>
 			<div><dt>Death Save</dt><dd>{shown(pet.death)}</dd></div>
 		</dl>
 		<p class:list={['ab-sheet__hp', { 'ab-sheet__hp--two': typeof pet.hp !== 'number' }]}><span>HP</span> <b>{shown(pet.hp)}</b></p>
@@ -87,8 +92,12 @@ const armor = [
 		</>
 	)}
 
-	<p class="ab-sheet__bar">Cyberware</p>
-	<p class="ab-sheet__text" set:html={pet.cyberware ? inline(pet.cyberware) : 'None'} />
+	{isCyberpet && (
+		<>
+			<p class="ab-sheet__bar">Cyberware</p>
+			<p class="ab-sheet__text" set:html={pet.cyberware ? inline(pet.cyberware) : 'None'} />
+		</>
+	)}
 	{pet.notes?.map((n) => <p class="ab-sheet__note" set:html={inline(n)} />)}
 
 	{pet.abilities && (

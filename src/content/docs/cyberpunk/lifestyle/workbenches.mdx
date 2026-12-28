@@ -1,0 +1,56 @@
+---
+title: Workbenches and Theatres
+description: Where a Tech builds and a Medtech operates in Cyberpunk RED on this server, with what fits in each one, its options and the big machines.
+---
+
+import ItemTable from '~/components/cyberpunk/ItemTable.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
+
+{/* The items come from src/content/cyberpunk/workbenches.yaml. The groups show in the order they are in here. */}
+
+A Tech needs a Workbench to build something, and a Medtech needs a Theatre to operate. A Workbench can be as little as a folding table or as much as a full machine shop. A Theatre can be as little as a chair and a TV tray or as much as a Corporate operating room.
+
+## What fits
+
+The size decides what you can do in it, and how much of [your home](/cyberpunk/lifestyle/housing/#real-estate) it takes up.
+
+| Size | Biggest project | Treatments | Cyberware | What it takes |
+| --- | --- | --- | --- | --- |
+| Small | 1 m/yd | Up to DV13 | Mall | Nothing, it folds up |
+| Medium | 2 m/yds | Up to DV15 | Mall or Clinic | 1 Slot |
+| Large | 3 m/yds | Any | Any | 2 Slots |
+| Huge | Whatever fits in the room | Any | Any | 2 parking spaces |
+
+The ones that come with an [HQ Improvement](/cyberpunk/headquarters/improvements/) don’t take any Slots or parking spaces. An Improvement that lets your Role make something also counts as the Workbench for making it.
+
+## Working without one
+
+If you make, upgrade or invent something, spend hours on a repair, or do a Treatment without a Workbench or Theatre of the right size, you have a -2 on the Check for not having the right tools (see CP:R page 130). Cyberware can’t be installed at all without a Theatre that supports it.
+
+You don’t need one for a Quick Fix, to Stabilize somebody or to patch something up in the middle of a gig, and a [Field Surgery Kit](/cyberpunk/gear/#field-surgery-kit) works anywhere.
+
+## Installing options
+
+Each Workbench and Theatre has option slots, and the options you install only use those, not your home’s Slots. The number on the row is what’s left after the options it comes with. Unless it says otherwise, you can only have one of each option, counting the preinstalled ones.
+
+Changing the options takes 6 hours, and in that time you can swap as many as you want. The preinstalled ones can’t be taken out without Destroying both the option and the whole thing Beyond Repair.
+
+<WeaponTools show="workbenches" />
+
+## Workbenches
+
+<ItemTable bench="workbenches" />
+
+## Theatres
+
+<ItemTable bench="theatres" />
+
+## Options
+
+<ItemTable bench="options" />
+
+## Machines
+
+These don’t go in a Workbench. They stand on their own and take your home’s Slots.
+
+<ItemTable bench="machines" />

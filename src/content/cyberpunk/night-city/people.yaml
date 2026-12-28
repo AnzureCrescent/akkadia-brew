@@ -55,3 +55,88 @@
   kind: Leader of The Gears
   gang: The Gears
   short: "The last true follower of Bax Stokley. She wears a long, flowing black cape."
+
+- name: Molly Anderson
+  kind: Fixer
+  place: Molly’s Night Market
+  short: "Leader of the Andersons, a gang that is also a family. Orange hair, and her last name tattooed across her knuckles."
+
+- name: Joe Anderson
+  kind: Market guide
+  place: Molly’s Night Market
+  short: "One of the newest Andersons. He walks you around the market and knows everything that’s for sale. He worries about half of it."
+
+- name: Minnie Anderson
+  kind: Market guide
+  place: Molly’s Night Market
+  short: "One of the newest Andersons, like Joe. If you look like a weapon yourself, she follows you around while you shop. Tip her before you leave."
+
+- name: Judie Anderson
+  kind: Tech
+  place: Molly’s Night Market
+  short: "She repaints the guns and makes the Scavenged Armor. She painted the prize wheel too."
+
+- name: Maurice Anderson
+  kind: Ripperdoc in training
+  place: Molly’s Night Market
+  short: "The Andersons’ ripperdoc, or he will be when he finishes learning. He makes jokes about it while he works."
+
+- name: Marco Anderson
+  kind: Security
+  place: Molly’s Night Market
+  short: "Andy’s twin. He keeps the turret at the entrance pointed at whoever comes in."
+
+- name: Andy Anderson
+  kind: Security
+  place: Molly’s Night Market
+  short: "Marco’s twin. He pats you down and takes your weapons."
+
+- name: Ricky
+  kind: Chrome dealer
+  place: Molly’s Night Market
+  short: "The one from Ricky’s pre-owned chrome. He’s dating Molly, he has a pet raccoon, a real one, and he doesn’t ask where you got the money. No refunds."
+
+- name: 3-Piece
+  kind: Fixer and Media
+  place: 3-Piece’s Joint
+  short: "Always in a suit, and the suit is armored. He owns Short Circuit with his husband, and gives advice about money on his own channel."
+
+- name: Brain
+  kind: Tech
+  place: 3-Piece’s Joint
+  short: "3-Piece’s husband. He’s behind the bar at Short Circuit, and his workshop is upstairs."
+
+- name: Bug
+  kind: 3-Piece and Brain’s daughter
+  place: 3-Piece’s Joint
+  short: "The kid who’s always around the bar. Nobody pays much attention to her."
+
+- name: Woodchipper
+  kind: Nomad and Fixer
+  place: Woodchipper’s Block Party
+  short: "Over seven feet tall since her last linear frame. She settles the arguments between the Nomad Nations, and sells them the guns."
+
+- name: Mister Kernaghan
+  kind: Fixer
+  place: Mister K’s Midnight Market
+  short: "He knows everyone worth knowing in Night City. You only see him at the auction, with Kosmos, his enormous cat."
+
+- name: Ms. Mynah
+  kind: Fixer
+  place: Ms. Mynah’s Night Market
+  short: "She had her body sculpted to look like a bird. She learned how a market should be from her grandmother, who grew up with the ones in Mumbai."
+
+- name: Fixie
+  kind: Courier boss
+  place: Ms. Mynah’s Night Market
+  short: "She runs couriers in every part of the city, and she’s a good friend of Ms. Mynah. If it has to cross Night City today, ask her."
+
+- name: Rex Royale
+  kind: Fixer
+  place: Rex Royale’s Casino
+  short: "He runs One Block, the neighborhood, as if he were its landlord. He loves cards, and he’d rather win a favor from you than your money."
+
+- name: Royal
+  kind: Solo
+  place: Rex Royale’s Casino
+  short: "His real name is Grant Jung. He leads Rex’s enforcers. Serious on the job, friendly off it, and he likes cards almost as much as his boss."

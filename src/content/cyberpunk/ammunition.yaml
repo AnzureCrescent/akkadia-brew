@@ -32,6 +32,8 @@
   rarity: Cheap
   buys: 50 rounds
   summary: Five times cheaper than Basic, and bad against armor
+  lore: |-
+    “These can get a lot done on a budget. Also good for target practice, but I think I heard Molly mention that already. You did already win a bunch too, so I’d be surprised if you wanted more. Yeah, we can probably move on.”
   text: |-
     Damage dealt by a weapon loaded with Junk Ammunition is reduced by 1d6 (minimum 1d6) against any target with 1 or more SP when fired in Single Shot, and the Autofire Rating of any weapon firing Junk Ammunition is reduced by 1 to a minimum of Autofire (3). Any weapon capable of firing Basic Bullets, Slugs or Arrows can load Junk Ammunition.
 
@@ -147,6 +149,8 @@
   cost: 20
   rarity: Premium
   summary: A cheap Incendiary Grenade, 5d6, that can break on you
+  lore: |-
+    “Why are we selling these? This is so dangerous. Sigh.”
   text: |-
     An [Incendiary](#incendiary-ammunition) Grenade that deals 5d6 damage. It cannot be loaded into a Grenade Launcher. While a Character is carrying any Molotov Cocktails, if that unlucky choomba takes any damage that penetrates their armor, roll once for all of them: there is a 50 percent chance that every Molotov Cocktail on their person is destroyed beyond repair. If that happens, they don’t explode but do set the choomba Deadly On Fire (see CP:R page 180).
 

@@ -93,6 +93,8 @@
   cost: 50
   rarity: Costly
   features: Can’t be repaired * Falls off at 0 SP
+  lore: |-
+    “Judie makes these. She does good work and even incorporates clasps and other comfort features. Good armor can be expensive. This solves the problem with a little hard work and scrappy ingenuity. Way to go, Judie!”
   text: |-
     Scavenged Armor is body or head armor with SP11. Once ablated, its SP cannot be restored by any means. At 0 SP, it falls off the wearer.
 

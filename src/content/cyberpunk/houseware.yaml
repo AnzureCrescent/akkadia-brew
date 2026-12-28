@@ -410,3 +410,32 @@
   summary: A poster in a cheap frame
   text: |-
     You probably can’t afford a Monet for your wall, but you can at least buy a poster of one done up on a nice oversize printer and put in a cheap plastic frame. Or maybe you prefer Dogs Playing Poker. Either way, it costs the same.
+
+- name: Speaker System
+  group: home-accessories
+  cost: 100
+  rarity: Premium
+  slots: 0
+  summary: A radio and speakers you can link to an Agent
+  text: |-
+    Radio and Speaker system that can be linked to an [Agent](/cyberpunk/gear/#agent).
+
+- name: Holographic Stickers
+  group: home-accessories
+  cost: 50
+  rarity: Costly
+  slots: 0
+  summary: "+2 to Wardrobe & Style while you’re in the room with them"
+  lore: |-
+    A series of holographic stickers and posters from manufacturers, corps, and “retro” products.
+  text: |-
+    Grants +2 to Wardrobe & Style when in the same room as the stickers.
+
+- name: Mini Fridge
+  group: home-accessories
+  cost: 100
+  rarity: Premium
+  slots: 0
+  summary: Keeps 12 cans or Airhypos cold
+  text: |-
+    Compact cooler with space for up to 12 drink cans or disposable Airhypos, somehow almost always Energy Drinks or Primetime.

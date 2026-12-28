@@ -1,0 +1,123 @@
+# The dinosaurs, on /cyberpunk/pets/dinosaurs/. Each row opens to its sheet. See src/lib/cyberpunk/dinosaurs.ts.
+# They have no price, on purpose. The legal notice above them (DinosaurNotice.astro) counts how many there are here.
+#   name:       the dinosaur
+#   level:      Mook, Lieutenant, Mini-Boss or Boss, with Hardened before it if it is
+#   hp, wounded (Seriously Wounded; leave it out if it can't be), death (Death Save), stats
+#   attacks:    name, base (the number it adds to 1d10), rof, dmg
+#   head, body: its armor and SP. The SP against melee and charged tech attacks is worked out: half, rounded up.
+#   skills
+#   abilities:  name and text
+#   summary:    one line for the table
+#   text:       the flavor, if it has any
+# text and abilities can use *italics*, **bold** and links.
+
+- name: Allosaurus
+  level: Hardened Boss
+  hp: 65
+  wounded: 33
+  death: 15
+  stats: { INT: 5, REF: 4, DEX: 5, TECH: 2, COOL: 1, WILL: 6, MOVE: 6, BODY: 15, EMP: 0 }
+  attacks:
+    - { name: Chomp, base: 14, rof: 2, dmg: 4d6 }
+    - { name: Brawling Attack, base: 16, rof: 2, dmg: 4d6 }
+  head: { armor: Allosaurus Hide, sp: 9 }
+  body: { armor: Allosaurus Hide, sp: 11 }
+  skills: Athletics 14, Brawling 16, Concentration 13, Endurance 8, Evasion 10, Human Perception 10, Melee Weapon 14, Perception 12, Resist Torture/Drugs 12, Stealth 8, Tactics 11, Tracking 12, Wilderness Survival 10
+  abilities:
+    - name: Natural Weapons
+      text: An Allosaurus’ Chomp cannot be disarmed.
+    - name: Primal Might
+      text: Once per round, an Allosaurus may choose to roll a d20 whenever they would roll a d10.
+    - name: Primal Speed
+      text: An Allosaurus takes an additional Turn at the end of each Round.
+  summary: The only Boss here. It bites, it takes a second Turn, and once a round it rolls a d20.
+
+- name: Ankylosaurus
+  level: Hardened Mini-Boss
+  hp: 65
+  death: 14
+  stats: { INT: 3, REF: 3, DEX: 6, TECH: 1, COOL: 1, WILL: 8, MOVE: 4, BODY: 14, EMP: 0 }
+  attacks:
+    - { name: Tail, base: 14, rof: 1, dmg: 5d6 }
+    - { name: Brawling Attack, base: 15, rof: 2, dmg: 4d6 }
+  head: { armor: Ankylosaurus Hide, sp: 13 }
+  body: { armor: Ankylosaurus Hide, sp: 15 }
+  skills: Athletics 13, Brawling 15, Concentration 15, Endurance 15, Evasion 8, Human Perception 10, Melee Weapon 14, Perception 10, Resist Torture/Drugs 14, Stealth 8, Tactics 8, Tracking 10, Wilderness Survival 12
+  abilities:
+    - name: Natural Weapons
+      text: An Ankylosaurus’ Tail cannot be disarmed.
+    - name: Primal Protection
+      text: An Ankylosaurus is immune to the effects of non-mortal Wound States and its SP cannot be ablated.
+  summary: Slow, and its armor never wears down. Being Seriously Wounded does nothing to it.
+
+- name: Pachycephalosaurus
+  level: Hardened Lieutenant
+  hp: 50
+  wounded: 25
+  death: 8
+  stats: { INT: 3, REF: 5, DEX: 5, TECH: 2, COOL: 1, WILL: 8, MOVE: 6, BODY: 8, EMP: 0 }
+  attacks:
+    - { name: Skull, base: 12, rof: 1, dmg: 4d6 }
+    - { name: Brawling Attack, base: 13, rof: 2, dmg: 3d6 }
+  head: { armor: Armored Hide, sp: 15 }
+  body: { armor: Armored Hide, sp: 11 }
+  skills: Athletics 10, Brawling 13, Concentration 15, Contortionist 8, Endurance 15, Evasion 13, Human Perception 8, Melee Weapon 12, Perception 8, Resist Torture/Drugs 8, Stealth 8, Tactics 8, Tracking 10, Wilderness Survival 12
+  abilities:
+    - name: Natural Weapons
+      text: A Pachycephalosaurus’ Skull cannot be disarmed.
+  summary: Solves everything with its head, which has SP 15.
+
+- name: Therizinosaurus
+  level: Hardened Mini-Boss
+  hp: 55
+  wounded: 28
+  death: 11
+  stats: { INT: 6, REF: 8, DEX: 9, TECH: 5, COOL: 1, WILL: 6, MOVE: 7, BODY: 11, EMP: 0 }
+  attacks:
+    - { name: Claw, base: 14, rof: 3, dmg: 3d6 }
+    - { name: Brawling Attack, base: 13, rof: 2, dmg: 4d6 }
+  head: { armor: Feathered Hide, sp: 8 }
+  body: { armor: Feathered Hide, sp: 8 }
+  skills: Athletics 13, Brawling 13, Concentration 8, Contortionist 12, Endurance 10, Evasion 14, Human Perception 8, Melee Weapon 14, Perception 12, Resist Torture/Drugs 8, Stealth 14, Tactics 13, Tracking 14, Wilderness Survival 12
+  abilities:
+    - name: Natural Weapons
+      text: A Therizinosaurus’ Claw cannot be disarmed.
+    - name: Primal Speed
+      text: A Therizinosaurus takes an additional Turn at the end of each Round.
+  summary: Three claw attacks a Turn, and two Turns a Round. Feathers.
+
+- name: Triceratops
+  level: Hardened Mini-Boss
+  hp: 70
+  wounded: 35
+  death: 15
+  stats: { INT: 4, REF: 6, DEX: 4, TECH: 1, COOL: 1, WILL: 8, MOVE: 6, BODY: 15, EMP: 0 }
+  attacks:
+    - { name: Horn, base: 13, rof: 1, dmg: 6d6 }
+    - { name: Brawling Attack, base: 15, rof: 2, dmg: 4d6 }
+  head: { armor: Triceratops Hide, sp: 15 }
+  body: { armor: Triceratops Hide, sp: 10 }
+  skills: Athletics 13, Brawling 15, Concentration 14, Endurance 14, Evasion 8, Human Perception 8, Melee Weapon 13, Perception 10, Resist Torture/Drugs 14, Stealth 8, Tactics 10, Tracking 12, Wilderness Survival 13
+  abilities:
+    - name: Natural Weapons
+      text: A Triceratops’ Horn cannot be disarmed.
+    - name: Primal Might
+      text: Once per round, a Triceratops may choose to roll a d20 whenever they would roll a d10.
+  summary: The most HP and the hardest hit, 6d6 with the horn.
+
+- name: Utahraptor
+  level: Hardened Mook
+  hp: 35
+  wounded: 18
+  death: 5
+  stats: { INT: 6, REF: 7, DEX: 6, TECH: 7, COOL: 1, WILL: 5, MOVE: 7, BODY: 5, EMP: 0 }
+  attacks:
+    - { name: Claw, base: 14, rof: 2, dmg: 3d6 }
+    - { name: Brawling Attack, base: 10, rof: 2, dmg: 2d6 }
+  head: { armor: Raptor Hide, sp: 9 }
+  body: { armor: Raptor Hide, sp: 9 }
+  skills: Athletics 10, Brawling 10, Concentration 8, Contortionist 14, Endurance 8, Evasion 12, Human Perception 10, Melee Weapon 14, Perception 12, Resist Torture/Drugs 8, Stealth 14, Tactics 12, Tracking 14, Wilderness Survival 14
+  abilities:
+    - name: Natural Weapons
+      text: A Utahraptor’s Claw cannot be disarmed.
+  summary: Quiet, good at squeezing through gaps, and it has TECH 7.

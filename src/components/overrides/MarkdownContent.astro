@@ -1,0 +1,62 @@
+---
+/**
+ * A page's text. On the page of a Night Market (docs/cyberpunk/night-city/places/), what it sells goes after it,
+ * from src/content/cyberpunk/night-city/markets.yaml.
+ */
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { getMarketGoods } from '../../lib/cyberpunk/market-goods';
+
+const market = Astro.locals.starlightRoute.id.match(/^cyberpunk\/night-city\/places\/([^/]+)$/)?.[1];
+const goods = market && (await getMarketGoods(market));
+---
+
+<Default>
+	<slot />
+	{
+		goods && (
+			<>
+				<h2 id="on-sale">On sale</h2>
+				<table class="ab-goods">
+					<tbody>
+						{goods.map(({ kind, goods }) => (
+							<tr>
+								<th scope="row">{kind}</th>
+								<td>
+									{goods.map((g) => (
+										<span>
+											<a href={g.href}>{g.name}</a> {g.price}
+										</span>
+									))}
+								</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</>
+		)
+	}
+</Default>
+
+<style>
+	.ab-goods {
+		display: table;
+		width: 100%;
+	}
+	.ab-goods th {
+		width: 9rem;
+		vertical-align: top;
+		text-align: start;
+	}
+	/* Each thing with its price, one after another, never split between the two. */
+	.ab-goods span {
+		display: inline-block;
+		margin: 0 1.4rem 0.35rem 0;
+		color: var(--ab-muted);
+	}
+	@media (max-width: 40rem) {
+		.ab-goods :is(tbody, tr, th, td) {
+			display: block;
+			width: 100%;
+		}
+	}
+</style>
