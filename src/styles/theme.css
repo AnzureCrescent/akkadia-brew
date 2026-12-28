@@ -7766,3 +7766,95 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 		break-inside: avoid;
 	}
 }
+
+/* 28. Cyberpunk lifestyle and housing: the Lifestyles table (Lifestyles.astro, the ab-inv table of section 20), what
+   goes in a home with its Slots (ItemTable.astro, on the rows of section 25) and the whole Real Estate table
+   (RealEstateTable.astro, section 22). */
+.sl-markdown-content .ab-inv-table--life .ab-inv-row {
+	grid-template-columns: minmax(9rem, 1.4fr) minmax(6rem, 1fr) minmax(6rem, 1fr);
+}
+.sl-markdown-content .ab-inv-table--life .ab-inv__body b {
+	color: var(--ab-ink);
+}
+.sl-markdown-content .ab-gun--home .ab-gun__row {
+	grid-template-columns: minmax(0, 2.4fr) minmax(0, 0.6fr) minmax(0, 1fr);
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-inv-table--life .ab-inv-row > span[data-l] {
+		margin-top: 0.15rem;
+		padding-inline-start: 1.1rem;
+		color: var(--ab-muted);
+		font-size: 0.875rem;
+	}
+	.sl-markdown-content .ab-inv-table--life .ab-inv-row > span[data-l]::before {
+		content: attr(data-l) ': ';
+	}
+	/* The Real Estate labels are too long for the usual label column: two of them wrapped onto the next row. */
+	.sl-markdown-content .ab-table.ab-stack.ab-estate td:not(:first-child) {
+		padding-inline-start: 9rem;
+	}
+	.sl-markdown-content .ab-stack.ab-estate td::before {
+		width: 8.5rem;
+	}
+	.sl-markdown-content .ab-stack.ab-estate .ab-estate__group th {
+		display: block;
+		padding-inline: 0;
+	}
+	.sl-markdown-content .ab-gun--home .ab-gun__row {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+	}
+	.sl-markdown-content .ab-gun--home .ab-gun__row > span[data-l]:last-child {
+		grid-column: auto;
+	}
+}
+
+/* 29. Cyberpunk netrunning: the Interface Abilities and the NET Actions that come from them (NetActions.astro, the
+   ab-inv table of section 20), with a narrow Parent column, or none for the nine abilities. Then the Cyberdecks and
+   Hardware with their slots, and the Programs with their numbers (NetGear.astro, on the rows of section 25). A
+   Black ICE Program (.ab-gun--ice) has two more numbers, PER and SPD. The Quickhacks (Quickhacks.astro) are the ab-inv
+   table with a DV and a kind. */
+.sl-markdown-content .ab-inv-table--net .ab-inv-row {
+	grid-template-columns: minmax(9rem, 1fr) minmax(6rem, 0.6fr) minmax(0, 3fr);
+}
+.sl-markdown-content .ab-inv-table--net-two .ab-inv-row {
+	grid-template-columns: minmax(9rem, 1fr) minmax(0, 3.6fr);
+}
+.sl-markdown-content .ab-inv-table--hacks .ab-inv-row {
+	grid-template-columns: minmax(9.5rem, 1fr) 3.2rem minmax(8.5rem, 0.7fr) minmax(0, 2.6fr);
+}
+.sl-markdown-content .ab-gun--deck .ab-gun__row {
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) minmax(0, 1.1fr);
+}
+.sl-markdown-content .ab-gun--prog .ab-gun__row {
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.7fr) repeat(3, minmax(0, 0.5fr)) minmax(0, 1.2fr);
+}
+.sl-markdown-content .ab-gun--ice .ab-gun__row {
+	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.6fr) repeat(5, minmax(0, 0.45fr)) minmax(0, 1.2fr);
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-inv-table--hacks details.ab-inv > summary.ab-inv-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto auto;
+	}
+	.sl-markdown-content .ab-inv-table--hacks .ab-inv__sum {
+		grid-column: 1 / -1;
+	}
+	.sl-markdown-content .ab-inv-table--net .ab-inv__pre[data-l]::before {
+		content: attr(data-l) ': ';
+	}
+	.sl-markdown-content .ab-gun--deck .ab-gun__row {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+	.sl-markdown-content .ab-gun--deck .ab-gun__row > span[data-l]:last-child {
+		grid-column: auto;
+	}
+	.sl-markdown-content .ab-gun--prog .ab-gun__row {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.sl-markdown-content .ab-gun--prog .ab-gun__row > span[data-l]:is([data-l='Class'], :last-child) {
+		grid-column: 1 / -1;
+	}
+	.sl-markdown-content .ab-gun--ice .ab-gun__row {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+}

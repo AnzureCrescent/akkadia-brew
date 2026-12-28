@@ -42,3 +42,16 @@
   kind: Tech
   place: Byte & Switch
   short: "A sarcastic Tech with more tools than tact."
+
+- name: Hornet
+  kind: Fixer
+  short: "The one behind Hornet’s Pharmacy. Nobody has seen him lately."
+
+- name: Fox
+  kind: Solo
+  short: "Hornet’s bodyguard, in black combat armor and with a Kendachi katana. Nobody has seen her lately either."
+
+- name: Hardwire
+  kind: Leader of The Gears
+  gang: The Gears
+  short: "The last true follower of Bax Stokley. She wears a long, flowing black cape."

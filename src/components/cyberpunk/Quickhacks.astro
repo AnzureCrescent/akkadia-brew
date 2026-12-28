@@ -1,0 +1,53 @@
+---
+/**
+ * The table of /cyberpunk/netrunning/quickhacks/, whose rows open: each Quickhack with its DV, its kind and the
+ * Interface Rank that gives it. The data is src/content/cyberpunk/quickhacks.yaml (see src/lib/cyberpunk/netrunning.ts).
+ * Each row is a <details>, so it opens without JavaScript, and a link to #<name> opens that row. CSS: the ab-inv table
+ * of section 20, and .ab-inv-table--hacks in theme.css section 29.
+ */
+import { getQuickhacks } from '../../lib/cyberpunk/netrunning';
+
+const hacks = await getQuickhacks();
+---
+
+<div class="ab-inv-table ab-inv-table--hacks" data-hack-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Quickhack</span>
+		<span>DV</span>
+		<span>Kind</span>
+		<span>What it does</span>
+	</div>
+	{
+		hacks.map((h) => (
+			<details class="ab-inv" id={h.anchor}>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">{h.name}</span>
+					<span class="ab-hack__dv">DV{h.dv}</span>
+					<span class="ab-hack__kind">
+						{h.kind.label}, Rank {h.kind.rank}
+					</span>
+					<span class="ab-inv__sum">{h.summary}</span>
+				</summary>
+				<div class="ab-inv__body">
+					<Fragment set:html={h.html} />
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	// A link to #<name> opens that row.
+	const table = document.querySelector<HTMLElement>('[data-hack-table]');
+	if (table) {
+		const open = () => {
+			const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+			if (target instanceof HTMLDetailsElement && table.contains(target)) {
+				target.open = true;
+				target.scrollIntoView({ block: 'start' });
+			}
+		};
+		window.addEventListener('hashchange', open);
+		open();
+	}
+</script>

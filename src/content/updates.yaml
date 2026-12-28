@@ -4,11 +4,47 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-28
+  system: cyberpunk
+  title: Quickhacks
+  link: /cyberpunk/netrunning/quickhacks/
+  note: "If they have a Neuroport, you can hack them. The thirteen Quickhacks are up, from slowing someone down to walking them around like a puppet, with how to get into a head and how to throw someone out of yours."
+
+- date: 2026-12-28
+  system: cyberpunk
+  title: The Gears
+  link: /cyberpunk/night-city/gangs/the-gears/
+  note: "There's a second gang on the Night City map. The Gears hold Arroyo and send drones to do their business, so most people never meet one of them in person."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: The Cyberraven
+  link: /cyberpunk/cyberpets/#cyberraven
+  note: "There's a new cyberpet for spying on people. The Cyberraven films and listens from far away and picks pockets, but it has 10 HP and no armor, so don't let it get caught."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Netrunning
+  link: /cyberpunk/netrunning/
+  note: "Netrunning is up: NET Actions, jacking in and out, fighting in the NET and the nine Interface Abilities. The Cyberdecks, their Hardware, the Programs and the Black ICE are up too, with what a NET Architecture costs."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Hornet’s Pharmacy
+  link: /cyberpunk/drugs/
+  note: "Four new street drugs are up: Berserker, Prime Time, Sixgun and Timewarp. There are two compounds to mix into your poisons, Sedative and Veritas for Medtechs, an autoinjector, a cyberarm that sprays whatever you load in it, and the Suzumebachi, a drone that hunts down a face."
+
+- date: 2026-12-27
+  system: cyberpunk
+  title: Lifestyle, housing and healing
+  link: /cyberpunk/lifestyle/
+  note: "What you pay every month is up: the four Lifestyles with what each one buys, extras like a gym membership or a coffee box, and every home from a Cube Hotel to a penthouse. There are 33 things to put in your home, and art you can make for some Humanity. Downtime now says how long each thing takes, Healing has its own page, and Humanity has what each month gives you and takes from you."
+
 - date: 2026-12-27
   system: cyberpunk
   title: Tech Upgrades and who makes them
   link: /cyberpunk/tech-upgrades/
-  note: "The Tech Upgrades page now explains how they work and what it costs to have one installed. There are 18 new invented ones, from six techies you can find on the Night City map. Four of them also take gigs on Rent-A-Crew!"
+  note: "The Tech Upgrades page now explains how they work and what it costs to have one installed. There are 52 new invented ones, almost all from six techies you can find on the Night City map. Four of them also take gigs on Rent-A-Crew!"
 
 - date: 2026-12-27
   system: cyberpunk

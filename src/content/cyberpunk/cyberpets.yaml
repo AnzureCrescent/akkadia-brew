@@ -19,7 +19,7 @@
 #   abilities:  name and text, and only: if just one of its two versions has it
 #   notes:      the small print under the sheet
 #   summary:    one line for the table
-#   text:       the flavor
+#   text:       the flavor, if it has any
 # text, abilities and notes can use *italics*, **bold** and links.
 
 - name: Datarabbit
@@ -270,7 +270,7 @@
     - "**Cyberdeck 1:** EQ Cyberdeck (Giant, Kraken x2, Hardened Circuitry, Insulated Wiring, Combat Recorder (Midnight With The Upload))"
     - "**Cyberdeck 2:** EQ Cyberdeck (DeckKRASH, Hellbolt x2, Sword x2, Vrizzbolt x2, Hardened Circuitry, Insulated Wiring)"
     - "**Cyberdeck 3:** Cyberdeck (TUp (can be reset with a Meat Action during a run) Superglue x5, Hardened Circuitry, Insulated Wiring)"
-  cyberware: AudioVox, Cyberaudio Suite (Rocklin Augmentics Neuron), Cyberarm (Cybermatrix Gang Jazzler, Popup Grenade Launcher, TUp (looks like gorilla skin) Realskinn Covering) x2, Cybereye (Low Light/Infrared/UV, Virtuality) x2, Cyberleg (Grip Foot, Jump Booster, TUp (looks like gorilla skin) Realskinn Covering) x2, FBC EMP Coating, TUp (BODY 15) Linear Frame Beta, Neural Link (Chipware Socket x2, Interface Plugs, TUp\* Animal Behavior Chip (Gorilla) permanently installed in one Chipware Socket), Shift Tacts, TUp (SP 13, requires BODY 10) Subdermal Armor, TUp\*\* Zetatech CyberConductor, Integrated
+  cyberware: AudioVox, Cyberaudio Suite (Rocklin Augmentics Neuron), Cyberarm (Cybermatrix Gang Jazzler, Popup Grenade Launcher, TUp (looks like gorilla skin) Realskinn Covering) x2, Cybereye (Low Light/Infrared/UV, Virtuality) x2, Cyberleg (Grip Foot, Jump Booster, TUp (looks like gorilla skin) Realskinn Covering) x2, FBC EMP Coating, TUp (BODY 15) Linear Frame Beta, [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (TUp\* Animal Behavior Chip (Gorilla) permanently installed in one Shard Slot), Shift Tacts, TUp (SP 13, requires BODY 10) Subdermal Armor, TUp\*\* Zetatech CyberConductor, Integrated
   notes:
     - '\* Animal Behavior Chip has been upgraded to increase a Cyberback Gorilla’s compliance, reduce the occurrence of “inconvenient” thoughts, and keep Animal Handling as the primary skill used to interact with them.'
     - '\*\* Zetatech CyberConductor, Integrated has been upgraded to be able to mount/dismount a portable NET architecture (it and any enclosure (cover) it may use for it are sold separately) to a Cyberback Gorilla’s back over the course of a minute. While connected in this way the user is always considered Jacked In to the architecture, cannot be forcibly Jacked Out, can simultaneously access all of the cyberdecks installed in the CyberConductor (any special features of a cyberdeck are ignored while being used in this way), and cannot use any cyberdecks connected to the CyberConductor to Jack In to other NET architectures (the user may still do so with any other cyberdecks they are connected to). If the user installs any other cyberdecks into their cyberware, they are not connected to the CyberConductor.'
@@ -363,6 +363,24 @@
       text: When the Slasher Hawk successfully attacks an opponent with their Monoblade Talons, ablate armor by 2 instead of 1. If the target’s armor is SP7 or lower, ignore the armor entirely. When the Slasher Hawk successfully attacks an enemy twice, the enemy is considered grappled. For every turn the enemy is grappled, lower their armor’s SP by 1.
   summary: Shreds armor with its talons, then holds on.
   text: Like the Comm Crow, Slasher Hawks are also highly resistant to disease and plague, making them safe for ownership. Unlike the Comm Crow, Slasher Hawks do as their name implies; they slash. With CyberTalons that are sharper than any MonoBlade, these hawks can grip and tear through anything, and given enough time, will start shredding the fleshy bits underneath too, before picking apart the corpse of whatever was unfortunate enough to be designated its target.
+
+- name: Cyberraven
+  line: akkadia
+  cost: 2000
+  rarity: V. Expensive
+  lifestyle: Good Prepak
+  slots: 2
+  level: Hardened Mook
+  hp: 10
+  wounded: 5
+  death: 2
+  stats: { INT: 4, REF: 5, DEX: 6, TECH: 6, COOL: 4, WILL: 2, MOVE: 8, BODY: 2, EMP: 4 }
+  attacks:
+    - { name: Brawling Attack, base: 5, rof: 2, dmg: 1d6 }
+  skills: Acting 12, Athletics 14, Basic Tech 8, Brawling 5, Evasion 12, Human Perception 10, Perception 12, Pickpocket 10, Stealth 12
+  cyberware: Cybereye with MicroVideo and TeleOptics, Cyberaudio Suite with Internal Agent and TUp (Internal) Parabolic Microphone (Going Quiet DLC, page 7)
+  summary: Films and listens from far away, and picks pockets.
+  text: Caw caw
 
 - name: Chromed Hyena
   line: akkadia

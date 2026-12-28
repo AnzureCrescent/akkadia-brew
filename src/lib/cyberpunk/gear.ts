@@ -1,11 +1,11 @@
 import { getCollection } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
-import type { GearGroup } from './gear-groups';
+import type { GearGroup, HomeGroup } from './gear-groups';
 import type { TechUpgradeGroup } from './tech-upgrade-groups';
 
-/** One of the two lists, in its file's order. */
-async function list<K extends 'cpGear' | 'cpTechUpgrades'>(kind: K, file: string, what: string) {
+/** One of the three lists, in its file's order. */
+async function list<K extends 'cpGear' | 'cpTechUpgrades' | 'cpHouseware'>(kind: K, file: string, what: string) {
 	const where = `src/content/cyberpunk/${file}`;
 	const entries = (await getCollection(kind)).sort((a, b) => Number(a.id) - Number(b.id));
 	failOnProblems(
@@ -21,6 +21,9 @@ async function list<K extends 'cpGear' | 'cpTechUpgrades'>(kind: K, file: string
 
 /** One group of the gear on /cyberpunk/gear/ (src/content/cyberpunk/gear.yaml). */
 export const getGear = async (group: GearGroup) => (await list('cpGear', 'gear.yaml', 'item')).filter((g) => g.group === group);
+
+/** One group of what goes in a home, on /cyberpunk/lifestyle/houseware/ (src/content/cyberpunk/houseware.yaml). */
+export const getHouseware = async (group: HomeGroup) => (await list('cpHouseware', 'houseware.yaml', 'item')).filter((g) => g.group === group);
 
 /** The Invented Tech Upgrades (src/content/cyberpunk/tech-upgrades.yaml), each with the anchor of the Tech who sells it. */
 async function techUpgrades() {

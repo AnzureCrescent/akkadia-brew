@@ -350,7 +350,7 @@
   cost: 100
   upgrade_cost: 100
   summary: 20,000eb of NET Architecture for the HQ; upgraded, Netrunners make cyberdecks.
-  text: The Headquarters now has a NET Architecture. Using Home Security 2045 (CP:R 217) and 20,000eb, create the perfect home defense for your crew. The only stipulation is that you won’t be able to resell or remove anything bought with this eb later and that you can’t keep any unspent funds.
+  text: The Headquarters now has a NET Architecture. Using [Home Security 2045](/cyberpunk/netrunning/net-architectures/) (CP:R 217) and 20,000eb, create the perfect home defense for your crew. The only stipulation is that you won’t be able to resell or remove anything bought with this eb later and that you can’t keep any unspent funds.
   upgrade: When a Server Room is upgraded, a Netrunner crew member can use Electronics/Security Tech to Upgrade, Fabricate, and Invent Cyberdecks, Cyberdeck Hardware, and Cyberdeck Programs as if they were a Tech using the Maker Role Ability (CP:R 148). Consider the Netrunner’s Upgrade, Fabrication, or Invention Expertise to be equal to their Interface Rank for this purpose.
 
 - name: Stable

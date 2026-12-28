@@ -12,6 +12,27 @@
 # The effects can use *italics*, **bold** and links. The drugs show in the order they are in here. The rules for all of
 # them are at the top of src/content/docs/cyberpunk/drugs.mdx.
 
+- name: Berserker
+  cost: 100
+  rarity: Premium
+  lasts: 10 minutes
+  dv: 17
+  summary: No Bonus Damage from Critical Injuries, and half the penalties for being wounded
+  lore: |-
+    “Plan to walk into a fight you’re not ready for? Take some Berserker and at least your body won’t give out on you. I’ve seen a Solo on Berserker shrug off a rifle shot that blew off her leg, and proceed to strangle the shooter to death with her bare hands.”
+  primary: |-
+    For the duration of the Primary Effect, when the user suffers a Critical Injury they do not take any Bonus Damage.
+
+    For the duration of the Primary Effect, any penalties the user suffers to STATs or Actions due to being in the Seriously or Mortally Wounded Wound States are halved.
+
+    For the duration of the Primary Effect, any penalties the user suffers to Actions due to losing a Facedown are halved.
+
+    Users become highly aggressive. Do your best to roleplay accordingly.
+  secondary: |-
+    The user takes 2 points of Humanity Loss.
+
+    If the user wasn’t already addicted to Berserker, they are now. While addicted, the user’s Base Death Save Penalty is permanently increased by 1, even while they are experiencing the Primary Effect of Berserker.
+
 - name: Black Lace
   cost: 50
   rarity: Costly
@@ -155,6 +176,25 @@
 
     While addicted to Smash, your GM will occasionally tell you when you crave more Smash, and you should do your best to roleplay accordingly.
 
+- name: Prime Time
+  cost: 50
+  rarity: Costly
+  lasts: 4 hours
+  dv: 17
+  summary: +2 COOL and WILL, for 4d6 Humanity Loss while it lasts
+  lore: |-
+    “Formulated this little number myself, based on the old Militech combat drug. Used to make you a cold, calculated killer on the battlefield. Now it makes you a cold, calculated killer in the office.”
+  primary: |-
+    User takes 4d6 Humanity Loss upon taking a dose, which is returned after the dose’s Primary Effect ends. This effect cannot reduce a character to below 0 Humanity.
+
+    For the duration of the Primary Effect, the user’s COOL and WILL are increased by 2 points. This can raise them above 8. This increase in WILL does not increase the user’s HP.
+
+    User’s emotions are repressed. Do your best to roleplay accordingly.
+  secondary: |-
+    The user takes 1 point of Humanity Loss.
+
+    If the user wasn’t already addicted to Prime Time, they are now. While addicted, their COOL is lowered by 2 points unless the user is currently experiencing the Primary Effect of Prime Time.
+
 - name: Roid
   cost: 50
   rarity: Costly
@@ -169,6 +209,25 @@
     If the user wasn’t already addicted to Roid, they are now. While addicted, they suffer -1 BODY (doesn’t affect HP) and -2 to Athletics Checks, unless the user is currently experiencing the Primary Effect of Roid.
 
     While addicted to Roid, your GM will occasionally tell you when you crave more Roid, and you should do your best to roleplay accordingly.
+
+- name: Sixgun
+  cost: 100
+  rarity: Premium
+  lasts: 4 hours
+  dv: 17
+  summary: +2 Speed and more NET Actions while Jacked In, but -2 MOVE and REF
+  lore: |-
+    “I’ve hired my fair share of Netrunners and I always supply them with Sixgun. When you need someone to dive into a palace of military-grade Black ICE and burn a paper trail you gotta give them the best tools.”
+  primary: |-
+    For the duration of the Primary Effect, the user’s MOVE and REF are reduced by 2 (minimum 1).
+
+    For the duration of the Primary Effect, the user gains a +2 to Speed while Jacked In.
+
+    For the duration of the Primary Effect, the user treats any Unsafe Jack Out not caused by a program effect as a Safe Jack Out.
+
+    For the duration of the Primary Effect, once per Turn the user can choose to take 1 point of Humanity Loss to gain 1 additional NET Action.
+  secondary: |-
+    If the user wasn’t already addicted to Sixgun, they are now. While addicted, the user takes a -2 to their Speed while Jacked In unless they are experiencing the Primary Effect of Sixgun.
 
 - name: Smash
   cost: 10
@@ -199,3 +258,16 @@
     If the user wasn’t already addicted to Synthcoke, they are now. While addicted, their REF is lowered by 2 points, unless the user is currently experiencing the Primary Effect of Synthcoke.
 
     While addicted to Synthcoke, your GM will occasionally tell you when you crave more Synthcoke, and you should do your best to roleplay accordingly.
+
+- name: Timewarp
+  cost: 100
+  rarity: Premium
+  lasts: 1 minute
+  dv: 17
+  summary: +3 to Initiative, even in the middle of a fight
+  lore: |-
+    “An Edgerunner has gotta stay sharp on The Street and this’ll do it for you. Plenty of Solos stock this stuff in bulk so they can get even faster on the draw. Personally, I think it’s better for getting out of trouble than into it.”
+  primary: |-
+    For the duration of the Primary Effect, the user adds +3 to any Initiative Roll they make. If taken while the user is already in an Initiative Queue, their current Initiative increases by 3.
+  secondary: |-
+    If the user wasn’t already addicted to Timewarp, they are now. While addicted, the user subtracts 2 from any Initiative Rolls they make, unless the user is currently experiencing the Primary Effect of Timewarp.

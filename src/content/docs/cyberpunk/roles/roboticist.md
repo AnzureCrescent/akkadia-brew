@@ -180,7 +180,7 @@ Street Rats and Edgerunners start with the same things, and with 500eb in their 
 
 **Outfit:** Agent, Bed & Sleep Bag, Carryall, Computer or Disposable Phone, Personal CarePak, Prepak x3, Radio Communicator, Tech Bag, Leisurewear: Top x2, Bottoms x2, Jacket x2, Footwear x2, Mirrorshades
 
-**Cyberware:** Neural Link, Drone Link. Total Humanity Loss: 14 (-2 EMP)
+**Cyberware:** [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), Drone Link. Total Humanity Loss: 14 (-2 EMP)
 
 ### Hustle
 

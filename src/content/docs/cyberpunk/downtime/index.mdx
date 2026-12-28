@@ -1,17 +1,40 @@
 ---
 title: Downtime
-description: What you can do with a free week between gigs in Cyberpunk RED.
+description: What you can do with your time between gigs in Cyberpunk RED, and how long each thing takes.
 ---
 
 import SectionCards from '~/components/SectionCards.astro';
 
-Downtime is the time between gigs. This page gathers what you can spend a week of it on, with links to the full rules.
+Downtime is the time between gigs. This page gathers what you can spend it on, with links to the full rules. A DT is 8 hours of downtime, one day’s worth, and you can split it between different things.
 
 <SectionCards
 	cards={[
+		{ title: 'Healing', text: 'Getting stabilized, resting, fixing Critical Injuries, and what a doc charges.', href: '/cyberpunk/downtime/healing/' },
 		{ title: 'Salvaging', text: 'Dig through ruins and scrapyards for gear to fix or sell.', href: '/cyberpunk/downtime/salvaging/' },
 	]}
 />
+
+## Getting patched up
+
+| What you do | Who can do it | How long it takes |
+| --- | --- | --- |
+| [Healing](/cyberpunk/downtime/healing/#natural-healing) | Anyone, once they’re Stabilized | Your BODY in Hit Points for each full day of rest. |
+| [Fixing a Critical Injury](/cyberpunk/downtime/healing/#critical-injuries) | Anyone with First Aid or Paramedic for some of them, and a Medtech for the ones that need Surgery (see CP:R page 221) | A minute for a Quick Fix and 4 hours for a Treatment, whether it works or not. |
+| Therapy | A Medtech gives it, and only the patient gets it (see CP:R page 230) | 7 days, always, whether it works or not. |
+| Getting new chrome | Anyone (see CP:R page 225) | 4 hours for each installation or uninstallation, with no need to heal or recover afterward. If the Medtech fails the Surgery, it takes 2 hours and the cyberware breaks. |
+| Getting installed chrome upgraded | Anyone with cyberware (see CP:R page 148) | As long as the upgrade takes. You have to sit still in the Tech’s work space the whole time. |
+
+## Repairing and making things
+
+| What you do | Who can do it | How long it takes |
+| --- | --- | --- |
+| Repairing | Anyone, but the DVs are steep, so unless it’s a vehicle it’s mostly Techs who beat them (see CP:R pages 140 and 149) | By the price category of the item. If you fail, it takes half the time before you can try again, and the item can still be repaired. Vehicles have their own repair rules. |
+| Fabricating, upgrading or inventing | Techs (see CP:R page 148) | By the price category of the item, and at least 1 week for an invention. If you fail, it takes half the time and the materials aren’t used up. |
+| Making pharmaceuticals | Medtechs (see CP:R page 149) | 1 hour, whether it works or not. How many you make depends on your Medtech points. |
+| Bodysculpting | Medtechs, with Surgery (see CP:R pages 221 to 225) | 4 hours, or 2 hours if it fails. |
+| [Making art](/cyberpunk/lifestyle/art/) | Anyone | 1 day, 1 week or 2 weeks, by what you spend on materials. |
+
+What a Medtech can do depends on how they split their points between Surgery, Pharmaceuticals and Cryosystem Operation (see CP:R page 353), and their materials are used up whether the Check works or not.
 
 ## Making money
 
@@ -53,3 +76,11 @@ Everything here needs its HQ Improvement, except programming a custom identity a
 | [Studio](/cyberpunk/headquarters/improvements/#studio), upgraded | Rockerboys | +2 on the Checks for an art project, more with each week. |
 | [Programming a custom identity](/cyberpunk/roles/doll/#buying-and-installing) | Netrunners | A new custom identity for a Doll, or an old one reprogrammed. |
 | [Rebuilding a BFF](/cyberpunk/roles/roboticist/) | Roboticists | A new Drone Core, size or upgrades for it. |
+
+## What takes no downtime
+
+A Media’s Passive Rumors (see CP:R page 151) don’t cost downtime. They’re rolled every week or so, even in a week the Media spends healing or repairing.
+
+The book gives no length of time for a Fixer’s Role Abilities (see CP:R page 159), like sourcing, haggling, meeting contacts or Night Markets.
+
+A Nomad spends no time sourcing and buying Nomad upgrades for a vehicle, or getting vehicles and [vehicle upgrades](/cyberpunk/vehicles/) with a new Rank. Even though they’re called upgrades, they aren’t a Tech’s Upgrade Expertise.

@@ -409,13 +409,13 @@
   fits: All vehicles
   summary: The vehicle drives itself
   text: |-
-    This upgrade adds a 6-floor NET Architecture to the vehicle’s cybermodem complete with a Demon programmed to pilot the vehicle following instructions sent by the user’s linked Agent or by voice commands. Linking your Agent or transferring to a new one takes 5 minutes, during which time you must be within 6 m/yds of the vehicle. Only one Agent can be linked at a time. The layout of the Architecture is described below. Features can be added to the NET Architecture following the rules and price guidelines in the core book (see CP:R pages 217-218). The Demon and Control Node can be replaced with better versions, but the Smart Vehicle System will not operate without a Control Node to control the vehicle and a Demon to operate it. The Demon is only capable of Normal Driving and cannot make Maneuver Checks, though it is always capable of take-off and landing under standard conditions. It will follow all traffic laws. Navigation relies on GPS data provided by the user’s linked Agent. A Smart Vehicle System cannot be Countered by Electronics/Security Tech.
+    This upgrade adds a 6-floor NET Architecture to the vehicle’s cybermodem complete with a Demon programmed to pilot the vehicle following instructions sent by the user’s linked Agent or by voice commands. Linking your Agent or transferring to a new one takes 5 minutes, during which time you must be within 6 m/yds of the vehicle. Only one Agent can be linked at a time. The layout of the Architecture is described below. Features can be added to the NET Architecture following [the rules and price guidelines in the core book](/cyberpunk/netrunning/net-architectures/) (see CP:R pages 217-218). The Demon and Control Node can be replaced with better versions, but the Smart Vehicle System will not operate without a Control Node to control the vehicle and a Demon to operate it. The Demon is only capable of Normal Driving and cannot make Maneuver Checks, though it is always capable of take-off and landing under standard conditions. It will follow all traffic laws. Navigation relies on GPS data provided by the user’s linked Agent. A Smart Vehicle System cannot be Countered by Electronics/Security Tech.
 
     | Floor | Smart Vehicle Default Architecture |
     | --- | --- |
     | 1 to 4 | Empty |
     | 5 | Control Node, DV6. Vehicle control |
-    | 6 | Imp |
+    | 6 | [Imp](/cyberpunk/netrunning/net-architectures/#demons) |
 
 - name: SovOil Spectrum SmartPaint™
   group: security-and-electronics

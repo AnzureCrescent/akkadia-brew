@@ -1,10 +1,16 @@
 ---
 /**
- * The Real Estate table on /cyberpunk/headquarters/, from REAL_ESTATE in src/lib/cyberpunk/hq.ts (the HQ
- * Planner reads the same list). Only the columns a Headquarters needs.
+ * The Real Estate table, from REAL_ESTATE in src/lib/cyberpunk/hq.ts (the HQ Planner reads the same list).
+ * /cyberpunk/headquarters/ shows only the columns a Headquarters needs, and /cyberpunk/lifestyle/housing/
+ * all of them (full).
  */
 import { REAL_ESTATE, eb, type Home } from '../../lib/cyberpunk/hq';
 
+interface Props {
+	/** With the Slots for houseware and what the home does to your Humanity. */
+	full?: boolean;
+}
+const { full = false } = Astro.props;
 const na = (n: number | null) => (n == null ? 'N/A' : String(n));
 const rows = (corp: boolean) => REAL_ESTATE.filter((h) => h.corp === corp);
 const cells = (h: Home) => [
@@ -12,20 +18,23 @@ const cells = (h: Home) => [
 	['Bedrooms', String(h.bedrooms)],
 	['Max inhabitants', na(h.inhabitants)],
 	['Secure parking', na(h.parking)],
+	...(full ? [['Slots', String(h.slots)]] : []),
 	['HQ slots', String(h.hqSlots)],
+	...(full ? [['Humanity Impact', h.humanity ?? 'N/A']] : []),
 ];
+const heads = ['Real Estate', ...cells(REAL_ESTATE[0]).map(([l]) => l)];
 ---
 
 <div class="ab-scroll">
-	<table class="ab-table ab-stack ab-estate">
+	<table class:list={['ab-table ab-stack ab-estate', full && 'ab-estate--full']}>
 		<thead>
-			<tr><th>Real Estate</th><th>Monthly rent</th><th>Bedrooms</th><th>Max inhabitants</th><th>Secure parking</th><th>HQ slots</th></tr>
+			<tr>{heads.map((h) => <th>{h}</th>)}</tr>
 		</thead>
 		<tbody>
 			{rows(false).map((h) => <tr><td>{h.name}</td>{cells(h).map(([l, v]) => <td data-l={l}>{v}</td>)}</tr>)}
 		</tbody>
 		<tbody>
-			<tr class="ab-estate__group"><th colspan="6">Corporate Provided House Options</th></tr>
+			<tr class="ab-estate__group"><th colspan={heads.length}>Corporate Provided House Options</th></tr>
 			{rows(true).map((h) => <tr><td>{h.name}</td>{cells(h).map(([l, v]) => <td data-l={l}>{v}</td>)}</tr>)}
 		</tbody>
 	</table>

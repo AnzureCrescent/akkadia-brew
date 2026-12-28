@@ -49,3 +49,9 @@
   at: [785, 1150]
   in: Wellsprings
   short: No questions asked repair and upgrade jobs.
+
+- name: Hornet’s Pharmacy
+  kind: Pharmacy
+  at: [895, 1190]
+  in: Vista del Rey
+  short: "A cargo train covered in graffiti, parked in an abandoned station. Hornet sold drugs, poisons and chrome here. Right now it’s empty."

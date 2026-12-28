@@ -1977,3 +1977,52 @@
     Using a unique blend of hydraulic systems and myomar muscle fibers, the Savannah Panther chases down fast-moving targets and engages with carboglass claws or stun plates designed to neutralize threats quickly.
 
     In the case of riots and gang warfare, the Savannah Panther comes equipped standard with a backmounted grenade launcher for launching teargas to deescalate the crowd.
+
+- name: Suzumebachi
+  maker: Arasaka
+  picture: suzumebachi.webp
+  alt: A mechanical hornet in flight, with black and silver armor plates, angular metal wings, glowing green eyes and a green stinger
+  core: NET Drone II
+  move: 6
+  movement: Air
+  size: Small
+  battery: 8
+  sdp: 15
+  sp: 7
+  combat: 10
+  summary: An assassin the size of a paperback. Show it a face and it hunts that person down.
+  versions:
+    - name: Factory
+      cost: 6650
+      free: 0
+      text: After its camera detects a face matching a loaded profile, it attacks until its target is detected as cold on infrared or until it is out of ammunition, after which it attempts to escape for recollection. Its Arrows and the dose in its Airhypo are sold separately.
+      upgrades:
+        - name: Basic Plating
+          text: 7 SP. Takes no Upgrade Slot.
+        - name: Basic Combat AI
+          text: Gains Combat Number 10.
+        - name: Bonus Sensors
+          text: 3 Option Slots for cybereye and cyberaudio options. 1 is free.
+        - name: Low Light/Infrared/UV
+          text: No penalties from darkness, smoke or fog. Takes 2 Option Slots.
+        - name: Weapon Mount, twice
+          text: One for its Dartgun and one for its Airhypo.
+      weapons:
+        - name: Dartgun
+          skill: Handgun
+          damage: By arrow
+          rof: 1
+          ammo: 8
+          quality: Standard
+        - name: Airhypo
+          skill: Melee Weapon
+          damage: None. It injects a dose of a drug.
+          rof: 1
+          ammo: 1
+          quality: Standard
+  text: |-
+    A paperback-sized flying insectoid drone designed for assassinations.
+
+    > Got a whole crate of these from my days with Arasaka. Often driven with a portable NET Architecture, these are the best assassin drones on the market, even after 20 years. And they will be for the next 20, at least until Zhirafa comes out with the Jungle Boomslang, or T-RAN-TLA, or something.
+    >
+    > — Hornet

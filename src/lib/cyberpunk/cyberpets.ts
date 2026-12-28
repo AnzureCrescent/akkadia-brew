@@ -1,11 +1,10 @@
 import { getCollection } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
+import { lifestyleCost } from './lifestyle';
 
 /** The cyberpets (src/content/cyberpunk/cyberpets.yaml) and what their sheets work out from it. */
 
-/** A month of each lifestyle, from the catalog's Lifestyle & Housing. */
-const MONTH = { 'Generic Prepak': 300, 'Good Prepak': 600, 'Fresh Food': 1500 } as const;
 const BEDS: Record<string, number> = { Mook: 0, Lieutenant: 1, 'Mini-Boss': 2, Boss: 3 };
 
 export const LINES = [
@@ -57,7 +56,7 @@ export async function getCyberpets() {
 			...d,
 			anchor: slugify(d.name),
 			html: e.rendered?.html ?? '',
-			month: MONTH[d.lifestyle] * (d.lifestyles ?? 1),
+			month: lifestyleCost(d.lifestyle) * (d.lifestyles ?? 1),
 			beds: BEDS[d.level.replace('Hardened ', '')],
 		};
 	});

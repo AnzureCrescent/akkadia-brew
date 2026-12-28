@@ -19,7 +19,7 @@ There’s a catch. Big one. Whoever provides you with equipment, has got you on 
 
 ### Enlistment Bonus
 
-At Heavy Metal Rank 1, as a gift, the Trooper is given a [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) installed free of charge, to allow them to operate Assisted Combat Personnel Armours. The Trooper cannot resell these without raising suspicion, as they are most definitely tracked and marked.
+At Heavy Metal Rank 1, as a gift, the Trooper is given a [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), which comes with an [Interface Plug](/cyberpunk/cyberware/neuralware/#interface-plugs), installed free of charge, to allow them to operate Assisted Combat Personnel Armours. The Trooper cannot resell these without raising suspicion, as they are most definitely tracked and marked.
 
 ### ACPA Familiarity
 
@@ -159,7 +159,7 @@ Street Rats and Edgerunners start with the same things, and with 500eb in their 
 
 **Outfit:** Agent, Carryall Bag, Tech Bag, Computer or Binoculars, Bed & Sleep Bag, Prepak x3, Radio Communicator, Personal CarePak, Leisurewear: Footwear x2, Jacket x2, Bottoms x2, Mirrorshades, Top x2
 
-**Cyberware:** Neural Link (HL 7), Interface Plugs (HL 7), Hidden Holster (HL 7). Total Humanity Loss: 21 (-3 EMP)
+**Cyberware:** [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (HL 7), Hidden Holster (HL 7). Total Humanity Loss: 14 (-2 EMP)
 
 ### Hustle
 

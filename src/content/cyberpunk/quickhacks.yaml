@@ -1,0 +1,87 @@
+# The Quickhacks, on /cyberpunk/netrunning/quickhacks/, in the order they are in here: by kind, then by name.
+#   name:     its name, which is also its link (#system-reset)
+#   kind:     simple (DV6), standard (DV8), difficult (DV10) or advanced (DV12)
+#   dv:       only if it isn't the DV of its kind
+#   summary:  the line on its row
+#   text:     its rules, in Markdown, shown when the row opens
+
+- name: Impair Movement
+  kind: simple
+  summary: "-1 MOVE for a minute."
+  text: |-
+    Target’s MOVE is lowered by 1 for the next 60 seconds (20 Rounds). If reduced to 0 MOVE, they cannot take a Move Action.
+
+- name: Ping
+  kind: simple
+  dv: 13
+  summary: Marks everyone in range, so you can Quickhack them through walls and know their cyberware. They notice.
+  text: |-
+    You don’t need to be Jacked In to anyone to use it. Make a Quickhacking Check vs. DV13. On a success, anyone within your Quickhacking range is marked. For the duration of the Ping, marked targets can be Quickhacked, regardless of your Line of Sight. Additionally, you also know what Cyberware they have. Lasts 30 seconds.
+
+    Everyone you mark knows they’ve been Pinged, because their Neuroport tells them.
+
+- name: Sonic Shock
+  kind: simple
+  summary: A Damaged Ear for a minute.
+  text: |-
+    Target suffers the Damaged Ear Critical Injury but not the Bonus Damage. The Effect lasts 60 seconds (20 Rounds).
+
+- name: Overheat
+  kind: standard
+  summary: Sets them on fire, for 4 damage a Turn that ignores armor.
+  text: |-
+    Target is now on fire. They take 4 points of damage directly to their HP at the end of their Turn until the fire is extinguished. This damage bypasses armor but does not ablate it. Extinguishing the fire requires an Action (ROF1) that can only be performed on the target’s Turn.
+
+- name: Short Circuit
+  kind: standard
+  summary: Three pieces of cyberware, chosen by the GM, stop working for a minute.
+  text: |-
+    The GM chooses three pieces of cyberware other than a Cyberarm, Cyberleg, Cybereye, Cyberaudio Suite, Neuroport, or a Neuroport Cyberdeck Port. Options attached to the listed cyberware, such as Mantis Blades or Low Light/Infrared/UV can be selected. The selected cyberware ceases to function for 60 seconds (20 Rounds).
+
+- name: Weapon Glitch
+  kind: standard
+  summary: Jams a Smart Weapon, a Smartgun or an implanted weapon until it’s fixed.
+  text: |-
+    If the target is operating a [Smart Weapon](/cyberpunk/weapons/attachments/#smart-rebuild) or a weapon with a [Smartgun Link](/cyberpunk/weapons/attachments/#smartgun-link), it suffers a Malfunction. Implanted weapons (Popup Weapons, Rippers, etc.) may also be targeted, even if they don’t have smart capability. Weapons that have Malfunctioned cannot be used until they are fixed using a Meat Action (doesn’t require a Check).
+
+- name: Cyberware Malfunction
+  kind: difficult
+  summary: One piece of cyberware you choose, and its options, stops working for a minute.
+  text: |-
+    The Netrunner’s Player selects a piece of cyberware on the target other than a Neuroport or a Neuroport Cyberdeck Port to become inoperable for 60 seconds (20 Rounds). Cyberlimbs rendered inoperable act as if they have the Broken Arm or Broken Leg Critical Injury. Any options attached to the selected cyberware also cease to function. For example, if a Cyberarm becomes inoperable, so does its implanted Mantis Blade.
+
+- name: Lure
+  kind: difficult
+  summary: They walk where you want on their next Turn, and never know it was you.
+  text: |-
+    At the start of the target’s next Turn, they are forced to undertake a Move Action controlled by the Netrunner, as they feel compelled to investigate a phantom noise only they can hear. Lure only works if the target is unaware a Netrunner has Jacked In. Unlike other Quickhacks, Lure doesn’t alert the target that they’ve been hacked. You can’t Lure someone off a cliff or into obvious physical danger, like into a spinning blade or a building on fire.
+
+- name: Slow
+  kind: difficult
+  summary: "-1d6 MOVE for a minute."
+  text: |-
+    Target’s MOVE is lowered by 1d6 for the next 60 seconds (20 Rounds). If reduced to 0 MOVE, they cannot take a Move Action.
+
+- name: Synapse Burnout
+  kind: difficult
+  summary: 3d6 damage straight to HP.
+  text: |-
+    Deal 3d6 damage directly to the target’s HP. This damage bypasses armor and does not ablate it.
+
+- name: Puppet
+  kind: advanced
+  summary: You control their Action and Move Action on their next Turn.
+  text: |-
+    You control the target’s Action and Move Action during their next Turn. You can make them attack themselves with their gun, pull a pin on their grenade, or shoot their choomba. All Checks are made using the target’s STATs and Skills instead of those of the puppeting Netrunner.
+
+- name: Shard Ejection
+  kind: advanced
+  summary: Pops a piece of chipware out of their head.
+  text: |-
+    Forcibly uninstall and eject one piece of a target’s chipware (your choice if there are multiple installed) into an adjacent square. This will not work if the user has a shard slot cover (or even a piece of tape over the slot).
+
+- name: System Reset
+  kind: advanced
+  summary: Knocks them Unconscious and Prone for a minute, or until something hurts them.
+  text: |-
+    Target falls Unconscious for 60 seconds (20 Rounds) or until they are woken by taking damage. In addition, they fall Prone.

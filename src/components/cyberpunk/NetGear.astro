@@ -1,0 +1,131 @@
+---
+/**
+ * One group of /cyberpunk/netrunning/cyberdecks/ (group="cyberdecks", "hardware" or one of the four Program groups),
+ * as the rows and blocks of the gear (ItemTable.astro): the name, the slots and the cost, or for a Program its Class,
+ * ATK, DEF, REZ and cost (a Black ICE Program has PER and SPD before them), and open, the description in italics, the
+ * numbers and the rules. The search, the price filter, folding a group and opening one from a link are in
+ * WeaponTools.astro. The data is src/content/cyberpunk/net-gear.yaml (see src/lib/cyberpunk/netrunning.ts).
+ * CSS: .ab-gun--deck, .ab-gun--prog and .ab-gun--ice, theme.css section 29.
+ *
+ * The two groups of Defenses (group="emplaced-defenses" or "environmental-defenses") are on
+ * /cyberpunk/netrunning/net-architectures/, with what it takes to counter one where the slots would be. That page
+ * has no WeaponTools, so its rows only open and close.
+ */
+import { getNetGear } from '../../lib/cyberpunk/netrunning';
+import type { NetGearGroup } from '../../lib/cyberpunk/net-gear-groups';
+import { eb } from '../../lib/cyberpunk/hq';
+import Features from './WeaponFeatures.astro';
+
+interface Props {
+	group: NetGearGroup;
+}
+const { group } = Astro.props;
+const items = await getNetGear(group);
+const program = group.endsWith('-programs');
+const ice = group === 'black-ice-programs';
+const deck = group === 'cyberdecks';
+const defense = group.endsWith('-defenses');
+/** "2 slots", for the open block. */
+const takes = (n?: number) => `${n} ${n === 1 ? 'slot' : 'slots'}`;
+---
+
+<div class:list={['ab-gun ab-gun--attach', program ? 'ab-gun--prog' : 'ab-gun--deck', ice && 'ab-gun--ice']} data-weapon-table>
+	<div class="ab-gun__row ab-gun__row--head" aria-hidden="true">
+		<span>{deck ? 'Cyberdeck' : program ? 'Program' : defense ? 'Defense' : 'Hardware'}</span>
+		{program && <span>Class</span>}
+		{ice && <span>PER</span>}
+		{ice && <span>SPD</span>}
+		{program && <span>ATK</span>}
+		{program && <span>DEF</span>}
+		{program && <span>REZ</span>}
+		{!program && <span>{deck ? 'Slots' : defense ? 'To counter' : 'Slots it takes'}</span>}
+		<span>Cost</span>
+	</div>
+	{
+		items.map((g) => (
+			<details class="ab-gun__item" id={g.anchor} data-cost={g.cost}>
+				<summary>
+					<span class="ab-gun__row">
+						<span class="ab-gun__name">{g.name}</span>
+						{program && <span data-l="Class">{g.class}</span>}
+						{ice && <span data-l="PER">{g.per}</span>}
+						{ice && <span data-l="SPD">{g.spd}</span>}
+						{program && <span data-l="ATK">{g.atk}</span>}
+						{program && <span data-l="DEF">{g.def}</span>}
+						{program && <span data-l="REZ">{g.rez}</span>}
+						{!program && <span data-l={deck ? 'Slots' : defense ? 'To counter' : 'Slots it takes'}>{deck ? g.holds : defense ? g.counter : g.slots}</span>}
+						<span data-l="Cost">
+							<span>
+								{eb(g.cost)} ({g.rarity})
+							</span>
+						</span>
+					</span>
+					<span class="ab-gun__bar">
+						<b>What it does:</b> {g.summary}
+					</span>
+					<span class="ab-gun__close">
+						<span class="sr-only">Close {g.name}</span>
+						<span aria-hidden="true">−</span>
+					</span>
+				</summary>
+				<div class="ab-gunsheet">
+					<h3>{g.name}</h3>
+					{g.lore?.split(/\n\s*\n/).map((p) => (
+						<p class="ab-gunsheet__lore">{p}</p>
+					))}
+					<div class="ab-gunsheet__stats">
+						<div>
+							<p>
+								<b>Cost:</b> {eb(g.cost)} ({g.rarity.replace('V.', 'Very')})
+							</p>
+							{deck ? (
+								<p>
+									<b>Slots:</b> {g.holds}
+								</p>
+							) : defense ? (
+								<p>
+									<b>To counter:</b> {g.counter}, with Electronics/Security Tech
+								</p>
+							) : (
+								<p>
+									<b>Takes:</b> {takes(g.slots)}
+								</p>
+							)}
+							{g.trigger && (
+								<p>
+									<b>Trigger:</b> {g.trigger}
+								</p>
+							)}
+							{g.numbers && (
+								<p>
+									<b>Numbers:</b> {g.numbers}
+								</p>
+							)}
+							{program && (
+								<p>
+									<b>Class:</b> {g.class}
+								</p>
+							)}
+							{ice && (
+								<p>
+									<b>PER:</b> {g.per} <b>SPD:</b> {g.spd}
+								</p>
+							)}
+							{program && (
+								<p>
+									<b>ATK:</b> {g.atk} <b>DEF:</b> {g.def} <b>REZ:</b> {g.rez}
+								</p>
+							)}
+							{g.icon && (
+								<p>
+									<b>Icon:</b> {g.icon}
+								</p>
+							)}
+						</div>
+						<Features html={g.html} label={program ? 'Effect' : 'What it does'} />
+					</div>
+				</div>
+			</details>
+		))
+	}
+</div>

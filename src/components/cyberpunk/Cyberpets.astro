@@ -40,7 +40,7 @@ const pets = await getCyberpets();
 								<span class="ab-inv__sum">{p.summary}</span>
 							</summary>
 							<div class="ab-inv__body">
-								<div class="ab-pets__flavor" set:html={p.html} />
+								{p.html && <div class="ab-pets__flavor" set:html={p.html} />}
 								{p.source && <p class="ab-pets__source">Numbers and rules from {p.source}.</p>}
 								<PetSheet pet={p} />
 							</div>

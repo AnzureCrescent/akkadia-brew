@@ -1,0 +1,63 @@
+---
+/**
+ * The Lifestyles table on /cyberpunk/lifestyle/, from LIFESTYLES in src/lib/cyberpunk/lifestyle.ts: a row per
+ * Lifestyle with what a month costs and does to your Humanity, which opens to what the payment buys. Each row is a
+ * <details>, so it opens without JavaScript, and a link to #<lifestyle> opens that row. CSS: .ab-inv-table--life,
+ * theme.css section 28.
+ */
+import { LIFESTYLES } from '../../lib/cyberpunk/lifestyle';
+import { eb } from '../../lib/cyberpunk/hq';
+import { slugify } from '../../lib/slug';
+---
+
+<div class="ab-inv-table ab-inv-table--life" data-life-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Lifestyle</span>
+		<span>Monthly Cost</span>
+		<span>Humanity Change</span>
+	</div>
+	{
+		LIFESTYLES.map((l) => (
+			<details class="ab-inv" id={slugify(l.name)}>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">{l.name}</span>
+					<span data-l="Monthly Cost">{eb(l.cost)}</span>
+					<span data-l="Humanity Change">{l.humanity ?? 'N/A'}</span>
+				</summary>
+				<div class="ab-inv__body">
+					<p>
+						<b>Cost:</b> {eb(l.cost)} per month
+					</p>
+					<p>
+						<b>What You Eat:</b> {l.eat}
+					</p>
+					<p>
+						<b>Communication:</b> {l.communication}
+					</p>
+					<p>
+						<b>Entertainment:</b> {l.entertainment}
+					</p>
+					<p>
+						<b>Transportation:</b> {l.transportation}
+					</p>
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	// A link to #<lifestyle> opens that row.
+	const table = document.querySelector<HTMLElement>('[data-life-table]');
+	if (table) {
+		const open = () => {
+			const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+			if (target instanceof HTMLDetailsElement && table.contains(target)) {
+				target.open = true;
+				target.scrollIntoView({ block: 'start' });
+			}
+		};
+		window.addEventListener('hashchange', open);
+		open();
+	}
+</script>

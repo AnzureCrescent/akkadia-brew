@@ -16,3 +16,9 @@
   turf:
     - [[1108, 1146], [1185, 1138], [1300, 1108], [1306, 1132], [1190, 1172], [1108, 1172]]
   short: People with wings who hit the convoys on the highway and the warehouses beside it, and are gone before anyone shoots straight.
+
+- name: The Gears
+  color: "#e8a33d"
+  turf:
+    - [[985, 1120], [1062, 1140], [1078, 1200], [1052, 1236], [968, 1232], [944, 1204], [972, 1172]]
+  short: Most people never meet one of them in person, only their drones. They settle where there’s plenty of electricity, and they don’t like to move.

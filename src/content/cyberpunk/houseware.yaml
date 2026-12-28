@@ -1,0 +1,412 @@
+# What you can put in your home, on /cyberpunk/lifestyle/houseware/. Each one is a row that opens to its block, the same as
+# the gear (src/lib/cyberpunk/gear.ts).
+#   name:     the item. Its link is made from the name without what's in brackets.
+#   group:    houseware, homeware, furniture-sets or home-accessories (HOME_GROUPS in src/lib/cyberpunk/gear-groups.ts)
+#   cost:     eurobucks
+#   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
+#             Luxury). It is separate from the cost.
+#   slots:    how many of the home's Slots it takes (the Real Estate table, REAL_ESTATE in src/lib/cyberpunk/hq.ts)
+#   summary:  the black bar on its row (What it does)
+#   lore:     its description, in italics (a blank line starts a paragraph; optional)
+#   text:     the rules
+# The text can use *italics*, **bold** and links. They show in the order they are in here, inside their group. The order
+# of the groups is the order of the headings in src/content/docs/cyberpunk/lifestyle/houseware.mdx.
+
+# Houseware
+
+- name: Augmented Reality Art Display
+  group: houseware
+  cost: 100
+  rarity: Premium
+  slots: 0
+  summary: You need one to display art in your home
+  lore: |-
+    A multifaceted masterpiece that transcends the boundaries of traditional artistic mediums. With its cutting-edge technology, this sleek and immersive display brings a new dimension to artworks of all forms. From paintings and sculptures to writings and performances, the display breathes life into every artistic creation. Immerse yourself in the vivid colors and intricate details of a painting, watch sculptures morph and evolve before your eyes, delve into the written words as they come alive in mesmerizing animations, and experience live performances as if you were standing in the midst of the action. The Augmented Reality Art Display opens up a world of endless artistic possibilities, where creativity knows no bounds and every piece becomes a dynamic and captivating experience.
+  text: |-
+    This item is required to be able to display [art](/cyberpunk/lifestyle/art/) within your home. The item itself is a work of art!
+
+    1 Dwelling may only have 1 augmented reality art display.
+
+- name: Capsule Co. Double-Trouble™ Cyberbed™
+  group: houseware
+  cost: 500
+  rarity: Expensive
+  slots: 0
+  summary: One more person per bedroom, with a DV9 Concentration Check every morning
+  lore: |-
+    Anyone who’s ever lived in one of those cargo containers will tell you how cramped and miserable their home is. Well no longer is that an issue! With this new revolutionary design, you can have two beds... for the space of one! Now you have more space for... another bed! If you need to cut down on rent, squeeze a third choom in that container, and call it a day! Choose from all different designs, such as: Blue, Light Blue, Dark Blue, and fan favorite: Royal Blue! (After signing the required waver, please know that Capsule Co. is not responsible for any physical trauma that comes from entering and exiting the product.).
+  text: |-
+    **A cyberbed cannot increase the max inhabitants of a cube hotel without the need for a fatigue check. This item allows for the Max inhabitants of a living space to be increased.**
+
+    **Each listed bedroom in a housing condition can be increased by +1 Occupant per Capsule Co. Double-Trouble™ CyberBed™. The Max number of cyberbeds a living condition can house, is equal to the bedrooms.**
+
+    On the downside, however, every morning, someone sleeping on one of these must make a DV9 Concentration check to remember that there is a second bed/ceiling above them, or suffer the concussion critical injury.
+
+    **Please note: this increase does not affect the max amount of [Art](/cyberpunk/lifestyle/art/#art-with-cyberbeds) a Location can have.**
+
+- name: FlameMaster x9
+  group: houseware
+  cost: 100
+  rarity: Premium
+  slots: 1
+  summary: "+1 to cook with Basic Tech or Composition, +2 with Science (Culinary)"
+  lore: |-
+    Introducing the “FlameMaster X9” Culinary Companion: Unleash the Inferno within the Kitchen. The FlameMaster X9, an all-in-one mega mini oven, merges cutting-edge AI-GENT technology with your microwave, infusing it with a rebellious personality. Forgot to turn off the microwave after indulging in blue glass while cooking that pizza-flavored kibble? Fear not, for the FlameMaster X9, your trusted Cybersous, takes over. Sit back and relax while this fiery ally orchestrates the perfect cooking experience, effortlessly navigating timers, wattages, and temperatures with precision. Embrace the future where convenience meets the infernal allure of cyberpunk, turning your kitchen into a sizzling sanctuary of culinary delights.
+  text: |-
+    All **Basic Tech** or **Composition** checks made to cook food are done at a +1 while using this appliance. Any **Science (Culinary)** checks can be made with a +2.
+
+- name: "InfoSphere: Epic-center"
+  group: houseware
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  summary: "+1 to a Media’s Passive Rumors, and +2 to Wardrobe and Style for the gig"
+  lore: |-
+    Introducing the InfoSphere: Epic-center. Immerse yourself in a captivating wall conversion that seamlessly integrates TVs, radios, and streaming feeds, all feeding into the AI Transcriber. Stay on top of real-time news, viral sensations, and personal account streams, all categorized and analyzed for your convenience. Engage with the text-based AI, querying it for insights and updates on the city’s ongoing events. Step into the InfoSphere, your gateway to the dynamic pulse of urban life. Stay informed, connected, and in the know like never before.
+  text: |-
+    **+1 to any Passive Rumor Media roll while using the InfoSphere: Epic-center. The user also gains +2 to any Wardrobe and Style checks which can be used by anyone on a gig with access.**
+
+- name: InfoSphere Digital Library Viewer
+  group: houseware
+  cost: 500
+  rarity: Premium
+  slots: 1
+  summary: "+1 to Education and +2 to Library Search, with a deepdive port"
+  lore: |-
+    Unleash the Infinite Knowledge of Tomorrow. The InfoSphere Digital Library Viewer is your gateway to a boundless realm of education and enlightenment. For a mere 500eb, gain access to an expansive collection of educational techs, continuously expanding across a vast array of subjects. From cutting-edge scientific discoveries to ancient philosophical treatises, immerse yourself in a wealth of knowledge that transcends the limitations of physical space. Embrace the power of the InfoSphere Digital Library Viewer, where the pursuit of wisdom knows no bounds, and the mysteries of the universe unfold at your fingertips.
+  text: |-
+    **+1 to any Education checks, +2 to any Library Search checks made while using the InfoSphere.**
+
+    **In addition this device comes with a deepdive port, making use of any near-by bathtub.**
+
+- name: The Interrogation Station
+  group: houseware
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  summary: "+1 to interrogation, in a chair with cuffs and a dose of Veritas"
+  lore: |-
+    A Seat of Unrelenting Interrogation. Within the formidable confines of the throne lies a comprehensive arsenal of gadgets and tools, meticulously designed to support your relentless interrogation efforts. This chair embodies the perfect blend of cutting-edge technology and sadistic ingenuity, ensuring no secret can escape its grasp. Equipped with restraints, stimulators, and truth-inducing devices, it guarantees an unyielding pursuit of answers. Please note the aftermath may still require manual cleanup,
+  text: |-
+    **+1 to interrogation while using this chair. The chair can be loaded with a dose of [Veritas](/cyberpunk/roles/core-roles/#veritas) that can be administered without the need of a Medtech. Unwilling “guests” cannot be put in the chair unless they are unconscious. This chair has an inbuilt set of Ion Cuffs that cannot be removed.**
+
+- name: "The Suntron 3030: Automator"
+  group: houseware
+  cost: 100
+  rarity: Premium
+  slots: 1
+  summary: Counts as the Chemskin for the +2 to Personal Grooming
+  lore: |-
+    Embrace the Radiance, Defy the Shadows. In this grim, dystopian future, where the sun’s warmth is often obscured by steel and concrete, why not indulge in a healthy glow that defies the shadows? With the Suntron 3030 Tanning Automator, you can achieve that coveted bronzed look while surrendering to the allure of style over substance. Bask in the artificial sun, casting aside the cautionary tales of skin cancer, because in this world, aesthetics reign supreme. Embrace the paradoxical nature of cyberpunk existence, where the pursuit of beauty stands defiantly against the pragmatic realities of a dark future. Please Note: We strongly recommend against using The Suntron 3030 as a long term heat replacement source, and cannot be held accountable for any damages caused.
+  text: |-
+    **Can be used to replace the [Chemskin](/cyberpunk/cyberware/fashionware/#chemskin) requirement for the +2 to Personal Grooming from Fashionware. Roleplay accordingly**
+
+- name: Manipulator’s Simulacrum
+  group: houseware
+  cost: 1000
+  rarity: V. Expensive
+  slots: 3
+  summary: An hour of practice for Fumble Recovery on six social Skills, for 12 hours
+  lore: |-
+    Unleash your inner puppet master with the “Manipulator’s Simulacrum”! This freestanding practice cube features realistic holographic displays, allowing you to practice and perfect every social encounter. Step inside through the small door, take a seat on the metal stool, and let the voice-activated computer generate adaptive simulations tailored to your needs. From persuasive conversations to cunning schemes, the Manipulator’s Simulacrum grades your social guile, empowering you to become a master manipulator.
+  text: |-
+    **Takes 1 Hour (Requires a [DT](/cyberpunk/downtime/) Spend) Provides “Fumble Recovery” on any of the following checks made for the next 12 hours. Dance, Contortionist, Conversation, Human Perception, Persuasion, and Acting. This can also be used to retry the ACTING check required for a HEAT Disguise check**
+
+- name: Neon Atlas Drinks Globe
+  group: houseware
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  summary: "+1 to mixology, and up to +3 to Persuasion, Conversation and Bribery at home"
+  lore: |-
+    Embark on a cyberpunk odyssey of taste and indulgence. This captivating globe, adorned with vibrant neon hues, holds a curated collection of the world’s finest libations. With a simple touch, it illuminates, revealing hidden compartments of spirits, liqueurs, and cocktails from every corner of the globe. Spin the globe, journeying through the flavors of Tokyo’s street-side bars, the smoky depths of New York’s speakeasies, and the alchemical concoctions of Neo Berlin. The Neon Atlas Drinks Globe merges technology and hedonism, inviting you to savor an immersive exploration of the cyberpunk world’s intoxicating delights
+  text: |-
+    Globe is filled with your monthly lifestyle payment to the same “quality” level.
+
+    **+1 to any mixology themed check made from your home.** Depending on your lifestyle type the globe also provided a benefit to **Persuasion**, **Conversation, and Bribery** rolls made from your home
+
+    **Kibble**: No Benefit // **Generic Prepak:** +1 to roll // **Good Prepak:** +2 to roll // **Fresh Food**: +3 to roll
+
+- name: QuantumTherapy Delivery Unit
+  group: houseware
+  cost: 1000
+  rarity: Luxury
+  slots: 2
+  summary: "+1 to therapy rolls, and therapy takes a day less"
+  lore: |-
+    Revolutionize Your Healing Journey. Step into the future of therapy with the state-of-the-art QuantumTherapy Delivery Unit. Equipped with an onboard AI, this groundbreaking device compresses the time it takes to receive therapy, Experience accelerated mental healing and embark on a transformative journey towards emotional well-being. With cutting-edge technology at your fingertips, immerse yourself in a realm where time bends, allowing you to unlock the benefits of therapy at an unprecedented pace. Let the QuantumTherapy Delivery Unit be your guide, propelling you towards a brighter, more balanced future, one day at a time.
+  text: |-
+    **+1 to any therapy rolls // Reduces the time required for both patient and doctor by 1 day. (This can be stacked with surge)**
+
+- name: QuantumTherapy Delivery Unit - Chrome Edition
+  group: houseware
+  cost: 5000
+  rarity: Super Luxury
+  slots: 3
+  summary: "+2 to therapy rolls, a day less, and a minimum on the dice"
+  lore: |-
+    Revolutionize Your Healing Journey. Step into the future of therapy with the state-of-the-art QuantumTherapy Delivery Unit. Equipped with an onboard AI, this groundbreaking device compresses the time it takes to receive therapy, Experience accelerated mental healing and embark on a transformative journey towards emotional well-being. With cutting-edge technology at your fingertips, immerse yourself in a realm where time bends, allowing you to unlock the benefits of therapy at an unprecedented pace. Let the QuantumTherapy Delivery Unit be your guide, propelling you towards a brighter, more balanced future, one day at a time.
+  text: |-
+    **+2 to any therapy rolls // Reduces the time required for both patient and doctor by 1 day. (This can be stacked with surge) // Guarantees a minimum therapy roll of the Average of the dice roll:**
+
+    **Standard Therapy: (7) // Extreme Therapy: (14)** - The roll is still made, and lowest possible result is either 7 or 14 respectively
+
+- name: Barista’s Essential Revolution Gizmo
+  group: houseware
+  cost: 500
+  rarity: Expensive
+  slots: 1
+  summary: More hours in your working day, by your Lifestyle
+  lore: |-
+    Elevate Your Coffee Experience. Step into a coffee lover’s haven with a specially designed cabinet that flawlessly mimics the texture and hues of authentic wood. Choose from a refined palette of white, beige, light brown, or white again to suit your aesthetic. Nestled within this sleek corner lies a sophisticated coffee maker, rivaling the quality of a professional espresso machine. Above it, convenient storage for your preferred coffee essentials. Adorned with Koff-Pops holders, ground-Kibble capsule compartments, and a transparent showcase for your prized Real-Coffee™ grinds, this display is a testament to your discerning taste and distinguished connections and honestly, just how much better you are than everyone else. Prepare to be amazed as B.E.R.G. effortlessly brews multiple cups simultaneously, simply by supplying it with any liquid and your coffee of choice. Savor every sip and revel in the art of coffee excellence, B.E.R.G. takes you on a sensual sensory journey that transcends the ordinary, with unparalleled indulgence. This wasn’t enough? For a limited time only all B.E.R.G purchases will come with a limited edition unofficially licensed Star Wars mug.
+  text: |-
+    **Additional time onto your working day ([DT](/cyberpunk/downtime/)) depending on your lifestyle**
+
+    **Kibble**: 0 // **Generic Prepak:** +1 Hour // **Good Prepak:** +2 Hour // **Fresh Food**: N/A
+
+- name: Nanite Infusion Shower System
+  group: houseware
+  cost: 1000
+  rarity: V. Expensive
+  slots: 3
+  summary: Heals your subdermal armor up to SP11 after a gig
+  lore: |-
+    Unleash the Power of Rapid Restoration. Step into a world where cutting-edge technology converges with the healing prowess of nanites. The Nanite Infusion Shower System is a marvel of innovation, designed to immerse you in a cascade of microscopic marvels that enhance the regeneration of your subdermal armor. As the warm droplets envelop your body, these specialized nanites spring into action, accelerating the healing process with unprecedented speed. Witness as your wounds knit together, your subdermal armor revitalizes, and your resilience is fortified in record time. Indulge in the rejuvenating embrace of the Nanite Infusion Shower System, and experience a new level of rapid restoration, where your subdermal armor mends swiftly and empowers you to face the perils of the gutterpunk world with unwavering confidence and maybe slightly less regret.
+  text: |-
+    **Heal all subdermal armor to a max of SP11 post gig. (This cannot raise [Skin Weave](/cyberpunk/cyberware/external/#skin-weave) or [Sycust FleshWeave](/cyberpunk/cyberware/external/#sycust-fleshweave) to past SP8)**
+
+- name: Confinement Enclosure for Limited Lockup (C.E.L.L.)
+  group: houseware
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  summary: Holds one captive, who doesn’t count as an inhabitant
+  lore: |-
+    The “Confinement Enclosure for Limited Lockup” stands as a testament to the dystopian underbelly, a ruthless reminder of society’s need to contain those deemed unworthy of liberty. Its cold, industrial frame exudes an air of oppressive authority, constructed from reinforced alloys and equipped with high-tech security measures that deter even the most desperate attempts at escape. Within its suffocating confines, the condemned find themselves engulfed in a bleak, claustrophobic world of remorse and regret. The “Confinement Enclosure for Limited Lockup” embodies the soul-crushing reality of a society consumed by darkness, a testament to the unforgiving nature of a cyberpunk world. Brace yourself for the depths of despair as you behold the grim reality of this prison cell—where life stands still and the bleakness of existence becomes an inescapable truth. Can also be used to cage willing participants for other activities.
+  text: |-
+    **Can be used to store 1 live captive without impacting the total inhabitant count.**
+
+    Every day spent in the C.E.L.L the prisoner will lose 1d6 humanity as well as 5HP.
+
+    After 24 hours in the C.E.L.L The prisoner will be considered fatigued.
+
+    Being a prisoner does not allow for any opportunity for natural healing.
+
+    Should the prisoner’s HP reach 0 they are considered mortally wounded.
+
+    The lock can be picked with a **Pick Lock** check of DV19
+
+    Similar to the Ion Cuffs, the Cell can only be broken out of forcibly if the user has a body of 13 or higher
+
+- name: Cleansing Matrix Pro v4.5
+  group: houseware
+  cost: 500
+  rarity: Expensive
+  slots: 1
+  summary: Fumble Recovery and +2 on your first Wardrobe & Style Check after leaving home
+  lore: |-
+    Amidst the whir of drones and the ceaseless hum of technology, the Cleansing Matrix Pro v9.0 reigns as the ultimate cyberpunk washing machine, effortlessly merging cutting-edge functionality with a gritty, futuristic aesthetic. Its sleek, metallic exterior gleams under the neon glow, while holographic displays dance across its surface, showcasing a mesmerizing array of garment-cleaning options. As you load your garments into the maw of the machine, it awakens with a mechanical sigh, its gears grinding to life. Inside, the nanofiber-coated drum, resembling a cybernetic vortex, ensnares your clothes, subjecting them to a symphony of high-pressure steam, ultrasonic pulses, and electrostatic energy. The Cleansing Matrix Pro v9.0 is no ordinary washing machine; it’s a gateway to garment rejuvenation in the hyper-digital era. Through its sophisticated AI interface, you select your desired washing program – from “Street Scum Scrub” to “Urban Flash Glisten” – and watch as the machine works its magic, as your clothes are purged of dirt, grime, and the gritty tales of the urban jungle. From the darkest recesses of the underworld to the highest corporate echelons, the Cleansing Matrix Pro v9.0 stands as a beacon to the indomitable spirit of cyberpunk fashion, offering a shimmering glimmer of cleanliness amidst the dystopian grime. Step out into the neon-lit streets with garments reborn, knowing that the Cleansing Matrix Pro v9.0 has woven itself into the fabric of your cyberpunk existence, forever altering the course of laundry history.
+  text: |-
+    **Provides “Fumble Recovery” and +2 to the first Wardrobe & Style check made when leaving your home.**
+
+- name: Artifice Prodigy Workstation
+  group: houseware
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  summary: "+1 to Forgery checks"
+  lore: |-
+    The ultimate all-in-one work desk for aspiring master forgers. This compact powerhouse is packed with an arsenal of high-tech gadgets and tools that will unleash your forgery genius. From the cutting-edge holographic duplicator to the precision document analyzer, the Artifice Prodigy Workstation empowers you to create, authenticate, and manipulate forged documents with unparalleled precision. Delve into the vast digital archives, master historical forgery techniques, and leave your mark on the shadows. The Artifice Prodigy Workstation is your ticket to greatness in the clandestine world of artful deception. Get yours today and let your forgery genius shine!
+  text: |-
+    **+1 to any forgery check made to fabricate, authenticate, Reduce HEAT, HEAT Disguise or [Forge ART](/cyberpunk/lifestyle/art/#forged-art).**
+
+- name: Serenity Nexus
+  group: houseware
+  cost: 500
+  rarity: Expensive
+  slots: 1
+  summary: Turns 3 DT into 1 Humanity, with 1 or 2 more a month on a better Lifestyle
+  lore: |-
+    Introducing the “Serenity Nexus: Your Digital Oasis in a Burning World.” Step into the realm of immersive escapism, where the Serenity Nexus console transports you to a realm of tranquility amidst the chaos of a world ablaze. This cutting-edge cyberpunk home game console is not just a device, but a lifeline—an oasis of serenity in the midst of a dystopian reality. As you take hold of the sleek controller, adorned with luminescent symbols of hope, the virtual world unfolds before your eyes. The vivid display engulfs your senses, showcasing breathtaking landscapes, serene havens, and idyllic retreats. Through the power of advanced haptic feedback, every touch, every vibration, lulls you into a state of blissful relaxation. The Serenity Nexus transcends the boundaries of traditional gaming, creating an experiential journey that is almost enough to trick you into believing the world isn’t on fire. As you navigate the virtual realms, encountering captivating characters and engaging in uplifting quests, a profound sense of wellbeing washes over you, momentarily suspending the relentless turmoil of the outside world. The gentle hum of the console, the delicate scent of synthetic lavender emanating from its core, and the soft glow that envelops your surroundings—all combine to create an immersive sanctuary, a respite from the harsh reality beyond. The Serenity Nexus console is not merely entertainment; it’s a lifeline to hope, a temporary reprieve from the flames that engulf society. So, immerse yourself in the digital embrace of the Serenity Nexus, and for a fleeting moment, let its ethereal wonders transport you to a place where peace and tranquility reign supreme. Your Digital Oasis is linked directly to your S.I.N and is custom built around you, although you and your family can share the Nexus, your oasis is yours alone.
+  text: |-
+    **Converts 3[DT](/cyberpunk/downtime/) into 1 Humanity Gain. This item may require a monthly outgoing depending on your lifestyle choices. The Humanity Gain is per character (not household). Additional HG benefits below.**
+
+    **Kibble**: 50eb/m // **Generic Prepak:** 0eb/m // **Good Prepak:** 0eb/m +1 HG/m // **Fresh Food**: 0eb/m +2 HG/m
+
+- name: CyberRack
+  group: houseware
+  cost: 100
+  rarity: Premium
+  slots: 1
+  summary: No 20eb or Streetwise Check for owning a bicycle that doesn’t fold
+  lore: |-
+    The pinnacle of bike storage innovation. This cutting-edge locker combines sleek design, impenetrable security, and futuristic functionality. Crafted from reinforced nanoweave polymers, the CyberRack provides an impervious shield for your beloved bike. Its biometric lock ensures only your touch can unlock its hidden treasures, while inside, a cybernetic docking system cradles your two-wheeled companion with care. With customizable LED lighting and a compact footprint, the CyberRack is the ultimate symbol of your cyberpunk lifestyle. Safeguard your ride, make a bold statement, and embrace the future of urban living with the CyberRack.
+  text: |-
+    **Negates the 20eb or streetwise check required in owning a non folding bicycle.**
+
+- name: "Drone Kennel: Home Edition"
+  group: houseware
+  cost: 500
+  rarity: Expensive
+  slots: 1
+  summary: Repairs one drone for 100eb, in real time
+  lore: |-
+    Expanding on the outstanding success of the jeeves bag, the next and newest step in drone upkeep and maintenance, available in many different visual aesthetics from our Vintage doghouse range through to the ultra sleek undercounter designs. Stop worrying about keeping your drone in tip top condition, start enjoying ownership instead.
+  text: |-
+    WINTERTech Drone Kennel can repair a single drone damaged or destroyed (but not destroyed beyond repair). Each repair comes with a 100eb Material cost, irrespective of the price category of the drone being repaired.
+
+    The amount of time it takes the kennel to repair an item to perfect condition (and full SP) is based on the Price Category of the item:
+
+    Cheap/Everyday: 1 Hour. / Costly: 6 Hours. / Premium: 1 Day. Expensive: 1 Week. / Very Expensive: 2 Weeks, / Luxury and above: 1 Month
+
+    The entire **REAL TIME** duration of the repair must have elapsed for the repair to be complete. Removing a drone from a kennel before the completion of a repair breaks the kennel (but not beyond repair)
+
+# Homeware
+
+- name: "Chromeagochi: CyberPet Companions"
+  group: homeware
+  cost: 500
+  rarity: Expensive
+  slots: 0
+  summary: A holographic pet for your home, or for your Agent
+  lore: |-
+    Experience the limitless possibilities of owning a holographic pet tailored to your desires. The Chromeagochi: CyberPet Companions utilize state-of-the-art cyberprojector technology installed within your household, bringing to life a wide range of virtual pets that you can customize to your heart’s content. With the ability to choose from any commonly domesticated animals, the options are endless. Not only can you choose their visual appearance, but also their personalities, from playful and mischievous to loyal and protective. Immerse yourself in the charm of these lifelike companions, offering you unconditional companionship and endless entertainment. Coming back home will never be the same again!
+  text: |-
+    **With the newest update your cyberpets can now come on the go with you too!! Simply install the portable datashard into any agent and pair it with a holo-palm projector and you can take your pet on your adventures.**
+
+    Can be flavored as any commonly domesticated animal.
+
+- name: Shadowsbane CyberMat
+  group: homeware
+  cost: 50
+  rarity: Costly
+  slots: 0
+  summary: A doormat
+  lore: |-
+    The portal to a Dystopian Welcome. Step into the depths of cyberpunk decadence with the Shadowsbane CyberMat, a doormat that embodies the dark underbelly of urban existence. Its jagged, razor-sharp design, forged from synthetic polymers and infused with industrial-grade circuitry, serves as a warning to all who dare cross its threshold. As you wipe your boots upon its surface, the CyberMat pulsates with a malevolent energy, symbolizing the treacherous path that lies beyond. Its LED-lit interface, casting an eerie glow, displays cryptic symbols and distorted fragments of encrypted messages, reminding visitors that they are entering a world where trust is a currency long depleted. Each step upon the CyberMat triggers a faint echo, reminiscent of the city’s grim echoes reverberating through its neon drenched alleyways. Enter if you dare, for the Shadowsbane CyberMat is your ominous gateway to a cyberpunk abyss.
+  text: |-
+    It’s a doormat….. But Cyberpunk!
+
+- name: CYBonsai
+  group: homeware
+  cost: 50
+  rarity: Costly
+  slots: 0
+  summary: A bonsai that changes color
+  lore: |-
+    This extraordinary fusion of nature and technology beckons with its mesmerizing allure. The CyberBonsai, an embodiment of the juxtaposition between the organic and the synthetic, stands as a testament to human ingenuity and the relentless spirit of resilience in a world consumed by steel and concrete.Within this cybernetic arboreal masterpiece, meticulously crafted artificial foliage comes alive with vibrant hues that defy the monotonous grayscale of the surrounding urban landscape. The CyberBonsai branches out, not only as an aesthetic marvel, but as a testament to the power of customization. Its leaves can morph and change color, casting an ethereal glow that brings life and vibrancy to any corner of your living space. With a simple touch, it responds, emitting soft holographic displays that dance amidst the air, defying the constraints of physical reality.
+  text: |-
+    For The Digital Plant Mummys and Daddys
+
+- name: Shadow’s Embrace Nightlight
+  group: homeware
+  cost: 100
+  rarity: Premium
+  slots: 0
+  summary: A lead pipe with a glowstick on it
+  lore: |-
+    This twisted masterpiece, born from the desolate depths of the urban underbelly, casts an eerie glow that penetrates the darkest corners of your bedroom. A cold, industrial-grade lead pipe, its scarred surface tells tales of countless encounters in the unforgiving streets. Affixed to its rugged frame, a phosphorescent glowstick emits a haunting radiance, its ethereal light dancing in the shadows. As you lay in bed, enveloped by the dim glow, the rhythmic hum of the city outside becomes a lullaby, soothing yet menacing. How can something so deadly be so soothing? The Shadow’s Embrace is a reminder of the duality that exists within every edgerunner, a symbol of the delicate balance between survival and chaos. Illuminate your dreams with darkness, embrace the sinister allure, and let the Shadow’s Embrace guide you through the treacherous night.
+  text: |-
+    We know you want one.
+
+- name: RealFeel Fireplace
+  group: homeware
+  cost: 100
+  rarity: Premium
+  slots: 0
+  summary: A fire with no risks, and maybe +1 to seduction
+  lore: |-
+    Ignite the Perfect Atmosphere. Experience the allure of a roaring fire without the risks, thanks to the revolutionary RealFeel Fireplace. With 25 immersive visual and sensual modes, this mesmerizing centerpiece allows you to effortlessly set the mood in your home. Choose from a spectrum of colors, patterns, and temperatures to create the ambiance that suits your desires. Whether you seek relaxation or wish to apply a little heat to a situation, the power rests in your hands. Let the RealFeel Fireplace be the enchanting centerpiece that brings warmth, style, and a touch of danger to your cyberpunk abode
+  text: |-
+    It’s a cyberfire! **At the GMs discretion +1 can be awarded to any check made towards the art of seduction.**
+
+- name: The Hug-O-Matic 2.0
+  group: homeware
+  cost: 100
+  rarity: Premium
+  slots: 0
+  summary: Arms on your wall that hug you, with more arms for 50eb each
+  lore: |-
+    The ultimate companion replacement for those seeking a touch of solace in the cold embrace of the city. This installation, mounted on your home’s wall, brings a whole new meaning to the concept of virtual comfort. Equipped with cyberarms designed to simulate human touch, The Hug-O-Matic offers a range of gestures to cater to your emotional needs. Whether you crave a warm and gentle hug, a reassuring pat on the back, or even a comforting shoulder to cry on, the Hug-O-Matic has you covered. It goes the extra mile in recreating an authentic experience with its integrated heat pad and vibration mechanism, mimicking the soothing rhythm of a heartbeat. Offering a lighthearted escape from the harsh realities of the dystopian world while reminding us that even in a technologically driven society, the need for human connection remains a fundamental aspect of our existence…. So use technology to automate it, and then sell it!
+  text: |-
+    Even Edgerunners need a hug sometimes!
+
+    **CALLIES UPGRADE**
+
+    Due to claims of discrimination, the Hug-0-Matic 2.0 can now be upgraded for users who require “MORE EMBRACE”. For **50EB PER ARM** the user can add more arms to the hug. Current testing has reported that 8 arms is a maximum capacity, however we would never tell our customers how to live their lives.
+
+# Furniture Sets
+
+- name: Second-hand Special
+  group: furniture-sets
+  cost: 50
+  rarity: Costly
+  slots: 0
+  summary: The bare minimum, stains included
+  text: |-
+    With a little creative shopping and some time spent scrounging, you can furnish your Cargo Container with the bare minimum. Sure, the bed’s a cot, the desk is a folding card table, and the “dresser” is plastic boxes set on stacked cinder blocks and planks, but it all works. Just pretend you don’t notice the stains on the armchair. Or the smell.
+
+- name: Cargo Container Chic
+  group: furniture-sets
+  cost: 100
+  rarity: Premium
+  slots: 0
+  summary: The cheapest real furniture, and what most Cargo Containers start with
+  text: |-
+    This might be the cheapest furniture money can buy but at least it really is furniture. A single-sized bed, plastic dresser, desk with an attached shelving unit, and an armchair with a hint of padding. You can rest easy knowing your Cargo Container is loaded with the same furniture the first year students at Night City University get in their dorm room. **This is the starting furniture set for most Cargo Container housing but your landlord won’t replace anything if you break it.**
+
+- name: A Touch of Luxury
+  group: furniture-sets
+  cost: 500
+  rarity: Expensive
+  slots: 0
+  summary: Comfortable furniture, and a bit of art on the walls
+  text: |-
+    With this, you’ve probably got one of the nicest Cargo Containers in the community. The bed has some give to it, the dresser and desk almost look like real wood, and the armchair is comfortable. Hell, you’ve even managed to put a bit of art on the walls to make it feel less like a metal box and more like a home. Just watch your back. When your place looks nice, the local gangs usually take notice.
+
+# Home Accessories
+
+- name: Continental Brands Koff Popper
+  group: home-accessories
+  cost: 50
+  rarity: Costly
+  slots: 0
+  summary: A thermos that makes coffee from a Koff Pop
+  text: |-
+    The Koff Popper is a specialty thermos. Stuff a Koff Pop into a compartment built into the lid, pour in some water through the top, and press the button. In less than a minute you’ve got 8 ounces (237 ml) of thin, warmish brown liquid. Sure, it barely tastes like coffee but at least it is loaded with caffeine. Just ignore the slight numbness on your tongue after you drink it. Continental Brand Koff Pops, pre-packaged light brown tablets roughly the size of an adult thumb, can only be purchased at Oasis markets and cost 10eb (Cheap) for a pack of 10. Koff Pops are included in any Kibble lifestyle but the Koff Popper is not.
+
+- name: Fire Safe
+  group: home-accessories
+  cost: 100
+  rarity: Premium
+  slots: 0
+  summary: A fireproof lockbox with a DV15 lock
+  text: |-
+    A small lockbox, roughly 1 foot (.3 meters) cubed. Designed to securely store important papers in case the worst happens, the safe is fireproof and has a solid construction that counts as Thick Steel (50 HP). Cracking the mechanical lock requires a DV15 Pick Lock Skill Check. The downside? The whole thing’s pretty portable. It even comes with a handle for easy carry.
+
+- name: Hidden Compartment
+  group: home-accessories
+  cost: 100
+  rarity: Premium
+  slots: 0
+  summary: A hiding place that takes a DV15 Check to find
+  text: |-
+    It might be built into the bed, the desk, or the dresser, but no matter where it is, finding this 6x12x3 inch (15.25x30x7.5 cm) compartment requires a DV15 Conceal/Reveal Object Skill Check.
+
+- name: Smart Vanity
+  group: home-accessories
+  cost: 500
+  rarity: Expensive
+  slots: 0
+  summary: A mirror that shows you in other styles
+  text: |-
+    A station custom built for grooming and style. A vanity comes with storage drawers for makeup, accessories, and grooming tools as well as a nice digital mirror with built-in lights to help you look your best. The mirror can sync with your Agent to download various fashion filters and display synced video of you with different cosmetic and hair styles displayed in real time.
+
+- name: Wall Art
+  group: home-accessories
+  cost: 20
+  rarity: Everyday
+  slots: 0
+  summary: A poster in a cheap frame
+  text: |-
+    You probably can’t afford a Monet for your wall, but you can at least buy a poster of one done up on a nice oversize printer and put in a cheap plastic frame. Or maybe you prefer Dogs Playing Poker. Either way, it costs the same.

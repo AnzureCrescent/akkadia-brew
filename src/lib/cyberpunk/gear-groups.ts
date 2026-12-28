@@ -22,3 +22,7 @@ export const GEAR_GROUPS = [
 	'entertainment',
 ] as const;
 export type GearGroup = (typeof GEAR_GROUPS)[number];
+
+/** The groups of what goes in a home, as the anchors of their headings in src/content/docs/cyberpunk/lifestyle/houseware.mdx, which sets their order. */
+export const HOME_GROUPS = ['houseware', 'homeware', 'furniture-sets', 'home-accessories'] as const;
+export type HomeGroup = (typeof HOME_GROUPS)[number];

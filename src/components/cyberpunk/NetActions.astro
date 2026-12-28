@@ -1,0 +1,76 @@
+---
+/**
+ * The two tables of /cyberpunk/netrunning/interface-abilities/, whose rows open: the nine Interface Abilities
+ * (show="abilities") and the NET Actions that come from them (show="others"), with the ability each one comes from.
+ * The data is src/content/cyberpunk/net-actions.yaml (see src/lib/cyberpunk/netrunning.ts). Each row is a <details>,
+ * so it opens without JavaScript, and a link to #<name> opens that row. CSS: the ab-inv table of section 20, and
+ * .ab-inv-table--net in theme.css section 29.
+ */
+import { getNetActions } from '../../lib/cyberpunk/netrunning';
+
+interface Props {
+	show: 'abilities' | 'others';
+}
+const { show } = Astro.props;
+const { abilities, others } = await getNetActions();
+---
+
+{
+	show === 'abilities' ? (
+		<div class="ab-inv-table ab-inv-table--net ab-inv-table--net-two" data-net-table>
+			<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+				<span>Ability</span>
+				<span>What it does</span>
+			</div>
+			{abilities.map((a) => (
+				<details class="ab-inv" id={a.anchor}>
+					<summary class="ab-inv-row">
+						<span class="ab-inv__name">{a.name}</span>
+						<span class="ab-inv__sum">{a.summary}</span>
+					</summary>
+					<div class="ab-inv__body">
+						<Fragment set:html={a.html} />
+					</div>
+				</details>
+			))}
+		</div>
+	) : (
+		<div class="ab-inv-table ab-inv-table--net" data-net-table>
+			<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+				<span>NET Action</span>
+				<span>Parent</span>
+				<span>What it does</span>
+			</div>
+			{others.map((a) => (
+				<details class="ab-inv" id={a.anchor}>
+					<summary class="ab-inv-row">
+						<span class="ab-inv__name">{a.name}</span>
+						<span class="ab-inv__pre" data-l="Parent">
+							{a.parent}
+						</span>
+						<span class="ab-inv__sum">{a.summary}</span>
+					</summary>
+					<div class="ab-inv__body">
+						<Fragment set:html={a.html} />
+					</div>
+				</details>
+			))}
+		</div>
+	)
+}
+
+<script>
+	// A link to #<name> opens that row, in either table.
+	const tables = [...document.querySelectorAll<HTMLElement>('[data-net-table]')];
+	if (tables.length) {
+		const open = () => {
+			const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+			if (target instanceof HTMLDetailsElement && tables.some((t) => t.contains(target))) {
+				target.open = true;
+				target.scrollIntoView({ block: 'start' });
+			}
+		};
+		window.addEventListener('hashchange', open);
+		open();
+	}
+</script>

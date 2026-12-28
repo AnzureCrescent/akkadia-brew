@@ -582,6 +582,16 @@ export default defineConfig({
 							],
 						},
 						{
+							label: 'Netrunning',
+							items: [
+								{ label: 'Netrunning rules', slug: 'cyberpunk/netrunning' },
+								{ label: 'Interface Abilities', slug: 'cyberpunk/netrunning/interface-abilities' },
+								{ label: 'Quickhacks', slug: 'cyberpunk/netrunning/quickhacks' },
+								{ label: 'Cyberdecks and Programs', slug: 'cyberpunk/netrunning/cyberdecks' },
+								{ label: 'NET Architectures', slug: 'cyberpunk/netrunning/net-architectures' },
+							],
+						},
+						{
 							label: 'Apps',
 							items: [
 								{ label: 'App store', slug: 'cyberpunk/apps' },
@@ -589,9 +599,20 @@ export default defineConfig({
 							],
 						},
 						{
+							label: 'Lifestyle and housing',
+							items: [
+								{ label: 'Lifestyles', slug: 'cyberpunk/lifestyle' },
+								{ label: 'Housing', slug: 'cyberpunk/lifestyle/housing' },
+								{ label: 'Houseware and furniture', slug: 'cyberpunk/lifestyle/houseware' },
+								{ label: 'Art', slug: 'cyberpunk/lifestyle/art' },
+								{ label: 'Humanity', slug: 'cyberpunk/humanity' },
+							],
+						},
+						{
 							label: 'Downtime',
 							items: [
 								{ label: 'Downtime overview', slug: 'cyberpunk/downtime' },
+								{ label: 'Healing', slug: 'cyberpunk/downtime/healing' },
 								{ label: 'Salvaging', slug: 'cyberpunk/downtime/salvaging' },
 							],
 						},
@@ -606,12 +627,6 @@ export default defineConfig({
 						{ label: 'Businesses', slug: 'cyberpunk/businesses' },
 						{ label: 'Gangs', slug: 'cyberpunk/gangs' },
 						{ label: 'Cyberpets', slug: 'cyberpunk/cyberpets' },
-						{
-							label: 'Coming later',
-							items: [
-								soon('Netrunning', '/cyberpunk/#coming-later'),
-							],
-						},
 					],
 				},
 				{

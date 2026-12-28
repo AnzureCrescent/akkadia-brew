@@ -188,7 +188,7 @@ Street Rats and Edgerunners start with the same things, and with 500eb in their 
 
 **Outfit:** Agent, Inflatable Bed & Sleep-bag, MRE x3, Leisurewear: Top x2, Bottoms x2, Jacket x2, Footwear x2, Mirrorshades
 
-**Cyberware:** Neural Link, and Chipware Socket or Sandevistan. Total Humanity Loss: 14 (-2 EMP)
+**Cyberware:** [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Sandevistan](/cyberpunk/cyberware/neuralware/#sandevistan). Total Humanity Loss: 14 (-2 EMP)
 
 ### Hustle
 

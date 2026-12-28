@@ -1,0 +1,33 @@
+---
+title: Houseware and Furniture
+description: What you can put in your home in Cyberpunk RED on this server, with what each thing costs and the Slots it takes.
+---
+
+import ItemTable from '~/components/cyberpunk/ItemTable.astro';
+import WeaponTools from '~/components/cyberpunk/WeaponTools.astro';
+
+{/* The items come from src/content/cyberpunk/houseware.yaml. The groups show in the order they are in here. */}
+
+Each thing takes the Slots on its row out of the ones [your home](/cyberpunk/lifestyle/housing/#real-estate) has. Open one to read its rules.
+
+<WeaponTools show="houseware" />
+
+## Houseware
+
+These items cannot be fabricated by PCs or NPCs. These items cannot be haggled by Fixers.
+
+<ItemTable home="houseware" />
+
+## Homeware
+
+<ItemTable home="homeware" />
+
+## Furniture Sets
+
+<ItemTable home="furniture-sets" />
+
+## Home Accessories
+
+<ItemTable home="home-accessories" />
+
+<p class="ab-table-note">Some of these are adapted from official Cyberpunk RED releases.</p>

@@ -302,7 +302,7 @@
   hl: 1d6/2 rounded down
   summary: Connect to access points from 2 m/yds farther.
   text: |-
-    **Neuralware Option.** Increases the range from which you can connect to an access point by +2 m/yds. Stacks with Range Upgrade.
+    **Neuralware Option.** Increases the range from which you can connect to an access point by +2 m/yds. Stacks with [Range Upgrade](/cyberpunk/netrunning/cyberdecks/#range-upgrade).
 
 - name: Berserk Implant
   type: neuralware
@@ -495,7 +495,7 @@
   text: |-
     Since you’re already pretty hefty rigged with electronics, it needs surprisingly low additional hardware, as it runs partially active in the background processing of your Biosystem. Are you sure about this?
 
-    **Borgware. Neuralware Option.** May only be installed in a Full Body Conversion. While installed any cyberware-integrated Cyberdeck is considered to be capable of hosting a single Imp for 4 Program Slots. A second installation allows it to host an Efreet for 6 Program Slots. A third installation allows it to host a Balron for 8 Program Slots. Further installations do nothing.
+    **Borgware. Neuralware Option.** May only be installed in a Full Body Conversion. While installed any cyberware-integrated Cyberdeck is considered to be capable of hosting a single [Imp](/cyberpunk/netrunning/net-architectures/#demons) for 4 Program Slots. A second installation allows it to host an Efreet for 6 Program Slots. A third installation allows it to host a Balron for 8 Program Slots. Further installations do nothing.
 
 - name: Interface Plugs
   type: neuralware
@@ -609,7 +609,7 @@
   hl: 1d6
   summary: A Passwall against Quickhacks, DV6 to DV10.
   text: |-
-    Intrusion countermeasure electronics system designed to harden the user against Quickhacks.
+    Intrusion countermeasure electronics system designed to harden the user against [Quickhacks](/cyberpunk/netrunning/quickhacks/).
 
     **Neuralware Option.** Each installation puts its own Passwall into the user’s Neuroport, as an additional line of defense. A user can have up to 3 installations, counting all classes of Self-ICE together.
 
@@ -623,7 +623,7 @@
   hl: 1d6
   summary: A Passwall against Quickhacks, DV8 to DV12.
   text: |-
-    Intrusion countermeasure electronics system designed to harden the user against Quickhacks.
+    Intrusion countermeasure electronics system designed to harden the user against [Quickhacks](/cyberpunk/netrunning/quickhacks/).
 
     **Neuralware Option.** Each installation puts its own Passwall into the user’s Neuroport, as an additional line of defense. A user can have up to 3 installations, counting all classes of Self-ICE together.
 
@@ -637,7 +637,7 @@
   hl: 1d6
   summary: A Passwall against Quickhacks, DV10 to DV14.
   text: |-
-    Intrusion countermeasure electronics system designed to harden the user against Quickhacks.
+    Intrusion countermeasure electronics system designed to harden the user against [Quickhacks](/cyberpunk/netrunning/quickhacks/).
 
     **Neuralware Option.** Each installation puts its own Passwall into the user’s Neuroport, as an additional line of defense. A user can have up to 3 installations, counting all classes of Self-ICE together.
 
@@ -1478,6 +1478,18 @@
   summary: Halve the HP you lose, then pay 1d6 HP at the start of your next turn.
   text: |-
     **Internal Body Cyberware.** Whenever you lose HP, you can elect to halve that HP loss. At the start of your next turn after halving HP loss, you lose 1d6 HP (this loss cannot be halved). This effect can stack: each time you halve HP loss before your next turn adds another 1d6.
+
+- name: Bodyweight Autoinjector
+  type: internal
+  install: Clinic
+  cost: 100
+  rarity: Premium
+  hl: 1d6
+  summary: Holds a dose of a Street Drug, and can inject it by itself with a Biomonitor.
+  text: |-
+    “If you’re planning to make combat drugs a big part of your kit, this is the cyberware for you. No need to stop to shoot up when the shooting starts, and no one’s gonna clock an autoinjector in a pat down.”
+
+    **Internal Body Cyberware.** One dose of a [Street Drug](/cyberpunk/drugs/) can be loaded into a subdermal reservoir as an Action. Once loaded, the user can take an Action to inject the Street Drug into their body. A user with a [Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor) can program the Autoinjector to inject them with the loaded Street Drug automatically whenever they roll Initiative, receive a Critical Injury, or enter a chosen Wound State.
 
 - name: Contraceptive Implant
   type: internal
@@ -2618,6 +2630,18 @@
   summary: An Agent with a flip-up screen in your arm.
   text: |-
     **Cyberarm Option.** A fully functional Agent (see CP:R page 352) with a flip-up screen built into the cyberarm.
+
+- name: Pursuit Security Inc. Gas Jet
+  type: cyberarm
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: Sprays a Street Drug, Poison or Biotoxin like a Shotgun Shell. Takes 2 slots.
+  text: |-
+    “Packed one of these during the war, just in case things got heated. Hell, I did half of my field testing with it. Load an experimental toxin, blast a crowd of rentacops, and just watch. Perfect sample size!”
+
+    **Cyberarm Option.** An aerosol gas launcher loaded with 3 doses of a [Street Drug](/cyberpunk/drugs/), or 3 vials of [Poison](/cyberpunk/gear/#vial-of-poison) or [Biotoxin](/cyberpunk/gear/#vial-of-biotoxin). A Gas Jet can be successfully concealed without a Check. Mechanically, it acts as a One-Handed Exotic Shotgun with a 1 shot capacity that fires only using the Shotgun Shell alternate firing mode. Instead of dealing damage, the Gas Jet applies the effects of the loaded substance to any vulnerable target hit by the spread. Items that nullify gas effects, such as [Nasal Filters](/cyberpunk/cyberware/internal/#nasal-filters), negate the attack. Each shot requires the Gas Jet to be fully loaded and drains the weapon entirely of ammunition. **Requires a Cyberarm and takes 2 Option Slots.**
 
 - name: Pursuit Security Inc. Personal Shredder
   type: cyberarm

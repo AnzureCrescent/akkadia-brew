@@ -9,7 +9,9 @@ import { fileURLToPath } from 'node:url';
 import type { Loader } from 'astro/loaders';
 import { AMMO_GROUPS, AMMO_TYPES, ATTACHMENT_GROUPS } from './lib/cyberpunk/plain-weapons';
 import { APP_FONTS, APP_GROUPS, type AppFont } from './lib/cyberpunk/app-groups';
-import { GEAR_GROUPS } from './lib/cyberpunk/gear-groups';
+import { GEAR_GROUPS, HOME_GROUPS } from './lib/cyberpunk/gear-groups';
+import { NET_GEAR_GROUPS } from './lib/cyberpunk/net-gear-groups';
+import { QUICKHACK_KIND_KEYS } from './lib/cyberpunk/quickhack-kinds';
 import { INSTALL_TIMES, TECH_UPGRADE_GROUPS } from './lib/cyberpunk/tech-upgrade-groups';
 import { ARMOR_GROUPS, ARMOR_PLACES } from './lib/cyberpunk/armor-groups';
 import { FASHION_ITEMS } from './lib/cyberpunk/fashion-items';
@@ -1310,7 +1312,7 @@ export const collections = {
 			/** One line for the table. */
 			summary: text,
 			/** The flavor, in Markdown. */
-			text,
+			text: text.optional(),
 		}),
 	}),
 
@@ -1503,6 +1505,23 @@ export const collections = {
 		}).refine((g) => typeof g.cost === 'string' || g.rarity !== undefined, { message: 'rarity: is missing' }),
 	}),
 
+	/** src/content/cyberpunk/houseware.yaml (see its header): what goes in a home, in src/lib/cyberpunk/gear.ts. */
+	cpHouseware: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/houseware.yaml'),
+		schema: z.strictObject({
+			name: text,
+			group: z.enum(HOME_GROUPS),
+			cost: z.number().int().positive(),
+			rarity: z.enum(RARITIES),
+			/** How many of the home's Slots it takes. */
+			slots: z.number().int().min(0),
+			/** The black bar on its row. */
+			summary: text,
+			lore: text.optional(),
+			text,
+		}),
+	}),
+
 	/** src/content/cyberpunk/tech-upgrades.yaml (see its header): the Invented Tech Upgrades, in src/lib/cyberpunk/gear.ts. */
 	cpTechUpgrades: defineCollection({
 		loader: markdownListLoader('./src/content/cyberpunk/tech-upgrades.yaml'),
@@ -1543,6 +1562,79 @@ export const collections = {
 			primary: text,
 			secondary: text,
 			html: z.object({ primary: z.string(), secondary: z.string() }),
+		}),
+	}),
+
+	/** src/content/cyberpunk/net-gear.yaml (see its header): the Cyberdecks, their Hardware and the Programs, in src/lib/cyberpunk/netrunning.ts. */
+	cpNetGear: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/net-gear.yaml'),
+		schema: z
+			.strictObject({
+				name: text,
+				group: z.enum(NET_GEAR_GROUPS),
+				cost: z.number().int().positive(),
+				rarity: z.enum(RARITIES),
+				/** A Cyberdeck's own slots, in a few words. */
+				holds: text.optional(),
+				/** The slots a Program or a piece of Hardware takes. */
+				slots: z.number().int().positive().optional(),
+				/** A Program's numbers, and what it looks like in the NET. */
+				class: text.optional(),
+				/** A Black ICE Program's Perception and Speed. */
+				per: z.number().int().min(0).optional(),
+				spd: z.number().int().min(0).optional(),
+				atk: z.number().int().min(0).optional(),
+				def: z.number().int().min(0).optional(),
+				rez: z.number().int().min(0).optional(),
+				icon: text.optional(),
+				/** A Defense's DV and time to counter it, what sets it off, and its other numbers. */
+				counter: text.optional(),
+				trigger: text.optional(),
+				numbers: text.optional(),
+				/** The black bar on its row. */
+				summary: text,
+				lore: text.optional(),
+				text,
+			})
+			.refine((g) => (g.group === 'cyberdecks') === (g.holds !== undefined), { message: 'holds: is for a Cyberdeck, and each one needs it' })
+			.refine((g) => (g.group === 'cyberdecks' || g.group.endsWith('-defenses')) === (g.slots === undefined), {
+				message: 'slots: is missing, or is on a Cyberdeck (which has holds: instead) or on a Defense (which takes none)',
+			})
+			.refine((g) => g.group.endsWith('-defenses') === (g.counter !== undefined && g.trigger !== undefined) && (g.group.endsWith('-defenses') || g.numbers === undefined), {
+				message: 'counter:, trigger: and numbers: are for a Defense, and each one needs the first two',
+			})
+			.refine((g) => g.group.endsWith('-programs') === (g.class !== undefined && g.atk !== undefined && g.def !== undefined && g.rez !== undefined), {
+				message: 'class:, atk:, def: and rez: are for a Program, and each one needs all four',
+			})
+			.refine((g) => (g.group === 'black-ice-programs') === (g.per !== undefined && g.spd !== undefined) && (g.per === undefined) === (g.spd === undefined), {
+				message: 'per: and spd: are for a Black ICE Program, and each one needs both',
+			}),
+	}),
+
+	/** src/content/cyberpunk/net-actions.yaml (see its header): the Interface Abilities and the NET Actions that come from them, in src/lib/cyberpunk/netrunning.ts. */
+	cpNetActions: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/net-actions.yaml'),
+		schema: z.strictObject({
+			name: text,
+			/** The Interface Ability it comes from. The nine Interface Abilities have none. */
+			parent: text.optional(),
+			/** The line on its row. */
+			summary: text,
+			text,
+		}),
+	}),
+
+	/** src/content/cyberpunk/quickhacks.yaml (see its header): the Quickhacks, in src/lib/cyberpunk/netrunning.ts. */
+	cpQuickhacks: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/quickhacks.yaml'),
+		schema: z.strictObject({
+			name: text,
+			kind: z.enum(QUICKHACK_KIND_KEYS),
+			/** Only if it isn't the DV of its kind. */
+			dv: z.number().int().positive().optional(),
+			/** The line on its row. */
+			summary: text,
+			text,
 		}),
 	}),
 

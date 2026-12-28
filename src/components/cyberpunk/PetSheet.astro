@@ -4,19 +4,21 @@
  * src/content/cyberpunk/cyberpets.yaml. The styles are theme.css section 23.
  */
 import { meleeSP, shown, splitList, type Cyberpet } from '../../lib/cyberpunk/cyberpets';
+import { withBase } from '../../lib/url';
 
 interface Props {
 	pet: Cyberpet;
 }
 const { pet } = Astro.props;
-/** Escapes the text, then does **bold**, *italics* and \*. */
+/** Escapes the text, then does **bold**, *italics*, \* and links to the site. */
 const inline = (s: string) =>
 	s
 		.replace(/&/g, '&amp;')
 		.replace(/</g, '&lt;')
 		.replace(/\\\*/g, '&#42;')
 		.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-		.replace(/\*(.+?)\*/g, '<em>$1</em>');
+		.replace(/\*(.+?)\*/g, '<em>$1</em>')
+		.replace(/\[([^\]]+)\]\((\/[^)\s]+)\)/g, (_, words, href) => `<a href="${withBase(href)}">${words}</a>`);
 const skills = splitList(pet.skills).map((s) => s.match(/^(.*) (\d+)$/)?.slice(1) ?? [s, '']);
 const bare: Record<string, number | undefined> = pet.unarmored ?? {};
 const armor = [

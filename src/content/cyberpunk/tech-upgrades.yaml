@@ -88,6 +88,17 @@
 
     Every time you use it, you choose which of the two you’re using. If they take ammunition, you buy and load it for each one separately. It only goes on a weapon that could take both attachments.
 
+- name: Rotary Drum Magazine
+  group: attachments
+  by: Jack Sawyer
+  fits: Drum Magazines for Grenade Launchers
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: Load any mix of grenades in the same Drum
+  text: |-
+    The [Drum Magazine](/cyberpunk/weapons/attachments/#drum-magazine) of your Grenade Launcher can hold any mix of grenades, instead of one type at a time. Every time you fire, you choose which one comes out.
+
 # Ammunition
 
 - name: Experimental Load
@@ -106,6 +117,32 @@
 
     Neither type can be Smart or explosive, and it can’t be done with Grenades or Rockets. The weapon has to be able to fire both types. The cost is for each set of 10.
 
+- name: “Two for One Special” Expansive Ammo
+  group: ammunition
+  by: Never Naughty Nedd
+  fits: Expansive Ammunition
+  cost: 100
+  rarity: Premium
+  dv: 21
+  summary: Every Critical Injury is a Foreign Object and another one
+  text: |-
+    When this [Expansive Ammunition](/cyberpunk/weapons/ammunition/#expansive-ammunition) causes a Critical Injury, the target always suffers the Foreign Object Critical Injury. They also suffer the one you rolled. If you rolled Foreign Object, you roll again until you get one that isn’t, like with normal Expansive Ammunition. The second injury deals no Bonus Damage.
+
+    The cost is for each set of 10.
+
+- name: Armor Piercing Modified Ammunition
+  group: ammunition
+  by: Never Naughty Nedd
+  fits: Ammunition that isn’t Armor-Piercing
+  cost: 100
+  rarity: Premium
+  dv: 21
+  summary: Your ammunition also works as Armor-Piercing
+  text: |-
+    The ammunition also has the effect of [Armor-Piercing Ammunition](/cyberpunk/weapons/ammunition/#armor-piercing-ammunition), so it ablates armor by 2 instead of 1. For Exotic Weapons, it still counts as the type it was.
+
+    It can’t be done with ammunition that deals no damage or doesn’t ablate armor, like Biotoxin, Sleep or Poison Ammunition. The cost is for each set of 10.
+
 # Armor
 
 - name: Netsuit Insulation
@@ -120,6 +157,43 @@
     Hellhounds! I loathe the little bastards, but I detest the inelegant thickness of insulated wiring in my deck. Better to update my netsuit to avoid the hazard of catching on fire, don’t you think?
   text: |-
     While you wear the suit, you have the benefits of Insulated Wiring (see CP:R page 208). It doesn’t take up the suit’s Hardware Option Slot.
+
+- name: Lightweight Materials V1
+  group: armor
+  by: Troy Gordon
+  fits: Flak
+  cost: 1000
+  rarity: V. Expensive
+  dv: 24
+  summary: 2 less Armor Penalty, down to -2
+  text: |-
+    The armor’s Armor Penalty is 2 lower, to a minimum of -2. The head and the body are separate items, so each one needs its own.
+
+    It doesn’t add up with [Lightened Armorjack](/cyberpunk/armor/#lightened-armorjack), [Lightened Plating](/cyberpunk/armor/#lightened-plating) or the [Hercules Linear Frame](/cyberpunk/cyberware/linear-frames/#rocklin-augmentics-hercules-linear-frame). It does with the [Armored Shoulder Rig](/cyberpunk/armor/#armored-shoulder-rig), the [Armored Thigh Rig](/cyberpunk/armor/#armored-thigh-rig) and the [Reinforced Spine](/cyberpunk/cyberware/internal/#sycust-cyberspine).
+
+- name: Lightweight Materials V2
+  group: armor
+  by: Troy Gordon
+  fits: Metalgear®
+  cost: 5000
+  rarity: Luxury
+  dv: 24
+  summary: 2 less Armor Penalty, down to -2
+  text: |-
+    The armor’s Armor Penalty is 2 lower, to a minimum of -2. The head and the body are separate items, so each one needs its own.
+
+    It doesn’t add up with [Lightened Armorjack](/cyberpunk/armor/#lightened-armorjack), [Lightened Plating](/cyberpunk/armor/#lightened-plating) or the [Hercules Linear Frame](/cyberpunk/cyberware/linear-frames/#rocklin-augmentics-hercules-linear-frame). It does with the [Armored Shoulder Rig](/cyberpunk/armor/#armored-shoulder-rig), the [Armored Thigh Rig](/cyberpunk/armor/#armored-thigh-rig) and the [Reinforced Spine](/cyberpunk/cyberware/internal/#sycust-cyberspine).
+
+- name: Reinforced Shield
+  group: armor
+  by: Troy Gordon
+  fits: Bulletproof Shields
+  cost: 100
+  rarity: Premium
+  dv: 21
+  summary: The shield has 20 HP instead of 10
+  text: |-
+    The [Bulletproof Shield](/cyberpunk/armor/#bulletproof-shield) has 20 HP instead of 10. It adds up with the [Armored Shield](/cyberpunk/armor/#armored-shield), and you can put it in a [Popup Shield](/cyberpunk/cyberware/cyberarms/#popup-shield).
 
 # Cyberware
 
@@ -182,6 +256,289 @@
 
     You buy and install each one separately. They can’t go in gear that works like cyberware, such as a Cyberchair.
 
+- name: Rhino Knucks
+  group: cyberware
+  by: Android Ace
+  fits: Big Knucks
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: Your Big Knucks are Excellent Quality and do 3d6, and so do your punches
+  text: |-
+    The [Big Knucks](/cyberpunk/cyberware/cyberarms/#big-knucks) become an Excellent Quality Medium Melee Weapon that deals 3d6 damage. While you use them as a weapon, you can’t hold anything in that hand.
+
+    Brawling Attacks you make with that arm deal at least 3d6 damage.
+
+- name: Mono Slice ‘N Dice
+  group: cyberware
+  by: Android Ace
+  fits: Slice ‘N Dice
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: Excellent Quality, 3d6, and it ignores armor under SP7
+  text: |-
+    The [Slice ‘N Dice](/cyberpunk/cyberware/cyberarms/#slice-n-dice) becomes an Excellent Quality Medium Melee Weapon that deals 3d6 damage. It ignores the target’s armor entirely if it’s lower than SP7. Armor with SP7 or higher works as normal.
+
+- name: Dirty Rippers
+  group: cyberware
+  by: Android Ace
+  fits: Rippers
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: Excellent Quality, 3d6, and a Foreign Object turns into something worse
+  text: |-
+    The [Rippers](/cyberpunk/cyberware/cyberarms/#rippers) become an Excellent Quality Medium Melee Weapon that deals 3d6 damage. When you cause the Foreign Object Critical Injury with them, the target rolls again on the table until they get one that isn’t Foreign Object, and suffers that one instead.
+
+- name: Anchor Feet
+  group: cyberware
+  by: Android Ace
+  fits: Grip Feet
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: Stand up from Prone without an Action
+  lore: |-
+    By reinforcing the user’s ankles, this upgrade powers the user’s movement so they can go from horizontal to vertical in less than a second.
+  text: |-
+    With it in your [Grip Feet](/cyberpunk/cyberware/cyberlegs/#grip-foot), standing up from Prone doesn’t take an Action. One upgrade covers the pair.
+
+- name: CoreWeave
+  group: cyberware
+  by: Lotos
+  fits: Skin Weave
+  cost: 100
+  rarity: Premium
+  dv: 17
+  summary: "+2 to Wardrobe & Style, and nobody can tell you have Skin Weave"
+  lore: |-
+    Adds high-end bodysculpting to the Skin Weave installation, including several places to connect garments to the skin itself. This allows for more daring fashion choices that would ordinarily not be physically possible.
+  text: |-
+    You have +2 to Wardrobe & Style Checks. Your [Skin Weave](/cyberpunk/cyberware/external/#skin-weave) can only be detected with an invasive examination or a full-body cyberware scan.
+
+- name: Advanced Sandevistan
+  group: cyberware
+  by: Android Ace
+  fits: Sandevistan
+  cost: 1000
+  rarity: V. Expensive
+  dv: 24
+  summary: +1 REF while the Sandevistan is active
+  text: |-
+    While your [Sandevistan](/cyberpunk/cyberware/neuralware/#sandevistan) is active, your REF is 1 higher. It doesn’t add up with anything else that raises your REF, like [Synthcoke](/cyberpunk/drugs/#synthcoke).
+
+- name: Overclocked Speedware
+  group: cyberware
+  by: Android Ace
+  fits: Kerenzikov or Sandevistan
+  cost: 100
+  rarity: Premium
+  dv: 29
+  summary: Roll Initiative twice, or go to the top of the Queue
+  text: |-
+    With a [Kerenzikov](/cyberpunk/cyberware/neuralware/#kerenzikov), you roll Initiative twice and take the higher result. You keep the +2.
+
+    With a [Sandevistan](/cyberpunk/cyberware/neuralware/#sandevistan), activating it takes you to the top of the Initiative Queue instead of giving you +3. If several people have an active Sandevistan like this one, they all go at the top, ordered by the Initiative they rolled.
+
+- name: Calibrated Skill Chip
+  group: cyberware
+  by: Android Ace
+  fits: Skill Chips
+  cost: 500 to 20,000eb
+  dv: 21
+  summary: Your chip gives the Skill at +4, +5 or +6
+  text: |-
+    The [Skill Chip](/cyberpunk/cyberware/neuralware/#skill-chip) gives you its Skill at a higher level, instead of +3. You choose the level when you buy the upgrade.
+
+    | Level | Skill Chip | Skill Chip (x2) |
+    | --- | --- | --- |
+    | +4 | 500eb | 1,000eb |
+    | +5 | 5,000eb | 10,000eb |
+    | +6 | 10,000eb | 20,000eb |
+
+- name: Compact Cyberware
+  group: cyberware
+  by: Android Ace
+  fits: Cyberware or weapon attachments
+  cost: 500 to 10,000eb
+  dv: 21
+  summary: It takes 1 less slot, to a minimum of 1
+  text: |-
+    The piece of cyberware or the weapon attachment takes 1 less slot, to a minimum of 1. A [Smartgun Link](/cyberpunk/weapons/attachments/#smartgun-link), for example, takes 1 slot instead of 2.
+
+    It costs 500eb for a piece that’s Expensive or cheaper, 1,000eb for a Very Expensive one, 5,000eb for a Luxury one and 10,000eb for a Super Luxury one.
+
+- name: Double Option Slots
+  group: cyberware
+  by: Android Ace
+  fits: Foundational cyberware
+  cost: 1,000 to 10,000eb
+  dv: 24
+  summary: 2 more Option Slots
+  text: |-
+    The piece of foundational cyberware has 2 more Option Slots.
+
+    It costs 1,000eb for a piece that’s Very Expensive or cheaper, 5,000eb for a Luxury one and 10,000eb for a Super Luxury one.
+
+- name: Maximum Humanity Loss Reduction
+  group: cyberware
+  by: Android Ace
+  fits: Paired cyberware or Cyberfingers
+  cost: 500 to 10,000eb
+  dv: 21
+  summary: It takes 1 less off your maximum Humanity
+  text: |-
+    The paired cyberware or the [Cyberfinger](/cyberpunk/cyberware/cyberarms/#standard-cyberfinger) lowers your maximum Humanity by 1 less. It adds up with [Foundational Tuning](#foundational-tuning).
+
+    It costs 500eb for a piece that’s Expensive or cheaper, 1,000eb for a Very Expensive one, 5,000eb for a Luxury one and 10,000eb for a Super Luxury one.
+
+- name: Expanded Chipware Socket
+  group: cyberware
+  by: Android Ace
+  fits: Chipware Sockets
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: Two pieces of Chipware in one socket
+  text: |-
+    The [Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket) can hold two pieces of Chipware at a time.
+
+- name: Professional Grade Interface Plugs
+  group: cyberware
+  by: Android Ace
+  fits: Interface Plugs
+  cost: 500 or 1,000eb
+  dv: 21
+  summary: A bonus that depends on the Role they’re made for
+  text: |-
+    You choose one of the ten when you buy the upgrade, and each set of [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) can only have one. The Solo and the Nomad cost 1,000eb, and the rest 500eb.
+
+    | Made for | Plugged into | What you get |
+    | --- | --- | --- |
+    | Rockerboy | An Agent | +2 to Composition |
+    | Solo | A Smartgun Link | Its bonus is +2 instead of +1 |
+    | Netrunner | A Cyberdeck | +1 to your Attack Checks in NET combat |
+    | Tech | A Techscanner | Its bonus is +3 instead of +2 |
+    | Medtech | An Agent with the Medscan app | 1 more to the app’s bonus to First Aid, Paramedic, Medical Tech or Surgery |
+    | Media | An Agent | 1 more to its bonus to Library Search, or +2 to Library Search if you’re only looking inside another computer or device |
+    | Exec | An Agent | +2 to Business and Bureaucracy |
+    | Lawman | An Agent | +2 to Criminology and Deduction |
+    | Fixer | An Agent | +2 to Streetwise and Trading |
+    | Nomad | A vehicle | +2 to Maneuver Checks, and +1 to Attack Checks with the weapons connected to it, like an Onboard Machine Gun |
+
+    If your Agent is an [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent), it works as if you were plugged into a popup weapon with a Smartgun Link. The Solo one doesn’t add up with the [Enhanced Subdermal Grip](/cyberpunk/tech-upgrades/#enhanced-subdermal-grip).
+
+- name: Enhanced Subdermal Grip
+  group: cyberware
+  by: Android Ace
+  fits: Subdermal Grips
+  cost: 1000
+  rarity: V. Expensive
+  dv: 24
+  summary: +2 with Smartguns instead of +1
+  text: |-
+    When you use a weapon with a [Smartgun Link](/cyberpunk/weapons/attachments/#smartgun-link) through your [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip), you add +2 to your Attack Checks instead of +1. It doesn’t add up with the Solo version of the [Professional Grade Interface Plugs](/cyberpunk/tech-upgrades/#professional-grade-interface-plugs).
+
+- name: Improved Subdermal Grip
+  group: cyberware
+  by: Android Ace
+  fits: Subdermal Grips
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: It doesn’t take a Neuralware Option Slot
+  text: |-
+    The [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip) no longer takes up a Neuralware Option Slot. It still needs a [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) to work.
+
+- name: Mid-Range TeleOptics
+  group: cyberware
+  by: Android Ace
+  fits: TeleOptics or Sniping Scopes
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: Their +1 starts at 26 m/yds instead of 51
+  text: |-
+    The +1 of your [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics) or your [Sniping Scope](/cyberpunk/weapons/attachments/#sniping-scope) to Single Shots and Aimed Shots works on targets 26 m/yds away or further, instead of 51 m/yds.
+
+- name: Improved Popup Shield
+  group: cyberware
+  by: Jack Sawyer
+  fits: Popup Shields
+  cost: 100
+  rarity: Premium
+  dv: 21
+  summary: Put the shield away even at 0 HP
+  text: |-
+    You can draw or stow the shield of your [Popup Shield](/cyberpunk/cyberware/cyberarms/#popup-shield) without an Action even if it’s at 0 HP.
+
+- name: Modular Popup Weapon
+  group: cyberware
+  by: Jack Sawyer
+  fits: Popup melee or ranged weapons
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: Change the weapon inside with no Humanity Loss
+  text: |-
+    You can take the weapon out of your [Popup Melee Weapon](/cyberpunk/cyberware/cyberarms/#popup-melee-weapon) or [Popup Ranged Weapon](/cyberpunk/cyberware/cyberarms/#popup-ranged-weapon) with an Action. Putting it back, or putting in another one that fits, takes another Action. Neither one needs a Check, and changing the weapon has no Humanity Loss.
+
+- name: Telescoping Projectile Launcher
+  group: cyberware
+  by: Jack Sawyer
+  fits: Popup Grenade Launchers in a Cyberarm
+  cost: 100
+  rarity: Premium
+  dv: 21
+  summary: The launcher takes 1 slot instead of 2
+  text: |-
+    The [Popup Grenade Launcher](/cyberpunk/cyberware/cyberarms/#popup-grenade-launcher) takes 1 Cyberarm Option Slot instead of 2.
+
+- name: Modular Cyberdeck
+  group: cyberware
+  by: Lotos
+  fits: Cyberdecks in a Cyberarm
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: Take the Cyberdeck out of your arm and change it
+  text: |-
+    You can take the [Cyberdeck](/cyberpunk/cyberware/cyberarms/#cyberdeck) out of your Cyberarm with an Action, without breaking it. Putting it back, or putting in another one, takes another Action. Neither one needs a Check, and changing the Cyberdeck has no Humanity Loss.
+
+- name: Optimized Finger Cyberhand
+  group: cyberware
+  by: Android Ace
+  fits: Modular Finger Cyberhands, Dynalar’s too
+  cost: 1000
+  rarity: V. Expensive
+  dv: 21
+  summary: Its Cyberfingers have no Humanity Loss
+  text: |-
+    The Cyberfingers you install in the [Modular Finger Cyberhand](/cyberpunk/cyberware/cyberarms/#modular-finger-cyberhand) or the [Dynalar Modular Finger Enthusiast Cyberhand](/cyberpunk/cyberware/cyberarms/#dynalar-modular-finger-enthusiast-cyberhand) have no Humanity Loss, and don’t lower your maximum Humanity.
+
+- name: Reinforced Linear Frame
+  group: cyberware
+  by: Android Ace
+  fits: Internal or External Linear Frames
+  cost: 1000
+  rarity: V. Expensive
+  dv: 29
+  summary: 1 more BODY from the frame
+  text: |-
+    The BODY your [Linear Frame](/cyberpunk/cyberware/linear-frames/) gives you is 1 higher, even if the frame says it can’t go over a number.
+
+- name: Vishnu Arms Mount
+  group: cyberware
+  by: Android Ace
+  fits: Artificial Shoulder Mounts
+  cost: 500
+  rarity: Expensive
+  dv: 24
+  summary: Room for 4 more Cyberarms instead of 2
+  text: |-
+    The [Artificial Shoulder Mount](/cyberpunk/cyberware/cyberarms/#artificial-shoulder-mount) holds 4 Cyberarms instead of 2. You buy the Cyberarms separately.
+
 # Cyberdecks
 
 - name: Function Driver
@@ -225,6 +582,19 @@
   text: |-
     When you use the Medscanner to guide an injection of Speedheal, the patient recovers HP as if their BODY was 3 higher.
 
+- name: Cop Detector
+  group: gear
+  by: Tweak
+  fits: Radar Detectors, in your hand or in your ear
+  cost: 100
+  rarity: Premium
+  dv: 17
+  summary: Tells you what radar it is, and who’s using it with a DV15 Local Expert Check
+  text: |-
+    It goes in a [Radar Detector](/cyberpunk/gear/#radar-detector), the [Cyberaudio one](/cyberpunk/cyberware/cyberaudio/#radar-detector) too. When it detects a radar beam, it also tells you the radar’s band and the model of the transmitter, and a linked Agent can suggest who might be using that kind of equipment.
+
+    With a DV15 Local Expert Check, you find out who is producing the beam and where they’re aiming it.
+
 - name: Shredding Ax
   group: gear
   by: Tweak
@@ -250,6 +620,50 @@
     Okay, this? This I can get behind. Never trust a Techscanner out of the box. Hell, if you call yourself a Tech and you haven’t upgraded your scanner? You ain’t worthy of the name.
   text: |-
     When you attack a single target with a [Microwaver](/cyberpunk/weapons/handguns/#microwaver) or a similar weapon, you can guide it with the Superscanner. You have -4 to that Attack Check, and if you hit, you choose which cyberware stops working, not the GM. It can’t be foundational cyberware.
+
+- name: High Definition Upgrade
+  group: gear
+  by: Tweak
+  fits: Video Cameras, Shoulder Cams, MicroVideos or Excellent Quality Agents
+  cost: 100
+  rarity: Premium
+  dv: 21
+  summary: "+1 to Photography/Film with that camera"
+  text: |-
+    You have +1 to Photography/Film Checks while you use the upgraded camera. It adds up with [Abacus PhotoRoom](/cyberpunk/apps/#abacus-photoroom).
+
+- name: Improved Repair Protocol and Capacity
+  group: gear
+  by: Tweak
+  fits: Jeeves Executive Garment Bags
+  cost: 1000
+  rarity: V. Expensive
+  dv: 24
+  summary: The bag also repairs Luxury and Super Luxury items
+  text: |-
+    The [Jeeves Executive Garment Bag](/cyberpunk/gear/#jeeves-executive-garment-bag) can also repair Luxury and Super Luxury fashion and armor. It takes 1 month to repair one of them to perfect condition (and full SP).
+
+- name: Responder Radio Upgrade
+  group: gear
+  by: Tweak
+  fits: WorldSat “First Responder” Radios
+  cost: 500
+  rarity: Expensive
+  dv: 21
+  summary: Backup is easier to call, and gets there sooner
+  text: |-
+    When a Lawman calls for Backup with the [First Responder radio](/cyberpunk/gear/#worldsat-first-responder-radio), their 1d10 roll is reduced by 2 instead of 1, to a minimum of 1. The 1d6 roll for how long the Backup takes to arrive is also reduced by 1, to a minimum of 1.
+
+- name: Enhanced Distilling Compound
+  group: gear
+  by: Hornet
+  fits: Distilling Compounds
+  cost: 100
+  rarity: Premium
+  dv: 21
+  summary: "+4 to the DV of your poison instead of +2"
+  text: |-
+    The [Distilling Compound](/cyberpunk/gear/#distilling-compound) raises the DV of the Resist Torture/Drugs Check by 4 instead of 2 when you mix it with a [Vial of Poison](/cyberpunk/gear/#vial-of-poison) or a [Vial of Biotoxin](/cyberpunk/gear/#vial-of-biotoxin).
 
 # Vehicles
 

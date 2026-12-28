@@ -1,0 +1,941 @@
+# The Cyberdecks, their Hardware and the Programs, on /cyberpunk/netrunning/cyberdecks/, and at the end the Defenses
+# of a NET Architecture, on /cyberpunk/netrunning/net-architectures/.
+# The groups show in the order of the page's headings, and each one in the order it is in here.
+#   name:     its name, which is also its link (#krash-barrier, #cyberdeck-excellent-quality)
+#   group:    cyberdecks, hardware, booster-programs, defender-programs, attacker-programs or black-ice-programs,
+#             and for a Defense, emplaced-defenses or environmental-defenses
+#   cost:     eurobucks
+#   rarity:   how hard it is to get, as written, never worked out from the cost
+#   holds:    a Cyberdeck's own slots, in a few words. Only Cyberdecks have it.
+#   slots:    the slots a Program or a piece of Hardware takes: 1 unless its text says more, and 2 for a Black ICE Program
+#   class, atk, def, rez, icon: a Program's numbers and what it looks like in the NET
+#   per, spd: a Black ICE Program's Perception and Speed. Only Black ICE Programs have them.
+#   counter:  a Defense's DV and time to counter it with Electronics/Security Tech ("DV17, 5 min"). Its cost follows
+#             that DV: DV9 500eb, DV13 1,000eb, DV17 5,000eb, DV21 10,000eb. A Defense has no slots.
+#   trigger:  what sets a Defense off
+#   numbers:  a Defense's other numbers, in a few words (optional)
+#   summary:  the black bar on its row
+#   lore:     the description in italics (optional)
+#   text:     its rules, in Markdown
+
+# Cyberdecks
+
+- name: Cyberdeck (Excellent Quality)
+  group: cyberdecks
+  cost: 1000
+  rarity: V. Expensive
+  holds: 9 for either
+  summary: 9 slots for Programs and Hardware.
+  text: |-
+    A high-end modular platform that Programs and Hardware are installed on for the purpose of Netrunning. This cyberdeck has 9 slots to install Programs and Hardware. Requires [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) and [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) for a Netrunner to operate.
+
+- name: Cyberdeck (Poor Quality)
+  group: cyberdecks
+  cost: 100
+  rarity: Premium
+  holds: 5 for either
+  summary: 5 slots for Programs and Hardware.
+  text: |-
+    A cheap modular platform that Programs and Hardware are installed on for the purpose of Netrunning. This cyberdeck has 5 slots to install Programs and Hardware. Requires [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) and [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) for a Netrunner to operate.
+
+- name: Cyberdeck (Standard Quality)
+  group: cyberdecks
+  cost: 500
+  rarity: Expensive
+  holds: 7 for either
+  summary: 7 slots for Programs and Hardware.
+  text: |-
+    Modular platform that Programs and Hardware are installed on for the purpose of Netrunning. This cyberdeck has 7 slots to install Programs and Hardware. Requires [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) and [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) for a Netrunner to operate.
+
+- name: Kirama Advanced Deck
+  group: cyberdecks
+  cost: 500
+  rarity: Expensive
+  holds: 5 for either
+  summary: Any unsafe Jack Out becomes a safe one.
+  lore: Kirama’s premier offering. To go further than this, a Netrunner must find a custom build, or try another brand.
+  text: |-
+    Cyberdeck with 5 slots to install either Programs or Hardware. Any unsafe Jack Out is considered instead to be a safe Jack Out.
+
+- name: Kirama Entry Deck
+  group: cyberdecks
+  cost: 100
+  rarity: Premium
+  holds: 5 Programs
+  summary: Any unsafe Jack Out becomes a safe one, but it only takes one Program of each kind.
+  lore: Considered by many to be the safest bet on a low budget, and by others to be a trap which many novice Netrunners never grow out of.
+  text: |-
+    Cyberdeck with 5 slots that can only install Programs. Only one Attacker, Defender, Booster, and Black ICE Program each may be installed. Any unsafe Jack Out is considered instead to be a safe Jack Out.
+
+- name: Kirama Training Deck
+  group: cyberdecks
+  cost: 20
+  rarity: Everyday
+  holds: 5 Programs
+  summary: The cheapest deck. It only reaches 2 m/yds, and you take double brain damage.
+  lore: Every Netrunner’s first Cyberdeck, but an unfortunate number’s last Cyberdeck too.
+  text: |-
+    Cyberdeck with 5 slots that can only install Programs. While using this Cyberdeck, you must be within 2 m/yds of an access point to Jack In to a NET Architecture, and must remain within that distance to maintain connection. Additionally, whenever you would take damage directly to your brain when using this Cyberdeck, you take double that damage directly to your brain instead.
+
+- name: Microtech Assault
+  group: cyberdecks
+  cost: 500
+  rarity: Expensive
+  holds: 4 Programs + 5 Hardware
+  summary: Its Program slots only take Black ICE.
+  lore: If you can live within the stringent build restrictions of a Microtech Assault, then it’s a paradise, not a prison.
+  text: |-
+    Cyberdeck with 4 slots that can only install Programs and 5 slots that can only install Hardware. Only Black ICE can be installed in the Cyberdeck’s Program slots.
+
+- name: Microtech Scout
+  group: cyberdecks
+  cost: 500
+  rarity: Expensive
+  holds: 5 for either
+  summary: A free Pathfinder right after you Jack In.
+  lore: Popular as a side-deck. Makes a great gift for the Netrunner who has everything. Everybody can find a use for another Microtech Scout.
+  text: |-
+    Cyberdeck with 5 slots to install either Programs or Hardware. Immediately after you Jack In, you can use the [Pathfinder](/cyberpunk/netrunning/interface-abilities/#pathfinder) Interface Ability once without a NET Action.
+
+- name: Microtech Warrior
+  group: cyberdecks
+  cost: 500
+  rarity: Expensive
+  holds: 7 Programs
+  summary: A free Armor right after you Jack In.
+  lore: A hyper aggressive Cyberdeck that’s all about going straight for the kill and jacking out.
+  text: |-
+    Cyberdeck with 7 slots that can only install Programs. Immediately after you Jack In, you can activate an [Armor](#armor) Program installed on your Cyberdeck without a NET Action.
+
+- name: Raven Microcybernetics Hummingbird
+  group: cyberdecks
+  cost: 1000
+  rarity: V. Expensive
+  holds: 2 Hardware
+  summary: One more NET Action every Turn, and no room for Programs.
+  lore: When you want to rely solely on your abilities, Raven Microcybernetics has you covered.
+  text: |-
+    Cyberdeck with 2 slots that can only install Hardware. While using this Cyberdeck, you have one additional NET Action every turn.
+
+- name: Raven Microcybernetics Kestrel 2
+  group: cyberdecks
+  cost: 1000
+  rarity: V. Expensive
+  holds: 7 Programs
+  summary: Up to 2 Speedy Gonzalvez running for free right after you Jack In.
+  lore: The Kestrel 2 is one of Raven Microcybernetics’s best selling products, probably because Netrunners love to go fast.
+  text: |-
+    Cyberdeck with 7 slots that can only install Programs. Immediately after you Jack In, you can activate up to 2 [Speedy Gonzalvez](#speedy-gonzalvez) Programs Installed on your Cyberdeck without a NET Action.
+
+- name: Raven Microcybernetics Phoenix
+  group: cyberdecks
+  cost: 1000
+  rarity: V. Expensive
+  holds: 6 for either
+  summary: A safe Jack Out restores the Programs you had destroyed.
+  lore: Yes, you could buy a top of the line custom Cyberdeck for the same price, but just think of all the money you’ll save not replacing those expensive Black ICE programs when they get Asp’d.
+  text: |-
+    Cyberdeck with 6 slots to install either Programs or Hardware. Whenever you safely Jack Out, any Programs that were destroyed in your cyberdeck during the netrun are restored to full working order.
+
+- name: SGI Technologies Kerberos
+  group: cyberdecks
+  cost: 1000
+  rarity: V. Expensive
+  holds: 6 Programs + 5 Hardware
+  summary: Its Program slots only take Hellhounds.
+  lore: Raw power in Cyberdeck form. Drag your enemies down to hell!
+  text: |-
+    Cyberdeck with 6 slots that can only install Programs, and 5 slots that can only install Hardware. Only [Hellhound](#hellhound) Black ICE can be installed in the Cyberdeck’s Program slots.
+
+- name: SGI Technologies Verdant Knight
+  group: cyberdecks
+  cost: 500
+  rarity: Expensive
+  holds: 9 Programs
+  summary: Nothing but Sword and Shield.
+  lore: Some like it for its simplicity, as a tool against Anti-Program Black ICE heavy NET Architectures.
+  text: |-
+    Cyberdeck with 9 slots that can only install Programs. Only [Sword](#sword) and [Shield](#shield) Programs can be installed in those Program slots.
+
+- name: SGI Technologies Warlock’s Book
+  group: cyberdecks
+  cost: 500
+  rarity: Expensive
+  holds: 9 for either
+  summary: No Attackers and no Black ICE.
+  lore: If all you’re doing is sliding through NET Architectures, you don’t need anything else.
+  text: |-
+    Cyberdeck with 9 slots to install either Programs or Hardware. No Attacker or Black ICE Program may be installed.
+
+- name: Zetatech Kaliya
+  group: cyberdecks
+  cost: 500
+  rarity: Expensive
+  holds: 3 Programs + 6 for either
+  summary: Three slots just for Flak. No other Defender, and no Black ICE but Asp.
+  lore: A remarkably affordable Cyberdeck with a snake-like segmented cylindrical form factor.
+  text: |-
+    Cyberdeck with 3 slots that can only install Programs and 6 slots to install either Programs or Hardware. The 3 slots that can only install Programs can only install [Flak](#flak). No Defender Program other than Flak can be installed in any slot. No Black ICE other than [Asp](#asp) may be installed in any slot.
+
+- name: Zetatech MicroMate
+  group: cyberdecks
+  cost: 500
+  rarity: Expensive
+  holds: 9 for either
+  summary: No Defenders, and you take double brain damage.
+  lore: A remarkable portable cyberdeck. Rumor has it that the form factor was only possible by removing important safety features from the Cyberdeck.
+  text: |-
+    Cyberdeck with 9 slots to install either Programs or Hardware. No Defender Program can be installed. Whenever you would take damage directly to your brain when using this Cyberdeck, double that damage.
+
+- name: Zetatech Parraline 6000
+  group: cyberdecks
+  cost: 500
+  rarity: Expensive
+  holds: 3 Programs + 6 Hardware
+  summary: Six of its nine slots only take Hardware.
+  lore: Zetatech’s flagship product, the Parraline 6000 is made exclusively for the Hardware obsessed.
+  text: |-
+    Cyberdeck with 3 slots that can only install Programs and 6 slots that can only install Hardware.
+
+# Hardware
+
+- name: Aerie
+  group: hardware
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  summary: Your Raven Black ICE destroys a Defender instead of derezzing it.
+  lore: Extra processing power, dedicated to increasing the output of Raven Black ICE.
+  text: |-
+    Cyberdeck Hardware. While installed, each [Raven](#raven) Black ICE installed on your Cyberdeck destroys a Defender Program the enemy Netrunner has Rezzed at random with their attack effect instead of derezzing it with their attack effect. Takes 2 Hardware Option Slots.
+
+- name: Backup Drive
+  group: hardware
+  cost: 100
+  rarity: Premium
+  slots: 2
+  summary: Saves your destroyed Programs, to put back with a Meat Action.
+  text: |-
+    While installed on a Cyberdeck, a Backup Drive “saves” Non-Black ICE Attacker, Defender, or Booster Programs that are destroyed by pulling them into the Backup Drive the instant before they meet their end. As a Meat Action, a Netrunner can re-install all Programs “saved” by the Backup Drive onto their deck, if they have the Slots for them. If removed from a Cyberdeck, the Backup Drive erases its contents automatically. Restored Programs with once-per-Netrun restrictions and the like are restored in the exact state they were saved in, so you can’t kill your own Armor to refresh it. Yeah, that means you. Takes 2 Hardware Option Slots.
+
+- name: Bushido Accelerator
+  group: hardware
+  cost: 500
+  rarity: Expensive
+  slots: 3
+  summary: +2 Speed for your Killer Black ICE.
+  lore: Space inefficient Hardware which overclocks Killer Black ICE at any cost, originally developed in Tokyo by an unnamed Netrunner/Tech.
+  text: |-
+    Cyberdeck Hardware. For each Bushido Accelerator installed, the Speed (SPD) of all [Killer](#killer) Black ICE installed on your Cyberdeck increases by 2. Takes 3 Hardware Option Slots.
+
+- name: Combat Recorder
+  group: hardware
+  cost: 500
+  rarity: Expensive
+  slots: 1
+  summary: Records the Netrunners who die in the same Architecture, worth 50eb each.
+  lore: Originally created by NetWatch for policing the Old NET, Combat Recorders now pave the way for advances in Anti-Personnel Black ICE. Nothing can replace real world product testing.
+  text: |-
+    Cyberdeck Hardware. While installed, whenever another netrunner fails a Death Save while jacked into the same NET Architecture as you, the Combat Recorder saves the last 5 minutes for scientific purposes, auto-scrubbing all information that might identify you. Recordings are typically worth 50eb each. Buyers don’t ask questions.
+
+- name: Crunch Whistle
+  group: hardware
+  cost: 100
+  rarity: Premium
+  slots: 1
+  summary: Add your Interface Rank to hacking Agents with a Breacher.
+  lore: A modern take on an ancient hacking tool.
+  text: |-
+    Cyberdeck Hardware Option. A Crunch Whistle connects a Netrunner’s Cyberdeck to a [Breacher](/cyberpunk/gear/#breacher), allowing them to add their Interface Rank to Electronics/Security Tech Checks made to hack Agents.
+
+- name: Defense Sequencer
+  group: hardware
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  summary: Rezzes a new Armor by itself when yours goes down.
+  lore: Popular Hardware that saves a Netrunner precious time during particularly dangerous runs.
+  text: |-
+    Cyberdeck Hardware. While installed, a Defense Sequencer automatically rezzes an [Armor](#armor) Program installed on your Cyberdeck at the start of your next Turn without using a NET Action whenever an active Armor program is derezzed or destroyed. The Armor Program rezzed must not have been used during this Netrun. Takes 2 Hardware Option Slots.
+
+- name: DNA Lock
+  group: hardware
+  cost: 100
+  rarity: Premium
+  slots: 2
+  summary: Locks your Cyberdeck to your thumbprint, your iris or your blood.
+  text: |-
+    A Cyberdeck with a DNA Lock can be locked and unlocked using a thumbprint, iris scan, blood sample, or any other biometric method desired. The method varies depending on the model of the DNA Lock. A locked Cyberdeck cannot be accessed without either its biometric key or a DV 17 Electronics/Security Tech Check. Takes 2 Hardware Option Slots.
+
+- name: Feline Instinct
+  group: hardware
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  summary: Your Sabertooth deals 1d6 more each time it destroys a Program.
+  lore: Homegrown Night City Hardware that hit a Night Market in Little Europe last month. Taking it apart, you can see bits of Bushido Accelerator upgraded, and re-wired. No word on who did it, though.
+  text: |-
+    Cyberdeck Hardware. While installed, whenever a [Sabertooth](#sabertooth) Black ICE installed on your Cyberdeck destroys a program, until you Jack Out, the damage dealt by that Sabertooth increases by 1d6. Takes 2 Hardware Option Slots.
+
+- name: Hangry Hangry Dragon
+  group: hardware
+  cost: 500
+  rarity: Expensive
+  slots: 1
+  summary: Your Dragon goes back to full REZ when it destroys a Program.
+  lore: Extra memory, devoted entirely to making Dragon Black ICE a defensive nightmare.
+  text: |-
+    Cyberdeck Hardware. While installed, whenever [Dragon](#dragon) Black ICE installed on your Cyberdeck destroys a program, its Rez is restored to maximum.
+
+- name: Hardened Circuitry
+  group: hardware
+  cost: 100
+  rarity: Premium
+  slots: 1
+  summary: EMP and Non-Black ICE Programs can’t disable your Cyberdeck.
+  text: |-
+    A Cyberdeck with Hardened Circuitry cannot be rendered temporarily disabled, rendered inoperable, or destroyed by EMP effects, like Microwaver pulses, or Non-Black ICE Program Effects.
+
+- name: Insulated Wiring
+  group: hardware
+  cost: 100
+  rarity: Premium
+  slots: 1
+  summary: Programs can’t set your Cyberdeck or your clothes on fire.
+  text: |-
+    A Cyberdeck with Insulated Wiring cannot catch fire or cause the user’s clothing to catch fire as the result of a Program effect.
+
+- name: KRASH Barrier
+  group: hardware
+  cost: 100
+  rarity: Premium
+  slots: 2
+  summary: No Program can force you to Jack Out.
+  text: |-
+    A Cyberdeck with a KRASH Barrier is immune to any Program Effect that forces the Netrunner to Jack Out, safely or unsafely. Takes 2 Hardware Option Slots.
+
+- name: Perfume Shoppe
+  group: hardware
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  summary: Skunk takes 1 slot instead of 2.
+  lore: Hardware favored by sysadmin Netrunners. Too expensive for the benefit it provides, but usually purchased using corporate money that couldn’t give a damn.
+  text: |-
+    Cyberdeck Hardware. While installed, [Skunk](#skunk) Black ICE Programs take up 1 Program Slot in your deck instead of 2. Takes 2 Hardware Option Slots.
+
+- name: Range Upgrade
+  group: hardware
+  cost: 100
+  rarity: Premium
+  slots: 1
+  summary: Connect to an access point from up to 8 m/yds.
+  text: |-
+    A Cyberdeck with a Range Upgrade can connect to an access point from up to 8 m/yds away.
+
+- name: Smithy
+  group: hardware
+  cost: 500
+  rarity: Expensive
+  slots: 1
+  summary: Turn your Swords into Banhammers, or back, with a Meat Action.
+  lore: A small, easy to install piece of hardware popular among Netrunners who enjoy building multifunctional Cyberdecks.
+  text: |-
+    Cyberdeck Hardware. While installed, as a Meat Action, you may convert all installed [Sword](#sword) Programs into [Banhammer](#banhammer) Programs and all installed Banhammer Programs into Sword Programs.
+
+- name: Snaketrap
+  group: hardware
+  cost: 500
+  rarity: Expensive
+  slots: 1
+  summary: Stops the first effect that would destroy one of your Programs.
+  lore: In just one use, this Hardware pays for itself, possibly twice over. It’s considered cowardly to jack out right after, but it’s also quite thrifty, so who cares what people think?
+  text: |-
+    Cyberdeck Hardware. While installed, a Snaketrap will prevent the first Black ICE or Program effect during a netrun that would destroy a Program at random on your deck. Multiple installations do nothing.
+
+- name: Swamp Mist
+  group: hardware
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  summary: Your Wisps deal 2d6, but Wisp is the only Black ICE you can install.
+  lore: Another homegrown Night City Hardware made from rewiring pieces of Bushido Accelerator Hardware to remap Wisp Black ICE into a more powerful format at the cost of efficiency.
+  text: |-
+    Cyberdeck Hardware. While installed, [Wisp](#wisp) Black ICE installed on your Cyberdeck deals 2d6 damage instead of 1d6 damage. However, while installed, no Black ICE other than Wisp can be installed on your cyberdeck. Takes 2 Hardware Option Slots.
+
+- name: Swifty Clean
+  group: hardware
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  summary: Roll Cloak twice and keep the higher, but only once per Netrun.
+  lore: Another time saving piece of Hardware, useful for Netrunners in situations where they wouldn’t have the time to cover their tracks well otherwise. For example, when they are being shot at.
+  text: |-
+    Cyberdeck Hardware. While installed, a user can perform the [Cloak](/cyberpunk/netrunning/interface-abilities/#cloak) Interface Ability twice with a single NET Action, taking the higher outcome. However, while installed, the Cloak Interface Ability can only be used once per Netrun. Takes 2 Hardware Option Slots.
+
+# Programs: Boosters
+
+- name: Eraser
+  group: booster-programs
+  cost: 20
+  rarity: Everyday
+  slots: 1
+  class: Booster
+  atk: 0
+  def: 0
+  rez: 7
+  icon: A pink glob exuding tiny soap bubbles.
+  summary: +2 to your Cloak Checks.
+  text: |-
+    Increase all [Cloak](/cyberpunk/netrunning/interface-abilities/#cloak) Checks you make by +2 as long as this Program remains Rezzed.
+
+- name: See Ya
+  group: booster-programs
+  cost: 20
+  rarity: Everyday
+  slots: 1
+  class: Booster
+  atk: 0
+  def: 0
+  rez: 7
+  icon: Shimmering silver magnifying glass spinning slowly in place.
+  summary: +2 to your Pathfinder Checks.
+  text: |-
+    Increases all [Pathfinder](/cyberpunk/netrunning/interface-abilities/#pathfinder) Checks you make by +2 as long as this Program remains Rezzed.
+
+- name: Speedy Gonzalvez
+  group: booster-programs
+  cost: 100
+  rarity: Premium
+  slots: 1
+  class: Booster
+  atk: 0
+  def: 0
+  rez: 7
+  icon: A trail of dust appearing behind the Netrunner as they move.
+  summary: +2 to your Speed.
+  text: |-
+    Increases your Speed by +2 as long as this Program remains Rezzed.
+
+- name: Worm
+  group: booster-programs
+  cost: 50
+  rarity: Costly
+  slots: 1
+  class: Booster
+  atk: 0
+  def: 0
+  rez: 7
+  icon: A golden mechanical worm with neon green eyes.
+  summary: +2 to your Breach Checks.
+  text: |-
+    Increases all [Breach](/cyberpunk/netrunning/interface-abilities/#breach) Checks you make by +2 as long as this Program remains Rezzed.
+
+# Programs: Defenders
+
+- name: Armor
+  group: defender-programs
+  cost: 50
+  rarity: Costly
+  slots: 1
+  class: Defender
+  atk: 0
+  def: 0
+  rez: 7
+  icon: Transparent golden armor worn by the Netrunner.
+  summary: You take 4 less brain damage.
+  text: |-
+    Lowers all brain damage you would receive by 4, as long as this Program remains Rezzed. Only 1 copy of this Program can be running at a time. Each copy of this Program can only be used once per Netrun.
+
+- name: Flak
+  group: defender-programs
+  cost: 50
+  rarity: Costly
+  slots: 1
+  class: Defender
+  atk: 0
+  def: 0
+  rez: 7
+  icon: A cloud of blinding, glowing, multi-colored lights swirling around the Netrunner.
+  summary: Non-Black ICE Attackers run against you have ATK 0.
+  text: |-
+    Reduces the ATK of all Non-Black ICE Attacker Programs run against you to 0 as long as this Program remains Rezzed. Only 1 copy of this Program can be running at a time. Each copy of this Program can only be used once per Netrun.
+
+- name: Shield
+  group: defender-programs
+  cost: 20
+  rarity: Everyday
+  slots: 1
+  class: Defender
+  atk: 0
+  def: 0
+  rez: 7
+  icon: Flickering silver energy barrier surrounding the Netrunner.
+  summary: Stops the first brain damage from a Non-Black ICE Program.
+  text: |-
+    Stops the first successful Non-Black ICE Program Effect from dealing brain damage. After stopping this damage, the Shield Derezzes itself. Only 1 copy of this Program can be running at a time. Each copy of this Program can only be used once per Netrun.
+
+# Programs: Attackers
+
+- name: Banhammer
+  group: attacker-programs
+  cost: 50
+  rarity: Costly
+  slots: 1
+  class: Anti-Program Attacker
+  atk: 1
+  def: 0
+  rez: 0
+  icon: A giant glowing white sledgehammer wielded by the Netrunner.
+  summary: 3d6 REZ to a Non-Black ICE Program, or 2d6 to a Black ICE.
+  text: |-
+    Does 3d6 REZ to a Non-Black ICE Program, or 2d6 REZ to a Black ICE Program.
+
+- name: Sword
+  group: attacker-programs
+  cost: 50
+  rarity: Costly
+  slots: 1
+  class: Anti-Program Attacker
+  atk: 1
+  def: 0
+  rez: 0
+  icon: Glowing energy katana appearing from the Netrunner’s hand.
+  summary: 3d6 REZ to a Black ICE, or 2d6 to any other Program.
+  text: |-
+    Does 3d6 REZ to a Black ICE Program, or 2d6 to a Non-Black ICE Program.
+
+- name: DeckKRASH
+  group: attacker-programs
+  cost: 100
+  rarity: Premium
+  slots: 1
+  class: Anti-Personnel Attacker
+  atk: 0
+  def: 0
+  rez: 0
+  icon: Cartoon stick of dynamite thrown by the Netrunner.
+  summary: Throws a Netrunner out of the Architecture, unsafely.
+  text: |-
+    Enemy Netrunner is forcibly and unsafely Jacked Out of the Architecture, suffering the effect of all Rezzed enemy Black ICE they’ve encountered in the Architecture as they leave.
+
+- name: Hellbolt
+  group: attacker-programs
+  cost: 100
+  rarity: Premium
+  slots: 1
+  class: Anti-Personnel Attacker
+  atk: 2
+  def: 0
+  rez: 0
+  icon: Bolt of crimson fire launched from the Netrunner’s hand.
+  summary: 2d6 to a Netrunner’s brain, and their Cyberdeck catches fire.
+  text: |-
+    Does 2d6 Damage direct to the enemy Netrunner’s brain. Unless [insulated](#insulated-wiring), their Cyberdeck catches fire along with their clothing.
+
+    Until they spend a Meat Action to put themselves out, they take 2 damage to their HP whenever they end their Turn. Multiple instances of this effect cannot stack.
+
+- name: Nervescrub
+  group: attacker-programs
+  cost: 100
+  rarity: Premium
+  slots: 1
+  class: Anti-Personnel Attacker
+  atk: 0
+  def: 0
+  rez: 0
+  icon: Chrome ball thrown by the Netrunner that sparks with electricity.
+  summary: Lowers a Netrunner’s INT, REF and DEX by 1d6 each for an hour.
+  text: |-
+    Enemy Netrunner’s INT, REF and DEX are each lowered by 1d6 for the next hour (minimum 1). The effects are largely psychosomatic and leave no permanent effects.
+
+- name: Poison Flatline
+  group: attacker-programs
+  cost: 100
+  rarity: Premium
+  slots: 1
+  class: Anti-Personnel Attacker
+  atk: 0
+  def: 0
+  rez: 0
+  icon: Beam of neon green light shot from the Netrunner’s finger.
+  summary: Destroys one Non-Black ICE Program in a Netrunner’s Cyberdeck.
+  text: |-
+    Destroys a single Non-Black ICE Program installed on the Netrunner target’s Cyberdeck at random.
+
+- name: Superglue
+  group: attacker-programs
+  cost: 100
+  rarity: Premium
+  slots: 1
+  class: Anti-Personnel Attacker
+  atk: 2
+  def: 0
+  rez: 0
+  icon: A mass of sticky red goop fired from the Netrunner’s hand.
+  summary: A Netrunner can’t go deeper or Jack Out safely for 1d6 Rounds.
+  text: |-
+    Enemy Netrunner cannot progress deeper into the Architecture or Jack Out safely for 1d6 Rounds (enemy Netrunner can still perform an unsafe Jack Out, though). Each copy of this Program can only be used once per Netrun.
+
+- name: Vrizzbolt
+  group: attacker-programs
+  cost: 50
+  rarity: Costly
+  slots: 1
+  class: Anti-Personnel Attacker
+  atk: 1
+  def: 0
+  rez: 0
+  icon: A double helix comprised of flickering neon light appearing from the Netrunner’s finger.
+  summary: 1d6 to a Netrunner’s brain, and one NET Action less on their next Turn.
+  text: |-
+    Does 1d6 Damage direct to a Netrunner’s brain and lowers the amount of total NET Actions the Netrunner can accomplish on their next Turn by 1 (minimum 2).
+
+# Black ICE Programs
+
+- name: Asp
+  group: black-ice-programs
+  cost: 100
+  rarity: Premium
+  slots: 2
+  class: Anti-Personnel Black ICE
+  per: 4
+  spd: 6
+  atk: 2
+  def: 2
+  rez: 15
+  icon: Golden Egyptian cobra, spitting beams of neon green light.
+  summary: Destroys one Program in a Netrunner’s Cyberdeck.
+  text: |-
+    Destroys a single Program installed on the enemy Netrunner’s Cyberdeck at random.
+
+- name: Giant
+  group: black-ice-programs
+  cost: 1000
+  rarity: V. Expensive
+  slots: 2
+  class: Anti-Personnel Black ICE
+  per: 2
+  spd: 2
+  atk: 8
+  def: 4
+  rez: 25
+  icon: A massive pair of feet and ankles towering above the enemy Netrunner.
+  summary: 3d6 to a Netrunner’s brain, and throws them out of the Architecture, unsafely.
+  text: |-
+    Does 3d6 damage direct to an enemy Netrunner’s brain. The Netrunner is forcibly and unsafely Jacked Out of their current Netrun. They suffer the effect of all Rezzed enemy Black ICE they’ve encountered in the Architecture as they leave, not including the Giant.
+
+- name: Hellhound
+  group: black-ice-programs
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  class: Anti-Personnel Black ICE
+  per: 6
+  spd: 6
+  atk: 6
+  def: 2
+  rez: 20
+  icon: A huge, black metal wolf. Its eyes glow white and fire runs in ripples all over its body. It speaks in a grating, metallic voice, repeating the enemy Netrunner’s name.
+  summary: 2d6 to a Netrunner’s brain, and their Cyberdeck catches fire.
+  text: |-
+    Does 2d6 damage direct to the Netrunner’s brain. Unless [insulated](#insulated-wiring), their Cyberdeck catches fire along with their clothing.
+
+    Until they spend a Meat Action to put themselves out, they take 2 damage to their HP whenever they end their Turn. Multiple instances of this effect cannot stack.
+
+- name: Kraken
+  group: black-ice-programs
+  cost: 1000
+  rarity: V. Expensive
+  slots: 2
+  class: Anti-Personnel Black ICE
+  per: 6
+  spd: 2
+  atk: 8
+  def: 4
+  rez: 30
+  icon: A mass of thrashing, orange tentacles protruding from the walls. Their suckers are covered in sticky red goop.
+  summary: 3d6 to a Netrunner’s brain, and they can’t go deeper or Jack Out safely until their next Turn ends.
+  text: |-
+    Does 3d6 damage direct to an enemy Netrunner’s brain. Until the end of the Netrunner’s next Turn, the Netrunner cannot progress deeper into the Architecture or Jack Out safely (The Netrunner can still perform an unsafe Jack Out).
+
+- name: Liche
+  group: black-ice-programs
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  class: Anti-Personnel Black ICE
+  per: 8
+  spd: 2
+  atk: 6
+  def: 2
+  rez: 25
+  icon: Metallic skeleton draped in black robes. Its hands are studded with blackened rings that spark with electricity.
+  summary: Lowers a Netrunner’s INT, REF and DEX by 1d6 each for an hour.
+  text: |-
+    Enemy Netrunner’s INT, REF, and DEX are each lowered by 1d6 for the next hour (minimum 1). The effects are largely psychosomatic and leave no permanent effects.
+
+- name: Raven
+  group: black-ice-programs
+  cost: 50
+  rarity: Costly
+  slots: 2
+  class: Anti-Personnel Black ICE
+  per: 6
+  spd: 4
+  atk: 4
+  def: 2
+  rez: 15
+  icon: Raven adorned in plate armor wielding a glowing white lance.
+  summary: Derezzes one of a Netrunner’s Defender Programs, then 1d6 to their brain.
+  text: |-
+    Derezzes a single Defender Program the enemy Netrunner has Rezzed at random, then deals 1d6 damage direct to the Netrunner’s brain.
+
+- name: Scorpion
+  group: black-ice-programs
+  cost: 100
+  rarity: Premium
+  slots: 2
+  class: Anti-Personnel Black ICE
+  per: 2
+  spd: 6
+  atk: 2
+  def: 2
+  rez: 15
+  icon: A tiny black scorpion that hisses very loudly whenever the enemy Netrunner speaks.
+  summary: Lowers a Netrunner’s MOVE by 1d6 for an hour.
+  text: |-
+    Enemy Netrunner’s MOVE is lowered by 1d6 for the next hour (minimum 1). The effects are largely psychosomatic and leave no permanent effects.
+
+- name: Skunk
+  group: black-ice-programs
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  class: Anti-Personnel Black ICE
+  per: 2
+  spd: 4
+  atk: 4
+  def: 2
+  rez: 10
+  icon: Cartoon skunk that walks on its hind legs, following the Netrunner much too closely.
+  summary: '-2 to a Netrunner’s Slide Checks until it’s Derezzed.'
+  text: |-
+    Until this Program is Derezzed, an enemy Netrunner hit by this Effect makes all [Slide](/cyberpunk/netrunning/interface-abilities/#slide) Checks at a -2. Each Skunk Black ICE can only affect a single Netrunner at a time, but the effects of multiple Skunks can stack.
+
+- name: Wisp
+  group: black-ice-programs
+  cost: 50
+  rarity: Costly
+  slots: 2
+  class: Anti-Personnel Black ICE
+  per: 4
+  spd: 4
+  atk: 4
+  def: 2
+  rez: 15
+  icon: Orb of light with a single minuscule eye crackling with energy.
+  summary: 1d6 to a Netrunner’s brain, and one NET Action less on their next Turn.
+  text: |-
+    Does 1d6 damage direct to the enemy Netrunner’s brain and lowers the amount of total NET Actions the Netrunner can accomplish on their next Turn by 1 (minimum 2).
+
+- name: Dragon
+  group: black-ice-programs
+  cost: 1000
+  rarity: V. Expensive
+  slots: 2
+  class: Anti-Program Black ICE
+  per: 6
+  spd: 4
+  atk: 6
+  def: 6
+  rez: 30
+  icon: Golden-scaled dragon robot wreathed in electrical discharges.
+  summary: 6d6 to a Program, and destroys it if that would Derezz it.
+  text: |-
+    Deals 6d6 damage to a Program. If this damage would be enough to Derezz the Program, it is instead Destroyed.
+
+- name: Killer
+  group: black-ice-programs
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  class: Anti-Program Black ICE
+  per: 4
+  spd: 8
+  atk: 6
+  def: 2
+  rez: 20
+  icon: Robotic samurai with red eyes wielding a glowing katana.
+  summary: 4d6 to a Program, and destroys it if that would Derezz it.
+  text: |-
+    Deals 4d6 damage to a Program. If this damage would be enough to Derezz the Program, it is instead Destroyed.
+
+- name: Sabertooth
+  group: black-ice-programs
+  cost: 1000
+  rarity: V. Expensive
+  slots: 2
+  class: Anti-Program Black ICE
+  per: 8
+  spd: 6
+  atk: 6
+  def: 2
+  rez: 25
+  icon: Immense hulking cat with glowing white tusks.
+  summary: 6d6 to a Program, and destroys it if that would Derezz it.
+  text: |-
+    Deals 6d6 damage to a Program. If this damage would be enough to Derezz the Program, it is instead Destroyed.
+
+# Defenses of a NET Architecture
+
+- name: Automated Blood Swarm
+  group: emplaced-defenses
+  cost: 10000
+  rarity: Super Luxury
+  counter: 'DV21, 5 min'
+  trigger: Someone enters the room without the right pass or badge.
+  numbers: One attack on everyone in the area
+  summary: A red fog of nanites that clots your blood, for 3d6 straight to HP.
+  text: |-
+    It fills the room with a red fog of nanites, which clot the blood of anyone who breathes them in. Everyone of flesh and blood in the area has to beat a DV15 Resist Torture/Drugs Check or take 3d6 damage straight to their HP, without ablating their armor.
+
+    Anything that filters gas attacks stops it.
+
+- name: Automated Melee Weapon
+  group: emplaced-defenses
+  cost: 5000
+  rarity: Luxury
+  counter: 'DV17, 5 min'
+  trigger: Someone enters the room without the right pass or badge. It keeps attacking until every target is dead or out of range, or the right badge is shown.
+  numbers: Combat Number 14, 25 HP
+  summary: A Very Heavy Melee Weapon that attacks by itself.
+  text: |-
+    A Very Heavy Melee Weapon that attacks by itself, usually from a corner of the room. It’s often an industrial water cutter or a spinning monofilament wire.
+
+- name: Automated Turret
+  group: emplaced-defenses
+  cost: 5000
+  rarity: Luxury
+  counter: 'DV17, 5 min'
+  trigger: Someone enters the room without the right pass or badge. It keeps firing until its target is dead or out of range, or the right badge is shown.
+  numbers: Combat Number 14, 25 HP
+  summary: A gun in the ceiling that fires by itself.
+  text: |-
+    A gun that fires by itself, usually from the ceiling, to cover the whole room. Most Ranged Weapons can be mounted as one, but it usually has one of these:
+
+    - Assault Rifle with 25 Basic Bullets
+    - Flamethrower with 4 Incendiary Shotgun Shells
+    - Dartgun with 8 Poison Arrows
+    - Very Heavy Pistol with 8 Armor Piercing Bullets
+    - Heavy SMG with 40 Basic Bullets
+
+    It’s part of the room and can’t be moved. The [Turret](/cyberpunk/drones/catalogue/#turret) you can carry is a drone.
+
+- name: Observation Cameras
+  group: environmental-defenses
+  cost: 500
+  rarity: Expensive
+  counter: 'DV9, 1 min'
+  trigger: Someone enters the room.
+  numbers: 5 HP. They see one whole room or corridor
+  summary: Cameras that see in Low Light, Infrared and UV.
+  text: |-
+    They see in Low Light, Infrared and UV, and send what they see to a Demon or to the guards.
+
+- name: Tanglefoot Flooring
+  group: environmental-defenses
+  cost: 1000
+  rarity: V. Expensive
+  counter: 'DV13, 1 min'
+  trigger: Someone steps onto the carpet.
+  numbers: 20 HP, ROF 1
+  summary: A carpet of nanowire that lowers your MOVE by 1d6.
+  text: |-
+    Nanowire hidden in a carpet that looks ordinary. It wraps around the target’s feet and legs and lowers their MOVE by 1d6, until the carpet is destroyed or they get off it.
+
+- name: Electrical Flooring
+  group: environmental-defenses
+  cost: 1000
+  rarity: V. Expensive
+  counter: 'DV13, 1 min'
+  trigger: Someone steps onto the grid.
+  numbers: 20 HP
+  summary: A floor that shocks you for 6d6, and again every Turn you stay on it.
+  text: |-
+    A grid wired into the floor that shocks the target for 6d6 damage to the body. Armor lowers it and isn’t ablated. It shocks them again at the end of each of their Turns until they get off the floor.
+
+- name: Laser Grid
+  group: environmental-defenses
+  cost: 5000
+  rarity: Luxury
+  counter: 'DV17, 5 min'
+  trigger: Someone steps into the area, or moves 2 m/yds inside it.
+  summary: Lasers that hit like a Very Heavy Melee Weapon.
+  text: |-
+    Lasers from the ceiling and the walls, in a tight pattern. Touching one is like being hit in the body with a Very Heavy Melee Weapon. If you’ve seen the grid, you can cross it with a DV17 Contortionist Check, and you touch a laser if you fail.
+
+- name: Tip-floor
+  group: environmental-defenses
+  cost: 1000
+  rarity: V. Expensive
+  counter: 'DV13, 1 min'
+  trigger: Someone steps onto it.
+  summary: Drops you into a pit unless you beat a DV15 Athletics Check.
+  text: |-
+    A counterweighted piece of floor that drops the target into a pit. A DV15 Athletics Check saves you from falling, and you don’t need the Check with a [Grapple Hand](/cyberpunk/cyberware/cyberarms/#grapple-hand) or a [Grapple Gun](/cyberpunk/gear/#grapple-gun) at hand. The bottom of the pit may have nanowire or spikes, for 6d6 damage to the body, lowered by armor.
+
+- name: Goop
+  group: environmental-defenses
+  cost: 1000
+  rarity: V. Expensive
+  counter: 'DV13, 1 min'
+  trigger: Someone steps into the spray area.
+  numbers: 10 HP, ROF 1
+  summary: Thick goo that lowers your MOVE by 2d6.
+  text: |-
+    Sprayers that cover the target’s feet and legs in thick goo, lowering their MOVE by 2d6 until the goop is destroyed or they get out of the area.
+
+- name: Ceiling/Wall Punchers
+  group: environmental-defenses
+  cost: 1000
+  rarity: V. Expensive
+  counter: 'DV13, 5 min'
+  trigger: Someone steps onto the grid.
+  numbers: 20 HP, ROF 1
+  summary: Steel rods that crush you for 6d6.
+  text: |-
+    Steel rods that slam down from the ceiling, or out of the wall, and crush whoever is under or between them for 6d6 damage to the body, lowered by armor.
+
+- name: Slip-floor
+  group: environmental-defenses
+  cost: 1000
+  rarity: V. Expensive
+  counter: 'DV13, 1 min'
+  trigger: Someone steps onto the spray area.
+  numbers: 10 HP
+  summary: "A slick floor: beat a DV15 Athletics Check or fall Prone."
+  text: |-
+    Sprayers that cover the floor in a very slippery liquid. Anyone who takes a Move Action in the area has to beat a DV15 Athletics Check or fall Prone.
+
+- name: Stun Panels
+  group: environmental-defenses
+  cost: 1000
+  rarity: V. Expensive
+  counter: 'DV13, 1 min'
+  trigger: Someone steps within 2 m/yds of a panel.
+  numbers: 5 HP. It hits a 10 m/yd by 10 m/yd square centered on the panel
+  summary: A blast of light and sound that damages eyes and ears for a minute.
+  text: |-
+    Wall panels made to look like art or whiteboards, which go off with a blast of blinding light and sound. Everyone in the area has to beat a DV15 Resist Torture/Drugs Check or suffer the Damaged Eye and Damaged Ear Critical Injuries (see CP:R page 188) for the next minute, without their Bonus Damage.
+
+- name: Sleep Gas Elevator
+  group: environmental-defenses
+  cost: 5000
+  rarity: Luxury
+  counter: 'DV17, 5 min'
+  trigger: Someone steps into the enclosed space.
+  numbers: 60 HP
+  summary: Seals the room and gasses everyone in it to sleep.
+  text: |-
+    Every opening of the space seals airtight, and the trap goes to the top of the Initiative Queue. On its Turn, everyone inside has to beat a DV13 Resist Torture/Drugs Check or fall Unconscious, until damage wakes them or someone uses their Action to wake them. You beat the trap by bringing its HP to 0 before everyone is out, or by disarming it some other way.

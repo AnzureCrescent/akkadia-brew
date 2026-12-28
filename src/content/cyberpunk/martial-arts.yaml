@@ -540,7 +540,7 @@
     requirement: Interface Rank 5 or higher. You have a Netrunner who is in your Neuroport.
     text: Once per turn, when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, you can boot out a target inside of your head with an additional +2 to Interface Checks, or if you have less than 0 humanity, you can roll twice on Interface Checks and take the better result.
   - name: Multitarget
-    requirement: It is your turn. You have an Integrated Netstation installed or have less than 0 Humanity. You successfully use a Quickhack on a target.
+    requirement: It is your turn. You have an Integrated Netstation installed or have less than 0 Humanity. You successfully use a [Quickhack](/cyberpunk/netrunning/quickhacks/) on a target.
     text: Once per turn, when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV15. If you succeed, you can spread the effects of the quickhack to another person for free. You must succeed an Interface Check to apply the quickhack, adding a +2 to the DV for each Self-ICE the target has, or an additional +4 if they have Experimental Self-ICE. If you have less than 0 Humanity when you succeed, and the DV you succeeded against was 19 or higher, you may add another target to spread to.
 
 - name: Fencing
@@ -2089,7 +2089,7 @@
     text: Once per Turn, when you fulfill this requirement, you may use the Martial Arts Special Move Resolution to attempt to beat a DV15. On a success, the next quickhack DV decreases -2.
   - name: Cybernetic Shutdown
     requirement: Cybertech 4 or higher. You hit the same target with two Martial Arts (Vudako) Attacks.
-    text: Once per Turn, when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV17. If you succeed, you are able to disable a cybernetic of your choice as the Cyberware Malfunction Quickhack.
+    text: Once per Turn, when you fulfill this requirement, you can use the Martial Arts Special Move Resolution to attempt to beat a DV17. If you succeed, you are able to disable a cybernetic of your choice as the [Cyberware Malfunction](/cyberpunk/netrunning/quickhacks/#cyberware-malfunction) Quickhack.
 
 - name: Way of the Distant Fist
   art: borg

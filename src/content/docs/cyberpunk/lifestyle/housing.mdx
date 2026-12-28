@@ -1,0 +1,28 @@
+---
+title: Housing
+description: The homes of Night City, with their rent, how many people and how much houseware each one holds, and what it’s like to sleep on the street.
+---
+
+import RealEstateTable from '~/components/cyberpunk/RealEstateTable.astro';
+
+{/* The table comes from REAL_ESTATE in src/lib/cyberpunk/hq.ts. */}
+
+## Real Estate
+
+<RealEstateTable full />
+
+<p class="ab-table-note">Slots are the room a home has for [houseware](/cyberpunk/lifestyle/houseware/#houseware), and HQ slots the room it has for a [Headquarters](/cyberpunk/headquarters/). HL is [Humanity Loss](/cyberpunk/humanity/#humanity-loss-long-term-environmental-effects) and HG is [Humanity Gain](/cyberpunk/humanity/#humanity-gain-long-term-environmental-effects), both each month.</p>
+
+A night in a Cube Hotel is 50eb (Costly).
+
+A crew that lives in its Headquarters can change these numbers with [Rent Reduction](/cyberpunk/headquarters/improvements/#rent-reduction) and [Expanded Living Quarters](/cyberpunk/headquarters/improvements/#expanded-living-quarters), and a [Cyberbed](/cyberpunk/lifestyle/houseware/#capsule-co-double-troubletm-cyberbedtm) fits one more person in a bedroom.
+
+## Living on the Street
+
+**Every night, unless you make a successful DV15 Endurance Check, sleeping on the street will leave you fatigued the next day (You have -2 to everything you attempt while fatigued).** Sleeping on the street is also asking for trouble. You have no security, heating, or electricity to speak of, and you can’t realistically have more things than you could carry at any given time. You wouldn’t be doing this if you owned a car.
+
+## Living on the Street in a Vehicle
+
+Living on the street is asking for trouble. Your vehicle requires fully enclosed glass to do this. You will have limited security unless your vehicle has a Security upgrade and Bulletproof windows. You have enough room to store your stuff, and with a bed, inflatable or otherwise, you can sleep comfortably. **Otherwise, unless you make a successful DV15 Endurance Check, sleeping in your car will leave you fatigued the next day (You have -2 to everything you attempt while fatigued).** You’ve got Electricity, but no Water unless your Vehicle is designed to be lived in. You can’t sleep in your car in Corporate, Executive, or Moderate Zones without being forced to leave at gunpoint by security forces. Either you park in the Combat Zone to sleep, or you stick to the city’s Outskirts.
+
+<p class="ab-table-note">Some of this is adapted from official Cyberpunk RED releases.</p>

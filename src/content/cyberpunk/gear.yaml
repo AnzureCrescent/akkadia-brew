@@ -515,6 +515,36 @@
   text: |-
     An entire vial of biotoxin can be smeared on any Light Melee Weapon as an Action. For the next 30 minutes after application, instead of dealing the weapon’s typical damage, anyone meat hit by the biotoxin-coated Light Melee Weapon must instead attempt to beat a DV15 Resist Torture/Drugs Check. Anyone who fails is dealt 3d6 damage directly to their HP. Their armor isn’t ablated because it wasn’t interacted with.
 
+- name: Delaying Compound
+  group: weapons-and-fighting
+  cost: 50
+  rarity: Costly
+  summary: A Vial of Poison or Biotoxin works a minute or an hour later
+  lore: |-
+    “Trust me, you don’t want to be in the same room with a person you just poisoned. With this little compound you can make sure you’re gone before that glass of wine you poured turns sour, so to speak.”
+  text: |-
+    If this compound is mixed with a [Vial of Poison](#vial-of-poison) or [Biotoxin](#vial-of-biotoxin) as an Action, the user can choose to delay the substance’s effects by either one minute or an hour after a target ingests, absorbs, or otherwise takes the poison into their body. Multiple applications do not stack.
+
+- name: Distilling Compound
+  group: weapons-and-fighting
+  cost: 100
+  rarity: Premium
+  summary: Raises the DV of a Vial of Poison or Biotoxin by 2
+  lore: |-
+    “Your average poison only goes so far, and a really tough operator can push through. Mix a little of this in before you apply your poison, and it’ll supercharge it.”
+  text: |-
+    You can mix it with a [Vial of Poison](#vial-of-poison) or a [Vial of Biotoxin](#vial-of-biotoxin) as an Action. The DV of its Resist Torture/Drugs Check is 2 higher. Using more than one on the same vial does nothing.
+
+- name: Osmosis Compound
+  group: weapons-and-fighting
+  cost: 50
+  rarity: Costly
+  summary: Lets you spread a poison on a surface, for the first person who touches it
+  lore: |-
+    “You can’t always rely on a poisoned dart or a toxic cocktail to get the job done. Mix this compound into your poison and you can slather it on a door handle, a toothbrush, or maybe, your enemy’s favorite gun.”
+  text: |-
+    If this compound is mixed with a [Vial of Poison](#vial-of-poison) or [Biotoxin](#vial-of-biotoxin) as an Action, the substance gains the ability to enter a person’s body through their skin. The poison can then be placed on a surface up to 2 square feet in size. The first meat being to touch that surface with a meat part of their body is affected by the poison. The poison lasts for up to 1 hour on the surface and can be washed away with water. A character can notice the presence of an Osmosis Compound Poison with a DV17 Perception Check. Multiple applications do not stack.
+
 - name: Weapon Mount
   group: weapons-and-fighting
   cost: 500

@@ -34,9 +34,9 @@ export const HELPS: { key: string; label: string }[] = [
 ];
 
 /**
- * The Real Estate table, from the catalog's Lifestyle & Housing. Only the columns a Headquarters needs:
- * the slots for houseware and the Humanity column wait for the housing rules. rent is null where a
- * Corp gives you the home.
+ * The Real Estate table, from the catalog's Lifestyle & Housing. /cyberpunk/lifestyle/housing/ shows all of
+ * it, and /cyberpunk/headquarters/ only the columns a Headquarters needs. rent is null where a Corp gives
+ * you the home.
  */
 export interface Home {
 	id: string;
@@ -46,30 +46,36 @@ export interface Home {
 	/** null where the table says N/A. */
 	inhabitants: number | null;
 	parking: number | null;
+	/** The Slots for houseware (src/content/cyberpunk/houseware.yaml). */
+	slots: number;
 	hqSlots: number;
+	/** What living there does to your Humanity, as the table writes it: HL is a loss and HG a gain. null where it says N/A. */
+	humanity: string | null;
 	corp: boolean;
 }
-const home = (name: string, rent: number | null, bedrooms: number, inhabitants: number | null, parking: number | null, hqSlots: number, corp = false): Home => ({
+const home = (name: string, rent: number | null, bedrooms: number, inhabitants: number | null, parking: number | null, slots: number, hqSlots: number, humanity: string | null, corp = false): Home => ({
 	id: slugify(name),
 	name,
 	rent,
 	bedrooms,
 	inhabitants,
 	parking,
+	slots,
 	hqSlots,
+	humanity,
 	corp,
 });
 export const REAL_ESTATE: Home[] = [
-	home('Living Homeless on the Streets', 0, 0, null, null, 0),
-	home('Cube Hotel', 500, 1, 1, 0, 0),
-	home('Cargo Container', 1000, 1, 1, 1, 0),
-	home('Studio Apartment', 1500, 1, 1, 3, 2),
-	home('Two Bedroom Apartment', 2500, 2, 2, 4, 3),
-	home('Upscale Conapt', 7500, 3, 3, 5, 4),
-	home('Luxury Penthouse', 15000, 4, 4, 6, 6),
-	home('Corporate Conapt', null, 2, 2, 1, 0, true),
-	home('Corporate Beaverville', null, 4, 4, 2, 2, true),
-	home('Beaverville Mansion', null, 5, 5, 4, 4, true),
+	home('Living Homeless on the Streets', 0, 0, null, null, 0, 0, '1d6 HL'),
+	home('Cube Hotel', 500, 1, 1, 0, 0, 0, '1d6 HL'),
+	home('Cargo Container', 1000, 1, 1, 1, 1, 0, '1d6/2 HL'),
+	home('Studio Apartment', 1500, 1, 1, 3, 3, 2, null),
+	home('Two Bedroom Apartment', 2500, 2, 2, 4, 4, 3, null),
+	home('Upscale Conapt', 7500, 3, 3, 5, 5, 4, '2d6 HG'),
+	home('Luxury Penthouse', 15000, 4, 4, 6, 6, 6, '3d6 HG'),
+	home('Corporate Conapt', null, 2, 2, 1, 0, 0, '2d6 HG', true),
+	home('Corporate Beaverville', null, 4, 4, 2, 2, 2, '2d6 HG', true),
+	home('Beaverville Mansion', null, 5, 5, 4, 4, 4, '3d6 HG', true),
 ];
 
 /** The rent with Rent Reduction: one row lower, skipping the Corp homes, and 100eb for a Cube Hotel. null if it can't apply. */

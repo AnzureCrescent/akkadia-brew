@@ -71,7 +71,7 @@ You need to keep a cool head while bullets fly, but you also need a sharp mind t
 
 ## Netrunner: Interface
 
-Netrunners can also Quickhack cyberware with Interface.
+Netrunners can also [Quickhack](/cyberpunk/netrunning/quickhacks/) cyberware with Interface.
 
 | From Rank | What you gain |
 | --- | --- |
@@ -130,6 +130,16 @@ Upon the effect’s expiration, the user must succeed on a DV21 Resist Torture/D
 
 **Critical:** This pharmaceutical is exceptionally volatile and difficult to stabilize. When a Medtech creates Norepinephrine, the number of doses produced is equal to half their Rank in the Pharmaceuticals field (rounded up).
 
+### Sedative
+
+**Cost per Dose:** 200eb (Medtech Synthesis)
+
+“Technically, I’m only supposed to sell this to licensed Medtechs for surgery purposes, but it’s not like I’m getting it from a legal vendor anyway. A dose of this’ll put a grown man into a stupor in seconds.”
+
+When administered a dose of Sedative by a Medtech, a willing target falls unconscious for 4 Hours. During this time, a Medtech who attempts a Treatment on the target gains a +2 Bonus to their Surgery Check.
+
+If administered to an unwilling target by a Medtech, the target must succeed a DV15 Resist Torture/Drugs Check or fall unconscious and be incapable of Actions for either 1 minute (20 Combat Rounds) or until they are awoken by taking damage or by an outside party taking an Action to rouse them.
+
 ### Syn-Blood Transfusion Kit
 
 **Cost per Dose:** 200eb (Medtech Synthesis)
@@ -141,6 +151,14 @@ Consumable Med-Gear. Can be applied by a non-Medtech character. Using this item 
 **Side Effect**
 
 If a character receives a transfusion from this kit more than twice in one month, they suffer a -2 penalty to all actions for the remainder of that month.
+
+### Veritas
+
+**Cost per Dose:** 200eb (Medtech Synthesis)
+
+“I made a lot of this stuff for Arasaka during the war. Torture is messy, and you don’t always get the information you’re looking for. With a little Veritas they’ll be talking in no time.”
+
+When administered a dose of Veritas by a Medtech, a target must make a DV17 Resist Torture/Drugs Check or be placed into a hazy, suggestive state for 10 Minutes. While in this state, the target has a hard time focusing and takes a -5 to Acting, Concentration, Conversation, Deduction, Human Perception, and Persuasion Checks.
 
 ## Exec: Company Medtech
 
