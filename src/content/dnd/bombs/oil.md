@@ -1,7 +1,7 @@
 ---
 name: Oil
 cost: 30 gp
-damage: d6 fire
+damage: d6 fire, once lit
 save: —
 ---
 

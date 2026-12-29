@@ -51,7 +51,7 @@ export const UPGRADE_FITS: Record<string, string[]> = {
 	'All sea vehicles except Submarines and Jetskis': but(SEA, 'Jetski'),
 	'All Bikes': ['Bike'],
 	'All Groundcars': ['Groundcar'],
-	'Aerozeps, AV-4s, Cabin Cruisers, Groundcars and Yachts': ['Aerozep', 'Aerodyne', 'Cabin Cruiser', 'Groundcar', 'Yacht'],
+	'Aerodynes, Aerozeps, Cabin Cruisers, Groundcars and Yachts': ['Aerodyne', 'Aerozep', 'Cabin Cruiser', 'Groundcar', 'Yacht'],
 	'Gyrocopters and Jetskis': ['Gyrocopter', 'Jetski'],
 	Bicycles: ['Bicycle'],
 };

@@ -272,7 +272,7 @@ const data = {
 			$('[data-can]').innerHTML = can
 				.map(({ b, i, k }) => {
 					const made = b.makes > 1 ? `${k} ${k === 1 ? say('brew', 'mezcla') : say('brews', 'mezclas')} (${k * b.makes})` : String(k);
-					return `<tr><td><a href="${b.href}">${esc(b.name)}</a><small class="ab-arecipes__meta">${esc(meta(b))}</small></td><td data-l="${say('Formula', 'Fórmula')}"><span class="ab-recipe-formula">${dots(b.formula)}</span></td><td class="ab-n" data-l="${say('DC · Time', 'CD · Tiempo')}">CD ${b.dc} · ${hours(b.hours)}</td><td class="ab-n" data-l="${say('You can make', 'Puedes hacer')}">${made}</td><td><button type="button" class="ab-arecipes__plan${picked === i ? ' is-on' : ''}" data-plan="${i}">${say('Plan', 'Planear')}</button></td></tr>`;
+					return `<tr><td><a href="${b.href}">${esc(b.name)}</a><small class="ab-arecipes__meta">${esc(meta(b))}</small></td><td data-l="${say('Formula', 'Fórmula')}"><span class="ab-recipe-formula">${dots(b.formula)}</span></td><td class="ab-n" data-l="${say('DC · Time', 'CD · Tiempo')}">${say('DC', 'CD')} ${b.dc} · ${hours(b.hours)}</td><td class="ab-n" data-l="${say('You can make', 'Puedes hacer')}">${made}</td><td><button type="button" class="ab-arecipes__plan${picked === i ? ' is-on' : ''}" data-plan="${i}">${say('Plan', 'Planear')}</button></td></tr>`;
 				})
 				.join('');
 		}

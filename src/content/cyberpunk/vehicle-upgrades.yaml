@@ -444,10 +444,10 @@
   rank: 1
   cost: 1000
   rarity: V. Expensive
-  fits: Aerozeps, AV-4s, Cabin Cruisers, Groundcars and Yachts
+  fits: Aerodynes, Aerozeps, Cabin Cruisers, Groundcars and Yachts
   summary: A bed, a toilet, a shower and a kitchen, or one more room
   text: |-
-    When installed in a Groundcar or AV-4, this upgrade adds a sleeping area with 1 bed, a toilet, a shower, and a small kitchen to the vehicle, turning it into a Kombi. When installed in a Cabin Cruiser, Yacht, or Aerozep, the upgrade instead adds one room to the vehicle.
+    When installed in a Groundcar or Aerodyne, this upgrade adds a sleeping area with 1 bed, a toilet, a shower, and a small kitchen to the vehicle, turning it into a Kombi. When installed in a Cabin Cruiser, Yacht, or Aerozep, the upgrade instead adds one room to the vehicle.
 
     **Requires a Heavy Chassis on Compact Groundcar and High Performance Groundcar.**
 

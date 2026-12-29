@@ -25,7 +25,7 @@ import { getEchoes } from './dnd/echoes';
 import { getGrafts } from './dnd/grafts';
 import { getMagicItems } from './dnd/magic-items';
 import { getSpells } from './dnd/spells';
-import { lookUp, NAMES, nameOf } from './es-tables.mjs';
+import { lookUp, mapPhrases, NAMES, nameOf } from './es-tables.mjs';
 import { normalizePath, stripBase, withBase } from './url';
 
 /** Whether a page is on the Spanish side. */
@@ -161,6 +161,13 @@ export function translator(pathname: string): (phrase: string, kind?: string) =>
 		const key = phrase.replace(/[‘’]/g, "'");
 		return (kind && nameOf(words, key, kind)) || (lookUp(words, key) ?? phrase);
 	};
+}
+
+/** A page's description, for link previews: its summary's HTML in Spanish, put together from its pieces like the page's own text. */
+export function describe(pathname: string, html: string): string {
+	const words = isEs(pathname) ? tableWords() : undefined;
+	const done = words ? mapPhrases(`<p>${html}</p>`, (phrase: string, isName?: boolean, kind?: string) => (isName || kind ? nameOf(words, phrase, kind) : lookUp(words, phrase))) : html;
+	return done.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 }
 
 /**

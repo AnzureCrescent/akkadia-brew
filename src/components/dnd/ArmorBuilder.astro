@@ -342,7 +342,7 @@ const order = ['Light', 'Medium', 'Heavy'] as const;
 			for (const w of worn) if (w.piece.ac) parts.push([w.piece.name, w.piece.ac]);
 			if (overlayMagic) {
 				const slot = worn.find((w) => w.slot.magic === 'ac')!.slot.label.toLowerCase();
-				parts.push([say(`magic ${slot}`, `${slot} mágico`), overlayMagic]);
+				parts.push([say(`magic ${slot}`, `${slot} mágica`), overlayMagic]);
 			}
 			parts.push([say('Dex', 'DES'), dexPart]);
 			if (shieldIn.checked) parts.push([say('shield', 'escudo'), 2]);
@@ -402,11 +402,11 @@ const order = ['Light', 'Medium', 'Heavy'] as const;
 			if (bulky.length) {
 				const n = bulky.length;
 				rules.push(
-					`${rule('bulky', `${say('Bulky', 'Voluminosa')} ×${n}`)} (${esc(list(names(bulky)))}): ${say(`subtract ${2 * n} from initiative rolls, and standing up from prone costs ${10 * n} extra feet. You can’t benefit from Concealed, and it can’t be hidden in plain sight.`, `resta ${2 * n} de tus tiradas de iniciativa, y levantarte cuando estás derribado cuesta ${10 * n} pies adicionales. No puedes beneficiarte de Concealed, y no se puede ocultar a plena vista.`)}`,
+					`${rule('bulky', `${say('Bulky', 'Voluminosa')} ×${n}`)} (${esc(list(names(bulky)))}): ${say(`subtract ${2 * n} from initiative rolls, and standing up from prone costs ${10 * n} extra feet. You can’t benefit from Concealed, and it can’t be hidden in plain sight.`, `resta ${2 * n} de tus tiradas de iniciativa, y levantarte cuando estás derribado cuesta ${10 * n} pies adicionales. No puedes beneficiarte de Oculta, y no se puede ocultar a plena vista.`)}`,
 				);
 				if (weak.length) {
 					rules.push(
-						`${rule('bulky', say('Strength too low', 'Fuerza demasiado baja'))} ${say('for', 'para')} ${esc(list(weak.map((w) => `${w.piece.name} (${w.piece.str})`)))}: ${say('speed −10 feet, Dexterity bonus to AC at most +3, and disadvantage on ability checks that use Dexterity', 'velocidad −10 pies, bonificador de Destreza a AC de +3 como máximo, y desventaja en las pruebas de característica que usen Destreza')}.`,
+						`${rule('bulky', say('Strength too low', 'Fuerza demasiado baja'))} ${say('for', 'para')} ${esc(list(weak.map((w) => `${w.piece.name} (${w.piece.str})`)))}: ${say('speed −10 feet, Dexterity bonus to AC at most +3, and disadvantage on ability checks that use Dexterity', 'velocidad −10 pies, bonificador de Destreza a la CA de +3 como máximo, y desventaja en las pruebas de característica que usen Destreza')}.`,
 					);
 				}
 				const climb = bulky.filter((w) => w.piece.str !== null && str < w.piece.str + 2);
@@ -440,10 +440,10 @@ const order = ['Light', 'Medium', 'Heavy'] as const;
 			const concealed = has('concealed');
 			if (concealed.length) {
 				if (bulky.length) {
-					rules.push(`${rule('concealed', say('Concealed', 'Oculta'))} (${esc(list(names(concealed)))}): ${say('no effect while you wear Bulky armor', 'sin efecto mientras llevas armadura Bulky')}.`);
+					rules.push(`${rule('concealed', say('Concealed', 'Oculta'))} (${esc(list(names(concealed)))}): ${say('no effect while you wear Bulky armor', 'sin efecto mientras llevas armadura Voluminosa')}.`);
 				} else if (concealed.length === worn.length) {
 					rules.push(
-						`${rule('concealed', say('Concealed', 'Oculta'))}: ${say('under your clothing, you appear to wear no armor unless an observer succeeds on a DC 15 Wisdom (Perception) check (with advantage if touching you)', 'debajo de tu ropa, parece que no llevas armadura, a menos que un observador tenga éxito en una prueba de Sabiduría (Percepción) DC 15 (con ventaja si te está tocando)')}.`,
+						`${rule('concealed', say('Concealed', 'Oculta'))}: ${say('under your clothing, you appear to wear no armor unless an observer succeeds on a DC 15 Wisdom (Perception) check (with advantage if touching you)', 'debajo de tu ropa, parece que no llevas armadura, a menos que un observador tenga éxito en una prueba de Sabiduría (Percepción) CD 15 (con ventaja si te está tocando)')}.`,
 					);
 				} else {
 					const open = worn.filter((w) => !w.piece.e.concealed);
@@ -455,7 +455,7 @@ const order = ['Light', 'Medium', 'Heavy'] as const;
 			const hard = has('hard');
 			if (hard.length) {
 				rules.push(
-					`${rule('hard', say('Hard', 'Dura'))} (${esc(list(names(hard)))}): ${say('you recover no levels of exhaustion on a long rest while wearing it, and it’s vulnerable to Sundering weapons', 'no recuperas niveles de agotamiento en un descanso largo mientras la llevas, y es vulnerable a las armas Sundering')}.`,
+					`${rule('hard', say('Hard', 'Dura'))} (${esc(list(names(hard)))}): ${say('you recover no levels of exhaustion on a long rest while wearing it, and it’s vulnerable to Sundering weapons', 'no recuperas niveles de agotamiento en un descanso largo mientras la llevas, y es vulnerable a las armas Quebradoras')}.`,
 				);
 			}
 			const cumbersome = has('cumbersome');
@@ -469,7 +469,7 @@ const order = ['Light', 'Medium', 'Heavy'] as const;
 					`${rule('visor', say('Visor', 'Visera'))} (${esc(head.piece.name)}${head.piece.e.visor === 'always' ? say(', always lowered', ', siempre bajada') : ''}): ${say('+1 AC and your face is hidden, but −2 AC against attacks from creatures you aren’t looking at directly or didn’t attack or target on your last turn, and disadvantage on Perception checks outside your direct field of view', '+1 a AC y tu cara queda oculta, pero −2 a AC contra los ataques de criaturas a las que no miras directamente o a las que no atacaste ni elegiste como objetivo en tu último turno, y desventaja en las pruebas de Percepción fuera de tu campo de visión directo')}.`,
 				);
 			} else if (head) {
-				rules.push(`${rule('visor', say('Visor', 'Visera'))} (${esc(head.piece.name)}): ${say('raised. Lower it as a bonus action for +1 AC', 'subida. Bájala como acción adicional para tener +1 a CA')}.`);
+				rules.push(`${rule('visor', say('Visor', 'Visera'))} (${esc(head.piece.name)}): ${say('raised. Lower it as a bonus action for +1 AC', 'subida. Bájala como acción adicional para tener +1 a la CA')}.`);
 			}
 			const beat = has('beatdown');
 			for (const w of beat) {
@@ -481,7 +481,7 @@ const order = ['Light', 'Medium', 'Heavy'] as const;
 			const heavyBody = worn.filter((w) => w.piece.structure === 'Heavy' && ['mesolay', 'overlay'].includes(w.slot.id));
 			if (heavyBody.length && !worn.some((w) => w.slot.id === 'underlay')) {
 				rules.push(
-					`<a href="${data.structures.Heavy.href}">${say('Heavy armor', 'La armadura pesada')}</a> ${say('needs an underlay to keep it from chafing', 'necesita un underlay para que no te roce')}.`,
+					`<a href="${data.structures.Heavy.href}">${say('Heavy armor', 'La armadura pesada')}</a> ${say('needs an underlay to keep it from chafing', 'necesita una capa interior para que no te roce')}.`,
 				);
 			}
 			$('[data-rules]').innerHTML = rules.length

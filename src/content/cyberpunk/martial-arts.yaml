@@ -1703,9 +1703,9 @@
   text: Using swords, spears and brawling with swift motions to carry momentum to your strikes Sanda (Wushu) may be an older, some might say outdated form of “Battle against themselves” or Taulu but Jet Li made it look cool as hell.
   moves:
   - name: Rapid Maneuvers
-    requirement: DV15 Martial arts Wushu check after performing two SUCCESSFUL melee, brawling or martial arts Wushu strikes to attempt ONE additional attack with the weapon you made the attacks with. You can strike multiple opponents but all attacks must hit to attempt the check.
+    requirement: DV15 Martial arts Sanda check after performing two SUCCESSFUL melee, brawling or martial arts Sanda strikes to attempt ONE additional attack with the weapon you made the attacks with. You can strike multiple opponents but all attacks must hit to attempt the check.
   - name: Takedown
-    requirement: DV15 Martial arts Wushu check after performing a successful Grapple you may take the THROW action for free knocking your opponent prone and dealing your BODY in damage bypassing armor directly to the foes health.
+    requirement: DV15 Martial arts Sanda check after performing a successful Grapple you may take the THROW action for free knocking your opponent prone and dealing your BODY in damage bypassing armor directly to the foes health.
 
 - name: Savate
   art: kick

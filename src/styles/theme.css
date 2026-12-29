@@ -1049,7 +1049,8 @@ h1#_top,
 	border-radius: 10px;
 	border-collapse: separate;
 	border-spacing: 0;
-	overflow: hidden;
+	/* A table wider than a phone scrolls sideways. */
+	overflow: auto hidden;
 	font-size: 0.9375rem;
 	line-height: 1.45;
 }
@@ -2286,6 +2287,12 @@ h1#_top,
 	}
 	.sl-markdown-content .ab-inv-table--gear .ab-gear__n[data-c='tier0']::before {
 		content: ' · Tier 0: ';
+	}
+	:lang(es) .sl-markdown-content .ab-inv-table--gear .ab-gear__n[data-c='carries']::before {
+		content: ' · carga ';
+	}
+	:lang(es) .sl-markdown-content .ab-inv-table--gear .ab-gear__n[data-c='tier0']::before {
+		content: ' · Grado 0: ';
 	}
 	.sl-markdown-content .ab-inv-table--gear .ab-gear__n small::before {
 		content: ' ';
@@ -6188,6 +6195,20 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 }
 .sl-markdown-content .ab-plan > * + * {
 	margin-top: 1rem;
+}
+.sl-markdown-content .ab-loadout__shared:not([hidden]) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	padding: 0.85rem 1rem;
+	border: 1px solid var(--ab-acc);
+	border-radius: 10px;
+}
+.sl-markdown-content .ab-loadout__shared > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-loadout__shared p {
+	flex-basis: 100%;
 }
 .sl-markdown-content .ab-plan__warn {
 	color: var(--ab-acc);

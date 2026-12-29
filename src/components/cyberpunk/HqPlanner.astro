@@ -80,6 +80,8 @@ const data = {
 		const home = () => D.homes.find((h) => h.id === homeSel.value) ?? D.homes[0];
 		/** The most Upgrades an improvement can have in this home. */
 		const most = (i: Imp) => (i.times === 'beds' ? home().beds : i.times === 'many' ? 20 : i.times);
+		/** The Upgrades that count here. A smaller home counts fewer, and going back to a bigger one brings the rest back. */
+		const upgraded = (p: Pick) => Math.max(0, Math.min(most(imp(p.id)), p.n));
 		const has = (id: string) => picks.some((p) => p.id === id);
 		/** Why it can't be added right now, or ''. */
 		const blocked = (i: Imp) => {
@@ -105,9 +107,9 @@ const data = {
 			} catch {}
 		};
 
-		const draw = () => {
+		/** typing: the row whose number box is being typed in. That box stays, so its cursor does too. */
+		const draw = (typing?: number) => {
 			const h = home();
-			for (const p of picks) p.n = Math.max(0, Math.min(most(imp(p.id)), p.n));
 			add.innerHTML =
 				'<option value="">Choose…</option>' +
 				D.improvements
@@ -121,17 +123,18 @@ const data = {
 			let slots = num(biz, 0, 12);
 			const rows = picks.map((p, k) => {
 				const i = imp(p.id);
+				const n = upgraded(p);
 				const bought = i.roles.filter((r) => p.r?.includes(r.role));
-				const ip = i.cost + p.n * i.up + bought.reduce((sum, r) => sum + r.cost, 0);
-				const s = (i.slot && !has(i.slot) ? 1 : 0) + (i.upSlot ? p.n : 0);
+				const ip = i.cost + n * i.up + bought.reduce((sum, r) => sum + r.cost, 0);
+				const s = (i.slot && !has(i.slot) ? 1 : 0) + (i.upSlot ? n : 0);
 				total += ip;
 				slots += s;
 				const max = most(i);
 				const control = !i.up
 					? '<span class="ab-plan__none">—</span>'
 					: max === 1
-						? `<label class="ab-hqplan__tick"><input type="checkbox" data-n="${k}"${p.n ? ' checked' : ''} /> ${i.up} IP</label>`
-						: `<label class="ab-num ab-hqplan__count"><input type="number" min="0" max="${max}" value="${p.n}" inputmode="numeric" data-n="${k}" aria-label="${i.name} upgrades" /><small>× ${i.up} IP${i.times === 'many' ? '' : `, up to ${max}`}</small></label>`;
+						? `<label class="ab-hqplan__tick"><input type="checkbox" data-n="${k}"${n ? ' checked' : ''} /> ${i.up} IP</label>`
+						: `<label class="ab-num ab-hqplan__count"><input type="number" min="0" max="${max}" value="${n}" inputmode="numeric" data-n="${k}" aria-label="${i.name} upgrades" /><small>× ${i.up} IP${i.times === 'many' ? '' : `, up to ${max}`}</small></label>`;
 				const roleTicks = i.roles
 					.map((r) => `<label class="ab-hqplan__tick"><input type="checkbox" data-role="${r.role}" data-pick="${k}"${bought.includes(r) ? ' checked' : ''} /> ${r.role}, ${r.cost} IP</label>`)
 					.join('');
@@ -142,7 +145,17 @@ const data = {
 					`<td class="ab-plan__drop"><button type="button" data-drop="${k}" aria-label="Remove ${i.name}">×</button></td></tr>`
 				);
 			});
-			$('[data-list]').innerHTML = rows.join('');
+			const list = $<HTMLTableSectionElement>('[data-list]');
+			if (typing == null) list.innerHTML = rows.join('');
+			else {
+				const next = document.createElement('tbody');
+				next.innerHTML = rows.join('');
+				[...list.rows].forEach((tr, k) =>
+					[...tr.cells].forEach((td, c) => {
+						if (k !== typing || !td.querySelector('input[type="number"]')) td.innerHTML = next.rows[k].cells[c].innerHTML;
+					}),
+				);
+			}
 			$('[data-empty]').hidden = picks.length > 0;
 			($('.ab-plan__list') as HTMLElement).hidden = picks.length === 0;
 
@@ -165,9 +178,9 @@ const data = {
 
 		load();
 		draw();
-		homeSel.addEventListener('change', draw);
-		crew.addEventListener('input', draw);
-		biz.addEventListener('input', draw);
+		homeSel.addEventListener('change', () => draw());
+		crew.addEventListener('input', () => draw());
+		biz.addEventListener('input', () => draw());
 		add.addEventListener('change', () => {
 			if (add.value) picks.push({ id: add.value, n: 0 });
 			draw();
@@ -177,8 +190,7 @@ const data = {
 			const t = e.target as HTMLInputElement;
 			if (t.dataset.n == null || t.type !== 'number') return;
 			picks[Number(t.dataset.n)].n = num(t, 0, Number(t.max));
-			draw();
-			box.querySelector<HTMLInputElement>(`[data-n="${t.dataset.n}"]`)?.focus();
+			draw(Number(t.dataset.n));
 		});
 		box.addEventListener('change', (e) => {
 			const t = e.target as HTMLInputElement;
@@ -188,7 +200,10 @@ const data = {
 				draw();
 				return;
 			}
-			if (t.dataset.n == null || t.type !== 'checkbox') return;
+			if (t.dataset.n == null) return;
+			// Leaving a number box shows the number that counts (typing 50 where 20 is the most).
+			if (t.type === 'number') t.value = String(upgraded(picks[Number(t.dataset.n)]));
+			if (t.type !== 'checkbox') return;
 			picks[Number(t.dataset.n)].n = t.checked ? 1 : 0;
 			draw();
 		});

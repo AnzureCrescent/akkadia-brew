@@ -715,7 +715,7 @@
       text: Fairly high base to hit for reasonable price, at least for a corp.
       upgrades:
         - name: Weapon Mount
-          text: Excellent Quality Heavy SMG with a Smartgun Link and a Drum Magazine. +2 to hit, already in its Combat Number.
+          text: Excellent Quality Heavy SMG with a Smartgun Link. +2 to hit, already in its Combat Number.
         - name: Advanced Combat AI
           text: Gain Combat Number of 14, and it tells friend from foe.
       weapons:

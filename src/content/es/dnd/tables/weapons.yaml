@@ -259,3 +259,5 @@
 "<1>Slashing.</1> The blow opens gaps in the target's defenses. The target's AC is reduced by 2 until the end of its next turn.": "<1>Cortante.</1> El golpe abre huecos en las defensas del objetivo. La CA del objetivo se reduce en 2 hasta el final de su próximo turno."
 "<1>Bludgeoning.</1> The blow is uniquely jarring. The target is <2>stunned</2> until the end of its next turn.": "<1>Contundente.</1> El golpe es especialmente violento. El objetivo queda <2>aturdido</2> hasta el final de su próximo turno."
 "<1>Piercing.</1> The blow leaves a deep, bleeding wound. The target loses 1d4 hit points at the start of each of its turns. A successful DC 15 Wisdom (Medicine) check stops the bleeding. Objects, constructs, and elementals are immune to this effect.": "<1>Perforante.</1> El golpe deja una herida profunda y sangrante. El objetivo pierde 1d4 puntos de golpe al inicio de cada uno de sus turnos. Una prueba exitosa de Sabiduría (Medicina) CD 15 detiene el sangrado. Los objetos, los autómatas y los elementales son inmunes a este efecto."
+"d6 fire, once lit": "d6 de fuego, al prenderse"
+"Damage: d6 fire, once lit": "Daño: d6 de fuego, al prenderse"

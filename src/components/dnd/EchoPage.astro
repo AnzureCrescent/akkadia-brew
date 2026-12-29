@@ -9,8 +9,8 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import EchoBlock from './EchoBlock.astro';
 import EchoLevel from './EchoLevel.astro';
-import { getEchoes } from '../../lib/dnd/echoes';
-import { isEs, translator } from '../../lib/es';
+import { echoInline, getEchoes } from '../../lib/dnd/echoes';
+import { describe, isEs, translator } from '../../lib/es';
 
 interface Props {
 	tier: string;
@@ -22,7 +22,7 @@ const { echoes, overviewHref } = await getEchoes();
 const echo = echoes.find((e) => e.tier.key === Astro.props.tier && e.anchor === Astro.props.echo)!;
 ---
 
-<StarlightPage frontmatter={{ title: tr(echo.name), description: tr(echo.summary.replace(/\*/g, '')), tableOfContents: false }}>
+<StarlightPage frontmatter={{ title: tr(echo.name), description: describe(Astro.url.pathname, echoInline(echo.summary)), tableOfContents: false }}>
 	<p class="ab-eyebrow">
 		<em>{es ? `Eco de Batalla de Grado ${echo.tier.tier}` : `Tier ${echo.tier.tier} Echo of Battle`}</em> · <a href={echo.tier.href}>{es ? `Ecos de Grado ${echo.tier.tier}` : echo.tier.title}</a> ·{' '}
 		<a href={overviewHref}>{isEs(Astro.url.pathname) ? 'Todos los ecos' : 'All echoes'}</a>

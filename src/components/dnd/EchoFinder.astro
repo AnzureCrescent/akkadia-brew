@@ -15,7 +15,7 @@ const { echoes, tiers } = await getEchoes();
 const groups = dnd.groups.filter((g) => g.type !== 'Switch');
 const switches = dnd.groups.filter((g) => g.type === 'Switch');
 
-// For each weapon, the rows (by position) of the echoes it can hold: { "axes/greataxe": [0, 4, ...] }.
+// For each weapon, the echoes it can hold, by their place in echoes (a row's data-i; the Spanish rows are in another order): { "axes/greataxe": [0, 4, ...] }.
 const fits: Record<string, number[]> = {};
 echoes.forEach((e, i) => {
 	for (const f of e.fits) (fits[`${f.weapon.group.id}/${f.weapon.slug}`] ??= []).push(i);
@@ -95,8 +95,8 @@ const searchText = (e: (typeof echoes)[number]) =>
 			</thead>
 			<tbody>
 				{
-					abc(echoes, (e) => e.name).map((e, i) => (
-						<tr data-i={i} data-tier={e.tier.tier} data-use={slugify(e.uses)} data-text={searchText(e)}>
+					abc(echoes, (e) => e.name).map((e) => (
+						<tr data-i={echoes.indexOf(e)} data-tier={e.tier.tier} data-use={slugify(e.uses)} data-text={searchText(e)}>
 							<td data-l="Echo">
 								<a class="ab-weapon-link" href={e.href}>
 									{e.name}
@@ -125,7 +125,7 @@ const searchText = (e: (typeof echoes)[number]) =>
 </div>
 
 <script>
-	import { searchable, t } from '../../lib/es-client';
+	import { searchable, t, typedWords } from '../../lib/es-client';
 
 	for (const root of document.querySelectorAll<HTMLElement>('.ab-efinder')) {
 		const { fits, forms } = JSON.parse(root.querySelector('[data-fits]')!.textContent || '{}') as {
@@ -144,7 +144,7 @@ const searchText = (e: (typeof echoes)[number]) =>
 		function draw() {
 			const holds = weapon.value ? new Set(fits[weapon.value] ?? []) : null;
 			const form = forms[weapon.value] ?? {};
-			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+			const words = typedWords(q.value);
 			let shown = 0;
 			for (const row of rows) {
 				const i = Number(row.dataset.i);

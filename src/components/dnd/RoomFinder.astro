@@ -99,7 +99,7 @@ const gives = (Object.keys(GIVES) as Give[]).filter((g) => rooms.some((r) => r.g
 			let n = 0;
 			const rank = (r: HTMLElement) => {
 				const mine = c && r.querySelector<HTMLElement>(`[data-for="${c}"]`);
-				return !mine ? 2 : mine.hasAttribute('data-home') ? 0 : 1;
+				return !mine ? 2 : mine.dataset.home === 'true' ? 0 : 1;
 			};
 			for (const r of rows) {
 				for (const y of r.querySelectorAll<HTMLElement>('[data-for]')) y.hidden = y.dataset.for !== c;

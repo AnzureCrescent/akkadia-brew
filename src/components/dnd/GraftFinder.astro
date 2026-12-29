@@ -175,7 +175,7 @@ const searchText = (r: (typeof rows)[number]) =>
 </div>
 
 <script>
-	import { searchable, t } from '../../lib/es-client';
+	import { searchable, t, typedWords } from '../../lib/es-client';
 
 	for (const root of document.querySelectorAll<HTMLElement>('.ab-gfinder')) {
 		const body = root.querySelector('tbody')!;
@@ -210,7 +210,7 @@ const searchText = (r: (typeof rows)[number]) =>
 		}
 
 		function draw() {
-			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+			const words = typedWords(q.value);
 			const top = max.value === '' ? Infinity : Number(max.value);
 			const shownIn = new Set<string>();
 			let shown = 0;

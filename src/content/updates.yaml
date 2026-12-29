@@ -6,6 +6,12 @@
 
 - date: 2026-12-28
   system: cyberpunk
+  title: Every big gun in the ACPA planner
+  link: /cyberpunk/acpa/planner/
+  note: "The planner has all 51 weapons that ask for BODY 11 or more: the ACPA swords, the railguns, the launchers and the machine guns. Put them in an arm or hold them, and the sheet you print has their ammo and quality."
+
+- date: 2026-12-28
+  system: cyberpunk
   title: Cube Hotels and Cargo Containers
   link: /cyberpunk/lifestyle/housing/#where-you-live
   note: "Your character has an address now. There are ten Cube Hotels and ten Cargo Container communities on the map, with what happened to each one since the Time of the Red. Choose one or roll for it. Four old bars are on the map near them, and Dogtown is bigger."

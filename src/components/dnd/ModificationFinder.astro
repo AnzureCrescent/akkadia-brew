@@ -18,20 +18,21 @@
 import { getDnd } from '../../lib/dnd/data';
 import { getForging, modCostParts, weaponDice, weaponState } from '../../lib/dnd/forging';
 import { fits, RANKS } from '../../lib/dnd/forge-fit';
-import { alphabetical } from '../../lib/es';
+import { alphabetical, translator } from '../../lib/es';
 
 const abc = alphabetical(Astro.url.pathname);
 interface Props {
 	kind: 'weapon' | 'armor';
 }
 const { kind } = Astro.props;
+const tr = translator(Astro.url.pathname);
 const forging = await getForging();
 const mods = (kind === "weapon" ? forging.weaponMods : forging.armorMods).slice().sort(
 	(a, b) => RANKS.indexOf(a.rank) - RANKS.indexOf(b.rank) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }),
 );
 const noun = kind === 'weapon' ? 'weapon' : 'armor';
 
-// Fits your weapon: for each weapon, the rows (by position) of the modifications it can take.
+// Fits your weapon: for each weapon, the modifications it can take, by their place in mods (a row's data-i; the Spanish rows are in another order).
 const dnd = kind === 'weapon' ? await getDnd() : undefined;
 const groups = dnd ? [...dnd.groups].sort((a, b) => a.order - b.order) : [];
 // Also each weapon's name and damage dice, for the damage line on rows that change the die.
@@ -40,7 +41,7 @@ for (const w of dnd?.weapons ?? []) {
 	const state = weaponState(w);
 	fitMap[`${w.group.id}/${w.slug}`] = {
 		fits: mods.flatMap((m, i) => (fits(state, m.fits, true) ? [i] : [])),
-		name: w.title,
+		name: tr(w.title),
 		...weaponDice(w),
 	};
 }
@@ -103,11 +104,11 @@ const plain = (html: string) =>
 		<span>What it does</span>
 	</div>
 	{
-		abc(mods, (m) => m.name).map((m, i) => (
+		abc(mods, (m) => m.name).map((m) => (
 			<details
 				class="ab-inv"
 				id={m.anchor}
-				data-i={i}
+				data-i={mods.indexOf(m)}
 				data-rank={m.rank}
 				data-steps={m.dieSteps || undefined}
 				data-text={plain(`${m.name} ${m.rank} ${m.requiresHtml ?? ''} ${m.costLabel ?? ''} ${m.summaryHtml} ${m.html}`)}
@@ -139,7 +140,7 @@ const plain = (html: string) =>
 
 <script>
 	import { damageChange } from '../../lib/dnd/forge-fit';
-	import { searchable, t } from '../../lib/es-client';
+	import { diceText, searchable, t } from '../../lib/es-client';
 
 	interface Fit {
 		fits: number[];
@@ -180,7 +181,7 @@ const plain = (html: string) =>
 					dmg.textContent = !picked
 						? ''
 						: change
-							? `${picked.name}: ${change.from} → ${change.to}`
+							? `${picked.name}: ${diceText(change.from)} → ${diceText(change.to)}`
 							: `${picked.name}: ${t("its damage isn't on the Damage Scaling", 'su daño no está en el Escalado de Daño')}`;
 				}
 			}

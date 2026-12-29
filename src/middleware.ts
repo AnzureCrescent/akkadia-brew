@@ -24,6 +24,14 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	// The sidebar and "On this page" show names too: the classes, the weapons, the feats.
 	const names = tableWords();
 	page = page.replace(/<nav (?:class="sidebar|aria-labelledby="starlight__on-this-page)[\s\S]*?<\/nav>/g, (nav) => mapPhrases(nav, (phrase: string) => nameOf(names, phrase)));
+	// The planners write their links from data in the page, so the addresses in it go to Spanish too.
+	page = page.replace(/<script[^>]*type="application\/json"[^>]*>[\s\S]*?<\/script>/g, (data) =>
+		data.replace(/(["'])([^"'#?\\\s]*)/g, (all, quote, href) => {
+			if (!href.startsWith(`${base}dnd/`)) return all;
+			const to = href.slice(base.length);
+			return known.has(to.replace(/\/$/, '')) ? `${quote}${base}es/${to}` : all;
+		}),
+	);
 	const html = page.replace(/<a\s[^>]*>/g, (tag) =>
 		/\shreflang=/.test(tag)
 			? tag

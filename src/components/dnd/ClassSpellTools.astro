@@ -59,7 +59,7 @@ const fromChips: [string, string][] = [
 </div>
 
 <script>
-	import { searchable, t } from '../../lib/es-client';
+	import { searchable, t, typedWords } from '../../lib/es-client';
 
 	const tools = document.querySelector<HTMLElement>('[data-ab-cspell-tools]');
 	if (tools) {
@@ -75,7 +75,7 @@ const fromChips: [string, string][] = [
 
 
 		function draw() {
-			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+			const words = typedWords(q.value);
 			// The Spirits chip shows the picked spirits' spells only.
 			const picked = (document.documentElement.dataset.abSpirits ?? '').split(' ').filter(Boolean);
 			for (const row of rows) {

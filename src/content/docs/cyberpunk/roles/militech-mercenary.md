@@ -200,7 +200,7 @@ Street Rats and Edgerunners start with the same things.
 
 **Outfit:** Agent, Lockpicking Kit, Binoculars, Comms Scanner / Music Player, Small Vial of Poison, Memory Chip, 60 m Rope
 
-**Cyberware:** Cybereye x2 (HL 7), Low Light / Infrared / UV x2 (HL 7). Total Humanity Loss: 14
+**Cyberware:** Cybereye x2 (HL 14), Low Light / Infrared / UV x2 (HL 6). Total Humanity Loss: 20
 
 ### Hustle
 

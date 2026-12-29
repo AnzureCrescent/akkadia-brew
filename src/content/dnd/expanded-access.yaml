@@ -43,8 +43,9 @@
   except_sources: [LL]
 
 - class: Voyager
-  rule: Every bard spell. The voyager’s own spell list is on its class pages.
+  rule: Every bard spell of 5th level or lower. The voyager’s own spell list is on its class pages.
   lists: [Bard]
+  max_level: 5
 
 - class: Witch
   rule: Every warlock spell, plus every spell with *hex* or *curse* in its name, except spells from VSS.

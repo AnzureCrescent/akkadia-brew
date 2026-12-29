@@ -260,7 +260,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 </div>
 
 <script>
-	import { t as say } from '../../lib/es-client';
+	import { diceText, t as say } from '../../lib/es-client';
 	import { apply, damageChange, fewestMaterials, fits, gp, inkTier, signed, TIER_VALUES, times, type ForgeState, type ModCondition, type ModGives } from '../../lib/dnd/forge-fit';
 
 	interface Item {
@@ -322,13 +322,16 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			const list = data.mods[kind];
 			const mine = labels.filter((l) => l.dataset.kind === kind);
 			const tick = (l: HTMLLabelElement) => l.querySelector('input')!;
+			// Martial and Exotic build on each other: Martial goes first, and an Exotic on top doesn't count against it.
+			const TIERS = ['Simple', 'Martial', 'Exotic'];
+			const tierOf = (l: HTMLLabelElement) => TIERS.indexOf(list[Number(l.dataset.i)].gives?.tier ?? '');
 			const stateWith = (picked: HTMLLabelElement[]) =>
-				picked.reduce((s, l) => apply(s, list[Number(l.dataset.i)].gives), item.state);
+				[...picked].sort((a, b) => tierOf(a) - tierOf(b)).reduce((s, l) => apply(s, list[Number(l.dataset.i)].gives), item.state);
 			for (let changed = true; changed; ) {
 				changed = false;
 				const picked = mine.filter((l) => tick(l).checked);
 				for (const l of picked) {
-					const others = picked.filter((o) => o !== l);
+					const others = picked.filter((o) => o !== l && (tierOf(l) < 0 || tierOf(o) < tierOf(l)));
 					if (!fits(stateWith(others), list[Number(l.dataset.i)].fits)) {
 						tick(l).checked = false;
 						changed = true;
@@ -353,7 +356,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 		function row(cells: string[], cls?: string) {
 			const tr = document.createElement('tr');
 			if (cls) tr.className = cls;
-			const heads = [say('Step', 'Paso'), say('Cost', 'Costo'), 'DC', say('Time', 'Tiempo')];
+			const heads = [say('Step', 'Paso'), say('Cost', 'Costo'), say('DC', 'CD'), say('Time', 'Tiempo')];
 			cells.forEach((c, i) => {
 				const td = document.createElement('td');
 				td.textContent = c;
@@ -521,7 +524,7 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 			stat.hidden = !change;
 			note.hidden = true;
 			note.replaceChildren();
-			if (change) $('[data-total-dmg]').textContent = change.to;
+			if (change) $('[data-total-dmg]').textContent = diceText(change.to);
 			if (item.state.kind !== 'weapon' || !picked.some((m) => m.dieSteps)) return;
 			const link = document.createElement('a');
 			link.href = data.scaling;
@@ -530,9 +533,8 @@ const modLabel = (m: (typeof weaponMods)[number]) => [`DC ${signed(m.dc)}`, m.co
 				steps === 0 ? 'The changes cancel out' : `${steps > 0 ? 'Up' : 'Down'} ${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'step' : 'steps'}`,
 				steps === 0 ? 'Los cambios se anulan' : `${steps > 0 ? 'Sube' : 'Baja'} ${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'paso' : 'pasos'}`,
 			);
-			const versatile = (s: string) => say(s, s.replace('versatile', 'Versatile'));
 			if (change) {
-				note.append(say(`Damage: ${change.from} → ${change.to}. ${moved} on the `, `Daño: ${versatile(change.from)} → ${versatile(change.to)}. ${moved} en el `), link, '.');
+				note.append(say(`Damage: ${change.from} → ${change.to}. ${moved} on the `, `Daño: ${diceText(change.from)} → ${diceText(change.to)}. ${moved} en el `), link, '.');
 			} else {
 				note.append(
 					say(`Damage: ${item.dice ?? 'this weapon’s damage'} isn’t on the `, `Daño: ${item.dice ?? 'el daño de esta arma'} no está en el `),

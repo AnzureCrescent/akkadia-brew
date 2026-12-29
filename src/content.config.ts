@@ -1,6 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
-import { file, glob } from 'astro/loaders';
+import { file as astroFile, glob } from 'astro/loaders';
 import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
 import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 import { parse } from 'yaml';
@@ -17,6 +17,26 @@ import { ARMOR_GROUPS, ARMOR_PLACES } from './lib/cyberpunk/armor-groups';
 import { FASHION_ITEMS } from './lib/cyberpunk/fashion-items';
 import { UPGRADE_FITS, UPGRADE_GROUPS, VEHICLE_KINDS } from './lib/cyberpunk/vehicle-groups';
 import { SECTIONS, TOOL_SECTIONS } from './lib/dnd/gear-sections';
+
+/**
+ * Astro's file() loader, for a YAML list. Astro's own only logs a file it can't read, and the site gets
+ * published with that list empty. This one reads it first and stops the build, saying which file and line.
+ */
+function file(path: string, options?: { parser: (raw: string) => Record<string, unknown>[] }): Loader {
+	const inner = options ? astroFile(path, options) : astroFile(path);
+	return {
+		...inner,
+		load: async (context) => {
+			try {
+				const list = (options?.parser ?? parse)(await readFile(new URL(path, context.config.root), 'utf-8'));
+				if (!Array.isArray(list)) throw new Error('it should be a list, with a - before each entry.');
+			} catch (error) {
+				throw new Error(`${path} can't be read: ${error instanceof Error ? error.message : error}`);
+			}
+			await inner.load(context);
+		},
+	};
+}
 
 const text = z.string().trim().min(1);
 // A cell can be written as a dash (—) to mean "none", just like in the brew.
@@ -1365,6 +1385,8 @@ export const collections = {
 			/** The Humanity Loss dice. */
 			hl: z.union([z.literal(0), z.string().regex(/^(\d+d6|1d6\/2 rounded (down|up))$/)]),
 			install: z.enum(['Mall', 'Clinic', 'Hospital', 'N/A']).optional(),
+			/** The Option Slots a Cybereye or Cyberaudio Option takes, when it isn't 1. The ACPA planner counts them. */
+			slots: z.number().int().min(0).optional(),
 			/** One line for the table. */
 			summary: text,
 			text,

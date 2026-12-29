@@ -52,6 +52,7 @@
 .scr-kiroshi.wide .pic{right:auto;width:13rem}.scr-kiroshi.wide{text-align:left}.scr-kiroshi.wide .tx{left:13.5rem;align-items:flex-start;padding-left:0}.scr-kiroshi.wide :is(.k,.f){position:static;margin:.6rem 0 0}.scr-kiroshi.wide .k{margin:0 0 .4rem}.scr-kiroshi.wide :is(.h,.s){max-width:none}.scr-kiroshi.wide .h b{display:inline;font-size:1.7rem}
 /* Ricky: bought the font at a gas station */
 .scr-ricky{background:#ffe100;color:#17110a;font-family:'Barlow Condensed'}
+a.scr-ricky:is(:link,:visited,:hover){color:#17110a;text-decoration:none}
 .scr-ricky .pic{inset:0 0 38% 0}.scr-ricky .pic img{object-position:60% 40%;filter:saturate(1.5) contrast(1.2)}
 .scr-ricky .tx{justify-content:flex-end;padding:.8rem}
 .scr-ricky .k{position:absolute;top:0;left:0;right:0;background:#d1121c;color:#fff;font:400 .86rem/1.2 'Bowlby One';padding:.5rem .8rem}

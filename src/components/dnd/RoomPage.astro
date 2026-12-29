@@ -11,7 +11,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import BuildCost from './BuildCost.astro';
 import { FOLLOWERS_PAGE, getBuildings, ROOM_KINDS, ROOMS_PAGE } from '../../lib/dnd/buildings';
 import { withBase } from '../../lib/url';
-import { isEs, translator } from '../../lib/es';
+import { describe, isEs, translator } from '../../lib/es';
 
 interface Props {
 	room: string;
@@ -21,10 +21,9 @@ const tr = translator(Astro.url.pathname);
 const { rooms, mods } = await getBuildings();
 const r = rooms.find((x) => x.anchor === Astro.props.room)!;
 const anyRoom = mods.filter((m) => !m.room.href);
-const plain = (h: string) => h.replace(/<[^>]+>/g, '');
 ---
 
-<StarlightPage frontmatter={{ title: tr(r.name), description: tr(plain(r.summaryHtml)), tableOfContents: false }}>
+<StarlightPage frontmatter={{ title: tr(r.name), description: describe(Astro.url.pathname, r.summaryHtml), tableOfContents: false }}>
 	<p class="ab-eyebrow">
 		<em>{tr(`${ROOM_KINDS[r.kind].name} room`)}</em> · <a href={withBase(ROOMS_PAGE)}>All rooms</a>
 	</p>

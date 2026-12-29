@@ -18,6 +18,7 @@
 #             Two in brackets for two prices.
 #   hl:       0 or the Humanity Loss dice, like 2d6 (the average is worked out), 1d6/2 rounded down or 1d6/2 rounded up
 #   install:  Mall, Clinic, Hospital or N/A, if it's decided
+#   slots:    the Option Slots a Cybereye or Cyberaudio Option takes, when it isn't 1 (its text says it too)
 #   summary:  one line for the table
 #   text:     the rules
 # Text can use *italics*, **bold** and links. Pieces show in the order they are in here, inside their group.
@@ -1000,6 +1001,7 @@
   cost: 100
   rarity: Premium
   hl: 1d6
+  slots: 3
   summary: Hides up to four pieces of chipware in your eye. Takes 3 slots.
   text: |-
     **Cybereye Option.** Compartment can conceal up to four pieces of chipware without a Check. Chipware can be easily removed as an Action by spinning the eye in its socket. **Requires a [Cybereye](#cybereye) and takes 3 Option Slots.**
@@ -1030,6 +1032,7 @@
   cost: 500
   rarity: Expensive
   hl: 1d6/2 rounded up
+  slots: 3
   summary: A Dartgun with one shot, hidden in your eye. Takes 3 slots.
   text: |-
     **Cybereye Option.** Dartgun Exotic Weapon, with only a single shot in the clip, concealed inside the Cybereye. **Requires a [Cybereye](#cybereye) and takes 3 Option Slots.**
@@ -1084,6 +1087,7 @@
   cost: 500
   rarity: Expensive
   hl: 1d6
+  slots: 2
   summary: No penalties from darkness, smoke or fog. Needs a pair, 2 slots in each.
   text: |-
     **Cybereye Option.** Reduces penalties imposed by darkness and other intangible obscurement, like smoke, fog, etc. to 0. User can distinguish hot meat from cold metal but cannot see through anything that could provide cover. **Requires two [Cybereyes](#cybereye), must be paired, and takes 2 Option Slots per Cybereye.**
@@ -1104,6 +1108,7 @@
   cost: 500
   rarity: Expensive
   hl: 1d6/2 rounded up
+  slots: 2
   summary: Records video and audio. Takes 2 slots.
   text: |-
     **Cybereye Option.** Camera in eye records video and audio to a standard Memory Chip or a linked Agent. **Requires a [Cybereye](#cybereye) and takes 2 Option Slots.**
@@ -1397,6 +1402,7 @@
   cost: 1000
   rarity: V. Expensive
   hl: 4d6
+  slots: 0
   summary: Antennae with room for up to 5 more Cyberaudio Options.
   text: |-
     **Borgware.** Twin flattened antennae protruding from the user's head improving their Cyberaudio Suite, sometimes referred to as "Rabbit Ears." User can install up to 5 additional Cyberaudio Options into their Cyberaudio Suite.

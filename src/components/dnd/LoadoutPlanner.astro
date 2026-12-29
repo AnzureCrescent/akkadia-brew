@@ -59,6 +59,12 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 		<div class="ab-builder__picks">
 			<a class="ab-builder__mini" href="#ab-loadout" data-mini aria-hidden="true" tabindex="-1"></a>
 
+			<div class="ab-loadout__shared" data-shared hidden>
+				<p data-shared-text></p>
+				<button type="button" class="ab-chip" data-shared-mine></button>
+				<button type="button" class="ab-chip" data-shared-keep></button>
+			</div>
+
 			<fieldset class="ab-builder__box">
 				<legend>Your character</legend>
 				<div class="ab-loadout__row">
@@ -201,6 +207,8 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 		// Only a level someone chose is saved, so the echoes' "Your level" isn't set to 1st behind their back.
 		let chosen = false;
 		let items: Item[] = [];
+		// The link holds another loadout or level than this device: nothing is saved over yours until you say so.
+		let shared = false;
 
 		const graftTier = (g: Graft, t: number) => g.tiers.find((x) => x.t === t) ?? g.tiers[0];
 		const nameOf = (it: Item) => (it.k === 'g' ? (byId.get(it.n)?.name ?? it.n) : it.n);
@@ -209,7 +217,7 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 		const countable = (it: Item) => it.k !== 'g' && it.t > 0;
 
 		// --- saving: the address, and this device ------------------------------------------------
-		const encode = () => items.map((it) => [it.k, it.t, it.q, it.a ? 1 : 0, it.n].join('.')).join('~');
+		const encode = (list = items) => list.map((it) => [it.k, it.t, it.q, it.a ? 1 : 0, it.n].join('.')).join('~');
 		function decode(raw: string) {
 			const out: Item[] = [];
 			for (const part of raw.split('~').filter(Boolean)) {
@@ -231,18 +239,22 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 			}
 			return out;
 		}
-		function load() {
+		/** own: leave the address out, and take what this device has saved. */
+		function load(own = false) {
 			const params = new URLSearchParams(location.search);
 			let stored: string | null = null;
-			let lv = 0;
+			let mine = 0;
 			try {
 				stored = localStorage.getItem(LOADOUT_KEY);
-				lv = Number(localStorage.getItem(LEVEL_KEY));
+				mine = Number(localStorage.getItem(LEVEL_KEY));
 			} catch {}
-			if (params.has('lv')) lv = Number(params.get('lv'));
-			chosen = lv >= 1 && lv <= 20;
+			const fits = (n: number) => n >= 1 && n <= 20;
+			const lv = !own && params.has('lv') ? Number(params.get('lv')) : mine;
+			chosen = fits(lv);
 			level = chosen ? lv : 1;
-			items = decode(params.has('i') ? (params.get('i') ?? '') : (stored ?? ''));
+			const kept = decode(stored ?? '');
+			items = !own && params.has('i') ? decode(params.get('i') ?? '') : kept;
+			shared = (kept.length > 0 && encode() !== encode(kept)) || (fits(mine) && level !== mine);
 		}
 		function save() {
 			const url = new URL(location.href);
@@ -250,6 +262,8 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 			if (items.length) url.searchParams.set('i', encode());
 			else url.searchParams.delete('i');
 			history.replaceState(null, '', url);
+			$('[data-shared]').hidden = !shared;
+			if (shared) return;
 			try {
 				if (chosen) localStorage.setItem(LEVEL_KEY, String(level));
 				if (items.length) localStorage.setItem(LOADOUT_KEY, encode());
@@ -409,12 +423,30 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 				.filter((i) => i.k === kindSel.value && t.startsWith(fold(i.n)))
 				.sort((a, b) => b.n.length - a.n.length)[0];
 		};
+		/** The versions of an item typed without saying which: "Longspike" is Longspike (Tier 2) and (Tier 3). */
+		const versionsOf = (typed: string) => {
+			const t = fold(typed);
+			return t && !knownFor(typed) ? data.known.filter((i) => i.k === kindSel.value && fold(i.n).startsWith(`${t} (`)).sort((a, b) => a.t - b.t) : [];
+		};
+		let setTier = false;
 		// A name of an item on the site sets its Tier.
 		nameIn.addEventListener('input', () => {
-			const match = knownFor(clean(nameIn.value));
+			const n = clean(nameIn.value);
+			const versions = versionsOf(n);
+			const match = knownFor(n) ?? (versions.length === 1 ? versions[0] : undefined);
 			if (match) tierSel.value = String(match.t);
+			// The Tier the last item set doesn't stay for the next one.
+			else if (setTier) tierSel.value = '1';
+			setTier = Boolean(match);
+			nameIn.setCustomValidity(
+				versions.length > 1 ? say(`There is more than one. Pick from the list: ${versions.map((v) => v.n).join(', ')}.`, `Hay más de uno. Elige de la lista: ${versions.map((v) => v.n).join(', ')}.`) : '',
+			);
 		});
-		kindSel.addEventListener('change', showAdd);
+		tierSel.addEventListener('change', () => (setTier = false));
+		kindSel.addEventListener('change', () => {
+			nameIn.setCustomValidity('');
+			showAdd();
+		});
 		levelSel.addEventListener('change', () => {
 			level = Number(levelSel.value);
 			chosen = true;
@@ -475,8 +507,23 @@ const json = JSON.stringify({ grafts, renames: GRAFT_RENAMES, kinds: KINDS, know
 				setTimeout(() => (btn.textContent = idle), 2500);
 			});
 		};
-		copier($<HTMLButtonElement>('[data-copy-text]'), text, say('Loadout copied', 'Loadout copiado'));
+		copier($<HTMLButtonElement>('[data-copy-text]'), text, say('Loadout copied', 'Equipamiento copiado'));
 		copier($<HTMLButtonElement>('[data-copy-link]'), () => location.href, say('Link copied', 'Enlace copiado'));
+
+		$('[data-shared-text]').textContent = say(
+			'This link has a different loadout from the one saved on this device. Yours is still saved.',
+			'Este enlace tiene un equipamiento distinto del que está guardado en este dispositivo. El tuyo sigue guardado.',
+		);
+		$('[data-shared-mine]').textContent = say('Go back to mine', 'Volver al mío');
+		$('[data-shared-keep]').textContent = say('Save this one instead', 'Guardar este en su lugar');
+		$('[data-shared-mine]').addEventListener('click', () => {
+			load(true);
+			update();
+		});
+		$('[data-shared-keep]').addEventListener('click', () => {
+			shared = false;
+			update();
+		});
 
 		load();
 		showAdd();

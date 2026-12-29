@@ -19,6 +19,11 @@ const data = {
 ---
 
 <div class="ab-forge ab-plan" data-ab-plan data-pagefind-ignore>
+	<div class="ab-loadout__shared" data-aside hidden>
+		<p data-aside-text></p>
+		<button type="button" class="ab-chip" data-aside-mine></button>
+		<button type="button" class="ab-chip" data-aside-keep></button>
+	</div>
 	<div class="ab-finder__tools">
 		<label class="ab-select"><span>Structure</span>
 			<select data-structure data-param="s" aria-label="Structure">
@@ -50,6 +55,7 @@ const data = {
 		<label class="ab-num"><span>Days already worked</span><input type="number" min="0" max="999" inputmode="numeric" placeholder="0" data-worked aria-label="Days already worked" /></label>
 		<label class="ab-num"><span>Characters working</span><input type="number" min="1" max="30" value="4" data-people aria-label="Characters working" /></label>
 	</div>
+	<p class="ab-table-note">When you tick something as built, its materials and days come out of these.</p>
 	<div class="ab-stats">
 		<div class="ab-stat"><b>Space Points</b><span data-points></span></div>
 		<div class="ab-stat"><b>Materials still needed</b><span data-need></span></div>
@@ -64,7 +70,9 @@ const data = {
 	import { t as say } from '../../lib/es-client';
 
 	interface Thing { id: string; name: string; href: string; points: number; gp: number; types: string; work: number; many?: boolean; room?: string }
-	interface Pick { id: string; done: boolean }
+	/** What ticking Built took out of the materials (of Tier 1 to 4) and the days, to give it back if it's unticked. */
+	interface Spent { h: number[]; w: number }
+	interface Pick { id: string; done: boolean; spent?: Spent }
 	const box = document.querySelector<HTMLElement>('[data-ab-plan]');
 	if (box) {
 		const D: { structures: Thing[]; rooms: Thing[]; value: number[] } = JSON.parse(box.querySelector('[data-plan-data]')!.textContent!);
@@ -83,10 +91,15 @@ const data = {
 		const inDays = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? say('day', 'día') : say('days', 'días')}`;
 		let picks: Pick[] = [];
 		let built = false;
+		let builtSpent: Spent | undefined;
+		// "Plan this one" opened another structure, and there's a plan saved: it isn't saved over until you say so.
+		let aside = false;
 
 		const save = () => {
+			$('[data-aside]').hidden = !aside;
+			if (aside) return;
 			try {
-				localStorage.setItem(KEY, JSON.stringify({ s: sSel.value, b: from.value, f: free.value, r: picks, d: built, p: people.value, w: worked.value, h: haves.map((i) => num(i, 0, 9999)) }));
+				localStorage.setItem(KEY, JSON.stringify({ s: sSel.value, b: from.value, f: free.value, r: picks, d: built, x: builtSpent, p: people.value, w: worked.value, h: haves.map((i) => num(i, 0, 9999)) }));
 			} catch {}
 		};
 		const fillFrom = (keep: string) => {
@@ -95,19 +108,32 @@ const data = {
 			from.innerHTML = `<option value="">${say('Nothing yet', 'Nada todavía')}</option>` + l.map((x) => `<option value="${x.id}">${x.name} (${x.points})</option>`).join('');
 			from.value = l.some((x) => x.id === keep) ? keep : '';
 		};
-		const load = () => {
+		/** own: leave the address out, and open the plan this device has saved. */
+		const load = (own = false) => {
 			const asked = new URLSearchParams(location.search).get('s');
-			if (asked && structure(asked)) {
+			let v = null;
+			try {
+				v = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+			} catch {}
+			aside = false;
+			if (!own && asked && structure(asked) && asked !== v?.s) {
 				sSel.value = asked;
+				const mine = structure(v?.s);
+				aside = Boolean(mine && (v.r?.length || v.d || v.b || v.w || v.h?.some(Boolean)));
+				if (mine)
+					$('[data-aside-text]').textContent = say(
+						`You have another plan saved on this device: ${mine.name}. It stays saved, and this new one isn’t saved yet.`,
+						`Tienes otro plan guardado en este dispositivo: ${mine.name}. Sigue guardado, y este nuevo todavía no lo está.`,
+					);
 				return fillFrom('');
 			}
 			try {
-				const v = JSON.parse(localStorage.getItem(KEY) ?? 'null');
 				if (v) {
 					if (structure(v.s)) sSel.value = v.s;
 					if (D.rooms.some((r) => r.id === v.f)) free.value = v.f;
 					picks = (v.r ?? []).filter((p: Pick) => D.rooms.some((r) => r.id === p.id));
 					built = !!v.d;
+					builtSpent = v.x;
 					people.value = v.p || '4';
 					worked.value = v.w ?? '';
 					haves.forEach((i, k) => (i.value = v.h?.[k] ? String(v.h[k]) : ''));
@@ -124,7 +150,9 @@ const data = {
 			const kind = was?.room || s.room || '';
 			$('[data-free-box]').hidden = kind !== 'any';
 			const freeId = kind === 'any' ? free.value : kind;
-			const used = (freeId ? room(freeId).points : 0) + picks.reduce((n, p) => n + room(p.id).points, 0);
+			// A room you can only have once isn't paid for when the structure gives it. It's back if you change your mind.
+			const mine = picks.map((p, i) => ({ ...p, i })).filter((p) => p.id !== freeId || room(p.id).many);
+			const used = (freeId ? room(freeId).points : 0) + mine.reduce((n, p) => n + room(p.id).points, 0);
 			const left = s.points - used;
 			add.innerHTML =
 				`<option value="">${say('Choose…', 'Elige…')}</option>` +
@@ -147,7 +175,7 @@ const data = {
 			$('[data-list]').innerHTML =
 				line(s, sGp, sDays, built, -1, was ? `<small>${say('From a', 'Desde:')} ${was.name.toLowerCase()}</small>` : '') +
 				(freeId ? `<tr><td><a href="${room(freeId).href}">${room(freeId).name}</a></td><td data-l="${say('Materials', 'Materiales')}">${say('Free', 'Gratis')}</td><td data-l="${say('Work', 'Trabajo')}">—</td><td data-l="${say('Followers', 'Seguidores')}">${room(freeId).points}</td><td></td><td></td></tr>` : '') +
-				picks.map((p, i) => line(room(p.id), room(p.id).gp, room(p.id).work, p.done, i)).join('');
+				mine.map((p) => line(room(p.id), room(p.id).gp, room(p.id).work, p.done, p.i)).join('');
 
 			const warn = $('[data-warn]');
 			warn.hidden = left >= 0;
@@ -158,7 +186,7 @@ const data = {
 			$('[data-points]').textContent = `${used} ${say('of', 'de')} ${s.points}`;
 			$('[data-crew]').textContent = String(used);
 
-			const todo = picks.filter((p) => !p.done).map((p) => room(p.id));
+			const todo = mine.filter((p) => !p.done).map((p) => room(p.id));
 			const gp = (built ? 0 : sGp) + todo.reduce((n, t) => n + t.gp, 0) - haves.reduce((n, i) => n + num(i, 0, 9999) * D.value[Number(i.dataset.have)], 0);
 			const days = Math.max(0, (built ? 0 : sDays) + todo.reduce((n, t) => n + t.work, 0) - num(worked, 0, 999));
 			$('[data-need]').textContent = gp > 0 ? `${count(gp)} ${say('of Tier', 'de Grado')} ${tier}` : say('None', 'Ninguno');
@@ -166,6 +194,31 @@ const data = {
 			const n = num(people, 1, 30);
 			$('[data-each-label]').textContent = n === 1 ? say('You spend', 'Gastas') : say('Each of you spends', 'Cada uno gasta');
 			$('[data-each]').textContent = `${Math.ceil(days / n)} ${say('DT', 'TL')}`;
+		};
+		const put = (i: HTMLInputElement, n: number) => (i.value = n ? String(n) : '');
+		/** Takes what something cost out of the materials brought and the days worked: the biggest Tiers that fit first, then one more to cover the rest. */
+		const spend = (gp: number, days: number): Spent => {
+			const h = haves.map((i) => num(i, 0, 9999));
+			const took = h.map(() => 0);
+			const worth = (k: number) => D.value[k + 1];
+			let owed = gp;
+			for (let k = h.length - 1; k >= 0; k--) {
+				took[k] = Math.min(h[k], Math.floor(owed / worth(k)));
+				owed -= took[k] * worth(k);
+			}
+			const more = owed > 0 ? h.findIndex((n, k) => n > took[k]) : -1;
+			if (more >= 0) took[more]++;
+			haves.forEach((i, k) => put(i, h[k] - took[k]));
+			const w = Math.min(days, num(worked, 0, 999));
+			put(worked, num(worked, 0, 999) - w);
+			return { h: took, w };
+		};
+		const giveBack = (s?: Spent) => {
+			if (s) {
+				haves.forEach((i, k) => put(i, num(i, 0, 9999) + (s.h[k] ?? 0)));
+				put(worked, num(worked, 0, 999) + s.w);
+			}
+			return undefined;
 		};
 		const change = () => {
 			draw();
@@ -187,8 +240,16 @@ const data = {
 			const t = e.target as HTMLInputElement;
 			if (!t.matches('[data-done]')) return;
 			const i = Number(t.dataset.done);
-			if (i < 0) built = t.checked;
-			else picks[i].done = t.checked;
+			if (i < 0) {
+				const s = structure(sSel.value)!;
+				const was = structure(from.value);
+				builtSpent = t.checked ? spend(s.gp - (was?.gp ?? 0), s.work - (was?.work ?? 0)) : giveBack(builtSpent);
+				built = t.checked;
+			} else {
+				const r = room(picks[i].id);
+				picks[i].spent = t.checked ? spend(r.gp, r.work) : giveBack(picks[i].spent);
+				picks[i].done = t.checked;
+			}
 			change();
 		});
 		box.addEventListener('click', (e) => {
@@ -201,13 +262,25 @@ const data = {
 			if (t.closest('[data-reset]')) {
 				picks = [];
 				built = false;
+				builtSpent = undefined;
 				from.value = '';
 				for (const i of [...haves, worked]) i.value = '';
 				change();
 			}
 		});
 		document.addEventListener('ab-pay', draw);
+		$('[data-aside-mine]').textContent = say('Go back to mine', 'Volver al mío');
+		$('[data-aside-keep]').textContent = say('Save this one instead', 'Guardar este en su lugar');
+		$('[data-aside-mine]').addEventListener('click', () => {
+			load(true);
+			change();
+		});
+		$('[data-aside-keep]').addEventListener('click', () => {
+			aside = false;
+			change();
+		});
 		load();
+		$('[data-aside]').hidden = !aside;
 		draw();
 	}
 </script>

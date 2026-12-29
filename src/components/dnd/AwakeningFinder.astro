@@ -26,6 +26,10 @@
  */
 import { getAwakenings } from '../../lib/dnd/awakenings';
 import { getGrafts } from '../../lib/dnd/grafts';
+import { translator } from '../../lib/es';
+
+/** Names the scripts write or search: the race picked, its groups. */
+const tr = translator(Astro.url.pathname);
 
 const { groups, races, awakenings } = await getAwakenings();
 const names = Object.fromEntries(groups.map((g) => [g.key, g.name]));
@@ -37,6 +41,7 @@ const grants = awakenings.filter((a) => a.countsAs);
 const graftData = await getGrafts();
 const graftGrants = graftData.families.filter((f) => f.countsAs);
 
+const noAccents = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase();
 const plain = (html: string) =>
 	html
 		.replace(/<[^>]+>/g, ' ')
@@ -71,7 +76,7 @@ const rules = [
 ].join('\n');
 ---
 
-<div class="ab-awk-race" data-ab-awk-race data-names={JSON.stringify(names)} hidden data-pagefind-ignore>
+<div class="ab-awk-race" data-ab-awk-race data-names={JSON.stringify(Object.fromEntries(Object.entries(names).map(([k, n]) => [k, tr(n)])))} hidden data-pagefind-ignore>
 	<div class="ab-select">
 		<label for="ab-awk-q">Your race</label>
 		<div class="ab-combo" data-combo>
@@ -97,10 +102,10 @@ const rules = [
 							id={`ab-awk-o-${i}`}
 							aria-selected="false"
 							data-id={r.key}
-							data-name={r.name}
+							data-name={tr(r.name)}
 							data-base={r.baseKey}
 							data-groups={r.groups.join(' ')}
-							data-text={r.name.toLowerCase().replace(/[’‘]/g, "'")}
+							data-text={noAccents([...new Set([tr(r.name), r.name])].join(' '))}
 						>
 							<span>{r.name}</span>
 							<small translate="no">{r.groups.filter((k) => !forEveryone.has(k)).map((k) => names[k]).join(', ')}</small>
@@ -321,7 +326,7 @@ const rules = [
 }
 
 <script>
-	import { t } from '../../lib/es-client';
+	import { plain, t, typedWords } from '../../lib/es-client';
 
 	// With the class, so the selector can never match <html> (which carries data-ab-awk).
 	const box = document.querySelector<HTMLElement>('.ab-awk-race[data-ab-awk-race]');
@@ -349,7 +354,7 @@ const rules = [
 		function filter() {
 			// With the picked race's name still in the box, list everything.
 			const text = q.value.trim() === (picked()?.dataset.name ?? '') ? '' : q.value;
-			const words = text.toLowerCase().replace(/[’‘]/g, "'").split(/\s+/).filter(Boolean);
+			const words = typedWords(plain(text));
 			for (const o of opts) o.hidden = !words.every((w) => (o.dataset.text ?? '').includes(w));
 			none.hidden = shown().length > 0;
 			const current = picked();
@@ -452,7 +457,7 @@ const rules = [
 			table.hidden = yours === 0;
 			empty.hidden = yours > 0;
 			const n = rows.length;
-			count.textContent = yours === n ? `${n} awakening${n === 1 ? '' : 's'}` : t(`${yours} of ${n} shown`, `${yours} de ${n}`);
+			count.textContent = yours === n ? t(`${n} awakening${n === 1 ? '' : 's'}`, `${n} ${n === 1 ? 'despertar' : 'despertares'}`) : t(`${yours} of ${n} shown`, `${yours} de ${n}`);
 		}
 
 		tools?.addEventListener('click', (e) => {

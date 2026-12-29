@@ -113,6 +113,8 @@
 .rac-jobs p{padding:.6rem .6rem .2rem}.rac-jobs button{padding:.5rem .6rem}
 .rac-who{grid-template-columns:4.6rem minmax(0,1fr) auto;gap:.5rem .7rem}.rac-photo{grid-row:1;height:5.6rem;padding:.3rem}
 .rac-info{grid-column:1/-1}
+/* A regular's button says their name, so it goes under it. */
+.rac-who[data-person] .rac-photo{grid-row:1/3}.rac-who[data-person] h4{grid-column:2/-1;align-self:end}.rac-who[data-person] [data-rent]{grid-column:2/-1;justify-self:start;align-self:start}
 .rac-cart{grid-template-columns:minmax(0,1fr);padding:.5rem .6rem}.rac-cart ul{gap:.3rem}.rac-cart li{padding-left:.4rem;font-size:.9375rem}.rac-cart li [data-see]{padding-left:.4rem;font-size:.9375rem}.rac-cart li [data-drop]{min-width:1.7rem}
 .rac-cart p{display:flex;align-items:baseline;gap:.5rem;width:auto;min-height:0}.rac-cart p b{font-size:1.2rem}
 }
