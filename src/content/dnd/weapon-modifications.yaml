@@ -15,7 +15,7 @@
 #              masterwork (true). Leave it out when anything fits.
 #   gives      what it changes that another modification's requirement looks at (for the planner):
 #              tier, add / remove (properties), masterwork, damage { from, to }, weighted
-#   summary    one line for the table (Claude's words)
+#   summary    short line that goes in the table
 #   text       the rules, in Markdown
 # The rules are Claude's English rewrite of the server's Spanish document; see the Project doc
 # "Akkadia Brew - D&D crafting".

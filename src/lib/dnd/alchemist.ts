@@ -16,7 +16,7 @@ import { inlineMarkdown, ordinal } from './feats';
 
 /**
  * The bombs an alchemist can learn as a formula, each with what it adds to the damage, in a line. These are
- * the 20 from the book (the user's decision, 2026-12-15): the Flash, Triggered and Sticky bombs have to be
+ * the 20 from the book: the Flash, Triggered and Sticky bombs have to be
  * brewed or bought. The bombs a field of study grants (Painkiller, Arcano, Shrapnel with bearings, Black Powder,
  * Slime, Venom) are on that field's page. A bomb added to the site doesn't join by itself.
  */

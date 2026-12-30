@@ -5,13 +5,8 @@
 #   name:     as in the brew. Names must be different from each other.
 #   level:    the alchemist level it needs. Leave it out if there is none.
 #   field:    the Field of Study it needs, such as Venomsmith. Leave it out if there is none.
-#   summary:  one line for the table (Claude's words); *italics* work.
+#   summary:  short line that goes in the table, *italics* work here
 #   text:     the rules (Markdown: paragraphs, "- " lists, tables, *italics*, **bold**, [links](/dnd/...)).
-#
-# Changed from the book on purpose (the user's decisions, 2026-12-15): the three "Alchemy of" discoveries open
-# a kind of brew instead of a few potions the class already brews; Syringe gives a save; Recycled Potions takes
-# only reagent potions; Fire Brand grows with alchemist levels; Dynamo Charger recharges on a long rest.
-# Poisoner and Advanced Poisoner brew the server's poisons by their price instead of the book's ten.
 
 - name: Advanced Poisoner
   level: 13

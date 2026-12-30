@@ -86,7 +86,7 @@
 # One per sin (the seven of Limbus Company, plus Madness and Angst), named as humors.
 #   sin, color   the sin it carries and its color
 #   keywords     a few short traits
-#   lore         how the sin feels, as a state of mind (Claude's words; edit freely)
+#   lore         what the sin feels like in your head, this one can be changed freely
 #   corruption   how a creature that gives in too far starts to look or act (flavor only)
 
 - name: Choler

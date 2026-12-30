@@ -1,5 +1,5 @@
 /**
- * The ACPA sheet, in the look of the user's own (red lines, black headings, white and pale rows). It returns HTML, so
+ * The ACPA sheet, like the pdf ACPA sheet (the trooper one): red lines, black headings, white and pale rows. It returns HTML, so
  * the catalogue (at build time) and the planner (in the browser) draw the same sheet. CSS: .ab-dsheet and .ab-asheet,
  * theme.css sections 26 and 27.
  */

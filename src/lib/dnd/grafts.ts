@@ -196,7 +196,6 @@ async function load(): Promise<GraftData> {
 			};
 			if (row.areas.length === 0) problems.push(`${at}: the slot "${g.slot}" names no part of the body the site knows.`);
 			if (g.counts_as) {
-				// The user's rules: only grafts that take a loadout slot (Tier I and up), and never a cybernetic graft or a symbiote.
 				const group = groupNames.find((n) => slugify(n.name) === slugify(g.counts_as!));
 				if (!group || group.everyone) problems.push(`${at} counts as "${g.counts_as}", which isn't an awakening group in src/content/dnd/awakening-groups.yaml (General can't be one).`);
 				else if (tier === 0) problems.push(`${at} counts as ${group.name}, but a Tier 0 graft takes no loadout slot, so it can't open a group.`);

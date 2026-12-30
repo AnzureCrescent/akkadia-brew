@@ -113,7 +113,7 @@
 
 - id: panda-pal
   photo: panda.jpg
-  source: "Pablo Stanley, lummi.ai, AI-made"
+  source: "Ai, picture by Pablo Stanley, got it from lummi ai"
   layout: top
   pages: [cyberpets, headquarters]
   brand:
@@ -176,7 +176,7 @@
 
 - id: calmora
   photo: pill.jpg
-  source: "Automattic theme Goodskin, AI-made (Midjourney)"
+  source: "midjourney, no dont know from who, stop asking, comes with goodskin theme from automattic"
   layout: top
   pages: [cyberware]
   brand:

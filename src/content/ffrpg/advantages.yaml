@@ -1,7 +1,7 @@
 # Advantages and Disadvantages from Final Fantasy RPG 3rd edition, Chapter 2 (the book's words).
 # Shown on /ffrpg/advantages-and-disadvantages/ by src/components/ffrpg/TraitTable.astro (see src/lib/ffrpg/traits.ts).
 # name: as the book has it. points: the cost line without "Points". kind: advantage or disadvantage.
-# summary: one line for the table (Claude's words). text: the rules, in Markdown.
+# summary: short line that goes in the table. text: the rules, in Markdown.
 
 - name: "Adroit"
   kind: advantage

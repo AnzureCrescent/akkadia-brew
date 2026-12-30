@@ -82,7 +82,6 @@ grafts:
     book: HB
     tags: [Utility]
     effect: A port for plugging into machines and networks, with wireless and AR vision. Some grafts need one.
-    # Added for the site from the user's notes (2026-12-08).
     text: |
       An interface for connecting a person to machines. Datajacks are relatively common among the populace, at least among those who can afford one. The port may be obviously visible, such as an open socket on the side of the head, or more discreet, such as a small jack hidden by artificial skin.
 

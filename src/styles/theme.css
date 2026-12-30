@@ -4159,8 +4159,7 @@ html[data-ab-horseman='death'] .ab-horsemen tr[data-horseman-row='death'] td {
 	break-inside: avoid;
 }
 /* Warlock: the pact boon buttons at the top of the Pact Boons page (<PactBoons />). Each card has
-   its pact's colour (section 1) on its top edge and a small animation behind the text, chosen by
-   the user from three each (2026-12-10): the Cloak's shadow wisps rise from the bottom, the Doll's
+   its pact's colour (section 1) on its top edge and a small animation behind the text: the Cloak's shadow wisps rise from the bottom, the Doll's
    thread stitches itself along the bottom, the Shield's ward rings ripple out, and the Steed's glow
    beats like hooves (four beats, then a rest). The picked card (aria-current="true") gets its
    colour all round and a tint; the others fade back a little. Movement only plays when the device
@@ -6532,7 +6531,7 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 
 /* 23. Cyberpets (Cyberpets.astro): the ab-inv table of section 20, with the pets in two groups, and the
    sheet each row opens to (PetSheet.astro). The sheet follows the server's own cyberpet sheets, in the yellow of
-   the header's stripe (the user's pick over red): bars with black letters, thin lines and cyan text. */
+   the cyberpet header's stripe (maybe will change on the future): bars with black letters, thin lines and cyan text. */
 .sl-markdown-content .ab-inv-table--pets .ab-inv-row {
 	grid-template-columns: minmax(10rem, 1.15fr) 6rem minmax(7.5rem, 0.85fr) 3rem 2.75rem minmax(0, 1.9fr);
 }
@@ -6970,7 +6969,7 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	display: none;
 }
 
-/* 25. Cyberpunk weapons (WeaponTable.astro). Closed, a weapon is a row of the user's weapon sheet, with a red header and
+/* 25. Cyberpunk weapons (WeaponTable.astro). Closed, a weapon is a row with a red header and
    lines, white cells and a black bar with its features: those colours are the sheet's, not the site's. Open, its stat
    block (.ab-gunsheet) takes the row's place: the name and the description beside the picture, and the labelled numbers
    and rules in two columns under them. The attachments, the ammunition and the gear (AttachmentTable.astro,
@@ -7480,7 +7479,7 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 }
 
 /* 26. Cyberpunk drone catalogue (DroneCatalogue.astro, DroneSheet.astro): a row per drone with its picture, and the
-   sheet in the look of the user's own, whose colours aren't the site's. */
+   sheet, whose colours aren't the site's. */
 .sl-markdown-content .ab-inv-table--drones .ab-inv-row {
 	grid-template-columns: 7rem minmax(9rem, 1fr) 6.5rem minmax(0, 1.5fr);
 	align-items: center;

@@ -7,7 +7,7 @@
 #   needs      for "What can I cook?": the main ingredients it needs, from fresh, meat, fish,
 #              catalyst, essence and ration ("material" lines don't count: any ingredient will do)
 #   hours, dc  its crafting time and DC
-#   summary    one line for the table (Claude's words)
+#   summary    short line that goes in the table
 #   text       what it does, in Markdown. The Uncommon Feasts (Empowering, Wondrous, Superb,
 #              Legendary) and the Meat Feasts share one text in the brew, with each one's numbers
 #              written in here.

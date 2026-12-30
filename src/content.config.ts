@@ -355,7 +355,7 @@ const modification = z.strictObject({
 	dc: z.number().int(),
 	fits: z.array(modCondition).optional(),
 	gives: modGives.optional(),
-	/** One line for the table (Claude's words). *Italics* work. */
+	/** Short line that goes in the table. *Italics* work here. */
 	summary: text,
 	/** The rules, in Markdown. */
 	text: text,
@@ -896,7 +896,7 @@ export const collections = {
 			name: text,
 			/** The brew's prerequisite line, without "Prerequisite:". */
 			prerequisite: text.optional(),
-			/** One line for the table (Claude's words). */
+			/** Short line that goes in the table. */
 			summary: text,
 			/** For the "Works with" filter: keys of WORKS_WITH in src/lib/dnd/invocations.ts. */
 			affects: z.array(text).optional(),
@@ -919,7 +919,7 @@ export const collections = {
 			level: z.number().int().min(5).max(20).optional(),
 			/** The Field of Study it needs, if any (FIELDS in src/lib/dnd/alchemist.ts). */
 			field: z.enum(['Apothecary', 'Dynamo Engineer', 'Mad Bomber', 'Mutagenist', 'Ooze Rancher', 'Venomsmith', 'Xenoalchemist']).optional(),
-			/** One line for the table (Claude's words). *Italics* work. */
+			/** Short line that goes in the table. *Italics* work here. */
 			summary: text,
 			/** The rules, in Markdown. */
 			text: text,
@@ -1199,7 +1199,7 @@ export const collections = {
 			kind: z.enum(['advantage', 'disadvantage']),
 			/** The cost line without "Points": "2 to 5", "1, 2, 4, or 5". */
 			points: text,
-			/** One line for the table (Claude's words). */
+			/** Short line that goes in the table. */
 			summary: text,
 			/** The rules, in Markdown (the book's words). */
 			text: text,

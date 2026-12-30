@@ -128,7 +128,6 @@ spells:
     attack_save: None
     damage_effect: Summoning (CR 12 elemental or fey avatar)
     summary: Meet an ancient elemental or fey spirit and, once you're its champion, call it as an avatar of CR 12 or lower.
-    # Text from the user (2026-12-10). Punctuation fixed: "Druidic." and "(no action required by you)."
     text: |
       You commune with an ancient elemental or fey, the one that most resembles the totem you used for a material component as interpreted via ancient traditions. If you have not already become one of the spirit's champions, this spell only lets you mentally communicate with the spirit for the duration. You perceive this as a meeting with the spirit that occurs in the spirit's home realm. If you can convince it that you are worthy of being one of its champions before the spell ends (DM's discretion), you gain the ability to summon it using that totem as a material component when casting the spell.
 

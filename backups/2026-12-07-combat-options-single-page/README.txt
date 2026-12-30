@@ -17,6 +17,6 @@ How to go back to this version
        src/lib/dnd/combat.ts
   3. Undo the small additions in src/content.config.ts (the dndCombatOptions collection),
      src/route-middleware.ts and src/pages/dnd/weapons/[group]/[weapon].astro,
-     or ask Claude to do it.
+     or put the old files back by hand.
 
 Nothing in this backups folder is part of the website: the site is only built from src/ and public/.

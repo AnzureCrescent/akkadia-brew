@@ -10,7 +10,7 @@
 #                  filters, and an invocation named in it ("Hero's Steed invocation") is linked.
 #                  Pacts joined by "or" or a comma mean any one of them.
 #                  [label](/dnd/...) links and *italics* work.
-#   summary:       one line for the table (Claude's words); *italics* work.
+#   summary:       short line that goes in the table, *italics* work here
 #   affects:       optional, for the "Works with" filter: any of cantrips, free-spells, mystic-arcanum,
 #                  skills, or a damage type (acid, cold, fire, force, lightning, necrotic, poison,
 #                  psychic, radiant, thunder). See WORKS_WITH in src/lib/dnd/invocations.ts.
@@ -234,7 +234,6 @@
 
 - name: "Signature Move"
   prerequisite: "Pact of the Blade feature or Pact of the Trigger feature"
-  # The brew: "Pact of the Blade invocation or Pact of the Trigger invocation"; "feature" at the user's request (2026-12-10).
   summary: "Once per short rest, an area or lunging attack with your pact weapon (Dexterity save); a slot adds damage."
   affects: [mystic-arcanum]
   text: |
@@ -261,8 +260,6 @@
     Once you use this invocation, you must finish a short or long rest before you can use it again.
 
 - name: "Steely Negotiator"
-  # The brew: "If you already have proficiency you instead add 1d6 bonus to the check". The bonus is
-  # Sight of Distant Truths' at the user's request (2026-12-10).
   summary: "Proficiency in Insight and Persuasion, or a bonus die on the ones you already have."
   affects: [skills]
   text: |
@@ -271,8 +268,6 @@
     The bonus die increases to a d6 at 9th level.
 
 - name: "Superb Athleticism"
-  # The brew: "If you already have proficiency you instead add 1d6 bonus to the check". The bonus is
-  # Sight of Distant Truths' at the user's request (2026-12-10).
   summary: "Proficiency in Acrobatics and Athletics, or a bonus die on the ones you already have."
   affects: [skills]
   text: |
@@ -482,7 +477,7 @@
 
 - name: "Reach of the Infinite"
   prerequisite: "5th level, Pact of the Chain feature or Pact of the Doll feature"
-  # The brew joins these pacts with a comma; "or" at the user's request (2026-12-10).
+  # The brew joins these pacts with a comma;
   summary: "Cast your spells from your familiar while you can see it, up to 60 feet away."
   text: |
     As long as your familiar is within your sight, you can cast spells originating from it to a range of 60 feet. Your familiar must use its reaction to deliver the spell when you cast it. If the spell requires an attack roll, you use your attack modifier for the roll.
@@ -540,14 +535,13 @@
 
 - name: "Loyal Steed"
   prerequisite: "7th level, Pact of the Steed feature, Hero's Steed invocation"
-  # Hero's Steed added to the brew's prerequisite at the user's request (2026-12-10): it only works with it.
   summary: "Your Hero's Steed is immune to being charmed and frightened and has advantage on Wisdom saves."
   text: |
     When you activate your Hero's Steed invocation, the summoned creature is immune to the charmed and frightened conditions and has advantage on Wisdom saving throws.
 
 - name: "Loyal Transposition"
   prerequisite: "7th level, Pact of the Chain feature or Pact of the Doll feature"
-  # The brew joins these pacts with a comma; "or" at the user's request (2026-12-10).
+  # The brew joins these pacts with a comma, again
   summary: "Swap places with your familiar within 100 feet, as an action or when you take damage."
   text: |
     As long as your familiar is within 100 feet of you, you can switch places with it as an action on your turn or as a reaction when you take damage. You can use this feature a number of times equal to your Charisma modifier (minimum of 1). You regain all expended uses when you finish a long rest.
@@ -588,7 +582,6 @@
 
 - name: "Swift Steed"
   prerequisite: "7th level, Pact of the Steed feature, Hero's Steed invocation"
-  # Hero's Steed added to the brew's prerequisite at the user's request (2026-12-10): it only works with it.
   summary: "Your Hero's Steed moves 5 feet faster and has advantage on Dexterity checks and saves."
   text: |
     When you activate your Hero's Steed invocation, the summoned creature's movement speeds are increased by 5 feet, and it has advantage on Dexterity checks and Dexterity saving throws.
@@ -687,7 +680,6 @@
     Once you cast the spell from your Pact Weapon, the bound spell is expended and you must bind a spell into your weapon again. When a spell is cast from your weapon using this invocation, it always costs an action (or one of your attacks), even if cost an action or bonus action before. Additionally, if you choose to bind a new spell within your Pact Weapon while it is already bound with spell, the previous spell is wasted.
 
 - name: "Tiamat's Bargain"
-  # The brew: "When you use a breath style feature". Reworded at the user's request (2026-12-10).
   prerequisite: "9th level, Chromatic patron"
   # The brew: "9th level, Any Draconic-Themed Patron (Any Chromatic)". Patron types since 2026-12-10.
   summary: "Your breath weapon can copy any chromatic dragon's, and your patron's resistance can change after each long rest."
@@ -710,7 +702,7 @@
 
 - name: "Witchblade"
   prerequisite: "9th Level, Pact of the Blade feature or Pact of the Trigger feature"
-  # The brew joins these pacts with a comma; "or" at the user's request (2026-12-10).
+  # The brew joins these pacts with a comma, again and again
   summary: "After you cast a warlock spell or score a critical hit with your pact weapon, attack again as a bonus action."
   text: |
     If you cast a Warlock spell or score a critical hit with your Pact Weapon during your turn, you can use your bonus action to make one additional attack with your Pact Weapon.
@@ -842,7 +834,7 @@
 
 - name: "Lifedrinker"
   prerequisite: "12th level, Pact of the Blade feature or Pact of the Trigger feature"
-  # The brew joins these pacts with a comma; "or" at the user's request (2026-12-10).
+  # The brew joins these pacts with a comma, im repeating myself, i think you know why
   summary: "Your pact weapon deals extra necrotic damage equal to your Charisma modifier."
   affects: [necrotic]
   text: |
@@ -858,7 +850,7 @@
 
 - name: "Secrets of the Pact Keeper"
   prerequisite: "12th level, Pact of the Tome feature or Pact of the Hourglass feature"
-  # The brew joins these pacts with a comma; "or" at the user's request (2026-12-10).
+  # The brew joins these pacts with a comma;
   summary: "After each long rest, gain three skill or tool proficiencies, or expertise in one."
   affects: [skills]
   text: |
@@ -893,7 +885,6 @@
 
 - name: "Esoterica Pansophical"
   prerequisite: "15th level, Pact of the Tome feature"
-  # The brew: "until 7 days have passed". Seven long rests at the user's request (2026-12-10).
   summary: "One more Pact Magic slot, and swap warlock spells (sometimes an invocation) after each long rest."
   text: |
     Your Pact Tome has become filled with secrets forgotten by even the most ancient of beings. Your number of Pact Magic spell slots increases by one, and at the end of each long rest, you can replace 1d4 Warlock spells you know with other Warlock spells of the same level. Alternatively, if you roll a 4 on the d4, you can choose to switch one of your Eldritch Invocations for another (aside from this one). If the new invocation you are choosing has a level prerequisite, then the invocation you are losing must be of an equal prerequisite level or higher. Once you switch invocations this way, you cannot do so again until you finish seven long rests. However, you may still replace Warlock spells.
@@ -923,8 +914,6 @@
     You can cast *nondetection* at will without expending a spell slot or requiring components, but you can only target yourself when you do so.
 
 - name: "Noble Phantasm"
-  # The brew names laserllama's Eldritch Blade and an Enchanted Blade invocation the server removed. At the user's
-  # request (2026-12-10): "your pact weapon", and Single Target's second half is Favored Servant's type.
   prerequisite: "15th level, Pact of the Blade or Pact of the Trigger feature"
   summary: "Gather power with your pact weapon, then spend a Mystic Arcanum on a huge attack of 10d6 or more."
   affects: [mystic-arcanum]
@@ -1086,7 +1075,7 @@
 - name: "Fog Form"
   prerequisite: "18th level, Water patron"
   # The brew: "18th level, Any water themed patron". Patron types since 2026-12-10.
-  # The brew has ordainment of lava here and ordainment of mist under Magma Form; swapped at the user's request (2026-12-10).
+  # ordainments, mist is for fog form and lava is for magma form, the brew had them backwards, remember that
   summary: "Your 9th-level Mystic Arcanum can cast *ordainment of mist*."
   affects: [mystic-arcanum]
   patrons: [water]
@@ -1096,7 +1085,6 @@
 - name: "Magma Form"
   prerequisite: "18th level, Fire patron"
   # The brew: "18th level, Any fire themed patron". Patron types since 2026-12-10.
-  # Swapped with Fog Form's spell at the user's request (2026-12-10).
   summary: "Your 9th-level Mystic Arcanum can cast *ordainment of lava*."
   affects: [mystic-arcanum]
   patrons: [fire]

@@ -75,8 +75,8 @@ export const WORKS_WITH: { key: string; label: string; damage?: boolean }[] = [
 /**
  * Patron types, like Pokémon types: each patron has one or two, and an invocation's prerequisite
  * asks for a type ("Water patron", "Air or Storm patron") instead of a named patron. These are the
- * "Patron type" filter's options (an invocation's patrons: field), A to Z. Settled with the user on
- * 2026-12-10; add a type here only when the user adds one.
+ * "Patron type" filter's options (an invocation's patrons: field), A to Z.
+ * remember, add a type here ONLY for new types
  */
 export const PATRON_TYPES: { key: string; label: string }[] = [
 	'Air',
