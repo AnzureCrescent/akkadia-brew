@@ -1,8 +1,8 @@
 # The cyberware, on the pages of /cyberpunk/cyberware/, one page per category. Each row opens to its rules.
 # See src/lib/cyberpunk/cyberware.ts. Enhancements are in cyberware-enhancements.yaml.
 #   name:     the cyberware
-#   type:     where it goes: fashionware, neuroport, neural-foundation, neuralware, chipware or speedware (all five
-#             show on the neuralware page), optics-foundation or cyberoptics (both on the cyberoptics page),
+#   type:     where it goes: fashionware, neuroport, neural-foundation, neuralware, chipware, speedware or rageware
+#             (all six show on the neuralware page), optics-foundation or cyberoptics (both on the cyberoptics page),
 #             audio-foundation or cyberaudio (both on the cyberaudio page), internal, external,
 #             arm-foundation, cyberarm or cyberfinger (all three on the cyberarms page),
 #             leg-foundation or cyberleg (both on the cyberlegs page), cyberlimb (shows on the cyberarms,
@@ -304,18 +304,6 @@
   summary: Connect to access points from 2 m/yds farther.
   text: |-
     **Neuralware Option.** Increases the range from which you can connect to an access point by +2 m/yds. Stacks with [Range Upgrade](/cyberpunk/netrunning/cyberdecks/#range-upgrade).
-
-- name: Berserk Implant
-  type: neuralware
-  install: Clinic
-  cost: 1000
-  rarity: V. Expensive
-  hl: 2d6
-  summary: Ignore Seriously and Mortally Wounded for a minute, once an hour.
-  text: |-
-    Hormone regulation implant designed to improve the user’s fight or flight response.
-
-    **Neuralware Option.** This implant induces a powerful adrenaline rush on command. When activated as an Action, the user ignores the effects of the Seriously and Mortally Wounded Wound States for 60 seconds (20 Rounds) with one exception: Mortally Wounded Characters must still make Death Saves. After the activation period expires, the implant cannot be activated again for 1 hour.
 
 - name: Braindance Recorder
   type: neuralware
@@ -870,6 +858,36 @@
     **Neuralware Option.** Speedware that provides short boosts of highly improved reaction time.
 
     When activated as an Action, the user adds +3 to any Initiative Roll they make in the next minute, after which Sandevistan cannot be activated again for an hour. Only a single piece of Speedware can be installed into a user at a time. Requires [Neural Link](#neural-link).
+
+- name: Berserk Implant
+  type: rageware
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: Ignore Seriously and Mortally Wounded for a minute, once an hour.
+  text: |-
+    Hormone regulation implant designed to improve the user’s fight or flight response.
+
+    **Neuralware Option. Rageware.** This implant induces a powerful adrenaline rush on command. When activated as an Action, the user ignores the effects of the Seriously and Mortally Wounded Wound States for 60 seconds (20 Rounds) with one exception: Mortally Wounded Characters must still make Death Saves. After the activation period expires, the implant cannot be activated again for 1 hour. Only a single piece of Rageware can be installed into a user at a time.
+
+- name: Biotechnica “Ariel” Berserk Prototype
+  type: rageware
+  install: Hospital
+  cost: 250000
+  rarity: Super Luxury
+  hl: 8d6
+  summary: Heal 10 HP and a Critical Injury every Turn for a minute, for 2d6 Humanity Loss each time.
+  text: |-
+    Hormone regulation implant designed to improve the user’s fight or flight response. Constantly reconstructs the user’s body while active, causing excruciating agony. Product was deemed too damaging to the psyche to use, but a few were still created.
+
+    **Neuralware Option. Rageware. Requires 2 Neuralware Option Slots.** This implant induces a powerful adrenaline rush on command. When activated as an Action, the user takes 2d6 Humanity Loss, gains 2 MOVE and ignores the effects of the Seriously and Mortally Wounded Wound States for 60 seconds (20 Rounds) with one exception: Mortally Wounded Characters must still make Death Saves.
+
+    While this effect is active, at the start of the user’s Turn, one of their Critical Injuries is treated for good, they regain 10 Hit Points, and their [Skin Weave](/cyberpunk/cyberware/external/#skin-weave) or [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor) of any kind is repaired by 1 SP on both the body and head. If the user is Mortally Wounded, they make their Death Save before any of this happens.
+
+    After the activation period expires, the implant cannot be activated again for 1 hour. If the user has less than +14 to Resist Torture/Drugs, they are counted as Seriously Wounded while under the effects of this Cyberware, which cannot be negated by any Cyberware or Drugs, this implant included.
+
+    Only a single piece of Rageware can be installed into a user at a time. It works alongside Speedware.
 
 - name: Basic Kiroshi Optics
   type: optics-foundation

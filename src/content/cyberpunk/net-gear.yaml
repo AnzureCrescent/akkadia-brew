@@ -246,7 +246,7 @@
   summary: Add your Interface Rank to hacking Agents with a Breacher.
   lore: A modern take on an ancient hacking tool.
   text: |-
-    Cyberdeck Hardware Option. A Crunch Whistle connects a Netrunner’s Cyberdeck to a [Breacher](/cyberpunk/gear/#breacher), allowing them to add their Interface Rank to Electronics/Security Tech Checks made to hack Agents.
+    Cyberdeck Hardware Option. A Crunch Whistle connects a Netrunner’s Cyberdeck to a [Breacher](/cyberpunk/gear/#breacher), allowing them to add their Interface Rank to Electronics/Security Tech Checks made to [hack Agents](/cyberpunk/netrunning/hacking-agents/).
 
 - name: Defense Sequencer
   group: hardware

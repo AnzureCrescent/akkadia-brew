@@ -82,7 +82,7 @@
   text: |-
     New hardwired connections create a full loop of ultraviolence, adrenaline, and dopamine that starts with a bite and ends with a fright.
 
-    **Cyberware Jaw Enhancement.** A frenzy reinforcer pushes the limits of risk and reward, driving users to rip, tear, and eat. During combat, whenever the user’s jaws roll a dismembered body part critical injury against a meat part, they can choose to devour it. Devoured body parts are destroyed in the process. The user takes 1d6 Healing and equivalent Humanity Loss. Roll 2d6 instead if under the effects of Berserker or a Berserker Module.
+    **Cyberware Jaw Enhancement.** A frenzy reinforcer pushes the limits of risk and reward, driving users to rip, tear, and eat. During combat, whenever the user’s jaws roll a dismembered body part critical injury against a meat part, they can choose to devour it. Devoured body parts are destroyed in the process. The user takes 1d6 Healing and equivalent Humanity Loss. Roll 2d6 instead if under the effects of [Berserker](/cyberpunk/drugs/#berserker) or any Rageware.
 
 - name: Venom Channel
   fits: [Vampyres, Combat Jaw, Cybersnake]

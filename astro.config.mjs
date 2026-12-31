@@ -588,6 +588,7 @@ export default defineConfig({
 								{ label: 'Netrunning rules', slug: 'cyberpunk/netrunning' },
 								{ label: 'Interface Abilities', slug: 'cyberpunk/netrunning/interface-abilities' },
 								{ label: 'Quickhacks', slug: 'cyberpunk/netrunning/quickhacks' },
+								{ label: 'Hacking Agents', slug: 'cyberpunk/netrunning/hacking-agents' },
 								{ label: 'Cyberdecks and Programs', slug: 'cyberpunk/netrunning/cyberdecks' },
 								{ label: 'NET Architectures', slug: 'cyberpunk/netrunning/net-architectures' },
 							],

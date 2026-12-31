@@ -105,9 +105,9 @@
 
     An Excellent Quality Agent gives +3 to Library Search instead of +2. A Poor Quality one malfunctions whenever you roll a Critical Failure on a Check you make with it, and you have to use an Action to fix it before you can use it again. The same goes for an [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent).
 
-- name: Segotari Doble Agent
+- name: Segotari Double Agent
   group: agents
-  cost: 500
+  cost: 50
   rarity: Costly
   summary: Poor Quality Agent
   lore: |-
@@ -153,7 +153,7 @@
   lore: |-
     A specialized tool designed for hacking Agents.
   text: |-
-    An Agent upgraded with special hardware and software used to hack other Agents remotely. Breachers can only be used for hacking and will not function as a normal Agent, nor can it be hacked like one.
+    An Agent upgraded with special hardware and software used to [hack other Agents](/cyberpunk/netrunning/hacking-agents/) remotely. Breachers can only be used for hacking and will not function as a normal Agent, nor can it be hacked like one.
 
 # Computers and chips
 

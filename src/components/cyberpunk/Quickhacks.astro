@@ -1,7 +1,7 @@
 ---
 /**
  * The table of /cyberpunk/netrunning/quickhacks/, whose rows open: each Quickhack with its DV, its kind and the
- * Interface Rank that gives it. The data is src/content/cyberpunk/quickhacks.yaml (see src/lib/cyberpunk/netrunning.ts).
+ * Interface Rank that gives it, if one does. The data is src/content/cyberpunk/quickhacks.yaml (see src/lib/cyberpunk/netrunning.ts).
  * Each row is a <details>, so it opens without JavaScript, and a link to #<name> opens that row. CSS: the ab-inv table
  * of section 20, and .ab-inv-table--hacks in theme.css section 29.
  */
@@ -24,7 +24,7 @@ const hacks = await getQuickhacks();
 					<span class="ab-inv__name">{h.name}</span>
 					<span class="ab-hack__dv">DV{h.dv}</span>
 					<span class="ab-hack__kind">
-						{h.kind.label}, Rank {h.kind.rank}
+						{h.kind.rank ? `${h.kind.label}, Rank ${h.kind.rank}` : h.kind.label}
 					</span>
 					<span class="ab-inv__sum">{h.summary}</span>
 				</summary>

@@ -1,6 +1,6 @@
 # The Quickhacks, on /cyberpunk/netrunning/quickhacks/, in the order they are in here: by kind, then by name.
 #   name:     its name, which is also its link (#system-reset)
-#   kind:     simple (DV6), standard (DV8), difficult (DV10) or advanced (DV12)
+#   kind:     simple (DV6), standard (DV8), difficult (DV10), advanced (DV12) or blackwall (DV21, no Rank gives it)
 #   dv:       only if it isn't the DV of its kind
 #   summary:  the line on its row
 #   text:     its rules, in Markdown, shown when the row opens
@@ -85,3 +85,11 @@
   summary: Knocks them Unconscious and Prone for a minute, or until something hurts them.
   text: |-
     Target falls Unconscious for 60 seconds (20 Rounds) or until they are woken by taking damage. In addition, they fall Prone.
+
+- name: Blackwall Gateway
+  kind: blackwall
+  summary: 2d6 x 5 damage straight to HP, and it jumps to anyone nearby. You take half.
+  text: |-
+    *cleave heaven and earth and all in between<br />the hidden melody in the wet springing forth<br />open the door and let me in*
+
+    Instantly deal 2d6 x 5 damage directly to your target’s HP. If a target is within 2 meters of another creature with a Neuroport, you and your crew included, that creature must succeed a DV15 Cybertech or Electronics/Security Tech Check to not also take the effect (automatically succeeding if they have any [Self-ICE](/cyberpunk/cyberware/neuralware/#self-ice) installed). This effect can chain across different creatures, and you roll the damage again for each one. After using this Quickhack, you instantly take half of the damage you rolled for your main target directly to your HP.

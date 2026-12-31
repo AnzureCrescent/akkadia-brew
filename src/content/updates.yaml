@@ -4,6 +4,24 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-30
+  system: cyberpunk
+  title: Hacking Agents
+  link: /cyberpunk/netrunning/hacking-agents/
+  note: "The Breacher finally has rules. Get within 20 m/yds of somebody’s Agent and you can make it ring, read where it goes or lock its owner out, and you don’t have to be a Netrunner. The Segotari Double Agent costs 50eb now, and it’s the easiest one to hack."
+
+- date: 2026-12-30
+  system: cyberpunk
+  title: Rageware
+  link: /cyberpunk/cyberware/neuralware/#biotechnica-ariel-berserk-prototype
+  note: "Berserk implants have their own group now, like Speedware: you can have one of each. The Berserk Implant moved there, and next to it is the Biotechnica “Ariel” Berserk Prototype, which puts you back together every Turn and takes a piece of your mind every time."
+
+- date: 2026-12-30
+  system: cyberpunk
+  title: Blackwall Gateway
+  link: /cyberpunk/netrunning/quickhacks/#blackwall-gateway
+  note: "There's a new Quickhack, and no Rank gives it to you: you have to find it. It's DV21, it jumps from one person to the next, and it takes half the damage out of you."
+
 - date: 2026-12-28
   system: cyberpunk
   title: Every big gun in the ACPA planner

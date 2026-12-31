@@ -1371,9 +1371,9 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			/** Its group (CYBERWARE_TYPES in src/lib/cyberpunk/cyberware.ts). */
-			type: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'optics-foundation', 'cyberoptics', 'audio-foundation', 'cyberaudio', 'internal', 'external', 'arm-foundation', 'cyberarm', 'cyberfinger', 'leg-foundation', 'cyberleg', 'cyberlimb', 'wing-foundation', 'cyberwing', 'linear-frame']),
+			type: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'rageware', 'optics-foundation', 'cyberoptics', 'audio-foundation', 'cyberaudio', 'internal', 'external', 'arm-foundation', 'cyberarm', 'cyberfinger', 'leg-foundation', 'cyberleg', 'cyberlimb', 'wing-foundation', 'cyberwing', 'linear-frame']),
 			/** A second group, for a piece that shows in two places. */
-			also: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'optics-foundation', 'cyberoptics', 'audio-foundation', 'cyberaudio', 'internal', 'external', 'arm-foundation', 'cyberarm', 'cyberfinger', 'leg-foundation', 'cyberleg', 'cyberlimb', 'wing-foundation', 'cyberwing', 'linear-frame']).optional(),
+			also: z.enum(['fashionware', 'neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'rageware', 'optics-foundation', 'cyberoptics', 'audio-foundation', 'cyberaudio', 'internal', 'external', 'arm-foundation', 'cyberarm', 'cyberfinger', 'leg-foundation', 'cyberleg', 'cyberlimb', 'wing-foundation', 'cyberwing', 'linear-frame']).optional(),
 			/** How a linear frame is worn. For both, install and hl are the internal one's. */
 			frame: z.enum(['external', 'internal', 'both']).optional(),
 			/** Counts as Borgware: tagged, and takes the enhancements that fit any Borgware. */

@@ -15,6 +15,7 @@ const LABELS = {
 	neuralware: 'Neuralware',
 	chipware: 'Chipware',
 	speedware: 'Speedware',
+	rageware: 'Rageware',
 	'optics-foundation': 'Foundational Cyberoptics',
 	cyberoptics: 'Cyberoptics',
 	'audio-foundation': 'Foundational Cyberaudio',
@@ -40,7 +41,7 @@ type Group = keyof typeof LABELS;
  */
 export const CYBERWARE_PAGES: { slug: string; title: string; text: string; groups: Group[] }[] = [
 	{ slug: 'fashionware', title: 'Fashionware', text: 'Chrome for looking good.', groups: ['fashionware'] },
-	{ slug: 'neuralware', title: 'Neuralware', text: 'Neuroports, chips, speedware and the rest of what goes in your brain.', groups: ['neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware'] },
+	{ slug: 'neuralware', title: 'Neuralware', text: 'Neuroports, chips, speedware and the rest of what goes in your brain.', groups: ['neuroport', 'neural-foundation', 'neuralware', 'chipware', 'speedware', 'rageware'] },
 	{ slug: 'cyberoptics', title: 'Cyberoptics', text: 'Cybereyes and their options.', groups: ['optics-foundation', 'cyberoptics'] },
 	{ slug: 'cyberaudio', title: 'Cyberaudio', text: 'Chrome for your ears.', groups: ['audio-foundation', 'cyberaudio'] },
 	{ slug: 'internal', title: 'Internal cyberware', text: 'Chrome that goes inside your body.', groups: ['internal'] },
