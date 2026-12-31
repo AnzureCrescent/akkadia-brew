@@ -1,10 +1,10 @@
 ---
 /**
  * Everybody in Night City, on /cyberpunk/night-city/people/: a search box and a row per person, from
- * src/content/cyberpunk/night-city/people.yaml. A row goes to the person's page, or to them on the map if they have none.
+ * src/content/cyberpunk/night-city/people.yaml. The buttons are PEOPLE_TAGS in src/lib/cyberpunk/city.ts, one at a time. A row goes to the person's page, or to them on the map if they have none.
  * CSS: .ab-inv-table--people, theme.css section 28.
  */
-import { areaOf, getCity, slug } from '../../lib/cyberpunk/city';
+import { areaOf, getCity, PEOPLE_TAGS, slug } from '../../lib/cyberpunk/city';
 import { withBase } from '../../lib/url';
 
 const city = await getCity();
@@ -12,14 +12,18 @@ const plain = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
 const rows = city.people
 	.map((p) => {
 		const area = areaOf(city, p);
-		return { ...p, area, spot: p.place ?? p.gang, href: p.page ?? withBase(`cyberpunk/night-city/#${slug(p.name)}`), search: plain([p.name, p.kind, p.place, p.gang, area, p.short].filter(Boolean).join(' ')) };
+		return { ...p, area, spot: p.place ?? p.gang, href: p.page ?? withBase(`cyberpunk/night-city/#${slug(p.name)}`), search: plain([p.name, p.kind, p.place, p.gang, area, ...p.tags, p.short].filter(Boolean).join(' ')) };
 	})
 	.sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+const tags = PEOPLE_TAGS.filter((t) => rows.some((p) => p.tags.includes(t.name)));
 ---
 
 <div class="ab-inv-tools" data-people-tools hidden data-pagefind-ignore>
 	<div class="ab-finder__tools">
 		<input class="ab-input" type="search" data-q placeholder="Search, e.g. Fixer, Japantown or Molly" aria-label="Search people" />
+		<div class="ab-chips" role="group" aria-label="Show only">
+			{tags.map((t) => <button type="button" class="ab-chip" data-tag={t.name} aria-pressed="false">{t.name}</button>)}
+		</div>
 	</div>
 	<span class="ab-count" data-count aria-live="polite"></span>
 	<p class="ab-inv-tools__empty" data-empty hidden>Nobody by that name, job or place.</p>
@@ -34,14 +38,17 @@ const rows = city.people
 	</div>
 	{
 		rows.map((p) => (
-			<a class="ab-inv-row" href={p.href} data-text={p.search}>
-				<span class="ab-inv__name">{p.name}</span>
+			<a class="ab-inv-row" href={p.href} data-text={p.search} data-tags={p.tags.join('|')}>
+				<span class="ab-inv__name">
+					{p.name}
+					{p.tags.length > 0 && <small>{p.tags.join(', ')}</small>}
+				</span>
 				<span>{p.kind}</span>
 				<span>
 					{p.spot ?? '—'}
 					{p.area && <small>{p.area}</small>}
 				</span>
-				<span>{p.short}</span>
+				<span>{p.short?.split(/\n\s*\n/)[0]}</span>
 			</a>
 		))
 	}
@@ -55,9 +62,11 @@ const rows = city.people
 		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
 		const count = tools.querySelector<HTMLElement>('[data-count]')!;
 		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
+		const chips = [...tools.querySelectorAll<HTMLButtonElement>('[data-tag]')];
+		let tag = '';
 		const draw = () => {
 			const words = q.value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase().split(/\s+/).filter(Boolean);
-			for (const r of rows) r.hidden = !words.every((w) => r.dataset.text!.includes(w));
+			for (const r of rows) r.hidden = !(words.every((w) => r.dataset.text!.includes(w)) && (!tag || r.dataset.tags!.split('|').includes(tag)));
 			const shown = rows.filter((r) => !r.hidden).length;
 			table.hidden = shown === 0;
 			empty.hidden = shown > 0;
@@ -65,6 +74,12 @@ const rows = city.people
 		};
 		tools.hidden = false;
 		q.addEventListener('input', draw);
+		for (const c of chips)
+			c.addEventListener('click', () => {
+				tag = tag === c.dataset.tag ? '' : c.dataset.tag!;
+				for (const x of chips) x.setAttribute('aria-pressed', String(x.dataset.tag === tag));
+				draw();
+			});
 		draw();
 	}
 </script>

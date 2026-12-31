@@ -1,18 +1,22 @@
 ---
 /**
  * The homes of one kind on the Night City map (group: Homes in src/content/cyberpunk/night-city/places.yaml), as a table to
- * roll on. The dice follows how many there are. When their texts have more than one paragraph, each home is a row that
+ * roll on. kind="Safehouse" lists the places with group: Safehouses, and the gangs with safehouse: true. The dice follows how many there are. When their texts have more than one paragraph, each home is a row that
  * opens. CSS: .ab-homes and .ab-inv-table--homes, theme.css section 28.
  */
 import { getCity, slug } from '../../lib/cyberpunk/city';
 import { withBase } from '../../lib/url';
 
 interface Props {
-	/** The kind of home, as in sub: ("Cube Hotel"). */
+	/** The kind of home, as in sub: ("Cube Hotel"), or "Safehouse". */
 	kind: string;
 }
 const { kind } = Astro.props;
-const homes = (await getCity()).places.filter((p) => p.group === 'Homes' && p.sub === kind);
+const city = await getCity();
+const homes =
+	kind === 'Safehouse'
+		? [...city.places.filter((p) => p.group === 'Safehouses'), ...city.gangs.filter((g) => g.safehouse)]
+		: city.places.filter((p) => p.group === 'Homes' && p.sub === kind);
 if (!homes.length) throw new Error(`HomesTable: there's no home of the kind "${kind}" in places.yaml.`);
 const paras = (t = '') => t.split(/\n\s*\n/);
 const long = homes.some((h) => paras(h.short).length > 1);
@@ -31,7 +35,7 @@ const long = homes.some((h) => paras(h.short).length > 1);
 					<summary class="ab-inv-row">
 						<span class="ab-homes__die">{i + 1}</span>
 						<span class="ab-inv__name">{h.name}</span>
-						<span data-l="Where">{h.in}</span>
+						<span data-l="Where">{h.in ?? 'All over the city'}</span>
 					</summary>
 					<div class="ab-inv__body">
 						{paras(h.short).map((t) => <p>{t}</p>)}

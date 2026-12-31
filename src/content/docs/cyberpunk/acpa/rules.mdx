@@ -15,9 +15,13 @@ An ACPA is piloted with the Athletics Skill. The Pilot must pass a DV10 Athletic
 
 ## Encumbrance
 
-Encumbrance is a penalty to every roll based on REF, DEX or TECH, and it depends on the [frame](/cyberpunk/acpa/building/#choosing-a-frame): -2 for a Light Frame, -3 for a Medium and -4 for a Heavy. It makes an ACPA irritatingly clumsy in subtle situations, such as picking locks, providing first aid, pickpocketing, playing a piano and so on. Thinking, speaking or reading from within the suit isn’t affected.
+Encumbrance is a penalty to every roll based on REF, DEX or TECH, and it depends on the [frame](/cyberpunk/acpa/building/#choosing-a-frame) and its [shell](/cyberpunk/acpa/building/#choosing-a-shell). With their usual shells it’s -1 for an Aerial Frame, -2 for a Light, -3 for a Medium, -4 for a Heavy and -6 for a Superheavy. A Superlight has none. Encumbrance makes an ACPA irritatingly clumsy in subtle situations, such as picking locks, providing first aid, pickpocketing, playing a piano and so on. Thinking, speaking or reading from within the suit isn’t affected.
 
 It only lowers the rolls, not the STATs themselves, so a Pilot who needs REF 8 for something still has it inside the suit. A [Trooper](/cyberpunk/roles/trooper/) lowers the penalty by 1 point at Rank 5, by another at Rank 8, and by more with [Second Skin](/cyberpunk/roles/trooper/#combat-sense).
+
+## Difficult terrain
+
+Difficult terrain, like sand, snow, mud or rubble, costs 2 m/yds of movement for every m/yd traveled, the same as climbing (see CP:R page 169). This goes for everyone, not only ACPA. [Traction Enhancers](/cyberpunk/acpa/upgrades/#traction-enhancers) let a suit ignore it.
 
 ## SDP and SP
 
@@ -29,19 +33,33 @@ Unlike cars, an ACPA doesn’t have windows, so the Pilot can’t be targeted wh
 
 Other than Encumbrance, there’s no additional penalty for using a handheld weapon in an ACPA. Due to their enormous strength, ACPA can wield Melee Weapons too heavy for even augmented troops.
 
+An ACPA connects by itself to any Smartgun in its hands or inside its arms, as if it had a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip). The Pilot doesn’t need another set of Interface Plugs for it.
+
 ## Brawling and Martial Arts
 
-Brawling deals 4d6 damage with a Light Frame, 5d6 with a Medium and 6d6 with a Heavy. You don’t ram with an ACPA. Run up to the enemy and use Brawling instead.
+Brawling deals 3d6 damage with a Superlight or an Aerial Frame, 4d6 with a Light, 5d6 with a Medium, and 6d6 with a Heavy or a Superheavy. You don’t ram with an ACPA. Run up to the enemy and use Brawling instead.
 
 An ACPA must have a [Neural Reflex System](/cyberpunk/acpa/upgrades/#neural-reflex-system) to use Martial Arts, or to make use of its Pilot’s Speedware. Martial Arts Attacks deal the same dice as the suit’s Brawling. [Titan Frame](/cyberpunk/martial-arts/styles/#titan-frame) is a style made for ACPA Pilots.
 
+Brawling and Martial Arts Attacks do no damage to an ACPA, unless the attacker has BODY 10 or higher or a [Cyberarm](/cyberpunk/cyberware/cyberarms/).
+
 ## Dodging
 
-Every frame can try to evade Melee Attacks. Only a Light Frame with a [Neural Reflex System](/cyberpunk/acpa/upgrades/#neural-reflex-system) can dodge Ranged Attacks.
+Every frame can try to evade Melee Attacks. Only a Superlight, Light or Aerial Frame with a [Neural Reflex System](/cyberpunk/acpa/upgrades/#neural-reflex-system) can dodge Ranged Attacks.
 
-## Aiming for weak points
+## Aimed Shots
 
-An ACPA can be aimed at for its weak points with an Aimed Shot (see CP:R page 191), doubling the damage that gets through its SP. If it causes a Critical Injury, use the [Head and weak points](#head-and-weak-points) table.
+With an Aimed Shot (see CP:R page 191) you can go for an ACPA’s battery, its head, one of its weapons or a leg.
+
+**Battery.** The damage that gets through its SP is doubled. If at least 1 point gets through, the ACPA is also set Mild On Fire, and so is everyone inside, even though they can’t be targeted.
+
+**Head.** If at least 1 point of damage gets through its SP, the ACPA suffers the effect of the Damaged Sensory Suite [injury](#aimed-injuries): 1d6 of its Options (Audio or Visual), chosen by the GM, are disabled. It’s repaired the same way, and you can do this more than once.
+
+**Weapon.** If at least 1 point of damage gets through its SP, one of its weapons Jams, and clearing it takes an Action. You choose which one. It can be a weapon in its hands or inside its arms, melee ones too.
+
+**Leg.** If at least 1 point of damage gets through its SP, the ACPA suffers the effect of the Disabled Leg [injury](#body), -4 to MOVE (minimum 1), and it’s repaired the same way. You can do this more than once.
+
+If an Aimed Shot causes a Critical Injury, use the [Aimed injuries](#aimed-injuries) table.
 
 ## EMP
 
@@ -49,7 +67,7 @@ When an ACPA is hit by EMP, it rolls against the EMP’s DV using the ACPA Tech 
 
 ## Critical Injuries
 
-Whenever two or more of the damage dice come up 6, the ACPA receives a Critical Injury, much in the same way a person would. If the damage wasn’t aimed, roll on the Body table. If it was, roll on the Head and weak points one.
+Whenever two or more of the damage dice come up 6, the ACPA receives a Critical Injury, much in the same way a person would. The Bonus Damage goes straight to the ACPA’s SDP. If the damage wasn’t aimed, roll on the Body table. If it was, roll on the Aimed injuries one.
 
 A Quick Fix takes a minute, and you can try it without leaving the suit, under its Encumbrance penalty. A Critical Repair takes 4 hours. ACPA Tech is the advanced (x2) Skill used to [repair](#repairing-an-acpa) these suits.
 
@@ -57,7 +75,7 @@ A Quick Fix takes a minute, and you can try it without leaving the suit, under i
 
 <AcpaInjuries table="body" />
 
-### Head and weak points
+### Aimed injuries
 
 <AcpaInjuries table="head" />
 

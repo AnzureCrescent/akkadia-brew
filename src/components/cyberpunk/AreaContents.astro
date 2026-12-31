@@ -11,7 +11,7 @@ const city = await getCity();
 const area = city.districts.flatMap((d) => (d.neighborhoods.length ? d.neighborhoods : [d])).find((a: any) => slug(a.name) === id);
 if (!area) throw new Error(`Night City: there's a page districts/${id}, and no neighborhood with that name in districts.yaml.`);
 
-const here = (e: any) => areaOf(city, e) === area.name;
+const here = (e: any) => (e.areas ?? [areaOf(city, e)]).includes(area.name);
 const groups = [
 	{ title: 'Places', what: 'What it is', rows: city.places.filter((p) => here(p) && p.group !== 'Homes') },
 	{ title: 'Gangs', what: 'What it is', rows: city.gangs.filter(here).map((g) => ({ ...g, kind: 'Gang' })) },

@@ -1,9 +1,12 @@
 # Gang turf on the Night City map.
 #   name:  the gang
 #   color: its colour on the map ("#d94f8a")
-#   turf:  one or more areas, each a list of [x, y] corners
-#   in:    its neighborhood, where its page lists it
+#   turf:  one or more areas, each a list of [x, y] corners. Turfs can touch and overlap (optional: without it, the gang
+#          is all over the city and is only found by searching)
+#   in:    its neighborhood, where its page lists it, or a list of them, the main one first (optional)
+#   safehouse: true if they'll hide you, to put it on the Housing page's Safehouses table (optional)
 #   short: what the panel says (optional)
+# The big gangs go first: the ones after them are drawn on top, so a small turf inside a big one can still be clicked.
 # Its page, if it has one: src/content/docs/cyberpunk/night-city/gangs/<name>.md
 #
 # - name: Example Gang
@@ -11,6 +14,59 @@
 #   turf:
 #     - [[930, 880], [1000, 870], [1010, 950], [940, 960]]
 #   short: One or two lines.
+
+- name: Tyger Claws
+  color: "#21c7a8"
+  in: [Japantown, Charter Hill, Kabuki, Little China]
+  turf:
+    - [[924, 950], [927, 938], [927, 926], [925, 900], [925, 890], [938, 870], [965, 857], [1000, 835], [1013, 800], [1045, 790], [1056, 870], [1044, 960], [1062, 1030], [1112, 1062], [1132, 1118], [1085, 1139], [996, 1082], [977, 1060], [957, 1048], [951, 1025], [943, 1005], [934, 985], [928, 968]]
+    - [[772, 872], [872, 850], [884, 806], [985, 812], [1000, 835], [965, 857], [938, 870], [925, 890], [918, 925], [905, 960], [782, 968], [758, 930]]
+  short: "Katanas, motorcycles and very good manners. They run Jig-Jig Street, and half the clubs in Japantown pay them."
+
+- name: Valentinos
+  color: "#ffc23d"
+  in: [The Glen, Wellsprings, Vista del Rey]
+  turf:
+    - [[684, 1078], [705, 1076], [828, 1077], [831, 1091], [846, 1107], [868, 1113], [890, 1107], [905, 1091], [909, 1072], [950, 1055], [966, 1053], [984, 1069], [996, 1082], [970, 1115], [925, 1180], [880, 1242], [774, 1238], [700, 1205]]
+  short: "Heywood is their barrio, and family, honor and faith come first. They’re at war with 6th Street over Vista del Rey."
+
+- name: 6th Street
+  color: "#4f8dff"
+  in: [Rancho Coronado, Arroyo, Vista del Rey]
+  turf:
+    - [[916, 1112], [958, 1086], [996, 1082], [1085, 1139], [1163, 1129], [1188, 1200], [1172, 1290], [1112, 1346], [1062, 1390], [1000, 1402], [946, 1322], [918, 1300], [886, 1240], [898, 1186]]
+  short: "Veterans who got together to protect their own neighborhoods, because the NCPD wouldn’t. Now they’re the ones people need protecting from."
+
+- name: Voodoo Boys
+  color: "#8f63ff"
+  in: [Coastview, West Wind Estate]
+  turf:
+    - [[694, 1242], [774, 1238], [880, 1242], [868, 1275], [850, 1300], [832, 1345], [790, 1370], [740, 1356], [690, 1334], [686, 1280]]
+  short: "Haitian Netrunners. They look after their own people in Pacifica, and they don’t explain anything to anybody else."
+
+- name: Animals
+  color: "#ff8a3c"
+  in: West Wind Estate
+  turf:
+    - [[688, 1318], [745, 1306], [792, 1330], [786, 1372], [752, 1390], [748, 1412], [720, 1442], [692, 1420], [674, 1372]]
+  short: "Huge, and it isn’t chrome: it’s what they inject. They work as bouncers all over the city, and they want Pacifica from the Voodoo Boys."
+
+- name: Maelstrom
+  color: "#ff4a3d"
+  in: [Northside, Kabuki, Downtown, Vista del Rey]
+  turf:
+    - [[854, 630], [836, 642], [835, 643], [851, 667], [850, 678], [860, 685], [859, 686], [845, 677], [841, 676], [833, 684], [832, 688], [839, 706], [864, 725], [858, 730], [838, 718], [834, 719], [832, 722], [833, 726], [858, 742], [860, 750], [845, 754], [843, 756], [868, 788], [883, 813], [887, 823], [877, 826], [879, 831], [886, 830], [890, 826], [894, 838], [906, 839], [907, 838], [907, 828], [954, 840], [968, 839], [978, 835], [985, 830], [986, 826], [989, 823], [990, 818], [994, 819], [1000, 812], [1002, 806], [1009, 806], [1010, 804], [1008, 793], [1007, 790], [1004, 789], [996, 772], [1000, 772], [1009, 775], [1018, 792], [1026, 781], [1026, 750], [1024, 744], [992, 721], [987, 718], [983, 712], [973, 659], [975, 647], [972, 638], [962, 628], [956, 623], [946, 619], [911, 617], [890, 619], [876, 622]]
+    - [[787, 1034], [785, 1036], [785, 1049], [772, 1050], [772, 1072], [796, 1074], [796, 1063], [795, 1051]]
+    - [[917, 1006], [901, 1025], [943, 1054], [945, 1057], [947, 1057], [950, 1052], [947, 1047], [943, 1027], [943, 1020], [935, 1013], [925, 1007]]
+    - [[932, 1143], [924, 1138], [916, 1148], [909, 1142], [904, 1141], [896, 1150], [880, 1150], [879, 1166], [885, 1170], [892, 1172], [915, 1168], [927, 1156]]
+  short: "They never have enough chrome. Northside is theirs, they keep pushing down into Kabuki, and they still hold a few blocks in the middle of the city, from when they lived in the Hot Zone."
+
+- name: The Mox
+  color: "#ff5fd2"
+  in: Kabuki
+  turf:
+    - [[878, 840], [903, 833], [918, 846], [914, 866], [892, 872], [874, 858]]
+  short: "They protect the joytoys and everybody else nobody protects. You’ll find them around Lizzie’s Bar, and they can’t stand the Tyger Claws."
 
 - name: Death From Above
   color: "#b48cff"
@@ -23,5 +79,39 @@
   color: "#e8a33d"
   in: Arroyo
   turf:
-    - [[985, 1120], [1062, 1140], [1078, 1200], [1052, 1236], [968, 1232], [944, 1204], [972, 1172]]
+    - [[958, 1168], [984, 1154], [1014, 1160], [1016, 1186], [990, 1200], [962, 1194]]
   short: Most people never meet one of them in person, only their drones. They settle where there’s plenty of electricity, and they don’t like to move.
+
+- name: The Princesses of Justice
+  color: "#ff8fd0"
+  in: Wellsprings
+  turf:
+    - [[763, 1108], [777, 1098], [796, 1102], [799, 1119], [784, 1128], [766, 1124]]
+  short: A posergang out of the old cartoons. They run Princessland, and Adorable leads them.
+
+- name: The Sinful Adams
+  color: "#c23b5a"
+  in: The Glen
+  turf:
+    - [[784, 1184], [800, 1172], [821, 1176], [824, 1195], [807, 1206], [787, 1202]]
+  short: The neo-Goths of the Boneyard. Don’t touch the graves.
+
+- name: The Street Queens
+  color: "#f2d64b"
+  safehouse: true
+  short: |-
+    The Street Queens (and Kings, and Monarchs) are a gang of non-gender-conforming individuals who provide protection to LGBTQIA street kids.
+
+    Their organization is largely anarchic, with the gang leader chosen by member vote after a yearly fête during Night City Pride. This year’s current Queen of Queens is a six-foot-tall drag queen named Maxime Raunche, famous for her love of sparkle and glitter. Insiders who have seen the inside of her wardrobe describe it as “if a grenade had a baby with a disco ball”.
+
+    Edgerunners who know a Street Queen can tap into their network of crash space, sleeping on the couches and floors of various queer folks in the city, but that flexibility comes at a price. The Street Queens expect favors in return, and they are stringent about calling their markers in, say, when their charges are being threatened by neo-Nazis.
+
+- name: The Dirty Hippies
+  color: "#7fcf5a"
+  safehouse: true
+  short: |-
+    The Dirty Hippies aren’t exactly a 1960s posergang, but the nickname stuck, and they can’t shake it. What they are is a group of stoner urban reclaimers who farm ganja and build efficient solar and aquaponics setups.
+
+    They always welcome sweat equity and financial help to make abandoned neighborhoods in blighted zones more livable. Most of the Dirty Hippies have Nomad connections to fight off the forces of Continental Brands, who they consider the ultimate oppressor. The ganja they farm goes largely to internal use, but a percentage of it shows up at Night Markets and gets shipped out on Nomad convoys in exchange for hard currency.
+
+    The Dirty Hippies are mostly commune-based, and a Hippie who does not agree with their local cell often wanders off to hook up with other Hippies, leading to a steady circulation of outside talent and knowledge. They’re not perfect, though, and can seem rather cultish to outsiders. Dirty Hippies often set up mutual advantage arrangements with Edgerunners, exchanging food, lodging, and ganja for firepower and physical protection.

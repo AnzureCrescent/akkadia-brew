@@ -592,7 +592,7 @@
   fits: Bicycles
   summary: Full movement on difficult terrain
   text: |-
-    Converts your bike to an Off Road configuration, allowing full movement on difficult terrain. Takes 1 minute to convert to and from a basic setup.
+    Converts your bike to an Off Road configuration, allowing full movement on [difficult terrain](/cyberpunk/acpa/rules/#difficult-terrain). Takes 1 minute to convert to and from a basic setup.
 
 - name: Reinforced Frame
   group: bicycle-upgrades

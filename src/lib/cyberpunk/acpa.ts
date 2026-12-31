@@ -2,36 +2,21 @@ import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import { failOnProblems, findDuplicates } from '../checks';
 import { slugify } from '../slug';
+import { FRAMES, SHELLS, withShell } from './acpa-frames';
 import type { Sheet, SheetWeapon } from './acpa-sheet';
 
-/** The ACPA pages (/cyberpunk/acpa/): the frames, what goes in an arm, the injury tables, and the upgrades. */
+export { FRAMES, SHELLS, withShell } from './acpa-frames';
 
-export interface Frame {
-	id: 'light' | 'medium' | 'heavy';
-	name: string;
-	encumbrance: number;
-	/** Added to the Pilot's own MOVE. */
-	move: number;
-	body: number;
-	sdp: number;
-	sp: number;
-	/** Option Slots in a single arm. */
-	arm: number;
-	weight: string;
-	cost: number;
-	plugs: number;
-	/** Brawling dice (d6). */
-	brawling: number;
-}
+/** The ACPA pages (/cyberpunk/acpa/): what goes in an arm, the injury tables, and the upgrades. The frames and shells are in acpa-frames.ts. */
 
-export const FRAMES: Frame[] = [
-	{ id: 'light', name: 'Light', encumbrance: 2, move: 0, body: 12, sdp: 60, sp: 13, arm: 3, weight: '400–600 kg', cost: 30000, plugs: 1, brawling: 4 },
-	{ id: 'medium', name: 'Medium', encumbrance: 3, move: 2, body: 16, sdp: 70, sp: 16, arm: 4, weight: '600–1,000 kg', cost: 50000, plugs: 2, brawling: 5 },
-	{ id: 'heavy', name: 'Heavy', encumbrance: 4, move: 4, body: 20, sdp: 80, sp: 19, arm: 5, weight: 'Over 1,000 kg', cost: 100000, plugs: 3, brawling: 6 },
+/** The arm Options made for a suit, next to the Cyberarm ones. Their rules are on the Building page. */
+export const SUIT_OPTIONS = [
+	{ name: 'Chemical Analyzer', slots: 1, cost: 500 },
+	{ name: 'Sensor Extension', slots: 1, cost: 500 },
 ];
 
 /** What can go inside an arm, with its Option Slots and the Basic Tech Check to install it. */
-export const INTERNAL_WEAPONS: { group: string; dv: number; time: string; items: { name: string; slots: number; heavyArms?: boolean }[] }[] = [
+export const INTERNAL_WEAPONS: { group: string; dv: number; time: string; items: { name: string; slots: number; heavyArms?: boolean; superheavy?: boolean }[] }[] = [
 	{
 		group: 'Melee Weapons',
 		dv: 13,
@@ -87,6 +72,7 @@ export const INTERNAL_WEAPONS: { group: string; dv: number; time: string; items:
 		items: [
 			{ name: 'Two-handed weapon, BODY 11', slots: 5 },
 			{ name: 'Two-handed weapon, BODY 12 to 15', slots: 6, heavyArms: true },
+			{ name: 'Two-handed weapon, BODY 16 to 19', slots: 7, superheavy: true },
 		],
 	},
 ];
@@ -103,8 +89,8 @@ const KEEPS = 'The Quick Fix removes the effect permanently';
 
 export const INJURIES: Record<'body' | 'head', Injury[]> = {
 	body: [
-		{ roll: 2, name: 'Destroyed Arm', effect: 'The ACPA’s arm is gone. It drops any items held at the time. The Pilot cannot access any Options in this arm.', fix: null, repair: 'ACPA Tech DV17' },
-		{ roll: 3, name: 'Destroyed Hand', effect: 'The ACPA’s hand is gone. It drops any items held at the time.', fix: null, repair: 'ACPA Tech DV17' },
+		{ roll: 2, name: 'Destroyed Arm', effect: 'The ACPA’s arm is gone. It drops any items held at the time. The Pilot cannot access any Options in this arm. If the Pilot’s own arm was inside, they suffer the Dismembered Arm Critical Injury.', fix: null, repair: 'ACPA Tech DV17' },
+		{ roll: 3, name: 'Destroyed Hand', effect: 'The ACPA’s hand is gone. It drops any items held at the time. If the Pilot’s own hand was inside, they suffer the Dismembered Hand Critical Injury.', fix: null, repair: 'ACPA Tech DV17' },
 		{ roll: 4, name: 'Destroyed Feet', effect: 'The ACPA’s feet are gone. The suit suffers -2 to MOVE (minimum 1).', fix: 'Basic Tech DV15', repair: 'ACPA Tech DV15' },
 		{ roll: 5, name: 'Jammed Popup', effect: 'An Internal Weapon’s popup mechanism is damaged. The Pilot cannot access a single Internal Weapon of the GM’s choice.', fix: 'Basic Tech DV13', repair: KEEPS },
 		{ roll: 6, name: 'Armour Broken', effect: 'The ACPA instantly loses 2 Stopping Power (SP).', fix: 'Basic Tech DV13', repair: 'ACPA Tech DV13' },
@@ -113,7 +99,7 @@ export const INJURIES: Record<'body' | 'head', Injury[]> = {
 		{ roll: 9, name: 'Battery on Fire', effect: 'The battery circuitry is damaged, catching fire. The ACPA is immediately set on Mild Fire, and takes 2 damage directly to its SDP every round, until the fire is extinguished.', fix: 'Basic Tech DV13', repair: KEEPS },
 		{ roll: 10, name: 'Damaged Battery', effect: 'The battery is unable to power up the suit for a single Round. Unless there’s a second battery, the ACPA cannot take an Action next Turn.', fix: 'Basic Tech DV15', repair: 'ACPA Tech DV15' },
 		{ roll: 11, name: 'Disabled Arm', effect: 'The ACPA’s arm is severely damaged. The arm can still be used, at a -4 Penalty to every Action done by that arm.', fix: 'Basic Tech DV13', repair: 'ACPA Tech DV15' },
-		{ roll: 12, name: 'Destroyed Leg', effect: 'The ACPA’s leg is gone. The suit suffers -4 to MOVE (minimum 1).', fix: null, repair: 'ACPA Tech DV17' },
+		{ roll: 12, name: 'Destroyed Leg', effect: 'The ACPA’s leg is gone. The suit suffers -4 to MOVE (minimum 1). If the Pilot’s own leg was inside, they suffer the Dismembered Leg Critical Injury.', fix: null, repair: 'ACPA Tech DV17' },
 	],
 	head: [
 		{ roll: 2, name: 'Destroyed Sensory Suite', effect: 'The Sensory Suite has been destroyed, and cannot be used. The Pilot must now use the backup viewport, which causes a -4 penalty to any Ranged Attacks, and Perception Checks that involve vision.', fix: null, repair: 'ACPA Tech DV17' },
@@ -121,9 +107,9 @@ export const INJURIES: Record<'body' | 'head', Injury[]> = {
 		{ roll: 4, name: 'Damaged Sensory Suite', effect: 'The Sensory Suite has been hit. 1d6 Options (Audio or Visual) of the GM’s choice are disabled.', fix: 'Basic Tech DV15', repair: 'ACPA Tech DV13' },
 		{ roll: 5, name: 'Damaged Mainframe', effect: 'The ACPA’s on-board computer has been hit. Any further Quick Fixes or repairs are done at a -4 penalty until the mainframe is repaired.', fix: 'Basic Tech DV13', repair: KEEPS },
 		{ roll: 6, name: 'Neural Link Overloaded', effect: 'The Neural Link transfers an unusual power surge directly to the Pilot’s brain. The Pilot suffers 6d6 damage that ignores Armour. If the Pilot would die from such damage, they instead lose consciousness at 1 HP.', fix: null, repair: null },
-		{ roll: 7, name: 'Shrapnel', effect: 'The Pilot is struck with internal shrapnel. This causes 5d6 damage to the Pilot, and their own Armour works against it.', fix: null, repair: null },
+		{ roll: 7, name: 'Damaged Subsystem', effect: 'One of the ACPA’s upgrades, chosen by the GM, stops working until this is fixed.', fix: 'Basic Tech DV13', repair: KEEPS },
 		{ roll: 8, name: 'Deep Impact', effect: 'The hit wrenched the Pilot directly. The Pilot immediately suffers the Whiplash Critical Injury.', fix: null, repair: null },
-		{ roll: 9, name: 'Cracked Chassis', effect: 'Aimed Shots to your head or weak points multiply the damage that gets through your SP by 3 instead of 2.', fix: 'Basic Tech DV15', repair: 'ACPA Tech DV15' },
+		{ roll: 9, name: 'Cracked Chassis', effect: 'Aimed Shots to your battery multiply the damage that gets through your SP by 3 instead of 2.', fix: 'Basic Tech DV15', repair: 'ACPA Tech DV15' },
 		{ roll: 10, name: 'Damaged Motion Servos', effect: 'The Motion Servos have been hit. The suit suffers -2 to REF and DEX (minimum 1).', fix: 'Basic Tech DV13', repair: 'ACPA Tech DV13' },
 		{ roll: 11, name: 'Destroyed Voice Module', effect: 'The Pilot cannot communicate verbally through the suit.', fix: null, repair: 'ACPA Tech DV15' },
 		{ roll: 12, name: 'Destroyed Motion Servos', effect: 'The Motion Servos have been destroyed, and cannot mimic the Pilot’s movement. The suit suffers -4 to REF and DEX (minimum 1).', fix: null, repair: 'ACPA Tech DV17' },
@@ -182,27 +168,32 @@ export async function getAcpas() {
 	);
 	const suits = entries.map(({ data: d, rendered }) => {
 		const f = FRAMES.find((x) => x.id === d.frame)!;
+		const worn = d.shell ? SHELLS.findIndex((x) => x.name === d.shell) : f.shell;
+		if (worn > f.shell) problems.push(`${d.name}: a ${f.name} Frame can't wear ${d.shell}.`);
+		const base = withShell(f, worn);
 		const list = d.upgrades.flatMap((u) => {
 			const up = ups.get(u.name);
 			if (!up) problems.push(`${d.name} has the upgrade "${u.name}", and there is none with that name on the Upgrades page.`);
+			if (up?.frames.length && !up.frames.includes(d.frame)) problems.push(`${d.name} has ${u.name}, and a ${f.name} Frame can't have it.`);
+			if (up?.group === 'kit' && f.fly) problems.push(`${d.name} has ${u.name}, and an ${f.name} Frame already has its own Mobility Kit.`);
 			if (up && u.count > 1 && !up.many) problems.push(`${d.name} has ${u.count} of "${u.name}", and a suit can only have one.`);
 			/* Tech Upgraded numbers go over the upgrade's own. */
 			return up ? [{ ...u, up, adds: { ...up.adds, ...u.tech } }] : [];
 		});
 		const sum = (k: 'encumbrance' | 'move' | 'body' | 'sp' | 'brawling' | 'armSlots') => list.reduce((t, u) => t + (u.adds[k] ?? 0), 0);
-		const encumbrance = Math.max(0, f.encumbrance + sum('encumbrance'));
-		const sdp = f.sdp + list.reduce((t, u) => { const s = u.adds.sdp ?? 0; return t + (Array.isArray(s) ? s[FRAMES.indexOf(f)] : s); }, 0);
+		const encumbrance = Math.max(0, base.encumbrance + sum('encumbrance'));
+		const sdp = base.sdp + list.reduce((t, u) => { const s = u.adds.sdp ?? 0; return t + (Array.isArray(s) ? s[FRAMES.indexOf(f)] : s); }, 0);
 		const has = (n: string) => list.some((u) => u.name === n);
 		const reserves = list.find((u) => u.name === 'Energy Reserves');
-		const move = f.move + sum('move');
+		const move = base.move + sum('move');
 		const slots = f.arm + sum('armSlots');
 		const suite = Math.max(5, ...list.map((u) => u.up.adds.sensorySlots ?? 0));
 		const options = [...d.eyes, ...d.ears];
 		const seen = options.reduce((t, o) => t + (typeof o === 'string' ? 1 : o.slots), 0);
 		const named = (list: typeof options) => list.map((o) => (typeof o === 'string' ? o : `${o.name} (${o.slots})`));
 		if (seen > suite) problems.push(`${d.name}: its Sensory Suite holds ${suite} Options, and it has ${seen}.`);
-		const image = pictures[`../../assets/acpa/${d.picture}`]?.default;
-		if (!image) problems.push(`${d.name}: there is no picture ${d.picture} in src/assets/acpa/.`);
+		const image = d.picture && pictures[`../../assets/acpa/${d.picture}`]?.default;
+		if (d.picture && !image) problems.push(`${d.name}: there is no picture ${d.picture} in src/assets/acpa/.`);
 		const arms = (['left', 'right'] as const).map((side) => {
 			const items = d.arms[side];
 			const used = items.reduce((t, i) => t + i.slots, 0);
@@ -213,6 +204,7 @@ export async function getAcpas() {
 		const tech = list.reduce((t, u) => t + (u.tech ? u.up.cost : 0), 0);
 		const costs = [
 			{ what: `${f.name} Frame`, cost: f.cost },
+			{ what: base.shell.name, cost: base.shell.cost },
 			...[1000, 5000, 10000].flatMap((c) => {
 				const n = list.reduce((t, u) => t + (u.up.cost === c ? u.count : 0), 0);
 				return n ? [{ what: `${n} upgrade${n > 1 ? 's' : ''} at ${c.toLocaleString('en-US')}eb`, cost: n * c }] : [];
@@ -231,22 +223,24 @@ export async function getAcpas() {
 		const sheet: Sheet = {
 			name: d.name,
 			frame: f.name,
+			shell: base.shell.name,
 			encumbrance: encumbrance ? `-${encumbrance}` : 'None',
-			move: move ? `Yours +${move}` : 'Yours',
+			move: move ? `Yours ${move > 0 ? '+' : ''}${move}` : 'Yours',
 			body: f.body + sum('body'),
 			brawling,
 			sdp,
-			sp: f.sp + sum('sp'),
+			sp: base.sp + sum('sp'),
 			battery: BATTERY * (1 + (reserves ? (reserves.tech?.batteries ?? 2) : 0)),
 			support: d.support ?? (has('Environmental Seal') ? LIFE_SUPPORT : 0),
-			weight: `${d.weight.toLocaleString('en-US')} kg`,
+			height: d.height && `${d.height.toFixed(1)} m`,
+			weight: d.weight && `${d.weight.toLocaleString('en-US')} kg`,
 			plugs: f.plugs,
 			sensory: { eyes: named(d.eyes), ears: named(d.ears), used: seen, slots: suite },
 			arms: arms.map((a) => ({ name: a.side, used: a.used, slots, items: a.items.filter((i) => i.slots).map((i) => `${i.name} (${i.slots})`) })),
 			upgrades: list.map((u) => ({ name: u.count > 1 ? `${u.name} (x${u.count})` : u.name, text: u.text })),
 			weapons,
 		};
-		return { ...d, anchor: slugify(d.name), html: rendered?.html ?? '', frameName: f.name, image: image!, costs, sheet };
+		return { ...d, anchor: slugify(d.name), html: rendered?.html ?? '', frameName: f.name, shellName: base.shell.name, image: image || undefined, costs, sheet };
 	});
 	failOnProblems(where, problems);
 	return suits;

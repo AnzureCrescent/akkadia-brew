@@ -487,6 +487,32 @@
   text: |-
     While you’re wielding the weapon in two hands, you can also use it as a Shotgun with only 2 shots in its magazine. While this is attached to a weapon, it can’t be concealed under clothing.
 
+- name: Microwaver Underbarrel
+  group: underbarrel-and-bayonets
+  goes: [Shoulder Arms]
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  fits: All non-Exotic Ranged Weapons fired with the Shoulder Arms Skill
+  summary: A Microwaver with 4 shots, under your gun
+  text: |-
+    While you’re wielding the weapon in two hands, you can also use it as a [Microwaver](/cyberpunk/weapons/handguns/#microwaver) with only 4 shots in its magazine. While this is attached to a weapon, it can’t be concealed under clothing.
+
+- name: Cap-Laser Underbarrel
+  group: underbarrel-and-bayonets
+  goes: [Shoulder Arms]
+  cost: 500
+  rarity: Expensive
+  slots: 2
+  fits: All non-Exotic Ranged Weapons fired with the Shoulder Arms Skill
+  summary: A laser with 2 shots, for one target or a whole area, under your gun
+  text: |-
+    While you’re wielding the weapon in two hands, you can also use it as a Shotgun with only 2 shots in its magazine. It has two settings, and switching between them doesn’t take an Action. The blast setting hits a single target, like getting hit with a Heavy Melee Weapon: it deals 3d6 damage and halves SP. The wide angle setting hits the same area as a Shotgun Shell, like getting hit with a Medium Melee Weapon: it deals 2d6 damage and halves SP.
+
+    It doesn’t use ammunition. Its battery pack needs to be replaced after 2 shots and recharges in 1 hour. Another one costs 50eb (Costly). Reloading it takes 2 Actions, over 2 Turns: one to reload it, and one for the capacitors to charge.
+
+    While this is attached to a weapon, it can’t be concealed under clothing.
+
 - name: Grapple Gun Underbarrel
   group: underbarrel-and-bayonets
   goes: [Shoulder Arms, Bows & Crossbows]

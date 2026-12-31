@@ -6,9 +6,9 @@
 #   rarity:   how hard it is to get. It is separate from the cost.
 #   many:     true if a suit can have it more than once (leave it out otherwise)
 #   needs:    what it needs, for the table (leave it out if nothing)
-#   requires: the upgrades it needs, by name, and frame: heavy if only a Heavy Frame can have it. The builder checks both.
+#   requires: the upgrades it needs, by name. frames: the only ones that can have it, like [heavy, superheavy]. The builder checks both.
 #   adds:     the numbers it changes, for the builder: encumbrance (1 is worse, -1 is better), move, body, sdp (one
-#             number, or [Light, Medium, Heavy]), sp, brawling (d6), melee, armSlots, sensorySlots (the new total), arms
+#             number, or one per frame in the order of FRAMES in acpa-frames.ts), sp, brawling (d6), melee, armSlots, sensorySlots (the new total), arms
 #   summary:  one line for the table
 #   text:     the rules
 # Text can use *italics*, **bold** and links. Upgrades show in the order they are in here, inside their group.
@@ -170,6 +170,15 @@
   text: |-
     The ACPA is equipped with a capacitor capable of storing away unwanted energy spikes, and then slowly dispersing them away. The suit ignores one EMP effect per installation. Can be used once per day. Can be installed multiple times.
 
+- name: Fire Suppression System
+  group: protection
+  cost: 1000
+  rarity: V. Expensive
+  many: true
+  summary: "Ignores being set on fire once a day."
+  text: |-
+    The ACPA’s core systems are shielded from fire. The suit and its Pilot ignore being set On Fire once per installation. Can be used once per day. Can be installed multiple times.
+
 - name: Emergency Recovery Systems
   group: protection
   cost: 5000
@@ -177,16 +186,16 @@
   many: true
   summary: "Ignores one Critical Injury effect at a time."
   text: |-
-    The ACPA is equipped with additional wiring and artificial muscles, as well as a backup mainframe and an internal fire suppression system. Allows it to ignore a single Critical Injury effect at a time. Does not negate any damage done to Structural Damage Points (SDP). Can be installed multiple times.
+    The ACPA is equipped with additional wiring and artificial muscles, as well as a backup mainframe and an internal fire suppression system. Allows it to ignore a single Critical Injury effect at a time. Once the Pilot chooses which one to ignore, they can’t change it until that injury is repaired. Does not negate any damage done to Structural Damage Points (SDP). Can be installed multiple times.
 
 - name: Superior Chassis
   group: protection
   cost: 10000
   rarity: Super Luxury
-  adds: { sdp: [20, 30, 40] }
-  summary: "SDP +20, +30 or +40, by frame."
+  adds: { sdp: [5, 10, 5, 15, 20, 25] }
+  summary: "SDP +5 to +25, by frame."
   text: |-
-    The chassis is replaced with a new one, made of absurdly damage resistant materials. The ACPA gains +20/30/40 Structural Damage Points (SDP) for Light/Medium/Heavy Frames respectively.
+    The chassis is replaced with a new one, made of absurdly damage resistant materials. The ACPA gains +5/10/15/20/25 Structural Damage Points (SDP) for Superlight/Light/Medium/Heavy/Superheavy Frames respectively. An Aerial Frame gains +5.
 
 - name: Immortality Protocol
   group: protection
@@ -204,7 +213,7 @@
   rarity: V. Expensive
   summary: "Up to 20 MOVE on solid, flat ground."
   text: |-
-    The ACPA is equipped with internally retractable inline skates. If used on any solid and flat ground, such as pavement, concrete or steel floors, the suit gains up to 20 MOVE. Moving in such a manner requires a DV13/15/17 Athletics Check every round for Light/Medium/Heavy Frames respectively. If it’s failed, the Pilot loses control of the vehicle (see CP:R page 192).
+    The ACPA is equipped with internally retractable inline skates. If used on any solid and flat ground, such as pavement, concrete or steel floors, the suit gains up to 20 MOVE. Moving in such a manner requires a DV13/15/17/19 Athletics Check every round for Light/Medium/Heavy/Superheavy Frames respectively. For a Superlight or an Aerial Frame it’s DV13. If it’s failed, the Pilot loses control of the vehicle (see CP:R page 192).
 
 - name: Jet Pack
   group: movement
@@ -223,15 +232,49 @@
   text: |-
     The ACPA is equipped with retractable blades mounted at the feet and wrists. The suit can climb any surface hard enough to support its weight with half of its MOVE. Utilising Climbers in combat adds +3 damage to Brawling.
 
+- name: Anchor Modules
+  group: movement
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Can’t be knocked Prone while anchored, but can’t move either."
+  text: |-
+    Hydraulic spikes in the suit’s feet can be driven into the ground, anchoring it to that spot. While it’s anchored, the ACPA can’t be knocked Prone, and it can’t move until the spikes are pulled out. Driving them in doesn’t take an Action, but pulling them out does.
+
+- name: Grip Feet
+  group: movement
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Feet that hold onto metal, and pick things up."
+  text: |-
+    The suit’s feet have electromagnetic plates, and are designed to grip objects like a hand in a mitten. They hold onto any metal surface the suit is standing on, so it doesn’t fall or get thrown off something that’s moving, like the roof of a train or an AV, and it can still walk around on it. In space, the suit can walk on the outside of a ship or a station without a [Space Kit](#space-kit).
+
+    The feet can hold an object, but they can’t use a weapon. The magnets aren’t strong enough to walk up a wall. For that, see [Climbers](#climbers).
+
+- name: Optimized Actuators
+  group: movement
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Jump without the movement penalty."
+  text: |-
+    Improves the suit’s jumping ability. The ACPA ignores the movement penalty for jumping (see CP:R page 169).
+
+- name: Traction Enhancers
+  group: movement
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Ignores difficult terrain, like sand and snow."
+  text: |-
+    When deployed, they increase the surface area of the suit’s feet. The ACPA ignores [difficult terrain](/cyberpunk/acpa/rules/#difficult-terrain).
+
 # Combat
 
 - name: Neural Reflex System
   group: combat
   cost: 1000
   rarity: V. Expensive
-  summary: "Martial Arts, Speedware, and dodging bullets in a Light Frame."
+  summary: "Martial Arts, Speedware, and dodging bullets in a Superlight, Light or Aerial Frame."
   text: |-
-    Servos are rewired to execute movement based on the Pilot’s thoughts rather than their muscles. Allows the Pilot to add the Initiative bonus from their Speedware, perform [Martial Arts](/cyberpunk/acpa/rules/#brawling-and-martial-arts) Attacks and [dodge bullets](/cyberpunk/acpa/rules/#dodging). Dodging bullets is limited to Light Frames.
+    Servos are rewired to execute movement based on the Pilot’s thoughts rather than their muscles. Allows the Pilot to add the Initiative bonus from their Speedware, perform [Martial Arts](/cyberpunk/acpa/rules/#brawling-and-martial-arts) Attacks and [dodge bullets](/cyberpunk/acpa/rules/#dodging). Dodging bullets is limited to Superlight, Light and Aerial Frames.
 
 - name: Scatter Pack
   group: combat
@@ -247,7 +290,7 @@
   cost: 10000
   rarity: Super Luxury
   needs: Heavy Frame
-  frame: heavy
+  frames: [heavy]
   adds: { armSlots: 1 }
   summary: "Internal weapons up to BODY 15, and +1 Option Slot in each arm."
   text: |-
@@ -272,6 +315,14 @@
   summary: "Two more batteries, 12 hours each."
   text: |-
     Equips the ACPA with 2 additional batteries. The next battery automatically takes over when the previous one is depleted or destroyed. A single battery lasts for 12 hours.
+
+- name: Radar/Sonar
+  group: systems
+  cost: 1000
+  rarity: V. Expensive
+  summary: "Beeps when something new moves within 50 m/yds."
+  text: |-
+    Constantly scans terrain within 50 m/yds of the suit, including underwater, for new threats. The scan doesn’t include anything behind cover, like the contents of a room behind a closed door. It works the same as the [Radar/Sonar Implant](/cyberpunk/cyberware/internal/#radar-sonar-implant).
 
 - name: ECM Module (Jammer)
   group: systems
@@ -303,7 +354,7 @@
   rarity: Super Luxury
   summary: "The suit defends itself and does simple tasks without you."
   text: |-
-    The mainframe is hardwired with an independent AI that can defend itself or perform rudimentary tasks requiring a Skill Check in the absence or unconsciousness of a Pilot. It has a Skill Base of 10 for DEX and REF Skills, and a Skill Base of 4 for TECH and INT Skills. The AI cannot attempt COOL, EMP or WILL Skills. It has a MOVE of 4/6/8 for Light/Medium/Heavy Frames respectively.
+    The mainframe is hardwired with an independent AI that can defend itself or perform rudimentary tasks requiring a Skill Check in the absence or unconsciousness of a Pilot. It has a Skill Base of 10 for DEX and REF Skills, and a Skill Base of 4 for TECH and INT Skills. The AI cannot attempt COOL, EMP or WILL Skills. It has a MOVE of 6/4/6/8/4 for Superlight/Light/Medium/Heavy/Superheavy Frames respectively, and 6 for an Aerial Frame.
 
     The AI will respond only to tasks given by the designated Pilot, who can transfer clearance to another person. The AI can be fooled with a successful DV21 Acting Check.
 
@@ -314,6 +365,26 @@
   summary: "Stay still for a minute and become almost invisible."
   text: |-
     The plating is reshaped to disperse electromagnetic waves, and lined with light-reactive stealth imaging nanomachines. After not moving an inch for a minute, the ACPA can activate the cloak, becoming almost invisible, even to LL/IR/UV or Radar/Sonar users, unless they succeed at a DV19 Perception Check. Cloaking is deactivated immediately upon any sort of movement.
+
+- name: Drone Dock
+  group: systems
+  cost: 5000
+  rarity: Luxury
+  needs: Heavy or Superheavy Frame
+  frames: [heavy, superheavy]
+  summary: "Carries a Tiny or Small drone, and counts as a Drone Link."
+  text: |-
+    The ACPA is fitted with a dock where a single Tiny or Small [drone](/cyberpunk/drones/building/#size) can land and ride. The drone can’t be targeted while it’s docked. The suit also counts as a [Drone Link](/cyberpunk/cyberware/neuralware/#drone-link), so the Pilot can control a NET or Autonomous Drone from inside. Limited to Heavy and Superheavy Frames.
+
+- name: Tandem Cockpit
+  group: systems
+  cost: 1000
+  rarity: V. Expensive
+  needs: Heavy or Superheavy Frame
+  frames: [heavy, superheavy]
+  summary: "A seat for one passenger."
+  text: |-
+    Adds a second seat to the Sarcophagus for a single passenger, who can’t operate any of the suit’s systems. The passenger is covered by the suit the same way as the Pilot, and burns with them if its [battery](/cyberpunk/acpa/rules/#aimed-shots) is hit. Limited to Heavy and Superheavy Frames. For a second Pilot, see [Tandem Mind Link](#tandem-mind-link).
 
 - name: Tandem Mind Link
   group: systems

@@ -47,6 +47,19 @@ const PLACE_GROUPS = [
 	{ name: 'Sports', color: '#ffe14d' },
 	{ name: 'Corporations', color: '#9db4ff' },
 	{ name: 'Homes', color: '#e6d3b3' },
+	{ name: 'Safehouses', color: '#c9a0ff' },
+];
+
+/**
+ * The tags of the People page, in the order of its buttons. The written ones go in people.yaml with tags:. The others come
+ * from what's already on the site, so nobody has to remember them: who has a profile on Rent-A-Crew!, who is in a Night
+ * Market or a shop inside one, and who is in a gang.
+ */
+export const PEOPLE_TAGS = [
+	{ name: 'For hire' },
+	{ name: 'Night Markets' },
+	{ name: 'Gangs' },
+	{ name: 'Plays ELO', written: true },
 ];
 
 export async function getCity() {
@@ -59,6 +72,8 @@ export async function getCity() {
 		return docs.has(id) ? withBase(`${id}/`) : undefined;
 	};
 	const areas = districts.flatMap((d) => [d, ...d.neighborhoods]);
+	// A gang can be in several neighborhoods: areas has them all, and in the main one.
+	for (const g of gangs) if (g.in) [g.in] = g.areas = [g.in].flat();
 	const everything = [...areas, ...gangs, ...places, ...people];
 	const seen = new Set<string>();
 	for (const e of everything) {
@@ -73,13 +88,25 @@ export async function getCity() {
 		known(gangs, p.gang, p.name, 'the gang');
 		known(places, p.place, p.name, 'the place');
 	}
+	for (const g of gangs) for (const a of g.areas ?? []) known(areas, a, g.name, 'the neighborhood or district');
 	// Only a neighborhood has a page (or a district with none), so anything down as being in the whole district would be lost.
 	for (const e of [...places, ...gangs, ...people]) {
-		const whole = districts.find((d) => d.name === e.in && d.neighborhoods.length);
-		if (whole) throw new Error(`Night City map: ${e.name} has in: ${e.in}, which is a whole district. Use one of its neighborhoods: ${whole.neighborhoods.map((n: any) => n.name).join(', ')}.`);
+		const whole = districts.find((d) => (e.areas ?? [e.in]).includes(d.name) && d.neighborhoods.length);
+		if (whole) throw new Error(`Night City map: ${e.name} has in: ${whole.name}, which is a whole district. Use one of its neighborhoods: ${whole.neighborhoods.map((n: any) => n.name).join(', ')}.`);
 	}
 	for (const p of places)
 		if (!p.place && !PLACE_GROUPS.some((g) => g.name === p.group)) throw new Error(`Night City map: ${p.name} has group: "${p.group}", which isn't one of ${PLACE_GROUPS.map((g) => g.name).join(', ')} (PLACE_GROUPS in src/lib/cyberpunk/city.ts).`);
+	const hire = new Set((await getCollection('cpHirelingPeople')).map((h) => h.data.name));
+	const inMarket = (name?: string): boolean => {
+		const p = name && places.find((x) => x.name === name);
+		return !!p && (p.group === 'Night Markets' || inMarket(p.place));
+	};
+	const tagsOf = (p: any) => {
+		for (const t of p.tags)
+			if (!PEOPLE_TAGS.some((x) => x.written && x.name === t)) throw new Error(`Night City map: ${p.name} has the tag "${t}". The written ones are ${PEOPLE_TAGS.filter((x) => x.written).map((x) => x.name).join(', ')} (PEOPLE_TAGS in src/lib/cyberpunk/city.ts).`);
+		const has = new Set([...p.tags, hire.has(p.name) && 'For hire', inMarket(p.place) && 'Night Markets', p.gang && 'Gangs']);
+		return PEOPLE_TAGS.map((t) => t.name).filter((t) => has.has(t));
+	};
 	return {
 		shapes,
 		placeGroups: PLACE_GROUPS,
@@ -93,7 +120,7 @@ export async function getCity() {
 		})),
 		gangs: gangs.map((g) => ({ ...g, page: page('gangs', g.name) })),
 		places: places.map((p) => ({ ...p, page: page('places', p.name) })),
-		people: people.map((p) => ({ ...p, page: page('people', p.name) })),
+		people: people.map((p) => ({ ...p, tags: tagsOf(p), page: page('people', p.name) })),
 	};
 }
 

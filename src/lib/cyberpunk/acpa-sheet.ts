@@ -16,6 +16,7 @@ export interface SheetWeapon {
 export interface Sheet {
 	name: string;
 	frame: string;
+	shell: string;
 	encumbrance: string;
 	move: string | number;
 	body: number;
@@ -26,7 +27,8 @@ export interface Sheet {
 	battery: number;
 	/** In hours, or a word; 0 if it has none. */
 	support: number | string;
-	weight?: string;
+	height?: string | 0;
+	weight?: string | 0;
 	plugs: number;
 	sensory: { eyes: string[]; ears: string[]; used: number; slots: number };
 	arms: { name: string; used: number; slots: number; items: string[] }[];
@@ -55,13 +57,14 @@ export function acpaSheet(s: Sheet): string {
 	return (
 		`<div class="ab-dsheet ab-asheet${s.upgrades.length + s.weapons.length > 14 ? ' ab-asheet--long' : ''}" data-ab-sheet>` +
 		`<p class="ab-dsheet__bar ab-asheet__name">${esc(s.name)}</p>` +
-		facts([['Frame', s.frame], ['Encumbrance', s.encumbrance], ['MOVE', s.move], ['BODY', s.body], ['Brawling', s.brawling]]) +
+		facts([['Frame', s.frame], ['Shell', s.shell], ['Encumbrance', s.encumbrance], ['MOVE', s.move], ['BODY', s.body], ['Brawling', s.brawling]]) +
 		facts([
 			['SDP', s.sdp],
 			['SP', s.sp],
 			['Battery', `${s.battery} hours`],
 			...(s.support ? ([['Life Support', typeof s.support === 'number' ? `${s.support} hours` : s.support]] as [string, string][]) : []),
 			['Interface Plugs', s.plugs],
+			...(s.height ? ([['Height', s.height]] as [string, string][]) : []),
 			...(s.weight ? ([['Weight', s.weight]] as [string, string][]) : []),
 		]) +
 		bar(`Sensory Suite: ${s.sensory.used} / ${s.sensory.slots}`) +

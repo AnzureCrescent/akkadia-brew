@@ -1,27 +1,67 @@
 ---
-/** The two tables on /cyberpunk/acpa/building/: the frames, or what goes in an arm. Data: src/lib/cyberpunk/acpa.ts. */
-import { FRAMES, INTERNAL_WEAPONS } from '../../lib/cyberpunk/acpa';
+/** The tables on /cyberpunk/acpa/building/: the bare frames, the shells, the frames with their usual shell, or what goes in an arm. Data: src/lib/cyberpunk/acpa.ts. */
+import { FRAMES, INTERNAL_WEAPONS, SHELLS, withShell } from '../../lib/cyberpunk/acpa';
 import { eb } from '../../lib/cyberpunk/hq';
-const { table } = Astro.props as { table: 'frames' | 'weapons' };
+const { table } = Astro.props as { table: 'frames' | 'shells' | 'suits' | 'weapons' };
+const minus = (n: number) => (n ? `-${n}` : 'None');
+/** 0 is the Pilot's own MOVE. */
+const yours = (n: number) => (n ? `Yours +${n}` : 'Yours');
+/** The frames that can wear a shell: their usual one is this or a heavier one. */
+const wears = (i: number) => { const fit = FRAMES.filter((f) => f.shell >= i); return fit.length === FRAMES.length ? 'Every frame' : fit.map((f) => f.name).join(', '); };
 const slotLines = (items: (typeof INTERNAL_WEAPONS)[number]['items']) =>
 	[...new Set(items.map((i) => i.slots))].map((n) => ({ n, names: items.filter((i) => i.slots === n).map((i) => i.name).join(', ') }));
 ---
 
 {table === 'frames' && (
 	<table class="ab-table ab-stack ab-acpa-frames">
-		<thead><tr><th>Frame</th><th>Encumbrance</th><th>MOVE</th><th>BODY</th><th>SDP</th><th>SP</th><th>Slots per arm</th><th>Weight</th><th>Cost</th></tr></thead>
+		<thead><tr><th>Frame</th><th>Encumbrance</th><th>MOVE</th><th>BODY</th><th>SDP</th><th>Slots per arm</th><th>Weight</th><th>Cost</th></tr></thead>
 		<tbody>
 			{FRAMES.map((f) => (
 				<tr>
 					<td><b>{f.name}</b></td>
-					<td data-l="Encumbrance">-{f.encumbrance}</td>
-					<td data-l="MOVE">{f.move ? `Yours +${f.move}` : 'Yours'}</td>
+					<td data-l="Encumbrance">{minus(f.encumbrance)}</td>
+					<td data-l="MOVE">{yours(f.move)}{f.fly && `, ${f.fly} in the air`}</td>
 					<td data-l="BODY">{f.body}</td>
 					<td data-l="SDP">{f.sdp}</td>
-					<td data-l="SP">{f.sp}</td>
 					<td data-l="Slots per arm">{f.arm}</td>
 					<td data-l="Weight">{f.weight}</td>
 					<td data-l="Cost">{eb(f.cost)}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+)}
+{table === 'shells' && (
+	<table class="ab-table ab-stack ab-acpa-frames">
+		<thead><tr><th>Shell</th><th>SP</th><th>SDP</th><th>Encumbrance</th><th>MOVE</th><th>Cost</th><th>Frames that can wear it</th></tr></thead>
+		<tbody>
+			{SHELLS.map((s, i) => (
+				<tr>
+					<td><b>{s.name}</b></td>
+					<td data-l="SP">{s.sp}</td>
+					<td data-l="SDP">+{s.sdp}</td>
+					<td data-l="Encumbrance">{minus(s.encumbrance)}</td>
+					<td data-l="MOVE">{s.move || '—'}</td>
+					<td data-l="Cost">{eb(s.cost)} ({s.rarity})</td>
+					<td data-l="Fits">{wears(i)}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+)}
+{table === 'suits' && (
+	<table class="ab-table ab-stack ab-acpa-frames">
+		<thead><tr><th>Frame</th><th>Usual shell</th><th>SP</th><th>SDP</th><th>Encumbrance</th><th>MOVE</th><th>Cost</th></tr></thead>
+		<tbody>
+			{FRAMES.map((f) => ({ f, s: withShell(f) })).map(({ f, s }) => (
+				<tr>
+					<td><b>{f.name}</b></td>
+					<td data-l="Usual shell">{s.shell.name}</td>
+					<td data-l="SP">{s.sp}</td>
+					<td data-l="SDP">{s.sdp}</td>
+					<td data-l="Encumbrance">{minus(s.encumbrance)}</td>
+					<td data-l="MOVE">{yours(s.move)}{f.fly && `, ${f.fly} in the air`}</td>
+					<td data-l="Cost">{eb(s.cost)}</td>
 				</tr>
 			))}
 		</tbody>

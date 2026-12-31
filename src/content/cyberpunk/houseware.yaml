@@ -1,7 +1,8 @@
 # What you can put in your home, on /cyberpunk/lifestyle/houseware/. Each one is a row that opens to its block, the same as
 # the gear (src/lib/cyberpunk/gear.ts).
 #   name:     the item. Its link is made from the name without what's in brackets.
-#   group:    houseware, homeware, furniture-sets or home-accessories (HOME_GROUPS in src/lib/cyberpunk/gear-groups.ts)
+#   group:    houseware, homeware, furniture-sets-cargo-containers, furniture-sets-studios-and-conapts or home-accessories
+#             (HOME_GROUPS in src/lib/cyberpunk/gear-groups.ts)
 #   cost:     eurobucks
 #   rarity:   how hard it is to get (Cheap, Everyday, Costly, Premium, Expensive, V. Expensive, Luxury or Super
 #             Luxury). It is separate from the cost.
@@ -335,10 +336,10 @@
 
     Due to claims of discrimination, the Hug-0-Matic 2.0 can now be upgraded for users who require “MORE EMBRACE”. For **50EB PER ARM** the user can add more arms to the hug. Current testing has reported that 8 arms is a maximum capacity, however we would never tell our customers how to live their lives.
 
-# Furniture Sets
+# Furniture Sets: Cargo Containers
 
 - name: Second-hand Special
-  group: furniture-sets
+  group: furniture-sets-cargo-containers
   cost: 50
   rarity: Costly
   slots: 0
@@ -347,7 +348,7 @@
     With a little creative shopping and some time spent scrounging, you can furnish your Cargo Container with the bare minimum. Sure, the bed’s a cot, the desk is a folding card table, and the “dresser” is plastic boxes set on stacked cinder blocks and planks, but it all works. Just pretend you don’t notice the stains on the armchair. Or the smell.
 
 - name: Cargo Container Chic
-  group: furniture-sets
+  group: furniture-sets-cargo-containers
   cost: 100
   rarity: Premium
   slots: 0
@@ -356,13 +357,44 @@
     This might be the cheapest furniture money can buy but at least it really is furniture. A single-sized bed, plastic dresser, desk with an attached shelving unit, and an armchair with a hint of padding. You can rest easy knowing your Cargo Container is loaded with the same furniture the first year students at Night City University get in their dorm room. **This is the starting furniture set for most Cargo Container housing but your landlord won’t replace anything if you break it.**
 
 - name: A Touch of Luxury
-  group: furniture-sets
+  group: furniture-sets-cargo-containers
   cost: 500
   rarity: Expensive
   slots: 0
   summary: Comfortable furniture, and a bit of art on the walls
   text: |-
     With this, you’ve probably got one of the nicest Cargo Containers in the community. The bed has some give to it, the dresser and desk almost look like real wood, and the armchair is comfortable. Hell, you’ve even managed to put a bit of art on the walls to make it feel less like a metal box and more like a home. Just watch your back. When your place looks nice, the local gangs usually take notice.
+
+# Furniture Sets: Studios and Conapts (the cost is per room)
+
+- name: Creative Couture
+  group: furniture-sets-studios-and-conapts
+  cost: 100
+  rarity: Premium
+  slots: 0
+  summary: The bare minimum for one room, made of other people’s leftovers
+  text: |-
+    A little scrounging here, a little creative requisition form filling out there, and you’ve furnished your space with the bare minimum. Mind you, the beds are Unification War surplus, your desk came from a Night City University tag sale, and your shelving units are old Kibble crates stacked together, so don’t invite company over if you want to make a good impression.
+
+- name: Apartment Affability
+  group: furniture-sets-studios-and-conapts
+  cost: 500
+  rarity: Expensive
+  slots: 0
+  summary: Everything one room needs, and what most Studios and Corporate Conapts start with
+  text: |-
+    Yes, most of your furniture came flat-packed in a box, and the instructions stopped for an ad before every step, but at least every room has what it needs, whether it be bed, dresser, desk, or loveseat. It won’t impress the boss, but at least you aren’t sleeping on someone else’s leftovers.
+
+    **This is the starting furniture set for most Corporate Conapts and Studio Apartments, but your landlord won’t replace anything if you break it and will charge you for replacements if you try to sell it.**
+
+- name: Desirous Decoration
+  group: furniture-sets-studios-and-conapts
+  cost: 1000
+  rarity: V. Expensive
+  slots: 0
+  summary: An actual sofa, appliances that don’t spark, and a few original art pieces
+  text: |-
+    Look at you, moving up in the world! Now, your bed has a headboard, you’ve upgraded to an actual sofa, and the appliances in your kitchen area don’t spark when you use them. You’ve even collected a few original art pieces from small-time local creators. With a little luck, those pieces aren’t just a bit of eye candy for your place but an investment for the future!
 
 # Home Accessories
 
@@ -374,6 +406,62 @@
   summary: A thermos that makes coffee from a Koff Pop
   text: |-
     The Koff Popper is a specialty thermos. Stuff a Koff Pop into a compartment built into the lid, pour in some water through the top, and press the button. In less than a minute you’ve got 8 ounces (237 ml) of thin, warmish brown liquid. Sure, it barely tastes like coffee but at least it is loaded with caffeine. Just ignore the slight numbness on your tongue after you drink it. Continental Brand Koff Pops, pre-packaged light brown tablets roughly the size of an adult thumb, can only be purchased at Oasis markets and cost 10eb (Cheap) for a pack of 10. Koff Pops are included in any Kibble lifestyle but the Koff Popper is not.
+
+- name: Continental Brands SmartOven
+  group: home-accessories
+  cost: 1000
+  rarity: V. Expensive
+  slots: 0
+  summary: Hot food at the touch of a button, made of Kibble
+  lore: |-
+    Who has the time to cook? You don’t – but now your oven can for you! Imagine the precious time you’ll save by upgrading your diet with the power of SAAI. The Continental Brands SmartOven is highly customizable and comes with twenty flavor profiles specifically engineered by culinary scientists to delight your refined palate.
+
+    And it’s so easy, too! Every month, you simply pour a bulk bag of Continental Brands Unflavored Kibble into the hopper and top off the flavor powder dispensers using the included easy-open packets. Then, let your SmartOven do the rest! For an added fee, a Continental Brands Quality Service Specialist can be assigned to stop by your home once per month and do the loading for you. All you have to do is eat!
+  text: |-
+    A Continental Brands SmartOven cooks hot food at the touch of a button and must be refilled once a month with Kibble, the cost of which is included in a Kibble [Lifestyle](/cyberpunk/lifestyle/). This does not actually improve the benefits of the Lifestyle in any way, but it does make the Kibble taste vaguely better.
+
+    The additional cost of a Continental Brands Quality Service Specialist refilling the device for you is included in any Non-Kibble Lifestyle.
+
+- name: K-Tech All-Purpose Soundproofing Solution
+  group: home-accessories
+  cost: 1000
+  rarity: V. Expensive
+  slots: 0
+  summary: Nobody hears through the walls of one room without cyberware
+  lore: |-
+    Peace and quiet is priceless – but you’ve got the money to afford it! When you buy our luxury soundproofing service, a K-Technician will arrive at your residence sometime within a predetermined twelve-hour window and install our nearly invisible soundproof panels behind the walls of whatever space you wish!
+
+    With the panels installed, you won’t hear the screaming hooligans outside your window ever again, and they won’t hear you either! K-Tech soundproofing panels are trusted by highly prestigious corporations like SovOil to promote serenity, peace, and ensure the absolute security of company secrets in the workplace.
+  text: |-
+    The cost is per room, and your home has as many rooms as [Bedrooms](/cyberpunk/lifestyle/housing/#real-estate).
+
+    Listening through a wall protected by K-Tech All-Purpose Soundproofing Solution is impossible without [Amplified Hearing](/cyberpunk/cyberware/cyberaudio/#amplified-hearing) cyberware or a similar technological solution.
+
+    K-Technicians are always late but still expect a tip of at least 20eb (Everyday) before they begin work.
+
+- name: Kendachi PressureTech Shower Head
+  group: home-accessories
+  cost: 500
+  rarity: Expensive
+  slots: 0
+  summary: A shower so strong that it can hurt you
+  lore: |-
+    Made with the same waterjet technology used to cut orbital crystal, Kendachi has overengineered the perfect showering experience! Water pressure is the best cure for a long day at the office, and nothing provides more pressure than the PressureTech Shower Head! Feels so good!
+  text: |-
+    The Kendachi PressureTech Shower Head deals 1 damage to an unarmored target for every 20 minutes they spend showering on the high setting. If the target is wearing armor or has [Skin Weave](/cyberpunk/cyberware/external/#skin-weave), [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor), or similar cybernetic protection, they take no damage while under the spray.
+
+- name: Virtual Barbeque by Segotari
+  group: home-accessories
+  cost: 500
+  rarity: Expensive
+  slots: 0
+  summary: A video game about grilling, for people with no backyard
+  lore: |-
+    Do you like grilling? Hell yes, you do! The only problem is that you’ve got to have a backyard to grill... and you haven’t gotten there quite yet. But you will one day, and, with a Segotari Virtual Barbeque, you can train for your future as a master of the flame!
+
+    Join virtual classes with other grill enthusiasts hosted by real grillmasters on your schedule, and keep track of what you’ve learned using the VBBQ App. When you finally earn that lawn in North Oaks, you’ll be years ahead of the competition and the talk of the neighborhood!
+  text: |-
+    Virtual Barbeque is a fun multiplayer video game, nothing more. It doesn’t really teach you how to grill. Plenty of (mostly) Exec friendships have been started playing it, though. And you can’t put a price on that, can you?
 
 - name: Fire Safe
   group: home-accessories

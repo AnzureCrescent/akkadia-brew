@@ -6,6 +6,84 @@
 
 - date: 2026-12-31
   system: cyberpunk
+  title: Two underbarrels and a speargun
+  link: /cyberpunk/weapons/attachments/#underbarrel-and-bayonets
+  note: "You can put a Microwaver or a Cap-Laser under your rifle now, 500eb each. The Speargun is with the shotguns, and it’s the one to bring if the job is underwater."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: New parts for ACPA, and a rescue suit
+  link: /cyberpunk/acpa/upgrades/
+  note: "Magnetic feet, anchors, radar, a camera that looks around corners and pouches for your grenades. The Lifeline III is in the catalogue, and sand, snow, mud and rubble slow everybody down now. Watch the suit’s arms and legs: if one is destroyed, yours goes with it."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: Smartguns and bare fists in ACPA
+  link: /cyberpunk/acpa/rules/#attacking
+  note: "A suit connects to its Smartguns by itself, so you don’t need more Interface Plugs. And punching one does nothing, unless you have BODY 10 or a Cyberarm."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: Four new ACPA, and a bigger DaiOni
+  link: /cyberpunk/acpa/catalogue/
+  note: "The Pit Viper, the Hooded Viper, the Guardian and the Lifeline are in the catalogue, and every suit says which shell it wears. The Nemesis and the DaiOni are Superheavy now, and the Spider, the Commando, the Standard B and the Boris got something new too."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: New ACPA frames, and a suit for every Trooper
+  link: /cyberpunk/acpa/building/#choosing-a-frame
+  note: "Three new frames: a Superlight that isn’t clumsy, an Aerial that flies, and a Superheavy with tank guns inside its arms. The armour is its own part now, the shell, and every suit costs less and breaks sooner, more like a car or a drone. You can aim for a suit’s battery, head, weapons or legs, and Troopers finally get their own suit from Rank 1."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: The people who play Elflines Online
+  link: /cyberpunk/night-city/people/
+  note: "Ten new faces, from Granny Ed to the most hated player in the game. The People page has buttons now too: who's for hire, who's in a gang, who's in the Night Markets and who plays ELO."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: Twenty shops at Mister K’s
+  link: /cyberpunk/night-city/places/mister-ks-midnight-market/#the-shops
+  note: "His Midnight Market has all its vendors now, from kimonos and custom guns to nannies and urns. Bring money."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: The big gangs
+  link: /cyberpunk/night-city/
+  note: "Tyger Claws, Maelstrom, Valentinos, 6th Street, Voodoo Boys, Animals and the Mox are on the map with their turf, and some of it overlaps. That's where the shooting is."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: Twenty safehouses
+  link: /cyberpunk/lifestyle/housing/#safehouses
+  note: "Where to hide when you have to disappear, from under the cutting tables of a sweatshop to a mortuary slab. They're on the map too, and so are four new gangs."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: Twenty bars
+  link: /cyberpunk/night-city/
+  note: "Somewhere to drink on the map, from Air, where you pay by the minute to breathe, to The Randy Dandy, where you have to swim. Each one has its story, its signature drink and the people you'll find there."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: Nineteen new regulars on Rent-A-Crew!
+  link: /cyberpunk/apps/rent-a-crew/
+  note: "Pilots, Netrunners, two people who do surgery and one Exec who pressed the wrong button. Each one has a story on the People page, and your crew can rent any of them for a job."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: Kibble flavors
+  link: /cyberpunk/lifestyle/#kibble-flavors
+  note: "Your month of Kibble has a flavor now. Roll for it when you pay, and hope it isn’t Mystery."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: Furniture for your Studio or Conapt
+  link: /cyberpunk/lifestyle/houseware/#furniture-sets-studios-and-conapts
+  note: "Three furniture sets for people who made it out of the container, plus an oven that cooks Kibble, a shower that hurts and a grill for people with no backyard. Zhirafa’s AN7-3TR cleans it all, and the cheap one only works while you’re home."
+
+- date: 2026-12-31
+  system: cyberpunk
   title: Studio Apartments and Corporate Conapts
   link: /cyberpunk/lifestyle/housing/#studio-apartments
   note: "Twenty more addresses on the map. Ten are Studio Apartments you might be able to afford, and ten are the conapts the corps give their own people. Choose one or roll for it."

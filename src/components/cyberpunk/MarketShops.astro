@@ -1,0 +1,71 @@
+---
+/**
+ * The shops inside a Night Market: the places with place: that market in src/content/cyberpunk/night-city/places.yaml, in
+ * the order of that file, as rows that open. MarkdownContent.astro puts it on the market's page. CSS: .ab-homes and
+ * .ab-inv-table--homes, theme.css section 28.
+ */
+import { getCity, slug } from '../../lib/cyberpunk/city';
+import { withBase } from '../../lib/url';
+
+interface Props {
+	/** The market's page, as in night-city/places/<id>. */
+	id: string;
+}
+const { id } = Astro.props;
+const city = await getCity();
+const market = city.places.find((p) => p.group === 'Night Markets' && slug(p.name) === id);
+const shops = market ? city.places.filter((p) => p.place === market.name) : [];
+const paras = (t = '') => t.split(/\n\s*\n/);
+---
+
+{
+	shops.length > 0 && (
+		<>
+			<h2 id="the-shops">The shops</h2>
+			<div class="ab-inv-table ab-inv-table--life ab-inv-table--homes">
+				<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+					<span>1d{shops.length}</span>
+					<span>Shop</span>
+					<span>What it is</span>
+				</div>
+				{shops.map((s, i) => {
+					const staff = city.people.filter((p) => p.place === s.name);
+					return (
+						<details class="ab-inv" id={slug(s.name)}>
+							<summary class="ab-inv-row">
+								<span class="ab-homes__die">{i + 1}</span>
+								<span class="ab-inv__name">{s.name}</span>
+								<span data-l="What it is">
+									{s.kind}
+									{s.stall && <small>{s.stall}</small>}
+								</span>
+							</summary>
+							<div class="ab-inv__body">
+								{paras(s.short).map((t) => <p>{t}</p>)}
+								{staff.length > 0 && (
+									<p>
+										<strong>Who’s there:</strong>{' '}
+										{staff.map((p, n) => (
+											<>
+												{n > 0 && ', '}
+												<a href={p.page ?? withBase(`cyberpunk/night-city/#${slug(p.name)}`)}>{p.name}</a>
+											</>
+										))}
+									</p>
+								)}
+							</div>
+						</details>
+					);
+				})}
+			</div>
+		</>
+	)
+}
+
+<style>
+	/* Where it is in the market, under what it is. */
+	.ab-inv-row small {
+		display: block;
+		color: var(--ab-muted);
+	}
+</style>

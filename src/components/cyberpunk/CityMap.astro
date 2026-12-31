@@ -7,7 +7,7 @@
  * people that players don't see, and the spots a Night Market moves between. A link to #kabuki opens Kabuki.
  *
  * Places are sorted in groups, and a group can have smaller ones inside (group: and sub: in places.yaml). The Places
- * button opens the menu that shows and hides them. A shop inside another place (place:) has no pin and no group, and shows
+ * button opens the menu that shows and hides them, and the Gang turf button has one with a line per gang. A shop inside another place (place:) has no pin and no group, and shows
  * on that place's list.
  *
  * The streets, water and ground were traced from a 7619 x 8000 picture, and PLACE puts them in the map's coordinates.
@@ -24,7 +24,8 @@ const { src, secrets } = Astro.props;
 	<div class="ab-city__bar">
 		<input type="search" placeholder="Find something in the city" aria-label="Find something in the city" autocomplete="off" data-city-find />
 		<div class="ab-city__layers" data-city-layers></div>
-		<div class="ab-city__menu" id="ab-city-menu" data-city-menu hidden></div>
+		<div class="ab-city__menu" id="ab-city-menu" data-city-menu="places" hidden></div>
+		<div class="ab-city__menu" id="ab-city-gangs" data-city-menu="gangs" hidden></div>
 	</div>
 	<div class="ab-city__frame">
 		<svg viewBox="640 585 560 840" role="group" aria-label="Map of Night City" data-city-svg></svg>
@@ -91,7 +92,7 @@ const { src, secrets } = Astro.props;
 		border-color: var(--ab-link);
 		color: var(--ab-link);
 	}
-	/* The Places menu: a group per line, with the colour of its pins. */
+	/* The Places menu: a group per line, with the colour of its pins. The gangs' is the same, with a gang per line. */
 	.ab-city__menu {
 		position: absolute;
 		inset: calc(100% + 1px) 0 auto auto;
@@ -327,7 +328,7 @@ const { src, secrets } = Astro.props;
 	.ab-city .c-pin--people {
 		fill: #ffd23f;
 	}
-	.ab-city .l-places .is-off {
+	.ab-city :is(.l-places, .l-gangs) .is-off {
 		display: none;
 	}
 	/* The spots an open Night Market moves between, on the DM map. */
@@ -446,8 +447,10 @@ const { src, secrets } = Astro.props;
 		at?: Point;
 		kind?: string;
 		short?: string;
+		tags?: string[];
 		page?: string;
 		in?: string;
+		areas?: string[];
 		gang?: string;
 		place?: string;
 		shape?: Point[];
@@ -547,7 +550,7 @@ const { src, secrets } = Astro.props;
 			<g>${areas(true)}</g>
 			<g data-base transform="${PLACE}">${base('city')}</g>
 			<g clip-path="url(#ab-city-land)">${areas(false)}</g>
-			<g class="l-gangs">${of('gangs').map((g) => (g.turf ?? []).map((t) => `<path class="c-turf" data-item="${g.id}" style="--c:${esc(g.color)}" d="${path(t)}"/>`).join('')).join('')}</g>
+			<g class="l-gangs">${of('gangs').map((g) => (g.turf ?? []).map((t) => `<path class="c-turf" data-item="${g.id}" data-turf="${g.id}" style="--c:${esc(g.color)}" d="${path(t)}"/>`).join('')).join('')}</g>
 			<g data-base transform="${PLACE}">${base('water')}${base('street')}${base('highway')}</g>
 			${stadium}${city.innerWall ? line(path(city.innerWall), ' c-wall--inner') : ''}${line(path(city.wall, false))}
 			${WATER.map(([t, x, y]) => `<text class="t-water" x="${x}" y="${y}">${t}</text>`).join('')}
@@ -556,40 +559,64 @@ const { src, secrets } = Astro.props;
 		status.textContent = lost.length ? `These secrets don't match anything on the map: ${lost.join(', ')}. Check the spelling.` : '';
 
 		/* Layers */
-		const LAYERS: [string, string, number][] = [['districts', 'Districts', districts.length], ['gangs', 'Gang turf', of('gangs').length], ['people', 'People', pinned('people').length], ['places', 'Places', pinned('places').length]];
+		const turfs = of('gangs').filter((g) => g.turf?.length);
+		const gangsOn = new Set(turfs.map((g) => g.id));
+		const LAYERS: [string, string, number][] = [['districts', 'Districts', districts.length], ['gangs', 'Gang turf', turfs.length], ['people', 'People', pinned('people').length], ['places', 'Places', pinned('places').length]];
 		const show = new Set(LAYERS.filter((l) => l[2]).map((l) => l[0]));
 		const filters = [...new Set(pinned('places').map(filterOf))];
 		const on = new Set(filters);
-		const menu = $<HTMLElement>('[data-city-menu]');
+		const menu = $<HTMLElement>('[data-city-menu="places"]');
+		const gangMenu = $<HTMLElement>('[data-city-menu="gangs"]');
+		const MENUS: Record<string, HTMLElement> = { places: menu, gangs: gangMenu };
 		const count = (f: string) => pinned('places').filter((i) => filterOf(i) === f || filterOf(i).startsWith(`${f}/`)).length;
 		const line2 = (f: string, name: string, cls: string, dot = '') => {
 			const n = count(f);
 			return `<label class="${n ? cls : 'is-none'}"><input type="checkbox" data-filter-box="${esc(f)}"${n ? '' : ' disabled'} />${dot}<span>${esc(name)}</span>${n || 'none yet'}</label>`;
 		};
-		menu.innerHTML = `<div><button type="button" data-all="1">Show all</button><button type="button" data-all="">Hide all</button></div>${groups
+		const all = '<div><button type="button" data-all="1">Show all</button><button type="button" data-all="">Hide all</button></div>';
+		gangMenu.innerHTML = all + turfs.map((g) => `<label><input type="checkbox" data-gang-box="${g.id}" /><i style="--c:${esc(g.color)}"></i><span>${esc(g.name)}</span></label>`).join('');
+		menu.innerHTML = `${all}${groups
 			.map((g) => line2(g.name, g.name, '', `<i style="--c:${esc(g.color)}"></i>`) + filters.filter((f) => f.startsWith(`${g.name}/`)).sort().map((f) => line2(f, f.slice(g.name.length + 1), 'is-sub')).join(''))
 			.join('')}`;
 		/** The filters a line of the menu stands for: its own, and the smaller ones inside it. */
 		const under = (f: string) => filters.filter((x) => x === f || x.startsWith(`${f}/`));
 		const layers = $<HTMLElement>('[data-city-layers]');
-		layers.innerHTML = LAYERS.filter(([k, , n]) => n || !of(k as Item['type']).length).map(([k, t, n]) => `<button type="button" data-layer="${k}"${k === 'places' ? ' aria-expanded="false" aria-controls="ab-city-menu"' : ''}${n ? '' : ' disabled'}>${t}${n ? '' : ' (none yet)'}</button>`).join('');
+		layers.innerHTML = LAYERS.filter(([k, , n]) => n || !of(k as Item['type']).length).map(([k, t, n]) => `<button type="button" data-layer="${k}"${MENUS[k] ? ` aria-expanded="false" aria-controls="${MENUS[k].id}"` : ''}${n ? '' : ' disabled'}>${t}${n ? '' : ' (none yet)'}</button>`).join('');
 		const paint = () => {
 			svg.dataset.show = [...show].join(' ');
-			for (const b of layers.querySelectorAll<HTMLElement>('[data-layer]')) if (b.dataset.layer !== 'places') b.setAttribute('aria-pressed', String(show.has(b.dataset.layer!)));
+			for (const b of layers.querySelectorAll<HTMLElement>('[data-layer]')) if (!MENUS[b.dataset.layer!]) b.setAttribute('aria-pressed', String(show.has(b.dataset.layer!)));
 			for (const e of svg.querySelectorAll<SVGElement>('[data-filter]')) e.classList.toggle('is-off', !on.has(e.dataset.filter!));
 			for (const b of menu.querySelectorAll<HTMLInputElement>('[data-filter-box]')) {
 				const all = under(b.dataset.filterBox!), shown = all.filter((f) => on.has(f)).length;
 				b.checked = !!shown && shown === all.length;
 				b.indeterminate = !!shown && shown < all.length;
 			}
+			for (const e of svg.querySelectorAll<SVGElement>('[data-turf]')) e.classList.toggle('is-off', !gangsOn.has(e.dataset.turf!));
+			for (const b of gangMenu.querySelectorAll<HTMLInputElement>('[data-gang-box]')) b.checked = gangsOn.has(b.dataset.gangBox!);
+			const gangs = layers.querySelector<HTMLElement>('[data-layer="gangs"]');
+			if (gangs && turfs.length) gangs.textContent = `Gang turf${gangsOn.size === turfs.length ? '' : `, ${gangsOn.size} of ${turfs.length}`} ${gangMenu.hidden ? '▾' : '▴'}`;
+			gangs?.setAttribute('aria-expanded', String(!gangMenu.hidden));
 			const places = layers.querySelector<HTMLElement>('[data-layer="places"]');
 			if (places && filters.length) places.textContent = `Places${on.size === filters.length ? '' : `, ${pinned('places').filter((i) => on.has(filterOf(i))).length} of ${pinned('places').length}`} ${menu.hidden ? '▾' : '▴'}`;
 			places?.setAttribute('aria-expanded', String(!menu.hidden));
 		};
-		const fold = (hide: boolean) => {
-			menu.hidden = hide;
+		/** Opens one menu, or closes it if it was open. The other one always closes; with no name, both do. */
+		const fold = (which = '') => {
+			for (const [k, m] of Object.entries(MENUS)) m.hidden = k !== which || !m.hidden;
 			paint();
 		};
+		gangMenu.addEventListener('click', (e) => {
+			const all = (e.target as HTMLElement).closest<HTMLElement>('[data-all]')?.dataset.all;
+			if (all === undefined) return;
+			gangsOn.clear();
+			if (all) for (const g of turfs) gangsOn.add(g.id);
+			paint();
+		});
+		gangMenu.addEventListener('change', (e) => {
+			const b = e.target as HTMLInputElement;
+			b.checked ? gangsOn.add(b.dataset.gangBox!) : gangsOn.delete(b.dataset.gangBox!);
+			paint();
+		});
 		menu.addEventListener('click', (e) => {
 			const all = (e.target as HTMLElement).closest<HTMLElement>('[data-all]')?.dataset.all;
 			if (all === undefined) return;
@@ -603,12 +630,12 @@ const { src, secrets } = Astro.props;
 			paint();
 		});
 		document.addEventListener('pointerdown', (e) => {
-			if (!menu.hidden && !(e.target as Element).closest?.('.ab-city__bar')) fold(true);
+			if ((!menu.hidden || !gangMenu.hidden) && !(e.target as Element).closest?.('.ab-city__bar')) fold();
 		});
 		layers.addEventListener('click', (e) => {
 			const k = (e.target as HTMLElement).closest<HTMLElement>('[data-layer]')?.dataset.layer;
 			if (!k) return;
-			if (k === 'places') return fold(!menu.hidden);
+			if (MENUS[k]) return fold(k);
 			show.has(k) ? show.delete(k) : show.add(k);
 			paint();
 		});
@@ -696,19 +723,19 @@ const { src, secrets } = Astro.props;
 			const hoods = i.type === 'district' ? items.filter((x) => x.type === 'hood' && x.in === i.name) : [];
 			const here = new Set([i.name, ...hoods.map((h) => h.name)]);
 			const has = (t: Item['type']) => items.filter((x) => x.type === t && (i.type === 'gangs' ? x.gang === i.name : i.type === 'places' ? x.place === i.name : i.type !== 'people' && !(t === 'places' && x.place) && here.has(x.in ?? '')));
-			const gangs = i.type === 'district' || i.type === 'hood' ? of('gangs').filter((g) => (g.turf ?? []).some((t) => (i.at && inside(i.at, t)) || hoods.some((h) => inside(h.at!, t)))) : [];
+			const gangs = i.type === 'district' || i.type === 'hood' ? of('gangs').filter((g) => (g.areas ?? [g.in ?? '']).some((a) => here.has(a)) || (g.turf ?? []).some((t) => (i.at && inside(i.at, t)) || hoods.some((h) => inside(h.at!, t)))) : [];
 			const up = byName(i.place) ?? byName(i.in);
 			const mine = notes.filter((n) => slug(n.about) === i.id);
 			const boss = byName(i.gang);
 			const spots = spotsOf(i);
 			panel.innerHTML = `${close}
-				<p class="ab-city__kind">${esc(i.kind ?? TYPE[i.type])}${i.dm ? ', DM only' : ''}</p>
+				<p class="ab-city__kind">${esc([i.kind ?? TYPE[i.type], ...(i.tags ?? [])].join(' · '))}${i.dm ? ', DM only' : ''}</p>
 				<h2>${esc(i.name)}</h2>
 				${i.short ? paras(i.short) : mine.length ? '' : '<p class="ab-city__kind">Nothing written here yet.</p>'}
 				${mine.map((n) => `<div class="ab-city__secret">${paras(n.secret)}${n.page ? `<p><a href="${esc(n.page)}">DM page for ${esc(i.name)}</a></p>` : ''}</div>`).join('')}
 				${spots.length ? `<h3>Where it can be</h3><ul>${spots.map((s, n) => `<li><button type="button" data-spot="${n}">${n + 1}. ${esc(s.where)} <small>${esc(s.in)}${same(s.at, i.at) ? ', here now' : ''}</small></button></li>`).join('')}</ul><p class="ab-city__kind" data-copied>Click a spot to copy its lines for places.yaml.</p>` : ''}
 				${i.page ? `<p><a href="${esc(new URL(i.page, !i.dm && box.dataset.src!.startsWith('http') ? box.dataset.src! : document.baseURI).href)}">Read more about ${esc(i.name)}</a></p>` : ''}
-				${up ? `<ul>${row(up)}</ul>` : ''}${boss ? group('Runs with', [boss]) : ''}
+				${i.areas && i.areas.length > 1 ? group('Where they are', i.areas.map((a) => byName(a)!)) : up ? `<ul>${row(up)}</ul>` : ''}${boss ? group('Runs with', [boss]) : ''}
 				${group('Neighborhoods', hoods)}${group('Gangs', gangs)}${group('Places', has('places'))}${group('People', has('people'))}`;
 			panel.hidden = false;
 			panel.scrollTop = 0;
@@ -719,7 +746,11 @@ const { src, secrets } = Astro.props;
 				show.add(layer);
 				paint();
 			}
-			// A place that's filtered out comes back when you open it.
+			// A gang or a place that's hidden comes back when you open it.
+			if (i.type === 'gangs' && i.turf?.length && !gangsOn.has(i.id)) {
+				gangsOn.add(i.id);
+				paint();
+			}
 			const pin = i.place ? byName(i.place) : i.type === 'places' ? i : undefined;
 			if (pin?.type === 'places' && !on.has(filterOf(pin))) {
 				on.add(filterOf(pin));
@@ -762,7 +793,7 @@ const { src, secrets } = Astro.props;
 			if (e.key === 'Enter' && find.value && first) first.click();
 		});
 		box.addEventListener('keydown', (e) => {
-			if (e.key === 'Escape') menu.hidden ? shut() : fold(true);
+			if (e.key === 'Escape') menu.hidden && gangMenu.hidden ? shut() : fold();
 			const id = (e.target as HTMLElement).dataset?.item;
 			if (id && (e.key === 'Enter' || e.key === ' ')) {
 				e.preventDefault();

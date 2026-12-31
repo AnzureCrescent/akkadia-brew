@@ -1,11 +1,11 @@
 ---
 /**
- * The ACPA planner: a frame, its upgrades, its Sensory Suite, what goes in each arm and what it holds, with the suit's
+ * The ACPA planner: a frame, its shell, its upgrades, its Sensory Suite, what goes in each arm and what it holds, with the suit's
  * numbers, Option Slots and cost, and its sheet filled in (acpa-sheet.ts) to print.
  * The suit is kept on this device. Data: src/lib/cyberpunk/acpa.ts and src/content/cyberpunk/acpa-upgrades.yaml.
  */
 import { getCollection } from 'astro:content';
-import { BATTERY, FRAMES, INTERNAL_WEAPONS, LIFE_SUPPORT, getAcpaUpgradeGroups } from '../../lib/cyberpunk/acpa';
+import { BATTERY, FRAMES, INTERNAL_WEAPONS, LIFE_SUPPORT, SHELLS, SUIT_OPTIONS, getAcpaUpgradeGroups } from '../../lib/cyberpunk/acpa';
 import { eb } from '../../lib/cyberpunk/hq';
 import { WEAPON_TYPES } from '../../lib/cyberpunk/weapons';
 import { withBase } from '../../lib/url';
@@ -23,7 +23,7 @@ const guns = (await getCollection('cpWeapons'))
 	.map(({ w, body }) => ({
 		name: w.name, body, cost: w.cost, group: kindName(w.type),
 		/** A two-handed one is a Borg Weapon; the others go by their type (a very heavy melee weapon takes 4). */
-		slots: w.hands === 2 ? (body > 11 ? 6 : 5) : 4,
+		slots: w.hands === 2 ? (body > 15 ? 7 : body > 11 ? 6 : 5) : 4,
 		skill: w.skill, damage: w.damage, rof: w.rof, ammo: w.capacity === 'N/A' ? '—' : w.capacity,
 		quality: /(Excellent|Poor) Quality/.exec(w.class)?.[1] ?? 'Standard',
 	}));
@@ -31,20 +31,23 @@ const ware = (await getCollection('cpCyberware')).sort((a, b) => a.data.name.loc
 const options = (type: string) => ware.filter((c) => c.data.type === type).map((c) => ({ name: c.data.name, slots: c.data.slots ?? 1, cost: Array.isArray(c.data.cost) ? Math.min(...c.data.cost) : c.data.cost }));
 const data = {
 	frames: FRAMES,
+	shells: SHELLS,
 	upgrades: groups.flatMap((g) =>
 		g.rows.map((u) => ({
 			id: u.anchor, name: u.name, group: g.key, label: g.label, href: withBase(`/cyberpunk/acpa/upgrades/#${u.anchor}`),
-			cost: u.cost, many: u.many, needs: u.needs ?? '', requires: u.requires, frame: u.frame ?? '', adds: u.adds, sum: u.summary,
+			cost: u.cost, many: u.many, needs: u.needs ?? '', requires: u.requires, frames: u.frames, adds: u.adds, sum: u.summary,
 		})),
 	),
 	guns,
+	suit: SUIT_OPTIONS,
 	eyes: options('cyberoptics'),
 	ears: options('cyberaudio'),
 	hours: { battery: BATTERY, support: LIFE_SUPPORT },
 	parts: [
 		...INTERNAL_WEAPONS.flatMap((g) => g.items.map((i) => ({ ...i, group: g.group }))),
+		...SUIT_OPTIONS.map((o) => ({ ...o, group: 'Cyberarm Options' })),
 		...[1, 2, 3, 4].map((n) => ({ name: `Cyberarm Option (${n} slot${n > 1 ? 's' : ''})`, slots: n, group: 'Cyberarm Options' })),
-		...guns.filter((g) => g.body <= 15).map((g) => ({ name: g.name, slots: g.slots, group: g.group, heavyArms: g.slots === 6 })),
+		...guns.map((g) => ({ name: g.name, slots: g.slots, group: g.group, heavyArms: g.slots === 6, superheavy: g.slots === 7 })),
 	],
 };
 ---
@@ -56,6 +59,7 @@ const data = {
 				{FRAMES.map((f) => <option value={f.id}>{f.name} ({eb(f.cost)})</option>)}
 			</select>
 		</label>
+		<label class="ab-select"><span>Shell</span><select data-shell aria-label="Shell"></select></label>
 		<label class="ab-num"><span>Your MOVE</span><input type="number" min="1" max="20" value="6" inputmode="numeric" data-move aria-label="Your MOVE" /></label>
 		<label class="ab-num"><span>Trooper Rank</span><input type="number" min="0" max="10" inputmode="numeric" placeholder="0" data-rank aria-label="Trooper Rank" /></label>
 		<label class="ab-num" data-points hidden><span>Points in Second Skin</span><input type="number" min="0" max="10" inputmode="numeric" placeholder="0" data-skin aria-label="Points in Second Skin" /></label>
@@ -81,7 +85,7 @@ const data = {
 	<label class="ab-num"><span>What everything else costs (eb)</span><input type="number" min="0" max="9999999" inputmode="numeric" placeholder="0" data-extra aria-label="What everything else costs, in eb" /></label>
 	<p class="ab-plan__warn" data-warn hidden></p>
 	<div class="ab-stats">
-		<div class="ab-stat"><b>Frame</b><span data-c-frame></span></div>
+		<div class="ab-stat"><b>Frame and shell</b><span data-c-frame></span></div>
 		<div class="ab-stat"><b>Upgrades</b><span data-c-up></span></div>
 		<div class="ab-stat"><b>Options and weapons</b><span data-c-kit></span></div>
 		<div class="ab-stat"><b>Total cost</b><span data-c-all></span></div>
@@ -100,18 +104,20 @@ const data = {
 <script>
 	import { acpaSheet, printSheet } from '../../lib/cyberpunk/acpa-sheet';
 	interface Adds { encumbrance?: number; move?: number; body?: number; sdp?: number | number[]; sp?: number; brawling?: number; melee?: number; armSlots?: number; sensorySlots?: number; arms?: number }
-	interface Up { id: string; name: string; group: string; label: string; href: string; cost: number; many: boolean; needs: string; requires: string[]; frame: string; adds: Adds; sum: string }
-	interface Part { name: string; slots: number; group: string; heavyArms?: boolean }
-	interface Frame { id: string; name: string; encumbrance: number; move: number; body: number; sdp: number; sp: number; arm: number; cost: number; plugs: number; brawling: number }
+	interface Up { id: string; name: string; group: string; label: string; href: string; cost: number; many: boolean; needs: string; requires: string[]; frames: string[]; adds: Adds; sum: string }
+	interface Part { name: string; slots: number; group: string; heavyArms?: boolean; superheavy?: boolean }
+	interface Frame { id: string; name: string; encumbrance: number; move: number; fly?: number; body: number; sdp: number; shell: number; arm: number; cost: number; plugs: number; brawling: number }
+	interface Shell { name: string; sp: number; sdp: number; encumbrance: number; move: number; cost: number }
 	interface Option { name: string; cost: number; slots: number }
 	interface Gun extends Option { group: string; body: number; skill: string; damage: string; rof: number | string; ammo: string; quality: string }
 	const box = document.querySelector<HTMLElement>('[data-ab-acpaplan]');
 	if (box) {
-		const D: { frames: Frame[]; upgrades: Up[]; parts: Part[]; guns: Gun[]; eyes: Option[]; ears: Option[]; hours: { battery: number; support: number } } = JSON.parse(box.querySelector('[data-acpa-data]')!.textContent!);
+		const D: { frames: Frame[]; shells: Shell[]; upgrades: Up[]; parts: Part[]; guns: Gun[]; suit: Option[]; eyes: Option[]; ears: Option[]; hours: { battery: number; support: number } } = JSON.parse(box.querySelector('[data-acpa-data]')!.textContent!);
 		const $ = <T extends Element = HTMLElement>(s: string) => box.querySelector<T>(s)!;
 		const KEY = 'akkadia-acpa';
 		const ARMS = ['Left arm', 'Right arm', 'Third arm', 'Fourth arm'];
 		const frameSel = $<HTMLSelectElement>('[data-frame]');
+		const shellSel = $<HTMLSelectElement>('[data-shell]');
 		const moveIn = $<HTMLInputElement>('[data-move]');
 		const rank = $<HTMLInputElement>('[data-rank]');
 		const skin = $<HTMLInputElement>('[data-skin]');
@@ -134,11 +140,22 @@ const data = {
 		const part = (name: string) => D.parts.find((p) => p.name === name)!;
 		const hasName = (name: string) => ups.some((u) => up(u.id).name === name);
 		const frame = () => D.frames.find((f) => f.id === frameSel.value) ?? D.frames[0];
+		/** The shells this frame can wear: its usual one and the lighter ones. */
+		const fillShells = (pick?: string) => {
+			const f = frame();
+			const fits = D.shells.slice(0, f.shell + 1);
+			shellSel.innerHTML = fits.map((s) => `<option value="${s.name}">${s.name}, SP${s.sp} (${eb(s.cost)})</option>`).join('');
+			shellSel.value = fits.some((s) => s.name === pick) ? pick! : fits[f.shell].name;
+		};
+		const shell = () => D.shells.find((s) => s.name === shellSel.value)!;
+		/** "Heavy or Superheavy Frame" */
+		const only = (u: Up) => `${u.frames.map((id) => D.frames.find((f) => f.id === id)!.name).join(' or ')} Frame`;
 		const sum = (k: Exclude<keyof Adds, 'sdp'>) => ups.reduce((t, u) => t + (up(u.id).adds[k] ?? 0) * u.n, 0);
 		/** Why an upgrade can't be added right now, or ''. */
 		const blocked = (u: Up) => {
 			if (ups.some((x) => x.id === u.id)) return 'already on';
-			if (u.frame && frame().id !== u.frame) return 'Heavy Frame only';
+			if (u.frames.length && !u.frames.includes(frame().id)) return `${only(u)} only`;
+			if (u.group === 'kit' && frame().fly) return 'this frame has its own';
 			if (u.group === 'kit' && ups.some((x) => up(x.id).group === 'kit')) return 'one kit per suit';
 			return '';
 		};
@@ -146,7 +163,7 @@ const data = {
 
 		const save = () => {
 			try {
-				localStorage.setItem(KEY, JSON.stringify({ f: frameSel.value, m: moveIn.value, t: [rank.value, skin.value, agility.value], v: senses.checked, e: extra.value, u: ups, a: arms, s: suite, h: held, n: nameIn.value }));
+				localStorage.setItem(KEY, JSON.stringify({ f: frameSel.value, sh: shellSel.value, m: moveIn.value, t: [rank.value, skin.value, agility.value], v: senses.checked, e: extra.value, u: ups, a: arms, s: suite, h: held, n: nameIn.value }));
 			} catch {}
 		};
 		const load = () => {
@@ -154,6 +171,7 @@ const data = {
 				const v = JSON.parse(localStorage.getItem(KEY) ?? 'null');
 				if (!v) return;
 				if (D.frames.some((f) => f.id === v.f)) frameSel.value = v.f;
+				fillShells(v.sh);
 				moveIn.value = v.m || '6';
 				[rank.value, skin.value, agility.value] = v.t ?? ['', '', ''];
 				senses.checked = !!v.v;
@@ -168,27 +186,31 @@ const data = {
 
 		const draw = () => {
 			const f = frame();
+			const sh = shell();
 			const fi = D.frames.indexOf(f);
-			const sdp = f.sdp + ups.reduce((t, u) => { const s = up(u.id).adds.sdp ?? 0; return t + (Array.isArray(s) ? s[fi] : s); }, 0);
+			const sdp = f.sdp + sh.sdp + ups.reduce((t, u) => { const s = up(u.id).adds.sdp ?? 0; return t + (Array.isArray(s) ? s[fi] : s); }, 0);
 			const trooper = upTo10(rank);
 			const inSkin = trooper ? upTo10(skin) : 0;
 			const inAgility = trooper ? upTo10(agility) : 0;
 			box.querySelectorAll<HTMLElement>('[data-points]').forEach((l) => (l.hidden = !trooper));
-			const enc = Math.max(0, f.encumbrance + sum('encumbrance') - (trooper >= 8 ? 2 : trooper >= 5 ? 1 : 0) - Math.floor(inSkin / 2) - (senses.checked ? 1 : 0));
+			const enc = Math.max(0, f.encumbrance + sh.encumbrance + sum('encumbrance') - (trooper >= 8 ? 2 : trooper >= 5 ? 1 : 0) - Math.floor(inSkin / 2) - (senses.checked ? 1 : 0));
 			const melee = sum('melee');
 			const slots = f.arm + sum('armSlots');
 			const sensory = Math.max(5, ...ups.map((u) => up(u.id).adds.sensorySlots ?? 0));
 			const count = 2 + sum('arms');
-			const move = Math.max(1, Math.min(20, Math.floor(Number(moveIn.value) || 6)));
+			const move = Math.max(1, Math.max(1, Math.min(20, Math.floor(Number(moveIn.value) || 6))) + f.move + sh.move + sum('move') + Math.floor(inAgility / 2));
+			const sp = sh.sp + sum('sp');
 			$('[data-numbers]').innerHTML = [
 				stat('Encumbrance', enc ? `-${enc}` : 'None'),
-				stat('MOVE', move + f.move + sum('move') + Math.floor(inAgility / 2)),
+				stat('MOVE', move),
+				...(f.fly ? [stat('MOVE in the air', f.fly)] : []),
 				stat('BODY', f.body + sum('body')),
 				stat('SDP', sdp),
-				stat('SP', f.sp + sum('sp')),
+				stat('SP', sp),
 				stat('Brawling', `${f.brawling + sum('brawling')}d6${hasName('Climbers') ? '+3' : ''}`),
 				...(melee ? [stat('Melee Weapons', `+${melee} damage`)] : []),
 				stat('Sensory Suite', `${sensory} Options`),
+				stat('Pouches', f.arm),
 				stat('Interface Plugs', `${f.plugs} set${f.plugs > 1 ? 's' : ''}`),
 			].join('');
 
@@ -214,7 +236,7 @@ const data = {
 			$('[data-empty]').hidden = ups.length > 0;
 			$('[data-table]').hidden = ups.length === 0;
 
-			const heavyArms = hasName('Heavy Arms Integration');
+			const heavyArms = hasName('Heavy Arms Integration') || f.id === 'superheavy';
 			const used = arms.map((a) => a.reduce((t, n) => t + part(n).slots, 0));
 			$('[data-arms]').innerHTML = arms
 				.slice(0, count)
@@ -223,7 +245,7 @@ const data = {
 					let g = '';
 					const options = D.parts
 						.map((p) => {
-							const why = p.heavyArms && !heavyArms ? ', needs Heavy Arms Integration' : p.slots > left ? ', no room' : '';
+							const why = p.superheavy && f.id !== 'superheavy' ? ', Superheavy Frame only' : p.heavyArms && !heavyArms ? ', needs Heavy Arms Integration' : p.slots > left ? ', no room' : '';
 							const head = p.group !== g ? `${g ? '</optgroup>' : ''}<optgroup label="${p.group}">` : '';
 							g = p.group;
 							return `${head}<option value="${p.name}"${why ? ' disabled' : ''}>${p.name}: ${p.slots}${why}</option>`;
@@ -257,12 +279,12 @@ const data = {
 
 			const inside = arms.slice(0, count);
 			const price = (from: Option[], picks: string[]) => picks.reduce((t, n) => t + (from.find((o) => o.name === n)?.cost ?? 0), 0);
-			const kit = price(D.eyes, suite.eyes) + price(D.ears, suite.ears) + price(D.guns, [...inside.flat(), ...held]);
+			const kit = price(D.eyes, suite.eyes) + price(D.ears, suite.ears) + price(D.suit, inside.flat()) + price(D.guns, [...inside.flat(), ...held]);
 			const upCost = ups.reduce((t, u) => t + up(u.id).cost * u.n, 0);
-			$('[data-c-frame]').textContent = eb(f.cost);
+			$('[data-c-frame]').textContent = eb(f.cost + sh.cost);
 			$('[data-c-up]').textContent = eb(upCost);
 			$('[data-c-kit]').textContent = eb(kit);
-			$('[data-c-all]').textContent = eb(f.cost + upCost + kit + Math.max(0, Math.floor(Number(extra.value) || 0)));
+			$('[data-c-all]').textContent = eb(f.cost + sh.cost + upCost + kit + Math.max(0, Math.floor(Number(extra.value) || 0)));
 
 			const warn: string[] = [];
 			if (inSkin + inAgility > trooper) warn.push(`A Rank ${trooper} Trooper has ${trooper} points to divide, and that takes ${inSkin + inAgility}.`);
@@ -270,12 +292,14 @@ const data = {
 				const u = up(x.id);
 				const miss = u.requires.filter((r) => !hasName(r));
 				if (miss.length) warn.push(`${u.name} needs ${miss.join(' and ')}.`);
-				if (u.frame && u.frame !== f.id) warn.push(`${u.name} only goes on a Heavy Frame.`);
+				if (u.frames.length && !u.frames.includes(f.id)) warn.push(`${u.name} only goes on a ${only(u)}.`);
+				if (u.group === 'kit' && f.fly) warn.push(`The ${f.name} Frame’s engine counts as its Mobility Kit, so it can’t have the ${u.name}.`);
 				if (u.name === 'Auto-Doc') warn.push('Auto-Doc needs a Pilot with a Biomonitor.');
 				if (u.name === 'Quadruple Arms') warn.push('Quadruple Arms needs a Pilot with an Artificial Shoulder Mount.');
 			}
 			arms.slice(0, count).forEach((a, k) => {
 				if (used[k] > slots) warn.push(`The ${ARMS[k].toLowerCase()} has ${slots} slots, and what’s in it takes ${used[k]}.`);
+				if (f.id !== 'superheavy' && a.some((n) => part(n).superheavy)) warn.push(`The weapon in the ${ARMS[k].toLowerCase()} only fits inside a Superheavy Frame.`);
 				if (!heavyArms && a.some((n) => part(n).heavyArms)) warn.push(`The weapon in the ${ARMS[k].toLowerCase()} needs Heavy Arms Integration.`);
 			});
 			if (seen > sensory) warn.push(`The Sensory Suite holds ${sensory} Options, and yours take up ${seen}.`);
@@ -294,12 +318,13 @@ const data = {
 			paper.querySelector('[data-sheet]')!.innerHTML = acpaSheet({
 				name: nameIn.value.trim() || 'My ACPA',
 				frame: f.name,
+				shell: sh.name,
 				encumbrance: enc ? `-${enc}` : 'None',
-				move: move + f.move + sum('move') + Math.floor(inAgility / 2),
+				move: f.fly ? `${move}, ${f.fly} in the air` : move,
 				body,
 				brawling,
 				sdp,
-				sp: f.sp + sum('sp'),
+				sp,
 				battery: D.hours.battery * (hasName('Energy Reserves') ? 3 : 1),
 				support: hasName('Environmental Seal') ? D.hours.support : 0,
 				plugs: f.plugs,
@@ -317,9 +342,14 @@ const data = {
 			save();
 		};
 
+		fillShells();
 		load();
 		draw();
-		frameSel.addEventListener('change', draw);
+		frameSel.addEventListener('change', () => {
+			fillShells();
+			draw();
+		});
+		shellSel.addEventListener('change', draw);
 		for (const i of [rank, skin, agility]) i.addEventListener('input', draw);
 		senses.addEventListener('change', draw);
 		moveIn.addEventListener('input', draw);
@@ -367,6 +397,7 @@ const data = {
 				held = [];
 				nameIn.value = '';
 				frameSel.value = 'light';
+				fillShells();
 				rank.value = skin.value = agility.value = '';
 				senses.checked = false;
 				moveIn.value = '6';

@@ -6,7 +6,8 @@
 #          menu by itself (optional)
 #   at:    [x, y]; right-click the map on Akkadia Secret Brew to get it
 #   place: for a shop inside another place, the name of that one, instead of at: and group:. It has no pin: it shows on
-#          the list of the place it's in
+#          the list of the place it's in. A Night Market's page lists its shops by itself, in the order they have here
+#   stall: for a shop in a Night Market, where it is there, or that it's only a booth (optional)
 #   in:    its neighborhood, or its district when it has none, like Morro Rock. It goes on that page
 #   gang:  the gang that runs it, as written in gangs.yaml (optional)
 #   short: what the panel says (optional)
@@ -44,7 +45,7 @@
   short: Bring the chrome you already have and it leaves so far beyond the baseline specs that you might as well be sporting a new model.
 
 - name: Greta’s
-  kind: Pool hall
+  kind: Lesbian bar and pool hall
   group: Entertainment
   at: [969, 1162]
   in: Arroyo
@@ -70,6 +71,13 @@
   at: [895, 1190]
   in: Vista del Rey
   short: "A cargo train covered in graffiti, parked in an abandoned station. Hornet sold drugs, poisons and chrome here. Right now it’s empty."
+
+- name: From the Embers
+  kind: Medical clinic
+  group: Clinics and pharmacies
+  at: [956, 770]
+  in: Northside
+  short: "Don’t pick a fight with the nurses. Mountain works here."
 
 - name: Molly’s Night Market
   kind: Night Market
@@ -97,7 +105,7 @@
   group: Night Markets
   at: [845, 1164]
   in: The Glen
-  short: "Two floors of luxury above the Atlantis, and an auction to end the night. There are a hundred invitations, and a courier brings you yours."
+  short: "Two floors and a roof of luxury above the Atlantis, and an auction to end the night. There are a hundred invitations, and a courier brings you yours."
 
 - name: Ms. Mynah’s Night Market
   kind: Night Market
@@ -113,25 +121,183 @@
   in: Little China
   short: "A Vegas casino in the basement of an abandoned building, with guns and armor on the card tables. Your invitation is a playing card signed by Rex. Dress for it."
 
-- name: Angelo’s
-  kind: Restaurant
-  place: Mister K’s Midnight Market
-  short: "You sit down to eat between one shop and the next."
-
 - name: Kimiko’s
   kind: Kimonos
   place: Mister K’s Midnight Market
-  short: "Where you go if you want a kimono and you don’t ask for the price."
+  short: |-
+    Kimiko’s is currently run by Hanamura Fujiko, the original Kimiko’s daughter-in-law, and the stall specializes in selling upcycled and reclaimed kimono silks from before the Time of the Red. For an additional exorbitant fee Kimiko’s will turn the silk into a kimono.
+
+    Kimiko’s also sells kimono accessories like obis, fans, obiage, zori, and tabi socks. Fujiko has rather more modern ideas than her mother-in-law and will recommend tailors who will turn that kimono silk into modern garments if the client wishes so. Rumor has it Kimiko herself does not approve.
+
+- name: Pen and Quill
+  kind: Paper, pens and bookbinding
+  place: Mister K’s Midnight Market
+  short: |-
+    Pen and Quill specializes in selling paper and services associated with paper; it is at once a custom bookbinders’, a high end name-card printer, and an art-supply shop.
+
+    They also sell hand-made pens, inks, and other writing implements. A hand-engraved pen from Pen and Quill is a fashionable corporate promotion gift, as are journals embossed with corporate logos. While Pen and Quill is distinctly old-fashioned, they have not hesitated to adapt to new technology, and they do sell e-pens and e-ink journals as well.
+
+- name: Torrell and Chiang
+  kind: Tailor
+  place: Mister K’s Midnight Market
+  short: |-
+    Torrell and Chiang is a tailor’s shop geared towards the very finest end of bespoke tailoring. A 3-piece suit costs 5,000eb (Luxury) but is also expected to last 10 to 12 years barring any unfortunate bullet holes or stains.
+
+    For that princely sum you get a suit coat, a waistcoat, and two pairs of trousers to alternate. All count as High Fashion clothing. For shirts, ties, socks, cufflinks, you’ll have to find a reputable haberdasher somewhere else. Their house specialty is discreet armor and stain-proof coatings to make sure the upwardly mobile Exec doesn’t ruin their clothing in the occasional hostile takeover attempt.
+
+- name: Angelo’s
+  kind: Restaurant
+  place: Mister K’s Midnight Market
+  stall: On the roof
+  short: |-
+    Angelo’s is a fine restaurant constructed from mobile units right on the roof of the Midnight Market. They specialize in rare and exotic ingredients presented with the utmost simplicity so that diners may fully enjoy the decadence of having an entire beeve slaughtered simply for a 12-ounce steak.
+
+    The restaurant itself feels as if you took a portal into the past, with comfortable velvet and leather chairs, polished teakwood tables, and low, dim lights. There are several private rooms, and the cost for booking a private room varies on the specific degree of privacy required. Angelo’s also maintains a sizable collection of old and exquisite wine vintages. Business casual dress code and up only; no children allowed.
+
+- name: Cara’s Spa and Bodysculpt
+  kind: Spa and bodysculpting
+  place: Mister K’s Midnight Market
+  short: |-
+    Anyone can be beautiful in these days of cheap bodysculpting. But to be striking, to be unusual, and yet attractive, that is the province of Cara’s.
+
+    Trained aestheticians will scan a client’s head and body, accounting for their bone structure and muscle distribution before custom-designing a bodysculpt that is guaranteed to turn heads. These are not the bland Hollywood average bodysculpts with generic presentations of beauty we’re talking about. Clients come out with features like subtly crooked noses to imply a base savagery, or asymmetrical jawlines to highlight their narrow faces, and being able to afford bespoke irregularity speaks extremely well for their wallets.
+
+- name: Harar
+  kind: Coffee beans
+  place: Mister K’s Midnight Market
+  short: |-
+    Harar is run by an Ethiopian expatriate named Fatima Berele, and this shop sells only one thing. Hand-roasted coffee beans.
+
+    Real coffee beans are still a rare luxury in 2077, and Fatima’s carefully curated blends, imported from her homeland, are a status symbol. Any Exec wishing to curry their boss’ favor should consider sinking at least 500eb (Expensive) into a gift basket at Harar.
+
+- name: Ruby’s Services
+  kind: Talent agency
+  place: Mister K’s Midnight Market
+  stall: Booth, for meeting clients
+  short: |-
+    Ruby’s Services specializes in talent acquisition and brokerage for said talents. Need a harpsichord player for your 18th-century themed costume party? Ruby’s can find you one. Need a geisha who can perform a traditional Japanese tea ceremony for a visiting Oyabun? Ruby’s.
+
+    Ruby’s screens their talent and their clients very strictly, to ensure that talents are not going to use contract work at Ruby’s as a prelude to assassination. Clients with rather more outré tastes can request some very interesting talent indeed. Ruby’s frowns upon clients permanently harming their talents but some are willing to put up with rather extreme treatment for an accordingly extreme fee.
+
+    While Ruby’s rents a spot in Mister Kernaghan’s Market for face-to-face meetings they are always available via Agent for those in the know.
+
+- name: Phosphor
+  kind: Interior decor
+  place: Mister K’s Midnight Market
+  short: |-
+    Phosphor is not anything as base and vulgar as a furniture shop. Phosphor is a curator of comfort.
+
+    Clients with rarefied tastes may consult at Phosphor for suitably rarefied interior decor, and the shop specializes in high-tech furnishings and lights with artisanal casings and exterior. For example, during last year’s Neo-Nordic Revival decor trends, Phosphor was selling curly birch armchairs with reindeer fur seats and backs—that also hid heat and massage pads, accessible through a customer’s Agent. Prices: if you have to ask... then you can’t afford it.
 
 - name: Plein Air Gallery
   kind: Art gallery
   place: Mister K’s Midnight Market
-  short: "Art for people with a lot of wall."
+  short: |-
+    Plein Air specializes in one of the most decadent things in 2077: actual physical art.
+
+    In a city where most of the population lives on top of each other and owns only what fits in one room, Plein Air sells physical artifacts of a lost time; a time where people could afford to own things that weren’t necessities, and where they lived in homes large and gracious enough that they could decorate it with unnecessary pretty things. Plein Air’s proprietor, Muriel Berry, is a trained curator and appraiser... and she may have a job for a discreet team of runners who might be able to help her with art acquisitions.
+
+- name: Mootassem’s Investments
+  kind: Ethical investments
+  place: Mister K’s Midnight Market
+  stall: Booth, for meeting clients
+  short: |-
+    More a financial service than a shop, Mootassem’s Investments is run by a Lebanese exile, Adam Mootassem, and he caters to Muslim clients who wish to invest their money in ways compatible with Islamic religious law.
+
+    Mootassem’s Investments is rather humbler than it used to be before the Mid-East went nuclear, but Adam Mootassem’s work in drawing in non-Muslim clients who want to invest ethically in the moral hellscape of 2077 has helped diversify his business and keep it afloat. He works with his sister, Nur, a religious scholar, and her husband Muhammed Sissoko, a historian of French-Malian descent. Adam Mootassem is the man to talk to if you want to contact Mid-Easters in exile.
+
+    Mootassem’s Investments maintains a stall at Mister Kernaghan’s Market for important meetings but can be reached anytime via Agent.
 
 - name: The Birdcage
   kind: Exotic dancing
   place: Mister K’s Midnight Market
-  short: "Where the guests go to relax and spend what they have left before the auction."
+  stall: On the roof
+  short: |-
+    Contained inside a complex of elegant tents on the roof, the Birdcage is what some would have called a gentleman’s club a century ago. Staffed with attractive people all over the spectrum of genders, the Birdcage specializes in comfortable chairs around low stages, acrobatic, if lascivious dances, and classy, if overpriced drinks.
+
+    Private rooms are available for corporate groups who wish to enjoy some very pretty company while discussing business matters. As lewd as things may get at the Birdcage, outright sex is forbidden on the premises, and cybered-up assistant managers will be sure to prevent customers from getting overly handsy. Meeting an entertainer after their shift for a spot of supper, however, well, that’s on their own time, and their own business. The house takes a cut, of course, for arranging the meeting in the first place.
+
+- name: Bon-Bon’s
+  kind: Chocolates
+  place: Mister K’s Midnight Market
+  short: |-
+    Bon-Bon’s is a classy chocolatier, an atelier of sweet confections that are as much art as treat, and accordingly it receives most of its business in the days leading up to Valentine’s Day. They also make a decent Eurobuck selling very upscale chocolate advent calendars and are commissionable for catering at truly exclusive events.
+
+    A pair of siblings, Simon and Yvonne Lee run the shop. Simon is the shop’s manager and accountant, and Yvonne is the certified pastry chef who works wonders with ganache. Both Simon and Yvonne have a benevolent mindset—they started out on the street with very little until Yvonne’s street candy-making became viral on a Rockerboy’s braindance music video, and they try to hire apprentices from similarly humble backgrounds.
+
+- name: Forever Friends
+  kind: Synthetic pets
+  place: Mister K’s Midnight Market
+  short: |-
+    Forever Friends is a boutique pet shop specializing in extremely lifelike synthetic animals. Why get a rare dog that smells... like dog, who needs to eat smelly foods, and then needs to be walked? Why not license one of their Simlife™ dogs that barks and jumps and licks your face exactly like a real dog, without any of the downsides?
+
+    Forever Friends doesn’t so much sell pets as much as rent them out for use, though, as the pets will only remain adorable and active on payment of a monthly subscription. Still, lonely corporate children love Simlife™ pets. You wouldn’t want to make young Emi cry by discontinuing payments on her beloved Wuffles, would you?
+
+- name: Roberts Mendocino
+  kind: Housewares
+  place: Mister K’s Midnight Market
+  short: |-
+    A vastly overpriced housewares stall. So overpriced. So unitasker.
+
+    Roberts Mendocino specializes in selling empty-hearted corporate Execs the next culinary gadget that will make their lives complete, ranging from 50eb (Costly) slice-and-bake cookies to 100eb (Premium) “personalized peppermint bark” to 5,000eb (Luxury) espresso machines that only work with real, ground-up coffee beans.
+
+- name: Salander’s
+  kind: Custom gun shop
+  place: Mister K’s Midnight Market
+  stall: Booth, for deliveries and maintenance
+  short: |-
+    Salander’s is a custom gun shop with a waiting list six months long. And when Salander’s says custom, they mean custom, with resident gunsmiths machining your gun from scratch without the aid of 3D printers.
+
+    Only the most exquisite pieces are made here, and Salander’s guns have ended up in the secret desk drawers of CEOs and the armories of dictators alike. Currently it’s quite fashionable for Corporate families to present a child with their first firearm on their 15th birthday, as they start dating... just to reinforce the lesson that no means no even in 2077, and personalized, inlaid guns from Salander’s are the most fashionable of all.
+
+    The stall Salander’s maintains at Mister Kernaghan’s Market is for delivery and maintenance only. Orders are taken via Agent.
+
+- name: Glass Gardens
+  kind: Custom biotopes
+  place: Mister K’s Midnight Market
+  short: |-
+    Glass Gardens is a custom biotope boutique. They specialize in selling minimum-care fish tanks and vivariums designed to hold synthetic animals and engineered plants that can sit prettily on a desk or a coffee table and require little-to-no maintenance at all.
+
+    Of course, the plants and creatures still need nourishment via battery/nutrient packs that pop in and out with filter cartridges, and that’s where Glass Gardens makes their real income. If tiny synthetic fish and lizards don’t mesh with the aesthetic of your decor then perhaps an engineered, truly miniature bonsai might?
+
+- name: Mona’s
+  kind: Family restaurant
+  place: Mister K’s Midnight Market
+  stall: On the roof
+  short: |-
+    Mona’s is another upscale restaurant, but it could not be more different from Angelo’s in tone or style. Located in a large and comfortable field tent on the roof, Mona’s purports to be a “family restaurant”, serving hearty, wholesome food from a lost time, and they deliver that experience wholesale.
+
+    Waitstaff are trained to be warm and familiar with customers, and the entrees range from meatloaf and macaroni and cheese, to tteokbokki, and soto ayam. All the foods are made fresh, and children are welcome. The restaurant even gives kids crayons and paper placemats to draw with. Mona’s is a popular place to celebrate family events with, but some more informal CEOs prefer to take their staff out to Mona’s in an attempt to soften their image.
+
+- name: Sleepwalker’s
+  kind: Braindance studio
+  place: Mister K’s Midnight Market
+  short: |-
+    A bespoke braindance studio, Sleepwalker’s specializes in the most exotic and rarefied experiences. After all, if it’s fictional, it’s not real, and therefore, you can’t be sued or arrested for doing anything in a fictional experience.
+
+    Sleepwalker’s braindances range from creating an anniversary dinner for a bereaved spouse, or a birthday party for a client with a difficult childhood, to the most graphic and debauched fantasies to please the most depraved of tastes. The possibilities are endless with Sleepwalker’s proprietary editing suites. Sleepwalker’s will also rent you coffin-sized chambers in which to view your braindance sims in, good for people who want to make sure nobody else knows what they like to experience behind their eyes.
+
+- name: Little Princes
+  kind: Nannies
+  place: Mister K’s Midnight Market
+  stall: Booth, for meeting clients
+  short: |-
+    Want to experience all the joys of parenting without the trouble of changing nappies? The staff here at Little Princes are here to help.
+
+    The professional nannies at Little Princes are all specialists in caring for children from high-profile families who may be targets for kidnap or unlicensed corporate extraction. Nannies must take classes in childcare, nutrition, childhood pedagogy, child psychology, first aid, defensive driving, and bodyguarding to pass its stringent standards, and are all discreetly armed and armored to ensure that no harm will come to their precious charges.
+
+    Little Princes maintains a booth at Mister Kernaghan’s Market to sign up new clients but the nannies go to homes or offices as needed.
+
+- name: Memorials
+  kind: Urns and mourning jewelry
+  place: Mister K’s Midnight Market
+  stall: Booth, for meeting clients
+  short: |-
+    Memorials is a... well, they’re not an undertaker, per se. It’s just that cremation is currently the most common method of body disposal due to a lack of grave space.
+
+    Specialist columbariums cater to all walks of life, to have nice, pleasant places where you can inter an urn of ashes and leave some synth flowers every year or something. It’s nice to have a gravesite to visit, even if the niche is at most 1'x1'. Memorials is a shop that specializes in tasteful memorials for a columbarium or a home display of an urn, ranging from the traditional funerary tablets of East Asia, to diamonds made from compressed samples of human ash, set in mourning jewelry.
+
+    The Memorials booth at Mister Kernaghan’s Market exists primarily for customer interface. The actual monuments are located elsewhere in the city.
 
 - name: Crisis Medical Center
   kind: Hospital
@@ -141,6 +307,7 @@
   short: "Five floors of doctors who don’t ask questions. If you can count more than three scars on a Solo’s chest, at least one was stitched up here."
 
 - name: Da Shop
+  gang: Maelstrom
   kind: Maelstrom workshop and clinic
   group: Shops and workshops
   at: [941, 714]
@@ -182,6 +349,139 @@
   at: [824, 914]
   in: Little China
   short: "Small, and not for everyone. It was a second home for the veterans of the SouthAm and 4th Corporate Wars. Most of them are gone, and their stools went to Solos who came back from newer wars."
+
+- name: Smash/Cut
+  kind: Dance club
+  group: Entertainment
+  at: [1006, 914]
+  in: Japantown
+  short: "One of the most popular clubs in the city, and it loses money every night. You come to dance, not to talk."
+
+- name: Fiddler’s Green
+  kind: Irish pub
+  group: Entertainment
+  at: [816, 929]
+  in: Little China
+  short: "Kate Mulvaney’s pub, full of veterans. She keeps the mail for mercs who are out of town."
+
+- name: Kasim’s
+  kind: Coffee and nargile house
+  group: Entertainment
+  at: [838, 1212]
+  in: The Glen
+  short: "No alcohol. Street coffee, water-pipes and free sweets, and Elif might read your future."
+
+- name: Bella Mia
+  kind: Exclusive club
+  group: Entertainment
+  at: [1068, 1078]
+  in: Charter Hill
+  short: "Velvet Lux’s club. If you aren’t dressed for it, the bouncers won’t let you in."
+
+- name: Sakura’s
+  kind: Izakaya
+  group: Entertainment
+  at: [973, 946]
+  in: Japantown
+  short: "Look for the red paper lanterns at the door. Beer, sake and Japanese snacks."
+
+- name: Chopper’s
+  kind: Bar
+  group: Entertainment
+  at: [900, 735]
+  in: Northside
+  short: "It was a butcher’s shop until there was no more meat to sell. 80/20 has his office in the freezer."
+
+- name: Redline
+  kind: Fight bar
+  group: Entertainment
+  at: [920, 868]
+  in: Kabuki
+  short: "The whole bar is built around a fighting pit. You can watch from a private room if you can pay for it."
+
+- name: Red Oktober
+  kind: Soviet theme bar and restaurant
+  group: Entertainment
+  at: [788, 1043]
+  in: Downtown
+  short: "A fake Soviet bunker in a dead subway station, with the best Russian food in the city."
+
+- name: Bear’s
+  kind: Microbrewery
+  group: Entertainment
+  at: [1075, 1285]
+  in: Rancho Coronado
+  short: "Huge owner, moth-eaten bear head, very good beer. Ask him about the bear."
+
+- name: The Randy Dandy
+  kind: Sea Nomad bar
+  group: Entertainment
+  at: [612, 812]
+  in: Arasaka Waterfront
+  short: "A bar on a passenger ferry, out in Flotsam. You get there by boat, or you swim."
+
+- name: Yum Seng
+  kind: Host and hostess bar
+  group: Entertainment
+  at: [800, 900]
+  in: Little China
+  short: "Pretty company and the best seafood in Night City. If you want to talk business with the owner, you have to sing."
+
+- name: Chatelaine’s
+  kind: Cabaret and gay bar
+  group: Entertainment
+  at: [790, 1128]
+  in: Wellsprings
+  short: "A cabaret that looks like the 1930s. Burlesque on Fridays, drag on Saturdays."
+
+- name: The XX
+  kind: Punk dive
+  group: Entertainment
+  at: [896, 879]
+  in: Kabuki
+  short: "You say it “The Twenty”. Live punk every night, and a juice bar where the booze should be."
+
+- name: Yewtree
+  kind: Student bar
+  group: Entertainment
+  at: [757, 1100]
+  in: Wellsprings
+  short: "Slightly overpriced, next to the university, and no fake ID has ever been turned away."
+
+- name: Air
+  kind: Oxygen bar
+  group: Entertainment
+  at: [880, 1062]
+  in: Corpo Plaza
+  short: "You pay by the minute to breathe."
+
+- name: Rusty’s Dive Shack
+  kind: Dive gear and booze
+  group: Entertainment
+  at: [768, 800]
+  in: Arasaka Waterfront
+  short: "Rent mostly safe diving gear, or trade what you found down there for a drink."
+
+- name: Maria’s
+  kind: Beer tent
+  group: Entertainment
+  at: [1000, 1172]
+  in: Arroyo
+  short: "Road Nomads, real tequila, and chairs chained to each other so nobody walks off with one."
+
+- name: Buffalo’s
+  kind: Cursed bar
+  group: Entertainment
+  at: [914, 1118]
+  in: Vista del Rey
+  short: "Every bar in this spot has closed. This one has been open for three months, and people are betting on it."
+
+- name: Anjelika’s
+  kind: Host and hostess bar
+  group: Entertainment
+  at: [958, 937]
+  in: Japantown
+  short: "For people who like chrome a lot. All the hosts look like androids, and Gavin is booked for three months."
 
 # Homes. sub: is the kind of home, written as in the Real Estate table. The Housing page lists them in the order they are
 # in here, as a table to roll on.
@@ -653,3 +953,221 @@
   at: [990, 943]
   in: Japantown
   short: "Home of the Woodland Park Muses, who throw parties here when they aren’t skating."
+
+# Safehouses. The Housing page lists them as a table to roll on, together with the gangs that have safehouse: true in gangs.yaml.
+
+- name: Garment Factory
+  kind: Sweatshop
+  group: Safehouses
+  at: [990, 1235]
+  in: Arroyo
+  short: |-
+    A garment factory making cheap knockoffs of Exec fashions for the working-class. There’s dorm space and bathrooms for the sweatshop workers, and a couple food Vendits hooked up that charge a premium.
+
+    If there’s no space for you in the dorm, there’s room for you under the long cutting tables. Just shove some bolts of fabric aside. The factory manager will take a bribe to let you hide out for 1d6 days, as long as you leave the workers alone. They’re constantly on shift, so you gotta deal with the noise of sewing machines.
+
+- name: The Bodega
+  kind: Bodega
+  group: Safehouses
+  at: [925, 1150]
+  in: Vista del Rey
+  short: |-
+    The back room of a bodega. The owner is a middle-aged lady who lives upstairs of the shop proper, and she’s got a soft spot for you, GM discretion as to why.
+
+    There’s water, power, and food as long as you pay for it, but it only holds 2 Edgerunners max at any time. There is also a very large, friendly orange cat named Hubert. Hubert is the resident ratter and mouser. He likes to treat hiding Edgerunners as self-warmed cat beds. The packs of toilet paper make a good, improvised sleeping spot. This is considered a Cargo Container for purposes of Housing.
+
+- name: Night City U Costume Stock
+  kind: Theatre costume stock
+  group: Safehouses
+  at: [748, 1080]
+  in: Wellsprings
+  short: |-
+    The costume stock space at Night City U’s theatre department. A large 12mx8m cage under the smaller of two stages in the theatre building, fenced in with mesh fence lined with opaque cloth.
+
+    Chains fastened to ceiling joists are threaded through steel pipes, which hold hangers loaded with costumes two rows high. There’s a vast selection of slightly dusty, musty-smelling clothing from the 1940s to present, and shelves full of hats and shoes.
+
+    The occasional student worker comes in to check out or return costumes, or mend and repair costumes under the supervisor’s watchful eye. There’s a couple of Vendits selling meal bars and various kinds of caffeine. There’s power and showers in the backstage areas. You just need to bribe both the security team and the costume supervisor for access. It’s also considered good manners to leave the students alone, and pay the ones working in the costume stock coffee money (10eb [Cheap] to 20eb [Everyday]).
+
+- name: Evergreen Apartments
+  kind: Tenements
+  group: Safehouses
+  at: [955, 1240]
+  in: Arroyo
+  short: |-
+    Evergreen Apartments. More like “Everwilt Tenements,” Evergreen Apartments used to be this huge warehouse-store, 13,000 square m/yds in footprint.
+
+    Slumlords moved into the abandoned shell of this building, forcibly evicting the squatters, and converted it into a set of tenements, subdividing the space with cheap drywall and rickety metal stairs. Bath and cooking spaces are communal, using what used to be the public bathrooms, and the niche for a small shop that sold churros, hot dogs, and pizzas.
+
+    Bribe the slumlord running the place enough and he’ll evict a poor family just to make room for you and your team, choomba. (Roll 1d6 for how many people get kicked out of a cube.) For extra privacy, have a family evicted out of a cube converted out of what used to be freezer space. Good thick walls. This is considered a Cube Hotel for purposes of Housing.
+
+- name: Princessland
+  kind: Defunct theme park
+  group: Safehouses
+  at: [781, 1113]
+  in: Wellsprings
+  gang: The Princesses of Justice
+  short: |-
+    Princessland! Princessland is a defunct theme park that used to feature rides and tea parties catering to little children reared on the cartoons about the Princesses of Justice.
+
+    The space has now been taken over by a Princesses of Justice posergang, led by one Adorable, who wields a flawless replica of the sword her cartoon counterpart does. The Princesses posergang takes good care of the facilities—as best as they can, in any case—and have turned the flowerbeds into actual guerrilla gardens. The Mermaid Princess waterpark has been turned into a small but thriving fish farm.
+
+    You don’t bribe the Princesses of Justice posergang for entry into Princessland. Instead, you must prove that you, yourself, are worthy of Princesshood. In practical terms, the Princesses expect favors. As Princessland is one of the few functioning shelters for people fleeing domestic abuse, they’ll probably send you out to teach some violent spouses/partners a lesson before they let you in.
+
+- name: Dead Subway Stations
+  kind: Abandoned stations
+  group: Safehouses
+  at: [1110, 1300]
+  in: Rancho Coronado
+  short: |-
+    You know that the Night City subway has a couple dead stations, right?
+
+    Yeah, there were a couple stations built in anticipation of new neighborhoods, but there just wasn’t a sufficient population mass to justify the trains ever stopping at those stations... which tanked property values, which then led to beaver flight, because the inhabitants of Beavervilles love convenience.
+
+    Those train stations are locked up tight on ground level, but if you bribe some of the subway maintenance workers, they can take you in to those stations through maintenance tunnels, and you can hide out there. You’ll have to bring your own food in, but the public restrooms still work.
+
+- name: L’Ermitage
+  kind: Conapts for absent Execs
+  group: Safehouses
+  at: [879, 1084]
+  in: Corpo Plaza
+  short: |-
+    L’Ermitage is a set of conapts that remain largely empty most of the year as most of its renters are high-flying Pacific Confed Exec types who use the conapts as living space when they’re in Night City.
+
+    The building caters to such absentee tenants year-round but are also known as a discreet short-term leaser of safehouse space. Edgerunners must put down a 5,000eb (Luxury) deposit per apartment at the start of their stay, and damages and rent are deducted from that total.
+
+    An apartment at L’Ermitage is gracious, full of light and air, with curated furnishings, able to house a team of 4 in high style. You can also get all manner of goods and services delivered via the apartment’s house vid channel, but the prices are all significantly marked up for the convenience. This is considered a Two-Bedroom Apartment for purposes of Housing.
+
+- name: The Garden of Earthly Delights
+  kind: Bordello
+  group: Safehouses
+  at: [985, 960]
+  in: Japantown
+  short: |-
+    The Garden of Earthly Delights is a bordello that caters to anyone who might be able to cover its entrance fee.
+
+    Various services are offered within. Most of the workers at The Garden are colloquially known as meat puppets — joytoys who have a cutout chip implanted in their heads so their bodies can be run by programming to suit clients’ needs. The most expensive service offered at The Garden is a private room without a joytoy in it.
+
+    The Garden of Earthly Delights has an extensive bathhouse and an employee shower and locker room, and while there are no kitchens on the premises, you can always pay a waiter or waitress to run food in for you from a nearby establishment.
+
+    Rumor has it that if you have the big Eurobucks, you can access a whole other level of services, up to and including snuff kink stuff. But people always say that about meat puppet joints.
+
+- name: Honest Hiro’s Used Cars
+  kind: Used car lot
+  group: Safehouses
+  at: [1160, 1190]
+  in: Rancho Coronado
+  short: |-
+    Honest Hiro sells used cars. He’s pretty honest about it, too.
+
+    He’s a sedentary individual but has a steady network of Nomad contacts who always need new vehicles to add to the churn. Honest Hiro has 1d6 used Kombis parked in his lot at any given time, and he’ll let Edgerunners run water and power lines out to them for a rental fee. Nomad PCs may be pointed his way by family members.
+
+    Honest Hiro also used to have a past as an Edgerunner himself, but he kicked that in the head and retired to sell used cars. He’s now married with three kids. He hasn’t kept himself in shape, but his husband Steve has. Don’t upset Hiro, or Steve might come and evict you before your stay is up.
+
+- name: Lola Lola’s Atelier
+  kind: Artist’s studio
+  group: Safehouses
+  at: [1077, 1097]
+  in: Charter Hill
+  short: |-
+    Lola Lola is a famous, if eccentric, artist who has made it her raison d’etre to study The Street in all its raw but beautiful authenticity; and she is always looking for models, darling.
+
+    A faded pan-European beauty, Lola Lola keeps a studio in some converted loft space on the fashionable side of town, where a constant stream of interns, lovers, synthcoke runners and gallery agents vie for her time.
+
+    Lola Lola will host a team of Edgerunners in rare style, with free booze, real caviar, and synthcoke on buffet service all day, as long as they put up with her eccentricities and let her draw and paint them all day long. She will try to bed all of them in a casual, friendly manner, and tends to treat them more as living curios than actual people. She’s not mean, she’s just a bit jaded. And very weird. Roll 2d10 to see how many days Lola Lola stays fascinated with the team. She gets bored of them and moves on to a new muse after that.
+
+- name: Dilly’s
+  kind: Love hotel
+  group: Safehouses
+  at: [902, 898]
+  in: Kabuki
+  short: |-
+    Dilly’s... is a love hotel. With a slightly disturbing animatronic mascot, Dilly The Pickle, who wears a rolled-up prophylactic atop its bumpy green head like a knit cap. Dilly The Pickle Reminds You To Wrap It Before You Tap It. Dilly The Pickle Would Like To Welcome You To Dilly’s Pleasure Palace.
+
+    Dilly’s is, for the price, the most private lodging anyone can find in Night City. The rooms are booked via a Vendit in the tiny lobby. Stick your credstick in, and the Vendit spits out a room pass good for 1 hour (10eb [Cheap]), 2 hours (20eb [Everyday]), or 24 hours (100eb [Premium]). Each room is just large enough to hold two people, with a luxurious bed, a clean, very fancy bathroom, and a couple of Vendits in each room. One Vendit sells food and drink at ridiculous markup, the other Vendit sells sex toys, lingerie, and souvenir Dilly’s T-Shirts.
+
+    The rooms at Dilly’s are all soundproof, and housekeeping is only permitted into a room to tidy up once the guests have left. Guests may renew or extend their hire of a room via a console in the room. Guests requiring space for group activities may book a block of rooms; the walls fold up, in that case.
+
+- name: Greenbox Storage Units
+  kind: Storage units
+  group: Safehouses
+  at: [950, 745]
+  in: Northside
+  short: |-
+    Greenbox is Night City’s premier storage facility with 2mx2mx2m climate-controlled storage cubes available for a monthly fee.
+
+    Greenbox is meant to be used as storage space. Greenbox retains security staff to patrol the facilities and make sure nothing happens to your worldly possessions. In truth, Greenbox security staff are bored and underpaid, the company likes to screw them out of full-time employment and benefits coverage, and it’s become a common Night City crime-show trope to have nefarious hackers hiding in a Greenbox Storage Unit.
+
+    While there are no plumbing or food facilities for Greenbox Storage Units themselves, the guard station has a food and drink Vendit, and a small toilet attached. This counts as a Cube Hotel for purposes of Housing.
+
+- name: Herschel’s Crematorium
+  kind: Crematorium
+  group: Safehouses
+  at: [858, 1168]
+  in: The Glen
+  short: |-
+    Herschel is an undertaker who will take on charity cases. To fund those charity cases, he accepts donations from Edgerunners, and sweetens the deal by renting space out to them.
+
+    It can be a bit creepy bunking beside the dead laid out on refrigerated mortuary slabs, but Herschel himself is a pretty cool fellow. It’s a family business, and Herschel Jr. is attending pre-med at Night City U in-between helping her dad after school. Mrs. Herschel does the faux flower arrangements.
+
+    Herschel will also deal with a fallen comrade on the down-low for an additional fee; he’ll perform an unregistered cremation, and the ashes are yours to deal with afterwards. He believes truly that all deserve a dignified disposal.
+
+    Herschel and his family are Buddhist vegetarians, and they’ll feed you vegetarian food while you stay with them. They only ask that you respect the dead while you stay there. There have been... problems in the past.
+
+- name: The Night City Animal Shelter
+  kind: Ripperdoc
+  group: Safehouses
+  at: [811, 938]
+  in: Little China
+  short: |-
+    The Night City Animal Shelter used to be packed with unwanted animals waiting to be euthanized. Nowadays the building lies empty of animal guests, and the veterinary offices have been taken over by a ripperdoc, street name of Bingo.
+
+    Bingo has been biosculpted into an exotic dog-person of neutral gender, but they’re good at what they do. Bingo has converted the outdoor pens into mini-cabins with the ample application of plastruct and spray-on gap-filler and hired a crew or two of Nomad HVAC specialists to provide adequate roofing and ventilation to the “recovery rooms” where clients may recuperate after surgery.
+
+    Bingo usually rents the recovery rooms out to clients who come in for clandestine cyberware installations or bullet-removal services, but Bingo will also rent the rooms out to Edgerunners if business is slow. There is no food but kibble at the Shelter, and you get your water out of a hosepipe.
+
+- name: The Flotsam
+  kind: Sea Nomads’ floating district
+  group: Safehouses
+  at: [585, 830]
+  in: Arasaka Waterfront
+  short: |-
+    The Flotsam is a collection of skiff-size and smaller boats moored out in the clogged Night City Harbor, past the container port.
+
+    Largely made up of sea Nomads, the Flotsam is a parallel city in-and-of itself, dedicated largely to smuggling and salvage ops. Landbound Flotsam members live out of shipping containers in the part of the container port that nobody ever rebuilt, all connected with makeshift plumbing and ladder access, while yet others live out on the water in their little houseboats. They farm seaweed and fish for sustenance and get drinkable water out of jackleg reverse-osmosis rigs. Count quarters here as Shipping Containers for the purposes of Housing.
+
+- name: The Boneyard
+  kind: Neighborhood in a graveyard
+  group: Safehouses
+  at: [804, 1189]
+  in: The Glen
+  gang: The Sinful Adams
+  short: |-
+    The Boneyard used to be The Night City Garden of Rest, a peaceful graveyard. Refugees moved in during the Time of Red, however, and they built a mini-shanty out there that got nicknamed the Boneyard. Their children and grandchildren are still in it.
+
+    It’s oddly peaceful out there, as the shanty has now evolved to a poor but pleasant neighborhood. It’s probably because the ground there is unusually fertile, from all the corpses buried there fertilizing the soil, and the local neo-Goth gang, The Sinful Adams, takes great exception to anyone desecrating the graves that the squats and homes are built over.
+
+    The food is plain but ample, and very healthy, and water is gotten by illegally tapping the Night City water mains. A few college-educated Sinful Adams have set up a small school for the neighborhood kids, and there’s even a local bar, The Crypt, which makes booze out of raspberries and blackberries harvested off wild thickets allowed to go to seed.
+
+    The Sinful Adams will allow unaffiliated Edgerunners to live temporarily in the Boneyard provided they don’t cause any trouble, in exchange for a small tribute of hard liquor, Eurobucks, and a promise to protect the citizens if they come under attack. The Sinful Adams’ war-leader, Ophelia, is a six-foot-three woman with her hair dyed a bright, unnatural red.
+
+- name: The Signboards
+  kind: Homes behind the billboards
+  group: Safehouses
+  at: [1206, 1126]
+  in: Eastern Badlands
+  short: |-
+    There are a lot of signboards lining the highway into and out of Night City, and back in the 2010s an enterprising architect, working in conjunction with Night City Community College, converted the long, narrow spaces between the signboards into houseless housing.
+
+    Most of the Signboards have fallen into disuse as time has gone by, but a few enterprising Edgerunners have repaired the ladders leading up to the Signboards and refurbished the housing within. Each Signboard has enough space to hold 4 people with minimal gear, but there is no water or plumbing available, nor is there food. They’re good hideouts if you want to bring your own supplies and a honey bucket, though.
+
+- name: HTown
+  kind: Tract housing
+  group: Safehouses
+  at: [1050, 1360]
+  in: Rancho Coronado
+  short: |-
+    HTown was a Hooverville, a tent city for the jobless and dispossessed of Night City, named for the last initial of the Vice-President who enabled the Gang of Four in their corruption-fueled destruction of the American Experiment. It has also been nicknamed Potatoetown, for an obscure historical event.
+
+    NCPD dealt with the homeless denizens of HTown by bulldozing the tents set up and incinerating all personal effects found; vagrancy was temporarily punished with incarceration, and then braindance, as prison room filled up. The large homeless population had caused a drop in property values, however, and the drop in property values caused beaver flight, which led to some enterprising real estate developers buying up the entire parcel, eminent-domaining anyone else who didn’t want to move out, and then turning HTown into tract housing for the working class. It’s got a more palatable name nowadays, but the street name will forever be HTown.
+
+    HTown has been getting gentrified ever since the Time of Red, and most of the original inhabitants were squeezed out long ago by rising rents and the buying-out of bodegas and other small businesses. Upwardly-mobile Edgerunners may be able to rent a subdivided house for their lodging, or they may also be offered room by a HOA gang who are desperately trying to protect themselves against the depredations of neo-Yuppies. A home in HTown counts as an Upscale Conapt for purposes of Housing.

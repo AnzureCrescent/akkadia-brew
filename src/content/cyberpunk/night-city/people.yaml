@@ -3,7 +3,9 @@
 #   kind:  what they are ("Fixer", "Ripperdoc")
 #   place: where to find them, as written in places.yaml, or instead
 #   at:    [x, y]; without either, they're only found by searching, until they get a place
-#   in, gang, short: as in places.yaml
+#   tags:  [Plays ELO], one of the written ones in PEOPLE_TAGS in src/lib/cyberpunk/city.ts (optional). For hire, Night Markets
+#          and Gangs are never written here: they come from Rent-A-Crew!, the place and the gang
+#   in, gang, short: as in places.yaml. The People page only shows the first paragraph of short, and the map all of it
 # Their page, if they have one: src/content/docs/cyberpunk/night-city/people/<name>.md
 #
 # - name: Example Person
@@ -148,6 +150,7 @@
   short: "He flew with Trauma Team and with REO Meatwagon until they let him go. The mural on the roof was his idea."
 
 - name: Da Boss
+  gang: Maelstrom
   kind: Runs Da Shop
   place: Da Shop
   short: "He looks like a green space ork, with a combat jaw and a claw for an arm. He has a good sense of humor, and he looks after the people he likes."
@@ -165,3 +168,338 @@
 - name: Marie Norton
   kind: Commissioner of the Wonderland League
   short: "She has run Night City’s roller derby since the League began. Her brother Bastian started it."
+
+- name: John Doe
+  kind: Solo and Tech
+  tags: [Plays ELO]
+  short: "A slim man in a boring suit. He never loses his temper, and nobody knows where he came from."
+
+- name: Peaches
+  kind: Tech
+  place: Bear’s
+  short: "A Tech from Georgia with pink and purple braids and a chrome arm. She doesn’t back down."
+
+- name: Lupita Garza
+  kind: Medtech
+  place: Maria’s
+  short: "They call her “Little Wolf”. She left Trauma Team, and she can patch up anyone who isn’t dead yet."
+
+- name: Kirin
+  kind: Rockerboy
+  place: Chatelaine’s
+  short: "She sings sad cabaret in an old tux at Chatelaine’s, and half the rich kids in town are in love with her."
+
+- name: 80/20
+  kind: Fixer
+  place: Chopper’s
+  short: "One mean fucker. He lends money and moves stolen goods from a freezer behind his uncle’s bar."
+
+- name: Sunshine
+  kind: Netrunner and hostess
+  place: Anjelika’s
+  short: "The hostess with the golden skin at Anjelika’s. To hire her, you book an hour with her."
+
+- name: Murphy
+  kind: Nomad pilot
+  place: Fiddler’s Green
+  short: "He flew for the NUSA and now he smuggles in his AV-4. When he’s in town, he’s at Fiddler’s Green."
+
+- name: Candlemaker
+  kind: Private investigator
+  place: Kasim’s
+  short: "A reformed Lawman in a trenchcoat. He plays backgammon at Kasim’s, and sometimes he monologues."
+
+- name: Finster
+  kind: Fired Exec
+  short: "A nervous young Exec who carries his whole desk in a cardboard box. It wasn’t his fault."
+
+- name: Red Ribbon
+  kind: Media
+  short: "She writes a blog about NCPD corruption and what’s done to refugees. Nobody knows who she is."
+
+- name: Xiaolajiao
+  kind: Nomad courier
+  place: The Randy Dandy
+  short: "Her name means “Little Chili Pepper”. A folding bicycle, a lot of parkour and a baseball bat."
+
+- name: Aunt Kevin
+  kind: Fixer and bartender
+  place: Chatelaine’s
+  short: "The drag queen behind the bar at Chatelaine’s. They know everything about the city’s gay scene."
+
+- name: Bobby Tables
+  kind: Netrunner
+  place: Redline
+  short: "Not his real name. He got bored of working for the system, so now he works against it."
+
+- name: Velvet Lux
+  kind: Rockerboy
+  place: Bella Mia
+  short: "Rockerboy, ultra-model and the owner of Bella Mia. There are fans with her exact face."
+
+- name: Freya
+  kind: Works at Smash/Cut
+  place: Smash/Cut
+  short: "She was an Exec once. She hasn’t said a word in six years, and at Smash/Cut nobody needs her to."
+
+- name: Keloid
+  kind: Medtech and tattoo artist
+  short: "He has a tattoo shop near the harbor, and he does surgery in the back."
+
+- name: Maxime Raunche
+  kind: Head of the Street Queens
+  gang: The Street Queens
+  short: "Six feet tall, plus 8-inch heels built into her legs. She protects the queer kids who live on the street."
+
+- name: Edelweiss Lee
+  kind: Actor and Media
+  short: "She records the worst of the city in braindance, and somebody keeps killing whoever comes after her."
+
+- name: Merlin
+  kind: Solo
+  short: "Nobody knows where to find him. If you have any business calling him, his card finds you."
+
+- name: Kate Mulvaney
+  kind: Pub owner
+  place: Fiddler’s Green
+  short: "A Panzergirl once, and now she runs Fiddler’s Green with her wife Audrey. She holds the mail for half the mercs in the city."
+
+- name: Kasymbek
+  kind: Owner of Kasim’s
+  place: Kasim’s
+  short: "He makes the coffee and he’s always up for a game of backgammon."
+
+- name: Elif
+  kind: Cook
+  place: Kasim’s
+  short: "Kasymbek’s mother. She makes the sweets, and she reads coffee grounds for the people she really likes."
+
+- name: Toru Evans
+  kind: Bar owner
+  place: Sakura’s
+  short: "Sakura was his grandmother. The bar is his now."
+
+- name: Norman
+  kind: Bar owner
+  place: Chopper’s
+  short: "He turned the butcher’s shop into a bar. 80/20 is his nephew."
+
+- name: Jenny Nails
+  kind: Bar owner
+  place: Redline
+  short: "The owner of Redline. No, there are no deathmatches. Stop asking."
+
+- name: Tank
+  kind: Bar owner
+  place: Red Oktober
+  short: "He inherited four storage units of Soviet posters, and he opened a bar around them."
+
+- name: Bear
+  kind: Brewer
+  place: Bear’s
+  short: "A jolly giant who takes beer very seriously. He’s looking for an heir."
+
+- name: The Skipper
+  kind: Sea Nomad and bar owner
+  place: The Randy Dandy
+  short: "Eight fingers and one rule: don’t start none, won’t be none."
+
+- name: Alan Lam
+  kind: Businessman
+  place: Yum Seng
+  short: "He loves seafood and karaoke. If you want to do business with him, you sing."
+
+- name: Lulu deLuz
+  kind: Cabaret owner
+  place: Chatelaine’s
+  short: "She lets the queer kids with no home sleep in her offices until she finds them one."
+
+- name: Ten Ton
+  kind: Bassist of Breakfist
+  place: The XX
+  short: "She plays bass for the band that owns The XX, and she knows every kitchen in the city."
+
+- name: Stuart Hedley
+  kind: Bartender
+  place: Yewtree
+  short: "He makes sure nobody gets drunker than they want to be."
+
+- name: Rusty
+  kind: Salvage dealer
+  place: Rusty’s Dive Shack
+  short: "A sour old coot. He rents diving gear for a share of what you find."
+
+- name: Gavin
+  kind: Host and model
+  place: Anjelika’s
+  short: "Bronze skin, custom arms and legs, and very good at listening. Booked for the next three months."
+
+- name: Adorable
+  kind: Leader of the Princesses of Justice
+  place: Princessland
+  gang: The Princesses of Justice
+  short: "Her sword is a flawless replica of the one in the cartoon."
+
+- name: Ophelia
+  kind: War-leader of The Sinful Adams
+  place: The Boneyard
+  gang: The Sinful Adams
+  short: "Six foot three, with her hair dyed a bright, unnatural red."
+
+- name: Honest Hiro
+  kind: Used car salesman
+  place: Honest Hiro’s Used Cars
+  short: "He was an Edgerunner once. Now he sells used cars, and he’s pretty honest about it."
+
+- name: Steve
+  kind: Honest Hiro’s husband
+  place: Honest Hiro’s Used Cars
+  short: "He has kept himself in shape. Don’t upset Hiro."
+
+- name: Lola Lola
+  kind: Artist
+  place: Lola Lola’s Atelier
+  short: "She’s always looking for models, darling."
+
+- name: Herschel
+  kind: Undertaker
+  place: Herschel’s Crematorium
+  short: "He takes on charity cases, and he believes everybody deserves a dignified disposal."
+
+- name: Herschel Jr.
+  kind: Pre-med student
+  place: Herschel’s Crematorium
+  short: "She helps her dad after school."
+
+- name: Mrs. Herschel
+  kind: Faux florist
+  place: Herschel’s Crematorium
+  short: "She does the faux flower arrangements."
+
+- name: Bingo
+  kind: Ripperdoc
+  place: The Night City Animal Shelter
+  short: "Biosculpted into an exotic dog-person, and good at what they do."
+
+- name: Hanamura Fujiko
+  kind: Kimono seller
+  place: Kimiko’s
+  short: "Kimiko’s daughter-in-law. She knows tailors who will turn a kimono silk into something modern, and people say Kimiko doesn’t approve."
+
+- name: Fatima Berele
+  kind: Coffee roaster
+  place: Harar
+  short: "She imports her beans from Ethiopia, where she’s from, and roasts them by hand."
+
+- name: Muriel Berry
+  kind: Curator and appraiser
+  place: Plein Air Gallery
+  short: "She may have a job for a discreet team that can help her with art acquisitions."
+
+- name: Adam Mootassem
+  kind: Investor
+  place: Mootassem’s Investments
+  short: "A Lebanese exile. He’s the man to talk to if you want to contact Mid-Easters in exile."
+
+- name: Nur
+  kind: Religious scholar
+  place: Mootassem’s Investments
+  short: "Adam’s sister. She works with him."
+
+- name: Muhammed Sissoko
+  kind: Historian
+  place: Mootassem’s Investments
+  short: "Nur’s husband, of French-Malian descent. He works with her and Adam."
+
+- name: Simon Lee
+  kind: Manager and accountant
+  place: Bon-Bon’s
+  short: "He runs Bon-Bon’s with his sister Yvonne. They started out on the street, and they try to hire apprentices who did too."
+
+- name: Yvonne Lee
+  kind: Pastry chef
+  place: Bon-Bon’s
+  short: "She works wonders with ganache. She made candy on the street until a Rockerboy put it in a braindance music video."
+
+- name: Minnie
+  kind: Waitress
+  tags: [Plays ELO]
+  short: |-
+    She waits tables at one of Night City’s more upscale restaurants.
+
+    She’s winsome and quite charming, with a dark pixie cut and adorable little freckles. She doesn’t talk about her hobby to her customers unless she spots them with Elflines Online merchandise or t-shirts. Only then does she inquire politely about the game.
+
+- name: Tony
+  kind: Retired grandfather
+  tags: [Plays ELO]
+  short: |-
+    He’s just this guy, you know?
+
+    He’s grizzled and gray and lives well enough with his son and daughter-in-law and grandkids, and his pension (a rare thing these days!) actually helps pay the bills. But his grandkids got him onto this game, Elflines Online, and it’s possibly the most fun he’s had since his wife passed away. Why, he can even forget he’s just this worn-out old man when he’s playing the game.
+
+    His grandchildren have strict bedtime curfews, so they can’t play all day, but it’s not as though his daughter-in-law can make him go to bed at 10PM, so Grandpa grinds at night, into the wee hours sometimes. It’s not like he has a job to go to in the mornings any more.
+
+- name: Hayabusa
+  kind: Retired Solo
+  tags: [Plays ELO]
+  short: |-
+    Formerly one of Night City’s deadliest sharpshooters, and one of the few who saved the money.
+
+    Sometimes Edgerunners do make the big eb. But not all of them save or budget well, and many of them land back on The Street again. Not Hayabusa. He has worked as a mercenary in Corporate security, even for the NUSA once or twice, but he’s always salted his paychecks away in a savings account.
+
+    Unfortunately for Hayabusa, retirement is boring. Fortunately for Hayabusa, Elflines Online is not boring.
+
+- name: Ami
+  kind: Moe poserganger
+  tags: [Plays ELO]
+  short: |-
+    They like to hang out in one of Night City’s boba tea cafés with a cello case.
+
+    They’ve recently gotten into Elflines Online and are having such a good time there that the other moe posergangers complain they’re no longer fun to be around. It’s hard to maintain excitement about a turf war with the Death Metal Princesses when one of your heavy hitters is sitting around with a headset on, sighing about the handsome elven princes they’re erotically role-playing with.
+
+- name: Ben
+  kind: Student
+  tags: [Plays ELO]
+  short: |-
+    One of the best Elflines Online players in his grade.
+
+    Ben is a tall, awkward, gangly teenager with a big nose, a weak chin, and snaggly teeth. And worse still, he’s big, yeah, but he’s also a klutz, so he doesn’t even have the option of getting popular via the combatball team. His parents are both well-meaning middle-level Execs, so he’s fed well and dressed nicely and goes to a good private school.
+
+- name: Mountain
+  kind: Orderly
+  place: From the Embers
+  tags: [Plays ELO]
+  short: |-
+    If he stood in a doorway, you’d never be able to dislodge him.
+
+    Mountain is a huge brown guy who earned the nickname honestly. You’d expect someone like that to be a Solo or a ganger, but he actually works an honest job at From the Embers as an orderly. There he mops blood, cleans up accidents, and from time to time, prevents combative patients from actually hurting the doctors and nurses who are his charges.
+
+    Mountain is a great guy, and he’s best friends with one of the RNs, and they both play Elflines Online together to blow off steam when they’re off-shift. They make a great team.
+
+- name: Granny Ed
+  kind: Garden influencer
+  tags: [Plays ELO]
+  short: |-
+    A saintly-looking, bluish-haired grandma, and one of Segotari’s most popular sponsored Garden influencers.
+
+    Edna picked up Elflines Online after her grandsons got her into it. She decided to start streaming live feed of her gaming sessions after seeing the kinds of streamers her grandsons were watching: all younger, sometimes not-family-friendly people who were not good influences for young gamers. She’s a great guide to newbies, telling them about the best strategies to take, and she’s a living repository of in-game craft knowledge.
+
+    But don’t mistake her kindness for weakness, she’s a top-notch streamer also because she kills PKers very stylishly, with 360 degree kill-cam shots. Don’t mess with the old lady or her elf.
+
+- name: Lapin
+  kind: Newlywed
+  tags: [Plays ELO]
+  short: "Kirk’s other half. They met on Elflines Online, fell in love on Elflines Online, and got married on Elflines Online right after they were solemnized by a Night City judge."
+
+- name: Kirk
+  kind: Newlywed
+  tags: [Plays ELO]
+  short: "Lapin’s other half, and they make a cute pair. They had two weddings: one with a Night City judge, and one on Elflines Online, where they met."
+
+- name: Dallas
+  kind: PVP player
+  tags: [Plays ELO]
+  short: |-
+    The most hated player in Elflines Online.
+
+    He was just another entry-level retail store clerk until his skills at the game got him noticed. Now he’s part of Night City’s competitive PVP scene, taking out virtual hits on characters for gold.

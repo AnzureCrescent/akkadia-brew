@@ -779,7 +779,7 @@
   style: Urban Flash
   features: Goes off like a Flashbang Grenade
   text: |-
-    A stylish Urban Flash jacket. As an Action, the wearer can destroy a replaceable 50eb (Costly) battery, converting it into 7 megacandela of blinding light. Treat the effect like a [Flashbang Grenade](/cyberpunk/weapons/ammunition/#flashbang-ammunition) going off centered on the jacket without the temporary Damaged Ear Critical Injury. Batteries sold separately.
+    A stylish Urban Flash jacket. As an Action, the wearer can destroy a replaceable 50eb (Costly) battery beyond repair, converting it into 7 megacandela of blinding light. Treat the effect like a [Flashbang Grenade](/cyberpunk/weapons/ammunition/#flashbang-ammunition) going off centered on the jacket without the temporary Damaged Ear Critical Injury. The jacket works on its wearer too, so bring some sort of eye protection. Batteries sold separately.
 
 - name: SkidRow SuperSpur
   group: fashion

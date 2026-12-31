@@ -1247,7 +1247,7 @@
   rarity: Cheap
   summary: One meal of something like pet food
   text: |-
-    One foil package of dry, pet food-like cereal or wafers equivalent to a single meal. Usually identified by number rather than the fake appetizing label and description.
+    One foil package of dry, pet food-like cereal or wafers equivalent to a single meal. Usually identified by number rather than the [fake appetizing label and description](/cyberpunk/lifestyle/#kibble-flavors).
 
 - name: MRE
   group: survival
@@ -1412,6 +1412,16 @@
   summary: The most popular soft drink in North America
   text: |-
     Tasty. Thirst quenching. And not at all addictive (according to Continental Brands ads). Triti-Fizz remains the powerhouse of the soft drink industry, with many colorful flavors lining the shelves of Oasis stores across North America. Triti-Fizz isn’t just a brand but a passion, with Fizzheads everywhere eagerly awaiting the next limited edition flavor release.
+
+- name: Continental Brands Real Instant Coffee™
+  group: lifestyle
+  cost: 100
+  rarity: Premium
+  summary: A brick of real coffee, enough for 24 cups
+  lore: |-
+    That’s right. The vacuum-sealed brick you’re staring at right now holds 16 ounces (0.45 kg) of real instant coffee made from real coffee beans! Experience the luxury of your favorite breakfast/dessert beverage brewed from the dried and desiccated remains of actual plant matter! Delicious!
+  text: |-
+    Each brick of Continental Brands Real Premium Instant Coffee™ can make up to twenty-four cups of coffee.
 
 - name: The Drink Master 3000
   group: lifestyle

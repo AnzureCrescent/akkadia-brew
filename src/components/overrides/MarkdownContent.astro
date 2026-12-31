@@ -1,10 +1,11 @@
 ---
 /**
- * A page's text. On the page of a Night Market (docs/cyberpunk/night-city/places/), what it sells goes after it,
- * from src/content/cyberpunk/night-city/markets.yaml. On a neighborhood's page (night-city/districts/), what's there.
+ * A page's text. On the page of a Night Market (docs/cyberpunk/night-city/places/), the shops inside it go after it
+ * (from places.yaml), and then what it sells, from src/content/cyberpunk/night-city/markets.yaml. On a neighborhood's page (night-city/districts/), what's there.
  */
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import AreaContents from '../cyberpunk/AreaContents.astro';
+import MarketShops from '../cyberpunk/MarketShops.astro';
 import { getMarketGoods } from '../../lib/cyberpunk/market-goods';
 
 const market = Astro.locals.starlightRoute.id.match(/^cyberpunk\/night-city\/places\/([^/]+)$/)?.[1];
@@ -15,6 +16,7 @@ const goods = market && (await getMarketGoods(market));
 <Default>
 	<slot />
 	{area && <AreaContents id={area} />}
+	{market && <MarketShops id={market} />}
 	{
 		goods && (
 			<>

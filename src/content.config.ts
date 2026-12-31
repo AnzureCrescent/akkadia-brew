@@ -7,6 +7,7 @@ import { parse } from 'yaml';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import type { Loader } from 'astro/loaders';
+import { FRAME_IDS, SHELL_NAMES } from './lib/cyberpunk/acpa-frames';
 import { AMMO_GROUPS, AMMO_TYPES, ATTACHMENT_GROUPS } from './lib/cyberpunk/plain-weapons';
 import { APP_FONTS, APP_GROUPS, type AppFont } from './lib/cyberpunk/app-groups';
 import { GEAR_GROUPS, HOME_GROUPS, BENCH_GROUPS } from './lib/cyberpunk/gear-groups';
@@ -1235,12 +1236,12 @@ export const collections = {
 	}),
 	cityGangs: defineCollection({
 		loader: cityList('gangs'),
-		schema: z.object({ name: text, color: z.string().regex(/^#[0-9a-f]{6}$/i), in: text, turf: z.array(border).min(1), short: text.optional() }),
+		schema: z.object({ name: text, color: z.string().regex(/^#[0-9a-f]{6}$/i), in: z.union([text, z.array(text).min(1)]).optional(), turf: z.array(border).min(1).optional(), safehouse: z.boolean().optional(), short: text.optional() }),
 	}),
 	cityPlaces: defineCollection({
 		loader: cityList('places'),
 		schema: z
-			.object({ ...cityPin, at: spot.optional(), place: text.optional(), group: text.optional(), sub: text.optional() })
+			.object({ ...cityPin, at: spot.optional(), place: text.optional(), stall: text.optional(), group: text.optional(), sub: text.optional() })
 			.refine((p) => (p.place ? !p.at : p.at && p.group), 'A place needs its at: and its group:. One inside another place has place: instead of both.'),
 	}),
 	cityMarkets: defineCollection({ loader: cityList('markets'), schema: z.strictObject({ id: text.optional(), market: text, sells: z.array(text).min(1) }) }),
@@ -1251,7 +1252,7 @@ export const collections = {
 	}),
 	cityPeople: defineCollection({
 		loader: cityList('people'),
-		schema: z.object({ ...cityPin, at: spot.optional(), place: text.optional() }),
+		schema: z.object({ ...cityPin, at: spot.optional(), place: text.optional(), tags: z.array(text).default([]) }),
 	}),
 	/** src/content/cyberpunk/rent-a-crew.yaml (see its header): the Hirelings, in src/lib/cyberpunk/rent-a-crew.ts. */
 	cpHirelings: defineCollection({
@@ -1903,14 +1904,15 @@ export const collections = {
 			many: z.boolean().default(false),
 			needs: text.optional(),
 			requires: z.array(text).default([]),
-			frame: z.literal('heavy').optional(),
+			/** The only frames that can have it. */
+			frames: z.array(z.enum(FRAME_IDS)).default([]),
 			/** The numbers it changes, for the builder. */
 			adds: z
 				.strictObject({
 					encumbrance: z.number(),
 					move: z.number(),
 					body: z.number(),
-					sdp: z.union([z.number(), z.array(z.number()).length(3)]),
+					sdp: z.union([z.number(), z.array(z.number()).length(FRAME_IDS.length)]),
 					sp: z.number(),
 					brawling: z.number(),
 					melee: z.number(),
@@ -1932,13 +1934,17 @@ export const collections = {
 		schema: z.strictObject({
 			name: text,
 			maker: text,
-			frame: z.enum(['light', 'medium', 'heavy']),
-			weight: z.number().int().positive(),
+			frame: z.enum(FRAME_IDS),
+			/** Leave it out for the frame's usual one. */
+			shell: z.enum(SHELL_NAMES).optional(),
+			weight: z.number().int().positive().optional(),
+			/** In metres. */
+			height: z.number().positive().optional(),
 			/** One line for the table. */
 			summary: text,
-			/** A file in src/assets/acpa/, and what it shows. */
-			picture: text,
-			alt: text,
+			/** A file in src/assets/acpa/, and what it shows. Without one, the row says there's no picture yet. */
+			picture: text.optional(),
+			alt: text.optional(),
 			eyes: z.array(z.union([text, z.strictObject({ name: text, slots: z.number().int().positive() })])).default([]),
 			ears: z.array(z.union([text, z.strictObject({ name: text, slots: z.number().int().positive() })])).default([]),
 			arms: z.strictObject({
@@ -1963,7 +1969,7 @@ export const collections = {
 			held: z.array(z.strictObject({ name: text, skill: text, damage: text, rof: z.number().int().positive(), ammo: z.coerce.string(), quality: text })).default([]),
 			costs: z.array(z.strictObject({ what: text, cost: z.number().int().positive() })).default([]),
 			total: z.number().int().positive(),
-			text,
+			text: text.default(''),
 		}),
 	}),
 

@@ -21,6 +21,21 @@ There’s a catch. Big one. Whoever provides you with equipment, has got you on 
 
 At Heavy Metal Rank 1, as a gift, the Trooper is given a [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), which comes with an [Interface Plug](/cyberpunk/cyberware/neuralware/#interface-plugs), installed free of charge, to allow them to operate Assisted Combat Personnel Armours. The Trooper cannot resell these without raising suspicion, as they are most definitely tracked and marked.
 
+### A suit of your own
+
+At every Rank of Heavy Metal, starting with Rank 1, the Trooper is given a [frame](/cyberpunk/acpa/building/#choosing-a-frame) with its usual [shell](/cyberpunk/acpa/building/#choosing-a-shell), or an [upgrade](/cyberpunk/acpa/upgrades/) for the suit they already have. A higher Rank opens better ones, and the Trooper can always choose from the lower ones too.
+
+| Rank | Frames | Upgrades |
+| --- | --- | --- |
+| 1 | Superlight, Light | 1,000eb |
+| 5 | Aerial, Medium | 5,000eb |
+| 7 | Heavy | 10,000eb |
+| 9 | Superheavy | |
+
+When the Trooper chooses another frame, the upgrades move to it, and the old frame is handed in. If the new frame can’t take one of them, the Trooper swaps it for another upgrade of the same price or less.
+
+If the suit is destroyed and its wreck can’t be recovered, the Trooper gets the same one back in 1 month, with the upgrades from this ability. Anything they paid for themselves is lost with the wreck. The suit can’t be sold: like the Neuroport, it’s tracked and marked.
+
 ### ACPA Familiarity
 
 Being a Trooper is all about being well-educated and trained enough to manage every ACPA model on familiarity alone, or pull off impressive feats without any problems.
@@ -29,7 +44,7 @@ A Trooper adds their Heavy Metal Rank to any Basic Tech or ACPA Tech Check they 
 
 ### Combat Sense
 
-When combat begins (before Initiative is rolled), anytime outside of combat, or in combat with an Action, a Trooper may divide the total number of points they have in Heavy Metal among the following abilities. If a Trooper chooses to not change their point assignments, their previous ones persist. Activating some of these abilities costs more points than others.
+When combat begins (before Initiative is rolled), anytime outside of combat, or in combat with an Action, a Trooper may divide the total number of points they have in Heavy Metal among the following abilities. If a Trooper chooses to not change their point assignments, their previous ones persist. Activating some of these abilities costs more points than others. They only work while the Trooper is piloting an ACPA.
 
 | Ability | Points | What it does |
 | --- | --- | --- |
@@ -37,6 +52,8 @@ When combat begins (before Initiative is rolled), anytime outside of combat, or 
 | Agility | 2 each time | MOVE +1 |
 | Obliterate | 4 or 8 | An extra 1d6 or 2d6 on damage, without the lowest dice |
 | Critical Attack | 4 | Critical Injuries roll 3d6 and you choose two |
+| Damage Deflection | 2 each time, up to 10 | The first damage each Round is 1 lower |
+| Multithreaded Targeting | 8 | Attack with two weapons in the same Turn |
 
 **Second Skin.** You have been trained to familiarize yourself with the feeling of operating a body heavier and bigger than your meat one. For every two points, you decrease the [Encumbrance](/cyberpunk/acpa/rules/#encumbrance) penalty by 1. This is on top of the point you already take off it at Heavy Metal Rank 5, and the other at Rank 8.
 
@@ -45,6 +62,10 @@ When combat begins (before Initiative is rolled), anytime outside of combat, or 
 **Obliterate.** You have been trained to precisely aim attacks, where it hurts, giving you greater devastating power. For 4 points, you roll one d6 more when rolling damage on your first successful Attack in a Round, and ignore the lowest die. For 8 points, you roll two d6 more and ignore the two lowest dice.
 
 **Critical Attack.** You have been trained to make the best out of these rare instances of critical hits. For 4 points, you roll 3d6 instead of 2d6 on Critical Injuries you would cause. After rolling, you choose two dice out of the three and apply that Critical Injury.
+
+**Damage Deflection.** You have been trained to turn the suit so a hit lands where it hurts the least. For every two points, the first damage you receive in a Round is lowered by 1, up to 5 for 10 points.
+
+**Multithreaded Targeting.** You have been trained to follow two targets with two guns at once. For 8 points, you can attack with two different weapons in the same Turn, once with each, no matter their ROF. They can be in the suit’s hands or inside its arms. You can use Autofire, but not Aimed Shots.
 
 ## Playing as a Trooper
 

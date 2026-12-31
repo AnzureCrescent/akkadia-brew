@@ -62,3 +62,136 @@
   photo: Photo of a middle finger
   text: Say what's broken and I'll fix it. Don't tell me why it's on fire. I don't care and I don't want to know.
   review: Insulted my gear, my car and my haircut. Everything works now. Not the haircut.
+
+- name: John Doe
+  job: Overwatch
+  rank: quality
+  photo: "Photo of a suit, face not found"
+  text: "I will be somewhere you can't see, with a drone and a rifle. I will tell you what I see. Please don't ask me personal questions."
+  review: "The van was on fire and he told us the exit in the same voice he uses to order coffee."
+
+- name: Peaches
+  job: Technician
+  rank: quality
+  photo: "Photo of a chrome arm holding a beer"
+  text: "Doors, alarms, engines, you name it, sugar. If I say I'm gonna open it, it's gonna get opened."
+  review: "We told her to leave the safe. We told her four times. We have the safe."
+
+- name: Lupita Garza
+  job: Medic
+  rank: seasoned
+  photo: "Photo of a pair of nitrile gloves"
+  text: "Ex Trauma Team. If you're still breathing when I get there, you're going home. Say thank you. That's all I ask."
+  review: "I said thank you eleven times. She only counted ten."
+
+- name: Kirin
+  job: Smuggler
+  rank: quality
+  photo: "Photo of a tux, slightly shot"
+  text: "I don't break into the nice houses. I get invited to dinner. Give me whatever has to be inside, and I'll leave it where you want it."
+  review: "She walked in through the front door and came out through a window. The package was under the piano."
+
+- name: 80/20
+  job: Muscle
+  rank: quality
+  photo: "Photo of a freezer door"
+  text: "You need somebody scared, I scare them. You need somebody hurt, that's the same price. I take cash. I don't take excuses."
+  review: "Very effective. He brought sandwiches. Nobody touched the sandwiches."
+
+- name: Sunshine
+  job: Hacker
+  rank: quality
+  photo: "Photo of something very shiny"
+  text: "Hiiii! Book an hour with me at Anjelika's and bring the name of the corp. We can talk about anything you want! ♥"
+  review: "I thought I had the wrong girl for the first ten minutes. Then she told me my bank balance."
+
+- name: Murphy
+  job: Driver
+  rank: seasoned
+  photo: "Photo of an AV-4, taken with love"
+  text: "I fly you in and I fly you out. Don't put your boots on the seats. If I'm not in town, leave a message with Kate at Fiddler's Green."
+  review: "Two patrols, one missile, zero turbulence. He showed me pictures of his fiancé the whole way."
+
+- name: Candlemaker
+  job: Intel
+  rank: quality
+  photo: "Photo of a trenchcoat in the rain"
+  text: "It was the kind of job that finds you at a backgammon board. Send me a name and an address. I'll send you the rest, and I won't enjoy it."
+  review: "The report was perfect. The first two pages were about the rain."
+
+- name: Finster
+  job: Intel
+  rank: green
+  photo: "Photo of a cardboard box"
+  text: "Hello. I made this account to hire somebody and I think I pressed the wrong button. I do know a lot about my old office, if that helps. It wasn't my fault."
+  review: "He cried a little, but he drew us the whole floor from memory."
+
+- name: Red Ribbon
+  job: Intel
+  rank: seasoned
+  photo: "Photo of a red ribbon"
+  text: "I can find out who signed it, who paid for it and who looked away. If it's about the NCPD, I might do it for half and keep a copy."
+  review: "Got us the duty roster, the bribes and a surprisingly good place for ramen."
+
+- name: Xiaolajiao
+  job: Smuggler
+  rank: seasoned
+  photo: "Photo of a rooftop, blurry"
+  text: "Say where. Say when. Don't say what's in it. If somebody is in my way I have a bat."
+  review: "I paid her at the door and by the time I called to ask, it was already there."
+
+- name: Aunt Kevin
+  job: Intel
+  rank: seasoned
+  photo: "Photo of a cocktail and a very long glove"
+  text: "Sit down, honey, and tell your auntie who you're looking for. I probably know what they drink."
+  review: "Told me who, where, with whom, and that I should call my mother."
+
+- name: Bobby Tables
+  job: Hacker
+  rank: green
+  photo: "Robert'); DROP TABLE photos;--"
+  text: "I'm cheap because I'm bored. Corps only. If your target went to private school I'll do it even faster."
+  review: "He got in, and then he changed the CEO’s ringtone. Nobody asked him to."
+
+- name: Velvet Lux
+  job: Smuggler
+  rank: green
+  photo: "Photo of Velvet Lux (or somebody)"
+  text: "I look just like her! No, I'm not her, everybody asks. The guards always let me through anyway. Weddings, parties, distractions."
+  review: "I’ve hired three Velvets this year and this is the best one. The dancing is almost too good."
+
+- name: Freya
+  job: Intel
+  rank: quality
+  photo: "No photo. Please don’t ask"
+  text: "Text only, I don’t take calls. Send me a recording and I will tell you what was cut from it, and what the person in it was looking at."
+  review: "She never said a word. She sent back nine pages."
+
+- name: Keloid
+  job: Medic
+  rank: quality
+  photo: "Photo of a tattoo, or maybe a scar"
+  text: "Army medic. I've done it with less light and worse tools than whatever you've got. Tattoos are extra."
+  review: "He closed me up with fishing line. Looks better than my real surgery."
+
+- name: Maxime Raunche
+  job: Muscle
+  rank: seasoned
+  photo: "Photo of two very sparkly legs"
+  text: "I'm six feet tall without the heels, darling, and the heels don't come off. Nothing that hurts kids. Everything else, ask."
+  review: "You hear the heels first. Then the other guys heard the heels. Then they left."
+
+- name: Edelweiss Lee
+  job: Overwatch
+  rank: green
+  photo: "Photo from a drama you almost remember"
+  text: "I'll watch the street and record everything. If somebody who is following me drops dead, please get a good look at who did it, and tell me."
+  review: "A man aimed at us and then he fell off the roof. She says it wasn’t her. She asked us if we saw who it was."
+
+- name: Merlin
+  job: Shinobi
+  rank: seasoned
+  photo: "Photo of a business card"
+  text: "Janitorial services. Evenings and weekends. You won't notice I was there."
+  review: "The floors were spotless."

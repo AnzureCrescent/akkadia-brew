@@ -6889,8 +6889,10 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	width: 100%;
 	font-size: 0.9375rem;
 }
-.sl-markdown-content .ab-table.ab-acpa-frames :is(th, td) {
-	padding-inline: 0.45rem;
+@media not all and (max-width: 40rem) {
+	.sl-markdown-content .ab-table.ab-acpa-frames :is(th, td) {
+		padding-inline: 0.45rem;
+	}
 }
 .sl-markdown-content .ab-table.ab-acpa-frames th {
 	white-space: normal;
@@ -7681,7 +7683,7 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 /* 27. Cyberpunk ACPA sheet and catalogue (acpa-sheet.ts, AcpaCatalogue.astro, and the planner's sheet), on the drone
    sheet's look of section 26. Printing a sheet hides everything else (printSheet() puts a copy in .ab-print-root). */
 .sl-markdown-content .ab-inv-table--acpas .ab-inv-row {
-	grid-template-columns: 5.5rem minmax(8rem, 1fr) 5rem 6.5rem minmax(0, 1.5fr);
+	grid-template-columns: 5.5rem minmax(8rem, 1fr) 8.5rem 6.5rem minmax(0, 1.4fr);
 	align-items: center;
 }
 /* The suits are tall, so the row shows them from the waist up. */
@@ -7690,6 +7692,21 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 	width: 5.5rem;
 	height: 5.5rem;
 	background: #39414d;
+}
+.sl-markdown-content .ab-acpapic > span {
+	display: grid;
+	place-items: center;
+	height: 100%;
+	color: #dfe3ea;
+	font-size: 0.875rem;
+	line-height: 1.25;
+	text-align: center;
+}
+.sl-markdown-content .ab-inv-table--acpas .ab-pets__fact small {
+	display: block;
+	margin: 0;
+	color: var(--ab-muted);
+	font-size: 0.875rem;
 }
 .sl-markdown-content .ab-acpapic img {
 	width: 100%;

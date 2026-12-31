@@ -2,10 +2,12 @@
 # See getAcpas() in src/lib/cyberpunk/acpa.ts.
 #   name:      the suit
 #   maker:     who makes it
-#   frame:     light, medium or heavy (its numbers come from it, and from the upgrades)
-#   weight:    in kilograms
+#   frame:     superlight, light, aerial, medium, heavy or superheavy (its numbers come from it, its shell and the upgrades)
+#   shell:     only if it isn't the frame's usual one (see SHELLS in acpa-frames.ts)
+#   height:    in metres (leave it out if nobody knows)
+#   weight:    in kilograms (leave it out if nobody knows)
 #   summary:   one line for the table
-#   picture:   a file in src/assets/acpa/ (a .webp with a transparent background)
+#   picture:   a file in src/assets/acpa/ (a .webp with a transparent background). Leave it and alt: out while there isn't one
 #   alt:       what the picture shows, for people who can't see it
 #   eyes, ears:  its Cybereye and Cyberaudio Options. One that takes more than one slot is { name: ..., slots: 2 }
 #   arms:      left and right: what's in each arm, with name and slots. An internal weapon also has skill, damage, rof,
@@ -20,12 +22,149 @@
 #   costs:     what and cost, for everything but the frame, the upgrades and their Tech Upgrades, which are added by
 #              themselves (Tech Upgrading an upgrade costs as much as the upgrade)
 #   total:     what the suit costs. The build stops if the parts don't add up to it.
-#   text:      its lore
+#   text:      its lore (leave it out if there is none)
 # Text can use *italics*, **bold** and links. The suits show in the order they are in here.
+
+- name: Pit Viper
+  maker: Raven Microcybernetics
+  frame: superlight
+  height: 1.9
+  weight: 285
+  summary: A scout with no weapons. It sees and hears everything, and nothing in it is clumsy.
+  eyes: [Anti-Dazzle, { name: Low Light/Infrared/UV, slots: 2 }, Image Enhance]
+  ears: [Radio Communicator, Scrambler/Descrambler, Amplified Hearing, Level Damper]
+  arms:
+    left: []
+    right: []
+  upgrades:
+    - name: Upgraded Sensory Suite
+      text: 10 option slots instead of 5.
+  costs:
+    - what: Sensory Suite
+      cost: 1500
+  total: 16500
+  text: |-
+    Raven Microcybernetics is probably the last manufacturer you’d expect to produce an ACPA without a single piece of onboard weaponry. Well, here it is. Pit Viper is a dedicated reconnaissance unit, barely any bigger than the individual occupying its Sarcophagus, with one of the most sophisticated Sensory Suites available on a factory produced ACPA.
+
+    Infrared vision, image enhancement, amplified hearing, scrambled radio communications, all the amenities necessary to sit in somebody’s backyard for several hours and report on whatever the hell they’re doing there. What’s really impressive about the Pit Viper, however, is how little of an obstacle the suit itself presents to its Trooper. You can actually pick a lock wearing one. Try doing that in a Grasshopper.
+
+    Naturally, the suit found itself quite popular amongst corporate espionage units, particularly those that would prefer the competition remain unaware that somebody had paid them a visit. Being able to sneak around in Powered Armour still is quite a novelty, even in 2077.
+
+    As for its protective qualities, well, Raven had to save on weight somewhere. A particularly well armed nudie stands a fair chance of trashing one, provided he gets to see it in the first place.
+
+    Probably the most expensive pair of binoculars you’ll ever wear.
+
+- name: Hooded Viper
+  maker: Raven Microcybernetics
+  frame: superlight
+  height: 1.9
+  weight: 345
+  summary: The Pit Viper with teeth. It dodges bullets, and carries a blade and a pistol.
+  eyes: [Anti-Dazzle, { name: Low Light/Infrared/UV, slots: 2 }, Image Enhance, TeleOptics]
+  ears: [Radio Communicator, Scrambler/Descrambler, Amplified Hearing, Level Damper]
+  arms:
+    left: []
+    right:
+      - name: Very Heavy Pistol
+        slots: 2
+        skill: Handgun
+        damage: 4d6
+        rof: 1
+        ammo: "8"
+        quality: Excellent
+  upgrades:
+    - name: Upgraded Sensory Suite
+      text: 10 option slots instead of 5.
+    - name: Neural Reflex System
+      text: Allows for dodging bullets, and Martial Arts attacks.
+    - name: Heavy Plating
+      text: SP +3. Encumbrance is 1 point worse.
+  held:
+    - name: Very Heavy Melee Weapon
+      skill: Melee Weapon
+      damage: 4d6
+      rof: 1
+      ammo: —
+      quality: Excellent
+  costs:
+    - what: Internal weapons
+      cost: 500
+    - what: Held weapons
+      cost: 1000
+    - what: Sensory Suite
+      cost: 2000
+  total: 24500
+  text: |-
+    Apparently quite a few of Raven Microcybernetics’ customers were interested in purchasing a Pit Viper with some actual combat capabilities. Now, you’d think fitting the damn thing with a firearm and some additional plating would’ve been sufficient to satisfy that particular clientele.
+
+    Raven went ahead and hardwired the suit’s controls directly into the Trooper’s nervous system. The resulting improvement in response time allows for some rather ridiculous feats of agility, up to and including dodging incoming gunfire and performing fairly complicated Martial Arts manoeuvres in full Powered Armour. Mind you, the Trooper still has to know how to perform those.
+
+    Hooded Viper retains all the sensory equipment of its predecessor, with the addition of telescopic optics, and comes factory equipped with a rather sizeable blade and a Very Heavy Pistol concealed within its right forearm. Just in case somebody gets the bright idea of keeping his distance from the fellow with the sword.
+
+    Nowadays it’s a highly sought after model amongst corporate special operations units, although finding a Trooper capable of taking full advantage of its capabilities is somewhat of an issue. Despite the additional plating it’s still a Superlight Frame, and your average infantry Trooper is going to get it trashed trying to fight like he’s wearing a Commando.
+
+    Hell of a suit for a black belt.
+
+- name: Guardian
+  maker: Arasaka
+  frame: superlight
+  height: 2.0
+  weight: 375
+  summary: The Type-17k. A guard with a rifle in each arm, and a baton for when they want you alive.
+  eyes: [{ name: Low Light/Infrared/UV, slots: 2 }]
+  arms:
+    left:
+      - &rifle
+        name: Assault Rifle
+        slots: 3
+        skill: Shoulder Arms
+        damage: 5d6, or Autofire (4)
+        rof: 1
+        ammo: "25"
+        quality: Standard
+    right:
+      - *rifle
+  upgrades:
+    - name: Upgraded Arm Slots
+      text: +1 Arm Option Slot (3 in each arm).
+    - name: Heavy Plating
+      text: SP +3. Encumbrance is 1 point worse.
+  held:
+    - name: Stun Baton
+      skill: Melee Weapon
+      damage: 2d6
+      rof: 2
+      ammo: —
+      quality: Standard
+    - name: Microwaver
+      skill: Handgun
+      damage: EMP
+      rof: 1
+      ammo: "8"
+      quality: Standard
+  costs:
+    - what: Internal weapons
+      cost: 1000
+    - what: Held weapons
+      cost: 600
+    - what: Sensory Suite
+      cost: 500
+  total: 22100
+  text: |-
+    If you’ve ever been unfortunate enough to have some business necessitating a visit to one of Arasaka’s more prestigious corporate establishments, chances are you’ve already seen a Type-17k Guardian. Chances are you’ve also been wondering what the hell does a fellow in Powered Armour need a stun baton for.
+
+    Well, occasionally Arasaka would like to have a word with somebody.
+
+    Designed specifically for internal security duty, the Guardian is a relatively well armoured Superlight Frame, fitted with infrared vision, a standard issue Stun Baton and a Microwaver, particularly useful when the individual in question has several times his bodyweight worth of combat cyberware installed. Should the necessity to apprehend said individual alive cease to be an issue, there’s an Assault Rifle concealed within each of the suit’s arms.
+
+    Although perfectly capable of dealing with most edgerunner related inconveniences, the Guardian fares rather poorly against proper military grade ACPAs. Arasaka has plenty of those of its own, anyway. What makes the Guardian so damn popular with corporate security departments nowadays is the fact that you can have a pair of fully armed Troopers standing in the reception hall without having a pair of Assault Rifles on display for the visiting shareholders.
+
+    Very considerate of them.
 
 - name: Grasshopper
   maker: Dynalar/Zetatech
   frame: light
+  height: 2.0
   weight: 462
   summary: The old reliable. Cheap, tough, and made for police duty, not for other ACPA.
   picture: grasshopper.webp
@@ -72,7 +211,7 @@
       cost: 5000
     - what: Sensory Suite
       cost: 900
-  total: 52900
+  total: 37900
   text: |-
     Despite being universally understood as a epitome of Old-Reliable, the Grasshopper model wasn’t the first combat linear frame, it wasn’t even the first linear frame whatsoever. What really defined the Grasshopper as a father-of-all-ACPA is how it’s pioneered now standardized concepts in Powered Armour design. And now, the necessary Pilot’s amenities, such as internal cooling, and permeable foams that inhibit water from condensation under the plating all came from that single mode. It was these novelties that kept Grasshopper in game during the time of the RED. Sure, it isn’t on par performance wise, with more modern models, but it makes up with its low price tag.
 
@@ -89,6 +228,7 @@
 - name: Spider
   maker: Orbital Air
   frame: light
+  height: 2.1
   weight: 640
   summary: The suit nobody admits exists. Light and fast, with a price to match.
   picture: spider.webp
@@ -168,14 +308,29 @@
     - name: Immortality Protocol
       text: At half SDP it fully repairs its SDP and SP, once a day. Regenerates 1 SP a day.
     - name: Superior Chassis
-      text: Tech Upgraded to +30 SDP.
-      tech: { sdp: 30 }
+      text: Tech Upgraded to +15 SDP.
+      tech: { sdp: 15 }
+  held:
+    - name: Kendachi Mono-Three
+      skill: Melee Weapon
+      damage: 4d6 +3
+      rof: 1
+      ammo: —
+      quality: Excellent
+    - name: Rhinemetall EMG-85 Railgun
+      skill: Heavy Weapons
+      damage: 5d6
+      rof: 1
+      ammo: "4"
+      quality: Standard
   costs:
     - what: Internal weapons
       cost: 13500
+    - what: Held weapons
+      cost: 10000
     - what: Sensory Suite
       cost: 2050
-  total: 167550
+  total: 162550
   text: |-
     > This, right there. Magnificent, isn’t it? Lightweight, durable, fast, and deadly beyond expectations. Makes it a prime example of Afrofuturist flex.
     >
@@ -192,6 +347,7 @@
 - name: Commando
   maker: Militech
   frame: medium
+  height: 2.3
   weight: 945
   summary: A frontline suit built around big guns. No other ACPA has sold more.
   picture: commando.webp
@@ -237,6 +393,8 @@
     - name: Scatter Pack
       count: 2
       text: Loaded with Incendiary and Smoke Grenades.
+    - name: Neural Reflex System
+      text: Allows for Martial Arts attacks, and adds the Pilot’s Speedware.
     - name: EMP Absorber
       text: The suit ignores a single EMP effect per 24h.
     - name: Upgraded Arm Slots
@@ -273,7 +431,7 @@
       cost: 12500
     - what: Sensory Suite
       cost: 1200
-  total: 102200
+  total: 78200
   text: |-
     Heavyweight Medium Frame with somewhat misleading name – Commando have made quite the name for itself throughout the battles of Fourth Corporate War. It was, and still is the most cost effective ACPA on the market, proven by the fact that Factory Standard Commando still holds the single best sales record of all time, among ACPAs.
 
@@ -290,6 +448,7 @@
 - name: Standard B
   maker: Arasaka
   frame: medium
+  height: 2.2
   weight: 691
   summary: Heavy infantry for security work and riots. The Commando’s direct competitor.
   picture: standard-b.webp
@@ -328,6 +487,12 @@
       rof: 1
       ammo: "40"
       quality: Excellent
+    - name: Grenade Launcher with Drum Magazine
+      skill: Heavy Weapons
+      damage: 6d6
+      rof: 1
+      ammo: "6"
+      quality: Standard
     - name: Arachnid Grenade
       skill: Athletics
       damage: —
@@ -343,9 +508,11 @@
       cost: 10000
     - what: Its Tech Upgrade to Excellent Quality
       cost: 10000
+    - what: Grenade Launcher
+      cost: 1000
     - what: Sensory Suite
       cost: 1200
-  total: 82200
+  total: 58200
   text: |-
     The most common Arasaka model, is a direct competitor to Militech Commando line. Shipped globally, it has been widely used for various security operations. Back in the 2020s frequently deployed to combat civil unrest and edgerunner threats, performing with great success in those situations. However, it never quite reached the top-tier of military-grade ACPAs, nor could it stand toe-to-toe with some of the more advanced units on the battlefield.
 
@@ -360,6 +527,7 @@
 - name: Boris
   maker: Russian Arms
   frame: heavy
+  height: 2.5
   weight: 1235
   summary: Fire support. Kills infantry up close and other ACPA from far away.
   picture: boris.webp
@@ -397,6 +565,8 @@
       text: Allows the Pilot to escape the ACPA without external help.
     - name: Scatter Pack
       text: Loaded with a Smoke Grenade.
+    - name: Jet Pack
+      text: Boosts jumping and negates falling damage.
     - name: EMP Absorber
       count: 2
       text: Each one ignores a single EMP effect per 24h.
@@ -424,7 +594,7 @@
       cost: 7000
     - what: The rifle or the railgun
       cost: 20000
-  total: 142100
+  total: 83100
   text: |-
     Really well known, for its massive weight and effectiveness, the Russian Arms Boris is a typical fire support unit, capable of engaging in combat with infantry at close range, and APCAs from long distance.
 
@@ -438,9 +608,114 @@
 
     Factory made Boris is deliberately left with empty Sensory Suite Options to be filled by buyers choice, usually on the spot.
 
+- name: Lifeline
+  maker: Trauma Team
+  frame: heavy
+  shell: Hybrid Metalgear
+  height: 2.6
+  weight: 1150
+  summary: The Tb/0. It walks in, puts the client in the second seat, and walks out.
+  eyes: [Anti-Dazzle, { name: Low Light/Infrared/UV, slots: 2 }]
+  ears: [Radio Communicator, Scrambler/Descrambler]
+  arms:
+    left:
+      - name: Very Heavy Melee Weapon
+        slots: 4
+        skill: Melee Weapon
+        damage: 4d6
+        rof: 1
+        ammo: —
+        quality: Excellent
+    right:
+      - name: Assault Rifle
+        slots: 3
+        skill: Shoulder Arms
+        damage: 5d6, or Autofire (4)
+        rof: 1
+        ammo: "25"
+        quality: Standard
+  upgrades:
+    - name: Tandem Cockpit
+      text: A seat for one passenger.
+    - name: Auto-Doc
+      count: 2
+      text: Loaded with Speedheal and Stim.
+    - name: Escape Hatch
+      text: Allows the Pilot to escape the ACPA without external help.
+    - name: Climbers
+      text: Blades designed to slowly climb solid surfaces.
+    - name: Upgraded Reflex System
+      text: Encumbrance is 1 point lower. MOVE +2.
+  costs:
+    - what: Internal weapons
+      cost: 1500
+    - what: Sensory Suite
+      cost: 800
+  total: 47300
+  text: |-
+    Of all the people to take an interest in the development of Heavy Frame ACPAs, Trauma Team International probably had the most legitimate reason to do so. It’s one thing to get a fully armoured Trooper into the middle of a firefight, it’s another thing altogether to get him out of there carrying an unconscious nudie without getting the latter shot to shit in the process.
+
+    Trauma Team’s solution was the Tb/0 Lifeline, a Boris measuring over two and a half metres in height, with sufficient room within its armoured hull to accommodate a second occupant. Some of the plating normally associated with ACPAs of that size was sacrificed in favour of mobility, making the Lifeline surprisingly fast on its feet. Ah, and it climbs walls. Quite a sight from the comfort of your seventeenth floor apartment, I assure you.
+
+    Factory weaponry consists of an Assault Rifle incorporated into one arm and a ridiculously heavy blade fitted to the other. While somewhat underarmed for a suit of its weight category, it’s more than sufficient to convince most interested parties to relinquish whatever claim they might have on Trauma Team’s clientele.
+
+    One of the more amusing misconceptions regarding the Lifeline, still circulating amongst prospective Trauma Team subscribers, is that the suit’s onboard drug injection system is there to keep the patient alive throughout the extraction.
+
+    It’s for the Trooper.
+
+    The patient’s got a seat.
+
+- name: Lifeline III
+  maker: Trauma Team
+  frame: medium
+  shell: Light Metalgear
+  summary: Search and rescue. It digs people out of the rubble, and carries no guns.
+  eyes: [Chyron, Image Enhance, { name: Low Light/Infrared/UV, slots: 2 }, Radiation Detector]
+  ears: [Amplified Hearing, Internal Agent, Level Damper, Radio Communicator]
+  arms:
+    left:
+      - name: Tool Hand
+        slots: 1
+      - name: Hydraulic Cutters
+        slots: 3
+        skill: Melee Weapon
+        damage: 3d6
+        rof: 2
+        ammo: —
+        quality: Excellent
+    right:
+      - name: Medscanner
+        slots: 2
+      - name: Sensor Extension with Image Enhance and Amplified Hearing
+        slots: 1
+      - name: Chemical Analyzer
+        slots: 1
+  upgrades:
+    - name: Anchor Modules
+      text: Can’t be knocked Prone while anchored, but can’t move either.
+    - name: Environmental Seal
+      text: Sealed against toxins, vacuum and pressure.
+    - name: EMP Shielding
+      text: EMP can’t shut it down, and it blocks low level radiation. Encumbrance is 1 point worse.
+    - name: Upgraded Sensory Suite
+      text: 10 option slots instead of 5.
+  costs:
+    - what: Sensory Suite
+      cost: 2500
+    - what: Arm Options
+      cost: 2200
+    - what: Hydraulic Cutters
+      cost: 500
+  total: 39200
+  text: |-
+    Trauma Team International needed a suit that’s capable, but not so large that it can’t get into confined spaces, so this one is built on a Medium Frame. It isn’t expected to go into combat, so its shell is light, but it’s shielded to protect the suit and its wearer from radioactive fallout.
+
+    One arm has a Medscanner and a camera that folds out to search inside the rubble. The other has a set of tools, and the cutters to open whatever is on top of the client.
+
 - name: Nemesis
   maker: Mexican Metals
-  frame: heavy
+  frame: superheavy
+  height: 2.7
   weight: 1481
   summary: The most heavily armed suit in its class. Very hard to take down, and no longer made.
   picture: nemesis.webp
@@ -484,10 +759,8 @@
       tech: { sp: 4 }
     - name: Emergency Recovery Systems
       text: Can ignore a single Critical Injury effect per installation.
-    - name: Heavy Arms Integration
-      text: Internal weapons up to BODY 15, and +1 Option Slot in each arm.
     - name: Superior Chassis
-      text: SDP +40.
+      text: SDP +25.
   held:
     - name: Two Anti-Tank Rocket Salvos
       skill: Heavy Weapons
@@ -508,7 +781,7 @@
       cost: 60000
     - what: Sensory Suite
       cost: 2400
-  total: 233400
+  total: 183400
   text: |-
     Produced with good technical knowledge, and paired with some absolutely awful PR stunts, the Mexican Metals Nemesis is one of the heaviest Assault Armours to emerge from the 2020s. Despite being even more durable than many well-known Russian models, it earned its reputation as a reliable example of a heavy suit from an off-brand producer. While lacking the polish of its competitors, the Nemesis has stood out for its endurance and sheer firepower.
 
@@ -524,7 +797,8 @@
 
 - name: DaiOni
   maker: Arasaka
-  frame: heavy
+  frame: superheavy
+  height: 3.4
   weight: 1120
   summary: An ACPA only a Full Body Conversion can pilot. A handful were ever made.
   picture: daioni.webp
@@ -599,11 +873,13 @@
       text: At half SDP it fully repairs its SDP and SP. Tech Upgraded to do it twice a day. Regenerates 1 SP a day.
       tech: {}
     - name: Superior Chassis
-      text: SDP +40. Tech Upgraded to BODY +1.
+      text: SDP +25. Tech Upgraded to BODY +1.
       tech: { body: 1 }
-    - name: Heavy Arms Integration
-      text: +1 Option Slot in each arm. Tech Upgraded to support the heaviest weapons.
-      tech: {}
+    - name: Fire Suppression System
+      count: 2
+      text: Each one ignores being set on fire once a day.
+    - name: Ghost Cloaking
+      text: Almost invisible after a minute without moving, until it moves (DV19 Perception).
   held:
     - name: Tech Upgraded Tank Railgun
       skill: Heavy Weapons
@@ -630,13 +906,15 @@
       cost: 160000
     - what: Sensory Suite
       cost: 2500
-  total: 533500
+  total: 485500
   text: |-
     DaiOni story is said to start with a humiliating blow Arasaka suffered to their industrial installations by the hands of a single IEC Dragoon, opening their eyes to the possibilities of combat Full-Borgs. Instead of trying to outgun the Dragoon by being lighter and faster, they went BIG. Resulting DaiOni unit was an extremely big Full Body Conversion, outclassing feats of strength, manoeuvrability and armaments of any other Combat Borg. And only a handful were ever made.
 
     Remarkably unique concept. ACPA that could only be used for Full Body Conversions. Sure, other Suits can be in fact used by Borgs, but that’s the only one hardwired to work only with them. Since the ACPA is as good as its pilot, all DaiOni units comes with specialised Alpha Class FBC not held back by puny limits of meat bodies. The sheer perceptual overload of units direct virtual interface would smash the brain for anyone that wasn’t willingly going metal.
 
     While piloting a DaiOni you’re strictly monitored, as the monstrous strength and sheer feeling of being unstoppable makes some ill willed Borgs go super ego, and refuse to separate their New-New Body willingly.
+
+    The most famous one went up to the roof of Arasaka Towers in 2023 with Adam Smasher inside, looking for Morgan Blackhand. The nuke went off before anybody could tell who won.
 
     In the Time Of The Red DaiOni is still a combat legend. Tale told decade after decade describes a hulking mass of hatred resurfacing once a few years as a field testing.
 

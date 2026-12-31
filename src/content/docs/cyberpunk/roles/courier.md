@@ -17,7 +17,7 @@ Information is power in the Red. Some data is so vital that it cannot be trusted
 
 Moving through a city environment and escaping pursuit is vital for a courier. They receive a +1 for every point placed in Parkour to any Athletics skill check to run, jump or climb or to use a bike, in-line skates or a skateboard. Once you get 3 ranks in this specialty you no longer suffer the movement penalty for jumping or climbing. At rank 4 and rank 8 of the Parkour Ability you increase your Move by +1.
 
-At rank 6 you ignore difficult terrain and any cover in your way when you move, though you still can’t go through solid walls. You also add your Parkour ranks to the distance you can fall before taking damage, in m/yds, and to any Athletics Check you have to make after a fall.
+At rank 6 you ignore [difficult terrain](/cyberpunk/acpa/rules/#difficult-terrain) and any cover in your way when you move, though you still can’t go through solid walls. You also add your Parkour ranks to the distance you can fall before taking damage, in m/yds, and to any Athletics Check you have to make after a fall.
 
 ### Wheel Man
 

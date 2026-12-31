@@ -1602,6 +1602,50 @@
     >
     > — Excerpt from Zhirafa’s latest “Young Engineer’s Corner”
 
+- name: AN7-3TR
+  group: general
+  maker: Zhirafa
+  core: Agent Drone
+  move: 4
+  movement: Ground
+  battery: 8
+  sdp: 30
+  sp: 0
+  summary: A blocky anteater that vacuums, scrubs and makes the bed. The cheap one stops when you leave home.
+  upgrades:
+    - name: Manipulators
+      text: Two arms, strong enough to right a knocked-over floor lamp but delicate enough to make a messy bed.
+    - name: Semi-Autonomous
+      text: Cleans when you activate it, or on a programmed schedule.
+    - name: Cleaning tools
+      text: An industrial wet/dry vacuum, a high-speed rotating scrub brush and a soft wash sprayer. They take no Upgrade Slot.
+  weapons:
+    - name: Manipulator Arms / Brawling
+      skill: Brawling
+      damage: 1d6
+      rof: 2
+      ammo: None
+      quality: None
+  versions:
+    - name: Factory
+      cost: 2000
+      free: 0
+      text: It runs from your Agent, so it stops where it is when you go out of range, and it stays there until you’re back.
+    - name: Smart Dock
+      cost: 7000
+      free: 0
+      combat: 14 (the Imp’s)
+      text: The Imp in its dock controls it, so it keeps cleaning when you aren’t home. It works anywhere in your home, but not outside it.
+      upgrades:
+        - name: Charging dock
+          text: "It has a NET Architecture of its own with 3 floors: a DV6 Password, a DV6 Control Node for the drone, and an Imp."
+  text: |-
+    Nothing screams upward mobility like a robotic housekeeper! The quadrupedal Zhirafa AN7-3TR was originally designed to clean up construction sites, so you know it can handle domestic chores, no matter how wild your parties get.
+
+    This charmingly block-shaped (1 m/yd on all sides) anteater comes equipped with everything needed to maintain a home, including a snout that’s an industrial-strength wet/dry vacuum to suck up messes, a pair of manipulator arms strong enough to right a knocked-over floor lamp but delicate enough to make a messy bed, a high-speed rotating scrubbing pad with cleaning fluid reserve, and a soft wash sprayer.
+
+    When not on patrol for filth, the AN7-3TR rests in its charging dock. If you pay for the Smart Dock, it’s also home to its unique, dedicated [NET Architecture](/cyberpunk/netrunning/net-architectures/).
+
 - name: Bumblebee
   maker: Zetatech
   core: NET Drone I

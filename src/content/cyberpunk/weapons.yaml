@@ -420,7 +420,7 @@
   rof: "2, or 1 revved"
   hands: 1
   conceal: false
-  features: Can be revved * Ablates 2 SP while revved
+  features: Poor Quality * Can be revved * Ablates 2 SP while revved
   text: |-
     As an Action you can rev it up. It stays revved until you stow it or spend an Action to stop it. While it’s revved it’s a Poor Quality Very Heavy Melee Weapon, and every hit that does damage through armor ablates 2 SP.
 
@@ -521,7 +521,7 @@
   rof: 2
   hands: 1
   conceal: false
-  features: Also a Heavy Pistol * Keeps you dry
+  features: Also a Poor Quality Heavy Pistol * Keeps you dry
   text: |-
     The pistol holds two bullets, can load Basic and Non-Basic Ammunition, and is reloaded like any Heavy Pistol.
 
@@ -622,7 +622,7 @@
   rof: 2
   hands: 1
   conceal: false
-  features: A Critical Failure crushes your fingers
+  features: Poor Quality * A Critical Failure crushes your fingers
   text: |-
     When you roll a Critical Failure (a 1) with it, it doesn’t malfunction. You suffer the Crushed Fingers Critical Injury on the hand that was holding it instead, after you resolve the attack and its damage.
 
@@ -748,7 +748,7 @@
   hands: 1
   conceal: false
   attachments: Smartgun Link and Targeting Scope, when bonded
-  features: Bonds to one person * Ablates 3 SP * Sets the target Mildly on Fire * Costs Humanity
+  features: Bonds to one person, Poor Quality for anyone else * Ablates 3 SP * Sets the target Mildly on Fire * Costs Humanity
   text: |-
     While not connected to a bonded user (explained below), this weapon functions as a Poor Quality ROF 1 Heavy Melee Weapon.
 
@@ -800,7 +800,7 @@
   hands: 2
   body: 11
   conceal: false
-  features: Can be revved * Ablates 2 SP while revved * Two Critical Injuries instead of one * A 1 hits someone else
+  features: Poor Quality * Can be revved * Ablates 2 SP while revved * Two Critical Injuries instead of one * A 1 hits someone else
   text: |-
     As an Action it can be revved up and, once revved, it will remain so until it is dropped, stowed, or until revved down as an Action. While revved, this weapon deals an additional 1d6 damage (5d6), whenever it would ablate armor, it ablates an additional 1 point of SP (2 SP Total), and whenever it causes the Foreign Object Critical Injury, the victim rolls again on the Critical Injury table until they roll a Critical Injury that isn’t Foreign Object. The victim then suffers that Critical Injury as well. This second injury deals no Bonus Damage.
 
@@ -1024,7 +1024,7 @@
   rof: 1
   hands: 2
   conceal: false
-  features: Looks like a real Mono-Katana
+  features: Poor Quality * Looks like a real Mono-Katana
   text: |-
     It looks like a real green Kendachi Mono-Katana to anyone who doesn’t beat a DV13 Perception or Weaponstech Check. It has no biometric key, and it doesn’t ignore armor like the real one.
 
@@ -1574,7 +1574,7 @@
   hands: 1
   conceal: true
   slots: 3
-  features: None
+  features: Poor Quality
 
 - name: Duel Caster
   type: medium-pistols
@@ -1611,7 +1611,7 @@
   hands: 1
   conceal: true
   slots: 3
-  features: Turns into a Smoke Grenade
+  features: Poor Quality * Turns into a Smoke Grenade
   text: |-
     It has a tab you can pull without an Action. Once you pull it, the weapon stops being a Medium Pistol and becomes a [Smoke](/cyberpunk/weapons/ammunition/#smoke-ammunition) Grenade, which you have to throw before the end of your Turn. If you don’t, it goes off where you are. When it explodes, the weapon, its attachments and the ammunition left in it are destroyed beyond repair.
 
@@ -1730,7 +1730,7 @@
   conceal: false
   slots: 1
   attachments: Extended Magazine, and a Stun Bayonet that can’t be removed
-  features: 3 round bursts with more damage, also Armor-Piercing * Also a Stun Baton
+  features: Poor Quality * 3 round bursts with more damage, also Armor-Piercing * Also a Stun Baton
   text: |-
     Every time you fire it, you can fire a burst instead of a single bullet. A burst uses 3 bullets and deals damage like a Heavy Pistol (3d6), and any ammunition that isn’t Armor-Piercing also counts as [Armor-Piercing Ammunition](/cyberpunk/weapons/ammunition/#armor-piercing-ammunition). You can’t fire a burst with fewer than 3 bullets in the magazine.
 
@@ -1956,7 +1956,7 @@
   hands: 1
   conceal: true
   attachments: Power Rebuild
-  features: Power Weapon * Heavy or Very Heavy * Can’t be reloaded
+  features: Poor Quality * Power Weapon * Heavy or Very Heavy * Can’t be reloaded
   text: |-
     You choose if it’s a Heavy Pistol or a Very Heavy Pistol when you buy it, and it never changes. The Very Heavy one can’t be concealed.
 
@@ -2033,7 +2033,7 @@
   hands: 1
   conceal: true
   slots: 3
-  features: None
+  features: Poor Quality
 
 - name: Disciple Multi-Shot
   type: heavy-pistols
@@ -2099,7 +2099,7 @@
   conceal: true
   slots: 3
   attachments: Power Rebuild
-  features: Power Weapon * Reloads with your Move Action
+  features: Poor Quality * Power Weapon * Reloads with your Move Action
   text: |-
     It comes with a [Power Rebuild](/cyberpunk/weapons/attachments/#power-rebuild). Its capacity can’t be expanded by any means.
 
@@ -2121,7 +2121,7 @@
   modes: Less-than-lethal
   conceal: true
   attachments: Smartgun Link, permanently installed
-  features: Only works with a Subdermal Grip * Can knock people out * Rechargeable battery
+  features: Poor Quality * Only works with a Subdermal Grip * Can knock people out * Rechargeable battery
   text: |-
     It has no trigger, and it only works while its [Smartgun Link](/cyberpunk/weapons/attachments/#smartgun-link) is connected to a [Subdermal Grip](/cyberpunk/cyberware/neuralware/#subdermal-grip). Every time you fire it, you choose its lethal or its less-than-lethal setting.
 
@@ -2145,7 +2145,7 @@
   conceal: true
   slots: 2
   attachments: Infrared Nightvision Scope
-  features: No penalties for darkness, smoke or fog
+  features: Poor Quality * No penalties for darkness, smoke or fog
 
 - name: GunMart Smart Special
   type: heavy-pistols
@@ -2162,7 +2162,7 @@
   hands: 1
   conceal: true
   attachments: Smartgun Link, permanently installed
-  features: +1 to hit when connected * A Critical Failure destroys it
+  features: Poor Quality * +1 to hit when connected * A Critical Failure destroys it
   text: |-
     If you roll a Critical Failure (a 1) when you fire it, it’s destroyed beyond repair.
 
@@ -2186,7 +2186,7 @@
   rof: 2
   hands: 1
   conceal: true
-  features: A Critical Failure destroys it
+  features: Poor Quality * A Critical Failure destroys it
   text: |-
     If you roll a Critical Failure (a 1) when you fire it, it’s destroyed beyond repair.
 
@@ -2325,7 +2325,7 @@
   rof: 1
   hands: 1
   conceal: true
-  features: Jams on a 2 and blows up on a 1 * No Critical Injuries * Anyone can make one
+  features: Poor Quality * Jams on a 2 and blows up on a 1 * No Critical Injuries * Anyone can make one
   text: |-
     It can’t cause Critical Injuries. Its capacity can’t be expanded by any means.
 
@@ -2526,7 +2526,7 @@
   hands: 1
   conceal: true
   slots: 3
-  features: None
+  features: Poor Quality
   text: |-
     Its capacity can’t be expanded by any means. Ammunition for it comes in boxes of 6 instead of 10, for the same price, and only this weapon can use it.
 
@@ -2565,7 +2565,7 @@
   modes: Shotgun Shell
   conceal: true
   slots: 3
-  features: Also fires Shotgun Shells * Two types of ammunition at once
+  features: Poor Quality * Also fires Shotgun Shells * Two types of ammunition at once
   text: |-
     You can load it with up to two different types of ammunition, Bullets or Shells, and every time you fire it you choose which one. Its capacity can’t be expanded by any means.
 
@@ -2738,7 +2738,7 @@
   rof: 1
   hands: 1
   conceal: true
-  features: +1 to Facedowns
+  features: Poor Quality * +1 to Facedowns
   text: |-
     If you use it to threaten someone in a Facedown, you add +1 to your Check, unless they recognize the Overlord and know it’s a crap gun.
 
@@ -3020,7 +3020,7 @@
   hands: 1
   body: 9, or a Cyberarm
   conceal: false
-  features: BODY 9 or a Cyberarm * Ignores armor lower than SP11 * No Critical Injuries
+  features: Poor Quality * BODY 9 or a Cyberarm * Ignores armor lower than SP11 * No Critical Injuries
   text: |-
     When you roll damage with it, you roll 1d6 and multiply it by 5, so it can’t cause Critical Injuries. Its damage ignores the target’s armor entirely if it’s lower than SP11. Armor of SP11 or higher works as normal. Its capacity can’t be expanded by any means.
 
@@ -3039,7 +3039,7 @@
   rof: "1, or 2 if you fired it in the previous Round"
   hands: 1
   conceal: false
-  features: ROF 2 if you keep firing * Fed by belts as long as you want
+  features: Poor Quality * ROF 2 if you keep firing * Fed by belts as long as you want
   text: |-
     If you fired it in the previous Round, it has ROF 2.
 
@@ -3085,7 +3085,7 @@
   hands: 1
   conceal: false
   slots: 3
-  features: None
+  features: Poor Quality
 
 - name: F-Lok Musket Pistol
   type: very-heavy-pistols
@@ -3268,6 +3268,8 @@
 
 - name: Malorian Arms Heavy Flechette Pistol
   type: very-heavy-pistols
+  lore: |-
+    Firing a single 150 grain, 4mm dart at over 1700 feet per second, the Malorian Arms heavy flechette pistol is second to none in flechette handgun technology.
   cost: 5000
   rarity: Luxury
   class: Excellent Quality Exotic Very Heavy Pistol
@@ -3493,7 +3495,7 @@
   rof: 1
   hands: 1
   conceal: false
-  features: Fires rocks, so its ammunition is free
+  features: Poor Quality * Fires rocks, so its ammunition is free
   text: |-
     It fires rocks instead of bullets, so its ammunition is free. If it’s destroyed, repairing it takes 1 hour and doesn’t need a Check.
 
@@ -3596,7 +3598,7 @@
   hands: 1
   conceal: false
   slots: 1
-  features: ROF 2 * SMG range table * Melts if you fire it too much * Ammunition costs double
+  features: Poor Quality * ROF 2 * SMG range table * Melts if you fire it too much * Ammunition costs double
   text: |-
     It uses the SMG range table for all its Attacks. If you fire it four times within 6 seconds (2 Rounds), its barrel melts and the weapon is destroyed. On the third shot, a pungent smoke comes out of its muzzle exhausts and it gets very warm in your hand.
 
@@ -3617,7 +3619,7 @@
   rof: 1
   hands: 1
   conceal: true
-  features: Can be concealed * Comes loaded
+  features: Poor Quality * Can be concealed * Comes loaded
   text: |-
     It comes loaded with 5 Basic Bullets. Its capacity can’t be expanded by any means.
 
@@ -3859,7 +3861,7 @@
   modes: Shotgun Shell as a Shotgun
   conceal: false
   slots: 1
-  features: Pistol and shotgun in one * Flies out of your hand without BODY 10 or two hands
+  features: Pistol and Poor Quality shotgun in one * Flies out of your hand without BODY 10 or two hands
   text: |-
     It’s a Very Heavy Pistol and a Poor Quality Shotgun, and each one has its own magazine. Unless you have BODY 10 or higher or hold it in two hands, after you fire it the weapon flies out of your hand and lands 6 m/yds away, in a direction the GM chooses.
 
@@ -3902,7 +3904,7 @@
   rof: 1
   hands: 1
   conceal: false
-  features: Takes an Action between shots
+  features: Poor Quality * Takes an Action between shots
   text: |-
     Between each shot, you have to spend an Action to work the bolt and chamber the next round. Its capacity can’t be expanded by any means.
 
@@ -3922,7 +3924,7 @@
   hands: 1
   conceal: false
   slots: 2
-  features: -2 to hit past 6 m/yds * Comes with 6 rounds
+  features: Poor Quality * -2 to hit past 6 m/yds * Comes with 6 rounds
   text: |-
     All your Attacks with it against targets more than 6 m/yds away have a -2 penalty. It comes with 6 rounds of [Junk Ammunition](/cyberpunk/weapons/ammunition/#junk-ammunition), 3 of them already loaded. Its capacity can’t be expanded by any means.
 
@@ -4087,7 +4089,7 @@
   conceal: false
   slots: 2
   attachments: Drum Magazine
-  features: Autofire (3) * Suppressive Fire * Drum Magazine
+  features: Autofire (3) * Suppressive Fire * Poor Quality * Drum Magazine
   text: |-
     It can’t be concealed under clothing while it has its [Drum Magazine](/cyberpunk/weapons/attachments/#drum-magazine).
 
@@ -4128,7 +4130,7 @@
   modes: Autofire (3), Suppressive Fire
   conceal: true
   slots: 3
-  features: Autofire (3) * Suppressive Fire
+  features: Autofire (3) * Suppressive Fire * Poor Quality
 
 - name: Hello Cutie Social Butterfly
   type: smgs
@@ -4224,7 +4226,7 @@
   modes: Autofire (3), Suppressive Fire
   conceal: true
   slots: 3
-  features: Autofire (3), with a DV15 Handgun Check * Suppressive Fire * 3d6 damage
+  features: Autofire (3), with a DV15 Handgun Check * Suppressive Fire * Poor Quality * 3d6 damage
   text: |-
     It deals 3d6 damage in Single Shot. When you use Autofire, you make a DV15 Handgun Check besides the normal Autofire Check. It doesn’t take an Action, but if you fail it, the Rodeo only has Autofire (2) for that Attack.
 
@@ -4241,7 +4243,7 @@
   hands: 1
   modes: Autofire (3), Suppressive Fire
   conceal: true
-  features: Autofire (3) and Suppressive Fire, but they destroy it
+  features: Autofire (3) and Suppressive Fire, but they destroy it * Poor Quality
   text: |-
     Unlike other weapons, it can use Autofire and Suppressive Fire as long as it has at least 2 bullets in the magazine. Both empty the magazine, and when it finishes firing, the front of the barrel sloughs off and the weapon is destroyed beyond repair.
 
@@ -4263,7 +4265,7 @@
   modes: Autofire (4), Suppressive Fire
   conceal: false
   attachments: Silencer
-  features: Autofire (4), but only once * Suppressive Fire * Silenced * Can’t be reloaded
+  features: Autofire (4), but only once * Suppressive Fire * Poor Quality * Silenced * Can’t be reloaded
   text: |-
     Its [Silencer](/cyberpunk/weapons/attachments/#silencer) makes its shots very difficult to hear from more than 9 m/yds away.
 
@@ -4323,7 +4325,7 @@
   modes: Autofire (3), Suppressive Fire
   conceal: false
   slots: 3
-  features: Autofire (3) * Suppressive Fire
+  features: Autofire (3) * Suppressive Fire * Poor Quality
 
 - name: DR-9 Blazar
   type: heavy-smgs
@@ -4428,7 +4430,7 @@
   hands: 1
   modes: Autofire (4)
   conceal: false
-  features: Only fires Shotgun Slugs * Autofire (4) with 4 rounds, at -1 * Can explode in your hand
+  features: Poor Quality * Only fires Shotgun Slugs * Autofire (4) with 4 rounds, at -1 * Can explode in your hand
   text: |-
     It can only load Shotgun Slugs, which deal 4d6 damage with this weapon.
 
@@ -4600,7 +4602,7 @@
   modes: Shotgun Shell
   conceal: false
   attachments: Power Rebuild
-  features: Shotgun Shell * Power Weapon * Hurts you without BODY 10
+  features: Shotgun Shell * Poor Quality * Power Weapon * Hurts you without BODY 10
   text: |-
     It comes with a [Power Rebuild](/cyberpunk/weapons/attachments/#power-rebuild).
 
@@ -4707,7 +4709,7 @@
   modes: Shotgun Shell
   conceal: false
   attachments: Poor Quality Net Launcher that can’t be removed
-  features: Shotgun Shell * Also a Net Launcher
+  features: Shotgun Shell * Poor Quality * Also a Net Launcher
   text: |-
     Its Poor Quality [Net Launcher](/cyberpunk/weapons/shoulder-arms/#pursuit-security-net-launcher) holds 2 nets, has ROF 1 and uses the Shoulder Arms Skill and the range table for slugs, but it can’t hit a target more than 25 m/yds away. Its nets work like the Pursuit Security ones, and only one can grapple a target at a time.
 
@@ -4748,7 +4750,7 @@
   modes: Shotgun Shell
   conceal: false
   slots: 3
-  features: Comes loaded with slugs or shells * Can’t be reloaded
+  features: Poor Quality * Comes loaded with slugs or shells * Can’t be reloaded
   text: |-
     It comes loaded with one type of ammunition, its “flavor”, and you choose if it’s slugs or shells (the regular restrictions apply). With Basic or Rubber Ammunition it costs 20eb (Everyday), and with Armor-Piercing, Expansive or Incendiary Ammunition it costs 50eb (Costly).
 
@@ -4792,7 +4794,7 @@
   hands: 2
   modes: Shotgun Shell
   conceal: false
-  features: Shotgun Shell * Loads Non-Basic Ammunition
+  features: Shotgun Shell * Poor Quality * Loads Non-Basic Ammunition
   text: |-
     Despite being Exotic, it can load Non-Basic Ammunition.
 
@@ -4828,7 +4830,7 @@
   hands: 2
   modes: Shotgun Shell
   conceal: false
-  features: Shotgun Shell * Destroys itself if you fire it too much * Loads Non-Basic Ammunition
+  features: Shotgun Shell * Poor Quality * Destroys itself if you fire it too much * Loads Non-Basic Ammunition
   text: |-
     If you fire it three times in 1 minute (20 Rounds), its barrel warps and the weapon destroys itself. Despite being Exotic, it can load Non-Basic Ammunition.
 
@@ -4848,7 +4850,7 @@
   modes: Shotgun Shell
   conceal: false
   slots: 3
-  features: Shotgun Shell
+  features: Shotgun Shell * Poor Quality
 
 - name: GunMart Mad Max
   type: shotguns
@@ -5084,7 +5086,7 @@
   hands: 2
   modes: Shotgun Shell
   conceal: false
-  features: Knocks people out * Only fires like a Shotgun Shell * Rechargeable battery
+  features: Poor Quality * Knocks people out * Only fires like a Shotgun Shell * Rechargeable battery
   text: |-
     It can only fire like a Shotgun Shell, but it deals 4d6 damage instead of 3d6. If its damage would take the target under 1 HP, they’re left Unconscious at 1 HP instead. Its damage can’t cause a Critical Injury and doesn’t ablate armor.
 
@@ -5280,7 +5282,7 @@
   hands: 2
   modes: Shotgun Shell
   conceal: false
-  features: Only fires Shotgun Shells * Fill it with scrap metal for 4d6
+  features: Poor Quality * Only fires Shotgun Shells * Fill it with scrap metal for 4d6
   text: |-
     It can only load Shotgun Shells. As an Action, you can shove a handful of metal objects into its three barrels. The next Shell you fire then deals 4d6 damage instead of 3d6, and clears the objects out of all three.
 
@@ -5396,6 +5398,26 @@
     It can only fire its own Shotgun Slugs, which deal 6d6 damage, cost the same as Armor-Piercing Ammunition and only work in this weapon.
 
     If you fire it without BODY 10 or higher, you suffer the Broken Arm Critical Injury (see CP:R page 187), Bonus Damage included.
+
+- name: Speargun
+  type: shotguns
+  lore: |-
+    A paramilitary 3rd-gen speargun using a helical-barrel array and a breech loading pepperbox chassis.
+  cost: 500
+  rarity: Expensive
+  class: Exotic Shotgun, Poor Quality above water
+  skill: Shoulder Arms
+  range: Shotgun, up to 6 m/yds above water
+  damage: 5d6
+  capacity: 4
+  rof: 1
+  hands: 2
+  conceal: false
+  features: Arrows * Poor Quality above water * Made for underwater * Loads Non-Basic Ammunition
+  text: |-
+    It can only load Arrows. Despite being Exotic, it can load Non-Basic ones. Unlike other weapons that fire Arrows, it has a magazine of 4, and you have to reload it like any other Shotgun.
+
+    It’s designed for use underwater, and has no penalties for being used there. Above water, it’s a Poor Quality weapon with a maximum range of 6 m/yds.
 
 - name: StreetTech “Burst”
   type: shotguns
@@ -5538,7 +5560,7 @@
   reload: 2 Actions, over 2 Turns
   modes: Shotgun Shell
   conceal: false
-  features: Shotgun Shell * One-Handed * Reloaded in 2 Turns * Load it with a mix of ammunition
+  features: Shotgun Shell * Poor Quality * One-Handed * Reloaded in 2 Turns * Load it with a mix of ammunition
   text: |-
     You can load it with up to four different types of ammunition, slugs or shells, and every time you fire it you choose which one. Despite being Exotic, it can load Non-Basic Ammunition. Its capacity can’t be expanded by any means.
 
@@ -5661,7 +5683,7 @@
   modes: Autofire (4), Suppressive Fire
   conceal: false
   slots: 3
-  features: Autofire (4) * Suppressive Fire
+  features: Autofire (4) * Suppressive Fire * Poor Quality
 
 - name: Constitutional Arms “Marshall” 45-70 Lever-Action Rifle
   type: assault-rifles
@@ -6174,7 +6196,7 @@
   hands: 2
   modes: Autofire (4), Suppressive Fire
   conceal: false
-  features: Autofire (4) * Suppressive Fire * Assault rifle and grenade launcher in one * If one jams, both do
+  features: Autofire (4) * Suppressive Fire * Poor Quality * Assault rifle and grenade launcher in one * If one jams, both do
   text: |-
     It’s an Assault Rifle and a Grenade Launcher in one. Each one has its own magazine, and reloading each one takes its own Action. When one of them jams, you can’t use either until you spend an Action to unjam it.
 
@@ -6232,7 +6254,7 @@
   hands: 2
   modes: Autofire (4), Suppressive Fire
   conceal: false
-  features: Autofire (4) * Suppressive Fire * Can fire while jammed, half of the time * Loads Non-Basic Ammunition
+  features: Autofire (4) * Suppressive Fire * Poor Quality * Can fire while jammed, half of the time * Loads Non-Basic Ammunition
   text: |-
     While it’s jammed, you can still try to fire it, and it has a 50% chance of working as normal. If it doesn’t, it fails to fire and you lose your Action. Either way, the jam is cleared. Despite being Exotic, it can load Non-Basic Ammunition.
 
@@ -6338,6 +6360,8 @@
 
 - name: Arasaka Light 20mm
   type: sniper-rifles
+  lore: |-
+    The cyberpsycho hunter’s favorite; at almost 2 meters long, this “cannon” fires a high density shell at supersonic speeds. The price on this weapon has increased due to scarcity.
   cost: 5000
   rarity: Luxury
   class: Exotic Sniper Rifle
@@ -6487,7 +6511,7 @@
   hands: 2
   conceal: false
   slots: 3
-  features: None
+  features: Poor Quality
 
 - name: Militech BMG-50 Anti-Materiel Rifle
   type: sniper-rifles
@@ -6868,7 +6892,7 @@
   hands: 2
   conceal: true
   slots: 3
-  features: Arrows * Can be concealed when folded
+  features: Arrows * Poor Quality * Can be concealed when folded
   text: |-
     You can fold or unfold it without an Action, and it can only be concealed while it’s folded.
 
@@ -6887,7 +6911,7 @@
   hands: 2
   conceal: false
   slots: 3
-  features: Arrows
+  features: Arrows * Poor Quality
 
 - name: Hello Cutie Longbow of Piercing Hearts
   type: bows
@@ -6944,7 +6968,7 @@
   rof: 1
   hands: 2
   conceal: false
-  features: Arrows * Destroys itself and shocks you on a 1
+  features: Arrows * Poor Quality * Destroys itself and shocks you on a 1
   text: |-
     It comes with a quiver of 6 Arrows of [Rubber Ammunition](/cyberpunk/weapons/ammunition/#rubber-ammunition).
 
@@ -7098,7 +7122,7 @@
   hands: 2
   conceal: false
   slots: 3
-  features: Arrows
+  features: Arrows * Poor Quality
 
 - name: GunMart Midnight Hunter
   type: crossbows
@@ -7116,7 +7140,7 @@
   conceal: false
   slots: 2
   attachments: Infrared Nightvision Scope
-  features: Arrows * No penalties for darkness, smoke or fog
+  features: Arrows * Poor Quality * No penalties for darkness, smoke or fog
 
 - name: Hand Crossbow
   type: crossbows
@@ -7146,7 +7170,7 @@
   rof: 1
   hands: 2
   conceal: false
-  features: Fires its own saw blades * Ignores half of their armor
+  features: Poor Quality * Fires its own saw blades * Ignores half of their armor
   text: |-
     Instead of Arrows, it fires its own SlamDance “DiscBlade” circular saw blades, which ignore half of the target’s armor on a hit. It comes with 5 of them, and 5 more cost 500eb (Expensive). You can use them again if you recover them.
 
@@ -7237,7 +7261,7 @@
   rof: 1
   hands: 2
   conceal: false
-  features: No damage * Covers an area in electrified smoke * Unique ammunition
+  features: No damage * Poor Quality * Covers an area in electrified smoke * Unique ammunition
   text: |-
     It can only load its own EMP Ammunition, which costs the same as normal [EMP Ammunition](/cyberpunk/weapons/ammunition/#emp-ammunition) and only works in this weapon.
 
@@ -7279,7 +7303,7 @@
   conceal: false
   slots: 2
   attachments: Drum Magazine
-  features: Explosive
+  features: Explosive * Poor Quality
 
 - name: Hello Cutie Party Popper
   type: grenade-launchers
@@ -7470,7 +7494,7 @@
   rof: 1
   hands: 1
   conceal: true
-  features: Explosive, in a smaller area * One-Handed * Two barrels, each with its own ammunition * Loads Non-Basic Ammunition
+  features: Explosive, in a smaller area * Poor Quality * One-Handed * Two barrels, each with its own ammunition * Loads Non-Basic Ammunition
   text: |-
     It uses the Rocket Launcher range table for all its Attacks, but it can’t hit a target more than 60 m/yds away. Its explosions only cover a 6 m/yd by 6 m/yd (3 by 3 squares) area.
 
@@ -7514,7 +7538,7 @@
   hands: 2
   conceal: false
   slots: 3
-  features: Explosive
+  features: Explosive * Poor Quality
 
 - name: Towa Manufacturing Type-G*2
   type: grenade-launchers
@@ -7660,7 +7684,7 @@
   hands: 2
   conceal: false
   attachments: Poor Quality Exotic Grenade Launcher Underbarrel that can’t be removed
-  features: Explosive * Built-in grenade launcher * Loads Non-Basic Ammunition
+  features: Explosive * Poor Quality * Built-in grenade launcher * Loads Non-Basic Ammunition
   text: |-
     Despite being Exotic, the rocket launcher and its [Grenade Launcher Underbarrel](/cyberpunk/weapons/attachments/#grenade-launcher-underbarrel) can load Non-Basic Ammunition.
 
@@ -7702,7 +7726,7 @@
   rof: 1
   hands: 2
   conceal: false
-  features: Explosive * Blows up in your hands on a 1 * Only loads Armor-Piercing Rockets
+  features: Explosive * Poor Quality * Blows up in your hands on a 1 * Only loads Armor-Piercing Rockets
   text: |-
     It can only load [Armor-Piercing](/cyberpunk/weapons/ammunition/#armor-piercing-ammunition) Rockets, and it comes with one already loaded.
 
@@ -7995,7 +8019,7 @@
   hands: 2
   conceal: false
   slots: 3
-  features: Explosive
+  features: Explosive * Poor Quality
 
 - name: Towa Manufacturing Type-R*2
   type: rocket-launchers
@@ -8031,7 +8055,7 @@
   rof: 1
   hands: 2
   conceal: true
-  features: Explosive * Can be concealed while unloaded
+  features: Explosive * Poor Quality * Can be concealed while unloaded
   text: |-
     It can only load [Armor-Piercing](/cyberpunk/weapons/ammunition/#armor-piercing-ammunition) Rockets, and it can only be concealed while it’s unloaded.
 

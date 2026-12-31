@@ -16,7 +16,7 @@ const suits = await getAcpas();
 	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
 		<span></span>
 		<span>Suit</span>
-		<span>Frame</span>
+		<span>Frame and shell</span>
 		<span>Cost</span>
 		<span>What it is</span>
 	</div>
@@ -25,21 +25,24 @@ const suits = await getAcpas();
 			<details class="ab-inv" id={s.anchor}>
 				<summary class="ab-inv-row">
 					<span class="ab-acpapic">
-						<Image src={s.image} alt="" width={220} />
+						{s.image ? <Image src={s.image} alt="" width={220} /> : <span>No picture yet</span>}
 					</span>
 					<span class="ab-inv__name">
 						{s.name}
 						<small>{s.maker}</small>
 					</span>
-					<span class="ab-pets__fact" data-l="Frame">{s.frameName}</span>
+					<span class="ab-pets__fact" data-l="Frame">{s.frameName} <small>{s.shellName}</small></span>
 					<span class="ab-pets__fact" data-l="Cost">{eb(s.total)}</span>
 					<span class="ab-inv__sum">{s.summary}</span>
 				</summary>
 				<div class="ab-inv__body">
-					<div class="ab-acpalore">
-						<div class="ab-pets__flavor" set:html={s.html} />
-						<Image src={s.image} alt={s.alt} width={640} />
-					</div>
+					{s.image && (
+						<div class="ab-acpalore">
+							<div class="ab-pets__flavor" set:html={s.html} />
+							<Image src={s.image} alt={s.alt ?? ''} width={640} />
+						</div>
+					)}
+					{!s.image && s.html && <div class="ab-pets__flavor" set:html={s.html} />}
 					<Fragment set:html={acpaSheet(s.sheet)} />
 					<button type="button" class="ab-chip ab-asheet__print" data-print>Print this sheet</button>
 					<table class="ab-table ab-asheet__cost">
