@@ -1,0 +1,70 @@
+---
+/**
+ * Everybody in Night City, on /cyberpunk/night-city/people/: a search box and a row per person, from
+ * src/content/cyberpunk/night-city/people.yaml. A row goes to the person's page, or to them on the map if they have none.
+ * CSS: .ab-inv-table--people, theme.css section 28.
+ */
+import { areaOf, getCity, slug } from '../../lib/cyberpunk/city';
+import { withBase } from '../../lib/url';
+
+const city = await getCity();
+const plain = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase();
+const rows = city.people
+	.map((p) => {
+		const area = areaOf(city, p);
+		return { ...p, area, spot: p.place ?? p.gang, href: p.page ?? withBase(`cyberpunk/night-city/#${slug(p.name)}`), search: plain([p.name, p.kind, p.place, p.gang, area, p.short].filter(Boolean).join(' ')) };
+	})
+	.sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+---
+
+<div class="ab-inv-tools" data-people-tools hidden data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input class="ab-input" type="search" data-q placeholder="Search, e.g. Fixer, Japantown or Molly" aria-label="Search people" />
+	</div>
+	<span class="ab-count" data-count aria-live="polite"></span>
+	<p class="ab-inv-tools__empty" data-empty hidden>Nobody by that name, job or place.</p>
+</div>
+
+<div class="ab-inv-table ab-inv-table--people" data-people-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Name</span>
+		<span>What they do</span>
+		<span>Where</span>
+		<span>What people say</span>
+	</div>
+	{
+		rows.map((p) => (
+			<a class="ab-inv-row" href={p.href} data-text={p.search}>
+				<span class="ab-inv__name">{p.name}</span>
+				<span>{p.kind}</span>
+				<span>
+					{p.spot ?? '—'}
+					{p.area && <small>{p.area}</small>}
+				</span>
+				<span>{p.short}</span>
+			</a>
+		))
+	}
+</div>
+
+<script>
+	const tools = document.querySelector<HTMLElement>('[data-people-tools]');
+	if (tools) {
+		const table = document.querySelector<HTMLElement>('[data-people-table]')!;
+		const rows = [...table.querySelectorAll<HTMLElement>('a.ab-inv-row')];
+		const q = tools.querySelector<HTMLInputElement>('[data-q]')!;
+		const count = tools.querySelector<HTMLElement>('[data-count]')!;
+		const empty = tools.querySelector<HTMLElement>('[data-empty]')!;
+		const draw = () => {
+			const words = q.value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase().split(/\s+/).filter(Boolean);
+			for (const r of rows) r.hidden = !words.every((w) => r.dataset.text!.includes(w));
+			const shown = rows.filter((r) => !r.hidden).length;
+			table.hidden = shown === 0;
+			empty.hidden = shown > 0;
+			count.textContent = shown === rows.length ? `${shown} people` : `${shown} of ${rows.length} shown`;
+		};
+		tools.hidden = false;
+		q.addEventListener('input', draw);
+		draw();
+	}
+</script>

@@ -156,3 +156,12 @@
   kind: Runs The Complex
   place: The Complex
   short: "She disappeared for five years, and nobody knows why. She came back a year ago and took over the place."
+
+- name: Brick Colman
+  kind: Solo and bar owner
+  place: Jesse James’ Kosher Deli
+  short: "He owns Jesse James’, he’s a Solo part of the time, and he founded the Combat Zone Cannons, a roller derby squad."
+
+- name: Marie Norton
+  kind: Commissioner of the Wonderland League
+  short: "She has run Night City’s roller derby since the League began. Her brother Bastian started it."

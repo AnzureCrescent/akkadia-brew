@@ -8,6 +8,7 @@ import { getDrugs } from './lib/cyberpunk/drugs';
 import { getFashion } from './lib/cyberpunk/fashion';
 import { UPGRADE_GROUPS, VEHICLE_KINDS } from './lib/cyberpunk/vehicle-groups';
 import { getVehicles, getVehicleUpgrades } from './lib/cyberpunk/vehicles';
+import { areaOf, getCity, slug } from './lib/cyberpunk/city';
 import { getCyberArmor } from './lib/cyberpunk/armor';
 import { ARMOR_GROUPS } from './lib/cyberpunk/armor-groups';
 import { getArmor } from './lib/dnd/armor';
@@ -48,7 +49,7 @@ const isSoon = (l: Link) => String(l.attrs?.class ?? '').split(' ').includes('so
  * 4. On a spell card, marks its level page in the sidebar. On an echo's page, marks its tier page.
  *    On an armor piece's page, marks Armor tables. On a graft's page, marks the Grafts overview.
  *    On a magic item's page, marks its kind's list (Consumables…). On a room's or a room modification's
- *    page, marks Rooms; on a structure's, Structures.
+ *    page, marks Rooms; on a structure's, Structures. On a Night City person's page, marks People; on a place's or gang's, its neighborhood.
  * 5. On a Spanish page (/es/dnd/): keeps the pages that are only in English out of the Spanish search,
  *    and says so when the English version changed after the translation.
  * The Previous/Next links at the bottom of pages are turned off in astro.config.mjs (pagination: false).
@@ -140,6 +141,16 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 			const group = UPGRADE_GROUPS.find((g) => g === item.slug);
 			if (group) item.children.push(...(await getVehicleUpgrades(group)).map((u) => ({ depth: 3, slug: u.anchor, text: u.name, children: [] })));
 		}
+	}
+
+	// The menu has Night City's neighborhoods, not what's in them: on somebody's page mark People, and on a place's or a
+	// gang's, its neighborhood.
+	const cityPage = here.match(/night-city\/(people|places|gangs)\/([^/]+)/);
+	if (cityPage) {
+		const city = await getCity();
+		const e = [...city.places, ...city.gangs].find((x) => slug(x.name) === cityPage[2]);
+		const target = cityPage[1] === 'people' ? 'people/' : `districts/${slug(areaOf(city, e) ?? '')}/`;
+		for (const l of links(route.sidebar)) if (normalizePath(l.href) === normalizePath(withBase(`cyberpunk/night-city/${target}`))) l.isCurrent = true;
 	}
 
 	if (section === 'dnd') {

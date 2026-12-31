@@ -1,7 +1,8 @@
 ---
 /**
  * The homes of one kind on the Night City map (group: Homes in src/content/cyberpunk/night-city/places.yaml), as a table to
- * roll on. The dice follows how many there are.
+ * roll on. The dice follows how many there are. When their texts have more than one paragraph, each home is a row that
+ * opens. CSS: .ab-homes and .ab-inv-table--homes, theme.css section 28.
  */
 import { getCity, slug } from '../../lib/cyberpunk/city';
 import { withBase } from '../../lib/url';
@@ -13,20 +14,47 @@ interface Props {
 const { kind } = Astro.props;
 const homes = (await getCity()).places.filter((p) => p.group === 'Homes' && p.sub === kind);
 if (!homes.length) throw new Error(`HomesTable: there's no home of the kind "${kind}" in places.yaml.`);
+const paras = (t = '') => t.split(/\n\s*\n/);
+const long = homes.some((h) => paras(h.short).length > 1);
 ---
 
-<table class="ab-table ab-stack ab-homes">
-	<thead>
-		<tr><th>1d{homes.length}</th><th>{kind}</th><th>Where</th><th>What it’s like</th></tr>
-	</thead>
-	<tbody>
-		{homes.map((h, i) => (
-			<tr>
-				<td data-l={`1d${homes.length}`}>{i + 1}</td>
-				<td data-l={kind}><a href={withBase(`cyberpunk/night-city/#${slug(h.name)}`)}>{h.name}</a></td>
-				<td data-l="Where">{h.in}</td>
-				<td data-l="What it’s like">{h.short}</td>
-			</tr>
-		))}
-	</tbody>
-</table>
+{
+	long ? (
+		<div class="ab-inv-table ab-inv-table--life ab-inv-table--homes">
+			<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+				<span>1d{homes.length}</span>
+				<span>{kind}</span>
+				<span>Where</span>
+			</div>
+			{homes.map((h, i) => (
+				<details class="ab-inv" id={slug(h.name)}>
+					<summary class="ab-inv-row">
+						<span class="ab-homes__die">{i + 1}</span>
+						<span class="ab-inv__name">{h.name}</span>
+						<span data-l="Where">{h.in}</span>
+					</summary>
+					<div class="ab-inv__body">
+						{paras(h.short).map((t) => <p>{t}</p>)}
+						<p><a href={withBase(`cyberpunk/night-city/#${slug(h.name)}`)}>See it on the map</a></p>
+					</div>
+				</details>
+			))}
+		</div>
+	) : (
+		<table class="ab-table ab-stack ab-homes">
+			<thead>
+				<tr><th>1d{homes.length}</th><th>{kind}</th><th>Where</th><th>What it’s like</th></tr>
+			</thead>
+			<tbody>
+				{homes.map((h, i) => (
+					<tr>
+						<td data-l={`1d${homes.length}`}>{i + 1}</td>
+						<td data-l="Home"><a href={withBase(`cyberpunk/night-city/#${slug(h.name)}`)}>{h.name}</a></td>
+						<td data-l="Where">{h.in}</td>
+						<td data-l="What it’s like">{h.short}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+	)
+}

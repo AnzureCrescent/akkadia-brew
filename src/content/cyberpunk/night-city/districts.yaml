@@ -6,8 +6,9 @@
 #   outside:       true for land beyond the city, like the Badlands
 #   neighborhoods: each with its name, at, and an optional short
 # Put a short in "quotes" if it has a comma or a colon.
-# A page at src/content/docs/cyberpunk/night-city/districts/<name>.md (kabuki.md, city-center.md) gets a
-# "Read more" link in the panel by itself. To find an [x, y], right-click the map on Akkadia Secret Brew.
+# Each neighborhood, and each district with none, has its page in src/content/docs/cyberpunk/night-city/districts/. It
+# lists what's there by itself (AreaContents.astro); text written in it goes on top, and the map links to it then.
+# To find an [x, y], right-click the map on Akkadia Secret Brew.
 
 - name: Watson
   at: [838, 846]

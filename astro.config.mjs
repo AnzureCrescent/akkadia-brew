@@ -2,8 +2,8 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { satteri } from '@astrojs/markdown-satteri';
-import { existsSync, readdirSync } from 'node:fs';
 import { baseLinks } from './src/lib/base-links.mjs';
+import { cityDistricts } from './src/lib/city-sidebar.mjs';
 import { conditionLinks } from './src/lib/condition-links.mjs';
 import { elementHeadings } from './src/lib/element-headings.mjs';
 import { featureLines } from './src/lib/feature-lines.mjs';
@@ -23,14 +23,6 @@ const soon = (label, page) => ({ label, link: page, attrs: { class: 'soon' } });
 // The same greyed entry, tagged "none yet" instead of "soon": a section with nothing in it for now.
 /** @param {string} label @param {string} page */
 const none = (label, page) => ({ label, link: page, attrs: { class: 'soon none' } });
-
-// Night City's page groups. Each lists the pages in its folder by itself; an empty folder shows "none yet".
-/** @param {string} label @param {string} folder */
-const cityPages = (label, folder) => {
-	const dir = `./src/content/docs/cyberpunk/night-city/${folder}`;
-	const some = existsSync(dir) && readdirSync(dir).some((f) => /\.mdx?$/.test(f));
-	return some ? { label, collapsed: true, items: [{ autogenerate: { directory: `cyberpunk/night-city/${folder}` } }] } : none(label, '/cyberpunk/night-city/');
-};
 
 // The D&D sidebar in Spanish (/es/dnd/). A label that isn't here stays in English, like the server's
 // own terms (Echoes of Battle, Grafts, Awakenings).
@@ -488,10 +480,14 @@ export default defineConfig({
 							label: 'Night City',
 							items: [
 								{ label: 'Map', slug: 'cyberpunk/night-city' },
-								cityPages('Districts', 'districts'),
-								cityPages('Gangs', 'gangs'),
-								cityPages('Places', 'places'),
-								cityPages('People', 'people'),
+								{ label: 'People', slug: 'cyberpunk/night-city/people' },
+								...cityDistricts(),
+								{
+									label: 'Sports',
+									items: [
+										{ label: 'Roller Derby', slug: 'cyberpunk/night-city/sports/roller-derby' },
+									],
+								},
 							],
 						},
 						{

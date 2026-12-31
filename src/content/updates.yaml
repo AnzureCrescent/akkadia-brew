@@ -4,6 +4,18 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-31
+  system: cyberpunk
+  title: Studio Apartments and Corporate Conapts
+  link: /cyberpunk/lifestyle/housing/#studio-apartments
+  note: "Twenty more addresses on the map. Ten are Studio Apartments you might be able to afford, and ten are the conapts the corps give their own people. Choose one or roll for it."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: Roller derby
+  link: /cyberpunk/night-city/sports/roller-derby/
+  note: "Night City has sports now, starting with the deadliest game of tag in the world. Meet the twelve squads of the Wonderland League, find their tracks on the map, and put your own crew on skates with the full rules."
+
 - date: 2026-12-30
   system: cyberpunk
   title: Hacking Agents

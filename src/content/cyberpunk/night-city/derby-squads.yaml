@@ -1,0 +1,103 @@
+# The roller derby squads, on /cyberpunk/night-city/sports/roller-derby/. Each one is a row that opens to its text.
+#   name:   the squad
+#   colors: its colors, in words
+#   stripe: the same colors for the bar beside its name, as #rrggbb
+#   logo:   its logo, in words
+#   home:   where it skates or trains, as written in places.yaml
+#   text:   can use *italics*, **bold** and links
+
+- name: Aldecaldo Warriors
+  colors: Blue and yellow
+  stripe: ['#2f6fe0', '#ffd83d']
+  logo: Blue lightning bolt with yellow outline
+  home: Warriors’ track
+  text: |-
+    Not all the Warriors are Aldecaldos, but all are Nomads, giving them a constantly shifting squad lineup. They rarely reach the top of the league charts, but every bout is an all-day event with the best tailgate parties, often alongside a [Night Market](/cyberpunk/night-city/places/woodchippers-block-party/) run by their sponsor, the Fixer known as [Woodchipper](/cyberpunk/night-city/people/woodchipper/).
+
+- name: Biotechnica Biohazards
+  colors: Neon green and black
+  stripe: ['#5dff3b', '#0b0b0b']
+  logo: Conventional laser warning symbol
+  home: McCartney Field Stadium
+  text: |-
+    The Biohazards are all employees of Biotechnica, and the local branch of the Megacorp sponsors the team. Because of this sponsorship, they can afford to train in McCartney Field Stadium. However, the squad exclusively plays away bouts since the Stadium is almost always booked with concerts and other sporting events. They have a long-standing rivalry with the [NCU Mortarboards](#ncu-mortarboards).
+
+- name: Combat Zone Cannons
+  colors: Copper and red
+  stripe: ['#c77b45', '#d9202b']
+  logo: A bullet emerging from an explosion
+  home: Cannons’ warehouse
+  text: |-
+    Based out of an abandoned warehouse in Vista del Rey, the Cannons were founded by part-time Solo, Brick Colman (aka the current owner of [Jesse James’ Kosher Deli](/cyberpunk/night-city/#jesse-james-kosher-deli)). The team skews young and is funded thanks to money brought in through the Edgerunning activities of Brick and his crew. They see this as an opportunity to steer the youth of Vista del Rey away from gang membership while still building up the skills needed to survive life in Night City’s worst combat zone.
+
+- name: Dockside Billhooks
+  colors: Black on ocean blue
+  stripe: ['#0b0b0b', '#1577a8']
+  logo: A sailor’s billhook
+  home: Billhooks’ container yard
+  text: |-
+    The Billhooks draw their members from Wellsprings dockworkers looking to blow off steam after work. They play and train on a track laid out at the edge of a container yard, sell homebrew intoxicants, and take a hefty share of the gambling action. The Billhooks are famous for rough play both on and off the track. It isn’t uncommon for the star players of an opposing team to come down with a bad case of “shattered kneecaps” before a bout.
+
+- name: Executive Zone Unicorns
+  colors: Iridescent rainbow stripes
+  stripe: ['#ff5a5a', '#ffb84d', '#fff06a', '#63e07a', '#4fb4ff', '#b57bff']
+  logo: A unicorn head
+  home: Unicorns’ track
+  text: |-
+    If you only scan the optics, the Unicorns have everything needed to be a success. Their members are all Corp scions, with a polished track, training facilities, and well-paid coaches. Their solidly mediocre position in the League, though, comes from a lack of genuine passion. They’d rather screw around than practice. The Unicorns aren’t well regarded by the rest of the League. Years ago, Lazarus troops assaulted the [Industrial Zone Skidz](#industrial-zone-skidz) when they tried to enter the Executive Zone to play an away game on the Unicorns’ track. Three Skidz died. In the wake of the tragedy, several League squads refused to travel to the Unicorns’ track and canceled their bouts. The track is in North Oaks now, and some of them still won’t go.
+
+- name: Industrial Zone Skidz
+  colors: Grey and black
+  stripe: ['#8b9096', '#0b0b0b']
+  logo: Tire treads
+  home: D.V. Rambling Rose
+  text: |-
+    The Skidz recruit from a bicycle courier network run by [Fixie](/cyberpunk/night-city/#fixie), a Fixer based on the permanently drydocked D.V. Rambling Rose on the Wellsprings docks. The cyclists are renowned for their utter fearlessness in matches, cheerfulness, and consensus-driven teamwork. Their good sportsmanship is only tested in bouts against the [Unicorns](#executive-zone-unicorns), due to an old incident involving Executive Zone security.
+
+- name: NCU Mortarboards
+  colors: Black and yellow
+  stripe: ['#0b0b0b', '#ffd83d']
+  logo: A mortarboard cap
+  home: Mortarboards’ track
+  text: |-
+    Composed of NCU grad students and young professors, the Mortarboards are well known for being more enthusiastic than physically competent. They’re also known for being rules lawyers and insisting the referee call every penalty. They have a bitter rivalry with the better-funded [Biotechnica Biohazards](#biotechnica-biohazards), and NCU authorities have banned the two squads’ supporters from mixing before bouts.
+
+- name: Pacifica Sea Shells
+  colors: Teal and sandy yellow
+  stripe: ['#1fb5ad', '#e6cf8a']
+  logo: A pointed, spiral sea shell
+  home: Playland by the Sea
+  text: |-
+    Based out of Pacifica, the Sea Shells are all Playland by the Sea employees. Despite the demanding nature of twelve-hour shifts in the amusement park, the Sea Shells take their precious free time deadly seriously and train like they’re locked down at boot camp. Since 2040, they have consistently ended their season in the top three positions and are the current league champions.
+
+- name: Rancho Coronado Roosters
+  colors: Orange and red
+  stripe: ['#ff8a1f', '#d9202b']
+  logo: Orange cock’s comb rising from a white egg
+  home: Roosters’ track
+  text: |-
+    The Roosters are all inhabitants of the tent cities in Rancho Coronado. They are scrappers known for aggressive play, tackling matches with wild enthusiasm and strong local support. Their fans paint their faces white and spike their hair into orange mohawks, mimicking the logo.
+
+- name: Trauma Team Tower Sirens
+  colors: Blue and white
+  stripe: ['#2f6fe0', '#f4f6f8']
+  logo: Dome Light with blue flash lines
+  home: Trauma Team Tower
+  text: |-
+    The Sirens draw from a large pool of active Trauma Team employees to present an ever-changing lineup based on shift patterns. They play for fun and to encourage inter-squad cooperation within the company. The Sirens are universally welcome opponents because they’re generous in sharing their medical skills during bouts, reducing the cost of after-game healing.
+
+- name: Watson Whammers
+  colors: Red on black
+  stripe: ['#d9202b', '#0b0b0b']
+  logo: Baseball bat with speed lines
+  home: Whammers’ track
+  text: |-
+    One of the founding teams, the Whammers have won the league championship twice. Challenging but with a good reputation, they act as ambassadors and often play non-league “friendly” bouts against bar and youth teams. Their Garden Patch runs VIP Day prize draws and an “Adopt-a-Whammer” program, offering pictures and personal messages to subscribers. Sponsorship deals with local businesses mean the members rarely pay for their own food.
+
+- name: Woodland Park Muses
+  colors: Gold and white
+  stripe: ['#e0b040', '#f4f6f8']
+  logo: A stylized lyre
+  home: The Xanadu
+  text: |-
+    Based out of Japantown and named after Woodland Park, a neighborhood that’s only on old maps now, the Muses are not just a squad but a poser gang, mixing 1980s big-hair style and ancient Grecian fashion sensibilities. They’re as well known for hosting parties in the Xanadu, their arena/nightclub, as they are for their rhinestone-studded razzle-dazzle on the track.

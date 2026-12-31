@@ -1064,6 +1064,18 @@
 
     At the GM’s discretion, performing a physical task involving the legs or balance while wearing skates might count as a Complex Task (see CP:R page 130) and impose a -2 modifier to Checks.
 
+- name: Roller Derby Skates
+  group: mobility
+  cost: 50
+  rarity: Costly
+  summary: "4 m/yds more when you use the Run Action"
+  lore: |-
+    A pair of roller skates with four wheels – two in front, two in the back – and a stopper.
+  text: |-
+    Roller Derby Skates increase movement by 4 m/yds when using the Run Action. Pulling the skates on or taking them off requires an Action. Any options stored in a Cyberleg or meat leg are inaccessible while the skates are worn.
+
+    At the GM’s discretion, performing a physical task involving the legs or balance while wearing skates might count as a Complex Task (see CP:R page 130) and impose a -2 modifier to Checks. This modifier shouldn’t be applied to Checks made during a [roller derby](/cyberpunk/night-city/sports/roller-derby/#playing-the-game) jam.
+
 - name: Skateboard
   group: mobility
   cost: 50

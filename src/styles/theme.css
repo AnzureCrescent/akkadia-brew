@@ -7873,11 +7873,62 @@ html[data-ab-element='water'] .ab-elements :is(th, td)[data-el='water'] {
 .sl-markdown-content .ab-inv-table--life .ab-inv-row {
 	grid-template-columns: minmax(9rem, 1.4fr) minmax(6rem, 1fr) minmax(6rem, 1fr);
 }
+.sl-markdown-content .ab-inv-table--homes .ab-inv-row {
+	grid-template-columns: 3rem minmax(0, 1fr) minmax(6rem, 10rem);
+}
 .sl-markdown-content .ab-inv-table--life .ab-inv__body b {
 	color: var(--ab-ink);
 }
 .sl-markdown-content .ab-gun--home .ab-gun__row {
 	grid-template-columns: minmax(0, 2.4fr) minmax(0, 0.6fr) minmax(0, 1fr);
+}
+/* The People page (CityPeople.astro) and a neighborhood's lists (AreaContents.astro): each row is a link. */
+.sl-markdown-content .ab-inv-table--people .ab-inv-row {
+	grid-template-columns: minmax(8rem, 1fr) minmax(7rem, 1fr) minmax(8rem, 1.1fr) minmax(0, 2.2fr);
+}
+.sl-markdown-content .ab-inv-table--area .ab-inv-row {
+	grid-template-columns: minmax(8rem, 1fr) minmax(7rem, 1fr) minmax(0, 2.4fr);
+}
+.sl-markdown-content .ab-inv-table--people a.ab-inv-row {
+	border-top: 1px solid var(--ab-line);
+	color: var(--ab-ink);
+	text-decoration: none;
+}
+.sl-markdown-content .ab-inv-table--people a.ab-inv-row[hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-inv-table--people a.ab-inv-row:hover,
+.sl-markdown-content .ab-inv-table--people a.ab-inv-row:focus-visible {
+	background: color-mix(in srgb, var(--ab-acc) 7%, transparent);
+}
+.sl-markdown-content .ab-inv-table--people .ab-inv__name {
+	padding-inline-start: 0;
+	color: var(--ab-link);
+}
+.sl-markdown-content .ab-inv-table--people .ab-inv__name::before {
+	content: none;
+}
+.sl-markdown-content .ab-inv-table--people small {
+	display: block;
+	color: var(--ab-muted);
+}
+@media (max-width: 40rem) {
+	.sl-markdown-content .ab-inv-table--people .ab-inv-row--head {
+		display: none;
+	}
+	.sl-markdown-content .ab-inv-table--people a.ab-inv-row {
+		grid-template-columns: 1fr;
+		gap: 0.15rem;
+	}
+}
+/* The roller derby squads (DerbySquads.astro): the Lifestyles table, with a bar of the squad's colors. */
+.sl-markdown-content .ab-derby__colors i {
+	display: inline-block;
+	width: 0.6rem;
+	height: 1.1rem;
+	margin-inline-end: 0.5rem;
+	border: 1px solid var(--ab-line);
+	vertical-align: -0.2rem;
 }
 /* The Workbenches page: a bench or Theatre, and an option. */
 .sl-markdown-content .ab-gun--bench .ab-gun__row {

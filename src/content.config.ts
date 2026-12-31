@@ -1235,7 +1235,7 @@ export const collections = {
 	}),
 	cityGangs: defineCollection({
 		loader: cityList('gangs'),
-		schema: z.object({ name: text, color: z.string().regex(/^#[0-9a-f]{6}$/i), turf: z.array(border).min(1), short: text.optional() }),
+		schema: z.object({ name: text, color: z.string().regex(/^#[0-9a-f]{6}$/i), in: text, turf: z.array(border).min(1), short: text.optional() }),
 	}),
 	cityPlaces: defineCollection({
 		loader: cityList('places'),
@@ -1244,6 +1244,11 @@ export const collections = {
 			.refine((p) => (p.place ? !p.at : p.at && p.group), 'A place needs its at: and its group:. One inside another place has place: instead of both.'),
 	}),
 	cityMarkets: defineCollection({ loader: cityList('markets'), schema: z.strictObject({ id: text.optional(), market: text, sells: z.array(text).min(1) }) }),
+	/** src/content/cyberpunk/night-city/derby-squads.yaml (see its header), in DerbySquads.astro. */
+	cpDerbySquads: defineCollection({
+		loader: markdownListLoader('./src/content/cyberpunk/night-city/derby-squads.yaml'),
+		schema: z.strictObject({ name: text, colors: text, stripe: z.array(z.string().regex(/^#[0-9a-f]{6}$/i)).min(1), logo: text, home: text, text }),
+	}),
 	cityPeople: defineCollection({
 		loader: cityList('people'),
 		schema: z.object({ ...cityPin, at: spot.optional(), place: text.optional() }),

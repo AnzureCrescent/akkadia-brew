@@ -1,0 +1,65 @@
+---
+/**
+ * The squads on /cyberpunk/night-city/sports/roller-derby/, from src/content/cyberpunk/night-city/derby-squads.yaml: a
+ * row each, which opens to its logo and text. A link to #<squad> opens that row. A home that isn't on the map stops
+ * the build. CSS: .ab-inv-table--derby, theme.css section 28.
+ */
+import { getCollection } from 'astro:content';
+import { slug } from '../../lib/cyberpunk/city';
+import { slugify } from '../../lib/slug';
+import { withBase } from '../../lib/url';
+
+const places = (await getCollection('cityPlaces')).map((p) => p.data);
+const squads = (await getCollection('cpDerbySquads')).sort((a, b) => +a.id - +b.id).map(({ data, rendered }: any) => {
+	const place = places.find((p) => p.name === data.home);
+	if (!place) throw new Error(`Roller derby: ${data.name} has home: "${data.home}", which isn't in places.yaml. Check the spelling.`);
+	return { ...data, place, html: rendered?.html ?? '' };
+});
+const stripe = (c: string[]) => `linear-gradient(${c.map((x, i) => `${x} ${(i * 100) / c.length}% ${((i + 1) * 100) / c.length}%`).join(', ')})`;
+---
+
+<div class="ab-inv-table ab-inv-table--life ab-inv-table--derby" data-derby-table>
+	<div class="ab-inv-row ab-inv-row--head" aria-hidden="true">
+		<span>Squad</span>
+		<span>Colors</span>
+		<span>Home</span>
+	</div>
+	{
+		squads.map((s) => (
+			<details class="ab-inv" id={slugify(s.name)}>
+				<summary class="ab-inv-row">
+					<span class="ab-inv__name">{s.name}</span>
+					<span class="ab-derby__colors" data-l="Colors">
+						<i style={`background:${stripe(s.stripe)}`} aria-hidden="true" />
+						{s.colors}
+					</span>
+					<span data-l="Home">{s.place.in}</span>
+				</summary>
+				<div class="ab-inv__body">
+					<p>
+						<b>Logo:</b> {s.logo}
+					</p>
+					<p>
+						<b>Home:</b> <a href={withBase(`cyberpunk/night-city/#${slug(s.home)}`)}>{s.home}</a>, {s.place.in}
+					</p>
+					<Fragment set:html={s.html} />
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<script>
+	const table = document.querySelector<HTMLElement>('[data-derby-table]');
+	if (table) {
+		const open = () => {
+			const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+			if (target instanceof HTMLDetailsElement && table.contains(target)) {
+				target.open = true;
+				target.scrollIntoView({ block: 'start' });
+			}
+		};
+		window.addEventListener('hashchange', open);
+		open();
+	}
+</script>

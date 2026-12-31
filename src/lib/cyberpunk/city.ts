@@ -44,6 +44,7 @@ const PLACE_GROUPS = [
 	{ name: 'Shops and workshops', color: '#3fe0d0' },
 	{ name: 'Clinics and pharmacies', color: '#86e57f' },
 	{ name: 'Entertainment', color: '#ff9f43' },
+	{ name: 'Sports', color: '#ffe14d' },
 	{ name: 'Corporations', color: '#9db4ff' },
 	{ name: 'Homes', color: '#e6d3b3' },
 ];
@@ -51,7 +52,8 @@ const PLACE_GROUPS = [
 export async function getCity() {
 	const list = async (c: 'cityDistricts' | 'cityGangs' | 'cityPlaces' | 'cityPeople') => (await getCollection(c)).sort((a, b) => +a.id - +b.id).map((e) => e.data as any);
 	const [districts, gangs, places, people] = await Promise.all([list('cityDistricts'), list('cityGangs'), list('cityPlaces'), list('cityPeople')]);
-	const docs = new Set((await getCollection('docs')).map((d) => d.id));
+	// A neighborhood's page with no text of its own only lists what the map's panel already does, so it gets no link there.
+	const docs = new Set((await getCollection('docs')).filter((d) => d.body?.trim()).map((d) => d.id));
 	const page = (kind: string, name: string) => {
 		const id = `cyberpunk/night-city/${kind}/${slug(name)}`;
 		return docs.has(id) ? withBase(`${id}/`) : undefined;
@@ -71,6 +73,11 @@ export async function getCity() {
 		known(gangs, p.gang, p.name, 'the gang');
 		known(places, p.place, p.name, 'the place');
 	}
+	// Only a neighborhood has a page (or a district with none), so anything down as being in the whole district would be lost.
+	for (const e of [...places, ...gangs, ...people]) {
+		const whole = districts.find((d) => d.name === e.in && d.neighborhoods.length);
+		if (whole) throw new Error(`Night City map: ${e.name} has in: ${e.in}, which is a whole district. Use one of its neighborhoods: ${whole.neighborhoods.map((n: any) => n.name).join(', ')}.`);
+	}
 	for (const p of places)
 		if (!p.place && !PLACE_GROUPS.some((g) => g.name === p.group)) throw new Error(`Night City map: ${p.name} has group: "${p.group}", which isn't one of ${PLACE_GROUPS.map((g) => g.name).join(', ')} (PLACE_GROUPS in src/lib/cyberpunk/city.ts).`);
 	return {
@@ -88,4 +95,10 @@ export async function getCity() {
 		places: places.map((p) => ({ ...p, page: page('places', p.name) })),
 		people: people.map((p) => ({ ...p, page: page('people', p.name) })),
 	};
+}
+
+/** The neighborhood or district somebody or something is in: its own in:, or that of the place or gang it belongs to. */
+export function areaOf(city: Awaited<ReturnType<typeof getCity>>, e: any): string | undefined {
+	if (!e) return undefined;
+	return e.in ?? areaOf(city, city.places.find((p) => p.name === e.place) ?? city.gangs.find((g) => g.name === e.gang));
 }

@@ -7,7 +7,7 @@
 #   at:    [x, y]; right-click the map on Akkadia Secret Brew to get it
 #   place: for a shop inside another place, the name of that one, instead of at: and group:. It has no pin: it shows on
 #          the list of the place it's in
-#   in:    its neighborhood or district (optional; without it, the map works out the district)
+#   in:    its neighborhood, or its district when it has none, like Morro Rock. It goes on that page
 #   gang:  the gang that runs it, as written in gangs.yaml (optional)
 #   short: what the panel says (optional)
 # Its page, if it has one: src/content/docs/cyberpunk/night-city/places/<name>.md
@@ -26,7 +26,7 @@
   kind: Clinic and shop
   group: Clinics and pharmacies
   at: [1136, 1198]
-  in: Santo Domingo
+  in: Rancho Coronado
   short: An old fire station that somebody turned into a clinic and a shop. The radio tower on the roof is still standing.
 
 - name: Biotechnica Tower
@@ -54,7 +54,7 @@
   kind: Museum
   group: Entertainment
   at: [754, 1320]
-  in: Pacifica
+  in: West Wind Estate
   short: In Playland by the Sea. The guns and swords from the movies. The man who runs it can make some of them work.
 
 - name: Byte & Switch
@@ -89,7 +89,7 @@
   kind: Night Market
   group: Night Markets
   at: [1020, 1266]
-  in: Santo Domingo
+  in: Rancho Coronado
   short: "The biggest market the Nomads run in the city. It closes a whole street for guns, bikes, live music and real street corn."
 
 - name: Mister K’s Midnight Market
@@ -222,7 +222,7 @@
   kind: Cube Hotel
   group: Homes
   sub: Cube Hotel
-  at: [786, 1307]
+  at: [775, 1293]
   in: Coastview
   short: "Put up for construction workers before the Time of the Red, and only meant to last until they finished. The walls are thin and the furniture that folds out of them is worse. Living here gets you into Playland by the Sea for half price, Monday to Thursday, during the day."
 
@@ -256,7 +256,7 @@
   sub: Cube Hotel
   at: [826, 988]
   in: Downtown
-  short: "It used to be across the street from McCartney Field Stadium. The stadium is towers now, but every floor is still painted in the colors of one of the city’s teams, and the fans still move in by floor. Game nights are on a screen, and just as loud. The worst are the Death Dealers’ floor and the Nuke’s."
+  short: "It’s across the street from McCartney Field Stadium. Every floor is painted in the colors of one of the city’s teams, and the fans move in by floor. You can hear the game from your cube, and the fans after it. The worst are the Death Dealers’ floor and the Nuke’s."
 
 - name: Unnamed Cube Hotel
   kind: Cube Hotel
@@ -345,3 +345,311 @@
   at: [1204, 1185]
   in: Eastern Badlands
   short: "Nomads and reclaimers who lived next to the Aldecaldo camp in Heywood. When the Reclaimed Zones went, they put their containers on trucks and followed the Aldecaldos out here. The reclaimers have nothing left to reclaim, so they fix and sell whatever the desert gives them."
+
+- name: "Silverhand Studios"
+  kind: Studio Apartment
+  group: Homes
+  sub: Studio Apartment
+  at: [789, 1203]
+  in: Wellsprings
+  short: |-
+    You live in Wellsprings in a rundown warehouse that was converted into an artist’s collective in the 2020s. Back then, it used to be the place to go for new artists, and many of the classic bands you grew up on started there. The building was heavily vandalized after the Arasaka Towers went up in nuclear smoke on August 20, 2023, but more than fifty years of murals created by residents cover up the pockmarks and visual damage.
+
+    Kerry Eurodyne, a legendary Rockerboy in his own right, owns the building, since Johnny Silverhand vanished the night the Towers blew. Kerry isn’t as hands-on as Johnny was with Silverhand Studios – nowadays, he’s either on tour or up in his villa in North Oaks. Still, when he’s in town, he visits and throws a little encouragement to the artists, musicians, and layabouts who call this place home.
+
+    The building is still managed by the family of Kerry’s old agent, with the same artist-first attitude as ever. Just don’t expect a discount. The days of artists living cheap thanks to a patron’s largess are over.
+
+- name: "Coronado Heights"
+  kind: Studio Apartment
+  group: Homes
+  sub: Studio Apartment
+  at: [806, 1317]
+  in: Coastview
+  short: |-
+    You live in Coastview in a building with a lovely view of Playland by the Sea – if you’ve got windows on the right side. Perfect, right? But there’s always a catch. Most of your neighbors are gang-affiliated – way more than expected. Some Voodoo Boys keeping to themselves, a couple of Steel Vaqueros doing business with local Nomads, a good amount of 6th Street constantly marching about in a “neighborhood watch.”
+
+    At least they don’t fight where they sleep, but the tension is always in the air. There’s no rhyme or reason as to why this is. It’s just how things turned out, and now you’ve got to deal with it. You could find a new place, but it is pretty nice here, and if you’ve got the view, it is to die for.
+
+- name: "GlenLife Perfected"
+  kind: Studio Apartment
+  group: Homes
+  sub: Studio Apartment
+  at: [852, 1132]
+  in: The Glen
+  short: |-
+    You live in the Glen, in a building that, on the outside, looks much more expensive than you could afford. However, inside, the elevator shuts down constantly, maintenance requests get ignored, and the lights flicker whenever someone adjusts the volume on their television or microwaves a slice of pizza. Unless you live on the first floor, where everything works like a charm. Guess which floor your landlord shows to prospective tenants?
+
+    Still, it’s hard to find a Studio Apartment in the safest neighborhood in Heywood in the first place, and you are a block away from City Hall, so maybe you should think twice before moving on to greener pastures.
+
+- name: "Heywood Suites"
+  kind: Studio Apartment
+  group: Homes
+  sub: Studio Apartment
+  at: [1010, 1180]
+  in: Arroyo
+  short: |-
+    You live in Arroyo, underneath one of the most congested highways in Night City. Yes, it’s loud, especially in the morning and evening, when big trucks delivering who knows what to the factories pass above your head. Believe it or not, your apartment is already heavily soundproofed, and it still isn’t enough! The vibrations get in and rattle any furniture not bolted down.
+
+    Most of your neighbors have Level Damper cyberware installed or walk around the building wearing ear protectors. Many of them work for Zhirafa or are Lawmen working at the nearby City Police Precinct #2, and a lot of the residents have learned ASL to better communicate with each other.
+
+- name: "Marina FloatHomes"
+  kind: Studio Apartment
+  group: Homes
+  sub: Studio Apartment
+  at: [866, 970]
+  in: Downtown
+  short: |-
+    You live Downtown, in a large houseboat condo moored just offshore. Many of your neighbors are sports fans who love the ability to walk to the McCartney Field Stadium. Plenty are low-ranking Ziggurat or Continental Brands employees, looking to move up the ladder fast and earn Corporate housing. These two groups don’t cause much trouble.
+
+    It’s the third group that makes the FloatHomes a rough place to live: Scavs. Most couldn’t afford a park bench to sleep on, but some earn enough Eurobucks to afford a spot here. They used to be Scavvers and dig through the Hot Zone, a short walk away. Then the corps built over it, so now they dig through people. They’re constantly coming home at all hours of the night, injured, irate, exhausted, and carrying a cooler you shouldn’t ask about, waking you up while you’re trying to sleep. It seems like every month, one of them is discovered dead in their room, which really stinks up the place.
+
+- name: "South Night City Reclaimed Studio"
+  kind: Studio Apartment
+  group: Homes
+  sub: Studio Apartment
+  at: [742, 1190]
+  in: Wellsprings
+  short: |-
+    You live in a reclaimed studio by the water in Wellsprings, from back when this was South Night City. Though the area is rife with gangs, your street is pretty safe since you live next to Medical Technologies, a body bank doing business with all the gangs in the area. They’re usually smart enough not to shit where they eat.
+
+    The moment you step off your block, the surrounding devastation and violence instantly remind you that this was a Combat Zone, and the only thing that changed is what the maps call it. It’s safer to take a boat to visit your friends in other parts of the city than it is to drive here. Walking is not a good idea, and the local NCART station is a hotspot for trouble.
+
+- name: "Converted Motel Studio Apartments"
+  kind: Studio Apartment
+  group: Homes
+  sub: Studio Apartment
+  at: [1160, 1147]
+  in: Rancho Coronado
+  short: |-
+    You live in a former motel on the edge of Rancho Coronado. The owner converted it into a series of apartments in the 2030s to meet the area’s needs, and it has stayed that way ever since. Most of your neighbors are Nomads or have plenty of Nomad friends, but for whatever reason, they choose to live away from the Aldecaldo camp in the Eastern Badlands.
+
+    You see convoys driving down the freeway all the time, heading out of Night City, and traveling off to parts unknown. That provides a unique perspective on life. You could pick up and leave anytime you want. You just need the will to explore the unknown.
+
+- name: "Playhouse"
+  kind: Studio Apartment
+  group: Homes
+  sub: Studio Apartment
+  at: [738, 1338]
+  in: West Wind Estate
+  short: |-
+    You live in West Wind Estate, in a building with a fair amount of television history – where they filmed the troubled reality show Playhouse, back in the Time of the Red. The landlord assured you when you moved in: they removed all of the secret cameras and replaced the murder elevator from the show’s finale with a new model.
+
+    Still, at night you can hear screams, somehow distant but close, and you’ve smelled the scent of blood, thick and heavy, in the elevator while riding it alone. It isn’t just you, either. Your neighbors complain about cold spots and strange voices whispering on their radios. On the other hand, the location is fantastic, and you qualify for half-off daytime entry to Playland by the Sea on weekdays (Friday and theme days excluded). That’s a big plus!
+
+- name: "Parkside Living"
+  kind: Studio Apartment
+  group: Homes
+  sub: Studio Apartment
+  at: [808, 1094]
+  in: Wellsprings
+  short: |-
+    You live on the border between Wellsprings and Downtown, in a building overlooking Corpo Plaza. When it opened, it overlooked the Hot Zone. It was deemed safe enough by the city to live in, and that was all the information you and the swaths of Night City University students living there needed to give it a go.
+
+    The college students love its off-campus appeal and its proximity to local upscale clubs and party spots, but their presence makes it feel like you’re living in a dorm during the school year.
+
+- name: "Dock 14 Studio Apartments"
+  kind: Studio Apartment
+  group: Homes
+  sub: Studio Apartment
+  at: [727, 1132]
+  in: Wellsprings
+  short: |-
+    You live in Wellsprings at the end of Dock 14, one dock away from Dock 13, and you suffer for it. William Maze, the local crackpot Fixer who runs his business out of Dock 13, has spent the last thirty years screwing over dangerous gangs (not to mention a variety of Edgerunners, Corporate security types, and the occasional cop). Because it’s Night City, nearly every week, there is another group outside, megaphones out, demanding retribution, violent or otherwise, ruining your life by proxy.
+
+    He’s never home to hear them, of course. What the hell is this guy’s problem? How can anyone live like this? Why does he have to live near you? Unfortunately, you’ve got no answers. Just the sound of autofire when you’re trying to sleep.
+
+- name: "Biotechnica Habitation Sphere Alpha"
+  kind: Corporate Conapt
+  group: Homes
+  sub: Corporate Conapt
+  at: [790, 1093]
+  in: Wellsprings
+  short: |-
+    You live in Wellsprings on the old Biotechnica Campus in a housing module inside a vast, domed greenhouse. You can walk to work freely via a tunnel, which got a lot longer when the offices moved to Corpo Plaza, but coming home from a late night out on the town is another story. Due to the rare plants in Habitation Sphere Alpha, entering the sphere requires a five-minute decontamination process after being outside in the polluted Night City atmosphere.
+
+    The air in the high-pressure decontaminator wreaks havoc on natural hair. Most of your coworkers have long since upgraded to Techhair.
+
+- name: "Continental Brands Vertical Neighborhood Concept: “Flavors of the World”"
+  kind: Corporate Conapt
+  group: Homes
+  sub: Corporate Conapt
+  at: [797, 1029]
+  in: Downtown
+  short: |-
+    You live Downtown, just a short walk from the Continental Brands Offices in a tower with an extremely confusing interior. Each floor is laid out like a small “exotic” world market location, with each conapt disguised as a storefront. The twisting hallways connecting them take the form of winding streets, complete with extraneous hallway features, such as scent vents and street vendor holograms, all deemed essential by Corporate for “atmosphere.”
+
+    Despite the confusing housing complex layout, “I got lost” is not considered a valid complaint for new hires showing up late to meetings.
+
+- name: "Danger Gal Housing Facility, aka “The Danger Zone”"
+  kind: Corporate Conapt
+  group: Homes
+  sub: Corporate Conapt
+  at: [724, 1008]
+  in: Downtown
+  short: |-
+    You live on the water Downtown in a sprawling Art Deco compound across the street from the Danger Gal Offices. Pink is the primary color of the interior, accented with pastel chartreuse, neon violet, black lights, and the glow of arcade machines. You’d think security would be on point, but your coworkers check in so many friends that every night feels like a Friday party.
+
+    Strange amenities like beanbag pits, firing ranges, manga nooks, free Kibble-cookie stations, Smash dispensers, and obstacle courses fill the common areas of the building, making it difficult to remember which facilities are on which floor. You swear, half the Piranhas crash here on a weekly basis.
+
+- name: "Militech Corporate Operatives Housing"
+  kind: Corporate Conapt
+  group: Homes
+  sub: Corporate Conapt
+  at: [802, 789]
+  in: Arasaka Waterfront
+  short: |-
+    You live on the Arasaka Waterfront in a highly defended building owned by Militech. This was the NorCal Military Base until Arasaka took it over, and yours is the one building they couldn’t get rid of. The rooms are spartan, but what furnishings they do contain are made with high-quality, nearly indestructible materials. It’s said the building could shrug off missile strikes. All guests must undergo a thorough security check before entering.
+
+    The cigar lounge on the third floor is always packed with top brass discussing strikes, counterstrikes, operations, and what they would have done differently in the Unification War, with a view of Arasaka’s docks. Living here is its own kind of security clearance.
+
+- name: "Network 54 Westbrook Private Acres"
+  kind: Corporate Conapt
+  group: Homes
+  sub: Corporate Conapt
+  at: [1082, 935]
+  in: North Oaks
+  short: |-
+    You live in a Network 54 Corporate-owned duplex in the scenic hills of North Oaks, from back when they were still called New Westbrook. You can’t walk to work, but the added privacy of the walls around your little community makes up for it. The stars that have to live in headquarters wish they could have this. Sometimes, they crash with their assistant (your neighbor) to escape the craziness and noise of the Network 54 building!
+
+    There are plenty of company-sponsored events in the community space, but attendance isn’t mandatory, so nobody shows up. Everyone’s either partying, resting, or working overtime to impress the boss – nobody you work with is stupid enough to throw away their precious off time for a pancake made by HR.
+
+- name: "Petrochem & SovOil Joint Temporary Housing Solution"
+  kind: Corporate Conapt
+  group: Homes
+  sub: Corporate Conapt
+  at: [882, 748]
+  in: Northside
+  short: |-
+    You live in Northside in hastily constructed corporate housing that has outlived the offices it was built for. The walls are so cheap the top layer scratches off when you lean against them. What’s worse is, thanks to the simultaneous destruction of both companies’ previous housing complexes back in the Time of the Red, you live in the same building as your bitter Corporate enemy. That’s disgusting, and management has been sending memos that proclaim the arrangement as “temporary” for thirty years.
+
+    In the meantime, you and your enemies have come to an understanding – they take the left elevator, and you take the right one – unless one breaks down, of course. The east tennis court is for Petrochem employees, and the west court is for SovOil. The jacuzzi on the roof is shared, but nobody is happy about it.
+
+- name: "Rocklin Augmentics Innovation Hub"
+  kind: Corporate Conapt
+  group: Homes
+  sub: Corporate Conapt
+  at: [1074, 1072]
+  in: Charter Hill
+  short: |-
+    You live in Charter Hill on the Rocklin Augmentics Campus in the Innovation Hub, where they’ve crammed you into a concept space designed to encourage “innovation and teamwork.” At least your conapt is nice. The building is primarily communal space, all hardly used, which is probably a waste.
+
+    How many computer labs do you need in your apartment building? Far fewer than what’s here is the answer. As for Maker Spaces? There’s at least one on every floor, ready to be used (and monitored by Corporate in case someone comes up with a breakthrough while off the clock) 24/7. Living here, it feels like management doesn’t understand not every Rocklin employee is an engineer. The engineers that you do know all love it, though. So, at least, they’re happy.
+
+- name: "Trauma Team Corporate Living Center"
+  kind: Corporate Conapt
+  group: Homes
+  sub: Corporate Conapt
+  at: [847, 1042]
+  in: Corpo Plaza
+  short: |-
+    You live in Corpo Plaza, in the Trauma Team Corporate Living Center, which is attached to the Trauma Team Tower by an extended access tunnel. The conapts are nice, if a little sterile. The fitness center is world-class and has an awesome smoothie machine (loaded with real fruit puree on special occasions!). You don’t know of any other Corporation that offers an in-building emergency care center for its employees either.
+
+    While not free, the therapy provided by the in-house specialist is excellent. They say it is also entirely confidential, although you can’t be sure. All of the doorknobs check your heart rate, after all – who knows what other data the building is collecting for the bosses?
+
+- name: "Ziggurat Corporate Terrace: “The Hanging Garden”"
+  kind: Corporate Conapt
+  group: Homes
+  sub: Corporate Conapt
+  at: [906, 995]
+  in: Downtown
+  short: |-
+    You live Downtown, in Ziggurat’s Corporate Terrace, slung on the underside of Ziggurat’s main headquarters. It’s a fantastic view of the water, but they sealed the windows shut years ago, after an employee suicide went viral on the Data Pool. Good news, though! You don’t have to commute to work since you’re already there.
+
+    Each door is equipped with a screen displaying its inhabitant’s Garden Patch. Ziggurat expects you to maintain your social media accounts with at least a modicum of effort to keep up with your neighbors. Stay connected, or you’ll fall behind.
+
+- name: "Zhirafa Office Park MicroVillage"
+  kind: Corporate Conapt
+  group: Homes
+  sub: Corporate Conapt
+  at: [957, 1186]
+  in: Arroyo
+  short: |-
+    You live in Arroyo in Zhirafa’s Office Park MicroVillage. This small area is designed to look like the colorful cargo container village to the south, on the roof of the Old Ironworks Building. However, behind each paint-splattered cargo door in your neighborhood is a well-appointed Corporate Conapt, not a dingy metal box.
+
+    Outside, you are much more likely to find an artisan latte than a cheap hot dog, but you’ll still pay a hot dog price. In your little Corporate village, the vendors discount luxury food and drink (but not your overall Lifestyle), especially the alcohol. Synthetic vodka is cheaper than bottled water in the MicroVillage. Things get a little rowdy at night, but a lot of business gets done – it all cancels out.
+
+# Where the roller derby squads skate (their texts are in derby-squads.yaml)
+
+- name: Warriors’ track
+  kind: Roller derby track
+  group: Sports
+  at: [1186, 1216]
+  in: Eastern Badlands
+  short: "Home of the Aldecaldo Warriors. A bout here takes all day, and most of it is the tailgate party."
+
+- name: McCartney Field Stadium
+  kind: Stadium
+  group: Sports
+  at: [842, 1000]
+  in: Downtown
+  short: "The one stadium in the city that still works. It’s almost always booked, with concerts and every kind of game. Night City’s Murderball team, the Nuke, plays here, and the Biotechnica Biohazards train here."
+
+- name: Cannons’ warehouse
+  kind: Roller derby track
+  group: Sports
+  at: [901, 1151]
+  in: Vista del Rey
+  short: "An abandoned warehouse, and home of the Combat Zone Cannons."
+
+- name: Billhooks’ container yard
+  kind: Roller derby track
+  group: Sports
+  at: [744, 1145]
+  in: Wellsprings
+  short: "Home of the Dockside Billhooks. The track is at the edge of the yard, and they sell their own homebrew."
+
+- name: Unicorns’ track
+  kind: Roller derby track
+  group: Sports
+  at: [1125, 1015]
+  in: North Oaks
+  short: "Home of the Executive Zone Unicorns. It’s the most polished track in the League, and some squads won’t skate on it."
+
+- name: D.V. Rambling Rose
+  kind: Drydocked ship
+  group: Sports
+  at: [737, 1117]
+  in: Wellsprings
+  short: "Fixie’s ship, permanently drydocked, and home of the Industrial Zone Skidz."
+
+- name: Mortarboards’ track
+  kind: Roller derby track
+  group: Sports
+  at: [744, 1108]
+  in: Wellsprings
+  short: "Home of the NCU Mortarboards. Bring the rulebook, because they will."
+
+- name: Playland by the Sea
+  kind: Amusement park
+  group: Entertainment
+  at: [702, 1321]
+  in: West Wind Estate
+  short: "The people who work here are the Pacifica Sea Shells, the current roller derby champions."
+
+- name: Roosters’ track
+  kind: Roller derby track
+  group: Sports
+  at: [1049, 1324]
+  in: Rancho Coronado
+  short: "Home of the Rancho Coronado Roosters. The ones with white faces and orange mohawks are the fans."
+
+- name: Trauma Team Tower
+  kind: Corporate tower
+  group: Corporations
+  at: [854, 1050]
+  in: Corpo Plaza
+  short: "Trauma Team’s building, and home of the Trauma Team Tower Sirens."
+
+- name: Whammers’ track
+  kind: Roller derby track
+  group: Sports
+  at: [908, 850]
+  in: Kabuki
+  short: "Home of the Watson Whammers, one of the two squads that started the League."
+
+- name: The Xanadu
+  kind: Arena and nightclub
+  group: Sports
+  at: [990, 943]
+  in: Japantown
+  short: "Home of the Woodland Park Muses, who throw parties here when they aren’t skating."

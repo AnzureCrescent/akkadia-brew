@@ -43,6 +43,18 @@
   text: |-
     SP7 Armor with no Armor Penalty.
 
+- name: Roller Derby Padding
+  group: plain-armor
+  where: Head or body
+  sp: 7
+  cost: 50
+  rarity: Costly
+  features: None
+  text: |-
+    Uniform padding for [roller derby](/cyberpunk/night-city/sports/roller-derby/) as determined by regulations established by the Night City Wonderland League. Head and Body are purchased separately.
+
+    Head or Body Armor with SP7. Always in a team’s specific colors.
+
 - name: Light Armorjack
   group: plain-armor
   where: Head or body

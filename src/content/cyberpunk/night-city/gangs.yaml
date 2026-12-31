@@ -2,6 +2,7 @@
 #   name:  the gang
 #   color: its colour on the map ("#d94f8a")
 #   turf:  one or more areas, each a list of [x, y] corners
+#   in:    its neighborhood, where its page lists it
 #   short: what the panel says (optional)
 # Its page, if it has one: src/content/docs/cyberpunk/night-city/gangs/<name>.md
 #
@@ -13,12 +14,14 @@
 
 - name: Death From Above
   color: "#b48cff"
+  in: Rancho Coronado
   turf:
     - [[1108, 1146], [1185, 1138], [1300, 1108], [1306, 1132], [1190, 1172], [1108, 1172]]
   short: People with wings who hit the convoys on the highway and the warehouses beside it, and are gone before anyone shoots straight.
 
 - name: The Gears
   color: "#e8a33d"
+  in: Arroyo
   turf:
     - [[985, 1120], [1062, 1140], [1078, 1200], [1052, 1236], [968, 1232], [944, 1204], [972, 1172]]
   short: Most people never meet one of them in person, only their drones. They settle where there’s plenty of electricity, and they don’t like to move.
