@@ -1561,6 +1561,43 @@
   text: |-
     Everyone loves a camera. They’re how we record memories to relive later and to share with friends and family. How much better would it be if your camera could move on its own and record your memories for you? That’s the idea behind the Concept Mechanics Observer. The Observer is a flying drone with four rotors and a powerful camera capable of recording high quality sound and video. You can control your Observer directly via an Agent, seeing everything it sees on your screen, or you can tell it to fly around you, recording whatever you tell it to. Just be careful! Your local or Corporate government might have rules about where you can fly your Observer and what you can record! You don’t want to break any rules!
 
+- name: Transporter
+  group: general
+  maker: Concept Mechanics
+  core: Agent Drone
+  move: 6
+  movement: Air
+  battery: 8
+  sdp: 15
+  sp: 0
+  summary: A flying delivery drone with gripping arms and a friendly set of beeps.
+  versions:
+    - name: Factory
+      cost: 2000
+      free: 0
+      text: A large flying drone with four rotors and a set of gripping arms. It runs from your Agent, so it stops where it is when it goes out of range.
+      upgrades:
+        - name: Manipulators
+          text: Its gripping arms. They can carry up to 50 kg.
+        - name: Semi-Autonomous
+          text: Its Auto mode. It follows orders with several steps, such as picking up a package, dropping it off and coming back.
+        - name: Observation Camera
+          text: It sees with it, like any drone. Takes no Upgrade Slot.
+  text: |-
+    Chances are, you’ve seen the Concept Mechanics Transporter flying around the city, industriously carrying packages and delivering them safely to customers. Fast, agile, and strong, the Transporter is perfect for replacing inefficient delivery personnel and automating the shopping process.
+
+    Which would you prefer? A human delivery driver who can get distracted or angry and break your packages? Or a perfectly engineered drone that delivers what you ordered with a friendly set of beeps?
+
+    **Linking it.** When you buy a Transporter, it’s linked to an Agent. Linking it to a new Agent takes 5 uninterrupted minutes, and both Agents must stay within 6 m/yds of the drone.
+
+    **Countering it.** It works as with [any other drone](/cyberpunk/drones/rules/#countering-a-drone). If you Counter it, you can make it release any package it’s holding, and you can link it to a new Agent with an Action.
+
+    **Modes.** It has three, and switching between them doesn’t take an Action:
+
+    - **Standby:** it stays where it is and waits.
+    - **Auto:** it follows the orders you gave it by itself, as long as you’re connected to it.
+    - **Direct Control:** you [control it](/cyberpunk/drones/rules/#controlling-a-drone) yourself.
+
 - name: Mandroid
   group: general
   maker: Zhirafa

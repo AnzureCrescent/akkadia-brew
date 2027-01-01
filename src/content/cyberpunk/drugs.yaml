@@ -127,6 +127,19 @@
   secondary: |-
     If the user wasn’t addicted, they are now. Unless under the Primary Effect of Haste, the user takes a -2 to MOVE and Initiative rolls. While not experiencing the Primary Effect during addiction, the user feels lethargic and slow.
 
+- name: Hook
+  cost: 10
+  rarity: Cheap
+  lasts: N/A
+  dv: 21
+  summary: Nothing, but you’ll want more
+  lore: |-
+    An ultra-cheap, useless drug. Easy to synthesize from many things, this drug is available in many forms and it does nothing special.
+  primary: |-
+    Nothing special.
+  secondary: |-
+    If the user wasn’t already addicted to Hook, they are now. While addicted, there are withdrawal symptoms, and the user craves it frequently.
+
 - name: Immunoblockers
   cost: 100
   rarity: Premium
@@ -196,6 +209,19 @@
     The user takes 1 point of Humanity Loss.
 
     If the user wasn’t already addicted to Prime Time, they are now. While addicted, their COOL is lowered by 2 points unless the user is currently experiencing the Primary Effect of Prime Time.
+
+- name: QiZi
+  cost: 20
+  rarity: Everyday
+  lasts: 6 hours
+  dv: 17
+  summary: "+3 to art and music"
+  lore: |-
+    Sold in glitzy foil packets that contain a single hit, this unsuccessful attempt at a pharmaceutical covers its losses on the streets. Makes you feel fuzzy, see some pretty colors, and only get a little dizzy.
+  primary: |-
+    For the duration of the Primary Effect, the user has +3 to the following Skills: Paint/Draw/Sculpt and Play Instrument.
+  secondary: |-
+    If the user wasn’t already addicted to QiZi, they are now. While addicted, unless the user is currently experiencing the Primary Effect of QiZi, they have -3 to the following Skills: Paint/Draw/Sculpt and Play Instrument.
 
 - name: Roid
   cost: 50

@@ -1460,6 +1460,8 @@ export const collections = {
 			type: z.enum(['gloves-melee', 'thrown-melee', 'light-melee', 'medium-melee', 'heavy-melee', 'very-heavy-melee', 'plasmatic-revolvers', 'long-barreled-pistols', 'medium-pistols', 'heavy-pistols', 'very-heavy-pistols', 'smgs', 'heavy-smgs', 'shotguns', 'assault-rifles', 'sniper-rifles', 'bows', 'crossbows', 'grenade-launchers', 'rocket-launchers', 'heavy-machine-guns', 'light-machine-guns', 'railguns']),
 			/** Its manufacturer, when its name doesn't say it. */
 			maker: text.optional(),
+			/** The same gun under another name. */
+			aka: text.optional(),
 			/** A file in src/assets/weapons/. */
 			picture: text.optional(),
 			alt: text.optional(),

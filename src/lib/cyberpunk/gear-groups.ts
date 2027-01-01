@@ -6,7 +6,7 @@ export const GEAR_GROUPS = [
 	'phones-and-radios',
 	'agents',
 	'computers-and-chips',
-	'spying-and-disguises',
+	'spying-and-stealth',
 	'gambling-and-cons',
 	'detectors-radar-and-jamming',
 	'security-and-break-ins',

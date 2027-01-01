@@ -36,6 +36,17 @@
 
     **Sandevistan:** Upon Activation, the user is immediately placed at the top of the Initiative Queue for the duration of the effect. If multiple users activate Sandevistan, they are placed in order of their Initiative Scores.
 
+- name: Ozukumi
+  fits: [Cybercortex]
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  text: |-
+    A set of data lines to boost cognition.
+
+    **Cybercortex Enhancement.** You have +1 to all INT based Skill Checks, on top of the INT the Cybercortex gives you.
+
 - name: Low-Impedance Cable
   fits: [Interface Plugs, High Speed Interface Plugs, Neuroport]
   cost: 500

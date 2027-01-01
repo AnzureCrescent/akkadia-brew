@@ -4,6 +4,24 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2027-01-01
+  system: cyberpunk
+  title: The Transporter
+  link: /cyberpunk/drones/catalogue/#transporter
+  note: "Concept Mechanics’ delivery drone is in the catalogue for 2,000eb. It carries up to 50 kg and follows your orders by itself, but don’t get more than 25 m/yds away from it."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: Gear for spies and thieves
+  link: /cyberpunk/gear/#spying-and-stealth
+  note: "Two microphones to listen from far away, a headset nobody hears, a Ghostsuit, uniforms to walk in through the front door, and copies of somebody’s hand or eye. The scanners for those are apps. There’s also a tube that eats through walls, a perfume for your cons, and a chip that puts subtitles in your eye."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: A shovel, a cloak and two bad ideas
+  link: /cyberpunk/drugs/#hook
+  note: "Two new drugs, QiZi and Hook, and one of them does nothing. There are also three Programs, Grounded Ports for your Cyberdeck, the Vampyre Cloak, some cheap gear, the Arasaka BA20 and four things to hit people with, like the Kazewokiru. The Cybercortex has an enhancement, the Ozukumi, and the Blood Pump works while you’re Mortally Wounded."
+
 - date: 2026-12-31
   system: cyberpunk
   title: Two underbarrels and a speargun

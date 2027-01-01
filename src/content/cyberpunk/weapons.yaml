@@ -3,6 +3,7 @@
 #   name:        the weapon
 #   type:        the group it shows in (WEAPON_TYPES in src/lib/cyberpunk/weapons.ts)
 #   maker:       its manufacturer, when its name doesn’t say it (optional)
+#   aka:         another name for the same gun (optional)
 #   picture:     a .webp in src/assets/weapons/, with what it shows in alt: (optional: without one the text takes its place)
 #   credit:      where the picture is from, like Art from Cyberpunk 2077 (optional)
 #   lore:        its description, in italics under the name (a blank line starts a paragraph; optional)
@@ -178,6 +179,22 @@
 
     More outfits cost 20eb (Everyday) or 50eb (Costly) each, depending on how much collectors want them.
 
+- name: Featherduster
+  type: light-melee
+  lore: |-
+    A bundle of synthetic feathers designed to clean.
+  cost: 20
+  rarity: Everyday
+  class: Light Melee Weapon
+  skill: Melee Weapon
+  damage: None
+  rof: 2
+  hands: 1
+  conceal: true
+  features: "-4 to see for whoever you hit in the head * Can be dusted with poison"
+  text: |-
+    It deals no damage. If you hit a target in the head with an Aimed Shot, a cloud of dust gives them a -4 penalty to all Checks based on sight, until they use an Action to wipe the dust off their eyes. You can also dust it with poison.
+
 - name: Pepper Spray
   type: light-melee
   cost: 50
@@ -194,6 +211,22 @@
     It deals no damage. A target with meat eyes that you hit has to beat a DV13 Resist Torture/Drugs Check, or they suffer the Damaged Eye Critical Injury (see CP:R page 188) for the next minute, without its Bonus Damage.
 
     After 8 attacks it’s empty and doesn’t work as a weapon anymore.
+
+- name: Scalpel
+  type: light-melee
+  lore: |-
+    Average quality steel blade designed to be held in one hand and used for surgery. Decently effective as a weapon in the right hands. Sanroo makes a pink one with a cat’s bell as a pommel.
+  cost: 50
+  rarity: Costly
+  class: Light Melee Weapon
+  skill: Melee Weapon
+  damage: 1d6
+  rof: 2
+  hands: 1
+  conceal: true
+  features: "+1 to Surgery while you hold it"
+  text: |-
+    You have +1 to Surgery Checks while you’re holding it.
 
 - name: Scav Torch
   type: light-melee
@@ -249,6 +282,22 @@
     Anyone you hit twice with it in the same Turn has to beat a DV15 Cybertech Check. If they fail, the GM chooses two pieces of their cyberware to stop working for a minute. A Cyberlimb that stops working is like a dismembered meat limb, but it still hangs loosely.
 
     Each of those Checks spends one of the 8 charges in its battery pack, which recharges in 1 hour, and another one is 50eb (Costly). With no charges it still works as a Medium Melee Weapon.
+
+- name: Foxhole Shovel
+  type: medium-melee
+  lore: |-
+    A military shovel that can be used for digging small holes in the field, or for cutting with its edge. Other than that, it’s a decent weapon.
+  cost: 100
+  rarity: Premium
+  class: Medium Melee Weapon
+  skill: Melee Weapon
+  damage: 2d6
+  rof: 2
+  hands: 1
+  conceal: false
+  features: "It’s a shovel"
+  text: |-
+    You can dig small holes with it.
 
 - name: Hello Cutie Thundercat Bat
   type: medium-melee
@@ -474,6 +523,23 @@
     If its damage would take the target under 1 HP, they’re left Unconscious at 1 HP instead.
 
     Its crook makes your Aimed Shots better. If you aim for something the target is holding and your damage gets through their armor, what they drop lands 6 m/yds away from them. If you aim for a leg and your damage gets through, they suffer the Torn Muscle Critical Injury as well as the Broken Leg, without the Bonus Damage. If you aim for the head, any hit lets you roll 1d4, even if no damage gets through, and on a 4 their head armor comes off, if it can be removed.
+
+- name: Kazewokiru
+  type: heavy-melee
+  maker: Arasaka
+  lore: |-
+    High quality Arasaka-made katana, with a beautiful gold inlay on dark steel.
+  cost: 1000
+  rarity: V. Expensive
+  class: Heavy Melee Weapon
+  skill: Melee Weapon
+  damage: 3d6
+  rof: 2
+  hands: 1
+  conceal: false
+  features: Evade a melee attack to attack once more
+  text: |-
+    The first time in a Round that you evade an opponent’s attack with a Medium Melee Weapon or a heavier one, you can attack once more with this weapon, for its normal 3d6 damage.
 
 - name: Kendachi Mono-Guard
   type: heavy-melee
@@ -4532,6 +4598,7 @@
 
 - name: Arasaka Rapid Assault
   type: shotguns
+  aka: Arasaka Nouveau Assault 12
   lore: |-
     As the 4th Corporate War dragged on and resources grew limited, Arasaka was forced to reengineer its Rapid Assault Shotgun to save on costs. The newer model issued to field troops cut down on the rate of fire, making the name a lie. It was still better than something by GunMart, though.
   cost: 500
@@ -6357,6 +6424,23 @@
   reload: 2 Actions, over 2 Turns
   conceal: false
   features: BODY 11 or higher * Reloaded in 2 Turns
+
+- name: Arasaka BA20 20mm
+  type: sniper-rifles
+  lore: |-
+    Repackaged Barrett-Arasaka 20mm. A trusty sniper, old stock retrofitted to take standard mags.
+  cost: 1000
+  rarity: V. Expensive
+  class: Sniper Rifle
+  skill: Shoulder Arms
+  range: Sniper Rifle
+  damage: 4d6
+  capacity: 4
+  rof: 2
+  hands: 2
+  conceal: false
+  slots: 3
+  features: ROF 2
 
 - name: Arasaka Light 20mm
   type: sniper-rifles

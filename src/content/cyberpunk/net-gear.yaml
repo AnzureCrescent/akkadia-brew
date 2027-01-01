@@ -277,6 +277,15 @@
   text: |-
     Cyberdeck Hardware. While installed, whenever a [Sabertooth](#sabertooth) Black ICE installed on your Cyberdeck destroys a program, until you Jack Out, the damage dealt by that Sabertooth increases by 1d6. Takes 2 Hardware Option Slots.
 
+- name: Grounded Ports
+  group: hardware
+  cost: 50
+  rarity: Costly
+  slots: 1
+  summary: Lose your Cyberdeck instead of taking the damage of an unsafe Jack Out.
+  text: |-
+    Your I/O is grounded in your Cyberdeck. Upon unsafely Jacking Out, if you would take damage from the Effect of an undefeated Black ICE, you may choose instead to destroy your currently connected Cyberdeck beyond repair, along with any Hardware installed in it.
+
 - name: Hangry Hangry Dragon
   group: hardware
   cost: 500
@@ -389,6 +398,20 @@
   text: |-
     Increase all [Cloak](/cyberpunk/netrunning/interface-abilities/#cloak) Checks you make by +2 as long as this Program remains Rezzed.
 
+- name: Reading Light
+  group: booster-programs
+  cost: 20
+  rarity: Everyday
+  slots: 1
+  class: Booster
+  atk: 0
+  def: 0
+  rez: 7
+  icon: A flashlight floating gently up and down at eye level.
+  summary: "+2 to your Eye-Dee Checks."
+  text: |-
+    Increases all [Eye-Dee](/cyberpunk/netrunning/interface-abilities/#eye-dee) Checks you make by +2 as long as this Program remains Rezzed.
+
 - name: See Ya
   group: booster-programs
   cost: 20
@@ -416,6 +439,20 @@
   summary: +2 to your Speed.
   text: |-
     Increases your Speed by +2 as long as this Program remains Rezzed.
+
+- name: Staff of Storms
+  group: booster-programs
+  cost: 100
+  rarity: Premium
+  slots: 1
+  class: Booster
+  atk: 0
+  def: 0
+  rez: 7
+  icon: A wizard’s staff that gently crackles with electricity as it’s held. Someone had a lot of fun programming this one.
+  summary: "+2 to your Attack Checks."
+  text: |-
+    Increases all Attack Checks you make by +2 as long as this Program remains Rezzed. Only 1 copy of this Program can be running at a time.
 
 - name: Worm
   group: booster-programs
@@ -474,6 +511,20 @@
   summary: Stops the first brain damage from a Non-Black ICE Program.
   text: |-
     Stops the first successful Non-Black ICE Program Effect from dealing brain damage. After stopping this damage, the Shield Derezzes itself. Only 1 copy of this Program can be running at a time. Each copy of this Program can only be used once per Netrun.
+
+- name: Spike
+  group: defender-programs
+  cost: 100
+  rarity: Premium
+  slots: 1
+  class: Defender
+  atk: 0
+  def: 0
+  rez: 7
+  icon: A spiked ball of glass around the Netrunner.
+  summary: "2d6 REZ to the first Black ICE that attacks you."
+  text: |-
+    When a Black ICE Program attacks you while this Program is Rezzed, it does 2d6 REZ to that Black ICE Program, and then this Program Derezzes itself. Only 1 copy of this Program can be Rezzed per Netrun.
 
 # Programs: Attackers
 

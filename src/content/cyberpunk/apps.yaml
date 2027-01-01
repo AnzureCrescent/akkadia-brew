@@ -116,6 +116,40 @@
   lore: The Ziggurat City Database is a passion project of Vice President of User Experience and party legend Bastion D. Fashion. Rumor has it they made use of their wide range of carousing contacts to gather the information needed to fill the database through allegedly illicit means. The City Database is a one-stop shop for information about whatever city you are in at the time. From restaurants to concerts to sex workers, it covers it all. Each Ziggurat City Database covers a single city and must be purchased separately.
   text: Owning a Ziggurat City Database for a given city gives the user a +1 bonus to all Local Expert Skill Checks related to the communities and neighborhoods making up that city.
 
+- name: Handprint Scanner
+  group: find
+  cost: 20
+  rarity: Everyday
+  look: [condensed, '#d8c3a5', '#3b1f14']
+  summary: Record somebody’s handprint, from the hand or from what they touched
+  lore: To make a Handprint Glove, you need a record of someone’s handprint. With your Agent, it’s duck soup. That means easy, kid. You can scan the hand itself, or blow some fine particulate matter onto prints left behind on a smooth surface, and scan that instead.
+  text: |-
+    To record someone’s handprint directly, the user must be in Melee Range and do nothing but scan a target’s exposed hand (palm side) with the App for 9 seconds (3 Rounds). This time need not be consecutive.
+
+    Scanning a target for a Round is an Action and requires the user to succeed at a DV13 Brawling Check. If the target is unconscious, bound, or otherwise unable to move, the user succeeds at this Check automatically.
+
+    The user can also scan prints left behind on smooth surfaces. If the print in question is complete (the whole hand pressed down on a surface), this only requires one scan. Otherwise, the user must compile the target’s handprint from at least five different prints.
+
+    Each time the user scans a print, they must succeed at a DV13 Criminology Check to capture it for use.
+
+    With the handprint, a Tech can make you a [Handprint Glove](/cyberpunk/gear/#handprint-glove).
+
+- name: Retina Scanner
+  group: find
+  cost: 50
+  rarity: Costly
+  look: [exo, '#3a0d12', '#ff8a7a']
+  summary: Record the pattern of somebody’s eye
+  lore: Of course, to make a Retina Lens, you need a retinal pattern first. Back in the day, you needed an expensive, specialized device to scan someone’s eye. Now, you just need an app and an Agent.
+  text: |-
+    To record someone’s retinal pattern, the user must be in Melee Range and do nothing but scan a target’s exposed eye with the App for 15 seconds (5 Rounds). This time need not be consecutive.
+
+    Scanning a target for a Round is an Action and requires the user to succeed at a DV13 Brawling Check. If the target is unconscious, bound, or otherwise unable to move, the user succeeds at this Check automatically.
+
+    Users with [Internal Agents](/cyberpunk/cyberware/cyberaudio/#internal-agent) can record retinal patterns, so long as they also have [MicroVideo](/cyberpunk/cyberware/cyberoptics/#microvideo) installed in a Cybereye or [Smart Glasses](/cyberpunk/armor/#smart-glasses).
+
+    With the pattern, a Tech can make you a [Retina Lens](/cyberpunk/gear/#retina-lens).
+
 # Get better at something
 
 - name: Abacus Canvas

@@ -378,7 +378,7 @@
   attacks:
     - { name: Brawling Attack, base: 5, rof: 2, dmg: 1d6 }
   skills: Acting 12, Athletics 14, Basic Tech 8, Brawling 5, Evasion 12, Human Perception 10, Perception 12, Pickpocket 10, Stealth 12
-  cyberware: Cybereye with MicroVideo and TeleOptics, Cyberaudio Suite with Internal Agent and TUp (Internal) Parabolic Microphone (Going Quiet DLC, page 7)
+  cyberware: Cybereye with MicroVideo and TeleOptics, Cyberaudio Suite with Internal Agent and TUp (Internal) [Parabolic Microphone](/cyberpunk/gear/#parabolic-microphone)
   summary: Films and listens from far away, and picks pockets.
   text: Caw caw
 

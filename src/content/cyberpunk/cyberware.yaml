@@ -478,7 +478,7 @@
   borgware: true
   install: Hospital
   cost: 1000
-  rarity: V. Expensive
+  rarity: Expensive
   hl: 4d6
   summary: Host an Imp, Efreet or Balron in a built-in Cyberdeck. Full Body Conversions only.
   text: |-
@@ -813,6 +813,22 @@
   summary: Feel motion within 20 m/yds through a surface.
   text: |-
     **Chipware.** While installed into a Chipware Socket, it boosts the user's sense of touch, allowing them to detect motion within 20m/yds of them, as long as their hand is touching a surface. While in use as a motion detector, that hand can't be used to do anything else. **Requires [Chipware Socket](#chipware-socket).**
+
+- name: Translation Chip
+  type: chipware
+  install: N/A
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: Subtitles in your eye for any language you hear or read.
+  text: |-
+    Raven Microcyb just released these swanky things onto the market. Real-time translation devices. As you see or hear words, the chip translates into the language of your choice and projects that text onto your Chyron.
+
+    **Chipware.** Any words in a language heard or read by the user are translated into a pre-chosen language and displayed on their Chyron as subtitled text in real time.
+
+    At the GM’s discretion, uncommon “dead” languages or languages and dialects spoken by small and/or isolated population groups aren’t translatable by the chip.
+
+    Translation of slang terms is hit or miss, as language evolves faster than Raven Microcybernetics can push out updates. The Translation Chip does not allow the user to speak any additional languages. **Requires [Chipware Socket](#chipware-socket) and [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron).**
 
 - name: David’s Experimental Sandevistan
   type: speedware
@@ -1487,9 +1503,9 @@
   cost: 1000
   rarity: V. Expensive
   hl: 4d6
-  summary: Medware. Heal HP equal to your BODY, once per day.
+  summary: Medware. Heal HP equal to your BODY once per day, even Mortally Wounded.
   text: |-
-    **Internal Body Cyberware. Medware.** Once per day, as an Action, you can activate this Cyberware to inject yourself with a cocktail of nanite-assisted platelets. If you are not Mortally Wounded, you immediately heal an amount of HP equal to your BODY. If you have a Biomonitor, you can program the Blood Pump to automatically inject you, when you receive a Critical Injury or become Seriously Wounded. Only 1 piece of Medware can be installed at a time.
+    **Internal Body Cyberware. Medware.** Once per day, as an Action, you can activate this Cyberware to inject yourself with a cocktail of nanite-assisted platelets. You immediately heal an amount of HP equal to your BODY, even if you are Mortally Wounded. If you have a Biomonitor, you can program the Blood Pump to automatically inject you, when you receive a Critical Injury or become Seriously Wounded. Only 1 piece of Medware can be installed at a time.
 
     Once used, the Blood Pump automatically synthesizes another dose of platelets in 24 hours. You can only benefit from one use of Blood Pump per day.
 
@@ -2195,6 +2211,18 @@
     **External Body Cyberware. Skin Weave.** The user’s body and head are armored at SP 7. Your SP in any location is determined by your highest source of SP in that location. Additionally, whenever your armor is ablated in a location, all sources of SP in that location are ablated at the same time.
 
     After 10 minutes without strenuous activity, nanomachines present repair both the body and head location of the FleshWeave to full SP.
+
+- name: Vampyre Cloak
+  type: external
+  install: Clinic
+  cost: 500
+  rarity: Expensive
+  hl: 2d6
+  summary: A cloak like bat wings that takes 20 m/yds off a fall.
+  text: |-
+    This cloak doesn’t just look good! It has a bat wing-like skeletal structure that slows you down when you fall.
+
+    **External Body Cyberware.** When you fall, take 20 m/yds off the distance before you work out the falling damage.
 
 - name: Artificial Shoulder Mount
   type: arm-foundation

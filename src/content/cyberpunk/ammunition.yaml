@@ -441,7 +441,7 @@
   lore: |-
     Take the tube of an arrow, or the core of a shell of some kind, hollow it out, and pack it full of a highly corrosive, solids-eating substance that splats on impact, and you have a projectile that even the thickest megacorp walls can’t stop. Shame about losing direct lethality, though.
   text: |-
-    When firing this Ammunition, you deal no damage with your Attack. However, when this Ammunition hits Cover (and only Cover), it coats the Cover in modified Binary Compound (Going Quiet DLC). For the next 9 seconds (3 Rounds), the hit Cover suffers 6d6 damage per Round. If the Cover is layered, this Ammunition only eats the first layer. For Grenades, this ammunition only explodes in a 6 m by 6 m (3 by 3 squares) area.
+    When firing this Ammunition, you deal no damage with your Attack. However, when this Ammunition hits Cover (and only Cover), it coats the Cover in modified [Binary Compound](/cyberpunk/gear/#binary-compound). For the next 9 seconds (3 Rounds), the hit Cover suffers 6d6 damage per Round. If the Cover is layered, this Ammunition only eats the first layer. For Grenades, this ammunition only explodes in a 6 m by 6 m (3 by 3 squares) area.
 
 - name: EMP Ammunition
   group: smoke-acid-and-emp

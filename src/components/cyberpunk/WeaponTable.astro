@@ -38,6 +38,7 @@ const weapons = (await getWeapons(Astro.props.type)).map((w) => {
 	// One array per line of the block. The fields a weapon doesn't have are left out.
 	const numbers: Field[][] = [
 		[['Cost', prices.map((p) => `${eb(p.cost)} (${p.rarity.replace('V.', 'Very')})`).join(', or ')], ...(w.maker ? [['Manufacturer', w.maker] as Field] : [])],
+		...(w.aka ? [[['Also known as', w.aka] as Field]] : []),
 		[['Class', w.class], ['Skill', w.skill], ['Range', w.range]],
 		[['Damage', w.damage], ['Capacity', w.capacity], ['ROF', w.rof], ['Hands', w.hands]],
 		[...(w.body ? [['Minimum BODY', w.melee || typeof w.body !== 'number' ? w.body : `${w.body}, unless mounted`] as Field] : []), ...(w.reload ? [['Reload', w.reload] as Field] : [])],

@@ -193,10 +193,10 @@
 
     Cheap/Everyday: 1 Hour. Costly: 6 Hours. Premium: 1 Day. Expensive: 1 Week. Very Expensive: 2 Weeks.
 
-# Spying and disguises
+# Spying and stealth
 
 - name: Binoculars
-  group: spying-and-disguises
+  group: spying-and-stealth
   cost: 50
   rarity: Costly
   summary: See things two or three times bigger
@@ -204,7 +204,7 @@
     You look through them. They double or triple the size of what you are seeing.
 
 - name: Audio Bug
-  group: spying-and-disguises
+  group: spying-and-stealth
   cost: 50
   rarity: Costly
   summary: Listen in from up to 300 m/yds away
@@ -214,15 +214,49 @@
     The Audio Bug’s signal can be tuned in using a [Radio Scanner/Music Player](#radio-scanner-music-player) for remote listening from up to 300 m/yds away. The bug’s frequency can also be scrambled, requiring a [Scrambler/Descrambler](#scrambler-descrambler) to decode the signal before it can be heard on a Radio Scanner/Music Player. The bug has a 7-day battery life. It can be hidden using a Conceal/Reveal Object Check. Finding the exact location of the bug requires beating the roll with a Conceal/Reveal Object Check or using a [Bug Detector](#bug-detector) (no roll needed), when within 2 m/yds of the bug.
 
 - name: Audio Recorder
-  group: spying-and-disguises
+  group: spying-and-stealth
   cost: 100
   rarity: Premium
   summary: Records up to 24 hours of audio
   text: |-
     Device records up to 24 hours of audio before its output fills up a standard [Memory Chip](#memory-chips) stored in the device.
 
+- name: Laser Microphone
+  group: spying-and-stealth
+  cost: 100
+  rarity: Premium
+  summary: Listen through a window from up to 300 m/yds away
+  lore: |-
+    A surprising number of buildings in Night City still have glass windows. Don’t know why. Those things are a security hazard and outside ain’t that glam, anyway.
+  text: |-
+    Laser Mics generate a beam of amplified light (aka a laser) that can be aimed at a pane of glass up to 300 m/yds away. Once the beam is set, the device reads the vibrations in the window caused by sound in the room beyond, then translates them into audible noise and conversation for its user.
+
+    The Microphone’s laser is normally invisible but can be seen if it travels through mist, smoke, fog, or similar substances. Laser Mics can read vibrations from Thin Bulletproof Glass but not Thick Bulletproof Glass.
+
+- name: Parabolic Microphone
+  group: spying-and-stealth
+  cost: 100
+  rarity: Premium
+  summary: Hear what’s up to 30 m/yds away as if you were next to it
+  lore: |-
+    A classic, beloved by private dicks who specialize in divorce cases. Set up shop across the street, then record the cheaters talking dirty while they feed each other fruity SCOPballs at a local cafe.
+  text: |-
+    Parabolic Microphones amplify sound coming from a specific direction, allowing the user to hear from up to 30 m/yds away as if they were directly next to the source.
+
+- name: Zetatech Tank Commander Headset
+  group: spying-and-stealth
+  cost: 100
+  rarity: Premium
+  summary: Talk on your Agent or radio without anyone hearing it
+  lore: |-
+    When you’re trying for a clean sneak, sound’s your enemy. Nothing like having your radio squawk when you’re hiding under a desk, waiting for a mark to walk away. Grab a stealth headset. Throat mic picks up sub-vocals, so they won’t hear your voice. Earbud cancels noise, so they won’t hear your mate’s voice, either. Zetatech makes the best one, in my humble.
+  text: |-
+    A wrap-around throat microphone and attached earbud that can be linked wirelessly to any [Agent](#agent) or [radio](#radio-communicator).
+
+    Detecting sound going into or coming out of a Stealth Headset is impossible without some form of [Amplified Hearing](/cyberpunk/cyberware/cyberaudio/#amplified-hearing).
+
 - name: Video Camera
-  group: spying-and-disguises
+  group: spying-and-stealth
   cost: 100
   rarity: Premium
   summary: Records up to 12 hours of video and audio
@@ -230,7 +264,7 @@
     When held in a hand, user can record up to 12 hours of video and audio before its output fills up a standard [Memory Chip](#memory-chips) stored in the device.
 
 - name: Homing Tracer
-  group: spying-and-disguises
+  group: spying-and-stealth
   cost: 500
   rarity: Expensive
   summary: Follows a tracer up to 1 mile away
@@ -238,7 +272,7 @@
     Device can follow a linked tracer up to 1-mile away. Comes with a free button sized linked tracer. Replacement linked tracers are 50eb.
 
 - name: "3D Mask Printer"
-  group: spying-and-disguises
+  group: spying-and-stealth
   cost: 1000
   rarity: V. Expensive
   summary: Prints a mask of anybody’s face
@@ -247,8 +281,87 @@
   text: |-
     Each mask’s worth of nanopaste costs 50eb (Costly). Designing the mask’s face to perfectly match someone else’s requires possessing photographs of the other person, 30 minutes of time beating a DV15 Paint/Draw/Sculpt Check. On a failure, the time is wasted. Printing the mask takes another 30 minutes. When worn, anyone of similar size, stature and sex can pass off as said person if they can mimic the person’s voice. Wearing the mask gives you +2 on Acting Checks made to impersonate that person.
 
+- name: Professional Disguise Kit
+  group: spying-and-stealth
+  cost: 100
+  rarity: Premium
+  summary: "+2 to Personal Grooming to look like someone else"
+  lore: |-
+    Changing your mug is essential in this line of work, and that requires a good disguise kit. The technology has changed over the years, but it’s all still make-up, padding, and RealSkinn™ prosthetic appliances. Sure, you can spring for Biosculpting, but that eats into your budget fast.
+  text: |-
+    Using a Professional Disguise Kit adds a +2 bonus to Personal Grooming Checks to appear as someone else.
+
+    There are limits to how far an appearance can change without Biosculpting or expensive special effects. No Disguise Kit can add or subtract more than a few inches from your height or fake five extra, fully functional cybereyes in your forehead.
+
+- name: Branded Jumpsuit
+  group: spying-and-stealth
+  cost: 50eb to 1,000eb
+  rarity: Costly
+  summary: The uniform of whoever works there, so nobody looks at you twice
+  lore: |-
+    Forget Ghostsuits. The easiest way to keep invisible in most surroundings is to look like you belong. Get the right color jumpsuit fitted with the proper patches, and most people won’t even give you a second peep.
+  text: |-
+    A jumpsuit or similar uniform identical to those worn by a specific organization’s construction, janitorial, food service, or other crew members. The cost depends on the security of the organization.
+
+    | Security | Example | Cost |
+    | --- | --- | --- |
+    | Low Security | Convenience store | 50eb |
+    | Moderate Security | Construction site or hospital | 100eb |
+    | High Security | Smaller Corporation | 500eb |
+    | Extreme Security | Megacorporation | 1,000eb |
+
+- name: Militech M97 Ghostsuit
+  group: spying-and-stealth
+  cost: 5000
+  rarity: Luxury
+  summary: Hides you from every kind of sight while you don’t move. No armor with it
+  lore: |-
+    This sort of thing ain’t for me, but I know snipers and a few thieves who swear by it. Ghostsuits are full-body coveralls incorporating liquid crystal displays, fiber-optic digitization systems, and mini-camera technology. It scans your surroundings, then changes to match it and make you as close to invisible as modern science can manage.
+  text: |-
+    When the user remains still for 1 minute (20 Rounds), they can activate a cloak that hides them from all visual senses, including Low Light/Infrared/UV, unless the perceiver succeeds at a DV17 Perception Check.
+
+    Activating the Cloak does not require an Action. The cloak is deactivated automatically if the user moves further than 2 m/yds (1 square) within 3 seconds (1 Round).
+
+    You can’t wear armor with a Ghostsuit.
+
+- name: Concealment Sleeve
+  group: spying-and-stealth
+  cost: 500
+  rarity: V. Expensive
+  summary: Cyberware scanners read your cyberlimb as meat
+  lore: |-
+    You’ve got to sneak into a Corporate joint and extract a target. For that, you’ll need weapons and tools. You might be thinking, if the gear’s inside my chrome, security will miss it, right? Wrong! Plenty of Corps shell out for cyberware detectors at the front door. There’s a solution, though. Find a Tech with the right skills, and they’ll fit a Concealment Sleeve over your cyberlimb. Then you can walk through with no problem.
+  text: |-
+    A special sleeve, fitted over a cybernetic limb, containing ultra-thin emitters wrapped in sculpted RealSkinn™. When wearing a Concealment Sleeve, a user’s cyberlimb reads as biological to a cyberware scanner.
+
+    Each sleeve must be custom-fitted to a specific cyberlimb. Once fitted, a sleeve cannot be adjusted to work for any other limb.
+
+- name: Handprint Glove
+  group: spying-and-stealth
+  cost: 500
+  rarity: V. Expensive
+  summary: Fools a handprint scanner with one person’s print
+  lore: |-
+    You infiltrate enough secure joints, you’ll run into a handprint scanner eventually. The technology’s old and unreliable compared to modern security measures, but also cheap... and Execs sure do love cheap!
+  text: |-
+    A glove made from RealSkinn™ imprinted with a specific handprint (including fingerprints). While the glove will fool a security scanner, it will not leave actual prints behind on surfaces.
+
+    Each Handprint Glove must be custom ordered, and the print being duplicated must be provided to the Tech making it. You can record one with the [Handprint Scanner](/cyberpunk/apps/#handprint-scanner) app.
+
+- name: Retina Lens
+  group: spying-and-stealth
+  cost: 500
+  rarity: Expensive
+  summary: Fools a retinal scanner with one person’s eye
+  lore: |-
+    Even in the age of cyberware, a lot of Corporations use retinal scanners to lock high-level doors. It ain’t uncommon for big-time Execs with cyberoptics to imprint their old biological retinal patterns on their chrome to avoid the hassle of upgrading the locks.
+  text: |-
+    Overlays a fake retina pattern on the user’s eye, allowing them to fool some forms of security.
+
+    Each Retina Lens must be custom ordered, and the pattern being duplicated must be provided to the Tech making it. You can record one with the [Retina Scanner](/cyberpunk/apps/#retina-scanner) app.
+
 - name: TimeKeeper
-  group: spying-and-disguises
+  group: spying-and-stealth
   cost: 2500
   rarity: V. Expensive
   summary: A pocket watch that finds your team, records audio and hides a vial
@@ -290,6 +403,20 @@
     This shiny, precious metal coin is made with microscopic channels bored into it. When being handled (tossed into the air repeatedly or via coin tricks or twirling in the fingers) by someone who knows what it is, the barely audible whistles biohack an unsuspecting target’s thoughts, making the user appear more charismatic than normal.
 
     When “fidgeting” with this coin, the user gains a +2 to Social Skill Checks with anyone they are having a direct conversation with. This adds up with other bonuses to those Checks, like the one from [CASIE](/cyberpunk/cyberware/neuralware/#casie). The coin must not be hidden during the conversation.
+
+- name: Nymph Perfume
+  group: gambling-and-cons
+  cost: 500
+  rarity: Expensive
+  summary: "-2 to Human Perception for whoever breathes it. 50 spritzes in a bottle"
+  lore: |-
+    Back in the 2020s, Biotechnica claimed their Nymph Perfume line would “stimulate the sexual centers of the brain” via special pheromones. Turns out that was a bunch of baloney. The perfume’s just a mild, aerosolized euphoric. Still useful in a con, though. Just make sure it don’t work on you, capisce?
+  text: |-
+    A spritz of Nymph Perfume lingers on a surface for 1 hour. Anyone who spends more than 9 seconds (3 Rounds) within 6 m/yds of the perfume’s source must succeed at a DV13 Resist Torture/Drugs Check or become slightly confused and take a -2 penalty to Human Perception Checks for 1 hour.
+
+    A person who wears the perfume is considered to be within 6 m/yds of themselves for this purpose. Sufficient protection, such as [Nasal Filters](/cyberpunk/cyberware/internal/#nasal-filters) or an [Anti-Smog Breathing Mask](#anti-smog-breathing-mask), prevents inhaling the perfume.
+
+    Nymph Perfume is considered a drug for the purposes of administering Rapidetox. A full bottle of Nymph Perfume contains 50 spritzes.
 
 # Detectors, radar and jamming
 
@@ -417,6 +544,18 @@
   text: |-
     Book ’em, Danno. Can be broken easily if your BODY is higher than 10.
 
+- name: Binary Compound
+  group: security-and-break-ins
+  cost: 50
+  rarity: Costly
+  summary: A tube that eats through Cover, 6d6 a Round
+  lore: |-
+    A classic thief’s tool, upgraded by tech for the modern age. The tube comes with two nozzles. Each nozzle expels a chemical that, while harmless on its own, combines with its mate to create a nasty compound capable of eating through anything.
+  text: |-
+    It takes 6 seconds (2 Rounds) to apply the Binary Compound to a 2 m/yd by 2 m/yd section of cover. Once it is applied, the Compound begins damaging the targeted section of cover at a rate of 6d6 damage per Round.
+
+    If the cover is layered, the Compound continues to eat through the next layer of cover once it is done with the previous layer. Binary Compound becomes inert and no longer does damage 18 seconds (6 Rounds) after it is applied.
+
 - name: Tactical Briefcase
   group: security-and-break-ins
   cost: 100
@@ -446,6 +585,14 @@
     Handmade by Gambler out of their workshop in Texas, this multipurpose rapid deployment sheath can be configured to fit pistols as well as light melee weapons and can be easily swapped between wrist and center-back deployment configurations. Its streamlined build is designed for comfortable concealment in either position.
   text: |-
     When used to conceal a weapon already capable of concealment under clothing, the RapiDeploy Sheath grants the user a +2 to their Conceal/Reveal Object Skill Check. If a RapiDeploy Sheath would be destroyed beyond repair, it is instead simply destroyed. Additionally, if a RapiDeploy Sheath would be destroyed, but not beyond repair, it is instead left entirely unscathed.
+
+- name: Garter Holster
+  group: security-and-break-ins
+  cost: 10
+  rarity: Cheap
+  summary: A garter with room for a small weapon
+  text: |-
+    A garter strap designed to hold a small weapon in a concealed location.
 
 - name: ChipVault by SecSystems
   group: security-and-break-ins
@@ -1327,6 +1474,22 @@
   text: |-
     Rechargeable. 100 m/yds beam, lasts up to 10 hours on a charge.
 
+- name: Goggles
+  group: survival
+  cost: 20
+  rarity: Everyday
+  summary: Keep the dust out of your eyes
+  text: |-
+    A pair of mirrored goggles. Protects eyes from dust and particulates.
+
+- name: Militech Survivapak
+  group: survival
+  cost: 50
+  rarity: Costly
+  summary: A flashlight, a blanket, first aid, water and a meal
+  text: |-
+    A collection of items for emergencies. Keyring Flashlight, Space Blanket, a First Aid Kit, Bottled Water, and an [MRE](#mre).
+
 - name: Glow Stick
   group: survival
   cost: 10
@@ -1378,6 +1541,22 @@
   summary: What you need to stay clean
   text: |-
     Toothpaste-loaded toothbrush, all body wet-wipes, depilatory paste, comb, etc.
+
+- name: Pocket Makeup Kit
+  group: lifestyle
+  cost: 10
+  rarity: Cheap
+  summary: A mirror, a brush and some makeup
+  text: |-
+    Take a nasty hit? Surprise rave? Just need a mirror to flash in some gonk’s eyes? Pocket Mirror with a brush and a few essential makeups.
+
+- name: Hatbox
+  group: lifestyle
+  cost: 10
+  rarity: Cheap
+  summary: A random hat
+  text: |-
+    Dispensed from a Vendit, this opaque bag contains a single random hat vacuum packed into it. Collect ’em all!
 
 - name: Shower in a Can
   group: lifestyle
