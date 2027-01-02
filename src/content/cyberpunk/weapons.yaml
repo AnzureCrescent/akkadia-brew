@@ -248,6 +248,27 @@
 
     People who see it may not be alarmed, since it’s a tool and not really a weapon.
 
+- name: Stickball Stick
+  type: light-melee
+  lore: |-
+    An all-metal lacrosse stick upgraded by a Tech with a powerful electromagnet.
+  cost: 100
+  rarity: Premium
+  class: Light Melee Weapon
+  skill: Melee Weapon
+  damage: "1d6"
+  rof: 2
+  hands: 1
+  conceal: false
+  mods: Tech Upgraded
+  features: Knocks people out * No Critical Injuries * 1d6 more per ball in Stickball * No poison or Biotoxin
+  text: |-
+    If the damage dealt by it would reduce a target to under 1 HP, they are instead Unconscious at 1 HP. Damage dealt by this weapon cannot cause a Critical Injury.
+
+    During a game of [Stickball](/cyberpunk/night-city/sports/stickball/), the damage of this weapon increases by 1d6 for each electrified metal ball carried, up to a maximum of 3d6.
+
+    Despite being a Light Melee Weapon, it is incompatible with Poison, Biotoxin, and similar substances.
+
 - name: Centurion Essentials Thermal Dagger
   type: medium-melee
   lore: |-
@@ -6228,7 +6249,7 @@
 
     The weapon comes with a pair of Auto Level Dampening Ear Protectors (see CP:R page 351). While you wear them, you’re immune to deafness and any other effect of dangerously loud noises, like a flashbang’s.
 
-- name: Sternmeyer M-04 Heavy Rifle
+- name: Sternmeyer M-02 Heavy Rifle
   type: assault-rifles
   lore: |-
     This is one of the most reliable workhorses I sell. A single drum can take you through an entire gang war if you’re lucky. Love how it mints return customers too, because this special kitten is real finicky about its food.
@@ -7753,7 +7774,7 @@
   text: |-
     It can only load [Armor-Piercing](/cyberpunk/weapons/ammunition/#armor-piercing-ammunition) Rockets, and it can only be fired once. After that, you can spend an Action to twist its handle and crush a vial of reactive enzyme, which decomposes the whole weapon in 1 hour.
 
-- name: Budget Arms Triple Treat
+- name: Budget Arms Triple Threat
   type: rocket-launchers
   lore: |-
     Not everybody has a huge budget when it comes to explosives. Some people have problems that are bigger than their bank balance. Save on hardware, splurge on ammunition.

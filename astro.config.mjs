@@ -486,6 +486,7 @@ export default defineConfig({
 									label: 'Sports',
 									items: [
 										{ label: 'Roller Derby', slug: 'cyberpunk/night-city/sports/roller-derby' },
+										{ label: 'Stickball', slug: 'cyberpunk/night-city/sports/stickball' },
 									],
 								},
 							],

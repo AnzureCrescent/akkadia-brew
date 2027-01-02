@@ -4,6 +4,18 @@
 #   system: dnd, cyberpunk or ffrpg
 #   link:   the page it points to, starting with /
 
+- date: 2027-01-02
+  system: cyberpunk
+  title: Parts for your borg
+  link: /cyberpunk/cyberware/internal/#biosystem
+  note: "The Biosystem is up, and that’s the one that takes you out of your meat body for good. There’s also the Cyberskull, the Omega Frame with its BODY 16, Heavy Subdermal Plating, and Dragoon Plating you can drop and call back to you. The coatings and the Hydraulics the borgs come with are here too, and feet that turn into hands. And CO2 Grenades, for when something’s on fire and it shouldn’t be."
+
+- date: 2027-01-02
+  system: cyberpunk
+  title: Stickball
+  link: /cyberpunk/night-city/sports/stickball/
+  note: "A new way to settle things with another gang without killing anybody: three against three, three electrified balls, and whoever loses drops Reputation. The Stickball Stick is with the melee weapons, and the rubber rounds for it are a Tech Upgrade inside Rubber Ammunition."
+
 - date: 2027-01-01
   system: cyberpunk
   title: The Transporter

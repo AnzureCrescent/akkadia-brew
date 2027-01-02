@@ -8,6 +8,7 @@ import { failOnProblems, findDuplicates } from '../../lib/checks';
 import { showLoss } from '../../lib/cyberpunk/cyberware';
 import { eb } from '../../lib/cyberpunk/hq';
 import { slugify } from '../../lib/slug';
+import { withBase } from '../../lib/url';
 
 const where = 'src/content/cyberpunk/full-body-conversions.yaml';
 const fbcs = (await getCollection('cpFullBodyConversions')).sort((a, b) => Number(a.id) - Number(b.id));
@@ -39,7 +40,15 @@ failOnProblems(where, findDuplicates(fbcs.map((e) => ({ name: e.data.name, where
 				</summary>
 				<div class="ab-inv__body">
 					<Fragment set:html={rendered?.html ?? ''} />
-					<p><strong>Install:</strong> {data.install}</p>
+					<p>
+						<strong>Install:</strong>{' '}
+						{data.install.split('Biosystem').map((s, i) => (
+							<>
+								{i > 0 && <a href={withBase('/cyberpunk/cyberware/internal/#biosystem')}>Biosystem</a>}
+								{s}
+							</>
+						))}
+					</p>
 					<div class="ab-move">
 						<p class="ab-move__name">Cyberware (No HL)</p>
 						<Fragment set:html={data.html?.free ?? ''} />

@@ -353,6 +353,8 @@
   text: |-
     Damage dealt using this ammunition cannot cause a Critical Injury. Additionally, attacks made with this ammunition cannot ablate armor. If damage dealt by this ammunition would reduce a target with more than 1 HP to 0 HP or less, they are instead left at 1 HP. Rubber Ammunition counts as Basic Ammunition for the purposes of use with Exotic Weapons.
 
+    **Stickball Sanctioned (Tech Upgrade).** Rubber Ammunition upgraded by a Tech for use in [Stickball](/cyberpunk/night-city/sports/stickball/) matches. If damage dealt using this ammunition would reduce a target to under 1 HP, they are instead Unconscious at 1 HP.
+
 - name: Rubber Grenades
   group: rubber-nets-and-flashbangs
   types: [Grenades]
@@ -406,6 +408,17 @@
   summary: Fills a 10 m by 10 m square with smoke for a minute
   text: |-
     When using this ammunition, you deal no damage with your attack. It obscures a 10 m/yd by 10 m/yd area with smoke for a minute on impact. The typical penalty for trying to perform a task obscured by smoke is -4.
+
+- name: CO2 Grenade
+  group: smoke-acid-and-emp
+  types: [Grenades]
+  cost: 50
+  rarity: Costly
+  summary: Puts out every fire in the explosion, with no damage
+  lore: |-
+    CO2 grenades are the future of firefighting in urban environments, especially where water is a dwindling resource. They also excel in rural areas where fire hydrants may be scarce or inoperable.
+  text: |-
+    This is Grenade Ammunition. It can be loaded into a Grenade Launcher or thrown. A CO2 Grenade does no damage. Instead, it extinguishes all instances of fire within the explosion area. Any weapon capable of firing [Smoke Grenades](#smoke-ammunition) can also fire CO2 Grenades.
 
 - name: Hello Cutie Chromatic Rave Grenade
   group: smoke-acid-and-emp

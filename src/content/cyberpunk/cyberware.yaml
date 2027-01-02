@@ -98,7 +98,9 @@
   hl: 0
   summary: Programmable nail art. Counts as a Light Tattoo.
   text: |-
-    **Fashionware.** A full set of 10 programmable lighted fingernails allows the user to bring the nail art of their dreams to life. Each purchase comes with a set of light pens for creating new nail art presets. Presets can also be downloaded from the CitiNet. Counts as an installation of [Light Tattoo](#light-tattoo) for reaching the +2 Wardrobe & Style bonus **[CP:R 358]**. Can be installed on both meat and Cyberware hands.
+    You don’t always need to just sell what you know. My girlfriend is crazy about Turn-On-Show-Off Nails. She watches at least four different Garden Patches dedicated to customizing and modding them, and was overjoyed when my latest cargo container haul contained a box full of ’em buried in the back. So buy them now, before she does.
+
+    **Fashionware.** A full set of 10 programmable lighted fingernails allows the user to bring the nail art of their dreams to life. Each purchase comes with a set of light pens for creating new nail art presets. Presets can also be downloaded from the CitiNet using a linked Agent. Counts as an installation of [Light Tattoo](#light-tattoo) fashionware, making it helpful for reaching the +2 Wardrobe & Style bonus for having three installations. Can be installed on both meat and Cyberware hands.
 
 - name: Light Tattoo
   type: fashionware
@@ -222,7 +224,7 @@
 
     **Neuralware Option. Requires [Neuroport](#neuroport).** An additional specialized port is installed into the back of the user’s neck for the insertion of a Cyberdeck. By 2070, all Cyberdecks are available in Neuroport Cyberdeck Port-compatible versions at the same price as more traditional formats, although such decks can’t accept Hardware options. Any Cyberdeck compatible with a Neuroport Cyberdeck Port can be installed/uninstalled into said Port as an Action.
 
-    While installed, the user is considered fully connected to the Cyberdeck and it gains the benefits of any hardware installed in their Bodyweight (or similar) suit.
+    While installed, the user is considered fully connected to the Cyberdeck and it gains the benefits of any hardware installed in their Bodyweight (or similar) suit, or in their [FBC Integrated Bodyweight Coating](/cyberpunk/cyberware/external/#fbc-integrated-bodyweight-coating).
 
     The range of any Cyberdeck installed is increased to 20 m/yds (10 squares) for connecting to normal NET Architectures and 50 m/yds (25 squares) for connecting to Neuroports. Walls still block access as normal.
 
@@ -1485,6 +1487,8 @@
   hl: 2d6
   summary: Switch your hunger off. You can still starve.
   text: |-
+    People ask me how I stay this thin with all the lunch meetings I take. This is my secret, and it can be yours too!
+
     **Internal Body Cyberware. Requires [Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor).** Allows the user to manage and ignore hunger at the touch of a button using their Biomonitor. This allows the user to ignore Humanity Loss from the Long-term Environmental Stress Factor (see CP:R page 231) associated with it. Starvation is still an issue, however. After seven days without food, the user must roll a Death Save at the start of each day with a cumulative +1 to the roll for each additional day.
 
 - name: AudioVox
@@ -1496,6 +1500,31 @@
   summary: +2 Acting, and +2 Play Instrument while singing.
   text: |-
     **Internal Body Cyberware.** Vocal synthesizer. User adds +2 to their Acting skill and also adds +2 to their Play Instrument Skill while singing. Multiple installations of this option provide user no additional benefit.
+
+- name: Biosystem
+  type: internal
+  borgware: true
+  install: Hospital
+  cost: 10000
+  rarity: Super Luxury
+  hl: 4d6
+  summary: Your brain in a box, ready to go in a Full Body Conversion. There’s no going back.
+  text: |-
+    *All currently implanted cyberware is uninstalled and given back to you cleaned and individually bagged... along with your meat body, which will begin to decompose unless cryogenically stored. Burn it or bury it. You can’t go back anyway.*
+
+    A revolution in human-machine interface and an upgrade in FBC integration design! A step up from the systems of the past, Biosystems contain not only the brain (and other choice bits) in an integrated Biopod but a full suite of computer systems and batteries. The added functionality of the Biosystem allows designers to offload some computational processing and power generation, resulting in a drop in cost for many FBC body models. Access to the Biosystem for the purposes of injecting medications or a dose of Glucose-Rich Brain Solution is usually done via a closed port located on the back of the neck or chest (when in a body).
+
+    The Biosystem can operate independently if need be – without mobility but with basic sensory and speaker systems so the user can interact with the outside world and, most importantly, receive therapy via Braindance.
+
+    **Borgware.** A Biosystem is hardened against all EMP Effects and immune to Radiation. The Biosystem contains the user’s consciousness and identity. Their Skills and INT, COOL, TECH, WILL, LUCK, and EMP Statistics remain the same as they were in their meat body. Their BODY Statistic, Hit Points, and Death Save change depending on the inhabited [FBC body](/cyberpunk/cyberware/full-body-conversions/). Their REF, DEX, and MOVE Statistics may change depending on what cyberware is installed in the inhabited FBC body.
+
+    Once the user is stored in a Biosystem, being violently removed or spending longer than a minute outside of it after surgical removal results in death (no Death Save). When not installed in an FBC body, the shell encasing a Biosystem is considered Cover (25 HP). The brain inside a Biosystem dies instantly if struck directly. A Biosystem implanted in an FBC body cannot be targeted.
+
+    A user in a Biosystem not installed in an FBC body is incapable of any Action beyond observation and communication and cannot defend themselves.
+
+    Installing a Biosystem in an FBC body requires 4 hours and a DV17 Cybertech or Surgery Check. It can be reattempted any number of times if failed, and there is no penalty for failure other than lost time. An FBC can perform this procedure on themselves to transfer from one body to another.
+
+    A user inhabiting a Biosystem cannot install additional cyberware directly – not even brain-interfacing cyberware like a Neural Link. They only benefit from cyberware if implanted into an FBC body installed with it.
 
 - name: Blood Pump
   type: internal
@@ -1540,6 +1569,18 @@
   summary: Prevents undesired pregnancy.
   text: |-
     **Internal Body Cyberware. Doesn’t take an Internal Body Option Slot.** Implant prevents undesired pregnancy.
+
+- name: Cyberskull
+  type: internal
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: Aimed Shots to the head don’t do double damage. Takes 3 slots.
+  text: |-
+    How can you call yourself a Metalhead if you don’t have a metal head? What you need is a Cyberskull to protect you from life’s many dangers – like bullets, explosions, and samurai swords! You don’t have to be accident-prone to benefit from a metal skull, so don’t skimp on your own safety. Remember – with a Cyberskull, there’s no need for a helmet!
+
+    **Internal Body Cyberware. Requires 3 Option Slots.** The user’s head is no longer considered a 2x weak point when targeted by an Aimed Shot or through any other method. Additionally, the user is immune to the effect and bonus damage of the Cracked Skull and Broken Jaw Critical Injuries. Every purchase comes with a personalized Faceplate. Additional personalized Faceplates, including ones covered with Realskinn™ and SuperChrome®, are available for 100eb (Premium).
 
 - name: Cybersnake
   type: internal
@@ -1678,6 +1719,42 @@
 
     **Internal Body Cyberware.** All of the user’s Internal Body cyberware is hardened to military standards. The user’s Internal Body cyberware options cannot be rendered disabled, inoperable, or destroyed by electric shock, microwaver or EMP pulses, or any Non-Black ICE program effect.
 
+- name: Internal Hydraulics Upgrade
+  type: internal
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 1d6
+  summary: REF, DEX and MOVE at 4. Full Body Conversions with an Internal Linear Frame only.
+  text: |-
+    When your body is built on a hydraulic frame, improvements can always be made to ensure efficiency – sold separately, of course.
+
+    **Internal Body Cyberware. May only be installed in a [Full Body Conversion](/cyberpunk/cyberware/full-body-conversions/) with an [Internal Linear Frame](/cyberpunk/cyberware/linear-frames/).** User’s REF, DEX, and MOVE STATS are all set at 4 unless they would otherwise be higher for the Character. These STATS can still be lowered by Armor Penalties, Critical Injury effects, etc.
+
+- name: Internal Hydraulics Upgrade, Tuned
+  type: internal
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 1d6
+  summary: REF, DEX and MOVE at 6. Full Body Conversions with an Internal Linear Frame only.
+  text: |-
+    Efficiency is good. Highly tuned efficiency is even better. Improve your frame!
+
+    **Internal Body Cyberware. May only be installed in a [Full Body Conversion](/cyberpunk/cyberware/full-body-conversions/) with an [Internal Linear Frame](/cyberpunk/cyberware/linear-frames/).** User’s REF, DEX, and MOVE STATS are all set at 6 unless they would otherwise be higher for the Character. These STATS can still be lowered by Armor Penalties, Critical Injury effects, etc.
+
+- name: Internal Hydraulics Upgrade, Perfected
+  type: internal
+  install: Hospital
+  cost: 20000
+  rarity: Super Luxury
+  hl: 1d6
+  summary: REF, DEX and MOVE at 8. Full Body Conversions with an Internal Linear Frame only.
+  text: |-
+    Go ultimate full Borg!
+
+    **Internal Body Cyberware. May only be installed in a [Full Body Conversion](/cyberpunk/cyberware/full-body-conversions/) with an [Internal Linear Frame](/cyberpunk/cyberware/linear-frames/).** User’s REF, DEX, and MOVE STATS are all set at 8 unless they would otherwise be higher for the Character. These STATS can still be lowered by Armor Penalties, Critical Injury effects, etc.
+
 - name: Metabolics Alterations
   type: internal
   install: Hospital
@@ -1802,6 +1879,8 @@
   hl: 2d6
   summary: Season your food from your Agent, or turn taste off.
   text: |-
+    Everyone should have one of these. You’re gonna taste things like you’ve never tasted before? That 2eb extra to add Scop bacon? Never pay it again, choom. Add your own virtual real bacon, for free, with all of the taste and none of the fat. Every nugget of Broccoli Kibble you eat can taste like it’s been broiled in butter, deep fried, and heavily salted. Don’t know what butter actually tastes like? Now you will!
+
     **Internal Body Cyberware.** Cybernetic tongue alters the user’s sense of taste. Using a linked Agent, virtual seasoning can be added to food. Can be deactivated by the user at any time without an action, eliminating the user’s sense of taste.
 
 - name: Pheromonal Glands
@@ -1988,6 +2067,40 @@
 
     The tail functions as a Heavy Melee Weapon. At the GM’s discretion, a Character may use their Combat Tail for a task other than bludgeoning an opponent with a -4 penalty. While being utilized in this way the Combat Tail cannot be used as a weapon.
 
+- name: Dragoon Plating
+  type: external
+  borgware: true
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: SP15 on body and head. Drop it with an Action, and call it back with another.
+  text: |-
+    Magnetically seated armor panels are installed onto hardpoints drilled directly into the body. The panels are hot-swappable to keep the fight going until the enemy has been neutralized.
+
+    **Borgware. External Body Cyberware.** Installation requires BODY 16 or higher unless the user is a [Full Body Conversion](/cyberpunk/cyberware/full-body-conversions/). After installation, the user’s body and head are armored at SP15, and the user takes an Armor Penalty of -2 to REF, DEX, and MOVE. As an Action, the user can jettison their Dragoon Plating, removing the provided SP and freeing them of the Armor Penalty.
+
+    If the user is not equipped with a set of Dragoon Plating, they can activate the magnetic call system as an Action and summon a set of unattached plating within 6 m/yds to them. The selected plating then flies through the air and attaches itself to the user.
+
+    Dragoon Plating contains nanomachines that repair it for 1 point of lost SP at the end of each day in which it does not lose SP. Additional sets of Dragoon Plating can be purchased for 1,000eb (Very Expensive). Ordering custom designs and colors adds 100eb to the cost.
+
+- name: Dragoon Plating, Metalgear
+  type: external
+  borgware: true
+  install: Hospital
+  cost: 15000
+  rarity: Super Luxury
+  hl: 4d6
+  summary: SP18 on body and head. Drop it with an Action, and call it back with another.
+  text: |-
+    Custom-engineered magnetically seated Metalgear armor panels are installed onto specially designed heavy hardpoints drilled directly into the body. The panels are hot-swappable to keep the fight going until the enemy is reduced to ash.
+
+    **Borgware. External Body Cyberware.** Installation requires BODY 16 or higher unless the user is a [Full Body Conversion](/cyberpunk/cyberware/full-body-conversions/). After installation, the user’s body and head are armored at SP18, and the user takes an Armor Penalty of -3 to REF, DEX, and MOVE. As an Action, the user can jettison their Metalgear Dragoon Plating, removing the provided SP and freeing them of the Armor Penalty.
+
+    If the user is currently not equipped with a set of Metalgear Dragoon Plating, they can activate the magnetic call system as an Action and summon a set of unattached plating within 6 m/yds to them. The selected plating then flies through the air and attaches itself to the user.
+
+    Metalgear Dragoon Plating contains nanomachines that repair it for 1 point of lost SP at the end of each day in which it does not lose SP. Additional sets of Metalgear Dragoon Plating can be purchased for 5,000eb (Luxury). Ordering custom designs and colors adds 100eb to the cost.
+
 - name: Eel Skin
   type: external
   install: Hospital
@@ -2010,6 +2123,18 @@
 
     **External Body Cyberware.** A flexible rectangular Nu-Tek Touch TV panel, approximately the dimensions of the *Cyberpunk RED* core book, is installed subcutaneously, turning any desired part of the user’s body into a screen that can be utilized by a linked Agent or Memory Chip inserted into a user’s [Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket).
 
+- name: FBC Brimstone Coating
+  type: external
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: Fire can’t hurt you or set you on fire. Full Body Conversions only.
+  text: |-
+    A nanomachine-supported ceramic coating developed by Dynalar in partnership with Fire Brand. It brings new meaning to the expression “walking through fire.”
+
+    **External Body Cyberware. May only be installed in a [Full Body Conversion](/cyberpunk/cyberware/full-body-conversions/).** The user is immune to being damaged by fire (including damage dealt by incendiary ammunition and flamethrowers) and cannot be set on fire.
+
 - name: FBC Chameleon Coating
   type: external
   install: Hospital
@@ -2018,7 +2143,47 @@
   hl: 2d6
   summary: Stand still for a minute and nobody sees you. Full Body Conversions only.
   text: |-
-    **External Body Cyberware. May only be installed in a Full Body Conversion.** When the user remains still for 1 minute (20 rounds), they can activate a cloak that hides from all visual senses, including Low Light/Infrared/UV, unless the perceiver succeeds at a DV17 Perception Check. Activating the cloak does not require an Action. The cloak is deactivated automatically if the user moves further than 2 m/yds (1 square) within 3 seconds (1 Round). A second installation reduces the amount of time the user must remain still before the cloak can be activated to 30 seconds (10 Rounds). A third installation reduces the time to 9 seconds (3 Rounds). Further installations do nothing.
+    A light-reactive nanomachine coating developed for Militech by <label class="ab-redacted"><input type="checkbox" aria-label="Show the hidden word" /><span>REDACTED</span></label>. This represents the forefront of personal stealth imaging technology.
+
+    **External Body Cyberware. May only be installed in a [Full Body Conversion](/cyberpunk/cyberware/full-body-conversions/).** When the user remains still for 1 minute (20 rounds), they can activate a cloak that hides from all visual senses, including Low Light/Infrared/UV, unless the perceiver succeeds at a DV17 Perception Check. Activating the cloak does not require an Action. The cloak is deactivated automatically if the user moves further than 2 m/yds (1 square) within 3 seconds (1 Round). A second installation reduces the amount of time the user must remain still before the cloak can be activated to 30 seconds (10 Rounds). A third installation reduces the time to 9 seconds (3 Rounds). Further installations do nothing.
+
+- name: FBC EMP Coating
+  type: external
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: Takes an EMP in place of your cyberware, once each. Full Body Conversions only.
+  text: |-
+    A specially designed nanomachine coating that absorbs microwaves. The system is sacrificial, requiring redundancy to ensure uptime if expecting multiple EMP blasts.
+
+    **External Body Cyberware. May only be installed in a [Full Body Conversion](/cyberpunk/cyberware/full-body-conversions/).** Whenever one or more pieces of the user’s cyberware would be rendered inoperable by a single EMP effect, one of the user’s EMP Coating installations is rendered inoperable instead. Multiple installations provide the user with extra layers of protection.
+
+- name: FBC Gemini Sculpt
+  type: external
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 0
+  summary: You look like a person, unless someone uses infrared. Full Body Conversions only.
+  text: |-
+    The FBC Gemini Sculpt reformats an FBC body to be similar in shape to a baseline human form, then surrounds it with a thin shell covered in Realskinn™. By developing the covering to be fully cross-compatible, Raven Microcybernetics dramatically increased its potential customer base—a wise business move.
+
+    **External Body Cyberware. May only be installed in a [Full Body Conversion](/cyberpunk/cyberware/full-body-conversions/).** It is impossible to tell an FBC body in a Gemini Sculpt isn’t a biological human by sight without the use of infrared, where they are revealed to be as cold as solid metal. FBCs packing an [Internal Linear Frame Omega](/cyberpunk/cyberware/linear-frames/#linear-frame-omega) or with a 16 or higher BODY are too massive to properly enclose in the shell. Rumors of Dragoons reshaped to fit into Tech Upgraded FBC Gemini Sculpts exist but are currently unsubstantiated.
+
+- name: FBC Integrated Bodyweight Coating
+  type: external
+  install: Hospital
+  cost: 1000
+  rarity: V. Expensive
+  hl: 2d6
+  summary: 2 Hardware slots that all your built-in Cyberdecks share. Full Body Conversions only.
+  text: |-
+    By covering the body in cyberdeck support electronics, a more perfect Netrunner can be born. Sure, it’s expensive, but in a NET Architecture, every extra bonus matters.
+
+    **External Body Cyberware. May only be installed in a [Full Body Conversion](/cyberpunk/cyberware/full-body-conversions/).** Two hardware-only Cyberdeck option slots are installed. These option slots are shared simultaneously by all of the user’s installed cyberware-integrated [Cyberdecks](/cyberpunk/cyberware/cyberarms/#cyberdeck). Additionally, while installed, any cyberware-integrated Cyberdecks are considered to be connected to the user without the need for Interface Plugs. Users can still only use one Cyberdeck at a time despite the benefits of the FBC Integrated Bodyweight Coating.
+
+    Additional installations after the first increase the number of shared hardware-only option slots by 2. While installed, the user cannot benefit from a [Bodyweight Suit](/cyberpunk/armor/#bodyweight-suit).
 
 - name: Fireproof Coating
   type: external
@@ -2029,6 +2194,23 @@
   summary: Skinware. Halves the damage from being On Fire, until it runs out.
   text: |-
     **External Body Cyberware. Skinware.** Has an amount of Fireproof Coating (FC) equal to the max SP of your implanted armor. If you are On Fire at the end of your Turn, automatically spend 1 FC to reduce damage taken from fire by half. Doesn’t work against radiation. Recovers 1 FC for every 1 SP repaired, and 1 FC for each full day of natural healing. Only 1 piece of Skinware can be installed at a time. **Requires [Skin Weave](#skin-weave), [Subdermal Armor](#subdermal-armor), or [Sycust FleshWeave](#sycust-fleshweave).**
+
+- name: Heavy Subdermal Plating
+  type: external
+  borgware: true
+  install: Hospital
+  cost: 5000
+  rarity: Luxury
+  hl: 4d6
+  summary: SP13 on body and head, with a penalty below BODY 14.
+  text: |-
+    Standard Subdermal Armor isn’t cutting it anymore, and Skinweave never did for you to begin with! You need hard plates under your skin to keep up with the firepower people are packing these days. Big, heavy ones that stop a bullet cold.
+
+    **Borgware. External Body Cyberware. Subdermal Armor.** Installation requires BODY 10 unless the user is a [Full Body Conversion](/cyberpunk/cyberware/full-body-conversions/). The user’s body and head are armored at SP13. The user takes an Armor Penalty of -2 to REF, DEX, and MOVE unless they have a BODY 14 or higher or are a Full Body Conversion, in which case the penalty is negated.
+
+    Whenever the user successfully completes a full day of natural healing, nanomachines present in the plating repair both the body and the head location for one point of lost SP.
+
+    *When installed in a Full Body Conversion, Subdermal Armor isn’t usually subdermal but acts as the user’s skin, complete with sensory (touch) capabilities.*
 
 - name: Hello Cutie Angel Wings
   type: external
@@ -2388,7 +2570,7 @@
   text: |-
     The original cyberweapon of mass destruction is back! This ultimate arm ripper consists of a high-speed chainsaw with replaceable ferro-ceramic teeth, all installed in a retractable sheath in the wrist. For added efficiency and industrial chic, an exhaust port near the elbow ensures the arm won’t overheat while you’re chewing your way through a pack of gangers.
 
-    **Cyberarm Option.** A One-Handed Very Heavy Melee Weapon is installed in a cyberarm so that it can be drawn and stowed without an Action. While “popped up” the user can’t hold anything in this arm’s hand. Once drawn, as an Action, it can be revved up and, once revved, it will remain so until stowed or revved down as an Action. While revved, the ChainRipp is an Excellent Quality One-Handed Exotic Very Heavy Melee Weapon. Takes 4 option slots.
+    **Cyberarm Option.** A One-Handed Very Heavy Melee Weapon is installed in a cyberarm so that it can be drawn and stowed without an Action. While “popped up” the user can’t hold anything in this arm’s hand. Once drawn, as an Action, it can be revved up and, once revved, it will remain so until stowed or revved down as an Action. While revved, the ChainRipp is an Excellent Quality One-Handed Very Heavy Melee Weapon. Takes 4 option slots.
 
 - name: Cyberdeck
   type: cyberarm
@@ -2566,7 +2748,7 @@
   text: |-
     Whip-like monofilament wire with a cutting edge only a molecule wide.
 
-    **Cyberarm Option.** Monofilament whip that can be concealed successfully without a check. One-Handed Exotic Heavy Melee Weapon capable of making melee attacks from up to 6 m/yds (3 squares) away. Whenever a Monowire causes a Critical Injury, the aggressor rolls twice on the Critical Injury table and chooses their favorite option for their victim to suffer.
+    **Cyberarm Option.** Monofilament whip that can be concealed successfully without a check. One-Handed Heavy Melee Weapon capable of making melee attacks from up to 6 m/yds (3 squares) away. Whenever a Monowire causes a Critical Injury, the aggressor rolls twice on the Critical Injury table and chooses their favorite option for their victim to suffer.
 
 - name: PersonalPak KibbleWarmer
   type: cyberarm
@@ -2917,8 +3099,8 @@
 - name: Reinforced Cyberlimb Upgrade
   type: cyberlimb
   install: Clinic
-  cost: 500
-  rarity: Expensive
+  cost: 1000
+  rarity: V. Expensive
   hl: 1d6
   summary: The limb can’t suffer a Broken Arm or Broken Leg.
   text: |-
@@ -3260,6 +3442,8 @@
   hl: 1d6/2 rounded up
   summary: Changes size to fit any shoe. Can go in a meat leg.
   text: |-
+    Do you love buying shoes but hate the pain that they cause you? Being the beautiful person you are doesn’t have to hurt your damn feet so much anymore – replace those aching soles with your own state of the art hydraulics. Motorbikes have ’em, cars have ’em, so why not you, huh? I get a lot of Danger Gal agents who wanna run in heels buying these things, so get some now!
+
     **Cyberleg Option.** As an Action, a user can change the dimensions of their cyberfoot to any size between Euro size 0 to US size 37AA. A state-of-the-art hydraulic heel provides superior support, and assists the micro-adjustable toe bed in making any shoe in your collection comfortable enough for any activity. When paired, this Cyberware reduces any penalty related to wearing ill-fitting or inappropriate footwear for a non-fashion situation to zero. **Can be installed as the only piece of Cyberware in a meat leg.**
 
 - name: Rocklin Augmentics Mercury Cyberlegs
@@ -3416,6 +3600,18 @@
   text: |-
     **Cyberleg Option.** Allows user to remove or install a Cyberleg as an Action. The first time you install a brand new Cyberleg, whether using a Quick Change Mount or otherwise, you always accrue Humanity Loss. Reattaching one you’ve already used before with a Quick Change Mount does not do this.
 
+- name: Prehensile Cyberfoot
+  type: cyberleg
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 1d6
+  summary: Your leg turns into an arm and your foot into a hand, with -4 MOVE.
+  text: |-
+    Never bend down to pick something up ever again.
+
+    **Cyberleg Option.** As an Action, a user can transform their Cyberleg so that it operates as a Cyberarm, converting their Cyberfoot into a Cyberhand. An Action reverses the transformation. While transformed, the user takes a -4 to MOVE (minimum 1) unless in zero gravity.
+
 - name: Reinforced Tendons
   type: cyberleg
   install: Clinic
@@ -3486,6 +3682,18 @@
   text: |-
     **Cyberleg Option.** Thin webbing between toes. Negates movement penalty when swimming. **Requires two Cyberlegs and must be paired.**
 
+- name: Zero Gravity Thrusters
+  type: cyberleg
+  install: Clinic
+  cost: 1000
+  rarity: V. Expensive
+  hl: 1d6
+  summary: Move in zero gravity with no penalty. Needs a pair, and takes 2 slots.
+  text: |-
+    A series of precise thrusters allow the user fine control of their movement while in zero gravity.
+
+    **Cyberleg Option.** When in use, the user negates all movement penalties associated with being in zero gravity. The Zero Gravity Thrusters run off fuel tanks that cost 100eb each and must be replaced after 24 hours of use. **Requires two Cyberlegs, takes up 2 Option Slots, and must be paired.**
+
 - name: Avian Adaptation Frame
   type: linear-frame
   also: wing-foundation
@@ -3534,7 +3742,7 @@
   text: |-
     Of all the legitimate investments made by the Yakuza over the last century, the Fūma Kotarō is by far one of the most deadly. Designed for stealth operations, the micro-hydraulics of the frame are completely silent. The arm units contain custom-engineered sword-like weapons capable of slicing the head off the toughest Solo, and leg units that all but silence footsteps.
 
-    This linear frame can be purchased as either external or internal. In either form, while connected properly to the frame, the user increases their BODY to 12 and their Stealth Skill Checks by +2. The user can draw or sheath either the frame’s two Excellent Quality Exotic Heavy Melee Weapons or the frame’s one Excellent Quality Exotic Light Melee Weapon and one Excellent Quality Exotic Very Heavy Melee Weapon without an Action. All weapons can be successfully concealed within the frame without a Check when sheathed. When a blade is drawn, the user can’t hold anything in the same hand. This frame cannot increase the user’s BODY to 13 or higher.
+    This linear frame can be purchased as either external or internal. In either form, while connected properly to the frame, the user increases their BODY to 12 and their Stealth Skill Checks by +2. The user can draw or sheath either the frame’s two Excellent Quality Heavy Melee Weapons or the frame’s one Excellent Quality Light Melee Weapon and one Excellent Quality Very Heavy Melee Weapon without an Action. All weapons can be successfully concealed within the frame without a Check when sheathed. When a blade is drawn, the user can’t hold anything in the same hand. This frame cannot increase the user’s BODY to 13 or higher.
 
     **For an External Frame,** two installations of [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) are required for operation, and it can be taken on and off with an Action. Additionally, the increase in BODY does not increase the user’s HP or change their Death Save.
 
@@ -3566,7 +3774,7 @@
   cost: 5000
   rarity: Luxury
   hl: 4d6
-  summary: "BODY 14, the strongest of them."
+  summary: "BODY 14, second only to the Omega."
   text: |-
     Powered exoskeleton, giving the user even more tremendous strength.
 
@@ -3575,6 +3783,26 @@
     **For an External Frame,** two installations of [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) are required for operation, and it can be taken on and off with an Action. Additionally, the increase in BODY does not increase the user’s HP or change their Death Save.
 
     **For an Internal Frame,** hospital installation requires BODY 8 and two installations of [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace). The frame causes 14 (4d6) Humanity Loss and is considered Borgware.
+
+- name: Linear Frame Ω (Omega)
+  type: linear-frame
+  frame: both
+  borgware: true
+  install: Hospital
+  cost: 10000
+  rarity: Super Luxury
+  hl: 8d6
+  summary: "BODY 16, the strongest of them. Counts as 2 pieces of Borgware if internal."
+  text: |-
+    A perfected powered exoskeleton that grants the user ultimate strength. The internal one is a perfected cybernetic endoskeleton enhanced further by hydraulic and myomar muscles.
+
+    This linear frame can be purchased as either external or internal. In either form, while connected properly to the frame, the user increases their BODY to 16. This frame cannot increase the user’s BODY to 17 or higher.
+
+    **For an External Frame,** three installations of [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) are required for operation, and it can be taken on and off with an Action. Additionally, the increase in BODY does not increase the user’s HP or change their Death Save.
+
+    **For an Internal Frame,** hospital installation requires BODY 10 and three installations of [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace). The frame causes 28 (8d6) Humanity Loss and is considered Borgware. One installation counts as 2 separate installations of Borgware when determining Maximum Humanity for the purposes of therapy.
+
+    *When installed in a [Full Body Conversion](/cyberpunk/cyberware/full-body-conversions/), Implanted Linear Frames also fill space normally occupied by organs in a meat body, such as the parts of the chest cavity not already housing the [Biosystem](/cyberpunk/cyberware/internal/#biosystem). They might also include basic metal skin covering if other plating such as subdermal armor is not present.*
 
 - name: Linear Frame Σ (Sigma)
   type: linear-frame

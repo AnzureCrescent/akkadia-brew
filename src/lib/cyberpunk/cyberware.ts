@@ -57,7 +57,7 @@ export const averageLoss = (dice: string) => (dice.includes('/2') ? 2 : Math.flo
 /** Humanity Loss as it shows on the site: "7 (2d6)", or "0 (N/A)". */
 export const showLoss = (hl: string | 0) => (hl === 0 ? '0 (N/A)' : `${averageLoss(hl)} (${hl})`);
 
-const plain = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").replace(/[*_]/g, '').toLowerCase();
+const plain = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").replace(/<[^>]+>|[*_]/g, '').toLowerCase();
 
 export async function getCyberware() {
 	const where = 'src/content/cyberpunk/cyberware.yaml';

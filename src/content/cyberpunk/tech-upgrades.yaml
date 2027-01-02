@@ -174,13 +174,13 @@
 - name: Lightweight Materials V2
   group: armor
   by: Troy Gordon
-  fits: Metalgear®
+  fits: Metalgear®, and the Metalgear Dragoon Plating
   cost: 5000
   rarity: Luxury
   dv: 24
   summary: 2 less Armor Penalty, down to -2
   text: |-
-    The armor’s Armor Penalty is 2 lower, to a minimum of -2. The head and the body are separate items, so each one needs its own.
+    The armor’s Armor Penalty is 2 lower, to a minimum of -2. The head and the body are separate items, so each one needs its own. The [Metalgear Dragoon Plating](/cyberpunk/cyberware/external/#dragoon-plating-metalgear) is one piece that covers both, so one is enough.
 
     It doesn’t add up with [Lightened Armorjack](/cyberpunk/armor/#lightened-armorjack), [Lightened Plating](/cyberpunk/armor/#lightened-plating) or the [Hercules Linear Frame](/cyberpunk/cyberware/linear-frames/#rocklin-augmentics-hercules-linear-frame). It does with the [Armored Shoulder Rig](/cyberpunk/armor/#armored-shoulder-rig), the [Armored Thigh Rig](/cyberpunk/armor/#armored-thigh-rig) and the [Reinforced Spine](/cyberpunk/cyberware/internal/#sycust-cyberspine).
 
